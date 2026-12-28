@@ -46,6 +46,9 @@
 .ts-chiprow__wrap { display: none; flex-direction: row; flex-wrap: wrap; padding: var(--ts-space-2) 0; }
 .ts-chiprow--wrap > .ts-chiprow__wrap { display: flex; }
 .ts-chiprow--wrap > .ts-chiprow__scroll { display: none; }
+/* wrapped: a chip never runs past its row; its value shrinks (TsText Ellipsis ends it) */
+.ts-chiprow--wrap .ts-chip { flex-shrink: 1; max-width: 100%; }
+.ts-chiprow--wrap .ts-chip > .ts-chip__value { flex-shrink: 1; overflow: hidden; }
 .ts-chiprow .ts-chip { margin-right: var(--ts-space-2); margin-bottom: var(--ts-space-2); }
 .ts-chiprow__fade { position: absolute; top: 0; right: 0; bottom: 0; width: var(--ts-space-6); display: none; opacity: 1; transition-property: opacity; transition-duration: var(--ts-duration-fade); }
 .ts-chiprow--over > .ts-chiprow__fade { display: flex; }

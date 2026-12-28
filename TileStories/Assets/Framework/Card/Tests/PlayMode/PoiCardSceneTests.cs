@@ -415,7 +415,7 @@ namespace TileStories.Tests
             yield return OpenFull("lamp");
             var steps = Sheet.Stack.BoundViews.OfType<ProcessStepsBlockView>().Single();
             CollectionAssert.AreEqual(new[] { "Shape the clay", "First firing", "Glaze and paint", "Second firing" }, steps.Steps.Select(s => s.Title.text));
-            CollectionAssert.AreEqual(new[] { "1", "2", "3", "4" }, steps.Steps.Select(s => s.Number.text));
+            CollectionAssert.AreEqual(new[] { "1", "2", "3", "4" }, steps.Steps.Select(s => s.Number.Words));
 
             var swatches = Sheet.Stack.BoundViews.OfType<SwatchesBlockView>().Single();
             CollectionAssert.AreEqual(new[] { "#1F3F8F", "#F2EEE3", "#D9A93A", "#4A2F45" }, swatches.Swatches.Select(s => s.Code.text));

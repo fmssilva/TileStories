@@ -61,22 +61,21 @@ namespace TileStories.Tests
         {
             ActionsBlockView actions = null;
             yield return ShowBlock("actions_pill_row_short", v => actions = (ActionsBlockView)v);
-            var icon = actions.Actions[0].Icon;
-            Assert.IsTrue(icon.ClassListContains("card-icon"), "the card's one icon set");
-            Assert.AreEqual(CardIconKeys.ShowOnWall, CardIconKeys.KeyOf(icon));
-            Assert.IsTrue(DrawnByKit(icon), "the kit's target");
-            Assert.AreEqual("onWall", CardIconKeys.GlyphOf(icon).Key);
+            var icon = actions.Actions[0].Icon as TsIcon;
+            Assert.IsNotNull(icon, "the kit's one icon set");
+            Assert.AreEqual(CardIconKeys.KitKeyOf(BuiltInBlocks.ActionShowOnWall), icon.Function, "the kit's target");
+            Assert.Greater(icon.worldBound.width, 0f, "drawn");
 
             yield return ShowBlock("actions_circles_short", v => actions = (ActionsBlockView)v);
-            icon = actions.Actions[0].Icon;
-            var glyph = icon.Q(className: "card-icon__glyph");
-            Assert.GreaterOrEqual(icon.worldBound.width, 44f, "circles: the icon's round badge is finger-sized");
-            Assert.Less(glyph.worldBound.width, icon.worldBound.width, "...and the drawing keeps its own size inside it");
-            Assert.AreEqual(icon.worldBound.center.x, glyph.worldBound.center.x, 0.5f, "centred");
+            var glyph = actions.Actions[0].Icon;
+            var disc = actions.Actions[0].Button.Q(className: TsIconButton.Block + "__disc");
+            Assert.GreaterOrEqual(disc.worldBound.width, 44f, "circles: the icon's round disc is finger-sized");
+            Assert.Less(glyph.worldBound.width, disc.worldBound.width, "...and the drawing keeps its own size inside it");
+            Assert.AreEqual(disc.worldBound.center.x, glyph.worldBound.center.x, 0.5f, "centred");
 
             yield return ShowBlock("actions_sticky_cta_short", v => actions = (ActionsBlockView)v);
             var sticky = actions.Actions[0];
-            Assert.AreEqual(sticky.Label.resolvedStyle.color, IconInk(sticky.Icon), "on the accent button the icon wears the button's text colour");
+            Assert.AreEqual(sticky.Label.resolvedStyle.color, sticky.Icon.resolvedStyle.color, "on the accent button the icon wears the button's text colour");
         }
 
         private static float TrackX(WallLocatorBlockView view, float share) => view.Track.worldBound.x + share * view.Track.worldBound.width;
@@ -103,12 +102,12 @@ namespace TileStories.Tests
 
             _harness.Sheet.Viewer = () => new Vector3(-2f, 1.6f, 1f);
             _harness.Sheet.Walked();
-            yield return null;
+            yield return CardTestInput.Settle();
             Assert.AreEqual(0f, view.YouShare, 1e-3f, "the visitor's ring followed them to the wall's left end");
             Assert.AreEqual(TrackX(view, 0f), view.You.worldBound.center.x, 1f);
             _harness.Sheet.Viewer = () => null;
             _harness.Sheet.Walked();
-            yield return null;
+            yield return CardTestInput.Settle();
             Assert.IsFalse(CardTestInput.IsShown(view.You, view.Root), "the visitor lost (no camera): no ring...");
             Assert.IsFalse(CardTestInput.IsShown(view.YouLegend, view.Root), "...and no 'You are here'");
 
@@ -156,8 +155,11 @@ namespace TileStories.Tests
             yield return ShowBlock("wall_locator_neighbours_long", v => view = (WallLocatorBlockView)v);
             StringAssert.StartsWith("The Royal Palace", view.LeftTitle.text, "a neighbour is named by its own card title");
             StringAssert.StartsWith("The chapel of Saint George", view.RightTitle.text);
-            Assert.AreEqual(TextAnchor.MiddleLeft, view.LeftTitle.resolvedStyle.unityTextAlign, "the left title reads from its chevron");
-            Assert.AreEqual(TextAnchor.MiddleRight, view.RightTitle.resolvedStyle.unityTextAlign, "...the right one towards its chevron");
+            var leftChevron = view.Left.Children().OfType<TsIcon>().First(i => i.name != "check").worldBound;
+            var rightChevron = view.Right.Children().OfType<TsIcon>().First(i => i.name != "check").worldBound;
+            Assert.Less(leftChevron.xMax, view.LeftTitle.worldBound.xMin + 0.5f, "the left title reads from its chevron");
+            Assert.Less(view.RightTitle.worldBound.xMax, rightChevron.xMin + 0.5f, "...the right one towards its chevron");
+            Assert.LessOrEqual(view.Left.worldBound.xMax, view.Right.worldBound.xMin + 0.5f, "two halves side by side, never over each other");
             yield return Render("Card_wall_locator_neighbours_long");
             SelectionEventBus.ResetState();
         }

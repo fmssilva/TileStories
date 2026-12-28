@@ -19,7 +19,6 @@ namespace TileStories.Card
         public const string HaloClass = "card-hero__halo";
         public const string BareClass = "card-hero__title";
         public const float HaloReach = 0.375f;
-        private const string ColourToken = "--ts-scrim-hero";
         private static readonly CustomStyleProperty<FontAsset> DisplayFace = new("--ts-font-display");
         private static readonly CustomStyleProperty<FontAsset> DisplayHalo = new("--ts-font-display-halo");
         private static readonly CustomStyleProperty<FontAsset> BodyHalo = new("--ts-font-body-halo");
@@ -71,7 +70,7 @@ namespace TileStories.Card
             Rise(rise);
             LayHalo(halo);
             var box = Layer.contentRect;
-            if (_inks.Count == 0 || !(box.width > 0f) || !ThemeController.TryResolverFor(Layer, out var theme) || !theme.TryColour(ColourToken, out Color colour))
+            if (_inks.Count == 0 || !(box.width > 0f) || !ThemeController.TryResolverFor(Layer, out var theme) || !theme.TryColour(KitTheme.HeroScrim, out Color colour))
             {
                 Painter.Options = null;
                 return;

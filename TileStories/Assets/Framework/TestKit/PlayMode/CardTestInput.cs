@@ -105,6 +105,12 @@ namespace TileStories.Tests
             }
         }
 
+        public static Color FaceGround(VisualElement element)
+        {
+            var volume = element.hierarchy.Children().OfType<TsVolume>().FirstOrDefault();
+            return volume != null && volume.FaceColour.a > 0f ? volume.Composite : EffectiveBackground(element);
+        }
+
         public static Color EffectiveBackground(VisualElement element)
         {
             var chain = new System.Collections.Generic.List<Color>();
@@ -143,6 +149,9 @@ namespace TileStories.Tests
             var bg = element.resolvedStyle.backgroundImage;
             return bg.sprite != null ? bg.sprite.name : bg.texture != null ? bg.texture.name : null;
         }
+
+        public static string RingPicture(TsRingMark ring) =>
+            "Ring" + string.Concat(System.Array.ConvertAll(ring.Line.Split('_'), w => char.ToUpperInvariant(w[0]) + w.Substring(1)));
 
         public static string TokenFiles() =>
             System.IO.File.ReadAllText(FrameworkPaths.CardTokensUss) + "\n" +

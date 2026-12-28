@@ -10,7 +10,7 @@ namespace TileStories.Services
         public const string Block = "ts-status-dot";
         public const string BeatClass = Block + "--beat";
         public const string BeatToken = "--ts-duration-pulse";
-        public static readonly string[] Kinds = { "status", "wall", "family", "notice", "stop", "event", "record", "disc" };
+        public static readonly string[] Kinds = { "status", "wall", "family", "notice", "stop", "event", "record", "disc", "sample" };
         public static readonly string[] Statuses = { "ok", "look", "limited", "gone", "error", "off", "chosen" };
         public static readonly string[] Sizes = { "m", "s" };
         public static readonly string[] Families = { "stories", "media", "play", "guides", "visit", "community" };
@@ -109,6 +109,11 @@ namespace TileStories.Services
         [UxmlAttribute] public bool On { get => ClassListContains(Block + "--on"); set { EnableInClassList(Block + "--on", value); Wear(); } }
 
         [UxmlAttribute] public bool Moment { get => ClassListContains(Block + "--moment"); set => EnableInClassList(Block + "--moment", value); }
+
+        [UxmlAttribute] public bool Marked { get => ClassListContains(Block + "--marked"); set => EnableInClassList(Block + "--marked", value); }
+
+        public UnityEngine.Color? Sample { get => _sample; set { _sample = value; TsSurface.RoleFace(this, value); } }
+        private UnityEngine.Color? _sample;
 
         [UxmlAttribute] public bool Corner { get => ClassListContains(Block + "--corner"); set => EnableInClassList(Block + "--corner", value); }
 

@@ -1,3 +1,6 @@
+// The status block: the condition drawn the way its marker draws it.
+// ring: a TsRingMark (the marker's line, the wall's colour, else a --ts-status tone) beside the heading and the condition's name;
+// scale: every known Outline Types row as a small ring over its name in a TsGrid, with TsProgress segments up to this POI's row.
 using System.Collections.Generic;
 using UnityEngine.UIElements;
 using TileStories.Data;
@@ -5,34 +8,29 @@ using TileStories.Services;
 
 namespace TileStories.Card
 {
-    // The status block (_3.1 Tier 1, step 5b): the POI's condition drawn the way its MARKER draws it -- the same ring
-    // picture (the line style of its Outline Types row, from the marker's own Rings) in the same colour, both resolved
-    // by CardStatusRule through the markers' rule; the card's --ts-status tokens only when the wall draws no ring.
-    // ring: one ring beside the heading and the condition's name; scale: the name, then every known Outline Types row
-    // in order of damage as a small ring, this POI's row marked. An unknown condition shows the "?" ring and no current
-    // step. A POI without a status never gets here (BuiltInBlocks.Status.ShowsFor). The label field overrides the name.
     public sealed class StatusBlockView : IBlockView
     {
         public sealed class Step
         {
             public VisualElement Box;
-            public VisualElement Ring;
+            public TsRingMark Ring;
             public Label Name;
             public string Key;
+            public bool Current;
         }
 
         public VisualElement Root { get; }
-        public VisualElement Ring { get; }
+        public TsRingMark Ring { get; }
         public Label UnknownMark { get; }
         public Label Heading { get; }
         public Label Level { get; }
         public VisualElement ScaleRow { get; }
-        public IReadOnlyList<Step> Steps => _steps.Shown;
-        // What the card resolved (for the tests and the scale)
+        public TsProgress ScaleBar { get; }
+        public IReadOnlyList<Step> Steps => _steps;
         public CardStatusRule.Status Status { get; private set; }
 
-        private static readonly string[] LineStyles = { "solid", "dash_long", "dash_medium", "dash_short", "dotted" };
-        private readonly ElementPool<Step> _steps = new(_ => NewStep(), step => step.Box.RemoveFromHierarchy());
+        private readonly List<Step> _steps = new();
+        private readonly TsGrid _scaleGrid = new(1);
         private string _variantClass;
 
         public StatusBlockView()
@@ -40,26 +38,19 @@ namespace TileStories.Card
             Root = new VisualElement { name = "card-status" };
             Root.AddToClassList("card-block");
             Root.AddToClassList("card-status");
-            var main = new VisualElement();
-            main.AddToClassList("card-status__main");
-            Ring = new VisualElement { name = "card-status-ring" };
-            Ring.AddToClassList("card-status__ring");
-            UnknownMark = new Label();
-            UnknownMark.AddToClassList("card-status__unknown-mark");
+            Ring = new TsRingMark(RingMarkRule.Solid) { name = "card-status-ring" };
+            UnknownMark = new TsText("", "heading");
             Ring.Add(UnknownMark);
-            var words = new VisualElement();
-            words.AddToClassList("card-status__words");
-            Heading = new Label();
-            Heading.AddToClassList("card-status__heading");
-            Level = new Label();
-            Level.AddToClassList("card-status__level");
-            words.Add(Heading);
-            words.Add(Level);
-            main.Add(Ring);
-            main.Add(words);
+            var main = new TsBeside(Ring, true);
+            Heading = new TsText("", "caption") { Quiet = true };
+            Level = new TsText("", "heading");
+            main.Add(Heading);
+            main.Add(Level);
             Root.Add(main);
-            ScaleRow = new VisualElement();
-            ScaleRow.AddToClassList("card-status__scale");
+            ScaleBar = new TsProgress(0, 1);
+            ScaleRow = new VisualElement { name = "card-status-scale" };
+            ScaleRow.Add(_scaleGrid);
+            ScaleRow.Add(ScaleBar);
             Root.Add(ScaleRow);
         }
 
@@ -83,38 +74,40 @@ namespace TileStories.Card
             Ring.style.display = scale ? DisplayStyle.None : DisplayStyle.Flex;
             ScaleRow.style.display = scale ? DisplayStyle.Flex : DisplayStyle.None;
             if (!scale) return;
-            foreach (var (key, stepStatus) in CardStatusRule.Scale(context.Poi, context.MarkerLook, context.Taxonomy))
+            var rows = CardStatusRule.Scale(context.Poi, context.MarkerLook, context.Taxonomy);
+            _scaleGrid.Columns = rows.Count;
+            int at = 0;
+            foreach (var (key, stepStatus) in rows)
             {
-                var step = _steps.Take();
-                step.Key = key;
-                step.Name.text = stepStatus.LevelName;
+                var step = new Step { Box = new VisualElement(), Ring = new TsRingMark(RingMarkRule.Solid, "s"), Name = new TsText(stepStatus.LevelName, "caption") { Align = "center" }, Key = key };
+                step.Box.AddToClassList("card-status__step");
+                step.Box.Add(step.Ring);
+                step.Box.Add(step.Name);
                 Paint(step.Ring, stepStatus);
-                bool current = !status.Unknown && key == context.Poi.status_level_key;
-                step.Box.EnableInClassList("card-status__step--current", current);
-                ScaleRow.Add(step.Box);
+                step.Current = !status.Unknown && key == context.Poi.status_level_key;
+                if (step.Current) at = _steps.Count + 1;
+                ((TsText)step.Name).Weight = step.Current ? "bold" : "role";
+                _scaleGrid.Put(step.Box);
+                _steps.Add(step);
             }
+            ScaleBar.Steps(at, rows.Count);
         }
 
         public void Unbind()
         {
-            _steps.ReleaseAll();
+            foreach (var step in _steps) step.Box.RemoveFromHierarchy();
+            _steps.Clear();
             if (_variantClass != null) Root.RemoveFromClassList(_variantClass);
             _variantClass = null;
         }
 
-        // The ring picture of the line style, tinted with the wall's colour -- or with the card's status token. Shared with
-        // compare_points, whose two rings must look exactly like this block's (and so like the markers')
-        internal static void Paint(VisualElement ring, CardStatusRule.Status status)
+        internal static void Paint(TsRingMark ring, CardStatusRule.Status status)
         {
-            foreach (string style in LineStyles) ring.EnableInClassList("card-status__ring--" + style, style == status.LineStyle);
-            for (int i = 0; i <= CardStatusRule.UnknownTokenStep; i++)
-                ring.EnableInClassList("card-status__ring--tone-" + i, !status.FromWall && i == status.TokenStep);
-            // - a wall colour is data from config.json, not a literal: it is written inline so it beats the token classes
-            if (status.FromWall) ring.style.unityBackgroundImageTintColor = status.Color;
-            else ring.style.unityBackgroundImageTintColor = StyleKeyword.Null;
+            ring.Line = status.LineStyle;
+            ring.Tone = status.FromWall ? "" : status.TokenStep.ToString();
+            ring.Colour = status.FromWall ? status.Color : null;
         }
 
-        // The condition's name: its Outline Types row, else "Not assessed" / "20% damaged" from the card's strings
         internal static string NameOf(CardStatusRule.Status status, CardStrings strings)
         {
             if (status.LevelName.Length > 0) return status.LevelName;
@@ -122,19 +115,6 @@ namespace TileStories.Card
             return status.Unknown
                 ? strings.Get(CardStrings.Keys.StatusUnknown)
                 : string.Format(strings.Get(CardStrings.Keys.StatusPercent), UnityEngine.Mathf.RoundToInt(status.Pct));
-        }
-
-        // One step of the scale: a small ring above its condition's name
-        private static Step NewStep()
-        {
-            var step = new Step { Box = new VisualElement(), Ring = new VisualElement(), Name = new Label() };
-            step.Box.AddToClassList("card-status__step");
-            step.Ring.AddToClassList("card-status__ring");
-            step.Ring.AddToClassList("card-status__ring--small");
-            step.Name.AddToClassList("card-status__step-name");
-            step.Box.Add(step.Ring);
-            step.Box.Add(step.Name);
-            return step;
         }
     }
 }

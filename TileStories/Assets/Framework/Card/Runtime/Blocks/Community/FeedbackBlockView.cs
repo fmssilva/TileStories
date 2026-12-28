@@ -1,6 +1,6 @@
 // The feedback block (_3.1 Tier 3): one question, answered once.
-// Thumbs (up and down, each with its words) or stars (one to five, filled up to the vote); the question is the block's, else the card's
-// words; the vote is remembered (CardLocalState) and reported (CardEvent); icons by function (Rating, ThumbUp, ThumbDown).
+// Thumbs (two tonal TsButtons with words) or stars (five plain TsIconButtons, filled up to the vote) in a TsButtonStack; the question
+// is the block's, else the card's words; the vote is remembered (CardLocalState) and reported (CardEvent).
 using System.Collections.Generic;
 using UnityEngine.UIElements;
 using TileStories.Data;
@@ -12,7 +12,8 @@ namespace TileStories.Card
     {
         public sealed class Vote
         {
-            public TsButton Button;
+            public VisualElement Button;
+            public TsButton Thumb;
             public TsIcon Glyph;
             public Label Text;
             public int Value;
@@ -22,11 +23,12 @@ namespace TileStories.Card
         public Label Question { get; }
         public VisualElement Row { get; }
         public Label Thanks { get; }
-        public IReadOnlyList<Vote> Votes => _votes.Shown;
+        public IReadOnlyList<Vote> Votes => _shown;
 
         public int Voted { get; private set; } = -1;
 
-        private readonly ElementPool<Vote> _votes;
+        private readonly ElementPool<Vote> _thumbs, _stars;
+        private readonly List<Vote> _shown = new();
         private CardStrings _strings;
         private CardLocalState _state;
         private ICardEvents _events;
@@ -41,13 +43,11 @@ namespace TileStories.Card
             Root = new VisualElement { name = "card-feedback" };
             Root.AddToClassList("card-block");
             Root.AddToClassList("card-feedback");
-            _votes = new ElementPool<Vote>(_ => NewVote(), vote => vote.Button.RemoveFromHierarchy());
-            Question = new Label();
-            Question.AddToClassList("card-feedback__question");
-            Row = new VisualElement();
-            Row.AddToClassList("card-feedback__row");
-            Thanks = new Label();
-            Thanks.AddToClassList("card-feedback__thanks");
+            _thumbs = new ElementPool<Vote>(_ => NewThumb(), vote => vote.Button.RemoveFromHierarchy());
+            _stars = new ElementPool<Vote>(_ => NewStar(), vote => vote.Button.RemoveFromHierarchy());
+            Question = new TsText("", "heading");
+            Row = new TsButtonStack();
+            Thanks = new TsText("", "body") { Quiet = true };
             Root.Add(Question);
             Root.Add(Row);
             Root.Add(Thanks);
@@ -85,7 +85,9 @@ namespace TileStories.Card
 
         public void Unbind()
         {
-            _votes.ReleaseAll();
+            _thumbs.ReleaseAll();
+            _stars.ReleaseAll();
+            _shown.Clear();
             Voted = -1;
             _state = null;
             _events = null;
@@ -107,10 +109,10 @@ namespace TileStories.Card
             bool voted = Voted >= 0;
             Root.EnableInClassList("card-feedback--voted", voted);
             bool stars = _variant == BuiltInBlocks.FeedbackStars;
-            foreach (var vote in _votes.Shown)
+            foreach (var vote in _shown)
             {
                 bool on = voted && (stars ? vote.Value <= Voted : vote.Value == Voted);
-                vote.Button.Strong = on && !stars;
+                if (vote.Thumb != null) vote.Thumb.Strong = on;
                 vote.Glyph.Filled = on;
             }
             Thanks.style.display = voted ? DisplayStyle.Flex : DisplayStyle.None;
@@ -118,31 +120,35 @@ namespace TileStories.Card
 
         private void Add(int value, string shape)
         {
-            var vote = _votes.Take();
-            vote.Value = value;
-            vote.Glyph.Key = shape;
             bool stars = shape == TsIcons.Rating;
-            vote.Button.Kind = stars ? "text" : "tonal";
-            vote.Button.Icon = stars ? "" : value == FeedbackRule.ThumbUp ? TsIcons.ThumbUp : TsIcons.ThumbDown;
-            vote.Glyph.style.display = stars ? DisplayStyle.Flex : DisplayStyle.None;
-            vote.Text.text = stars ? "" : _strings?.Get(value == FeedbackRule.ThumbUp ? CardStrings.Keys.FeedbackThumbUp : CardStrings.Keys.FeedbackThumbDown) ?? "";
-            vote.Text.style.display = stars ? DisplayStyle.None : DisplayStyle.Flex;
-            string named = stars
+            var vote = stars ? _stars.Take() : _thumbs.Take();
+            vote.Value = value;
+            if (vote.Thumb != null)
+            {
+                vote.Thumb.Icon = shape;
+                vote.Text.text = _strings?.Get(value == FeedbackRule.ThumbUp ? CardStrings.Keys.FeedbackThumbUp : CardStrings.Keys.FeedbackThumbDown) ?? "";
+            }
+            vote.Glyph = vote.Button.Q<TsIcon>();
+            vote.Button.tooltip = stars
                 ? string.Format(System.Globalization.CultureInfo.InvariantCulture, _strings?.Get(CardStrings.Keys.FeedbackStar) ?? "", value, FeedbackRule.StarCount)
                 : vote.Text.text;
-            vote.Button.tooltip = named;
             Row.Add(vote.Button);
+            _shown.Add(vote);
         }
 
-        private Vote NewVote()
+        private Vote NewThumb()
         {
             var button = new TsButton("", "tonal", "m");
-            var vote = new Vote { Button = button, Glyph = CardIconKeys.Glyph(TsIcons.Rating), Text = button.Q<Label>(className: TsButton.Block + "__words") };
-            button.AddToClassList("card-feedback__vote");
-            button.AddToClassList("card-tap");
-            vote.Glyph.AddToClassList("card-feedback__glyph");
-            button.Insert(0, vote.Glyph);
+            var vote = new Vote { Button = button, Thumb = button, Text = button.Q<Label>(className: TsButton.Block + "__words") };
             button.clicked += () => Cast(vote.Value);
+            return vote;
+        }
+
+        private Vote NewStar()
+        {
+            Vote vote = null;
+            var button = new TsIconButton(TsIcons.Rating, "plain", "m", () => Cast(vote.Value));
+            vote = new Vote { Button = button, Text = new TsText("", "caption") };
             return vote;
         }
     }

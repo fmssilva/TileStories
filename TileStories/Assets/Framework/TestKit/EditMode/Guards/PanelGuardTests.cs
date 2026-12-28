@@ -32,7 +32,6 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/AppShell/Runtime/Main/ArPopHost.cs"] = (1, "A2"),
             ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Camera.uss"] = (2, "A1"),
             ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Choose.uss"] = (2, "A1"),
-            ["Assets/Framework/Card/Runtime/Blocks/About/About.uss"] = (2, "A9"),
             ["Assets/Framework/Card/Runtime/Blocks/Media/Media.uss"] = (2, "A10"),
             ["Assets/Framework/Card/Runtime/Blocks/Play/Play.uss"] = (2, "A11"),
             ["Assets/Framework/Card/Runtime/Blocks/Stories/Stories.uss"] = (2, "A11"),
@@ -43,7 +42,7 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss"] = (4, "A7"),
             ["Assets/Framework/Card/Runtime/Sheet/Screen/CardParts.uss"] = (1, "A8"),
             ["Assets/Framework/Card/Runtime/Sheet/Screen/OpenSectionView.cs"] = (1, "A7"),
-            ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss"] = (6, "A7"),
+            ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss"] = (4, "A7"),
             ["Assets/Framework/Wall/Runtime/Panel/World/WallPanel.uss"] = (1, "A12"),
         };
 

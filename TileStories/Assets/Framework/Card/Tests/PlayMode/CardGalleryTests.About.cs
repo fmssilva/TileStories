@@ -16,12 +16,12 @@ using UnityEditor.SceneManagement;
 
 namespace TileStories.Tests
 {
-    // Phase A promises of the about family (_3.1 section 3): rich_text, quick_facts, fun_fact, status, process_steps, swatches, actions,
+    // Phase A promises of the about family (_3.1 section 3).
+    // rich_text, quick_facts, fun_fact, status, process_steps, swatches, actions,
     // pull_quote, and the header's picture looks. The fixture, its SetUp and the shared helpers are in CardGalleryTests.cs.
     [Category("Card")]
     public partial class CardGalleryTests
     {
-        // ---------------- rich_text ----------------
 
         [UnityTest]
         public IEnumerator RichText_EachLookShapesTheParagraphs()
@@ -56,7 +56,6 @@ namespace TileStories.Tests
             Assert.AreEqual(1, rich.Body.Paragraphs.Count);
         }
 
-        // ---------------- quick_facts ----------------
 
         [UnityTest]
         public IEnumerator QuickFacts_EachLookLaysTheFactsOutAsItPromises()
@@ -64,7 +63,6 @@ namespace TileStories.Tests
             QuickFactsBlockView facts = null;
             Rect card;
 
-            // - rows (DC-306, the default): one fact a line, the label at the start, the value at the end, a hairline between rows
             yield return ShowBlock("quick_facts_rows_long", v => facts = (QuickFactsBlockView)v);
             Assert.AreEqual(BuiltInBlocks.QuickFactsRows, BuiltInBlocks.QuickFacts.DefaultVariant, "rows is the default look");
             for (int i = 1; i < facts.Facts.Count; i++)
@@ -72,17 +70,18 @@ namespace TileStories.Tests
             var row = facts.Facts[0];
             Assert.AreEqual(facts.Root.worldBound.xMin, row.Label.worldBound.xMin, 1f, "the label at the start");
             Assert.AreEqual(facts.Root.worldBound.xMax, row.Value.worldBound.xMax, 1f, "the value at the end");
-            Assert.AreEqual(0f, row.Cell.resolvedStyle.borderTopWidth, "no line above the first");
-            Assert.Greater(facts.Facts[1].Cell.resolvedStyle.borderTopWidth, 0f, "a hairline between rows");
+            Assert.Greater(row.Cell.resolvedStyle.borderBottomWidth, 0f, "a hairline between rows");
+            Assert.AreEqual(0f, facts.Facts[facts.Facts.Count - 1].Cell.resolvedStyle.borderBottomWidth, "no line under the last");
             Assert.Less(row.Label.resolvedStyle.fontSize, row.Value.resolvedStyle.fontSize, "a small label, a larger value");
             Assert.IsNull(facts.Life.parent, "no wall time in the gallery: no life line");
 
             yield return ShowBlock("quick_facts_chips_long", v => facts = (QuickFactsBlockView)v);
             card = _harness.Sheet.Root.worldBound;
             Assert.AreEqual(6, facts.Facts.Count);
-            Assert.Greater(facts.Facts.Select(f => Mathf.Round(f.Cell.worldBound.yMin)).Distinct().Count(), 1, "chips wrap onto more lines");
-            foreach (var f in facts.Facts) Assert.LessOrEqual(f.Cell.worldBound.xMax, card.xMax + 0.5f, "every chip inside the card");
-            Assert.Less(facts.Facts[0].Label.worldBound.xMax, facts.Facts[0].Value.worldBound.xMin + 0.5f, "a chip reads label then value");
+            Assert.AreEqual(6, facts.Facts.Select(f => Mathf.Round(f.Cell.worldBound.yMin)).Distinct().Count(), "a fact row each");
+            foreach (var f in facts.Facts) Assert.LessOrEqual(f.Value.worldBound.xMax, card.xMax + 0.5f, "every value inside the card");
+            Assert.AreEqual(0f, facts.Facts[0].Cell.resolvedStyle.borderBottomWidth, "bare rows: no hairline");
+            Assert.Less(facts.Facts[0].Label.resolvedStyle.fontSize, facts.Facts[0].Value.resolvedStyle.fontSize, "a small label, a larger value");
 
             yield return ShowBlock("quick_facts_grid_hairline_long", v => facts = (QuickFactsBlockView)v);
             var a = facts.Facts[0].Cell.worldBound;
@@ -98,8 +97,8 @@ namespace TileStories.Tests
             Assert.LessOrEqual(big.Value.worldBound.yMax, big.Label.worldBound.yMin + 0.5f, "the value sits over its label");
 
             yield return ShowBlock("quick_facts_big_numbers_long", v => facts = (QuickFactsBlockView)v);
-            var tall = facts.Facts[2].Cell.worldBound;  // "Unknown master masons..." wraps over several lines
-            var towers = facts.Facts[3];                 // "11", beside it
+            var tall = facts.Facts[2].Cell.worldBound;
+            var towers = facts.Facts[3];
             Assert.AreEqual(tall.yMin, towers.Cell.worldBound.yMin, 0.5f, "precondition: same row");
             Assert.Greater(tall.height, towers.Value.worldBound.height * 2f, "precondition: the neighbour is much taller");
             Assert.Less(towers.Value.worldBound.yMin - towers.Cell.worldBound.yMin, towers.Value.worldBound.height,
@@ -111,7 +110,6 @@ namespace TileStories.Tests
             Assert.IsFalse(CardTestInput.IsShown(facts.Facts[1].Value, facts.Root), "no value: only the label");
         }
 
-        // ---------------- fun_fact ----------------
 
         [UnityTest]
         public IEnumerator FunFact_Flip_ATapTurnsToTheBack_ATapOnTheTextKeepsIt_ATapOnTheHeadingTurnsItBack()
@@ -122,7 +120,6 @@ namespace TileStories.Tests
             Assert.AreEqual("Did you know?", fact.Heading.Words, "the heading comes from the card strings table");
             Assert.AreEqual("Tap to reveal", fact.HintWords.text);
             Assert.IsFalse(fact.Revealed);
-            // - DC-308: the front shows the fact and the invitation; the back waits
             Assert.IsTrue(CardTestInput.IsShown(fact.Text.Root, fun.Root), "the front shows the fact");
             StringAssert.Contains("locked every night", fact.Text.Paragraphs[0].text);
             Assert.IsTrue(CardTestInput.IsShown(fact.Hint, fun.Root), "Tap to reveal under it");
@@ -180,9 +177,8 @@ namespace TileStories.Tests
             Assert.AreEqual(2, fun.Facts[1].Text.Paragraphs.Count, "a fact can hold paragraphs");
         }
 
-        // ---------------- status ----------------
 
-        private static string RingPicture(VisualElement ring) => CardTestInput.BackgroundPictureName(ring);
+        private static string RingPicture(TsRingMark ring) => CardTestInput.RingPicture(ring);
 
         private static readonly System.Collections.Generic.Dictionary<string, (string Picture, string Level, bool Unknown)> RingCases = new()
         {
@@ -201,11 +197,11 @@ namespace TileStories.Tests
             yield return ShowBlock(name, v => status = (StatusBlockView)v);
             Assert.IsTrue(status.Status.FromWall, "the fabricated wall has Outline Types: the wall's colour");
             Assert.AreEqual(picture, RingPicture(status.Ring), "the marker's own ring picture for the row's line style");
-            Assert.AreEqual(status.Status.Color, status.Ring.resolvedStyle.unityBackgroundImageTintColor, "tinted with the colour the markers' rule gives");
+            Assert.AreEqual(status.Status.Color, status.Ring.Drawn, "tinted with the colour the markers' rule gives");
             var entry = CardGalleryDefinitions.All[IndexOf(name)];
             var poi = CardGalleryDefinitions.Poi(entry);
             var expected = MarkerVisualResolver.Resolve(poi, MarkerVisualSettings.Resolve(CardGalleryDefinitions.Taxonomy(), null));
-            Assert.AreEqual(expected.RingLevel.RingColor, status.Ring.resolvedStyle.unityBackgroundImageTintColor, "the very ring colour a marker of this POI gets");
+            Assert.AreEqual(expected.RingLevel.RingColor, status.Ring.Drawn, "the very ring colour a marker of this POI gets");
             Assert.AreEqual("Condition", status.Heading.text);
             Assert.AreEqual(level, status.Level.text, "the Outline Types row's name");
             Assert.AreEqual(unknown, CardTestInput.IsShown(status.UnknownMark, status.Root), "the question mark only for an unknown condition");
@@ -219,11 +215,10 @@ namespace TileStories.Tests
             StatusBlockView status = null;
             yield return ShowBlock("status_ring_tokens", v => status = (StatusBlockView)v);
             Assert.IsFalse(status.Status.FromWall, "no row: nothing to borrow from the markers");
-            Assert.IsTrue(status.Ring.ClassListContains("card-status__ring--tone-2"), "60% -> --ts-status-2");
-            // - --ts-status-2 as the theme holds it in the mode the ring is shown in (read from its source, never typed: _3.3 P4.4b)
+            Assert.AreEqual("2", status.Ring.Tone, "60% -> --ts-status-2");
             Color expected = default;
             Assert.IsTrue(ThemeController.TryResolverFor(status.Ring, out var theme) && theme.TryColour("--ts-status-2", out expected), "the ring sits under the theme");
-            var tint = status.Ring.resolvedStyle.unityBackgroundImageTintColor;
+            var tint = status.Ring.Drawn;
             Assert.AreEqual(expected.r, tint.r, 0.01f);
             Assert.AreEqual(expected.g, tint.g, 0.01f);
             Assert.AreEqual(expected.b, tint.b, 0.01f);
@@ -247,18 +242,17 @@ namespace TileStories.Tests
             yield return ShowBlock("status_scale_partial", v => status = (StatusBlockView)v);
             Assert.IsFalse(CardTestInput.IsShown(status.Ring, status.Root), "scale: no big ring");
             CollectionAssert.AreEqual(new[] { "Intact", "Partial Damage", "Heavy Damage", "Destroyed" }, status.Steps.Select(s => s.Name.text), "by damage, Unknown left out");
-            CollectionAssert.AreEqual(new[] { false, true, false, false }, status.Steps.Select(s => s.Box.ClassListContains("card-status__step--current")), "this point's row marked");
-            Assert.AreEqual(status.Status.Color, status.Steps[1].Ring.resolvedStyle.unityBackgroundImageTintColor, "the current step wears the POI's own colour");
+            CollectionAssert.AreEqual(new[] { false, true, false, false }, status.Steps.Select(s => s.Current), "this point's row marked");
+            Assert.AreEqual(status.Status.Color, status.Steps[1].Ring.Drawn, "the current step wears the POI's own colour");
             Assert.AreEqual(new[] { "RingSolid", "RingDashLong", "RingDashShort", "RingDotted" }, status.Steps.Select(s => RingPicture(s.Ring)).ToArray(), "each row's own line");
             for (int i = 1; i < status.Steps.Count; i++)
                 Assert.Greater(status.Steps[i].Box.worldBound.xMin, status.Steps[i - 1].Box.worldBound.xMin, "left to right");
 
             yield return ShowBlock("status_scale_unknown", v => status = (StatusBlockView)v);
-            Assert.IsFalse(status.Steps.Any(s => s.Box.ClassListContains("card-status__step--current")), "an unknown condition marks no step");
+            Assert.IsFalse(status.Steps.Any(s => s.Current), "an unknown condition marks no step");
             Assert.AreEqual("Unknown", status.Level.text);
         }
 
-        // ---------------- process_steps ----------------
 
         [UnityTest]
         public IEnumerator ProcessSteps_AreNumberedInOrder_JoinedByALine_AndAnUntitledRowLeavesNoGap()
@@ -266,19 +260,19 @@ namespace TileStories.Tests
             ProcessStepsBlockView steps = null;
             yield return ShowBlock("process_steps_numbered_long", v => steps = (ProcessStepsBlockView)v);
             Assert.AreEqual(5, steps.Steps.Count);
-            CollectionAssert.AreEqual(new[] { "1", "2", "3", "4", "5" }, steps.Steps.Select(s => s.Number.text), "the card numbers the steps");
+            CollectionAssert.AreEqual(new[] { "1", "2", "3", "4", "5" }, steps.Steps.Select(s => s.Number.Words), "the card numbers the steps");
             for (int i = 1; i < steps.Steps.Count; i++)
                 Assert.Greater(steps.Steps[i].Row.worldBound.yMin, steps.Steps[i - 1].Row.worldBound.yMin, "top to bottom, first step first");
             var first = steps.Steps[0];
             Assert.Less(first.Number.worldBound.xMax, first.Title.worldBound.xMin, "the number sits left of its title");
             Assert.AreEqual(first.Number.worldBound.width, first.Number.worldBound.height, OnePixel(first.Number) + 0.01f, "a round number badge");
-            Assert.GreaterOrEqual(CardTestInput.Contrast(first.Number.resolvedStyle.color, CardTestInput.EffectiveBackground(first.Number)), UIAccessibility.MinRatioNormalText, "the number reads on its circle");
+            Assert.GreaterOrEqual(CardTestInput.Contrast(first.Number.Text.resolvedStyle.color, CardTestInput.EffectiveBackground(first.Number.Text)), UIAccessibility.MinRatioNormalText, "the number reads on its circle");
             for (int i = 0; i < steps.Steps.Count; i++)
             {
-                var rail = steps.Steps[i].Rail;
+                var row = steps.Steps[i].Row;
                 bool last = i == steps.Steps.Count - 1;
-                Assert.AreEqual(last ? Visibility.Hidden : Visibility.Visible, rail.resolvedStyle.visibility, "a line down to the next step, none under the last");
-                if (!last) Assert.Greater(rail.worldBound.height, 0f, "the line has length");
+                Assert.AreEqual(!last, row.Rail, "a line down to the next step, none under the last");
+                if (!last) Assert.Greater(row.Q(className: TsBeside.RailClass).worldBound.height, 0f, "the line has length");
             }
             Assert.AreEqual(2, first.Text.Paragraphs.Count, "a step text keeps its paragraphs");
             StringAssert.Contains("<link=\"biscuit\">", steps.Steps[2].Text.Paragraphs[0].text, "a step text links glossary words");
@@ -289,11 +283,10 @@ namespace TileStories.Tests
 
             yield return ShowBlock("process_steps_numbered_partial", v => steps = (ProcessStepsBlockView)v);
             CollectionAssert.AreEqual(new[] { "Shape the clay", "Fire it" }, steps.Steps.Select(s => s.Title.text), "the row with no title is not shown");
-            CollectionAssert.AreEqual(new[] { "1", "2" }, steps.Steps.Select(s => s.Number.text), "...and the count does not skip a number");
+            CollectionAssert.AreEqual(new[] { "1", "2" }, steps.Steps.Select(s => s.Number.Words), "...and the count does not skip a number");
             Assert.IsFalse(CardTestInput.IsShown(steps.Steps[1].Text.Root, steps.Root), "no text written: none shown");
         }
 
-        // ---------------- swatches ----------------
 
         [UnityTest]
         public IEnumerator Swatches_EachSampleIsExactlyTheConfigsColour_TwoPerRow_AndARowWithNoNameOrNoRealColourIsLeftOut()
@@ -330,13 +323,11 @@ namespace TileStories.Tests
             yield return ShowBlock("swatches_grid_partial", v => swatches = (SwatchesBlockView)v);
             CollectionAssert.AreEqual(new[] { "Grey", "Umber" }, swatches.Swatches.Select(s => s.Name.text), "no name, '#12' and 'blue' are left out");
             Assert.AreEqual("#AABBCC", swatches.Swatches[0].Code.text, "#abc is shown in the one written form");
-            // - a colour close to the card's own still reads as a sample: its hairline border is the card's line token
             var umber = swatches.Swatches[1].Sample;
             Assert.Greater(umber.resolvedStyle.borderTopWidth, 0f, "a border around every sample");
             Assert.AreNotEqual(umber.resolvedStyle.backgroundColor, umber.resolvedStyle.borderTopColor, "...in another colour than the sample");
         }
 
-        // ---------------- actions ----------------
 
         [UnityTest]
         public IEnumerator Actions_ARealTapOnShowOnTheWall_LowersTheCardToPeek()
@@ -366,7 +357,7 @@ namespace TileStories.Tests
             Assert.AreEqual(3, actions.Actions.Count);
             var a = actions.Actions[0];
             Assert.LessOrEqual(a.Icon.worldBound.yMax, a.Label.worldBound.yMin + 0.5f, "circles: the icon over its words");
-            Assert.GreaterOrEqual(a.Icon.worldBound.width, 44f, "the round icon is itself finger-sized");
+            Assert.GreaterOrEqual(a.Button.Q(className: TsIconButton.Block + "__disc").worldBound.width, 44f, "the round disc is itself finger-sized");
             foreach (var other in actions.Actions)
                 Assert.AreEqual(a.Icon.worldBound.yMin, other.Icon.worldBound.yMin, 0.5f, "every circle's icon on one top line, whatever its label's length");
 
@@ -380,7 +371,6 @@ namespace TileStories.Tests
             Assert.AreEqual("See it on the wall", actions.Actions[0].Label.text);
             var sheet = _harness.Sheet;
             Assert.AreEqual(sheet.Stack.Footer, sheet.Stack.SlotOf(actions).parent, "sticky: pinned in the card's footer, outside the scroll");
-            // - _3.3 P4.4a: the hero (here the plate) shows the same call to action while it is in view; the footer waits for it
             var heroAction = ((ActionsBlockView)sheet.Stack.HeroActionViews[0]).Actions.Single();
             Assert.AreEqual("See it on the wall", heroAction.Label.text, "the hero's action is the sticky one");
             Assert.IsTrue(sheet.Root.worldBound.Contains(heroAction.Button.worldBound.center), "...in the card");
@@ -395,7 +385,6 @@ namespace TileStories.Tests
             yield return Render("Card_actions_sticky_cta_half");
         }
 
-        // ---------------- pull_quote ----------------
 
         [UnityTest]
         public IEnumerator PullQuote_EachLookSetsTheQuoteApart_AndAnEmptyAttributionTakesNoSpace()
@@ -404,15 +393,16 @@ namespace TileStories.Tests
             yield return ShowBlock("pull_quote_serif_long", v => serif = (PullQuoteBlockView)v);
             var serifText = serif.Quote.Paragraphs[0];
             Assert.AreEqual(FontStyle.Italic, serifText.resolvedStyle.unityFontStyleAndWeight, "a quote is italic");
-            Assert.Greater(serif.Root.resolvedStyle.borderLeftWidth, 0f, "serif: an accent bar");
+            var bar = serif.Root.Q<TsDivider>();
+            Assert.IsTrue(bar != null && CardTestInput.IsShown(bar, serif.Root) && bar.worldBound.width > 0f && bar.worldBound.height > 0f, "serif: an accent bar");
             Assert.GreaterOrEqual(serif.Source.worldBound.yMin, serif.Author.worldBound.yMax - 0.5f, "serif: the source under the author");
             float serifSize = serifText.resolvedStyle.fontSize;
 
             yield return ShowBlock("pull_quote_minimal_short", v => minimal = (PullQuoteBlockView)v);
             Assert.Less(minimal.Quote.Paragraphs[0].resolvedStyle.fontSize, serifSize, "minimal is body size, serif larger");
-            Assert.AreEqual(0f, minimal.Root.resolvedStyle.borderLeftWidth, "minimal: no bar");
+            Assert.IsNull(minimal.Root.Q<TsDivider>(), "minimal: no bar");
             Assert.AreEqual(minimal.Author.worldBound.yMin, minimal.Source.worldBound.yMin, 0.5f, "minimal: author and source on one line");
-            Assert.Less(minimal.Author.worldBound.xMax, minimal.Source.worldBound.xMin, "...author first");
+            Assert.LessOrEqual(minimal.Author.worldBound.xMax, minimal.Source.worldBound.xMin + 0.5f, "...author first");
 
             yield return ShowBlock("pull_quote_serif_noauthor", v => serif = (PullQuoteBlockView)v);
             Assert.IsFalse(CardTestInput.IsShown(serif.Attribution, serif.Root), "no author, no source: no attribution line");
@@ -425,7 +415,6 @@ namespace TileStories.Tests
             yield return ShowBlock("rich_text_plain_long", v => rich = (RichTextBlockView)v);
             var first = rich.Body.Paragraphs[0];
             StringAssert.StartsWith("<link=\"keep\">", first.text, "the paragraph opens with the linked word");
-            // - the word is the first thing on the first line: a finger on its left half
             var onWord = new Vector2(first.worldBound.xMin + 12f, first.worldBound.yMin + first.resolvedStyle.fontSize * 0.6f);
 
             yield return CardTestInput.Tap(first.panel, onWord);
@@ -444,7 +433,6 @@ namespace TileStories.Tests
             Assert.IsNull(rich.Body.OpenTerm, "the same word again closes it");
             Assert.IsNull(panel.parent);
 
-            // - a tap on plain words of the last paragraph opens nothing
             var last = rich.Body.Paragraphs[3];
             yield return CardTestInput.Tap(last.panel, new Vector2(last.worldBound.xMin + 12f, last.worldBound.yMin + last.resolvedStyle.fontSize * 0.6f));
             Assert.IsNull(rich.Body.OpenTerm, "plain text is not a link");
@@ -453,12 +441,9 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator HeaderImageParallax_ARealScroll_MovesThePictureAtHalfTheFramesSpeed_TheTitleStaysPinned()
         {
-            // A real second block under the header (like a real POI card): a lone header never overflows the Full
-            // stop's viewport, so there is nothing to scroll and the parallax law never engages.
             var wall = CardGalleryDefinitions.Taxonomy();
             var poi = new POIData
             {
-                // - a title of ordinary length (_3.3 P4.4a: a six-line title fills the hero with words and their scrim; this test is the picture's)
                 id = "header_image_parallax_real_scroll", name = PlaceText.Words("The Royal Palace"),
                 category = CardGalleryDefinitions.CategoryKey, hierarchy_level_key = CardGalleryDefinitions.LevelKey,
             };
@@ -478,24 +463,15 @@ namespace TileStories.Tests
             var header = GalleryHeader;
             var stack = _harness.Sheet.Stack;
             Assert.IsTrue(header.HasHero);
-            // - a point inside the hero shows the picture itself (its own colour, not the frame's or the card's)
-            // - in the hero's upper part: its words and their scrim cover its foot (_3.3 P4.4a)
             yield return PixelAt(header.HeroPart, new Vector2(header.HeroPart.worldBound.center.x + 10f, CardTestInput.UnderTheTopShade(header.HeroPart) + 14f) /* _3.3 S4a: under the top shade */, c => AssertColour(PictureColour("wide.png"), c, "the hero shows wide.png"));
             float scrollRange = stack.Scroll.contentContainer.layout.height - stack.Scroll.contentViewport.layout.height;
             Assert.Greater(scrollRange, 8f, "precondition: the real body gives the stack genuine scroll range");
             float frameTop = header.HeroPart.worldBound.yMin, pictureTop = header.Picture.Root.worldBound.yMin, titleTop = header.PeekPart.worldBound.yMin;
 
-            // A real wheel first, to prove the stack itself really scrolls with a real event (the original bug: a lone
-            // header had nothing to scroll, so this never fired at all). Its exact resting offset depends on the
-            // ScrollView's own built-in elastic/kinetic wheel physics (Unity's, not this project's), which settle
-            // over real elapsed time -- proven separately by this precondition, not by the pixel maths below, which
-            // needs a KNOWN small offset instead (see next comment).
             yield return CardTestInput.Wheel(stack.Scroll.contentViewport, 1f, frames: 1);
             yield return CardTestInput.Settle(0.2f);
             Assert.Greater(stack.Scroll.scrollOffset.y, 0f, "precondition: the real wheel scrolled the stack");
 
-            // The real wheel above can land anywhere (Unity's own kinetic deceleration, real elapsed time), so the maths below are checked
-            // at a KNOWN small offset -- the same `scrollOffset` property a drag or a wheel both move
             stack.Scroll.scrollOffset = Vector2.zero;
             yield return null;
             const float knownScroll = 4f;

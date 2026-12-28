@@ -129,6 +129,26 @@ namespace TileStories.Tests
             Assert.IsNull(reading.Layer.parent);
         }
 
+        [UnityTest]
+        public IEnumerator TheStrongBadge_ReadsOnItsAccentFace_AndStandsOffThePage_InEveryLook()
+        {
+            for (int look = 0; look < ComponentGalleryHarness.Looks.Length; look++)
+            {
+                _harness.Show(ComponentGalleryHarness.Page.Marks, look);
+                for (int f = 0; f < 6; f++) yield return null;
+                var badge = Root.Q<TsBadge>("marks-badge-strong");
+                Assert.IsNotNull(badge, Where(look) + ": the strong badge");
+                Assert.IsTrue(ThemeController.TryResolverFor(badge, out var theme), "precondition: the look's theme");
+                Assert.IsTrue(theme.TryColour("--ts-accent", out var accent), "precondition: --ts-accent");
+                Assert.IsTrue(theme.TryColour("--ts-bg", out var ground), "precondition: --ts-bg");
+                var volume = badge.hierarchy.Children().OfType<TsVolume>().FirstOrDefault();
+                Assert.IsNotNull(volume, Where(look) + ": the badge paints its face");
+                Assert.Less(Vector4.Distance(accent, volume.FaceColour), 0.01f, Where(look) + ": its face is the accent");
+                Assert.GreaterOrEqual(UIAccessibility.ContrastRatio(volume.Composite, badge.Text.resolvedStyle.color), UIAccessibility.MinRatioNormalText, Where(look) + ": its words read");
+                Assert.GreaterOrEqual(UIAccessibility.ContrastRatio(accent, ground), 3f, Where(look) + ": its shape stands off the page");
+            }
+        }
+
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_CardMarks_FourLooks_AndTheirOptions()
         {

@@ -1633,6 +1633,13 @@ MonoBehaviour:
       role: 
       state: 0
       note: 'U-CL K9a (AT-186): the back hill''s tilt; was Surfaces.uss'' own'
+    - name: --ts-el-postcard-tilt
+      value:
+        value: -1.5
+        unit: 3
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3: a tilted TsPanel''s turn (the fun_fact postcard), every look'
     - name: --ts-tilt-tile-odd
       value:
         value: -4
@@ -5095,6 +5102,20 @@ MonoBehaviour:
       role: 
       state: 0
       note: 'U-CL-CARD-3: the small ring mark''s side (a status scale step)'
+    - name: --ts-el-swatch
+      value:
+        value: 44
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3: a colour sample''s side (TsStatusDot sample, the swatches block)'
+    - name: --ts-el-step-number
+      value:
+        value: 32
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3: the count badge''s side (a process step''s number)'
     - name: --ts-dot-size
       value:
         value: 8
@@ -22984,6 +23005,7 @@ MonoBehaviour:
     displaySelectors:
     - .card-hero__title
     - .card-facts__value
+    - .ts-row__value
     - .card-fun__paragraph
     - .ts-timeline__date
     - .ts-timeline__label

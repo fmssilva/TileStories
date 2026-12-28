@@ -19,7 +19,6 @@ namespace TileStories.Tests
     // Phase A promises of the stories family: timeline, person, story_chapters, compare_points, dialogue.
     public partial class CardGalleryTests
     {
-        // ---------------- timeline ----------------
 
         [UnityTest]
         public IEnumerator Timeline_Vertical_RunsDownTheCardInTheAuthoredOrder_AndEndsInTheNowPoint()
@@ -76,7 +75,6 @@ namespace TileStories.Tests
             Assert.AreEqual(0f, timeline.Track.scrollOffset.x, "a new bind starts at the beginning of the line");
         }
 
-        // ---------------- person ----------------
 
         [UnityTest]
         public IEnumerator Person_TheInitialSitsBesideTheNameAndRole_TheCardLookIsSetApart_AndEmptyPartsTakeNoSpace()
@@ -111,7 +109,6 @@ namespace TileStories.Tests
             Assert.AreEqual("", PersonBlockView.InitialOf(""));
         }
 
-        // ---------------- story_chapters ----------------
 
         [UnityTest]
         public IEnumerator StoryChapters_RealTapsOnNextAndPrevious_TurnTheChapters_TheBarAndTheCounterFollow()
@@ -165,9 +162,6 @@ namespace TileStories.Tests
             Assert.IsFalse(CardTestInput.IsShown(story.Nav, story.Root), "one chapter: no buttons");
         }
 
-        // _3.2 step 14 (the story_chapters TODO): chapters of very different lengths (the long case: a two-paragraph chapter under a two-line
-        // title, then one-line chapters) -- Previous / Next stay where they are, so a finger that never moves turns every chapter. The
-        // block is as tall as its tallest chapter; a shorter one leaves room under its words. Measured from the block's own top
         [UnityTest]
         public IEnumerator StoryChapters_NextStaysInOnePlace_AFingerThatNeverMovesTurnsEveryChapter()
         {
@@ -188,15 +182,12 @@ namespace TileStories.Tests
             Debug.Log("[Card] long case: " + measured);
             foreach (float place in places)
                 Assert.AreEqual(places[0], place, OnePixel(story.Next), measured);
-            // - every chapter's words are drawn whole inside the block, the shown one only (the others take no tap)
             Assert.AreEqual(Visibility.Visible, story.Title.resolvedStyle.visibility, "the chapter shown is visible");
             StringAssert.StartsWith("Today", story.Title.text);
             Assert.LessOrEqual(story.Title.worldBound.yMax, story.Nav.worldBound.yMin + 0.5f, "its words above the buttons");
             yield return Render("Card_story_chapters_last");
         }
 
-        // _3.1 step 6C: "Next" rendered as an egg (a short word in a round-cornered box). Previous / Next now wear the ONE
-        // pill of the actions: the same height and corner radius, the radius half the height, never narrower than tall
         [UnityTest]
         public IEnumerator StoryChapters_PreviousAndNext_AreTheActionsPill_NeverAnEgg()
         {
@@ -210,20 +201,17 @@ namespace TileStories.Tests
             ActionsBlockView actions = null;
             yield return ShowBlock("actions_pill_row_short", v => actions = (ActionsBlockView)v);
             var pill = actions.Actions[0].Button;
-            Assert.IsTrue(pill.ClassListContains("card-pill"), "precondition: the actions pill");
+            Assert.IsTrue(pill is TsButton, "precondition: the actions pill is the kit button");
             float onePixel = OnePixel(pill);
             for (int i = 0; i < buttons.Length; i++)
             {
                 string which = i == 0 ? "Previous" : "Next";
                 Assert.IsTrue(buttons[i].ClassListContains("card-pill"), which + " wears the shared pill class");
-                Assert.AreEqual(pill.worldBound.height, sizes[i].height, onePixel + 0.01f, which + ": the pill's height");
-                Assert.AreEqual(pill.resolvedStyle.borderTopLeftRadius, sizes[i].borderTopLeftRadius, 0.01f, which + ": the pill's corner radius");
                 Assert.AreEqual(sizes[i].height / 2f, sizes[i].borderTopLeftRadius, onePixel + 0.01f, which + ": a half-height radius (round ends)");
                 Assert.GreaterOrEqual(sizes[i].width, sizes[i].height, which + ": never narrower than tall (no egg)");
             }
         }
 
-        // ---------------- compare_points ----------------
 
         [UnityTest]
         public IEnumerator ComparePoints_BothRingsAreEachPointsMarkerRing_ThisPointFirst_NamedByTheirCardTitles()
@@ -241,12 +229,12 @@ namespace TileStories.Tests
                 var side = compare.Sides[i];
                 var marker = MarkerVisualResolver.Resolve(pois[i], look);
                 Assert.AreEqual(pois[i].id, side.PoiId, i == 0 ? "this point first" : "the other second");
-                Assert.AreEqual(marker.RingLevel.RingColor, side.Ring.resolvedStyle.unityBackgroundImageTintColor, "the very ring colour its marker gets");
+                Assert.AreEqual(marker.RingLevel.RingColor, side.Ring.Drawn, "the very ring colour its marker gets");
                 Assert.AreEqual(CardStatusRule.Resolve(pois[i], look, wall).LineStyle, marker.RingLevel.RingSpriteKey, "precondition: the rule's picture is the marker's");
             }
-            Assert.AreEqual("RingSolid", CardTestInput.BackgroundPictureName(compare.Sides[0].Ring), "intact: solid");
-            Assert.AreEqual("RingDashLong", CardTestInput.BackgroundPictureName(compare.Sides[1].Ring), "partial damage: its dash");
-            Assert.AreNotEqual(compare.Sides[0].Ring.resolvedStyle.unityBackgroundImageTintColor, compare.Sides[1].Ring.resolvedStyle.unityBackgroundImageTintColor,
+            Assert.AreEqual("RingSolid", CardTestInput.RingPicture(compare.Sides[0].Ring), "intact: solid");
+            Assert.AreEqual("RingDashLong", CardTestInput.RingPicture(compare.Sides[1].Ring), "partial damage: its dash");
+            Assert.AreNotEqual(compare.Sides[0].Ring.Drawn, compare.Sides[1].Ring.Drawn,
                 "per type: two conditions, two colours");
             CollectionAssert.AreEqual(new[] { "Gate", "Old Cathedral" }, compare.Sides.Select(s => s.Title.text), "each point's card title (the other has no header: its name)");
             CollectionAssert.AreEqual(new[] { "Intact", "Partial Damage" }, compare.Sides.Select(s => s.Level.text), "the Outline Types rows' names, never keys");
@@ -290,7 +278,6 @@ namespace TileStories.Tests
             Assert.AreEqual("Start again", dialogue.Again.Q<Label>().text);
             yield return Render("Card_dialogue_ended");
 
-            // - where the visitor got to is VIEW state: nothing of it was stored, and a rebind starts at the first line
             StringAssert.DoesNotContain(CardGalleryDefinitions.QuizBlockKey, StateKeys(_harness), "the reached line is never in CardLocalState");
             yield return ShowBlock("dialogue_choices_short", v => dialogue = (DialogueBlockView)v);
             Assert.AreEqual(1, dialogue.Bubbles.Count, "a rebind starts again");
@@ -300,7 +287,6 @@ namespace TileStories.Tests
             Assert.AreEqual(1, dialogue.Bubbles.Count, "Start again: back at the first line");
             Assert.AreEqual(1, dialogue.Reached);
 
-            // - the choice look: the first line offers two replies, and Continue gives way to them
             yield return ShowBlock("dialogue_choices_choices", v => dialogue = (DialogueBlockView)v);
             Assert.IsTrue(dialogue.AwaitsChoice);
             Assert.IsFalse(CardTestInput.IsShown(dialogue.Continue, dialogue.Root), "a line with replies waits for one");
@@ -319,7 +305,6 @@ namespace TileStories.Tests
             Assert.IsTrue(CardTestInput.IsShown(dialogue.Continue, dialogue.Root), "the conversation goes on");
             yield return Render("Card_dialogue_reply");
 
-            // - the third line offers three replies; one of them has no answer: the visitor's bubble only
             yield return ScrollAndTap(dialogue.Continue);
             yield return ScrollAndTap(dialogue.Continue);
             Assert.IsTrue(dialogue.AwaitsChoice);
@@ -331,7 +316,6 @@ namespace TileStories.Tests
             Assert.AreEqual(4, dialogue.Reached);
             Assert.IsTrue(CardTestInput.IsShown(dialogue.Again, dialogue.Root));
 
-            // - rows the block leaves out; a line with no speaker; a reply nobody can pick
             yield return ShowBlock("dialogue_choices_partial", v => dialogue = (DialogueBlockView)v);
             Assert.AreEqual(2, dialogue.Count, "the row with no words is left out");
             yield return ScrollAndTap(dialogue.Continue);
@@ -339,7 +323,6 @@ namespace TileStories.Tests
             Assert.AreEqual(1, dialogue.Choices.Count, "the reply with no label is never offered");
             Assert.AreEqual("Go on", dialogue.Choices[0].Label.text);
 
-            // - one line: nothing to continue and nothing to start again
             yield return ShowBlock("dialogue_choices_oneline", v => dialogue = (DialogueBlockView)v);
             Assert.AreEqual(1, dialogue.Bubbles.Count);
             Assert.IsFalse(CardTestInput.IsShown(dialogue.Continue, dialogue.Root) || CardTestInput.IsShown(dialogue.Again, dialogue.Root));

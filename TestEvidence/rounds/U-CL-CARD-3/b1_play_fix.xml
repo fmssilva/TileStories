@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="9" result="Passed" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-28 07:11:40Z" end-time="2026-12-28 07:14:42Z" duration="182.3731514">
+  <test-suite type="TestSuite" id="3678" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2269" result="Passed" start-time="2026-12-28 07:11:40Z" end-time="2026-12-28 07:14:42Z" duration="182.373151" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1052" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="2235" result="Passed" start-time="2026-12-28 07:11:40Z" end-time="2026-12-28 07:14:42Z" duration="182.285379" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="34884" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="3673" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2235" result="Passed" start-time="2026-12-28 07:11:40Z" end-time="2026-12-28 07:14:42Z" duration="182.172734" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="3674" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="2235" result="Passed" start-time="2026-12-28 07:11:40Z" end-time="2026-12-28 07:14:42Z" duration="182.147519" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1788" name="CardBodyPrintsSceneTests" fullname="TileStories.Tests.CardBodyPrintsSceneTests" classname="TileStories.Tests.CardBodyPrintsSceneTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-28 07:11:40Z" end-time="2026-12-28 07:14:34Z" duration="174.158365" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Card" />
+            </properties>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 321ms.
+]]></output>
+            <test-suite type="ParameterizedMethod" id="1794" name="Prints_EveryBlockKind" fullname="TileStories.Tests.CardBodyPrintsSceneTests.Prints_EveryBlockKind" classname="TileStories.Tests.CardBodyPrintsSceneTests" runstate="Explicit" testcasecount="4" result="Passed" start-time="2026-12-28 07:11:43Z" end-time="2026-12-28 07:14:32Z" duration="168.989207" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <test-case id="1790" name="Prints_EveryBlockKind(&quot;premium_light&quot;)" fullname="TileStories.Tests.CardBodyPrintsSceneTests.Prints_EveryBlockKind(&quot;premium_light&quot;)" methodname="Prints_EveryBlockKind" classname="TileStories.Tests.CardBodyPrintsSceneTests" runstate="Runnable" seed="2025446081" result="Passed" start-time="2026-12-28 07:11:43Z" end-time="2026-12-28 07:12:23Z" duration="39.509440" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+[U-CL PROPAGATE] block kinds printed premium_light: Header,Status,QuickFacts,Gallery,RichText,FunFact,PullQuote,ProcessSteps,Swatches,SizeComparison,Actions,Timeline,Person,StoryChapters,ComparePoints,Dialogue,BeforeAfter,ZoomImage,HotspotImage,Video,ModelTurntable,Panorama,ShowOnWall,PlaceInAr,AudioGuide,KnowledgeCheck,Poll,Collect,Feedback,PracticalInfo,WallLocator,TodayMap,Related,Sources,NavContents,Composed
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1791" name="Prints_EveryBlockKind(&quot;premium_dark&quot;)" fullname="TileStories.Tests.CardBodyPrintsSceneTests.Prints_EveryBlockKind(&quot;premium_dark&quot;)" methodname="Prints_EveryBlockKind" classname="TileStories.Tests.CardBodyPrintsSceneTests" runstate="Runnable" seed="1632279426" result="Passed" start-time="2026-12-28 07:12:23Z" end-time="2026-12-28 07:13:02Z" duration="39.675710" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+[U-CL PROPAGATE] block kinds printed premium_dark: Header,Status,QuickFacts,Gallery,RichText,FunFact,PullQuote,ProcessSteps,Swatches,SizeComparison,Actions,Timeline,Person,StoryChapters,ComparePoints,Dialogue,BeforeAfter,ZoomImage,HotspotImage,Video,ModelTurntable,Panorama,ShowOnWall,PlaceInAr,AudioGuide,KnowledgeCheck,Poll,Collect,Feedback,PracticalInfo,WallLocator,TodayMap,Related,Sources,NavContents,Composed
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1792" name="Prints_EveryBlockKind(&quot;playful_light&quot;)" fullname="TileStories.Tests.CardBodyPrintsSceneTests.Prints_EveryBlockKind(&quot;playful_light&quot;)" methodname="Prints_EveryBlockKind" classname="TileStories.Tests.CardBodyPrintsSceneTests" runstate="Runnable" seed="733063784" result="Passed" start-time="2026-12-28 07:13:02Z" end-time="2026-12-28 07:13:48Z" duration="45.532610" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+[U-CL PROPAGATE] block kinds printed playful_light: Header,Status,QuickFacts,Gallery,RichText,FunFact,PullQuote,ProcessSteps,Swatches,SizeComparison,Actions,Timeline,Person,StoryChapters,ComparePoints,Dialogue,BeforeAfter,ZoomImage,HotspotImage,Video,ModelTurntable,Panorama,ShowOnWall,PlaceInAr,AudioGuide,KnowledgeCheck,Poll,Collect,Feedback,PracticalInfo,WallLocator,TodayMap,Related,Sources,NavContents,Composed
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1793" name="Prints_EveryBlockKind(&quot;playful_dark&quot;)" fullname="TileStories.Tests.CardBodyPrintsSceneTests.Prints_EveryBlockKind(&quot;playful_dark&quot;)" methodname="Prints_EveryBlockKind" classname="TileStories.Tests.CardBodyPrintsSceneTests" runstate="Runnable" seed="1674958943" result="Passed" start-time="2026-12-28 07:13:48Z" end-time="2026-12-28 07:14:32Z" duration="44.242913" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+[U-CL PROPAGATE] block kinds printed playful_dark: Header,Status,QuickFacts,Gallery,RichText,FunFact,PullQuote,ProcessSteps,Swatches,SizeComparison,Actions,Timeline,Person,StoryChapters,ComparePoints,Dialogue,BeforeAfter,ZoomImage,HotspotImage,Video,ModelTurntable,Panorama,ShowOnWall,PlaceInAr,AudioGuide,KnowledgeCheck,Poll,Collect,Feedback,PracticalInfo,WallLocator,TodayMap,Related,Sources,NavContents,Composed
+
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 38ms.
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestFixture" id="1800" name="CardGalleryTests" fullname="TileStories.Tests.CardGalleryTests" classname="TileStories.Tests.CardGalleryTests" runstate="Runnable" testcasecount="307" result="Passed" start-time="2026-12-28 07:14:34Z" end-time="2026-12-28 07:14:42Z" duration="7.921324" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Card" />
+            </properties>
+            <test-suite type="ParameterizedMethod" id="2108" name="EveryBlockEntry_BuildsFitsReadsAndRenders" fullname="TileStories.Tests.CardGalleryTests.EveryBlockEntry_BuildsFitsReadsAndRenders" classname="TileStories.Tests.CardGalleryTests" runstate="Runnable" testcasecount="169" result="Passed" start-time="2026-12-28 07:14:34Z" end-time="2026-12-28 07:14:39Z" duration="5.227897" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <test-case id="1960" name="EveryBlockEntry_BuildsFitsReadsAndRenders(&quot;pull_quote_serif_short&quot;)" fullname="TileStories.Tests.CardGalleryTests.EveryBlockEntry_BuildsFitsReadsAndRenders(&quot;pull_quote_serif_short&quot;)" methodname="EveryBlockEntry_BuildsFitsReadsAndRenders" classname="TileStories.Tests.CardGalleryTests" runstate="Runnable" seed="1749494356" result="Passed" start-time="2026-12-28 07:14:34Z" end-time="2026-12-28 07:14:35Z" duration="1.370715" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1961" name="EveryBlockEntry_BuildsFitsReadsAndRenders(&quot;pull_quote_serif_long&quot;)" fullname="TileStories.Tests.CardGalleryTests.EveryBlockEntry_BuildsFitsReadsAndRenders(&quot;pull_quote_serif_long&quot;)" methodname="EveryBlockEntry_BuildsFitsReadsAndRenders" classname="TileStories.Tests.CardGalleryTests" runstate="Runnable" seed="477754011" result="Passed" start-time="2026-12-28 07:14:35Z" end-time="2026-12-28 07:14:37Z" duration="1.297698" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1962" name="EveryBlockEntry_BuildsFitsReadsAndRenders(&quot;pull_quote_serif_noauthor&quot;)" fullname="TileStories.Tests.CardGalleryTests.EveryBlockEntry_BuildsFitsReadsAndRenders(&quot;pull_quote_serif_noauthor&quot;)" methodname="EveryBlockEntry_BuildsFitsReadsAndRenders" classname="TileStories.Tests.CardGalleryTests" runstate="Runnable" seed="1463756783" result="Passed" start-time="2026-12-28 07:14:37Z" end-time="2026-12-28 07:14:38Z" duration="1.249975" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1963" name="EveryBlockEntry_BuildsFitsReadsAndRenders(&quot;pull_quote_minimal_long&quot;)" fullname="TileStories.Tests.CardGalleryTests.EveryBlockEntry_BuildsFitsReadsAndRenders(&quot;pull_quote_minimal_long&quot;)" methodname="EveryBlockEntry_BuildsFitsReadsAndRenders" classname="TileStories.Tests.CardGalleryTests" runstate="Runnable" seed="828515075" result="Passed" start-time="2026-12-28 07:14:38Z" end-time="2026-12-28 07:14:39Z" duration="1.288468" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1817" name="PullQuote_EachLookSetsTheQuoteApart_AndAnEmptyAttributionTakesNoSpace" fullname="TileStories.Tests.CardGalleryTests.PullQuote_EachLookSetsTheQuoteApart_AndAnEmptyAttributionTakesNoSpace" methodname="PullQuote_EachLookSetsTheQuoteApart_AndAnEmptyAttributionTakesNoSpace" classname="TileStories.Tests.CardGalleryTests" runstate="Runnable" seed="1424060190" result="Passed" start-time="2026-12-28 07:14:39Z" end-time="2026-12-28 07:14:42Z" duration="2.680660" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Waits] UntilSettled hit its cap 22 times: SearchSceneFixture's ready wait: 9 markers revealing || TileStories.Tests.CardBodyPrintsSceneTests.Prints_EveryBlockKind("premium_light") (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,5001.0,1.00;0.0,6656.0,390.0,2269.0,1.00;0.0,8925.0,390.0,5767.0,1.00;0.0,14692.0,390.0,1611.0,1.00;0.0,16303.0,390.0,1997.0,1.00;0.0,18300.0,390.0,1146.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.CardBodyPrintsSceneTests.Prints_EveryBlockKind("premium_light") (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,3987.0,1.00;0.0,5642.0,390.0,1932.0,1.00;0.0,7574.0,390.0,3083.0,1.00;0.0,10657.0,390.0,1567.0,1.00;0.0,12224.0,390.0,1230.0,1.00;0.0,13454.0,390.0,728.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.CardBodyPrintsSceneTests.Prints_EveryBlockKind("premium_light") (cap 0.45 s): 0.0,817.0,0.0,0.0,1.00;0.0|0.0,868.0,0.0,0.0,1.00;0.0,818.0,0.0,0.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,0.0,0.0,1.00;1.00| || TileStories.Tests.CardBodyPrintsSceneTests.Prints_EveryBlockKind("premium_dark") (cap 0.45 s): 0.0,794.0,0.0,0.0,1.00;0.0|0.0,795.0,0.0,0.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,0.0,0.0,1.00;0.0,6656.0,0.0,0.0,1.00;0.0,8925.0,0.0,0.0,1.00;0.0,14692.0,0.0,0.0,1.00;0.0,16303.0,0.0,0.0,1.00;0.0,18300.0,0.0,0.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,0.0,0.0,1.00;1.00| || TileStories.Tests.CardBodyPrintsSceneTests.Prints_EveryBlockKind("premium_dark") (cap 0.60 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,215.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,618.0,390.0,5001.0,1.00;0.0,5619.0,390.0,2269.0,1.00;0.0,7888.0,390.0,5767.0,1.00;0.0,13655.0,390.0,1611.0,1.00;0.0,15266.0,390.0,1997.0,1.00;0.0,17263.0,390.0,1146.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.CardBodyPrintsSceneTests.Prints_EveryBlockKind("premium_dark") (cap 0.45 s): 0.0,821.0,0.0,0.0,1.00;0.0|0.0,872.0,0.0,0.0,1.00;0.0,822.0,0.0,0.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,0.0,0.0,1.00;1.00| || TileStories.Tests.CardBodyPrintsSceneTests.Prints_EveryBlockKind("premium_dark") (cap 0.45 s): 0.0,843.0,390.0,1.0,1.00;0.0|0.0,844.0,0.0,0.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.CardBodyPrintsSceneTests.Prints_EveryBlockKind("playful_light") (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,5259.0,1.00;0.0,6914.0,390.0,2375.0,1.00;0.0,9289.0,390.0,5822.0,1.00;0.0,15111.0,390.0,1656.0,1.00;0.0,16767.0,390.0,2063.0,1.00;0.0,18830.0,390.0,1208.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.CardBodyPrintsSceneTests.Prints_EveryBlockKind("playful_light") (cap 0.60 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,217.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,620.0,390.0,5259.0,1.00;0.0,5879.0,390.0,2375.0,1.00;0.0,8254.0,390.0,5822.0,1.00;0.0,14076.0,390.0,1656.0,1.00;0.0,15732.0,390.0,2063.0,1.00;0.0,17795.0,390.0,1208.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.CardBodyPrintsSceneTests.Prints_EveryBlockKind("playful_light") (cap 0.45 s): 0.0,808.0,390.0,36.0,1.00;0.0|0.0,809.0,390.0,844.0,1.00;0.0,809.0,0.0,0.0,1.00;0.0,1669.0,390.0,852.0,1.00;0.0,2521.0,390.0,1058.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.CardBodyPrintsSceneTests.Prints_EveryBlockKind("playful_light") (cap 0.60 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,51.0,390.0,101.0,1.00;8.0,72.0,374.0,217.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,305.0,390.0,314.0,1.00;0.0,619.0,390.0,342.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.CardBodyPrintsSceneTests.Prints_EveryBlockKind("playful_light") (cap 0.45 s): 0.0,794.0,0.0,0.0,1.00;0.0|0.0,795.0,0.0,0.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,0.0,0.0,1.00;0.0,5876.0,0.0,0.0,1.00;0.0,7936.0,0.0,0.0,1.00;0.0,11073.0,0.0,0.0,1.00;0.0,12688.0,0.0,0.0,1.00;0.0,13947.0,0.0,0.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,0.0,0.0,1.00;1.00| || TileStories.Tests.CardBodyPrintsSceneTests.Prints_EveryBlockKind("playful_light") (cap 0.45 s): 0.0,816.0,0.0,0.0,1.00;0.0|0.0,867.0,0.0,0.0,1.00;0.0,817.0,0.0,0.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,0.0,0.0,1.00;1.00| || TileStories.Tests.CardBodyPrintsSceneTests.Prints_EveryBlockKind("playful_light") (cap 0.45 s): 0.0,843.0,390.0,1.0,1.00;0.0|0.0,844.0,0.0,0.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.CardBodyPrintsSceneTests.Prints_EveryBlockKind("playful_dark") (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,5259.0,1.00;0.0,6914.0,390.0,2375.0,1.00;0.0,9289.0,390.0,5822.0,1.00;0.0,15111.0,390.0,1656.0,1.00;0.0,16767.0,390.0,2063.0,1.00;0.0,18830.0,390.0,1208.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.CardBodyPrintsSceneTests.Prints_EveryBlockKind("playful_dark") (cap 0.60 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,217.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,620.0,390.0,5259.0,1.00;0.0,5879.0,390.0,2375.0,1.00;0.0,8254.0,390.0,5822.0,1.00;0.0,14076.0,390.0,1656.0,1.00;0.0,15732.0,390.0,2063.0,1.00;0.0,17795.0,390.0,1208.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.CardBodyPrintsSceneTests.Prints_EveryBlockKind("playful_dark") (cap 0.60 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,51.0,390.0,101.0,1.00;8.0,72.0,374.0,217.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,305.0,390.0,606.0,1.00;0.0,911.0,390.0,1246.0,1.00;0.0,2157.0,390.0,205.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.CardBodyPrintsSceneTests.Prints_EveryBlockKind("playful_dark") (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,4217.0,1.00;0.0,5872.0,390.0,2060.0,1.00;0.0,7932.0,390.0,3137.0,1.00;0.0,11069.0,390.0,1615.0,1.00;0.0,12684.0,390.0,1259.0,1.00;0.0,13943.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.CardBodyPrintsSceneTests.Prints_EveryBlockKind("playful_dark") (cap 0.45 s): 0.0,817.0,390.0,27.0,1.00;0.0|0.0,868.0,390.0,79.0,1.00;0.0,818.0,0.0,0.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.CardBodyPrintsSceneTests.Prints_EveryBlockKind("playful_dark") (cap 0.45 s): 0.0,553.0,390.0,291.0,1.00;0.0|0.0,554.0,0.0,0.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 12 markers revealing
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 2 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

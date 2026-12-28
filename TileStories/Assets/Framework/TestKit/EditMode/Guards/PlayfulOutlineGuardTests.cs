@@ -54,11 +54,10 @@ namespace TileStories.Editor.Tests
         public static readonly Dictionary<string, (int count, string owner)> Allowed = new()
         {
             ["Assets/Apps/LivingRoom/Scripts/SizeComparison/SizeComparison.uss"] = (1, A12),
+            ["Assets/Framework/Services/Runtime/Ui/Components/Lists/Lists.uss"] = (1, "U-CL-CARD-3: the lined TsGrid's hairline, the same straight hair as the fact rows"),
             ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Camera.uss"] = (7, A1),
             ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Choose.uss"] = (2, A1),
-            ["Assets/Framework/Card/Runtime/Blocks/About/About.uss"] = (7, A9),
             ["Assets/Framework/Card/Runtime/Blocks/Media/Media.uss"] = (4, A10),
-            ["Assets/Framework/Card/Runtime/Blocks/Meta/Meta.uss"] = (2, A9),
             ["Assets/Framework/Card/Runtime/Blocks/Play/Play.uss"] = (5, A11),
             ["Assets/Framework/Card/Runtime/Blocks/Stories/Stories.uss"] = (5, A11),
             ["Assets/Framework/Card/Runtime/Blocks/Visit/Visit.uss"] = (2, A9),

@@ -9,8 +9,8 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // Phase B of the stories family on the real LivingRoomScene: story_chapters in Portuguese, compare_points (the dialogue and the chapters'
-    // fixed Previous / Next are CardGalleryTests').
+    // Phase B of the stories family on the real LivingRoomScene.
+    // story_chapters in Portuguese, compare_points; the dialogue and the chapters' fixed Previous / Next are CardGalleryTests'.
     public partial class PoiCardSceneTests
     {
         [UnityTest]
@@ -46,8 +46,8 @@ namespace TileStories.Tests
             {
                 var marker = MarkerRing(compare.Sides[i].PoiId);
                 Assert.IsTrue(marker.Shown, "precondition: the marker draws its ring");
-                Assert.AreEqual(marker.Color, compare.Sides[i].Ring.resolvedStyle.unityBackgroundImageTintColor, compare.Sides[i].PoiId + ": the running marker's ring colour");
-                Assert.AreEqual(marker.Picture, CardTestInput.BackgroundPictureName(compare.Sides[i].Ring), compare.Sides[i].PoiId + ": and its picture");
+                Assert.AreEqual(marker.Color, compare.Sides[i].Ring.Drawn, compare.Sides[i].PoiId + ": the running marker's ring colour");
+                Assert.AreEqual(marker.Picture, CardTestInput.RingPicture(compare.Sides[i].Ring), compare.Sides[i].PoiId + ": and its picture");
             }
             CollectionAssert.AreEqual(new[] { "St George's Castle", "Castle Keep" }, compare.Sides.Select(s => s.Title.text), "each named by its card's title");
             CollectionAssert.AreEqual(new[] { "Intact", "Partial Damage" }, compare.Sides.Select(s => s.Level.text));
@@ -55,7 +55,6 @@ namespace TileStories.Tests
             yield return CardTestInput.UntilSettled(Sheet, 0.2f);
             yield return Capture("Card_Lamp_Compare");
 
-            // - the other point loses its status (a live marker push): no half pair on the card
             var copy = ConfigCopy();
             copy.pois.First(p => p.id == "lamp_military").has_status = false;
             Session.ApplyMarkerSettings(copy);

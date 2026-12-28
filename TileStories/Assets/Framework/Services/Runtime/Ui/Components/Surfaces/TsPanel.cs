@@ -1,4 +1,4 @@
-// The Panel: the container that wears a surface kind (TsSurface); lit (CTA), with its head.
+// The Panel: a container wearing a surface kind; lit, headed or tilted.
 using System;
 using UnityEngine.UIElements;
 
@@ -26,6 +26,8 @@ namespace TileStories.Services
         [UxmlAttribute] public string Kind { get => _kind; set { _kind = Array.IndexOf(Kinds, value) >= 0 ? value : "solid"; TsParts.Modifier(this, Block, Kinds, _kind); Wear(); } }
 
         [UxmlAttribute] public string Size { get => _size; set { _size = Array.IndexOf(Sizes, value) >= 0 ? value : "m"; TsParts.Option(this, Block, "size", Sizes, _size); Wear(); } }
+
+        [UxmlAttribute] public bool Tilted { get => ClassListContains(Block + "--tilted"); set => EnableInClassList(Block + "--tilted", value); }
 
         private string _pick;
         private bool _hooked;

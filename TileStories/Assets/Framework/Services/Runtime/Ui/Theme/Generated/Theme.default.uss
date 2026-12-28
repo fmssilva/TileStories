@@ -391,6 +391,8 @@
     --ts-tilt-tape: -28deg;
     /* U-CL K9a (AT-186): the back hill's tilt; was Surfaces.uss' own */
     --ts-tilt-hill: -3deg;
+    /* U-CL-CARD-3: a tilted TsPanel's turn (the fun_fact postcard), every look */
+    --ts-el-postcard-tilt: -1.5deg;
     /* U-CL K9a (AT-186): Playful's loader tiles, odd; was Type.uss' own */
     --ts-tilt-tile-odd: -4deg;
     /* U-CL K9a (AT-186): Playful's loader tiles, even; was Type.uss' own */
@@ -2071,6 +2073,7 @@
     --ts-tilt-frame: -2deg;
     --ts-tilt-tape: -28deg;
     --ts-tilt-hill: -3deg;
+    --ts-el-postcard-tilt: -1.5deg;
     --ts-tilt-tile-odd: -4deg;
     --ts-tilt-tile-even: 4deg;
     --ts-illustration-fly-x: 72px;
@@ -2910,6 +2913,10 @@
     --ts-el-ring-mark-m: 56px;
     /* U-CL-CARD-3: the small ring mark's side (a status scale step) */
     --ts-el-ring-mark-s: 28px;
+    /* U-CL-CARD-3: a colour sample's side (TsStatusDot sample, the swatches block) */
+    --ts-el-swatch: 44px;
+    /* U-CL-CARD-3: the count badge's side (a process step's number) */
+    --ts-el-step-number: 32px;
     --ts-dot-size: 8px;
     --ts-status-dot: 16px;
     /* AT-163 the wall's gold dot on a media tile (TsStatusDot wall; was --md-wall-dot) */
@@ -5792,6 +5799,7 @@
 
 .ts-app.ts-theme-default .card-hero__title,
 .ts-app.ts-theme-default .card-facts__value,
+.ts-app.ts-theme-default .ts-row__value,
 .ts-app.ts-theme-default .card-fun__paragraph,
 .ts-app.ts-theme-default .ts-timeline__date,
 .ts-app.ts-theme-default .ts-timeline__label,

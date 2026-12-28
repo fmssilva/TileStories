@@ -41,7 +41,10 @@ namespace TileStories.Tests
             Assert.AreEqual("The chapel of Saint George with its bell tower and the old cemetery", view.Neighbours[2].Title.text);
             Assert.AreEqual("Also nearby", view.Caption.text);
             foreach (var n in view.Neighbours)
-                Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(n.Button.worldBound.width, n.Button.worldBound.height), "a neighbour is a tap target >= 44 px");
+            {
+                var touch = n.Button is TsPressable p ? p.TouchBound : n.Button.worldBound;
+                Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(touch.width, touch.height), "a neighbour is a tap target >= 44 px (its pill + its hit strips): " + touch.size);
+            }
             yield return ScrollAndTap(view.Neighbours[1].Button);
             Assert.AreEqual("near_b", SelectionEventBus.CurrentPoiId, "a real tap on a neighbour selected it through the selection bus");
             SelectionEventBus.ResetState();

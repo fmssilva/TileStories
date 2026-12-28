@@ -1,8 +1,12 @@
-// A pure kit rule's theme read (U-CL K9b, KIT-17/18, C2-2): the kit's own sizes, alphas, shares and times that are the same in every
+// A pure kit rule's theme read: sizes, alphas, shares and times.
+// (U-CL K9b, KIT-17/18, C2-2) the kit's own values, the same in every look.
+// HeroScrim: the theme's darkening under words on a picture (TonePainter's colour, U-CL-CARD-3 C28).
 namespace TileStories.Services
 {
     public static class KitTheme
     {
+        public const string HeroScrim = "--ts-scrim-hero";
+
         private static ThemeResolver Shared => ThemeController.Load(ThemeController.DefaultThemeKey)?.SharedResolver;
 
         public static float Number(string token)

@@ -15,7 +15,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 |---|---|---|
 | the kind discs' words («Gallery», «Then & now», «3D», «360°») | `SubRowView` (Media filters head and sub-row) | four kinds whose icons alone do not say which is which (MD-607, the mockup's head) |
 | «Again» | `AnimationOverlay` (Media animation, at its end) | the one action left when a played animation ends; MD-559/589 name it |
-| the author's action words on card blocks («Watch», «Tell it on the wall», «Read the story ›», «Tap to reveal», Actions block words) | the card's block views (U-CL-CARD-3) | the mockups dc-13 / dc-14 show them worded; answers and poll options are content (TsChoice), not labels |
+| the author's action words on card blocks («Watch», «Tell it on the wall», «Read the story ›», «Tap to reveal», Actions block words) | the card's block views, `ActionsBlockView` circles (U-CL-CARD-3) | the mockups dc-13 / dc-14 show them worded; answers and poll options are content (TsChoice), not labels |
 | the tabs' words (Explore · Guide · You; About · Stories · Media …) | `TsNavBar` (the app's and the card's nav bar) | a tab bar, not a button row: the sections' names (NB-02) |
 | «See it on screen» · «Continue on the wall» | `ArStatusPanelView` (the lost wall's question, U-WC2-3) | a question whose two answers must be read, each with its icon (§20b decided words) |
 | «Well done!» · «Route complete!» · «Next» (AppWords `celebrate_goal`, `celebrate_route`, `celebrate_next`) | `CelebrateEffect` goal forms: Stars panel, Medal, Confetti (`Helpers.Celebrate(Goal/Route)`, the client's Screen UI row) | a goal's panel says what was reached and its one gold CTA goes on; the client may pass its own words (`HelperTarget.NextWords`) (U-KIT-HELPERS-3, Go 4) |
@@ -33,7 +33,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsScreen | .ts-screen | `Ui/Components/Page/TsScreen.cs` | The page frame: one full screen of one form. | ScreenForm; DockAboveFoot | Level4, Templates, V12Page |
 | TsScrollPage | .ts-scroll-page | `Ui/Components/Page/TsScrollPage.cs` | The scroll page: a page body that scrolls inside its host. | - | Pages |
 
-## L4 components (54)
+## L4 components (56)
 
 | part | block | file | what | options | demo pages |
 |---|---|---|---|---|---|
@@ -46,7 +46,8 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | SubRowArc* | - | `Ui/Components/Nav/SubRowArc.cs` | The Sub-row's one top line (SubRowEdgeRule): straight between the corners, in the level-2 light line's fade, clear at both ends (AT-126, AT-277; KIT-U4A: the arcs ... | - | - |
 | SubRowView | .ts-subrow | `Ui/Components/Nav/SubRowView.cs` | The Sub-row: the second row a client's open button shows. | Layout; Head; WellLook; PeriodLook; LayoutValues: row, scroll; WellLooks: raised, sunk, glow; PeriodLooks: raised, glow_underline, outline; KeyLayouts: header, tabs | Level4, MediaControls, Pages, V12Page |
 | TsAnimatedIcon | - | `Ui/Components/Icons/TsAnimatedIcon.cs` | An animated UI icon: its function's frames in a smooth endless loop. | Glyph | Icons, V12Page |
-| TsBadge* | .ts-badge | `Ui/Components/Messages/TsBadge.cs` | The Badge: a picture's tag, or a caption on the photo plate. | Words; Form; Tight; Icon; Glass; Forms: tag, soon, caption, wall, strong; PillShapes: round, tag | Levels, Marks, Pages |
+| TsBadge* | .ts-badge | `Ui/Components/Messages/TsBadge.cs` | The Badge: a tag, a photo caption, or a count disc. | Words; Form; Tight; Icon; Glass; Forms: tag, soon, caption, wall, strong, count; PillShapes: round, tag | Levels, Marks, Pages |
+| TsBeside* | .ts-beside | `Ui/Components/Lists/TsBeside.cs` | The Beside: a mark (ring, number, sample, bar) beside its body. | Centred; Level; Rail | Marks |
 | TsBubble | .ts-bubble | `Ui/Components/Talk/TsBubble.cs` | The Bubble: the guide's signed tip, a tail down, its actions. | Words; Who; Tail; Unsigned; Mine; Note; Flat; Tails: none, down | Pages |
 | TsChevron* | .ts-chevron | `Ui/Components/Page/TsChevron.cs` | The Chevron: Primary opens a panel or page, Secondary a row. | Form; Direction | Levels, Pages, Templates, V12Page |
 | TsChoice | .ts-choice | `Ui/Components/Talk/TsChoice.cs` | The Choice: a list or grid of options, the picked one marked. | Layout; Layouts: list, grid | Pages, V12Page |
@@ -60,6 +61,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsEmptyState* | .ts-empty | `Ui/Components/Page/TsEmptyState.cs` | States > Empty: a target not there yet, with its own picture. | Art | Pages |
 | TsFilterPanel | .ts-filters | `Ui/Components/Nav/TsFilterPanel.cs` | The Filters panel (KIT-U4A, D2): an eyebrow, then one inner box. | - | Levels, Sheet |
 | TsFloatPlayer* | .ts-float-player | `Ui/Components/Mini/TsFloatPlayer.cs` | The Float player: a playing video left small at the top right. | - | - |
+| TsGrid* | .ts-grid | `Ui/Components/Lists/TsGrid.cs` | The Grid: equal-width cells in rows that wrap (one to six columns). | Columns; Lined; ColumnCounts: 1, 2, 3, 4, 5, 6 | Marks |
 | TsIllustration* | .ts-illustration | `Ui/Components/Page/TsIllustration.cs` | The kit's pictures: empty-state grid, audio disc, camera-off disc. | Kinds: azulejo, effect, camera-off | - |
 | TsItemBar* | .ts-itembar | `Ui/Components/Page/TsItemBar.cs` | The Item bar: a bar panel holding the Guide, the list's thumbs (media thumbs, a badge mark), the open one ringed, "n of N". | - | Pages, V12Page |
 | TsItemPanel* | .ts-item-panel | `Ui/Components/Page/TsItemPanel.cs` | The item panel: an item page's description under the divider (U-KIT-ITEM). | - | ItemPage |
@@ -112,7 +114,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsSegmented | .ts-seg | `Ui/Components/Controls/TsSegmented.cs` | The Segmented control: two to five exclusive segments, the chosen one marked. | Selected; Size; Selections: thumb, fill, auto; Sizes: regular, compact | Levels, MediaControls, Pages, TapLooks, Templates |
 | TsSlider | .ts-slider | `Ui/Components/Controls/TsSlider.cs` | The Slider: Unity's Slider on the theme's tokens, with marks. | Words; Value; ValueHidden | Pages, V12Page |
 | TsStars | .ts-stars | `Ui/Components/Helpers/TsStars.cs` | The Stars (Level 3): 0-3 stars, the middle one larger. | Count | Celebrations |
-| TsStatusDot | .ts-status-dot | `Ui/Components/Buttons/TsStatusDot.cs` | The kit's one round mark: a status dot on a corner. | Cta; Kind; Icon; Tone; Size; On; Moment; Corner; Status; Kinds: status, wall, family, notice, stop, event, record, disc; Statuses: ok, look, limited, gone, error, off, chosen; Sizes: m, s; Families: stories, media, ... | Levels, Marks, Pages, V12Page |
+| TsStatusDot | .ts-status-dot | `Ui/Components/Buttons/TsStatusDot.cs` | The kit's one round mark: a status dot on a corner. | Cta; Kind; Icon; Tone; Size; On; Moment; Marked; Corner; Status; Kinds: status, wall, family, notice, stop, event, record, disc, sample; Statuses: ok, look, limited, gone, error, off, chosen; Sizes: m, s; Families: ... | Levels, Marks, Pages, V12Page |
 | TsSwitch | .ts-switch | `Ui/Components/Controls/TsSwitch.cs` | The Switch: Unity's Toggle drawn as a track and a knob. | - | Pages, Templates, V12Page |
 | TsTap* | - | `Ui/Components/Buttons/TsTap.cs` | The kit's one tap answer: press look, cue, then the action. | - | TapLooks |
 
@@ -129,7 +131,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsReadingLight | .ts-reading-light | `Ui/Components/Surfaces/Light/TsReadingLight.cs` | The Reading light (Level 2): a light on the read part's rim. | - | Marks, Study |
 | TsRoughFrame | .ts-rough-frame | `Ui/Components/Surfaces/TsRoughFrame.cs` | Playful's hand-drawn part, painted past its box. | Seed; TailAt; Tail; TailSide; Sides: bottom, top, left, right | - |
 | TsSpinner* | .ts-spinner | `Ui/Components/Type/TsSpinner.cs` | The spinner loader: a round track whose accent quarter turns. | - | Pages |
-| TsText* | .ts-type | `Ui/Components/Type/TsText.cs` | A line of words in one type role, on its size token. | Caps; Gold; Quiet; Lead; Words; Role; Weight; UnityBox; Italic; Ellipsis; Align; On; LeadRule; WallDot; Roles: display-xl, display, title, heading, body, open, label, lead, chip, caption, small, tab, eyebrow, stat, ... | Celebrations, Effects, Gestures, Helpers, Icons |
+| TsText* | .ts-type | `Ui/Components/Type/TsText.cs` | A line of words in one type role, on its size token. | Caps; Gold; Quiet; Lead; Paragraph; Words; Role; Weight; UnityBox; Italic; Ellipsis; Align; On; LeadRule; WallDot; Roles: display-xl, display, title, heading, body, open, label, lead, chip, caption, small, tab, ... | Celebrations, Effects, Gestures, Helpers, Icons |
 | TsTiles* | .ts-tiles | `Ui/Components/Type/TsTiles.cs` | The tiles loader: five azulejo tiles moving in turn (Premium breathes, Playful hops). | - | Pages |
 
 ## L1 surfaces (15)
@@ -144,7 +146,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsLight* | - | `Ui/Components/Surfaces/Light/TsLight.cs` | The App tab's moving light: the one owner of the light shader. | - | Marks, Study, V11Page |
 | TsLiveGround | .ts-live-ground | `Ui/Components/Surfaces/Light/TsLiveGround.cs` | The Live ground's layer (AT-247, V11): LiveGroundRule's soft blobs drawn as baked pictures, each blob's radial stops from the theme, under its frost (the CTA tone's ... | - | - |
 | TsMaterial* | - | `Ui/Components/Surfaces/TsMaterial.cs` | Dresses a non-panel element in one of the theme's wear materials (balloon, frame: the paper card pinned with tape). | Kinds: balloon, frame | Pages |
-| TsPanel* | .ts-panel | `Ui/Components/Surfaces/TsPanel.cs` | The Panel: the container that wears a surface kind (TsSurface); lit (CTA), with its head. | Kind; Size; Cta; Sizes: s, m, l | Helpers, Marks, MediaControls, Pages, Templates |
+| TsPanel* | .ts-panel | `Ui/Components/Surfaces/TsPanel.cs` | The Panel: a container wearing a surface kind; lit, headed or tilted. | Kind; Size; Tilted; Cta; Sizes: s, m, l | Helpers, Marks, MediaControls, Pages, Templates |
 | TsPanelBar* | .ts-panelbar | `Ui/Components/Surfaces/TsPanelBar.cs` | The Panel bar (1.2.6, MD-482): a page's top or bottom bar surface. | Surface; Side | Pages, Templates, V12Page |
 | TsSheet* | .ts-sheet | `Ui/Components/Surfaces/TsSheet.cs` | The kit sheet: a dock form and a Peek/Half/Full stops form. | Title; Line; Stacked; GrabberOff; Fit; Side; HeadOff; Stops: peek, half, full | Pages, Sheet, Templates |
 | TsSurface | .ts-surface | `Ui/Components/Surfaces/TsSurface.cs` | TsSurface: the App tab's surfaces. | Kinds: glass, solid, ink, well, stage, card, nested, bar, sheet, stack; Sizes: s, m, l; LevelSizes: s, m, l, round; Hues: about, stories, media, play, visit, guides, community, animate; Inks: about, stories, media, ... | Gestures, Levels, Pages, Separators, V11Page |

@@ -116,6 +116,7 @@
 .ts-panel--size-s { padding: var(--ts-space-2) var(--ts-space-3); }
 .ts-panel--size-l { padding: var(--ts-space-3); }
 .ts-panel--raised { padding: var(--ts-space-3); }
+.ts-panel--tilted { rotate: var(--ts-el-postcard-tilt); }
 .ts-panel--head { padding-top: var(--ts-touch-target); }
 .ts-panel > .ts-panel__head {
     position: absolute; top: 0; left: var(--ts-space-2); right: var(--ts-space-2);

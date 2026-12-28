@@ -47,35 +47,11 @@ Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss: color: var(--ts-i
 Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss: color: var(--ts-on-positive) (client look)
 Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss: color: var(--ts-positive) (client look)
 Assets/Framework/AppShell/Runtime/Router/AppScreens.uss: background-color: var(--ts-bg) (client look)
-Assets/Framework/Card/Runtime/Blocks/About/About.uss: -unity-background-image-tint-color: var(--ts-status-0) (client look)
-Assets/Framework/Card/Runtime/Blocks/About/About.uss: -unity-background-image-tint-color: var(--ts-status-1) (client look)
-Assets/Framework/Card/Runtime/Blocks/About/About.uss: -unity-background-image-tint-color: var(--ts-status-2) (client look)
-Assets/Framework/Card/Runtime/Blocks/About/About.uss: -unity-background-image-tint-color: var(--ts-status-3) (client look)
-Assets/Framework/Card/Runtime/Blocks/About/About.uss: -unity-background-image-tint-color: var(--ts-status-4) (client look)
-Assets/Framework/Card/Runtime/Blocks/About/About.uss: background-color: var(--ts-accent) (client look)
-Assets/Framework/Card/Runtime/Blocks/About/About.uss: background-color: var(--ts-ink-2) (client look)
-Assets/Framework/Card/Runtime/Blocks/About/About.uss: background-color: var(--ts-line) (client look)
-Assets/Framework/Card/Runtime/Blocks/About/About.uss: background-color: var(--ts-surface) (client look)
-Assets/Framework/Card/Runtime/Blocks/About/About.uss: background-color: var(--ts-surface-2) (client look)
-Assets/Framework/Card/Runtime/Blocks/About/About.uss: background-color: var(--ts-time-highlight) (client look)
-Assets/Framework/Card/Runtime/Blocks/About/About.uss: border-bottom-color: var(--ts-accent) (client look)
-Assets/Framework/Card/Runtime/Blocks/About/About.uss: border-color: var(--ts-line) (client look)
-Assets/Framework/Card/Runtime/Blocks/About/About.uss: border-color: var(--ts-surface) (client look)
-Assets/Framework/Card/Runtime/Blocks/About/About.uss: border-left-color: var(--ts-accent) (client look)
-Assets/Framework/Card/Runtime/Blocks/About/About.uss: border-top-color: var(--ts-line) (client look)
-Assets/Framework/Card/Runtime/Blocks/About/About.uss: color: var(--ts-accent-text) (client look)
-Assets/Framework/Card/Runtime/Blocks/About/About.uss: color: var(--ts-ink) (client look)
-Assets/Framework/Card/Runtime/Blocks/About/About.uss: color: var(--ts-ink-2) (client look)
-Assets/Framework/Card/Runtime/Blocks/About/About.uss: color: var(--ts-ink-3) (client look)
-Assets/Framework/Card/Runtime/Blocks/About/About.uss: color: var(--ts-on-accent) (client look)
-Assets/Framework/Card/Runtime/Blocks/About/HeroWordsOnPicture.cs: "--ts-scrim-hero" (client look)
 Assets/Framework/Card/Runtime/Blocks/Ar/Ar.uss: background-color: var(--ts-accent) (client look)
 Assets/Framework/Card/Runtime/Blocks/Ar/Ar.uss: background-color: var(--ts-surface-2) (client look)
 Assets/Framework/Card/Runtime/Blocks/Ar/Ar.uss: color: var(--ts-ink) (client look)
 Assets/Framework/Card/Runtime/Blocks/Ar/Ar.uss: color: var(--ts-ink-2) (client look)
 Assets/Framework/Card/Runtime/Blocks/Ar/Ar.uss: color: var(--ts-on-accent) (client look)
-Assets/Framework/Card/Runtime/Blocks/Community/Community.uss: color: var(--ts-ink) (client look)
-Assets/Framework/Card/Runtime/Blocks/Community/Community.uss: color: var(--ts-ink-2) (client look)
 Assets/Framework/Card/Runtime/Blocks/Guides/Guides.uss: background-color: var(--ts-accent) (client look)
 Assets/Framework/Card/Runtime/Blocks/Guides/Guides.uss: background-color: var(--ts-ink-3) (client look)
 Assets/Framework/Card/Runtime/Blocks/Guides/Guides.uss: background-color: var(--ts-surface-2) (client look)
@@ -108,14 +84,6 @@ Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: color: var(--ts-on-accent)
 Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: color: var(--ts-on-scrim) (client look)
 Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: color: var(--ts-on-scrim-2) (client look)
 Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: color: var(--ts-text-halo) (client look)
-Assets/Framework/Card/Runtime/Blocks/Meta/Meta.uss: background-color: var(--ts-accent) (client look)
-Assets/Framework/Card/Runtime/Blocks/Meta/Meta.uss: background-color: var(--ts-surface-2) (client look)
-Assets/Framework/Card/Runtime/Blocks/Meta/Meta.uss: border-color: var(--ts-accent) (client look)
-Assets/Framework/Card/Runtime/Blocks/Meta/Meta.uss: border-color: var(--ts-line) (client look)
-Assets/Framework/Card/Runtime/Blocks/Meta/Meta.uss: border-top-color: var(--ts-line) (client look)
-Assets/Framework/Card/Runtime/Blocks/Meta/Meta.uss: color: var(--ts-ink) (client look)
-Assets/Framework/Card/Runtime/Blocks/Meta/Meta.uss: color: var(--ts-ink-2) (client look)
-Assets/Framework/Card/Runtime/Blocks/Meta/Meta.uss: color: var(--ts-on-accent) (client look)
 Assets/Framework/Card/Runtime/Blocks/Play/Play.uss: background-color: var(--ts-accent) (client look)
 Assets/Framework/Card/Runtime/Blocks/Play/Play.uss: background-color: var(--ts-line) (client look)
 Assets/Framework/Card/Runtime/Blocks/Play/Play.uss: background-color: var(--ts-result-fill) (client look)
@@ -288,22 +256,8 @@ Assets/Framework/AppShell/Runtime/Onboarding/Screen/EntryPreview.cs: class Entry
 Assets/Framework/AppShell/Runtime/Onboarding/Screen/ScanFrameView.cs: class ScanFrameView (domain UI class)
 Assets/Framework/AppShell/Runtime/Onboarding/Screen/StartView.cs: class StartView (domain UI class)
 Assets/Framework/AppShell/Runtime/Router/AppScreens.uss: .app-screens (domain USS block)
-Assets/Framework/Card/Runtime/Blocks/About/About.uss: .card-action (domain USS block)
-Assets/Framework/Card/Runtime/Blocks/About/About.uss: .card-actions (domain USS block)
-Assets/Framework/Card/Runtime/Blocks/About/About.uss: .card-block-slot (domain USS block)
-Assets/Framework/Card/Runtime/Blocks/About/About.uss: .card-facts (domain USS block)
-Assets/Framework/Card/Runtime/Blocks/About/About.uss: .card-fun (domain USS block)
-Assets/Framework/Card/Runtime/Blocks/About/About.uss: .card-header (domain USS block)
-Assets/Framework/Card/Runtime/Blocks/About/About.uss: .card-icon (domain USS block)
-Assets/Framework/Card/Runtime/Blocks/About/About.uss: .card-quote (domain USS block)
-Assets/Framework/Card/Runtime/Blocks/About/About.uss: .card-rich (domain USS block)
-Assets/Framework/Card/Runtime/Blocks/About/About.uss: .card-section (domain USS block)
-Assets/Framework/Card/Runtime/Blocks/About/About.uss: .card-status (domain USS block)
-Assets/Framework/Card/Runtime/Blocks/About/About.uss: .card-steps (domain USS block)
-Assets/Framework/Card/Runtime/Blocks/About/About.uss: .card-swatches (domain USS block)
 Assets/Framework/Card/Runtime/Blocks/Ar/Ar.uss: .card-place-in-ar (domain USS block)
 Assets/Framework/Card/Runtime/Blocks/Ar/Ar.uss: .card-show-on-wall (domain USS block)
-Assets/Framework/Card/Runtime/Blocks/Community/Community.uss: .card-feedback (domain USS block)
 Assets/Framework/Card/Runtime/Blocks/Guides/Guides.uss: .card-audio (domain USS block)
 Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: .card-action (domain USS block)
 Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: .card-audio (domain USS block)
@@ -320,7 +274,6 @@ Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: .card-takeover (domain USS
 Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: .card-video (domain USS block)
 Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: .card-zoom (domain USS block)
 Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: .card-zoompan (domain USS block)
-Assets/Framework/Card/Runtime/Blocks/Meta/Meta.uss: .card-sources (domain USS block)
 Assets/Framework/Card/Runtime/Blocks/Play/Play.uss: .card-collect (domain USS block)
 Assets/Framework/Card/Runtime/Blocks/Play/Play.uss: .card-poll (domain USS block)
 Assets/Framework/Card/Runtime/Blocks/Play/Play.uss: .card-quiz (domain USS block)
@@ -436,8 +389,6 @@ Assets/Framework/Wall/Runtime/Session/Screen/ArStatus.uss: .ar-pop (domain USS b
 ## 10 path by hand · the path and Back outside the router (U-KIT-PAGE, U-KIT-GUARD2); a reason a line
 
 ## 11 raw controls · raw Unity controls and own taps outside the kit (U-KIT-GUARD2 snapshot, U-KIT-AUDIT2 findings); a reason a line
-Assets/Framework/Card/Runtime/Blocks/About/ActionsBlockView.cs: new Button( x1 (raw control) | why: finding 6: plain button → TsButton: U-CL-CARD-3
-Assets/Framework/Card/Runtime/Blocks/About/QuickFactsBlockView.cs: new Clickable( x1 (raw control) | why: finding 7: own picture tap → TsTap.Hook: U-CL-CARD-3
 Assets/Framework/Card/Runtime/Blocks/Ar/PlaceInArBlockView.cs: new Button( x1 (raw control) | why: finding 6: plain button → TsButton: U-CL-CARD-3
 Assets/Framework/Card/Runtime/Blocks/Guides/AudioGuideBlockView.cs: new Button { x1 (raw control) | why: finding 6: plain transport button → TsTransport: U-CL-CARD-3
 Assets/Framework/Card/Runtime/Blocks/Media/GalleryBlockView.cs: new Clickable( x2 (raw control) | why: finding 7: own picture taps → TsTap.Hook: U-CL-CARD-3
@@ -467,7 +418,6 @@ Assets/Framework/Card/Runtime/Navigation/Screen/DrawerTreeNavView.cs: new Scroll
 Assets/Framework/Card/Runtime/Navigation/Screen/NextUpNavView.cs: new Button( x1 (raw control) | why: finding 10: plain button → TsButton: U-CL-CARD-3
 Assets/Framework/Card/Runtime/Navigation/Screen/ProgressMapNavView.cs: new Button( x1 (raw control) | why: finding 10: plain button → TsButton: U-CL-CARD-3
 Assets/Framework/Card/Runtime/Rules/Blocks/ActionsRule.cs: new Button( x1 (raw control) | why: finding 6 (ActionsBlockView's builder): plain button → TsButton: U-CL-CARD-3
-Assets/Framework/Card/Runtime/Sheet/Screen/CardTextView.cs: RegisterCallback<ClickEvent> x1 (raw control) | why: finding 7: own link tap → TsTap.Hook: U-CL-CARD-3
 Assets/Framework/Card/Runtime/Time/Screen/CardTimeChip.cs: new Button( x1 (raw control) | why: finding 10: plain button as a chip → TsChip: U-CL-CARD-3
 Assets/Framework/Find/Runtime/Screen/Filter/FilterTrayView.cs: new Button( x1 (raw control) | why: finding 16: the tray rebuilds TsFilterPanel (own ScrollView, button, toggle): U-CL-FIND
 Assets/Framework/Find/Runtime/Screen/Filter/FilterTrayView.cs: new ScrollView( x1 (raw control) | why: finding 16: the tray rebuilds TsFilterPanel (own ScrollView, button, toggle): U-CL-FIND

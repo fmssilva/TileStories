@@ -46,25 +46,22 @@ namespace TileStories.Tests
             Assert.AreEqual("thumbs", raised.Variant);
             Assert.AreEqual("up", raised.Value);
             Assert.AreEqual(FeedbackRule.ThumbUp, _harness.State.Vote(entry, CardGalleryDefinitions.QuizBlockKey), "remembered");
-            Assert.IsTrue(feedback.Votes[0].Button.Strong, "the thumb given wears the kit's Selected face");
-            Assert.IsFalse(feedback.Votes[1].Button.Strong, "the other stays Normal");
+            Assert.IsTrue(feedback.Votes[0].Thumb.Strong, "the thumb given wears the kit's Selected face");
+            Assert.IsFalse(feedback.Votes[1].Thumb.Strong, "the other stays Normal");
             Assert.IsTrue(CardTestInput.IsShown(feedback.Thanks, feedback.Root));
             Assert.AreEqual("Thank you for your feedback", feedback.Thanks.text);
             yield return Render("Card_feedback_thumbs_voted");
 
-            // - the vote is final: a tap on the other thumb changes nothing and raises nothing
             yield return ScrollAndTap(feedback.Votes[1].Button);
             Assert.AreEqual(FeedbackRule.ThumbUp, feedback.Voted);
             Assert.AreEqual(1, events.Raised.Count, "no second event");
 
-            // - closed and opened again: shown as given, and no new event
             yield return ShowBlock(entry, v => feedback = (FeedbackBlockView)v);
             Assert.AreEqual(FeedbackRule.ThumbUp, feedback.Voted, "remembered across a rebind");
-            Assert.IsTrue(feedback.Votes[0].Button.Strong);
+            Assert.IsTrue(feedback.Votes[0].Thumb.Strong);
             Assert.IsTrue(CardTestInput.IsShown(feedback.Thanks, feedback.Root));
             Assert.AreEqual(1, events.Raised.Count, "showing a remembered vote reports nothing");
 
-            // - the thumb down, on another block, reports "down"
             yield return ShowBlock("feedback_thumbs_long", v => feedback = (FeedbackBlockView)v);
             yield return ScrollAndTap(feedback.Votes[1].Button);
             Assert.AreEqual(2, events.Raised.Count);
@@ -90,8 +87,6 @@ namespace TileStories.Tests
             Assert.AreEqual(4, feedback.Voted);
             CollectionAssert.AreEqual(new[] { true, true, true, true, false }, feedback.Votes.Select(v => v.Glyph.Filled).ToList(),
                 "the stars up to the vote are filled: a property of the drawn star");
-            // - a real render, in BOTH modes (_3.3 P4.4b): the centre of a filled star is the star's colour, the centre of an outlined one is
-            //   the card behind it -- read at the star's own centre (the kit star's centre), one pixel; both marks >= 3:1 on that ground
             var on = feedback.Votes[0].Glyph;
             var off = feedback.Votes[4].Glyph;
             try
@@ -105,7 +100,6 @@ namespace TileStories.Tests
                     Assert.GreaterOrEqual(UIAccessibility.ContrastRatio(onColour, ground), UIAccessibility.MinRatioLargeTextOrUIComponent, mode + ": a filled star >= 3:1 on its ground");
                     Assert.GreaterOrEqual(UIAccessibility.ContrastRatio(offColour, ground), UIAccessibility.MinRatioLargeTextOrUIComponent, mode + ": an outlined star's line >= 3:1 on its ground");
                     yield return CardGalleryChecks.PixelExactlyAt(on, StarCentreOf(on), c => AssertColour(onColour, c, mode + ": a filled star is solid at its centre"));
-                    // - the card's sheet is glass (ST-84): its ground as SEEN is read beside the last star, right of its box at its centre's height
                     Color seen = Color.clear;
                     yield return CardGalleryChecks.PixelExactlyAt(off, new Vector2(off.worldBound.xMax + 4f, StarCentreOf(off).y), c => seen = c);
                     yield return CardGalleryChecks.PixelExactlyAt(off, StarCentreOf(off), c => AssertColour(seen, c,
@@ -120,13 +114,11 @@ namespace TileStories.Tests
             Assert.AreEqual(4, _harness.State.Vote(entry, CardGalleryDefinitions.QuizBlockKey));
             yield return Render("Card_feedback_stars_voted");
 
-            // - no question written: the card asks its own, per look
             yield return ShowBlock("feedback_stars_noquestion", v => feedback = (FeedbackBlockView)v);
             Assert.AreEqual("How would you rate this?", feedback.Question.text);
             yield return ShowBlock("feedback_thumbs_noquestion", v => feedback = (FeedbackBlockView)v);
             Assert.AreEqual("Was this useful?", feedback.Question.text);
 
-            // - a stored vote the look cannot have (a 4 for the thumbs) is no vote, and nothing is reported for it
             _harness.State.SetVote("feedback_thumbs_short", CardGalleryDefinitions.QuizBlockKey, 4);
             yield return ShowBlock("feedback_thumbs_short", v => feedback = (FeedbackBlockView)v);
             Assert.AreEqual(-1, feedback.Voted, "a 4 does not exist on the thumbs");

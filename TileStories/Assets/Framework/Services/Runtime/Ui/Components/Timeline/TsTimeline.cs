@@ -418,7 +418,7 @@ namespace TileStories.Services
             }
         }
 
-        public Event AddEvent(string date, string title, bool isNow)
+        public Event AddEvent(string date, string title, bool isNow, bool marked = false)
         {
             Event e;
             if (_spare.Count > 0)
@@ -430,6 +430,7 @@ namespace TileStories.Services
             e.IsNow = isNow;
             e.Box.EnableInClassList(Block + "__event--now", isNow);
             e.Dot.On = isNow;
+            e.Dot.Marked = marked && !isNow;
             e.Date.Role = isNow ? "heading" : "caption";
             e.Date.text = date ?? "";
             e.Title.text = title ?? "";

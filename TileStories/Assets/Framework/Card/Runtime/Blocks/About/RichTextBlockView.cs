@@ -1,21 +1,21 @@
+// The rich_text block: the body's paragraphs with glossary words (CardTextView).
+// Four looks: plain; drop_cap (a raised initial); lede (a larger first paragraph); sections (an introduction, then each
+// Sections item as a kit heading over its own paragraphs).
 using System.Collections.Generic;
 using UnityEngine.UIElements;
 using TileStories.Data;
+using TileStories.Services;
 
 namespace TileStories.Card
 {
-    // The rich_text block (_3.1 Tier 1): the body's paragraphs with glossary words (CardTextView), in four looks --
-    // plain; drop_cap (a raised initial beside the first paragraph); lede (a larger first paragraph); sections (the body
-    // as an introduction, then each Sections item as a heading and its own paragraphs). Only classes here.
     public sealed class RichTextBlockView : IBlockView
     {
         public VisualElement Root { get; }
         public CardTextView Body { get; }
-        // The shown sections, in order (sections variant only)
-        public IReadOnlyList<(VisualElement Box, Label Heading, CardTextView Text)> Sections => _sections.Shown;
+        public IReadOnlyList<(VisualElement Box, TsText Heading, CardTextView Text)> Sections => _sections.Shown;
 
         private readonly VisualElement _sectionsRoot;
-        private readonly ElementPool<(VisualElement Box, Label Heading, CardTextView Text)> _sections = new(_ => NewSection(), section =>
+        private readonly ElementPool<(VisualElement Box, TsText Heading, CardTextView Text)> _sections = new(_ => NewSection(), section =>
         {
             section.Text.Clear();
             section.Box.RemoveFromHierarchy();
@@ -51,7 +51,7 @@ namespace TileStories.Card
                 var paragraphs = GlossaryMarkup.Paragraphs(read.ItemText(item, BuiltInBlocks.RichTextSectionBodyField));
                 if (heading.Length == 0 && paragraphs.Count == 0) continue;
                 var section = _sections.Take();
-                section.Heading.text = heading;
+                section.Heading.Words = heading;
                 section.Heading.style.display = heading.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
                 section.Text.Bind(paragraphs, context.Glossary);
                 _sectionsRoot.Add(section.Box);
@@ -64,12 +64,11 @@ namespace TileStories.Card
             _sections.ReleaseAll();
         }
 
-        // One Sections row: its heading over its own long text
-        private static (VisualElement Box, Label Heading, CardTextView Text) NewSection()
+        private static (VisualElement Box, TsText Heading, CardTextView Text) NewSection()
         {
             var box = new VisualElement();
             box.AddToClassList("card-rich__section");
-            var heading = new Label();
+            var heading = new TsText("", "heading");
             heading.AddToClassList("card-rich__heading");
             var text = new CardTextView("card-rich__paragraph");
             box.Add(heading);

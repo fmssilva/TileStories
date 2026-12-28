@@ -1,6 +1,6 @@
-// The fun_fact block (_3.1 Tier 1): one small card per fact.
-// Headed by its Heading, else «Did you know?»; flip (DC-308): a tap on the kit's tap turns a fact with a Back, its heading turns it
-// back; postcard: the fact at once on a tilted card. The hint asks the Flip icon by function.
+// The fun_fact block: one TsPanel per fact, headed «Did you know?».
+// flip (DC-308): a nested panel; a tap turns a fact with a Back (the hint is a text TsButton with the Flip icon), its heading
+// turns it back. postcard: the fact at once on the theme's paper card (TsMaterial frame).
 using System.Collections.Generic;
 using UnityEngine.UIElements;
 using TileStories.Data;
@@ -12,9 +12,9 @@ namespace TileStories.Card
     {
         public sealed class Fact
         {
-            public VisualElement Box;
+            public TsPanel Box;
             public TsText Heading;
-            public VisualElement Hint;
+            public TsButton Hint;
             public Label HintWords;
             public CardTextView Text;
             public CardTextView Back;
@@ -58,8 +58,10 @@ namespace TileStories.Card
                 var fact = _facts.Take();
                 string own = read.ItemText(item, BuiltInBlocks.FunFactHeadingField);
                 fact.Heading.Words = own.Length > 0 ? own : cardHeading;
-                fact.Heading.style.color = StyleKeyword.Null;
-                fact.HintWords.text = hint;
+                fact.Hint.Words = hint;
+                fact.Box.Kind = flips ? "nested" : "solid";
+                fact.Box.Tilted = !flips;
+                TsMaterial.Wear(fact.Box, flips ? "" : "frame");
                 fact.Text.Bind(paragraphs, context.Glossary);
                 fact.Back.Bind(back, context.Glossary);
                 fact.Turns = back.Count > 0;
@@ -99,16 +101,15 @@ namespace TileStories.Card
         {
             var fact = new Fact
             {
-                Box = new VisualElement(), Heading = new TsText("", "eyebrow") { Caps = true }, Hint = new VisualElement { pickingMode = PickingMode.Ignore },
-                HintWords = new Label { pickingMode = PickingMode.Ignore },
-                Text = new CardTextView("card-fun__paragraph"), Back = new CardTextView("card-fun__paragraph"),
+                Box = new TsPanel("nested"), Heading = new TsText("", "eyebrow") { Caps = true },
+                Text = new CardTextView("card-fun__paragraph", TsText.Block, TsText.Block + "--lead", TsText.Block + "--weight-regular"),
+                Back = new CardTextView("card-fun__paragraph", TsText.Block, TsText.Block + "--lead", TsText.Block + "--weight-regular"),
             };
+            fact.Hint = new TsButton("", "text", "s", () => OnTap(fact, false)) { Icon = TsIcons.Flip };
+            fact.HintWords = fact.Hint.Q<TsText>(className: TsButton.Block + "__words");
             fact.Box.AddToClassList("card-fun__box");
             fact.Heading.AddToClassList("card-fun__heading");
             fact.Hint.AddToClassList("card-fun__hint");
-            fact.HintWords.AddToClassList("card-fun__hint-words");
-            fact.Hint.Add(new TsIcon(TsIcons.Flip));
-            fact.Hint.Add(fact.HintWords);
             fact.Box.Add(fact.Heading);
             fact.Box.Add(fact.Text.Root);
             fact.Box.Add(fact.Back.Root);

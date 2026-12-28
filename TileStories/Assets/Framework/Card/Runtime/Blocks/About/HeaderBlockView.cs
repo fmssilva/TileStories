@@ -1,6 +1,6 @@
 // The header block: the pinned bar part and the hero.
 // The bar (Root) holds no title of its own: the kit head carries the name while the hero's is gone (BarTitleShown);
-// the hero (HeroPart) draws eyebrow, title, subtitle and actions over its picture look (HeroRule); About.uss / Media.uss hold the look.
+// the hero (HeroPart) draws eyebrow, title, subtitle and actions over its picture look (HeroRule); Media.uss holds the hero's look.
 using UnityEngine;
 using UnityEngine.UIElements;
 using TileStories.Data;
@@ -288,7 +288,7 @@ namespace TileStories.Card
                 var modelInstance = new BlockInstanceData { key = (instance?.key ?? "") + "::header_model" };
                 modelInstance.fields.Add(new BlockFieldValue { key = BuiltInBlocks.Model3DModelField, asset = read.ValidAsset(BuiltInBlocks.HeaderModelField, MediaKind.Model) });
                 modelInstance.fields.Add(new BlockFieldValue { key = BuiltInBlocks.Model3DFallbackField, asset = read.ValidAsset(BuiltInBlocks.HeaderImageField, MediaKind.Image) });
-                modelInstance.fields.Add(new BlockFieldValue { key = BuiltInBlocks.Model3DAutoSpinField, flag = UiMotion.Plays(Root, MotionRule.AutoSpin) });
+                modelInstance.fields.Add(new BlockFieldValue { key = BuiltInBlocks.Model3DAutoSpinField, flag = true });
                 modelInstance.fields.Add(new BlockFieldValue { key = BuiltInBlocks.Model3DFitField, value = BlockLibraryRule.Choice(context.Settings,
                     BuiltInBlocks.Header, BuiltInBlocks.Header.Field(BuiltInBlocks.HeaderModelFitField), read) });
                 ModelView.Bind(modelInstance, context);

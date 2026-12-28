@@ -1,5 +1,6 @@
 ﻿/* Type and states: role sizes and inks, the loaders (tiles, spinner). */
 .ts-type--flush { color: var(--ts-ink); padding: 0; margin: 0; white-space: normal; }
+.ts-type--paragraph { margin: 0 0 var(--ts-space-3) 0; white-space: normal; }
 .ts-type--display-xl { font-size: var(--ts-display-size); }
 .ts-type--display { font-size: var(--ts-size-display); }
 .ts-type--title { font-size: var(--ts-size-title); }

@@ -293,7 +293,7 @@ namespace TileStories.Tests
             Header.Clock = () => t;
             var words = new List<Label> { Header.Eyebrow, Header.HeroTitle, Header.HeroPart.Q<Label>("card-header-subtitle") };
             words.AddRange(Header.Actions.Query<Label>(className: "card-audio__title").ToList());
-            words.AddRange(Header.Actions.Query<Label>(className: "card-action__label").ToList());
+            words.AddRange(Header.Actions.Query<Label>(className: TsButton.Block + "__words").ToList());
             words = words.Where(l => l.text.Length > 0 && l.resolvedStyle.display == DisplayStyle.Flex).ToList();
             Assert.GreaterOrEqual(words.Count, 1, "precondition: words to judge (at least the title)");
             var report = new List<string>();

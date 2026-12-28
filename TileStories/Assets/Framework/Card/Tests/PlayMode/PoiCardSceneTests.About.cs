@@ -11,9 +11,9 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // Phase B of the about family on the real LivingRoomScene: The Lamp's rich_text (and its glossary in Portuguese), pull_quote, status (the
-    // marker's own ring), Show Category, the header picture looks switched live. Each block's own behaviour (quick_facts' looks, fun_fact's
-    // flip, the parallax) is CardGalleryTests'. The fixture, its SetUp and the shared helpers are in PoiCardSceneTests.cs.
+    // Phase B of the about family on the real LivingRoomScene.
+    // The Lamp's rich_text (and its glossary in Portuguese), pull_quote, status (the
+    // marker's own ring), Show Category, the header picture looks switched live; each block's own looks are CardGalleryTests'.
     [Category("Card")]
     public partial class PoiCardSceneTests
     {
@@ -76,7 +76,6 @@ namespace TileStories.Tests
             yield return Capture("Card_Lamp_PullQuotes");
         }
 
-        // The running marker's own ring: its Image colour and picture (MarkerRingView draws it)
         private (Color Color, string Picture, bool Shown) MarkerRing(string poiId)
         {
             var ringView = Marker(poiId).GetComponentInChildren<MarkerRingView>(true);
@@ -95,14 +94,13 @@ namespace TileStories.Tests
             Assert.IsTrue(marker.Shown, "precondition: the lamp's marker draws its ring");
             ColorUtility.TryParseHtmlString("#E3BD72", out var gold);
             Assert.AreEqual(gold, marker.Color, "precondition: the shipped wall is uniform gold");
-            Assert.AreEqual(marker.Color, status[0].Ring.resolvedStyle.unityBackgroundImageTintColor, "the card's ring is the marker's colour -- gold, not a green token");
-            Assert.AreEqual(marker.Picture, CardTestInput.BackgroundPictureName(status[0].Ring), "and the marker's picture");
+            Assert.AreEqual(marker.Color, status[0].Ring.Drawn, "the card's ring is the marker's colour -- gold, not a green token");
+            Assert.AreEqual(marker.Picture, CardTestInput.RingPicture(status[0].Ring), "and the marker's picture");
             Assert.AreEqual("Intact", status[0].Level.text);
             Sheet.Stack.Scroll.ScrollTo(status[1].Root);
             yield return CardTestInput.UntilSettled(Sheet, 0.2f);
             yield return Capture("Card_Lamp_Status");
 
-            // - the Editor's live push: outline mode per type, the lamp moved to Partial Damage
             var copy = ConfigCopy();
             copy.marker_outline_mode = "per_type";
             var lamp = copy.pois.First(p => p.id == "lamp");
@@ -116,12 +114,11 @@ namespace TileStories.Tests
             var moved = MarkerRing("lamp");
             Assert.AreEqual("RingDashLong", moved.Picture, "precondition: the marker now draws Partial Damage's dash");
             Assert.AreNotEqual(gold, moved.Color, "precondition: per type is not the uniform gold");
-            Assert.AreEqual(moved.Color, status[0].Ring.resolvedStyle.unityBackgroundImageTintColor, "the card follows the marker's new colour");
-            Assert.AreEqual(moved.Picture, CardTestInput.BackgroundPictureName(status[0].Ring), "and its new dash");
+            Assert.AreEqual(moved.Color, status[0].Ring.Drawn, "the card follows the marker's new colour");
+            Assert.AreEqual(moved.Picture, CardTestInput.RingPicture(status[0].Ring), "and its new dash");
             Assert.AreEqual("Partial Damage", status[0].Level.text);
-            Assert.IsTrue(status[1].Steps.Single(s => s.Box.ClassListContains("card-status__step--current")).Key == "partial_damage", "the scale marks the new row");
+            Assert.IsTrue(status[1].Steps.Single(s => s.Current).Key == "partial_damage", "the scale marks the new row");
 
-            // - Has status switched off: no status block at all, never an empty ring
             lamp.has_status = false;
             Session.ApplyMarkerSettings(copy);
             yield return null;
@@ -132,8 +129,6 @@ namespace TileStories.Tests
             Assert.Greater(Sheet.Stack.BoundViews.Count, 5, "the rest of the card still is");
         }
 
-        // _3.3 P4.4a (was the header chip, _3.1 6C): the category left the header; a Quick Facts block's Show Category names it as its first
-        // fact -- the category alone (The Lamp's authored choice), with its hierarchy level on Category And Level, and no fact on No
         [UnityTest]
         public IEnumerator QuickFactsShowTheCategory_Alone_WithItsLevel_OrNotAtAll()
         {

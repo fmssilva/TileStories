@@ -48,19 +48,12 @@
     --ts-drawer-width: 85%;
     --ts-drawer-kind-indent: 46px;
 
-    /* The status block's rings: the main one and each step of the scale */
-    --ts-status-ring-size: 56px;
-    --ts-status-step-ring: 28px;
-
-    /* The fun_fact postcard's tilt */
+    /* The media gallery's second print's tilt (Media.uss; the fun_fact postcard reads the theme's --ts-el-postcard-tilt) */
     --ts-postcard-tilt: -1.5deg;
 
-    /* Numbered markers (process_steps) and the line that joins steps */
+    /* Numbered markers (directions) and the line that joins steps */
     --ts-step-number: 32px;
     --ts-rail-width: 2px;
-
-    /* A colour sample (swatches) */
-    --ts-swatch-size: 44px;
 
     /* The header slot (_3.3 P4.4a): its ends keep clear of the head's buttons (one touch target + a gap); its height is the head row's */
     --ts-header-end: 64px;

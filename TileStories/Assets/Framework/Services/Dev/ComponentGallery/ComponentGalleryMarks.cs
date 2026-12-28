@@ -1,5 +1,5 @@
 // The ComponentGallery's Marks pages: progress, dots, status dots and word pills;
-// the card's marks (U-CL-CARD-3): ring marks, fact rows and the reading light (its sweep held still for the sheet).
+// the card's marks (U-CL-CARD-3): ring marks, fact rows, the reading light (held still) and the block parts.
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -45,7 +45,48 @@ namespace TileStories.DevTools
             page.Add(Rings());
             page.Add(Section("Fact rows: the value at the end; a long value drops under its words (DC-306)", Facts()));
             page.Add(Section("Reading light: the block being read lights its rim, in its family's colour (C12)", Reading()));
+            page.Add(Blocks());
             return page;
+        }
+
+        private static VisualElement Blocks()
+        {
+            var grid = new TsGrid(2) { name = "marks-grid" };
+            var lined = new TsGrid(2, true) { name = "marks-grid-lined" };
+            foreach (var (words, value) in new[] { ("Built", "1500s"), ("Lost", "1755"), ("Tiles", "12 000"), ("Rooms", "40") })
+            {
+                grid.Put(Pair(words, value, "stat"));
+                lined.Put(Pair(words, value, "heading"));
+            }
+            var steps = new VisualElement { name = "marks-steps" };
+            for (int i = 1; i <= 3; i++)
+            {
+                var step = new TsBeside(new TsBadge(i.ToString(), "count")) { Rail = i < 3, name = "marks-step-" + i };
+                step.Add(new TsText("Step " + i, "heading"));
+                step.Add(new TsText("What was done, in a line or two.", "body"));
+                steps.Add(step);
+            }
+            var ring = new TsBeside(new TsRingMark(RingMarkRule.DashLong) { Tone = "1" }, true) { name = "marks-beside-ring" };
+            ring.Add(new TsText("Condition", "caption") { Quiet = true });
+            ring.Add(new TsText("Partial Damage", "heading"));
+            var tilted = new TsPanel("solid") { Tilted = true, name = "marks-panel-tilted" };
+            tilted.Add(new TsText("A postcard: the panel a little askew.", "body"));
+            ColorUtility.TryParseHtmlString("#1F3F8F", out var cobalt);
+            var sample = new TsBeside(new TsStatusDot("sample") { Sample = cobalt, name = "marks-sample" }, true);
+            sample.Add(new TsText("Cobalt blue", "label"));
+            var events = Line(Cell("Event", new TsStatusDot("event")), Cell("Marked", new TsStatusDot("event") { Marked = true, name = "marks-event-marked" }),
+                Cell("Now", new TsStatusDot("event") { On = true }));
+            return Section("Block parts (U-CL-CARD-3): grid, lined grid, steps on a rail, beside a ring, tilted panel, sample, marked event",
+                Cell("Grid, 2 columns", grid), Cell("Lined grid", lined), Cell("Count badges on a rail", steps), Cell("Beside, centred", ring),
+                Cell("Tilted panel", tilted), Cell("Sample", sample), events);
+        }
+
+        private static VisualElement Pair(string words, string value, string role)
+        {
+            var cell = new VisualElement();
+            cell.Add(new TsText(words, "caption") { Quiet = true });
+            cell.Add(new TsText(value, role));
+            return cell;
         }
 
         private static VisualElement Rings()
@@ -65,7 +106,14 @@ namespace TileStories.DevTools
             list.Add(new TsListRow("Royal home for") { Value = "About 250 years", name = "marks-fact-short" });
             list.Add(new TsListRow("Lost") { Value = "1 November 1755", name = "marks-fact-date" });
             list.Add(new TsListRow("Built for") { Value = "King Manuel I and the court that followed him to the river", name = "marks-fact-long" });
-            return list;
+            var bare = new TsList { name = "marks-facts-bare" };
+            bare.Add(new TsListRow("Style") { Bare = true, Value = "Medieval fortress", name = "marks-fact-bare" });
+            bare.Add(new TsListRow("Access") { Bare = true, Value = "On foot, tram 28 nearby" });
+            var both = new VisualElement();
+            both.Add(list);
+            both.Add(new TsText("Bare: no hairline between rows", "caption") { Quiet = true });
+            both.Add(bare);
+            return both;
         }
 
         private static VisualElement Reading()

@@ -22,6 +22,7 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Services/Runtime/Settings/ServicesSettings.cs :: \"0.8\""] = "the music's volume default (22 Dec), a value",
             ["Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryTapLooks.cs :: \"0.3\""] = "a demo volume step, a value",
             ["Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryTapLooks.cs :: \"0.6\""] = "a demo volume step, a value",
+            ["Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryStudy.cs :: \"0.1\""] = "the ring line's bolder option (U-CL-CARD-3 f23), a value",
         };
 
         private static readonly Regex Literal = new(@"""(\d+(?:\.\d+)+)""");

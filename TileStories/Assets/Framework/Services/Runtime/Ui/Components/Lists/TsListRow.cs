@@ -106,6 +106,10 @@ namespace TileStories.Services
 
         public const string FactClass = Block + "--fact", BelowClass = Block + "--value-below";
 
+        public TsText WordsPart => _words;
+
+        public TsText ValuePart => _value;
+
         [UxmlAttribute]
         public string Value
         {

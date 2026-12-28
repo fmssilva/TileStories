@@ -5,17 +5,15 @@ using TileStories.Services;
 
 namespace TileStories.Card
 {
-    // The compare_points block (_3.1 Tier 1 group B): this point beside another point of the wall, by their condition. rings:
-    // under the stack's heading (default: CardStrings compare_heading), two columns -- this point, then the other -- each
-    // its marker's own ring picture in its marker's colour, both resolved by CardStatusRule and painted by the status block's own painter (so the two rings
-    // can never differ from the markers or from a status block), the point's card title (BlockStackBuilder.CardTitleOf) and
-    // its condition's name. BlockStackBuilder never binds it unless both points have a status (BuiltInBlocks.ComparePoints).
+    // The compare_points block: this point beside another, by their condition.
+    // rings: two columns, this point first, each its marker's TsRingMark (StatusBlockView.Paint), card title and condition.
+    // BlockStackBuilder binds it only when both points have a status.
     public sealed class ComparePointsBlockView : IBlockView
     {
         public sealed class Side
         {
             public VisualElement Box;
-            public VisualElement Ring;
+            public TsRingMark Ring;
             public Label UnknownMark;
             public Label Title;
             public Label Level;
@@ -24,7 +22,6 @@ namespace TileStories.Card
         }
 
         public VisualElement Root { get; }
-        // This point first, the other second
         public IReadOnlyList<Side> Sides => _sides;
 
         private readonly List<Side> _sides = new();
@@ -39,11 +36,9 @@ namespace TileStories.Card
             row.AddToClassList("card-compare__row");
             for (int i = 0; i < 2; i++)
             {
-                var side = new Side { Box = new VisualElement(), Ring = new VisualElement(), UnknownMark = new Label(), Title = new Label(), Level = new Label() };
+                var side = new Side { Box = new VisualElement(), Ring = new TsRingMark(RingMarkRule.Solid), UnknownMark = new TsText("", "heading"), Title = new Label(), Level = new Label() };
                 side.Box.AddToClassList("card-compare__side");
-                side.Ring.AddToClassList("card-status__ring");
                 side.Ring.AddToClassList("card-compare__ring");
-                side.UnknownMark.AddToClassList("card-status__unknown-mark");
                 side.Ring.Add(side.UnknownMark);
                 side.Title.AddToClassList("card-compare__title");
                 side.Level.AddToClassList("card-compare__level");

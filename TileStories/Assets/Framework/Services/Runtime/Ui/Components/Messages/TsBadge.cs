@@ -1,4 +1,4 @@
-// The Badge: a picture's tag, or a caption on the photo plate.
+// The Badge: a tag, a photo caption, or a count disc.
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -9,7 +9,7 @@ namespace TileStories.Services
     public partial class TsBadge : VisualElement
     {
         public const string Block = "ts-badge";
-        public static readonly string[] Forms = { "tag", "soon", "caption", "wall", "strong" };
+        public static readonly string[] Forms = { "tag", "soon", "caption", "wall", "strong", "count" };
         public const string Pill = "ts-pill";
         public static readonly string[] PillShapes = { "round", "tag" };
 

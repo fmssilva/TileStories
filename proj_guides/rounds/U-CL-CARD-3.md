@@ -24,24 +24,34 @@ Look: no `_detail-card.md` yet: decisions in `proj_guides/_4.2_TileStories_Lab/d
 ## Acceptance
 | # | Dimension | Acceptance | Proof | Expected | State |
 |---|---|---|---|---|---|
-| 1 | design | Every card block and the card nav, before / after, 4 looks, beside the mockup | img: TestEvidence/rounds/U-CL-CARD-3/card_blocks.jpg | same or closer to the mockup; nothing clipped | open: missing TestEvidence/rounds/U-CL-CARD-3/card_blocks.jpg |
-| 2 | design | Kit gaps (reading light, ring mark) on their App tab demo pages with option sheets | img: TestEvidence/rounds/U-CL-CARD-3/kit_gaps.jpg | options in 4 looks | done |
+| 1 | design | Every card block and the card nav, before / after, 4 looks, beside the mockup | img: TestEvidence/rounds/U-CL-CARD-3/card_blocks.jpg | same or closer to the mockup; nothing clipped | blocked: final all-slices sheet, after D |
+| 2 | design | Kit gaps (reading light, ring mark) on their App tab demo pages with option sheets | img: TestEvidence/rounds/U-CL-CARD-3/kit_gaps.jpg | options in 4 looks | blocked: retaken after B2-D kit edits |
 | 3 | code | Audit rows C7–C32 closed; the card's kit_lint / token_lint baseline lines gone except those naming a later round | run: python tools/kit_lint.py | card lines only with a round | done |
 | 4 | code | Card-local size tokens moved to theme; CardTokens.uss / ElementTokens.uss hold no size literal | run: python tools/token_lint.py | green | done |
-| 5 | code | The follow-ups (chip at Half, clipped facts, tab-bar glass, auto-spin gate, AudioScrubber) each proven | test: the plan names them | green | open: the plan names them did not run |
-| 6 | editor | The 4.x card rows still drive the card live | test: the plan names them | green, no dead row | open: the plan names them did not run |
-| 7 | data | Saved cards load unchanged | test: the plan names them | green | open: the plan names them did not run |
+| 5 | code | The follow-ups (chip at Half, clipped facts, tab-bar glass, auto-spin gate, AudioScrubber) each proven | test: the plan names them | green | blocked: later slices B2-C |
+| 6 | editor | The 4.x card rows still drive the card live | test: the plan names them | green, no dead row | blocked: proven in slice D run |
+| 7 | data | Saved cards load unchanged | test: the plan names them | green | blocked: proven in slice D run |
 | 8 | settings | n/a unless the plan finds a visitor choice | n/a: the plan confirms |  | done |
-| 9 | navigation | Card Back / path unchanged (TsSheet owns Back) | test: the plan names them | green | open: the plan names them did not run |
+| 9 | navigation | Card Back / path unchanged (TsSheet owns Back) | test: the plan names them | green | blocked: proven in slice D run |
 
 ## Go
 Plan `TestEvidence/rounds/U-CL-CARD-3/plan.md` accepted (28 Dez): 7 slices in the order A → B1 → B2 → B3 → E → C → D, one go for all, with a stop after each slice's sheet (I look at it, then you go on). Q1 Paths added (valores.md, Theme.default.asset, LivingRoomBlocksTests, CardFlowSceneTests). Q2 the labels row is in kit.md «Labels by opt-in». Q3 slicing A. Q4 tokens A (a size a kit part draws uses the part's token; card-only structure → `--ts-cmp-card-*` at today's values). Q5 `TsListRow.Value` in slice A. Q6 loupe = round TsMediaFrame crop placed by TsPointLayer (`TsMediaFrame.Crop` into the kit first if missing). Q7 `Initials` option on TsAvatarButton (kit first, B2). Q8 TsSurface `sheet`; if its paper differs from dc-02, a 1.2.2 option sheet for him. Reading light A (TsReadingLight on TsLight), ring mark A (TsRingMark), element classes A (adapters). The reading-light and ring-mark option sheets (slice A) go to him: build with today's look as default, do not wait.
 Each slice commits on its own after I look at its sheet: message «U-CL-CARD-3 <slice>: …». Start when U-ICONS-DEMO frees Unity.
 
+## Build notes
+- B1: `GlobalSkinGuardTests.EveryDomainSheet…` red on PoiCard.uss `.ts-sheet--paper .poi-card__stack / __page-slot` paint (from U-CL-CARD-SHEET 657c87ea7) goes to slice D, which owns PoiCard.uss.
+
 ## Baselines
+Baseline: kept TileStories/Assets/Framework/TestKit/EditMode/Guards/PanelGuardTests.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
+Baseline: kept TileStories/Assets/Framework/Services/Tests/PlayMode/CardMarksSceneTests.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
+Baseline: kept TileStories/Assets/Framework/Services/Tests/EditMode/ThemeTokenGuardTests.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
 Baseline: kept TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Themes/Theme.default.asset — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
 Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Theme/Generated/Theme.default.uss — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
 Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Components/Lists/Lists.uss — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
+Baseline: kept TileStories/Assets/Framework/TestKit/EditMode/Guards/GlobalSkinGuardTests.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
+Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Components/Type/Type.uss — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
+Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Components/Type/TsText.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
+Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Components/Chips/Chips.uss — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
 Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Components/Messages/Messages.uss — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
 Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Components/Surfaces/Surfaces.uss — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
 Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Components/Surfaces/Light/TsReadingLight.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
@@ -50,3 +60,9 @@ Baseline: kept TileStories/Assets/Framework/Services/Dev/ComponentGallery/Compon
 Baseline: kept TileStories/Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryV12Page.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
 Baseline: kept TileStories/Assets/Framework/TestKit/EditMode/Guards/KitUseAllowances.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
 Baseline: kept TileStories/Assets/Framework/TestKit/EditMode/Guards/PlayfulOutlineGuardTests.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
+Baseline: kept TileStories/Assets/Framework/Card/Runtime/Sheet/Screen/CardTokens.uss — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row); this round's slice E moves the card tokens too (plan Q4)
+Baseline: kept TileStories/Assets/Framework/Card/Tests/PlayMode/PoiCardHeroSceneTests.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
+Baseline: kept TileStories/Assets/Framework/Card/Tests/PlayMode/PoiCardSceneTests.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
+Baseline: kept TileStories/Assets/Framework/TestKit/EditMode/Guards/ControlGuardTests.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
+Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Components/Timeline/TsTimeline.cs — U-KIT-SKEL (its scrollOffset writes are TsScroll.GlideTo's drive and the refill reset, the baseline row's why)
+Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Theme/KitTheme.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
