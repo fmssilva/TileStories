@@ -6,6 +6,7 @@ description: TileStories new page, new page skeleton or new mockup - the checkli
 # Page build (worker; Architect when planning a page)
 
 ## 1. Before drawing or coding
+0. **Owner of each function on the page first** (`__AI_worker.md` §3 «Owner first, never a port»): a function another domain or skeleton owns is a preview or a call to it, never a copy.
 1. Read `proj_guides/domains/app-tab/kit.md` (L5 skeletons, L4 parts) and `_app-tab.md` «Regras de todos os ecrãs».
 2. A kit skeleton fits → use it. None fits → compose a new one from the LARGEST kit parts, add it to the kit (L5) first, then use it. Never a page-local copy of a kit part (kit_lint §9 fails it).
 3. A missing part → added to the kit first (CLAUDE.md rule 8), with its option sheet.

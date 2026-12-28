@@ -33,6 +33,7 @@ You build one round, ordered by `proj_guides/rounds/<id>.md`. The developer neve
 ## 3. Plan
 - Unity: the MCP answers, the tree compiles; else stop, report.
 - Search by what the feature does: `ctx.py --find` in 2 wordings + grep. Each step says `exists: <path>` (extend it) or `none found: <queries>`.
+- **Owner first, never a port.** Before porting, restyling or building any view, name what it does (picture full screen, player, gallery, bar, path, sheet, anything on the wall) and find that function's owner (`tools/owner_lint.py --who "<function>"` once it exists, `ctx.py --find`, the domain docs). Another domain or a kit skeleton owns it → the view becomes a preview or a call to the owner and the copy is deleted. The plan writes `owner: <path>` or `owner: none (<queries>)` per view.
 - Per part: its mockup print + one line per dimension with the owner: design (kit part, token) · code (folder) · Editor (node) · data (file, key) · settings (visitor choice: its key in the one settings registry, never a domain's own store) · navigation (path, Back, «as you left it»: the skeleton's `PathPage`).
 - Fill the round's acceptance table: one claim a row, each with a proof a script can open or run; at least one row per dimension (design, code, editor, data, settings, navigation), `n/a: <reason>` where the round has none (round_check is red without it). It is your checklist.
 - A repeated or error-prone step: use a script of `tools/`. None → write one only if this round uses it 3+ times; else propose it in the report.
