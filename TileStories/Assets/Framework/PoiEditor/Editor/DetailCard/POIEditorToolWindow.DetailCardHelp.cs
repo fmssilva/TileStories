@@ -70,11 +70,6 @@ namespace TileStories.Editor
             "are still the output and restarts the narration where it was when they are not. Leave it off unless a device test " +
             "shows the narration stays silent after the earbuds change. Has no effect anywhere else.";
 
-        private const string CardReduceMotionHelp =
-            "On: the cards of this wall show still pictures instead of motion the visitor did not ask for -- a header in the Video Loop " +
-            "look shows its poster (Picture) and never plays its loop. A video the visitor plays still plays. Off by default. A " +
-            "setting the visitor can change themselves is planned; this is the wall's own default.";
-
         private const string CardPeekNextHelp =
             "For the cards that slide sideways (a Timeline in its horizontal look, a Related carousel). On (the default): at rest the strip " +
             "shows its whole cards and a slice of the next one at the right edge, the usual sign that there is more to swipe to; at the " +
