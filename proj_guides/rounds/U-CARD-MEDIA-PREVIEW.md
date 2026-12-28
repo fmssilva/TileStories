@@ -1,8 +1,8 @@
 # U-CARD-MEDIA-PREVIEW · detail-card · the card shows Média only through its preview
 Size: M
-Stage: plan
+Stage: build
 Base: 4a0960991
-Paths: TileStories/Assets/Framework/Card/*; TileStories/Assets/Framework/Media/*; TileStories/Assets/Framework/PoiEditor/*; TileStories/Assets/Apps/*/Data/places/*; tools/owner_lint.baseline; tools/kit_lint.baseline; tools/token_lint.baseline
+Paths: TileStories/Assets/Framework/Card/*; TileStories/Assets/Framework/Media/*; TileStories/Assets/Framework/PoiEditor/*; TileStories/Assets/Apps/*/Data/places/*; tools/owner_lint.baseline; tools/kit_lint.baseline; tools/token_lint.baseline; TileStories/Assets/Framework/AppShell/Tests/PlayMode/*; TileStories/Assets/Apps/Panorama/Tests/PlayMode/*; TileStories/Assets/Framework/TestKit/EditMode/*; TileStories/Assets/Framework/Services/Runtime/Ui/Components/Media/*; TileStories/Assets/Framework/Services/Dev/ComponentGallery/*; proj_guides/domains/app-tab/kit.md; TileStories/Assets/Framework/PoiEditor/EditorIndex.json
 Model: Opus, high
 
 Goal: the card body has no author media block; Média appears on the card only through the preview (Best of or strip, + at most one «wow») in About after the facts, and through the bar's Media button; a tile opens the Média item page and ‹ returns to the same place on the card; the rest of the block opens the gallery.

@@ -254,6 +254,8 @@ Estados vazios: secção sem blocos não aparece; a barra só com ≥ 2 secçõe
 - **6 dimensões:** §2.1, §2.2; `md-25-entries.jpg` (**ver aqui:** painel da esquerda), `md-01-gallery-s.jpg` (**ver aqui:** «MEDIA», Grid ‖ Timeline, ⌄ do cartão, a barra do cartão em baixo).
 - **Prova:** `card_media_before_after.jpg` + item aberto do mosaico + o cartão depois de ‹ no mesmo scroll.
 
+**Decidido no plano (28 Dez, recomendações do plano):** o tipo da pré-visualização passa a `media_preview` (MD-244), não oferecido na Library; herói `model_turntable` desenhado pelo mosaico e movimento da Média (sem rodar com o dedo); dados: saltar ao ler, largar ao gravar, as duas paredes gravadas uma vez; «See it here in 3D» → página 3D da Média fica numa ronda seguinte (modelo como registo + reformar `ArPlacementService`); aspeto da pré-visualização limpo pelo kit (`TsOpenRow`, opção de altura no `TsMediaGrid`); `VideoPanel`/`ZoomPanSurface` ficam até à R4; junção Guides → Media sai só na R3.
+
 ### R3 · U-CARD-AUDIO-MINI · M
 **Objetivo (estado final):** não há bloco Guia áudio; o áudio do lugar é a linha de áudio da Média e a sua página; ao sair com som o Mini do cartão mostra o som da Média e volta ao item no mesmo ponto; com o cartão minimizado o Mini mostra a cara do lugar; a leitura deixa de dizer «Card» nos nomes.
 **Decisões tuas:**
