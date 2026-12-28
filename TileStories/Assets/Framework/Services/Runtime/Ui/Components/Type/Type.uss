@@ -10,6 +10,8 @@
 .ts-type--open { font-size: var(--ts-size-body-open); }
 .ts-type--label { font-size: var(--ts-size-body); -unity-font-style: bold; }
 .ts-type--lead { font-size: var(--ts-size-lead); -unity-font-style: bold; }
+.ts-type--lede { font-size: var(--ts-size-lede); }
+.ts-type--quote { font-size: var(--ts-size-quote); }
 .ts-type--chip { font-size: var(--ts-size-chip); }
 .ts-btn > .ts-type--label { font-size: var(--ts-size-button); }
 .ts-topbar__title.ts-type--heading { font-size: var(--ts-size-page-title); }
@@ -20,6 +22,25 @@
 .ts-type--eyebrow { font-size: var(--ts-size-eyebrow); -unity-font-style: bold; color: var(--ts-ink-2); }
 .ts-type--stat { font-size: var(--ts-size-stat); }
 .ts-type--ornament { font-size: var(--ts-size-ornament); color: var(--ts-accent-text); }
+
+.ts-type.ts-type--title.ts-type--size-s { font-size: var(--ts-size-title); }
+.ts-type.ts-type--title.ts-type--size-m { font-size: var(--ts-size-display); }
+.ts-type.ts-type--title.ts-type--size-l { font-size: var(--ts-size-title-large); }
+.ts-type.ts-type--heading.ts-type--size-s { font-size: var(--ts-size-heading); }
+.ts-type.ts-type--heading.ts-type--size-m { font-size: var(--ts-size-title); }
+.ts-type.ts-type--heading.ts-type--size-l { font-size: var(--ts-size-display); }
+.ts-type.ts-type--eyebrow.ts-type--size-s { font-size: var(--ts-size-eyebrow); }
+.ts-type.ts-type--eyebrow.ts-type--size-m { font-size: var(--ts-size-caption); }
+.ts-type.ts-type--eyebrow.ts-type--size-l { font-size: var(--ts-size-body); }
+.ts-type.ts-type--lede.ts-type--size-s { font-size: var(--ts-size-body-open); }
+.ts-type.ts-type--lede.ts-type--size-m { font-size: var(--ts-size-lede); }
+.ts-type.ts-type--lede.ts-type--size-l { font-size: var(--ts-size-lede-large); }
+.ts-type.ts-type--body.ts-type--size-s { font-size: var(--ts-size-body-small); }
+.ts-type.ts-type--body.ts-type--size-m { font-size: var(--ts-size-body-open); }
+.ts-type.ts-type--body.ts-type--size-l { font-size: var(--ts-size-lede); }
+.ts-type.ts-type--quote.ts-type--size-s { font-size: var(--ts-size-heading); }
+.ts-type.ts-type--quote.ts-type--size-m { font-size: var(--ts-size-quote); }
+.ts-type.ts-type--quote.ts-type--size-l { font-size: var(--ts-size-title); }
 
 .ts-type.ts-type--weight-bold { -unity-font-style: bold; }
 .ts-type.ts-type--weight-regular { -unity-font-style: normal; }

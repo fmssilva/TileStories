@@ -170,6 +170,36 @@ namespace TileStories.Tests
             }
         }
 
+        [UnityTest]
+        public IEnumerator TheTypeSizes_StepEachRoleUp_SmallToLarge_InEveryLook()
+        {
+            for (int look = 0; look < ComponentGalleryHarness.Looks.Length; look++)
+            {
+                yield return Show(look);
+                var section = Root.Q<VisualElement>("marks-type-sizes");
+                section.GetFirstAncestorOfType<ScrollView>().ScrollTo(section);
+                for (int f = 0; f < 4; f++) yield return null;
+                foreach (string role in new[] { "title", "heading", "eyebrow", "lede", "body", "quote" })
+                {
+                    float s = Root.Q<TsText>("marks-type-" + role + "-s").resolvedStyle.fontSize;
+                    float m = Root.Q<TsText>("marks-type-" + role + "-m").resolvedStyle.fontSize;
+                    float l = Root.Q<TsText>("marks-type-" + role + "-l").resolvedStyle.fontSize;
+                    string what = role + " in " + ComponentGalleryHarness.Looks[look];
+                    Assert.Less(s, m, what + ": s under m");
+                    Assert.LessOrEqual(m, l, what + ": l at least m");
+                    Assert.GreaterOrEqual(s, 13f, what + ": never under the smallest words");
+                }
+                var (style, mode) = ComponentGalleryHarness.Looks[look];
+                yield return ThemePixelSet.GrabStill("type_sizes", section, render =>
+                {
+                    string to = Path.Combine(Application.dataPath, "..", "TestEvidence", "rounds", "U-CL-CARD-3");
+                    Directory.CreateDirectory(to);
+                    File.WriteAllBytes(Path.Combine(to, "type_sizes_" + style + "_" + mode + ".png"), render.EncodeToPNG());
+                    Object.Destroy(render);
+                });
+            }
+        }
+
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_CardMarks_FourLooks_AndTheirOptions()
         {

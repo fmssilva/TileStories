@@ -10,10 +10,11 @@ namespace TileStories.Services
     public partial class TsText : Label
     {
         public const string Block = "ts-type";
-        public static readonly string[] Roles = { "display-xl", "display", "title", "heading", "body", "open", "label", "lead", "chip", "caption", "small", "tab", "eyebrow", "stat", "ornament", "key" };
+        public static readonly string[] Roles = { "display-xl", "display", "title", "heading", "body", "open", "label", "lead", "lede", "quote", "chip", "caption", "small", "tab", "eyebrow", "stat", "ornament", "key" };
         public static readonly string[] Weights = { "role", "bold", "regular" };
         public static readonly string[] Aligns = { "", "start", "center", "end" };
         public static readonly string[] Ons = { "", "scrim", "picture" };
+        public static readonly string[] Sizes = { "", "s", "m", "l" };
         private static readonly CustomStyleProperty<float> CapsProperty = new("--type-caps");
         public const string CapsClass = Block + "--caps";
         public const string FlushClass = Block + "--flush", ParagraphClass = Block + "--paragraph", BelowClass = Block + "--below";
@@ -112,7 +113,16 @@ namespace TileStories.Services
             set { _role = Array.IndexOf(Roles, value) >= 0 ? value : "body"; TsParts.Modifier(this, Block, Roles, _role); if (Fits || _fitted) Refit(); }
         }
 
-        private string _weight = "role", _align = "", _on = "";
+        private string _weight = "role", _align = "", _on = "", _size = "";
+
+        [UxmlAttribute]
+        public string Size
+        {
+            get => _size;
+            set { _size = Array.IndexOf(Sizes, value) >= 0 ? value : ""; TsParts.Option(this, Block, "size", Sizes, _size); if (Fits || _fitted) Refit(); }
+        }
+
+        public static string SizeClass(string size) => Array.IndexOf(Sizes, size) > 0 ? Block + "--size-" + size : null;
 
         [UxmlAttribute]
         public string Weight

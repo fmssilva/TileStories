@@ -134,7 +134,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsReadingLight | .ts-reading-light | `Ui/Components/Surfaces/Light/TsReadingLight.cs` | The Reading light (Level 2): a light on the read part's rim. | - | Marks, Study |
 | TsRoughFrame | .ts-rough-frame | `Ui/Components/Surfaces/TsRoughFrame.cs` | Playful's hand-drawn part, painted past its box. | Seed; TailAt; Tail; TailSide; Sides: bottom, top, left, right | - |
 | TsSpinner* | .ts-spinner | `Ui/Components/Type/TsSpinner.cs` | The spinner loader: a round track whose accent quarter turns. | - | Pages |
-| TsText* | .ts-type | `Ui/Components/Type/TsText.cs` | A line of words in one type role, on its size token. | Caps; Gold; Quiet; Lead; Paragraph; Below; Words; Role; Weight; UnityBox; Italic; Ellipsis; Align; On; LeadRule; WallDot; Roles: display-xl, display, title, heading, body, open, label, lead, chip, caption, small, ... | Celebrations, Effects, Gestures, Helpers, Icons |
+| TsText* | .ts-type | `Ui/Components/Type/TsText.cs` | A line of words in one type role, on its size token. | Caps; Gold; Quiet; Lead; Paragraph; Below; Words; Role; Size; Weight; UnityBox; Italic; Ellipsis; Align; On; LeadRule; WallDot; Roles: display-xl, display, title, heading, body, open, label, lead, lede, quote, chip, ... | Celebrations, Effects, Gestures, Helpers, Icons |
 | TsTiles* | .ts-tiles | `Ui/Components/Type/TsTiles.cs` | The tiles loader: five azulejo tiles moving in turn (Premium breathes, Playful hops). | - | Pages |
 
 ## L1 surfaces (15)

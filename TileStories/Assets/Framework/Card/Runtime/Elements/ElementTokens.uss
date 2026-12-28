@@ -1,31 +1,9 @@
 /* The element components' own sizes (_3.3 R14.2, AT-49).
-   Type sizes per size option, the rows' gaps, the page's and media rows' sizes, the preview's cap, the page foot's gap;
+   The rows' gaps, the page's and media rows' sizes, the preview's cap, the page foot's gap;
    definitions only (Components.uss draws with them), on theme tokens or the 4 / 8 scale (D7). */
 
 .ts-composed,
 .ts-el {
-    /* Type sizes per element and size option (small / medium / large) */
-    --ts-el-title-s: var(--ts-size-title);
-    --ts-el-title-m: 28px;
-    --ts-el-title-l: 32px;
-    --ts-el-heading-s: var(--ts-size-heading);
-    --ts-el-heading-m: var(--ts-size-title);
-    --ts-el-heading-l: 28px;
-    --ts-el-eyebrow-s: 13px;
-    --ts-el-eyebrow-m: var(--ts-size-caption);
-    --ts-el-eyebrow-l: var(--ts-size-body);
-    --ts-el-lede-s: 17px;
-    --ts-el-lede-m: var(--ts-size-lede);
-    --ts-el-lede-l: 21px;
-    --ts-el-body-s: 15px;
-    --ts-el-body-m: 17px;
-    --ts-el-body-l: var(--ts-size-lede);
-    --ts-el-quote-s: var(--ts-size-heading);
-    --ts-el-quote-m: var(--ts-size-quote);
-    --ts-el-quote-l: var(--ts-size-title);
-    --ts-el-dropcap-s: 52px;
-    --ts-el-dropcap-m: 60px;
-    --ts-el-dropcap-l: 68px;
     /* The space between two rows, and the tighter pairs (an eyebrow over its title, a heading over its text) */
     --ts-el-gap: var(--ts-space-4);
     --ts-el-gap-tight: var(--ts-space-1);
@@ -40,13 +18,11 @@
     --ts-el-space-l: 48px;
     /* A whole touch target (the Open Row) */
     --ts-el-touch: 48px;
-    /* The media rows: the gap around them, the frame's corner, the caption and credit sizes, the page's top padding a first full-bleed
+    /* The media rows: the gap around them, the frame's corner, the page's top padding a first full-bleed
        picture takes back (minus the page's top padding below), how far a moving picture overhangs its frame on each side (10 % each side of
        a 120 % picture), the carousel's item width and gap (the prototype's 280 / 10) */
     --ts-el-gap-media: var(--ts-space-5);
     --ts-el-media-radius: var(--ts-radius-m);
-    --ts-el-caption: 15px;
-    --ts-el-credit: 13px;
     --ts-el-page-top-bleed: -24px;
     --ts-el-media-overscan-start: -10%;
     --ts-el-media-overscan-size: 120%;

@@ -439,6 +439,41 @@ MonoBehaviour:
       role: 
       state: 1
       note: 
+    - name: --ts-size-body-small
+      value:
+        value: 15
+        unit: 0
+      role: 
+      state: 0
+      note: TsText body, Size s (a story row small body, a media caption)
+    - name: --ts-size-lede-large
+      value:
+        value: 21
+        unit: 0
+      role: 
+      state: 0
+      note: TsText lede, Size l
+    - name: --ts-size-dropcap-small
+      value:
+        value: 52
+        unit: 0
+      role: 
+      state: 0
+      note: a raised first letter beside a small body
+    - name: --ts-size-dropcap-medium
+      value:
+        value: 60
+        unit: 0
+      role: 
+      state: 0
+      note: a raised first letter beside a medium body
+    - name: --ts-size-dropcap-large
+      value:
+        value: 68
+        unit: 0
+      role: 
+      state: 0
+      note: a raised first letter beside a large body
     - name: --ts-outline-width
       value:
         value: 0

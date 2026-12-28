@@ -447,7 +447,7 @@ namespace TileStories.Tests
                 "the own row, the linked title; the broken link draws nothing");
             var title = (LineElement)preview.Shown[1].Component;
             Assert.AreEqual("The gate of the old town", title.Text.text.Substring(title.Text.text.IndexOf('>') + 1), "the link shows its Page row's words");
-            Assert.IsTrue(title.ClassListContains("ts-el--size-l"), "...in the link's own size (Custom keeps each row's style)");
+            Assert.IsTrue(title.Root.ClassListContains("ts-el--size-l"), "...in the link's own size (Custom keeps each row's style)");
             Assert.AreEqual("TEASER OF THE PREVIEW ONLY", ((LineElement)preview.Shown[0].Component).Text.text.Substring(((LineElement)preview.Shown[0].Component).Text.text.IndexOf('>') + 1));
             yield return Capture("custom_preview_light", null);
         }

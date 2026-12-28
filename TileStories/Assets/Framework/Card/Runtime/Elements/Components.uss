@@ -19,10 +19,10 @@
 /* (the pairs' tighter gaps and the first row's none: at the end of this sheet, two classes, so they win over a kind's own margin) */
 
 /* The words of a one-line element and of the long texts: every tone colours the WORDS (Family is painted from code: the block's family) */
-.ts-el__text,
+.ts-el .ts-el__text,
 .ts-el .ts-el__paragraph,
-.ts-el-list__words,
-.ts-el-list__number {
+.ts-el .ts-el-list__words,
+.ts-el .ts-el-list__number {
     color: var(--ts-ink);
     white-space: normal;
     margin: 0;
@@ -75,35 +75,11 @@
     --ts-el-leading: 90;
 }
 
-.ts-el-title .ts-el__text {
-    -unity-font-style: bold;
-}
-
-.ts-el-title.ts-el--size-s .ts-el__text { font-size: var(--ts-el-title-s); }
-.ts-el-title.ts-el--size-m .ts-el__text { font-size: var(--ts-el-title-m); }
-.ts-el-title.ts-el--size-l .ts-el__text { font-size: var(--ts-el-title-l); }
-
 .ts-el-heading {
     --ts-el-leading: 92;
     margin-top: var(--ts-el-gap-section);
 }
 
-.ts-el-heading .ts-el__text {
-    -unity-font-style: bold;
-}
-
-.ts-el-heading.ts-el--size-s .ts-el__text { font-size: var(--ts-el-heading-s); }
-.ts-el-heading.ts-el--size-m .ts-el__text { font-size: var(--ts-el-heading-m); }
-.ts-el-heading.ts-el--size-l .ts-el__text { font-size: var(--ts-el-heading-l); }
-
-.ts-el-eyebrow .ts-el__text {
-    -unity-font-style: bold;
-    letter-spacing: 1px;
-}
-
-.ts-el-eyebrow.ts-el--size-s .ts-el__text { font-size: var(--ts-el-eyebrow-s); }
-.ts-el-eyebrow.ts-el--size-m .ts-el__text { font-size: var(--ts-el-eyebrow-m); }
-.ts-el-eyebrow.ts-el--size-l .ts-el__text { font-size: var(--ts-el-eyebrow-l); }
 
 /* ---------------- lede, paragraph ---------------- */
 
@@ -111,23 +87,10 @@
     --ts-el-leading: 109;
 }
 
-.ts-el-lede .ts-el__paragraph {
-    -unity-font-style: normal;
-}
-
-/* (four classes: a row's Size option wins over the open section's body size, PoiCard.uss, wherever the sheets load) */
-.ts-el.ts-el-lede.ts-el--size-s .ts-el__paragraph { font-size: var(--ts-el-lede-s); }
-.ts-el.ts-el-lede.ts-el--size-m .ts-el__paragraph { font-size: var(--ts-el-lede-m); }
-.ts-el.ts-el-lede.ts-el--size-l .ts-el__paragraph { font-size: var(--ts-el-lede-l); }
-
 .ts-el-paragraph {
     --ts-el-leading: 123;
 }
 
-/* (four classes: a row's Size option wins over the open section's body size, PoiCard.uss, wherever the sheets load) */
-.ts-el.ts-el-paragraph.ts-el--size-s .ts-el__paragraph { font-size: var(--ts-el-body-s); }
-.ts-el.ts-el-paragraph.ts-el--size-m .ts-el__paragraph { font-size: var(--ts-el-body-m); }
-.ts-el.ts-el-paragraph.ts-el--size-l .ts-el__paragraph { font-size: var(--ts-el-body-l); }
 
 /* The drop cap: the display face's letter in the family colour, as tall as the two lines beside it; the words beside it and under it
    read as ONE paragraph (no paragraph gap between them) */
@@ -142,9 +105,9 @@
     overflow: visible;
 }
 
-.ts-el-paragraph.ts-el--size-s .card-text__dropcap { font-size: var(--ts-el-dropcap-s); height: 48px; margin-top: -8px; }
-.ts-el-paragraph.ts-el--size-m .card-text__dropcap { font-size: var(--ts-el-dropcap-m); height: 54px; margin-top: -10px; }
-.ts-el-paragraph.ts-el--size-l .card-text__dropcap { font-size: var(--ts-el-dropcap-l); height: 61px; margin-top: -11px; }
+.ts-el-paragraph.ts-el--size-s .card-text__dropcap { font-size: var(--ts-size-dropcap-small); height: 48px; margin-top: -8px; }
+.ts-el-paragraph.ts-el--size-m .card-text__dropcap { font-size: var(--ts-size-dropcap-medium); height: 54px; margin-top: -10px; }
+.ts-el-paragraph.ts-el--size-l .card-text__dropcap { font-size: var(--ts-size-dropcap-large); height: 61px; margin-top: -11px; }
 
 .ts-el-paragraph .card-text__beside-cap--flow {
     margin-bottom: 0;
@@ -175,14 +138,9 @@
     padding: var(--ts-space-4) var(--ts-space-4) var(--ts-space-1) var(--ts-space-4);
 }
 
-.ts-el-callout__title {
-    font-size: var(--ts-el-eyebrow-s);
-    -unity-font-style: bold;
-    letter-spacing: 1px;
+.ts-el-callout .ts-el-callout__title {
     color: var(--ts-ink);
-    white-space: normal;
     margin: 0 0 var(--ts-space-2) 0;
-    padding: 0;
 }
 
 .ts-el-callout.ts-el--tone-neutral {
@@ -197,9 +155,6 @@
 /* the dark plate is the highlight: no bar (a light edge on its rounded corner read as a flaw) */
 .ts-el-callout.ts-el--tone-inverse .ts-el-callout__bar { display: none; }
 
-.ts-el-callout.ts-el--size-s .ts-el__paragraph { font-size: var(--ts-el-body-s); }
-.ts-el-callout.ts-el--size-m .ts-el__paragraph { font-size: var(--ts-el-body-m); }
-.ts-el-callout.ts-el--size-l .ts-el__paragraph { font-size: var(--ts-el-body-l); }
 
 /* ---------------- pull quote ---------------- */
 
@@ -228,16 +183,9 @@
     margin-bottom: var(--ts-space-2);
 }
 
-.ts-el-pull-quote.ts-el--size-s .ts-el__paragraph { font-size: var(--ts-el-quote-s); }
-.ts-el-pull-quote.ts-el--size-m .ts-el__paragraph { font-size: var(--ts-el-quote-m); }
-.ts-el-pull-quote.ts-el--size-l .ts-el__paragraph { font-size: var(--ts-el-quote-l); }
 
-.ts-el-pull-quote__attribution {
-    font-size: var(--ts-size-caption);
-    color: var(--ts-ink-2);
-    white-space: normal;
+.ts-el-pull-quote .ts-el-pull-quote__attribution {
     margin: 0 0 var(--ts-space-2) 0;
-    padding: 0;
 }
 
 .ts-el-pull-quote__bar {
@@ -284,7 +232,6 @@
 .ts-el-list__number {
     min-width: 24px;
     margin: 0 var(--ts-space-1) 0 0;
-    -unity-font-style: bold;
 }
 
 .ts-el-list__words {
@@ -292,9 +239,6 @@
     flex-shrink: 1;
 }
 
-.ts-el-list.ts-el--size-s .ts-el-list__words, .ts-el-list.ts-el--size-s .ts-el-list__number { font-size: var(--ts-el-body-s); }
-.ts-el-list.ts-el--size-m .ts-el-list__words, .ts-el-list.ts-el--size-m .ts-el-list__number { font-size: var(--ts-el-body-m); }
-.ts-el-list.ts-el--size-l .ts-el-list__words, .ts-el-list.ts-el--size-l .ts-el-list__number { font-size: var(--ts-el-body-l); }
 
 /* ---------------- divider, spacer ---------------- */
 
@@ -356,20 +300,8 @@
     margin-top: var(--ts-space-2);
 }
 
-.ts-el-media__caption {
-    font-size: var(--ts-el-caption);
-    color: var(--ts-ink-2);
-    white-space: normal;
-    margin: 0;
-    padding: 0;
-}
-
-.ts-el-media__credit {
-    font-size: var(--ts-el-credit);
-    color: var(--ts-ink-2);
-    white-space: normal;
+.ts-el-media__words .ts-el-media__credit {
     margin: var(--ts-space-1) 0 0 0;
-    padding: 0;
 }
 
 /* The pair: two figures of one width side by side, the gap between them; each caption bold (a label: "Before 1755") */

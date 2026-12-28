@@ -1,14 +1,14 @@
+// The lede and paragraph elements: long text as kit TsText paragraphs.
+// CardTextView wears TsText lede / body on the row's Size; Drop Cap On raises the first letter beside the first lines, the rest under it.
+// Tone colours the words (the drop cap wears the family colour whatever the tone: an ornament); alignment is a class.
 using UnityEngine.UIElements;
+using TileStories.Services;
 
 namespace TileStories.Card
 {
-    // The lede and paragraph elements (_3.3 R14.2): long text through the card's CardTextView (paragraphs, glossary words with their
-    // definitions). The lede is the larger opening that sums the story up; a paragraph with Drop Cap On raises its first letter in the
-    // display face beside its first lines, the rest running the full width under it (CardTextView.DropCapFlow, the prototype's magazine).
-    // Tone colours the words (the drop cap wears the family colour whatever the tone: it is an ornament); size and alignment are classes.
-    public sealed class ProseElement : VisualElement, IElementComponent
+    public sealed class ProseElement : IElementComponent
     {
-        public VisualElement Root => this;
+        public VisualElement Root { get; } = new();
         public CardTextView Text { get; }
         public string Kind { get; }
 
@@ -20,20 +20,19 @@ namespace TileStories.Card
         public ProseElement(string kind)
         {
             Kind = kind;
-            ElementStyle.Init(this, kind);
-            Text = new CardTextView("ts-el__paragraph");
-            Add(Text.Root);
-            _tint = new NavTint(this);
-            RegisterCallback<CustomStyleResolvedEvent>(_ =>
+            ElementStyle.Init(Root, kind);
+            Text = new CardTextView("ts-el__paragraph", TsText.Block, TsText.Block + "--" + (kind == BuiltInElements.Lede ? "lede" : "body"));
+            Root.Add(Text.Root);
+            _tint = new NavTint(Root);
+            Root.RegisterCallback<CustomStyleResolvedEvent>(_ =>
             {
-                float leading = ElementStyle.LeadingOf(this);
+                float leading = ElementStyle.LeadingOf(Root);
                 if (leading == _leading) return;
                 _leading = leading;
                 if (_context != null) Show();
             });
         }
 
-        // Whether the bound row raises its first letter
         public bool HasDropCap => Kind == BuiltInElements.Paragraph && _context != null &&
                                   _context.StyleOf(BuiltInElements.DropCapStyle, _row) == BuiltInElements.On;
 
@@ -54,9 +53,10 @@ namespace TileStories.Card
 
         private void Show()
         {
-            ElementStyle.Apply(this, _row, _context);
+            ElementStyle.Apply(Root, _row, _context);
             string words = new BlockFieldReader(null, _context.At).ItemText(_row.Data, BuiltInElements.TextField);
             Text.Leading = _leading;
+            Text.Size = ElementStyle.SizeOf(_row, _context);
             Text.Bind(GlossaryMarkup.Paragraphs(words), _context.Block?.Glossary,
                 HasDropCap ? CardTextView.FirstParagraph.DropCapFlow : CardTextView.FirstParagraph.Normal);
             Unpaint();

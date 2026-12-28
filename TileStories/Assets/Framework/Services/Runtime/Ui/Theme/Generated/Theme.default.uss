@@ -158,6 +158,16 @@
     /* U-MD-3D-WORLD: a caption on a piece in the world (md-13): smaller than the page's, the piece is smaller than the screen */
     --ts-size-caption-world: 12px;
     --ts-size-title-large: 32px;
+    /* TsText body, Size s (a story row small body, a media caption) */
+    --ts-size-body-small: 15px;
+    /* TsText lede, Size l */
+    --ts-size-lede-large: 21px;
+    /* a raised first letter beside a small body */
+    --ts-size-dropcap-small: 52px;
+    /* a raised first letter beside a medium body */
+    --ts-size-dropcap-medium: 60px;
+    /* a raised first letter beside a large body */
+    --ts-size-dropcap-large: 68px;
     --ts-outline-width: 0px;
     --ts-size-display-xl: 64px;
     --ts-display-size: var(--ts-size-display-xl);
@@ -718,8 +728,10 @@
     --ts-media-progress-foot: 8px;
     /* AT-255 (U-CL V12 cycle 2): the V12d head pill and item picture */
     --ts-media-progress-height: 4px;
-    --ts-cmp-plink-picture-stacked: 96px;
+    /* U-CL-CARD-3 E1: TsPageLink, a neighbour page card's least height (the card page foot) */
     --ts-cmp-page-link-min: 60px;
+    /* U-CL-CARD-3 B3b2: TsPictureLink Stacked, the picture over the words (the card's related strip) */
+    --ts-cmp-plink-picture-stacked: 96px;
     /* AT-255 (U-CL V12 cycle 2): the V12d item command floors */
     --ts-commands-item-height: 62px;
     /* AT-255 (U-CL V12 cycle 2): the V12d item command floors */
@@ -1913,6 +1925,11 @@
     --ts-size-eyebrow: 13px;
     --ts-size-caption-world: 12px;
     --ts-size-title-large: 32px;
+    --ts-size-body-small: 15px;
+    --ts-size-lede-large: 21px;
+    --ts-size-dropcap-small: 52px;
+    --ts-size-dropcap-medium: 60px;
+    --ts-size-dropcap-large: 68px;
     --ts-outline-width: 0px;
     --ts-size-display-xl: 64px;
     --ts-display-size: var(--ts-size-display-xl);
@@ -2240,8 +2257,8 @@
     --ts-media-progress-inset: 12px;
     --ts-media-progress-foot: 8px;
     --ts-media-progress-height: 4px;
-    --ts-cmp-plink-picture-stacked: 96px;
     --ts-cmp-page-link-min: 60px;
+    --ts-cmp-plink-picture-stacked: 96px;
     --ts-commands-item-height: 62px;
     --ts-commands-item-pad: 5px;
     --ts-commands-key: 52px;
@@ -4405,6 +4422,11 @@
     --ts-size-eyebrow: 13px;
     --ts-size-caption-world: 13px;
     --ts-size-title-large: 28.8px;
+    --ts-size-body-small: 13.5px;
+    --ts-size-lede-large: 18.9px;
+    --ts-size-dropcap-small: 46.8px;
+    --ts-size-dropcap-medium: 54px;
+    --ts-size-dropcap-large: 61.2px;
     --ts-size-display-xl: 57.6px;
     --ts-size-stat: 30.6px;
     --ts-size-ornament: 57.6px;
@@ -4453,6 +4475,11 @@
     --ts-size-eyebrow: 14px;
     --ts-size-caption-world: 13px;
     --ts-size-title-large: 36px;
+    --ts-size-body-small: 16.2px;
+    --ts-size-lede-large: 22.7px;
+    --ts-size-dropcap-small: 56.2px;
+    --ts-size-dropcap-medium: 64.8px;
+    --ts-size-dropcap-large: 73.4px;
     --ts-size-display-xl: 72px;
     --ts-size-stat: 38.3px;
     --ts-size-ornament: 72px;
@@ -4501,6 +4528,11 @@
     --ts-size-eyebrow: 14px;
     --ts-size-caption-world: 13px;
     --ts-size-title-large: 36px;
+    --ts-size-body-small: 16.2px;
+    --ts-size-lede-large: 22.7px;
+    --ts-size-dropcap-small: 56.2px;
+    --ts-size-dropcap-medium: 64.8px;
+    --ts-size-dropcap-large: 73.4px;
     --ts-size-display-xl: 72px;
     --ts-size-stat: 38.3px;
     --ts-size-ornament: 72px;
@@ -4553,6 +4585,11 @@
     --ts-size-eyebrow: 15.6px;
     --ts-size-caption-world: 14.4px;
     --ts-size-title-large: 40px;
+    --ts-size-body-small: 18px;
+    --ts-size-lede-large: 25.2px;
+    --ts-size-dropcap-small: 62.4px;
+    --ts-size-dropcap-medium: 72px;
+    --ts-size-dropcap-large: 81.6px;
     --ts-size-display-xl: 80px;
     --ts-size-stat: 42.5px;
     --ts-size-ornament: 80px;
@@ -4601,6 +4638,11 @@
     --ts-size-eyebrow: 15.6px;
     --ts-size-caption-world: 14.4px;
     --ts-size-title-large: 40px;
+    --ts-size-body-small: 18px;
+    --ts-size-lede-large: 25.2px;
+    --ts-size-dropcap-small: 62.4px;
+    --ts-size-dropcap-medium: 72px;
+    --ts-size-dropcap-large: 81.6px;
     --ts-size-display-xl: 80px;
     --ts-size-stat: 42.5px;
     --ts-size-ornament: 80px;
@@ -4650,6 +4692,11 @@
     --ts-size-eyebrow: 15.6px;
     --ts-size-caption-world: 14.4px;
     --ts-size-title-large: 38.4px;
+    --ts-size-body-small: 18px;
+    --ts-size-lede-large: 25.2px;
+    --ts-size-dropcap-small: 62.4px;
+    --ts-size-dropcap-medium: 72px;
+    --ts-size-dropcap-large: 81.6px;
     --ts-size-display-xl: 76.8px;
     --ts-size-stat: 40.8px;
     --ts-size-ornament: 76.8px;
@@ -4698,6 +4745,11 @@
     --ts-size-eyebrow: 18.7px;
     --ts-size-caption-world: 17.3px;
     --ts-size-title-large: 48px;
+    --ts-size-body-small: 21.6px;
+    --ts-size-lede-large: 30.2px;
+    --ts-size-dropcap-small: 74.9px;
+    --ts-size-dropcap-medium: 86.4px;
+    --ts-size-dropcap-large: 97.9px;
     --ts-size-display-xl: 96px;
     --ts-size-stat: 51px;
     --ts-size-ornament: 96px;
@@ -4746,6 +4798,11 @@
     --ts-size-eyebrow: 18.7px;
     --ts-size-caption-world: 17.3px;
     --ts-size-title-large: 48px;
+    --ts-size-body-small: 21.6px;
+    --ts-size-lede-large: 30.2px;
+    --ts-size-dropcap-small: 74.9px;
+    --ts-size-dropcap-medium: 86.4px;
+    --ts-size-dropcap-large: 97.9px;
     --ts-size-display-xl: 96px;
     --ts-size-stat: 51px;
     --ts-size-ornament: 96px;
@@ -4795,6 +4852,11 @@
     --ts-size-eyebrow: 17.7px;
     --ts-size-caption-world: 16.3px;
     --ts-size-title-large: 43.5px;
+    --ts-size-body-small: 20.4px;
+    --ts-size-lede-large: 28.6px;
+    --ts-size-dropcap-small: 70.7px;
+    --ts-size-dropcap-medium: 81.6px;
+    --ts-size-dropcap-large: 92.5px;
     --ts-size-display-xl: 87px;
     --ts-size-stat: 46.2px;
     --ts-size-ornament: 87px;
@@ -4843,6 +4905,11 @@
     --ts-size-eyebrow: 21.2px;
     --ts-size-caption-world: 19.6px;
     --ts-size-title-large: 54.4px;
+    --ts-size-body-small: 24.5px;
+    --ts-size-lede-large: 34.3px;
+    --ts-size-dropcap-small: 84.9px;
+    --ts-size-dropcap-medium: 97.9px;
+    --ts-size-dropcap-large: 111px;
     --ts-size-display-xl: 108.8px;
     --ts-size-stat: 57.8px;
     --ts-size-ornament: 108.8px;
@@ -4891,6 +4958,11 @@
     --ts-size-eyebrow: 21.2px;
     --ts-size-caption-world: 19.6px;
     --ts-size-title-large: 54.4px;
+    --ts-size-body-small: 24.5px;
+    --ts-size-lede-large: 34.3px;
+    --ts-size-dropcap-small: 84.9px;
+    --ts-size-dropcap-medium: 97.9px;
+    --ts-size-dropcap-large: 111px;
     --ts-size-display-xl: 108.8px;
     --ts-size-stat: 57.8px;
     --ts-size-ornament: 108.8px;

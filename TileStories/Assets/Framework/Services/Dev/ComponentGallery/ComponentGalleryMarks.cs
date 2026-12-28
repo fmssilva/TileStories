@@ -48,6 +48,7 @@ namespace TileStories.DevTools
             page.Add(Blocks());
             page.Add(Talk());
             page.Add(Places());
+            page.Add(TypeSizes());
             return page;
         }
 
@@ -139,6 +140,20 @@ namespace TileStories.DevTools
             return Section("Talk and stories parts (U-CL-CARD-3 B2): initials, centred grid, a plain thread, a choice's verdict, a pager, page links, a spaced column with a held ring icon",
                 Cell("Initials", person), Cell("Grid, centred", sides), Cell("Thread: plain and mine", thread), Cell("Verdict: right and wrong", verdict),
                 Cell("Pager", pager), Cell("Page links: previous, next (End)", foot), Cell("Grid, spaced (one column)", column));
+        }
+
+        private static VisualElement TypeSizes()
+        {
+            var section = Section("Type sizes (U-CL-CARD-3 E2a): each story role at s, m, l (a story row's Size)");
+            section.name = "marks-type-sizes";
+            foreach (string role in new[] { "title", "heading", "eyebrow", "lede", "body", "quote" })
+            {
+                var line = Line();
+                foreach (string size in new[] { "s", "m", "l" })
+                    line.Add(new TsText(role + " " + size, role) { Size = size, name = "marks-type-" + role + "-" + size, style = { marginRight = 12 } });
+                section.Add(line);
+            }
+            return section;
         }
 
         private static VisualElement Pair(string words, string value, string role)

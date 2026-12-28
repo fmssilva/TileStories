@@ -22,6 +22,7 @@ namespace TileStories.Card
         public string OpenTerm { get; private set; }
 
         public float Leading { get; set; }
+        public string Size { get; set; } = "";
         public Label FlowBeside { get; private set; }
         public Label FlowUnder { get; private set; }
 
@@ -71,7 +72,7 @@ namespace TileStories.Card
             for (int i = 0; i < paragraphs.Count; i++)
             {
                 string text = paragraphs[i];
-                var label = _paragraphs.Take();
+                var label = Sized(_paragraphs.Take());
                 label.EnableInClassList("card-text__lede", i == 0 && first == FirstParagraph.Lede);
                 if (i == 0 && first == FirstParagraph.DropCapFlow && TrySplitInitial(text, out string flowInitial, out string flowRest))
                 {
@@ -82,7 +83,7 @@ namespace TileStories.Card
                     _capRow.Add(label);
                     Root.Add(_capRow);
                     FlowBeside = label;
-                    FlowUnder = _paragraphs.Take();
+                    FlowUnder = Sized(_paragraphs.Take());
                     FlowUnder.text = "";
                     FlowUnder.style.display = DisplayStyle.None;
                     Root.Add(FlowUnder);
@@ -175,6 +176,13 @@ namespace TileStories.Card
             initial = paragraph.Substring(0, 1);
             rest = paragraph.Substring(1);
             return true;
+        }
+
+        private Label Sized(Label label)
+        {
+            foreach (string size in TileStories.Services.TsText.Sizes)
+                if (TileStories.Services.TsText.SizeClass(size) is string c) label.EnableInClassList(c, _kitClasses.Length > 0 && size == Size);
+            return label;
         }
 
         private Label NewParagraph(int at)

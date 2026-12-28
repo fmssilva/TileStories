@@ -1,17 +1,17 @@
-// The pull quote element (_3.3 R14.2): mark, words, who said it.
-// The tone colours the mark and the bar (neutral, family, accent; inverse on a dark plate); the words stay the page's ink.
+// The pull quote element: mark, quoted words, who said it.
+// The words are TsText quote on the row's Size, the attribution a TsText caption; tone colours the mark and the bar, the words stay ink.
 // Centred by default; the mark asks the Quote icon by function.
 using UnityEngine.UIElements;
 using TileStories.Services;
 
 namespace TileStories.Card
 {
-    public sealed class PullQuoteElement : VisualElement, IElementComponent
+    public sealed class PullQuoteElement : IElementComponent
     {
-        public VisualElement Root => this;
+        public VisualElement Root { get; } = new();
         public TsIcon Mark { get; }
         public CardTextView Quote { get; }
-        public Label Attribution { get; }
+        public TsText Attribution { get; }
         public VisualElement Bar { get; }
 
         private readonly NavTint _tint;
@@ -21,25 +21,25 @@ namespace TileStories.Card
 
         public PullQuoteElement()
         {
-            ElementStyle.Init(this, BuiltInElements.PullQuote);
+            ElementStyle.Init(Root, BuiltInElements.PullQuote);
             Mark = CardIconKeys.Glyph(TsIcons.Quote);
             Mark.name = "ts-el-quote-mark";
             Mark.AddToClassList("ts-el-pull-quote__mark");
-            Quote = new CardTextView("ts-el__paragraph");
+            Quote = new CardTextView("ts-el__paragraph", TsText.Block, TsText.Block + "--quote");
             Quote.Root.AddToClassList("ts-el-pull-quote__words");
             Quote.Root.AddToClassList(ElementStyle.DisplayClass);
-            Attribution = new Label { name = "ts-el-quote-attribution", pickingMode = PickingMode.Ignore };
+            Attribution = new TsText("", "caption") { name = "ts-el-quote-attribution", pickingMode = PickingMode.Ignore };
             Attribution.AddToClassList("ts-el-pull-quote__attribution");
             Bar = new VisualElement { name = "ts-el-quote-bar", pickingMode = PickingMode.Ignore };
             Bar.AddToClassList("ts-el-pull-quote__bar");
-            Add(Mark);
-            Add(Quote.Root);
-            Add(Attribution);
-            Add(Bar);
-            _tint = new NavTint(this);
-            RegisterCallback<CustomStyleResolvedEvent>(_ =>
+            Root.Add(Mark);
+            Root.Add(Quote.Root);
+            Root.Add(Attribution);
+            Root.Add(Bar);
+            _tint = new NavTint(Root);
+            Root.RegisterCallback<CustomStyleResolvedEvent>(_ =>
             {
-                float leading = ElementStyle.LeadingOf(this);
+                float leading = ElementStyle.LeadingOf(Root);
                 if (leading == _leading) return;
                 _leading = leading;
                 if (_context != null) Show();
@@ -58,18 +58,19 @@ namespace TileStories.Card
             _row = default;
             _context = null;
             Quote.Clear();
-            Attribution.text = "";
+            Attribution.Words = "";
             Unpaint();
         }
 
         private void Show()
         {
-            ElementStyle.Apply(this, _row, _context);
+            ElementStyle.Apply(Root, _row, _context);
             var read = new BlockFieldReader(null, _context.At);
             Quote.Leading = _leading;
+            Quote.Size = ElementStyle.SizeOf(_row, _context);
             Quote.Bind(GlossaryMarkup.Paragraphs(read.ItemText(_row.Data, BuiltInElements.TextField)), _context.Block?.Glossary);
-            Attribution.text = read.ItemText(_row.Data, BuiltInElements.AttributionField);
-            Attribution.style.display = Attribution.text.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
+            Attribution.Words = read.ItemText(_row.Data, BuiltInElements.AttributionField);
+            Attribution.style.display = Attribution.Words.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
             Unpaint();
             if (!ElementStyle.IsFamilyTone(_row, _context)) return;
             _tint.Ink(Mark, _context.FamilyToken);

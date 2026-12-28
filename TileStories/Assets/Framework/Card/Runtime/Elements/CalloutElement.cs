@@ -1,16 +1,16 @@
+// The callout element: a highlighted box, eyebrow title and body text.
+// A bar down its leading edge; the title is TsText eyebrow, the text TsText body on the row's Size. Tone is the box's:
+// neutral (a quiet well), family / accent (bar and title in that colour), inverse (a dark plate); the words stay the page's ink (R12.6).
 using UnityEngine.UIElements;
+using TileStories.Services;
 
 namespace TileStories.Card
 {
-    // The callout element (_3.3 R14.2, the prototype's "What was inside" box): a highlighted box with a bar down its leading edge, an optional
-    // short title in small capitals and its text. The TONE is the box's: neutral (a quiet well), family (the bar and title in the block
-    // family's colour), accent (in the accent), inverse (light words on a dark plate). The words themselves stay the page's ink on the
-    // surface (family colours keep 7:1 there, not on a tinted well -- measured, R12.6).
-    public sealed class CalloutElement : VisualElement, IElementComponent
+    public sealed class CalloutElement : IElementComponent
     {
-        public VisualElement Root => this;
+        public VisualElement Root { get; } = new();
         public VisualElement Bar { get; }
-        public Label Title { get; }
+        public TsText Title { get; }
         public CardTextView Text { get; }
 
         private readonly NavTint _tint;
@@ -20,22 +20,22 @@ namespace TileStories.Card
 
         public CalloutElement()
         {
-            ElementStyle.Init(this, BuiltInElements.Callout);
+            ElementStyle.Init(Root, BuiltInElements.Callout);
             Bar = new VisualElement { name = "ts-el-callout-bar", pickingMode = PickingMode.Ignore };
             Bar.AddToClassList("ts-el-callout__bar");
             var column = new VisualElement { pickingMode = PickingMode.Ignore };
             column.AddToClassList("ts-el-callout__body");
-            Title = new Label { name = "ts-el-callout-title", pickingMode = PickingMode.Ignore };
+            Title = new TsText("", "eyebrow") { name = "ts-el-callout-title", pickingMode = PickingMode.Ignore, Size = "s" };
             Title.AddToClassList("ts-el-callout__title");
-            Text = new CardTextView("ts-el__paragraph");
+            Text = new CardTextView("ts-el__paragraph", TsText.Block, TsText.Block + "--body");
             column.Add(Title);
             column.Add(Text.Root);
-            Add(Bar);
-            Add(column);
-            _tint = new NavTint(this);
-            RegisterCallback<CustomStyleResolvedEvent>(_ =>
+            Root.Add(Bar);
+            Root.Add(column);
+            _tint = new NavTint(Root);
+            Root.RegisterCallback<CustomStyleResolvedEvent>(_ =>
             {
-                float leading = ElementStyle.LeadingOf(this);
+                float leading = ElementStyle.LeadingOf(Root);
                 if (leading == _leading) return;
                 _leading = leading;
                 if (_context != null) Show();
@@ -54,18 +54,19 @@ namespace TileStories.Card
             _row = default;
             _context = null;
             Text.Clear();
-            Title.text = "";
+            Title.Words = "";
             Unpaint();
         }
 
         private void Show()
         {
-            ElementStyle.Apply(this, _row, _context);
+            ElementStyle.Apply(Root, _row, _context);
             var read = new BlockFieldReader(null, _context.At);
             string title = read.ItemText(_row.Data, BuiltInElements.CalloutTitleField);
-            Title.text = ElementStyle.Capitals(title, _context.Language);
+            Title.Words = ElementStyle.Capitals(title, _context.Language);
             Title.style.display = title.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
             Text.Leading = _leading;
+            Text.Size = ElementStyle.SizeOf(_row, _context);
             Text.Bind(GlossaryMarkup.Paragraphs(read.ItemText(_row.Data, BuiltInElements.TextField)), _context.Block?.Glossary);
             Unpaint();
             if (!ElementStyle.IsFamilyTone(_row, _context)) return;
