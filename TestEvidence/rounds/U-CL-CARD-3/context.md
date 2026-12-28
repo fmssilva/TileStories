@@ -1,5 +1,5 @@
 # Context: U-CL-CARD-3 (generated: `python tools/ctx.py --round U-CL-CARD-3`; never edit by hand)
-<!-- ctx-fingerprint {"card:code:TileStories/Assets/Framework/Services/Editor/Design": "589731415aba", "card:code:TileStories/Assets/Framework/Services/Runtime/Gestures": "27d51631f876", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui": "ea82bdcda851", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Components/Surfaces": "69be11bfa2c2", "card:ed:1.2.3": "2205afd3d8ef", "card:kit parts": "b1ccd08f656c", "pack": "0cf51ac6beb8", "proj_guides/_4.2_TileStories_Lab/design_review/decisions/detail-card.md#all": "1f87013090bf", "proj_guides/domains/app-tab/_app-tab.md#2": "f71d430f4ff1"} -->
+<!-- ctx-fingerprint {"card:code:TileStories/Assets/Framework/Services/Editor/Design": "589731415aba", "card:code:TileStories/Assets/Framework/Services/Runtime/Gestures": "27d51631f876", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui": "ea82bdcda851", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Components/Surfaces": "69be11bfa2c2", "card:ed:1.2.3": "2205afd3d8ef", "card:kit parts": "b1ccd08f656c", "pack": "0b06210923d1", "proj_guides/_4.2_TileStories_Lab/design_review/decisions/detail-card.md#all": "1f87013090bf", "proj_guides/domains/app-tab/_app-tab.md#2": "f71d430f4ff1"} -->
 
 - The floor, not the ceiling: plan from these cards, and descend with `ctx.py --level L2 <id>` (or L1 of any domain) wherever the plan needs more. The plan lists the nodes it read and any owner missing here (= a question).
 - Sources: proj_guides/domains/app-tab/_app-tab.md S2.
@@ -432,7 +432,7 @@ unity: LineRule (outline, ring, brush, light, halo) on TsSurface + TsVolume, TsG
 
 # L2 design: kit parts the Paths files use (94, most used first; reuse them, never copy)
 
-- TsIcons, TsText, TsDivider, TsIconButton, TsNavBar, TsTopBar, TsIcon, TsButton, TsSurface, TsChevron, TsSheet, TsChip, TsPanelBar, TsLight, TsPanel, TsField, TsTimeline, TsListRow, TsTap, TsAvatarButton, TsScreen, TsSegmented, TsVolume, TsStatusDot (+70 more); the full rows of the first 8 below, the rest `--level L2 kit:<Part>`
+- TsIcons, TsText, TsDivider, TsIconButton, TsNavBar, TsTopBar, TsIcon, TsButton, TsSurface, TsChevron, TsChip, TsSheet, TsPanelBar, TsLight, TsPanel, TsField, TsTimeline, TsListRow, TsTap, TsAvatarButton, TsScreen, TsSegmented, TsVolume, TsStatusDot (+70 more); the full rows of the first 8 below, the rest `--level L2 kit:<Part>`
 - TsIcons: file ``Ui/Components/Icons/TsIcons.cs`` . block -
 - The kit's icons by function: drawing, family, state pair, frames, mood.
 - options: -

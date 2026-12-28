@@ -15,6 +15,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 |---|---|---|
 | the kind discs' words («Gallery», «Then & now», «3D», «360°») | `SubRowView` (Media filters head and sub-row) | four kinds whose icons alone do not say which is which (MD-607, the mockup's head) |
 | «Again» | `AnimationOverlay` (Media animation, at its end) | the one action left when a played animation ends; MD-559/589 name it |
+| the author's action words on card blocks («Watch», «Tell it on the wall», «Read the story ›», «Tap to reveal», Actions block words) | the card's block views (U-CL-CARD-3) | the mockups dc-13 / dc-14 show them worded; answers and poll options are content (TsChoice), not labels |
 | the tabs' words (Explore · Guide · You; About · Stories · Media …) | `TsNavBar` (the app's and the card's nav bar) | a tab bar, not a button row: the sections' names (NB-02) |
 | «See it on screen» · «Continue on the wall» | `ArStatusPanelView` (the lost wall's question, U-WC2-3) | a question whose two answers must be read, each with its icon (§20b decided words) |
 | «Well done!» · «Route complete!» · «Next» (AppWords `celebrate_goal`, `celebrate_route`, `celebrate_next`) | `CelebrateEffect` goal forms: Stars panel, Medal, Confetti (`Helpers.Celebrate(Goal/Route)`, the client's Screen UI row) | a goal's panel says what was reached and its one gold CTA goes on; the client may pass its own words (`HelperTarget.NextWords`) (U-KIT-HELPERS-3, Go 4) |
