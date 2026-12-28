@@ -2853,6 +2853,34 @@ MonoBehaviour:
       role: 
       state: 0
       note: 'U-CL-CARD-3 E1: TsPageLink, a neighbour page card''s least height (the card page foot)'
+    - name: --ts-cmp-divider-strong
+      value:
+        value: 4
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3 E2b: TsDivider Strong, the heavier track (a callout or quote bar)'
+    - name: --ts-cmp-list-bullet
+      value:
+        value: 6
+        unit: 0
+      role: 
+      state: 0
+      note: U-CL-CARD-3 E2b: TsListPoint, the round bullet
+    - name: --ts-cmp-list-bullet-top
+      value:
+        value: 10
+        unit: 0
+      role: 
+      state: 0
+      note: U-CL-CARD-3 E2b: TsListPoint, the bullet down to its first line middle
+    - name: --ts-cmp-list-number
+      value:
+        value: 24
+        unit: 0
+      role: 
+      state: 0
+      note: U-CL-CARD-3 E2b: TsListPoint, the number column least width
     - name: --ts-cmp-plink-picture-stacked
       value:
         value: 96
@@ -5349,6 +5377,41 @@ MonoBehaviour:
       role: 
       state: 0
       note: 
+    - name: --ts-cmp-card-quote-mark-width
+      value:
+        value: 56
+        unit: 0
+      role: 
+      state: 0
+      note: U-CL-CARD-3 E2b: the story pull quote mark, width
+    - name: --ts-cmp-card-quote-mark-height
+      value:
+        value: 44
+        unit: 0
+      role: 
+      state: 0
+      note: U-CL-CARD-3 E2b: the story pull quote mark, height
+    - name: --ts-cmp-card-quote-bar
+      value:
+        value: 48
+        unit: 0
+      role: 
+      state: 0
+      note: U-CL-CARD-3 E2b: the story pull quote closing line, length
+    - name: --ts-cmp-card-preview-fade
+      value:
+        value: 48
+        unit: 0
+      role: 
+      state: 0
+      note: U-CL-CARD-3 E2b: the composed preview cut, its fade height
+    - name: --ts-cmp-card-page-room
+      value:
+        value: 48
+        unit: 0
+      role: 
+      state: 0
+      note: U-CL-CARD-3 E2b: the story page, room under its last row
     numbers:
     - name: --ts-navbar-height
       value: 56
@@ -5367,6 +5430,16 @@ MonoBehaviour:
       state: 0
       note: AT-168 the Navigation bar's chosen pill, inset in its cell (TsNavBar;
         was NavTokens.uss' own)
+    - name: --ts-cmp-card-dropcap-pitch
+      value: 1.6
+      role: 
+      state: 0
+      note: U-CL-CARD-3 E2b: a story drop cap box, line pitch per body size (two lines tall)
+    - name: --ts-cmp-card-dropcap-lift
+      value: 0.16
+      role: 
+      state: 0
+      note: U-CL-CARD-3 E2b: a story drop cap, lift per cap size (to the first line top)
     durations: []
     easings: []
     fontStyles: []

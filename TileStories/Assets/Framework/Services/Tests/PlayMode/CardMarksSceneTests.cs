@@ -200,6 +200,58 @@ namespace TileStories.Tests
             }
         }
 
+        [UnityTest]
+        public IEnumerator AReadingList_ShowsItsMarkerOnly_NoDividersNoFrame_AndAStrongBarWearsItsInk_InEveryLook()
+        {
+            for (int look = 0; look < ComponentGalleryHarness.Looks.Length; look++)
+            {
+                yield return Show(look);
+                var section = Root.Q<VisualElement>("marks-reading-lists");
+                section.GetFirstAncestorOfType<ScrollView>().ScrollTo(section);
+                for (int f = 0; f < 4; f++) yield return null;
+                string what = "in " + ComponentGalleryHarness.Looks[look];
+                var bullets = Root.Q<TsList>("marks-list-bullet");
+                foreach (var frame in bullets.Query(className: "ts-frame").ToList())
+                    Assert.AreEqual(DisplayStyle.None, frame.resolvedStyle.display, what + ": a reading list wears no frame");
+                foreach (var point in bullets.Query<TsListPoint>().ToList())
+                {
+                    Assert.GreaterOrEqual(point.Bullet.worldBound.xMin, bullets.worldBound.xMin, what + ": the bullet sits inside its list");
+                    Assert.AreEqual(DisplayStyle.Flex, point.Bullet.resolvedStyle.display, what + ": a bullet list shows its bullets");
+                    Assert.AreEqual(DisplayStyle.None, point.Number.resolvedStyle.display, what + ": ...and no numbers");
+                    Assert.AreEqual(0f, point.resolvedStyle.borderBottomWidth, what + ": no divider under a point");
+                    Assert.Greater(point.Bullet.worldBound.yMin, point.Words.worldBound.yMin, what + ": the bullet sits down in the first line");
+                    Assert.Less(point.Bullet.worldBound.yMax, point.Words.worldBound.yMin + point.Words.resolvedStyle.fontSize * 1.4f, what + ": ...not under it");
+                }
+                var numbers = Root.Q<TsList>("marks-list-number").Query<TsListPoint>().ToList();
+                for (int i = 0; i < numbers.Count; i++)
+                {
+                    Assert.AreEqual(DisplayStyle.None, numbers[i].Bullet.resolvedStyle.display, what + ": a numbered list shows no bullets");
+                    Assert.AreEqual((i + 1) + ".", numbers[i].Number.text, what + ": its number");
+                }
+                foreach (string bar in new[] { "marks-bar-down", "marks-bar-across" })
+                {
+                    var line = Root.Q<TsDivider>(bar);
+                    Assert.IsTrue(ThemeController.TryResolverFor(line, out var theme), what + ": a theme");
+                    bool weighed = theme.TryPixels("--ts-cmp-divider-strong", out float strong);
+                    bool inked = theme.TryColour("--ts-accent", out var accent);
+                    Assert.IsTrue(weighed && inked, what + ": the strong weight and the ink are theme tokens");
+                    float side = line.Down ? line.resolvedStyle.width : line.resolvedStyle.height;
+                    Assert.AreEqual(strong, side, 0.5f, what + ": " + bar + " is as thick as the strong token");
+                    Assert.Greater(line.Down ? line.resolvedStyle.height : line.resolvedStyle.width, strong * 4f, what + ": " + bar + " has its length");
+                    Assert.AreEqual(accent, line.Painted, what + ": " + bar + " is painted in its ink");
+                    Assert.AreEqual(0f, line.resolvedStyle.backgroundColor.a, what + ": " + bar + " shows no hairline under its ink");
+                }
+                var (style, mode) = ComponentGalleryHarness.Looks[look];
+                yield return ThemePixelSet.GrabStill("reading_lists", section, render =>
+                {
+                    string to = Path.Combine(Application.dataPath, "..", "TestEvidence", "rounds", "U-CL-CARD-3");
+                    Directory.CreateDirectory(to);
+                    File.WriteAllBytes(Path.Combine(to, "reading_lists_" + style + "_" + mode + ".png"), render.EncodeToPNG());
+                    Object.Destroy(render);
+                });
+            }
+        }
+
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_CardMarks_FourLooks_AndTheirOptions()
         {

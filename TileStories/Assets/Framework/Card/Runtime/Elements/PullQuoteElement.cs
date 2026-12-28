@@ -12,7 +12,7 @@ namespace TileStories.Card
         public TsIcon Mark { get; }
         public CardTextView Quote { get; }
         public TsText Attribution { get; }
-        public VisualElement Bar { get; }
+        public TsDivider Bar { get; }
 
         private readonly NavTint _tint;
         private float _leading;
@@ -30,7 +30,7 @@ namespace TileStories.Card
             Quote.Root.AddToClassList(ElementStyle.DisplayClass);
             Attribution = new TsText("", "caption") { name = "ts-el-quote-attribution", pickingMode = PickingMode.Ignore };
             Attribution.AddToClassList("ts-el-pull-quote__attribution");
-            Bar = new VisualElement { name = "ts-el-quote-bar", pickingMode = PickingMode.Ignore };
+            Bar = new TsDivider(TsDivider.Track) { name = "ts-el-quote-bar", Strong = true, pickingMode = PickingMode.Ignore };
             Bar.AddToClassList("ts-el-pull-quote__bar");
             Root.Add(Mark);
             Root.Add(Quote.Root);
@@ -45,6 +45,8 @@ namespace TileStories.Card
                 if (_context != null) Show();
             });
         }
+
+        public static string BarInkOf(string tone, string familyToken) => tone == BuiltInElements.ToneFamily ? familyToken : TsTones.Bar(tone);
 
         public void Bind(ElementRow row, ElementBindContext context)
         {
@@ -71,17 +73,15 @@ namespace TileStories.Card
             Quote.Bind(GlossaryMarkup.Paragraphs(read.ItemText(_row.Data, BuiltInElements.TextField)), _context.Block?.Glossary);
             Attribution.Words = read.ItemText(_row.Data, BuiltInElements.AttributionField);
             Attribution.style.display = Attribution.Words.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
+            Bar.Ink = BarInkOf(_context.StyleOf(BuiltInElements.ToneStyle, _row), _context.FamilyToken);
             Unpaint();
-            if (!ElementStyle.IsFamilyTone(_row, _context)) return;
-            _tint.Ink(Mark, _context.FamilyToken);
-            _tint.Fill(Bar, _context.FamilyToken);
+            if (ElementStyle.IsFamilyTone(_row, _context)) _tint.Ink(Mark, _context.FamilyToken);
         }
 
         private void Unpaint()
         {
             _tint.Clear();
             Mark.style.color = StyleKeyword.Null;
-            Bar.style.backgroundColor = StyleKeyword.Null;
         }
     }
 }

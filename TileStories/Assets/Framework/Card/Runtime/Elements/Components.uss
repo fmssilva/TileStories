@@ -47,7 +47,6 @@
 .ts-el--tone-inverse.ts-el-lede,
 .ts-el--tone-inverse.ts-el-paragraph,
 .ts-el--tone-inverse.ts-el-list,
-.ts-el--tone-inverse.ts-el-callout,
 .ts-el--tone-inverse.ts-el-pull-quote {
     background-color: var(--ts-ink);
     border-radius: var(--ts-radius-m);
@@ -105,9 +104,9 @@
     overflow: visible;
 }
 
-.ts-el-paragraph.ts-el--size-s .card-text__dropcap { font-size: var(--ts-size-dropcap-small); height: 48px; margin-top: -8px; }
-.ts-el-paragraph.ts-el--size-m .card-text__dropcap { font-size: var(--ts-size-dropcap-medium); height: 54px; margin-top: -10px; }
-.ts-el-paragraph.ts-el--size-l .card-text__dropcap { font-size: var(--ts-size-dropcap-large); height: 61px; margin-top: -11px; }
+.ts-el-paragraph.ts-el--size-s .card-text__dropcap { font-size: var(--ts-size-dropcap-small); }
+.ts-el-paragraph.ts-el--size-m .card-text__dropcap { font-size: var(--ts-size-dropcap-medium); }
+.ts-el-paragraph.ts-el--size-l .card-text__dropcap { font-size: var(--ts-size-dropcap-large); }
 
 .ts-el-paragraph .card-text__beside-cap--flow {
     margin-bottom: 0;
@@ -117,25 +116,7 @@
 
 .ts-el-callout {
     --ts-el-leading: 119;
-    flex-direction: row;
-    background-color: var(--ts-surface);
-    border-width: 1px;
-    border-color: var(--ts-hair);
-    border-radius: var(--ts-radius-m);
-    overflow: hidden;
     margin-top: var(--ts-space-5);
-}
-
-.ts-el-callout__bar {
-    width: 6px;
-    flex-shrink: 0;
-    background-color: var(--ts-line);
-}
-
-.ts-el-callout__body {
-    flex-grow: 1;
-    flex-shrink: 1;
-    padding: var(--ts-space-4) var(--ts-space-4) var(--ts-space-1) var(--ts-space-4);
 }
 
 .ts-el-callout .ts-el-callout__title {
@@ -143,18 +124,9 @@
     margin: 0 0 var(--ts-space-2) 0;
 }
 
-.ts-el-callout.ts-el--tone-neutral {
-    background-color: var(--ts-surface-2);
-    border-color: var(--ts-surface-2);
-}
-
-.ts-el-callout.ts-el--tone-accent .ts-el-callout__bar { background-color: var(--ts-accent); }
 .ts-el-callout.ts-el--tone-accent .ts-el-callout__title { color: var(--ts-accent-text); }
 .ts-el-callout.ts-el--tone-accent .ts-el__paragraph { color: var(--ts-ink); }
-.ts-el-callout.ts-el--tone-inverse { padding: 0; border-color: var(--ts-ink); }
-/* the dark plate is the highlight: no bar (a light edge on its rounded corner read as a flaw) */
-.ts-el-callout.ts-el--tone-inverse .ts-el-callout__bar { display: none; }
-
+.ts-el-callout.ts-el--tone-inverse .ts-el__paragraph, .ts-el-callout.ts-el--tone-inverse .ts-el-callout__title { color: var(--ts-ink); }
 
 /* ---------------- pull quote ---------------- */
 
@@ -169,8 +141,8 @@
 }
 
 .ts-el-pull-quote__mark {
-    width: 56px;
-    height: 44px;
+    width: var(--ts-cmp-card-quote-mark-width);
+    height: var(--ts-cmp-card-quote-mark-height);
     color: var(--ts-line);
     margin: 0 0 var(--ts-space-1) 0;
 }
@@ -189,16 +161,11 @@
 }
 
 .ts-el-pull-quote__bar {
-    width: 48px;
-    height: 3px;
-    border-radius: 2px;
-    background-color: var(--ts-line);
+    width: var(--ts-cmp-card-quote-bar);
 }
 
 .ts-el-pull-quote.ts-el--tone-accent .ts-el-pull-quote__mark { color: var(--ts-accent-text); }
-.ts-el-pull-quote.ts-el--tone-accent .ts-el-pull-quote__bar { background-color: var(--ts-accent); }
 .ts-el-pull-quote.ts-el--tone-inverse .ts-el-pull-quote__mark { color: var(--ts-surface); }
-.ts-el-pull-quote.ts-el--tone-inverse .ts-el-pull-quote__bar { background-color: var(--ts-surface); }
 .ts-el-pull-quote.ts-el--tone-accent .ts-el__paragraph,
 .ts-el-pull-quote.ts-el--tone-neutral .ts-el__paragraph,
 .ts-el-pull-quote.ts-el--tone-family .ts-el__paragraph {
@@ -210,35 +177,6 @@
 .ts-el-list {
     --ts-el-leading: 119;
 }
-
-.ts-el-list__item {
-    flex-direction: row;
-    align-items: flex-start;
-    margin: 0 0 var(--ts-space-2) 0;
-}
-
-.ts-el-list__bullet {
-    width: 6px;
-    height: 6px;
-    border-radius: 3px;
-    background-color: var(--ts-ink);
-    margin: 10px var(--ts-space-3) 0 var(--ts-space-1);
-    flex-shrink: 0;
-}
-
-.ts-el--tone-accent .ts-el-list__bullet { background-color: var(--ts-accent-text); }
-.ts-el--tone-inverse .ts-el-list__bullet { background-color: var(--ts-surface); }
-
-.ts-el-list__number {
-    min-width: 24px;
-    margin: 0 var(--ts-space-1) 0 0;
-}
-
-.ts-el-list__words {
-    flex-grow: 1;
-    flex-shrink: 1;
-}
-
 
 /* ---------------- divider, spacer ---------------- */
 
@@ -421,7 +359,7 @@
     left: 0;
     right: 0;
     bottom: 0;
-    height: 48px;
+    height: var(--ts-cmp-card-preview-fade);
     background-image: url("/Assets/Framework/Card/Runtime/Blocks/Media/hero_scrim.png");
     -unity-background-image-tint-color: var(--ts-surface);
     -unity-background-scale-mode: stretch-to-fill;
@@ -435,7 +373,7 @@
 
 /* The page: the rows at the page's side margin, and room at its foot */
 .ts-composed__page {
-    padding: var(--ts-space-5) var(--ts-el-page-inset) 48px var(--ts-el-page-inset);
+    padding: var(--ts-space-5) var(--ts-el-page-inset) var(--ts-cmp-card-page-room) var(--ts-el-page-inset);
     background-color: var(--ts-surface);
 }
 

@@ -40,7 +40,6 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Card/Runtime/Blocks/About/HeaderBlockView.cs"] = 3,
             ["Assets/Framework/Card/Runtime/Blocks/About/HeroWordsOnPicture.cs"] = 1,
             ["Assets/Framework/Card/Runtime/Blocks/Play/KnowledgeCheckBlockView.cs"] = 1,
-            ["Assets/Framework/Card/Runtime/Elements/Components.uss"] = 19,
             ["Assets/Framework/Card/Runtime/Elements/ElementTokens.uss"] = 7,
             ["Assets/Framework/Card/Runtime/Elements/ElementMotion.cs"] = 3,
             ["Assets/Framework/Card/Runtime/OnWall/World/CardOnWallView.cs"] = 2,

@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="36" result="Skipped:Ignored" total="36" passed="10" failed="0" inconclusive="0" skipped="26" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-28 20:58:52Z" end-time="2026-12-28 20:59:12Z" duration="20.0835024">
+  <test-suite type="TestSuite" id="3689" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2278" result="Skipped" label="Ignored" start-time="2026-12-28 20:58:52Z" end-time="2026-12-28 20:59:12Z" duration="20.083502" total="36" passed="10" failed="0" inconclusive="0" skipped="26" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <reason>
+      <message><![CDATA[One or more child tests were ignored]]></message>
+    </reason>
+    <test-suite type="SetUpFixture" id="1052" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="2244" result="Skipped" label="Ignored" start-time="2026-12-28 20:58:52Z" end-time="2026-12-28 20:59:12Z" duration="19.996168" total="36" passed="10" failed="0" inconclusive="0" skipped="26" asserts="0">
+      <properties>
+        <property name="_PID" value="34884" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <reason>
+        <message><![CDATA[One or more child tests were ignored]]></message>
+      </reason>
+      <test-suite type="TestSuite" id="3684" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2244" result="Skipped" label="Ignored" start-time="2026-12-28 20:58:52Z" end-time="2026-12-28 20:59:12Z" duration="19.921828" total="36" passed="10" failed="0" inconclusive="0" skipped="26" asserts="0">
+        <properties />
+        <reason>
+          <message><![CDATA[One or more child tests were ignored]]></message>
+        </reason>
+        <test-suite type="TestSuite" id="3685" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="2244" result="Skipped" label="Ignored" start-time="2026-12-28 20:58:52Z" end-time="2026-12-28 20:59:12Z" duration="19.902547" total="36" passed="10" failed="0" inconclusive="0" skipped="26" asserts="0">
+          <properties />
+          <reason>
+            <message><![CDATA[One or more child tests were ignored]]></message>
+          </reason>
+          <test-suite type="TestFixture" id="2139" name="CardStoryGalleryTests" fullname="TileStories.Tests.CardStoryGalleryTests" classname="TileStories.Tests.CardStoryGalleryTests" runstate="Runnable" testcasecount="36" result="Skipped" label="Ignored" start-time="2026-12-28 20:58:52Z" end-time="2026-12-28 20:59:12Z" duration="19.870900" total="36" passed="10" failed="0" inconclusive="0" skipped="26" asserts="0">
+            <properties>
+              <property name="Category" value="Card" />
+            </properties>
+            <reason>
+              <message><![CDATA[One or more child tests were ignored]]></message>
+            </reason>
+            <test-case id="2179" name="ACustomPreview_DrawsItsOwnRow_ALinkInItsOwnStyle_AndNothingForABrokenLink" fullname="TileStories.Tests.CardStoryGalleryTests.ACustomPreview_DrawsItsOwnRow_ALinkInItsOwnStyle_AndNothingForABrokenLink" methodname="ACustomPreview_DrawsItsOwnRow_ALinkInItsOwnStyle_AndNothingForABrokenLink" classname="TileStories.Tests.CardStoryGalleryTests" runstate="Runnable" seed="1069855395" result="Passed" start-time="2026-12-28 20:58:52Z" end-time="2026-12-28 20:58:54Z" duration="2.020624" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="2170" name="ARealTapOnThePreview_OpensThePage_EveryRowInOrder_AndBackReturnsToTheCard" fullname="TileStories.Tests.CardStoryGalleryTests.ARealTapOnThePreview_OpensThePage_EveryRowInOrder_AndBackReturnsToTheCard" classname="TileStories.Tests.CardStoryGalleryTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-28 20:58:54Z" end-time="2026-12-28 20:59:00Z" duration="5.629240" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <test-case id="2168" name="ARealTapOnThePreview_OpensThePage_EveryRowInOrder_AndBackReturnsToTheCard(&quot;light&quot;)" fullname="TileStories.Tests.CardStoryGalleryTests.ARealTapOnThePreview_OpensThePage_EveryRowInOrder_AndBackReturnsToTheCard(&quot;light&quot;)" methodname="ARealTapOnThePreview_OpensThePage_EveryRowInOrder_AndBackReturnsToTheCard" classname="TileStories.Tests.CardStoryGalleryTests" runstate="Runnable" seed="622077768" result="Passed" start-time="2026-12-28 20:58:54Z" end-time="2026-12-28 20:58:57Z" duration="3.011835" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2169" name="ARealTapOnThePreview_OpensThePage_EveryRowInOrder_AndBackReturnsToTheCard(&quot;dark&quot;)" fullname="TileStories.Tests.CardStoryGalleryTests.ARealTapOnThePreview_OpensThePage_EveryRowInOrder_AndBackReturnsToTheCard(&quot;dark&quot;)" methodname="ARealTapOnThePreview_OpensThePage_EveryRowInOrder_AndBackReturnsToTheCard" classname="TileStories.Tests.CardStoryGalleryTests" runstate="Runnable" seed="1248870623" result="Passed" start-time="2026-12-28 20:58:57Z" end-time="2026-12-28 20:59:00Z" duration="2.603697" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="2167" name="AShortStory_ShowsWhole_WithNoFade_AndItsOpenRow" fullname="TileStories.Tests.CardStoryGalleryTests.AShortStory_ShowsWhole_WithNoFade_AndItsOpenRow" methodname="AShortStory_ShowsWhole_WithNoFade_AndItsOpenRow" classname="TileStories.Tests.CardStoryGalleryTests" runstate="Runnable" seed="1135976334" result="Passed" start-time="2026-12-28 20:59:00Z" end-time="2026-12-28 20:59:01Z" duration="1.234068" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="2163" name="ATallPreview_IsCappedAtHalfTheCard_CutWithAFade_ThenTheOpenRow_InBothModes" fullname="TileStories.Tests.CardStoryGalleryTests.ATallPreview_IsCappedAtHalfTheCard_CutWithAFade_ThenTheOpenRow_InBothModes" classname="TileStories.Tests.CardStoryGalleryTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-28 20:59:01Z" end-time="2026-12-28 20:59:05Z" duration="3.873552" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <test-case id="2161" name="ATallPreview_IsCappedAtHalfTheCard_CutWithAFade_ThenTheOpenRow_InBothModes(&quot;light&quot;)" fullname="TileStories.Tests.CardStoryGalleryTests.ATallPreview_IsCappedAtHalfTheCard_CutWithAFade_ThenTheOpenRow_InBothModes(&quot;light&quot;)" methodname="ATallPreview_IsCappedAtHalfTheCard_CutWithAFade_ThenTheOpenRow_InBothModes" classname="TileStories.Tests.CardStoryGalleryTests" runstate="Runnable" seed="41879687" result="Passed" start-time="2026-12-28 20:59:01Z" end-time="2026-12-28 20:59:03Z" duration="1.905906" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2162" name="ATallPreview_IsCappedAtHalfTheCard_CutWithAFade_ThenTheOpenRow_InBothModes(&quot;dark&quot;)" fullname="TileStories.Tests.CardStoryGalleryTests.ATallPreview_IsCappedAtHalfTheCard_CutWithAFade_ThenTheOpenRow_InBothModes(&quot;dark&quot;)" methodname="ATallPreview_IsCappedAtHalfTheCard_CutWithAFade_ThenTheOpenRow_InBothModes" classname="TileStories.Tests.CardStoryGalleryTests" runstate="Runnable" seed="254488441" result="Passed" start-time="2026-12-28 20:59:03Z" end-time="2026-12-28 20:59:05Z" duration="1.961465" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="2160" name="EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes" fullname="TileStories.Tests.CardStoryGalleryTests.EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes" classname="TileStories.Tests.CardStoryGalleryTests" runstate="Ignored" testcasecount="20" result="Skipped" label="Ignored" site="SetUp" start-time="2026-12-28 20:59:05Z" end-time="2026-12-28 20:59:05Z" duration="0.002938" total="20" passed="0" failed="0" inconclusive="0" skipped="20" asserts="0">
+              <properties>
+                <property name="_SKIPREASON" value="redesign: every story element x option x mode on the render; the card onto the global tokens G1-G43, M2b" />
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <reason>
+                <message><![CDATA[redesign: every story element x option x mode on the render; the card onto the global tokens G1-G43, M2b]]></message>
+              </reason>
+              <test-case id="2140" name="EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes(&quot;sheet_title&quot;,&quot;light&quot;)" fullname="TileStories.Tests.CardStoryGalleryTests.EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes(&quot;sheet_title&quot;,&quot;light&quot;)" methodname="EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes" classname="TileStories.Tests.CardStoryGalleryTests" runstate="Runnable" seed="1266073594" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: every story element x option x mode on the render; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2141" name="EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes(&quot;sheet_title&quot;,&quot;dark&quot;)" fullname="TileStories.Tests.CardStoryGalleryTests.EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes(&quot;sheet_title&quot;,&quot;dark&quot;)" methodname="EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes" classname="TileStories.Tests.CardStoryGalleryTests" runstate="Runnable" seed="774422287" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: every story element x option x mode on the render; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2142" name="EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes(&quot;sheet_eyebrow&quot;,&quot;light&quot;)" fullname="TileStories.Tests.CardStoryGalleryTests.EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes(&quot;sheet_eyebrow&quot;,&quot;light&quot;)" methodname="EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes" classname="TileStories.Tests.CardStoryGalleryTests" runstate="Runnable" seed="211494755" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: every story element x option x mode on the render; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2143" name="EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes(&quot;sheet_eyebrow&quot;,&quot;dark&quot;)" fullname="TileStories.Tests.CardStoryGalleryTests.EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes(&quot;sheet_eyebrow&quot;,&quot;dark&quot;)" methodname="EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes" classname="TileStories.Tests.CardStoryGalleryTests" runstate="Runnable" seed="859800775" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: every story element x option x mode on the render; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2144" name="EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes(&quot;sheet_heading&quot;,&quot;light&quot;)" fullname="TileStories.Tests.CardStoryGalleryTests.EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes(&quot;sheet_heading&quot;,&quot;light&quot;)" methodname="EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes" classname="TileStories.Tests.CardStoryGalleryTests" runstate="Runnable" seed="1384744749" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: every story element x option x mode on the render; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2145" name="EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes(&quot;sheet_heading&quot;,&quot;dark&quot;)" fullname="TileStories.Tests.CardStoryGalleryTests.EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes(&quot;sheet_heading&quot;,&quot;dark&quot;)" methodname="EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes" classname="TileStories.Tests.CardStoryGalleryTests" runstate="Runnable" seed="89461126" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: every story element x option x mode on the render; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2146" name="EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes(&quot;sheet_lede&quot;,&quot;light&quot;)" fullname="TileStories.Tests.CardStoryGalleryTests.EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes(&quot;sheet_lede&quot;,&quot;light&quot;)" methodname="EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes" classname="TileStories.Tests.CardStoryGalleryTests" runstate="Runnable" seed="54476177" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: every story element x option x mode on the render; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2147" name="EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes(&quot;sheet_lede&quot;,&quot;dark&quot;)" fullname="TileStories.Tests.CardStoryGalleryTests.EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes(&quot;sheet_lede&quot;,&quot;dark&quot;)" methodname="EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes" classname="TileStories.Tests.CardStoryGalleryTests" runstate="Runnable" seed="1319807209" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: every story element x option x mode on the render; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2148" name="EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes(&quot;sheet_paragraph&quot;,&quot;light&quot;)" fullname="TileStories.Tests.CardStoryGalleryTests.EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes(&quot;sheet_paragraph&quot;,&quot;light&quot;)" methodname="EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes" classname="TileStories.Tests.CardStoryGalleryTests" runstate="Runnable" seed="1541911695" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: every story element x option x mode on the render; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2149" name="EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes(&quot;sheet_paragraph&quot;,&quot;dark&quot;)" fullname="TileStories.Tests.CardStoryGalleryTests.EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes(&quot;sheet_paragraph&quot;,&quot;dark&quot;)" methodname="EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes" classname="TileStories.Tests.CardStoryGalleryTests" runstate="Runnable" seed="1463559029" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: every story element x option x mode on the render; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2150" name="EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes(&quot;sheet_callout&quot;,&quot;light&quot;)" fullname="TileStories.Tests.CardStoryGalleryTests.EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes(&quot;sheet_callout&quot;,&quot;light&quot;)" methodname="EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes" classname="TileStories.Tests.CardStoryGalleryTests" runstate="Runnable" seed="1526912136" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: every story element x option x mode on the render; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2151" name="EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes(&quot;sheet_callout&quot;,&quot;dark&quot;)" fullname="TileStories.Tests.CardStoryGalleryTests.EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes(&quot;sheet_callout&quot;,&quot;dark&quot;)" methodname="EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes" classname="TileStories.Tests.CardStoryGalleryTests" runstate="Runnable" seed="1817729040" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: every story element x option x mode on the render; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2152" name="EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes(&quot;sheet_pull_quote&quot;,&quot;light&quot;)" fullname="TileStories.Tests.CardStoryGalleryTests.EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes(&quot;sheet_pull_quote&quot;,&quot;light&quot;)" methodname="EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes" classname="TileStories.Tests.CardStoryGalleryTests" runstate="Runnable" seed="1626003064" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: every story element x option x mode on the render; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2153" name="EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes(&quot;sheet_pull_quote&quot;,&quot;dark&quot;)" fullname="TileStories.Tests.CardStoryGalleryTests.EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes(&quot;sheet_pull_quote&quot;,&quot;dark&quot;)" methodname="EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes" classname="TileStories.Tests.CardStoryGalleryTests" runstate="Runnable" seed="1042628369" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: every story element x option x mode on the render; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2154" name="EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes(&quot;sheet_list&quot;,&quot;light&quot;)" fullname="TileStories.Tests.CardStoryGalleryTests.EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes(&quot;sheet_list&quot;,&quot;light&quot;)" methodname="EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes" classname="TileStories.Tests.CardStoryGalleryTests" runstate="Runnable" seed="948567970" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: every story element x option x mode on the render; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2155" name="EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes(&quot;sheet_list&quot;,&quot;dark&quot;)" fullname="TileStories.Tests.CardStoryGalleryTests.EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes(&quot;sheet_list&quot;,&quot;dark&quot;)" methodname="EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes" classname="TileStories.Tests.CardStoryGalleryTests" runstate="Runnable" seed="133068408" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: every story element x option x mode on the render; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2156" name="EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes(&quot;sheet_divider&quot;,&quot;light&quot;)" fullname="TileStories.Tests.CardStoryGalleryTests.EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes(&quot;sheet_divider&quot;,&quot;light&quot;)" methodname="EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes" classname="TileStories.Tests.CardStoryGalleryTests" runstate="Runnable" seed="192853627" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: every story element x option x mode on the render; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2157" name="EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes(&quot;sheet_divider&quot;,&quot;dark&quot;)" fullname="TileStories.Tests.CardStoryGalleryTests.EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes(&quot;sheet_divider&quot;,&quot;dark&quot;)" methodname="EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes" classname="TileStories.Tests.CardStoryGalleryTests" runstate="Runnable" seed="520723141" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: every story element x option x mode on the render; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2158" name="EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes(&quot;sheet_spacer&quot;,&quot;light&quot;)" fullname="TileStories.Tests.CardStoryGalleryTests.EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes(&quot;sheet_spacer&quot;,&quot;light&quot;)" methodname="EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes" classname="TileStories.Tests.CardStoryGalleryTests" runstate="Runnable" seed="1156022336" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: every story element x option x mode on the render; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2159" name="EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes(&quot;sheet_spacer&quot;,&quot;dark&quot;)" fullname="TileStories.Tests.CardStoryGalleryTests.EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes(&quot;sheet_spacer&quot;,&quot;dark&quot;)" methodname="EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes" classname="TileStories.Tests.CardStoryGalleryTests" runstate="Runnable" seed="451842978" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: every story element x option x mode on the render; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+            </test-suite>
+            <test-case id="2180" name="ShowingTheStoryAgain_ReusesItsComponents" fullname="TileStories.Tests.CardStoryGalleryTests.ShowingTheStoryAgain_ReusesItsComponents" methodname="ShowingTheStoryAgain_ReusesItsComponents" classname="TileStories.Tests.CardStoryGalleryTests" runstate="Runnable" seed="369378330" result="Passed" start-time="2026-12-28 20:59:05Z" end-time="2026-12-28 20:59:07Z" duration="1.971153" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="2166" name="TheDropCap_IsTwoBodyLinesTall_AndLiftedToTheFirstLine_AtEveryTextSize" fullname="TileStories.Tests.CardStoryGalleryTests.TheDropCap_IsTwoBodyLinesTall_AndLiftedToTheFirstLine_AtEveryTextSize" classname="TileStories.Tests.CardStoryGalleryTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-28 20:59:07Z" end-time="2026-12-28 20:59:11Z" duration="3.833919" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <test-case id="2164" name="TheDropCap_IsTwoBodyLinesTall_AndLiftedToTheFirstLine_AtEveryTextSize(&quot;m&quot;)" fullname="TileStories.Tests.CardStoryGalleryTests.TheDropCap_IsTwoBodyLinesTall_AndLiftedToTheFirstLine_AtEveryTextSize(&quot;m&quot;)" methodname="TheDropCap_IsTwoBodyLinesTall_AndLiftedToTheFirstLine_AtEveryTextSize" classname="TileStories.Tests.CardStoryGalleryTests" runstate="Runnable" seed="1742283179" result="Passed" start-time="2026-12-28 20:59:07Z" end-time="2026-12-28 20:59:09Z" duration="1.900032" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2165" name="TheDropCap_IsTwoBodyLinesTall_AndLiftedToTheFirstLine_AtEveryTextSize(&quot;xl&quot;)" fullname="TileStories.Tests.CardStoryGalleryTests.TheDropCap_IsTwoBodyLinesTall_AndLiftedToTheFirstLine_AtEveryTextSize(&quot;xl&quot;)" methodname="TheDropCap_IsTwoBodyLinesTall_AndLiftedToTheFirstLine_AtEveryTextSize" classname="TileStories.Tests.CardStoryGalleryTests" runstate="Runnable" seed="1952420258" result="Passed" start-time="2026-12-28 20:59:09Z" end-time="2026-12-28 20:59:11Z" duration="1.930928" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="2177" name="TheOpenRow_PlainNudgeShine_AsFrameSequences_TheBrightestFrameAtSevenToOne" fullname="TileStories.Tests.CardStoryGalleryTests.TheOpenRow_PlainNudgeShine_AsFrameSequences_TheBrightestFrameAtSevenToOne" classname="TileStories.Tests.CardStoryGalleryTests" runstate="Ignored" testcasecount="6" result="Skipped" label="Ignored" site="SetUp" start-time="2026-12-28 20:59:11Z" end-time="2026-12-28 20:59:11Z" duration="0.000483" total="6" passed="0" failed="0" inconclusive="0" skipped="6" asserts="0">
+              <properties>
+                <property name="_SKIPREASON" value="redesign: the Open Row's emphases as frame sequences on the render; the card onto the global tokens G1-G43, M2b" />
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <reason>
+                <message><![CDATA[redesign: the Open Row's emphases as frame sequences on the render; the card onto the global tokens G1-G43, M2b]]></message>
+              </reason>
+              <test-case id="2171" name="TheOpenRow_PlainNudgeShine_AsFrameSequences_TheBrightestFrameAtSevenToOne(&quot;plain&quot;,&quot;light&quot;)" fullname="TileStories.Tests.CardStoryGalleryTests.TheOpenRow_PlainNudgeShine_AsFrameSequences_TheBrightestFrameAtSevenToOne(&quot;plain&quot;,&quot;light&quot;)" methodname="TheOpenRow_PlainNudgeShine_AsFrameSequences_TheBrightestFrameAtSevenToOne" classname="TileStories.Tests.CardStoryGalleryTests" runstate="Runnable" seed="238430907" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: the Open Row's emphases as frame sequences on the render; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2172" name="TheOpenRow_PlainNudgeShine_AsFrameSequences_TheBrightestFrameAtSevenToOne(&quot;plain&quot;,&quot;dark&quot;)" fullname="TileStories.Tests.CardStoryGalleryTests.TheOpenRow_PlainNudgeShine_AsFrameSequences_TheBrightestFrameAtSevenToOne(&quot;plain&quot;,&quot;dark&quot;)" methodname="TheOpenRow_PlainNudgeShine_AsFrameSequences_TheBrightestFrameAtSevenToOne" classname="TileStories.Tests.CardStoryGalleryTests" runstate="Runnable" seed="339495645" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: the Open Row's emphases as frame sequences on the render; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2173" name="TheOpenRow_PlainNudgeShine_AsFrameSequences_TheBrightestFrameAtSevenToOne(&quot;nudge&quot;,&quot;light&quot;)" fullname="TileStories.Tests.CardStoryGalleryTests.TheOpenRow_PlainNudgeShine_AsFrameSequences_TheBrightestFrameAtSevenToOne(&quot;nudge&quot;,&quot;light&quot;)" methodname="TheOpenRow_PlainNudgeShine_AsFrameSequences_TheBrightestFrameAtSevenToOne" classname="TileStories.Tests.CardStoryGalleryTests" runstate="Runnable" seed="1710682704" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: the Open Row's emphases as frame sequences on the render; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2174" name="TheOpenRow_PlainNudgeShine_AsFrameSequences_TheBrightestFrameAtSevenToOne(&quot;nudge&quot;,&quot;dark&quot;)" fullname="TileStories.Tests.CardStoryGalleryTests.TheOpenRow_PlainNudgeShine_AsFrameSequences_TheBrightestFrameAtSevenToOne(&quot;nudge&quot;,&quot;dark&quot;)" methodname="TheOpenRow_PlainNudgeShine_AsFrameSequences_TheBrightestFrameAtSevenToOne" classname="TileStories.Tests.CardStoryGalleryTests" runstate="Runnable" seed="871688180" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: the Open Row's emphases as frame sequences on the render; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2175" name="TheOpenRow_PlainNudgeShine_AsFrameSequences_TheBrightestFrameAtSevenToOne(&quot;shine&quot;,&quot;light&quot;)" fullname="TileStories.Tests.CardStoryGalleryTests.TheOpenRow_PlainNudgeShine_AsFrameSequences_TheBrightestFrameAtSevenToOne(&quot;shine&quot;,&quot;light&quot;)" methodname="TheOpenRow_PlainNudgeShine_AsFrameSequences_TheBrightestFrameAtSevenToOne" classname="TileStories.Tests.CardStoryGalleryTests" runstate="Runnable" seed="2029454590" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: the Open Row's emphases as frame sequences on the render; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2176" name="TheOpenRow_PlainNudgeShine_AsFrameSequences_TheBrightestFrameAtSevenToOne(&quot;shine&quot;,&quot;dark&quot;)" fullname="TileStories.Tests.CardStoryGalleryTests.TheOpenRow_PlainNudgeShine_AsFrameSequences_TheBrightestFrameAtSevenToOne(&quot;shine&quot;,&quot;dark&quot;)" methodname="TheOpenRow_PlainNudgeShine_AsFrameSequences_TheBrightestFrameAtSevenToOne" classname="TileStories.Tests.CardStoryGalleryTests" runstate="Runnable" seed="661238813" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: the Open Row's emphases as frame sequences on the render; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+            </test-suite>
+            <test-case id="2178" name="UnderReduceMotion_AShiningOpenRow_IsPlain" fullname="TileStories.Tests.CardStoryGalleryTests.UnderReduceMotion_AShiningOpenRow_IsPlain" methodname="UnderReduceMotion_AShiningOpenRow_IsPlain" classname="TileStories.Tests.CardStoryGalleryTests" runstate="Runnable" seed="1957115603" result="Passed" start-time="2026-12-28 20:59:11Z" end-time="2026-12-28 20:59:12Z" duration="1.288633" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Waits] UntilSettled hit its cap 0 times
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 1 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

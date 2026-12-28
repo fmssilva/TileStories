@@ -33,6 +33,12 @@
 .ts-row--chosen { background-color: var(--ts-surface-2); border-left-width: var(--ts-line-mark-width); border-left-color: var(--ts-accent); }
 .ts-list { flex-direction: column; }
 .ts-list > .ts-row--last { border-bottom-width: 0; }
+.ts-list-point { flex-direction: row; align-items: flex-start; margin: 0 0 var(--ts-space-2) 0; }
+.ts-list-point__bullet { flex-shrink: 0; width: var(--ts-cmp-list-bullet); height: var(--ts-cmp-list-bullet); margin: var(--ts-cmp-list-bullet-top) var(--ts-space-3) 0 var(--ts-space-1); }
+.ts-list-point__number { min-width: var(--ts-cmp-list-number); margin: 0 var(--ts-space-1) 0 0; }
+.ts-list-point__words { flex-grow: 1; flex-shrink: 1; }
+.ts-list--marker-bullet .ts-list-point__number { display: none; }
+.ts-list--marker-number .ts-list-point__bullet { display: none; }
 .ts-style-balloons .ts-list { border-width: var(--ts-outline-width); border-color: var(--ts-clear); padding: 0 var(--ts-space-3); }
 .ts-style-balloons .ts-list > .ts-frame {
     display: flex;
@@ -42,6 +48,8 @@
     --hand-lip: "--ts-lip-m";
     --hand-lip-col: var(--ts-shadow-hard);
 }
+.ts-style-balloons .ts-list.ts-list--points { border-width: 0; padding: 0; }
+.ts-list.ts-list--points > .ts-frame, .ts-style-balloons .ts-list.ts-list--points > .ts-frame { display: none; }
 .ts-style-balloons .ts-row > .ts-ring { display: none; }
 .ts-style-balloons .ts-row:active, .ts-style-balloons .ts-row.ts--pressed, .ts-style-balloons .ts-row--chosen { background-color: var(--ts-clear); border-left-width: 0; }
 .ts-style-balloons .ts-row.ts--key-focus, .ts-style-balloons .ts-row.ts--focus { background-color: var(--ts-clear); }
@@ -61,6 +69,9 @@
 .ts-divider--track { background-color: var(--ts-divider); border-top-left-radius: var(--ts-divider-width); border-top-right-radius: var(--ts-divider-width); border-bottom-left-radius: var(--ts-divider-width); border-bottom-right-radius: var(--ts-divider-width); }
 .ts-divider--track.ts-divider--across { height: var(--ts-divider-width); }
 .ts-divider--track.ts-divider--down { width: var(--ts-divider-width); }
+.ts-divider--track.ts-divider--inked { background-color: var(--ts-clear); }
+.ts-divider--track.ts-divider--strong.ts-divider--across { height: var(--ts-cmp-divider-strong); }
+.ts-divider--track.ts-divider--strong.ts-divider--down { width: var(--ts-cmp-divider-strong); }
 .ts-divider--symbol, .ts-divider--flourish { flex-direction: row; justify-content: center; align-items: center; }
 .ts-divider--tiles { overflow: hidden; }
 .ts-divider__symbol { flex-shrink: 0; }

@@ -1,6 +1,6 @@
 // The Divider: the kit's one separator, five levels from plain to artistic.
 // track (line) · light (hair + centre glow; Fine = the top-bar seam, A) · symbol (fading arms round a kit symbol) · tiles (tile row, mosaic, fine mosaic or a picture strip) ·
-// flourish (curls + centre symbol, drawn in). Look by --ts-line-* tokens and --ts-cmp-divider-* picks; motion only through UiMotion (U-KIT-SEP-1).
+// flourish (curls + centre symbol, drawn in). Strong: a heavier track; a track with an Ink is painted in it. Motion only through UiMotion (U-KIT-SEP-1).
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -50,10 +50,10 @@ namespace TileStories.Services
         }).Concat(Picks).ToArray();
 
         private static readonly string[] Ways = { "across", "down" };
-        public const string IconClass = Block + "__symbol", FillClass = Block + "__fill";
+        public const string IconClass = Block + "__symbol", FillClass = Block + "__fill", StrongClass = Block + "--strong", InkedClass = Block + "--inked";
 
         private string _form = Track, _motion = Auto, _ink = DefaultInk, _paper = DefaultPaper, _symbol, _pattern;
-        private bool _fine, _fed, _played, _sized, _none;
+        private bool _fine, _fed, _played, _sized, _none, _inked;
         private float _shown = 1f;
         private Texture2D _picture;
         private TsIcon _icon;
@@ -93,7 +93,8 @@ namespace TileStories.Services
         [UxmlAttribute] public string Form { get => _form; set { _form = Of(value); TsParts.Modifier(this, Block, Forms, _form); Build(); Size(); } }
         [UxmlAttribute] public bool Down { get => ClassListContains(Block + "--down"); set { TsParts.Modifier(this, Block, Ways, value ? "down" : "across"); Size(); } }
         [UxmlAttribute] public bool Fine { get => _fine; set { _fine = value; Size(); } }
-        public string Ink { get => _ink; set { _ink = string.IsNullOrEmpty(value) ? DefaultInk : value; Size(); } }
+        [UxmlAttribute] public bool Strong { get => ClassListContains(StrongClass); set => EnableInClassList(StrongClass, value); }
+        public string Ink { get => _ink; set { _inked = !string.IsNullOrEmpty(value); _ink = _inked ? value : DefaultInk; EnableInClassList(InkedClass, _inked); Size(); } }
         public string Paper { get => _paper; set { _paper = string.IsNullOrEmpty(value) ? DefaultPaper : value; Size(); } }
         public string SymbolName { get => _symbol; set { _symbol = string.IsNullOrEmpty(value) ? null : value; Size(); } }
         public string Pattern { get => _pattern; set { _pattern = Array.IndexOf(Patterns, value) >= 0 ? value : null; Size(); } }
@@ -114,6 +115,7 @@ namespace TileStories.Services
         }
 
         public float Drawn { get; private set; }
+        public Color Painted { get; private set; }
         public bool Drifting => _drift.Running;
         public bool Playing => _play.Running;
         public float DriftOffset { get; private set; }
@@ -357,7 +359,7 @@ namespace TileStories.Services
 
         private void Paint(MeshGenerationContext mgc)
         {
-            if (_form == Track) { Drawn = float.IsNaN(contentRect.width) ? 0f : Down ? contentRect.height : contentRect.width; return; }
+            if (_form == Track) { PaintTrack(mgc); return; }
             if (_form == Tiles || Down) return;
             Drawn = 0f;
             if (!ThemeController.TryResolverFor(this, out var theme)) return;
@@ -390,6 +392,33 @@ namespace TileStories.Services
             Band(mgc, left, 0f, inner, h / 2f, armWidth, 0f, arm, default);
             Band(mgc, right, w - inner, inner, h / 2f, armWidth, 0f, arm, default);
             Drawn = w;
+        }
+
+        private void PaintTrack(MeshGenerationContext mgc)
+        {
+            float w = contentRect.width, h = contentRect.height;
+            Drawn = float.IsNaN(w) ? 0f : Down ? h : w;
+            Painted = default;
+            if (!_inked || float.IsNaN(w) || float.IsNaN(h) || w < 1f || h < 1f || !ThemeController.TryResolverFor(this, out var theme) || !theme.TryColour(_ink, out var bar)) return;
+            float r = Mathf.Min(w, h) / 2f;
+            var a = Down ? new Vector2(w / 2f, r) : new Vector2(r, h / 2f);
+            var b = Down ? new Vector2(w / 2f, h - r) : new Vector2(w - r, h / 2f);
+            var p = mgc.painter2D;
+            p.fillColor = bar;
+            p.BeginPath();
+            p.Arc(a, r, 0f, 360f);
+            p.Fill();
+            p.BeginPath();
+            p.Arc(b, r, 0f, 360f);
+            p.Fill();
+            p.BeginPath();
+            p.MoveTo(Down ? new Vector2(0f, a.y) : new Vector2(a.x, 0f));
+            p.LineTo(Down ? new Vector2(w, a.y) : new Vector2(b.x, 0f));
+            p.LineTo(Down ? new Vector2(w, b.y) : new Vector2(b.x, h));
+            p.LineTo(Down ? new Vector2(0f, b.y) : new Vector2(a.x, h));
+            p.ClosePath();
+            p.Fill();
+            Painted = bar;
         }
 
         private static void Band(MeshGenerationContext mgc, Vector2[] shape, float x0, float width, float mid, float line, float halo, Color ink, Color glow)

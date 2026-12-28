@@ -33,7 +33,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsScreen | .ts-screen | `Ui/Components/Page/TsScreen.cs` | The page frame: one full screen of one form. | ScreenForm; DockAboveFoot | Level4, Templates, V12Page |
 | TsScrollPage | .ts-scroll-page | `Ui/Components/Page/TsScrollPage.cs` | The scroll page: a page body that scrolls inside its host. | - | Pages |
 
-## L4 components (59)
+## L4 components (60)
 
 | part | block | file | what | options | demo pages |
 |---|---|---|---|---|---|
@@ -66,7 +66,8 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsIllustration* | .ts-illustration | `Ui/Components/Page/TsIllustration.cs` | The kit's pictures: empty-state grid, audio disc, camera-off disc. | Kinds: azulejo, effect, camera-off | - |
 | TsItemBar* | .ts-itembar | `Ui/Components/Page/TsItemBar.cs` | The Item bar: a bar panel holding the Guide, the list's thumbs (media thumbs, a badge mark), the open one ringed, "n of N". | - | Pages, V12Page |
 | TsItemPanel* | .ts-item-panel | `Ui/Components/Page/TsItemPanel.cs` | The item panel: an item page's description under the divider (U-KIT-ITEM). | - | ItemPage |
-| TsList* | .ts-list | `Ui/Components/Lists/TsList.cs` | A list: rows with dividers between them, on the card's frame in Playful. | - | Marks, Pages |
+| TsList* | .ts-list | `Ui/Components/Lists/TsList.cs` | A list: rows with dividers between them, framed in Playful. | Marker | Marks, Pages |
+| TsListPoint* | .ts-list-point | `Ui/Components/Lists/TsListPoint.cs` | The List point: one reading-list line, its bullet or number, then words. | - | Marks |
 | TsListRow* | .ts-row | `Ui/Components/Lists/TsListRow.cs` | A list row: icon, words, line, value and a trailing part. | Chosen; ChosenPlain; ShowPressed; ShowFocus; Words; Bare; WallDot; Line; Icon; IconWell; Value; Expanded; About; Progress | Level4, Marks, Pages, Sheet, TapLooks |
 | TsMaskedImage* | .ts-masked | `Ui/Components/Media/TsMaskedImage.cs` | A picture clipped to the look's content motif by the TsMaskedImage UI Shader Graph. | Picture; Motif; Reveal; Motifs: soft, arch, scallop, cartouche | Pages |
 | TsMediaFrame* | .ts-media | `Ui/Components/Media/TsMediaFrame.cs` | The Media frame: every block picture's frame. | Plain; Fit; Missing; Picture; Flush; Bleed; Fits: cover, contain, stretch; ThumbRadii: m, s, round | Helpers, Pages, V12Page |
@@ -125,7 +126,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 
 | part | block | file | what | options | demo pages |
 |---|---|---|---|---|---|
-| TsDivider | .ts-divider | `Ui/Components/Lists/TsDivider.cs` | The Divider: the kit's one separator, five levels from plain to artistic. | Form; Down; Fine; FormNames: Base line, Light line, Line with symbol, Tile line, Important line | Levels, Separators, V12Page |
+| TsDivider | .ts-divider | `Ui/Components/Lists/TsDivider.cs` | The Divider: the kit's one separator, five levels from plain to artistic. | Form; Down; Fine; Strong; FormNames: Base line, Light line, Line with symbol, Tile line, Important line | Levels, Marks, Separators, V12Page |
 | TsGlint | .ts-glint | `Ui/Components/Surfaces/TsGlint.cs` | The glass glints child (AT-236/238): GlintRule's lights, before the hand line. | - | - |
 | TsHalo | .ts-halo | `Ui/Components/Surfaces/TsHalo.cs` | The CTA light round a lit part's shape, painted only outside it. | Shape; Radius; Sparks; Edged | V12Page |
 | TsLoader* | - | `Ui/Components/Type/TsLoader.cs` | A loader's beat: the one copy the spinner and tiles share. | - | - |
@@ -157,7 +158,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsVeil* | .ts-veil | `Ui/Components/Surfaces/TsVeil.cs` | The Veil: the mode's glass over what lies under a piece. | Form; Forms: glass, scrim | - |
 | TsVolume | .ts-volume | `Ui/Components/Surfaces/TsVolume.cs` | The volume child: VolumeRule's layers for a surface. | - | - |
 
-## Kit utilities (no level) (7)
+## Kit utilities (no level) (8)
 
 | part | block | file | what | options | demo pages |
 |---|---|---|---|---|---|
@@ -168,6 +169,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsMoveArrows | - | `Ui/Components/Helpers/TsMoveArrows.cs` | The move arrows (H6): three pairs of 3D arrows round a piece. | - | - |
 | TsParts | - | `Ui/Components/TsParts.cs` | The kit's shared parts: modifier classes, frame child, focus ring. | ContractNames: --hand, --vol, --wave-rest, --icon-stroke, --fade-, --masked-motif, --stamp-tilt, --type-caps, --chevron-, --itembar-, --timeline-, --demo-arc-, --panelbar-, --navbar-hi-grow, --loader-beat | TapLooks |
 | TsRing | - | `Ui/Components/TsRing.cs` | The focus ring, painted outside its part by the look's gap and width. | - | - |
+| TsTones | - | `Ui/Components/TsTones.cs` | The Tones: a reading part's tone as the kit's ink tokens. | - | - |
 
 ## World container
 

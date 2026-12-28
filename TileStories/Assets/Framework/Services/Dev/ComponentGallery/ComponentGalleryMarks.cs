@@ -49,6 +49,7 @@ namespace TileStories.DevTools
             page.Add(Talk());
             page.Add(Places());
             page.Add(TypeSizes());
+            page.Add(ReadingLists());
             return page;
         }
 
@@ -140,6 +141,29 @@ namespace TileStories.DevTools
             return Section("Talk and stories parts (U-CL-CARD-3 B2): initials, centred grid, a plain thread, a choice's verdict, a pager, page links, a spaced column with a held ring icon",
                 Cell("Initials", person), Cell("Grid, centred", sides), Cell("Thread: plain and mine", thread), Cell("Verdict: right and wrong", verdict),
                 Cell("Pager", pager), Cell("Page links: previous, next (End)", foot), Cell("Grid, spaced (one column)", column));
+        }
+
+        private static VisualElement ReadingLists()
+        {
+            var section = Section("Reading lists and strong bars (U-CL-CARD-3 E2b): TsList Marker bullet and number, TsListPoint words on Size m, a tone ink; TsDivider Strong down and across, inked");
+            section.name = "marks-reading-lists";
+            string[] words = { "The library of the palace", "A royal opera house, opened eight months before the end, and its stage", "The archive" };
+            foreach (var (marker, ink) in new[] { ("bullet", ""), ("number", ""), ("bullet", "--ts-accent-text") })
+            {
+                var list = new TsList { Marker = marker, name = "marks-list-" + marker + (ink == "" ? "" : "-ink") };
+                for (int i = 0; i < words.Length; i++)
+                {
+                    var point = new TsListPoint { Size = "m", Ink = ink };
+                    point.Show(i + 1, words[i]);
+                    list.Add(point);
+                }
+                section.Add(list);
+            }
+            var beside = new TsBeside(new TsDivider(TsDivider.Track, true) { Strong = true, Ink = "--ts-accent", name = "marks-bar-down" }) { name = "marks-bar-beside" };
+            beside.Add(new TsText("A strong bar beside its words", "body") { Size = "m" });
+            section.Add(beside);
+            section.Add(new TsDivider(TsDivider.Track) { Strong = true, Ink = "--ts-accent", name = "marks-bar-across", style = { width = 48, marginTop = 12 } });
+            return section;
         }
 
         private static VisualElement TypeSizes()

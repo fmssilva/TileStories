@@ -730,6 +730,11 @@
     --ts-media-progress-height: 4px;
     /* U-CL-CARD-3 E1: TsPageLink, a neighbour page card's least height (the card page foot) */
     --ts-cmp-page-link-min: 60px;
+    /* U-CL-CARD-3 E2b: TsDivider Strong, the heavier track (a callout or quote bar) */
+    --ts-cmp-divider-strong: 4px;
+    --ts-cmp-list-bullet: 6px;
+    --ts-cmp-list-bullet-top: 10px;
+    --ts-cmp-list-number: 24px;
     /* U-CL-CARD-3 B3b2: TsPictureLink Stacked, the picture over the words (the card's related strip) */
     --ts-cmp-plink-picture-stacked: 96px;
     /* AT-255 (U-CL V12 cycle 2): the V12d item command floors */
@@ -2258,6 +2263,10 @@
     --ts-media-progress-foot: 8px;
     --ts-media-progress-height: 4px;
     --ts-cmp-page-link-min: 60px;
+    --ts-cmp-divider-strong: 4px;
+    --ts-cmp-list-bullet: 6px;
+    --ts-cmp-list-bullet-top: 10px;
+    --ts-cmp-list-number: 24px;
     --ts-cmp-plink-picture-stacked: 96px;
     --ts-commands-item-height: 62px;
     --ts-commands-item-pad: 5px;
@@ -2970,11 +2979,18 @@
     --ts-chip-disc: 28px;
     --ts-chip-disc-pad: 6px;
     --ts-chip-disc-inset: 6px;
+    --ts-cmp-card-quote-mark-width: 56px;
+    --ts-cmp-card-quote-mark-height: 44px;
+    --ts-cmp-card-quote-bar: 48px;
+    --ts-cmp-card-preview-fade: 48px;
+    --ts-cmp-card-page-room: 48px;
     /* AT-267 (U-CL KIT-U4A, fixed in KIT-U5): the bar is 56 pt in every look (valores.md); the Lab still says 64 */
     --ts-navbar-height: 56;
     --ts-navbar-disc-raised: 48;
     /* AT-168 the Navigation bar's chosen pill, inset in its cell (TsNavBar; was NavTokens.uss' own) */
     --ts-navbar-pill-inset: 3;
+    --ts-cmp-card-dropcap-pitch: 1.6;
+    --ts-cmp-card-dropcap-lift: 0.16;
     --ts-font-body: url("/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Regular UITK.asset");
     --ts-font-body-halo: url("/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Regular UITK Halo.asset");
     --ts-font-body-medium: url("/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Medium UITK.asset");

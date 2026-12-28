@@ -1,4 +1,6 @@
-// A list: rows with dividers between them, on the card's frame in Playful.
+// A list: rows with dividers between them, framed in Playful.
+// Marker bullet / number: a reading list instead, TsListPoints with no dividers and no frame.
+using System;
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
@@ -7,6 +9,17 @@ namespace TileStories.Services
     public partial class TsList : VisualElement
     {
         public const string Block = "ts-list";
+        public static readonly string[] Markers = { "", "bullet", "number" };
+        public const string PointsClass = Block + "--points";
+
+        private string _marker = "";
+
+        [UxmlAttribute]
+        public string Marker
+        {
+            get => _marker;
+            set { _marker = Array.IndexOf(Markers, value) >= 0 ? value : ""; TsParts.Option(this, Block, "marker", Markers, _marker); EnableInClassList(PointsClass, _marker != ""); }
+        }
 
         public TsList()
         {

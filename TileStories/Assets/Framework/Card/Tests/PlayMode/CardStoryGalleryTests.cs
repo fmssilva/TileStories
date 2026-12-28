@@ -54,6 +54,7 @@ namespace TileStories.Tests
         public IEnumerator TearDown()
         {
             ThemeController.SetMode(CardOptions.ModeLight);
+            ThemeController.SetText(TextStepRule.Medium);
             VisitorMotion.Restore();
             var scene = SceneManager.GetSceneByPath(ScenePath);
             SceneManager.SetActiveScene(SceneManager.CreateScene("AfterCardStoryGalleryTest"));
@@ -307,6 +308,31 @@ namespace TileStories.Tests
             float room = preview.Cap - preview.OpenRow.layout.height - preview.OpenRow.resolvedStyle.marginTop;
             Assert.AreEqual(preview.Rows.layout.height > room + 0.5f, preview.IsCut, "cut exactly when the rows (" + preview.Rows.layout.height + ") pass the room (" + room + ")");
             yield return Capture("magazine_preview_" + mode, null);
+        }
+
+        [UnityTest]
+        public IEnumerator TheDropCap_IsTwoBodyLinesTall_AndLiftedToTheFirstLine_AtEveryTextSize([Values("m", "xl")] string step)
+        {
+            ThemeController.SetText(step);
+            ComposedBlockView preview = null, page = null;
+            yield return ShowStory(CardGalleryDefinitions.StoryMagazine, CardOptions.ModeLight, v => preview = v);
+            yield return OpenPage(preview, v => page = v);
+            var prose = page.Shown.Select(s => s.Component).OfType<ProseElement>().First(p => p.HasDropCap);
+            _harness.Sheet.FullView.Scroll.ScrollTo(prose.Root);
+            yield return CardTestInput.Settle(0.2f);
+            page.Motion.Finish();
+            var cap = prose.Text.DropCap;
+            Assert.IsTrue(ThemeController.TryResolverFor(cap, out var theme), "the drop cap is on a themed panel");
+            bool hasPitch = theme.TryNumber(CardTextView.CapPitch, out float pitch);
+            bool hasLift = theme.TryNumber(CardTextView.CapLift, out float lift);
+            Assert.IsTrue(hasPitch && hasLift, "the drop cap's pitch and lift are theme tokens");
+            float body = prose.Text.FlowBeside.resolvedStyle.fontSize, size = cap.resolvedStyle.fontSize;
+            var (height, top) = CardTextView.CapBox(body, size, pitch, lift);
+            Assert.AreEqual(height, cap.resolvedStyle.height, 0.6f, step + ": the box is two body lines (" + body + " px words)");
+            Assert.AreEqual(top, cap.resolvedStyle.marginTop, 0.6f, step + ": lifted by its own size (" + size + " px letter)");
+            Assert.GreaterOrEqual(prose.Text.FlowUnder.worldBound.yMin, cap.worldBound.yMax - 1f, step + ": the rest starts under the letter's box");
+            Assert.GreaterOrEqual(prose.Text.FlowUnder.worldBound.yMin, prose.Text.FlowBeside.worldBound.yMax - 0.5f, step + ": ...and under the lines beside it");
+            yield return Capture("dropcap_text_" + step, null);
         }
 
         [UnityTest]

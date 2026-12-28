@@ -1,6 +1,6 @@
-// The list element: one item per line, a bullet or number first.
-// The words and numbers are kit TsText body on the row's Size; tone colours the words and the markers; alignment is a class.
-// The rows come from an ElementPool (made once per place).
+// The list element: a kit TsList reading list, one point per line.
+// Its Marker (bullet or number) is the row's List option; the points' words step with the row's Size; tone colours the words and,
+// through the point's Ink, the bullets. The points come from an ElementPool (made once per place).
 using System.Collections.Generic;
 using UnityEngine.UIElements;
 using TileStories.Services;
@@ -10,9 +10,10 @@ namespace TileStories.Card
     public sealed class ListElement : IElementComponent
     {
         public VisualElement Root { get; } = new();
-        public IReadOnlyList<(VisualElement Row, VisualElement Bullet, TsText Number, TsText Words)> Items => _items.Shown;
+        public TsList List { get; } = new() { name = "ts-el-list-points", pickingMode = PickingMode.Ignore };
+        public IReadOnlyList<TsListPoint> Items => _items.Shown;
 
-        private readonly ElementPool<(VisualElement Row, VisualElement Bullet, TsText Number, TsText Words)> _items;
+        private readonly ElementPool<TsListPoint> _items;
         private readonly NavTint _tint;
         private float _leading;
         private ElementRow _row;
@@ -21,12 +22,13 @@ namespace TileStories.Card
         public ListElement()
         {
             ElementStyle.Init(Root, BuiltInElements.List);
-            _items = new ElementPool<(VisualElement Row, VisualElement Bullet, TsText Number, TsText Words)>(_ => NewItem(), item =>
+            Root.Add(List);
+            _items = new ElementPool<TsListPoint>(_ => NewItem(), item =>
             {
                 item.Words.style.color = StyleKeyword.Null;
                 item.Number.style.color = StyleKeyword.Null;
-                item.Bullet.style.backgroundColor = StyleKeyword.Null;
-                item.Row.RemoveFromHierarchy();
+                item.Ink = null;
+                item.RemoveFromHierarchy();
             });
             _tint = new NavTint(Root);
             Root.RegisterCallback<CustomStyleResolvedEvent>(_ =>
@@ -64,47 +66,39 @@ namespace TileStories.Card
             return items;
         }
 
+        public static string InkOf(string tone, string familyToken) => tone == BuiltInElements.ToneFamily ? familyToken : TsTones.Ink(tone);
+
         private void Show()
         {
             ElementStyle.Apply(Root, _row, _context);
-            string size = ElementStyle.SizeOf(_row, _context);
             _tint.Clear();
             _items.ReleaseAll();
+            List.Marker = Numbered ? "number" : "bullet";
+            string size = ElementStyle.SizeOf(_row, _context);
             bool family = ElementStyle.IsFamilyTone(_row, _context);
+            string ink = InkOf(_context.StyleOf(BuiltInElements.ToneStyle, _row), _context.FamilyToken);
             var glossary = _context.Block?.Glossary;
             var lines = ItemsOf(new BlockFieldReader(null, _context.At).ItemText(_row.Data, BuiltInElements.TextField));
             for (int i = 0; i < lines.Count; i++)
             {
                 var item = _items.Take();
-                item.Bullet.style.display = Numbered ? DisplayStyle.None : DisplayStyle.Flex;
-                item.Number.style.display = Numbered ? DisplayStyle.Flex : DisplayStyle.None;
-                item.Number.Size = size;
-                item.Words.Size = size;
-                item.Number.Words = (i + 1).ToString(System.Globalization.CultureInfo.InvariantCulture) + ".";
+                item.Size = size;
+                item.Ink = ink;
                 string words = GlossaryMarkup.ToRichText(GlossaryMarkup.Parse(lines[i]), t => glossary != null && glossary.Knows(t));
-                item.Words.Words = ElementStyle.WithLeading(words, _leading);
-                Root.Add(item.Row);
+                item.Show(i + 1, ElementStyle.WithLeading(words, _leading));
+                List.Add(item);
                 if (!family) continue;
                 _tint.Ink(item.Words, _context.FamilyToken);
                 _tint.Ink(item.Number, _context.FamilyToken);
-                _tint.Fill(item.Bullet, _context.FamilyToken);
             }
         }
 
-        private static (VisualElement, VisualElement, TsText, TsText) NewItem()
+        private static TsListPoint NewItem()
         {
-            var row = new VisualElement { pickingMode = PickingMode.Ignore };
-            row.AddToClassList("ts-el-list__item");
-            var bullet = new VisualElement { pickingMode = PickingMode.Ignore };
-            bullet.AddToClassList("ts-el-list__bullet");
-            var number = new TsText("", "body") { pickingMode = PickingMode.Ignore, Weight = "bold" };
-            number.AddToClassList("ts-el-list__number");
-            var words = new TsText("", "body") { enableRichText = true, pickingMode = PickingMode.Ignore };
-            words.AddToClassList("ts-el-list__words");
-            row.Add(bullet);
-            row.Add(number);
-            row.Add(words);
-            return (row, bullet, number, words);
+            var item = new TsListPoint();
+            item.Words.AddToClassList("ts-el-list__words");
+            item.Number.AddToClassList("ts-el-list__number");
+            return item;
         }
     }
 }

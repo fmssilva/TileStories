@@ -1,0 +1,3 @@
+fixture,tests,passed,failed,skipped,seconds
+TileStories.Tests.CardMarksSceneTests,8,8,0,0,65.2
+TileStories.Tests.CardStoryGalleryTests,36,10,0,26,18.6

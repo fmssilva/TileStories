@@ -52,6 +52,8 @@ namespace TileStories.Card
             _capRow.AddToClassList("card-text__cap-row");
             DropCap = new Label { name = "card-text-dropcap" };
             DropCap.AddToClassList("card-text__dropcap");
+            DropCap.RegisterCallback<CustomStyleResolvedEvent>(_ => SizeCap());
+            DropCap.RegisterCallback<GeometryChangedEvent>(_ => SizeCap());
             _capRow.Add(DropCap);
 
             DefinitionPanel = new VisualElement { name = "card-text-definition" };
@@ -112,6 +114,8 @@ namespace TileStories.Card
             CloseDefinition();
             _paragraphs.ReleaseAll();
             DropCap.text = "";
+            DropCap.style.height = StyleKeyword.Null;
+            DropCap.style.marginTop = StyleKeyword.Null;
             _capRow.RemoveFromHierarchy();
             _glossary = null;
             FlowBeside = FlowUnder = null;
@@ -119,10 +123,25 @@ namespace TileStories.Card
         }
 
         public const string FlowClass = "card-text__beside-cap--flow";
+        public const string CapPitch = "--ts-cmp-card-dropcap-pitch", CapLift = "--ts-cmp-card-dropcap-lift";
+
+        public static (float Height, float Lift) CapBox(float bodySize, float capSize, float pitch, float lift) =>
+            (DropCapLines * pitch * bodySize, -lift * capSize);
+
+        private void SizeCap()
+        {
+            if (FlowBeside == null || !TileStories.Services.ThemeController.TryResolverFor(DropCap, out var theme) || !theme.TryNumber(CapPitch, out float pitch) || !theme.TryNumber(CapLift, out float lift)) return;
+            float body = FlowBeside.resolvedStyle.fontSize, cap = DropCap.resolvedStyle.fontSize;
+            if (float.IsNaN(body) || float.IsNaN(cap) || body <= 0f || cap <= 0f) return;
+            var (height, top) = CapBox(body, cap, pitch, lift);
+            if (UnityEngine.Mathf.Abs(DropCap.resolvedStyle.height - height) > 0.25f) DropCap.style.height = height;
+            if (UnityEngine.Mathf.Abs(DropCap.resolvedStyle.marginTop - top) > 0.25f) DropCap.style.marginTop = top;
+        }
 
         private void Flow()
         {
             if (FlowBeside == null || _flowText == null) return;
+            SizeCap();
             if (FlowBeside.panel == null)
             {
                 FlowBeside.RegisterCallbackOnce<AttachToPanelEvent>(_ => Flow());

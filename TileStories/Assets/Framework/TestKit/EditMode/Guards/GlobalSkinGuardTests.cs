@@ -183,7 +183,7 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss"] = (59, "U-CL PROPAGATE: swapped for kit parts"),
             ["Assets/Framework/AppShell/Runtime/Router/AppScreens.uss"] = (1, "U-CL PROPAGATE: swapped for kit parts"),
             ["Assets/Framework/Card/Runtime/Blocks/Media/Media.uss"] = (147, "U-CL PROPAGATE: swapped for kit parts"),
-            ["Assets/Framework/Card/Runtime/Elements/Components.uss"] = (44, "U-CL PROPAGATE: swapped for kit parts"),
+            ["Assets/Framework/Card/Runtime/Elements/Components.uss"] = (28, "U-CL PROPAGATE: swapped for kit parts"),
             ["Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss"] = (103, "U-CL PROPAGATE: swapped for kit parts"),
             ["Assets/Framework/Card/Runtime/Sheet/Screen/CardParts.uss"] = (33, "U-CL PROPAGATE: swapped for kit parts"),
             ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss"] = (61, "U-CL PROPAGATE: swapped for kit parts"),

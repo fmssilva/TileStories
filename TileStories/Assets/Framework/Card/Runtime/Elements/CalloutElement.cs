@@ -1,6 +1,6 @@
-// The callout element: a highlighted box, eyebrow title and body text.
-// A bar down its leading edge; the title is TsText eyebrow, the text TsText body on the row's Size. Tone is the box's:
-// neutral (a quiet well), family / accent (bar and title in that colour), inverse (a dark plate); the words stay the page's ink (R12.6).
+// The callout element: a kit TsPanel box, a bar beside its words.
+// TsBeside holds a TsDivider bar down its leading edge, a TsText eyebrow title and the text as TsText body on the row's Size.
+// Tone picks the panel and the bar's ink: neutral a well, family / accent a solid panel with that bar, inverse the ink panel with no bar.
 using UnityEngine.UIElements;
 using TileStories.Services;
 
@@ -9,7 +9,9 @@ namespace TileStories.Card
     public sealed class CalloutElement : IElementComponent
     {
         public VisualElement Root { get; } = new();
-        public VisualElement Bar { get; }
+        public TsPanel Panel { get; } = new("well") { name = "ts-el-callout-panel", pickingMode = PickingMode.Ignore };
+        public TsDivider Bar { get; } = new(TsDivider.Track, true) { name = "ts-el-callout-bar", Strong = true, pickingMode = PickingMode.Ignore };
+        public TsBeside Beside { get; }
         public TsText Title { get; }
         public CardTextView Text { get; }
 
@@ -21,17 +23,14 @@ namespace TileStories.Card
         public CalloutElement()
         {
             ElementStyle.Init(Root, BuiltInElements.Callout);
-            Bar = new VisualElement { name = "ts-el-callout-bar", pickingMode = PickingMode.Ignore };
-            Bar.AddToClassList("ts-el-callout__bar");
-            var column = new VisualElement { pickingMode = PickingMode.Ignore };
-            column.AddToClassList("ts-el-callout__body");
+            Beside = new TsBeside(Bar) { name = "ts-el-callout-beside", pickingMode = PickingMode.Ignore };
             Title = new TsText("", "eyebrow") { name = "ts-el-callout-title", pickingMode = PickingMode.Ignore, Size = "s" };
             Title.AddToClassList("ts-el-callout__title");
             Text = new CardTextView("ts-el__paragraph", TsText.Block, TsText.Block + "--body");
-            column.Add(Title);
-            column.Add(Text.Root);
-            Root.Add(Bar);
-            Root.Add(column);
+            Beside.Add(Title);
+            Beside.Add(Text.Root);
+            Panel.Add(Beside);
+            Root.Add(Panel);
             _tint = new NavTint(Root);
             Root.RegisterCallback<CustomStyleResolvedEvent>(_ =>
             {
@@ -41,6 +40,12 @@ namespace TileStories.Card
                 if (_context != null) Show();
             });
         }
+
+        public static string KindOf(string tone) =>
+            tone == BuiltInElements.ToneNeutral ? "well" : tone == BuiltInElements.ToneInverse ? "ink" : "solid";
+
+        public static string BarInkOf(string tone, string familyToken) =>
+            tone == BuiltInElements.ToneFamily ? familyToken : TsTones.Bar(tone == BuiltInElements.ToneInverse ? TsTones.Neutral : tone);
 
         public void Bind(ElementRow row, ElementBindContext context)
         {
@@ -61,6 +66,10 @@ namespace TileStories.Card
         private void Show()
         {
             ElementStyle.Apply(Root, _row, _context);
+            string tone = _context.StyleOf(BuiltInElements.ToneStyle, _row);
+            Panel.Kind = KindOf(tone);
+            Bar.Ink = BarInkOf(tone, _context.FamilyToken);
+            Bar.style.display = tone == BuiltInElements.ToneInverse ? DisplayStyle.None : DisplayStyle.Flex;
             var read = new BlockFieldReader(null, _context.At);
             string title = read.ItemText(_row.Data, BuiltInElements.CalloutTitleField);
             Title.Words = ElementStyle.Capitals(title, _context.Language);
@@ -69,15 +78,12 @@ namespace TileStories.Card
             Text.Size = ElementStyle.SizeOf(_row, _context);
             Text.Bind(GlossaryMarkup.Paragraphs(read.ItemText(_row.Data, BuiltInElements.TextField)), _context.Block?.Glossary);
             Unpaint();
-            if (!ElementStyle.IsFamilyTone(_row, _context)) return;
-            _tint.Fill(Bar, _context.FamilyToken);
-            _tint.Ink(Title, _context.FamilyToken);
+            if (ElementStyle.IsFamilyTone(_row, _context)) _tint.Ink(Title, _context.FamilyToken);
         }
 
         private void Unpaint()
         {
             _tint.Clear();
-            Bar.style.backgroundColor = StyleKeyword.Null;
             Title.style.color = StyleKeyword.Null;
         }
     }
