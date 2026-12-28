@@ -7,20 +7,16 @@ using TileStories.Services;
 
 namespace TileStories.Wall
 {
-    // The wall panel's demo content: a place's real card words and picture, drawn as the card on the wall will be (Dev; TileStories.DevTools).
-    // Until CardOnWallView (plan WC W7) puts the card itself in the panel, the panel's prints, tests and the Editor's ▶ show this: the place's
-    // header (its picture to the frame's edge, eyebrow, title, subtitle) and its first text block, at the card's type, inside the "frame"
-    // material (App > Materials: Premium a thin dense-glass edge, Playful the hand frame, its tape and -2 deg), scrolling in its 390 x 560 page.
+    // The wall panel's demo content: a place's real card words and picture.
+    // Drawn as the card on the wall is (Dev; TileStories.DevTools); the card itself goes through CardOnWallView (U-CL-CARD-WORLD). The container's prints, tests and ▶ show the place's
+    // header (picture to the frame's edge, eyebrow, title, subtitle) and first text block in the "frame" material (Premium dense-glass edge, Playful hand frame, tape, -2 deg), scrolling in its 390 x 560 page.
     public static class WallPanelDemo
     {
-        // The card's design width (the phone card's) and the tablet's page height (the Lab's WP_DESIGN_W, CW_DESIGN_H)
         public static readonly Vector2 CardSize = new(390, 560);
         public const string ScrollName = "wall-panel-demo-scroll";
         private const float HeroHeight = 220;
         private const float Pad = 20;
 
-        // The card content of `poiId` (its header and first text block), else of the first place with a header; language `lang`; through
-        // the panel's content adapter (a UI document at CardSize)
         public static UiDocumentContent Card(WallSession session, string poiId, string lang = "en") => new(CardElement(session, poiId, lang), CardSize);
 
         private static VisualElement CardElement(WallSession session, string poiId, string lang)
@@ -71,8 +67,6 @@ namespace TileStories.Wall
             return frame;
         }
 
-        // The place's photo and name for the guide's small panel at the burst (its header's picture and title; as Card, else the first
-        // place with a header)
         public static (Texture2D Photo, string Name) Guide(WallSession session, string poiId, string lang = "en")
         {
             var config = session != null ? session.Config : null;

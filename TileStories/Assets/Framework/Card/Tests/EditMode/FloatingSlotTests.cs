@@ -140,7 +140,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(PlacedModelChipRule.State.ThisCard, chip.State, "the chip redraws from the owner's Changed");
             Assert.AreEqual("Placed by the wall", chip.Text.text);
             Assert.AreEqual(DisplayStyle.Flex, chip.RemoveButton.style.display.value, "Remove on the card that placed it");
-            Assert.AreEqual("Remove", chip.RemoveButton.Q<Label>().text);
+            Assert.AreEqual("Remove", chip.RemoveButton.tooltip, "Remove: the kit icon button, its word as the tooltip");
             Assert.AreEqual(PickingMode.Ignore, chip.Words.pickingMode, "its words are no link here");
             Assert.IsTrue(sheet.Floating.IsShown, "the chip alone shows the slot");
 

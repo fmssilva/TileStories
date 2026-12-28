@@ -271,8 +271,22 @@ namespace TileStories.Tests
                 var chip = Sheet.Floating.Chip.Root.worldBound;
                 Assert.IsFalse(chip.Overlaps(Sheet.CloseButton.worldBound),
                     stop + ": the chip " + chip + " clear of the chrome row's buttons");
+                Rect words = Sheet.Floating.Chip.Words.worldBound, remove = Sheet.Floating.Chip.RemoveButton.worldBound;
+                Assert.GreaterOrEqual(remove.xMin, words.xMax - 0.5f, stop + ": Remove beside the words (" + remove + " / " + words + "), never under them");
+                Assert.Less(Mathf.Abs(remove.center.y - words.center.y), words.height / 2f, stop + ": on the chip's line");
             }
             yield return Capture("PlaceInAr_Lamp_ChipAtFull");
+            Sheet.SetStop(SheetStopRule.Stop.Half);
+            yield return CardTestInput.Settle();
+            foreach (var (style, mode) in new[] { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") })
+            {
+                ThemeController.SetTheme(style);
+                ThemeController.SetMode(mode);
+                yield return CardTestInput.Settle();
+                yield return RoundPrint("U-CL-CARD-WORLD/prints", "chip_" + style + "_" + mode);
+            }
+            ThemeController.SetTheme("premium");
+            ThemeController.SetMode("light");
             Placement.Remove();
             yield return CardTestInput.Settle();
         }

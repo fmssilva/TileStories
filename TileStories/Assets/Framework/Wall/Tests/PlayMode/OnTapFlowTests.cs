@@ -127,7 +127,7 @@ namespace TileStories.Tests
             yield return new WaitForSecondsRealtime(0.8f);
             Assert.AreEqual(1f, Host.View.Root.resolvedStyle.opacity, 0.01f, "entered: fully seen");
             var drawn = Host.Panel.GetComponentsInChildren<Renderer>();
-            Assert.IsTrue(drawn.Length > 0 && drawn.All(r => r.sortingOrder == OnTapHost.SortingOrder), "drawn over the other places' markers (OT-67)");
+            Assert.IsTrue(drawn.Length > 0 && drawn.All(r => r.sortingOrder == WorldStackRule.Panel), "drawn over the other places' markers (OT-67)");
             yield return Print("open_" + style);
             yield return TapMarker();
             Assert.IsNull(Host.OpenPoiId, "a second tap on the marker closes it");

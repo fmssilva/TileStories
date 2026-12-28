@@ -205,7 +205,7 @@ namespace TileStories.Tests
             Assert.AreEqual(1, Layer.Panels.Count(p => p != null), "still one panel");
             Assert.AreEqual(PlaceState.OnTap, Layer.Place(other).State, "the second place in On tap");
 
-            Layer.Place(other).Open(WorldClasses.Panel, null, WallPanelDemo.Card(Session, other));
+            Layer.Place(other).Open(PanelAsk.Bare(WallPanelDemo.Card(Session, other)));
             yield return Frames(3);
             Assert.IsNull(Host.Opened, "another content on the same place takes its panel (D8): On tap closes");
             Assert.IsNull(Host.OpenPoiId);

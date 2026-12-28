@@ -23,6 +23,7 @@ namespace TileStories.Editor.Tests
             public void ShowHeaderAtPeek() { }
             public void SelectPoi(string poiId) { }
             public bool TryGetViewer(out UnityEngine.Vector3 wallPosition) { wallPosition = default; return false; }
+            public event Action ViewerMoved { add { } remove { } }
             public void OpenUrl(string url) { }
             public void OpenTakeover(string name, int pageCount, int startPage, TakeoverPageDrawer drawPage) { }
             public void ScrollToBlock(string blockKey, string elementKey) { }

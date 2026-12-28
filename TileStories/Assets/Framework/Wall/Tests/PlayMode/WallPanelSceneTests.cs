@@ -57,10 +57,12 @@ namespace TileStories.Tests
             var anchor = Session.SpawnedMarkers.Where(m => m != null && m.gameObject.activeInHierarchy)
                 .OrderBy(m => Vector2.Distance(cam.WorldToScreenPoint(m.transform.position), mid)).First();
             var content = role == "card" ? WallPanelDemo.Card(Session, anchor.PoiId) : Stub(design, role);
-            var view = WallPanelView.Make(Session, anchor.PoiId, WorldClasses.Panel, null, content);
+            var view = WorldLayer.Of(Session).Place(anchor.PoiId)?.Open(PanelAsk.Bare(content))?.Panel;
             Assert.IsNotNull(view, "the panel was made beside " + anchor.PoiId);
             _panels.Add(view);
             for (int i = 0; i < 4; i++) yield return null;
+            for (float t = 0f; view.Line != null && view.Line.Drawn < 1f && t < 3f; t += Time.unscaledDeltaTime) yield return null;
+            yield return null;
         }
 
         private void KeepsItsCmOnTheWall()
@@ -611,12 +613,12 @@ namespace TileStories.Tests
             var v = View;
             string first = v.AnchorId;
             var stub = Stub(new Vector2(300, 180), "ontap");
-            var again = WallPanelView.Make(Session, v.AnchorId, WorldClasses.Panel, null, stub);
+            var again = WorldLayer.Of(Session).Place(v.AnchorId)?.Open(PanelAsk.Bare(stub))?.Panel;
             Assert.AreSame(v, again, "the same container");
             Assert.AreSame(stub, v.Content, "the new content in it");
             Assert.AreEqual(1, WorldLayer.Of(Session).Panels.Count);
             var other = Session.SpawnedMarkers.First(m => m != null && m.gameObject.activeInHierarchy && m.PoiId != v.AnchorId);
-            var next = WallPanelView.Make(Session, other.PoiId, WorldClasses.Panel, null, Stub(new Vector2(300, 180), "card"));
+            var next = WorldLayer.Of(Session).Place(other.PoiId)?.Open(PanelAsk.Bare(Stub(new Vector2(300, 180), "card")))?.Panel;
             _panels.Add(next);
             yield return Frames(2);
             Assert.IsTrue(v == null, "the first place's panel closed");

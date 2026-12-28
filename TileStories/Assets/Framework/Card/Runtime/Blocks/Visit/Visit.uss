@@ -125,47 +125,15 @@
     flex-direction: row;
 }
 
-/* one neighbour: a pill button, its chevron pointing its way (the right one mirrored) */
+/* one neighbour: a kit chip (TsChip), the two halves side by side */
 .card-locator__neighbour {
-    flex-direction: row;
-    align-items: center;
     flex-grow: 1;
     flex-basis: 0;
-    min-height: var(--ts-touch-target);
     margin: 0;
-    padding: 0 var(--ts-space-3);
-    border-width: 0;
-    border-radius: var(--ts-pill-radius);
-    background-color: var(--ts-surface-2);
 }
 
 .card-locator__neighbour--left {
     margin-right: var(--ts-space-2);
-}
-
-.card-locator__neighbour--right {
-    flex-direction: row-reverse;
-}
-
-.card-locator__chevron {
-    flex-shrink: 0;
-    margin: 0 var(--ts-space-2);
-}
-
-.card-locator__neighbour-title {
-    flex-shrink: 1;
-    flex-grow: 1;
-    font-size: var(--ts-size-body);
-    color: var(--ts-ink);
-    white-space: normal;
-    margin: 0;
-    padding: var(--ts-space-2) 0;
-    /* a Button centres its text by default: each title reads from its own chevron */
-    -unity-text-align: middle-left;
-}
-
-.card-locator__neighbour--right .card-locator__neighbour-title {
-    -unity-text-align: middle-right;
 }
 
 /* ---- today_map: static, bridge. The map (or the wall-to-today pair), the coordinates, the Directions button ---- */

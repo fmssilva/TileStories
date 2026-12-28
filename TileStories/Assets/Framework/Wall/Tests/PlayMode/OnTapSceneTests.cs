@@ -79,7 +79,7 @@ namespace TileStories.Tests
             var row = s.buttons.Select(b => new TapButton(b.action, IconOf(b), b.word, b.action != "card", b.action == OnTapRule.MediaSlotKey,
                 b.action == OnTapRule.MediaSlotKey ? kinds : null)).ToList();
             var view = new OnTapView(OnTapPlaceWords.Of(session, poiId), row, kinds, ThemeController.Theme == "playful");
-            panel = WallPanelView.Make(session, poiId, WorldClasses.Panel, null, view.Content);
+            panel = WorldLayer.Of(session).Place(poiId)?.Open(PanelAsk.Bare(view.Content))?.Panel;
             Assert.IsNotNull(panel, "the panel was made beside " + poiId);
             var styleRecipe = OnTapComposeRule.StyleRecipeOf(ThemeController.TableOf(ThemeController.Load(ThemeController.DefaultThemeKey)));
             panel.LineKind = OnTapComposeRule.PlanFor(s, styleRecipe, ThemeController.Theme, ThemeController.CurrentMode, "", new TapEnv(390, true))[OnTapComposeRule.Line];

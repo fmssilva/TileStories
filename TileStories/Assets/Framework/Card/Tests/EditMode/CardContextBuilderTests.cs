@@ -92,6 +92,28 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
+        public void AnOldWallWithNoCardOnTheWall_StillLoads_ThePanelReadsTheDefaultCells()
+        {
+            var wall = Wall();
+            string json = JsonUtility.ToJson(wall);
+            const string Key = "\"on_the_wall\":{";
+            int at = json.IndexOf(Key, System.StringComparison.Ordinal);
+            Assert.GreaterOrEqual(at, 0, "precondition: the saved wall holds on_the_wall");
+            int end = at + Key.Length, depth = 1;
+            for (; depth > 0; end++) depth += json[end] == '{' ? 1 : json[end] == '}' ? -1 : 0;
+            string old = json.Remove(at, end - at).Replace(",,", ",").Replace("{,", "{").Replace(",}", "}");
+            StringAssert.DoesNotContain("on_the_wall", old, "precondition: an old wall, before the card went on the wall");
+
+            var loaded = JsonUtility.FromJson<WallConfigData>(old);
+            Assert.IsNotNull(loaded.card_settings.on_the_wall, "the card on the wall reads its defaults");
+            Assert.AreEqual(JsonUtility.ToJson(new CardOnTheWall()), JsonUtility.ToJson(loaded.card_settings.on_the_wall), "the default cells (world and line)");
+            Assert.AreEqual(wall.pois.Count, loaded.pois.Count, "and the rest of the wall");
+            var context = CardContextBuilder.Build(new BlockBindContext(), loaded.pois.First(p => p.id == "lamp"), loaded, loaded.card_settings, "en",
+                WordKeyChecks.Framework);
+            Assert.IsNotNull(context.Settings, "the old wall's card binds");
+        }
+
+        [Test]
         public void Build_WithNoSettings_ReadsTheDefaults()
         {
             var lamp = Wall().pois.First(p => p.id == "lamp");

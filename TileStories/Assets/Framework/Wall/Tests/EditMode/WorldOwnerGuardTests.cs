@@ -1,6 +1,6 @@
 // The world container's guard: no world panel made outside it.
 // The world container's guard: no world-space panel and no wall panel made outside the container (U-WC2-1). kit_lint §14 keeps the hand-placing calls (UIDocument, positions, projections); this keeps the panel doors; both name the same owners.
-// Clients still opening their own panel are a shrink-only allowance; See through is the container's, the full background the skeleton's (U-WC2-6b); no look line in the container or its clients: tokens only (U-WC2-7); Media calls no world at all, its item page goes on the wall through the skeleton (TsItemPage → WorldStage.Lay, U-MD10), its gallery prints through its scroll page (TsScrollPage → WorldStage.Print, U-MD11): WorldCalls; On tap asks one panel (Place(id).Open, U-CL-WALL-WORLD): OnTapWorldLines. The Azu, the chosen frame and the show targets project nothing: they read the layer's one pass (GuideProjects, U-CL-GUIDE-WORLD). The card's place_in_ar stands no model itself: it lays one (ArPlacementLines, U-MD-3D-WORLD).
+// Clients still opening their own panel are a shrink-only allowance; See through is the container's, the full background the skeleton's (U-WC2-6b); no look line in the container or its clients: tokens only (U-WC2-7); Media calls no world at all, its item page goes on the wall through the skeleton (TsItemPage → WorldStage.Lay, U-MD10), its gallery prints through its scroll page (TsScrollPage → WorldStage.Print, U-MD11): WorldCalls; On tap asks one panel (Place(id).Open, U-CL-WALL-WORLD): OnTapWorldLines; so does the card on the wall, Allowed now empty (U-CL-CARD-WORLD): CardWorldLines. The Azu, the chosen frame and the show targets project nothing: they read the layer's one pass (GuideProjects, U-CL-GUIDE-WORLD). The card's place_in_ar stands no model itself: it lays one (ArPlacementLines, U-MD-3D-WORLD).
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -19,10 +19,7 @@ namespace TileStories.Editor.Tests
             "Assets/Framework/AppShell/Runtime/Router/AppScreensHost.cs", "Assets/Framework/Media/Runtime/Preview/CardPreviewStage.cs",
         };
 
-        public static readonly Dictionary<string, (int count, string owner)> Allowed = new()
-        {
-            ["Assets/Framework/Card/Runtime/OnWall/World/CardOnWallView.cs"] = (1, "the card on the wall onto group.Open (its client round, after U-WC2-6)"),
-        };
+        public static readonly Dictionary<string, (int count, string owner)> Allowed = new();
 
         private static readonly Regex Door = new(@"\bPanelRenderMode\s*\.\s*WorldSpace\b|\bWallPanelView\s*\.\s*(?:Make|Spawn)\s*\(|AddComponent\s*<\s*WallPanelView\s*>|\bnew\s+PlaceWorldGroup\s*\(");
         private static readonly Regex Sight = new(@"\bnew\s+SeeThroughView\s*\(|\bnew\s+PictureQuadContent\s*\(|\bWallSurfaceStep\s*\.\s*SeeThrough\b");
@@ -104,6 +101,31 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(9, OnTapWorldLines("Assets/Framework/Wall/Runtime/OnTap/World/PlantedHost.cs", planted), "the lift, the wave, the line, the destroy, the leave, the line kind, the guide and the marker in On tap: red (comments and strings do not count)");
             Assert.AreEqual(0, OnTapWorldLines("Assets/Framework/Wall/Runtime/Panel/World/WorldPanel.cs", planted), "the container itself may");
             Assert.AreEqual(0, OnTapWorldLines("Assets/Framework/Wall/Runtime/OnTap/World/OnTapHost.cs", "var opened = WorldLayer.Of(_session).Place(poiId)?.Open(ask); bool lifted = a.Lift == b;"), "the one ask and a comparison are no world line");
+        }
+
+        public const string CardOnWall = "Assets/Framework/Card/Runtime/OnWall/";
+
+        private static readonly Regex CardWorld = new(@"\bWallPanelView\s*\.\s*(?:Make|Spawn)\s*\(|\.\s*(?:LineKind|LineCell|HeldShape|Lift|IdlePt|IdleDeg)\s*=(?!=)|\bDestroy\s*\(\s*\w*[Pp]anel|\bUiEffects\s*\.\s*(?:Enter|Leave)\s*\(|\.\s*HoldGuide\s*\(|\.\s*SetSelected\s*\(|\.\s*Open\s*\(\s*WorldClasses\b");
+
+        public static int CardWorldLines(string path, string code) =>
+            path.StartsWith(CardOnWall) ? CardWorld.Matches(Text.Replace(Comment.Replace(code, ""), "\"\"")).Count : 0;
+
+        [Test]
+        public void TheCardOnTheWall_MovesNothingInTheWorld_ItAsksOnePanel_APlantedLineIsRed()
+        {
+            var errors = new List<string>();
+            foreach (string file in Directory.GetFiles(CardOnWall, "*.cs", SearchOption.AllDirectories))
+            {
+                string p = file.Replace('\\', '/');
+                int n = CardWorldLines(p, File.ReadAllText(p));
+                if (n > 0) errors.Add(p + ": " + n + " world line(s): the line, the seat, the entrance and the guide are the container's (WorldLayer.Of(session).Place(id).Open(PanelAsk))");
+            }
+            Assert.IsEmpty(errors, string.Join("\n", errors));
+            const string planted = "var p = WallPanelView.Make(s, id, c, null, x); p.LineKind = k; p.LineCell = f; p.HeldShape = h; Destroy(panel.gameObject); UiEffects.Leave(el, r, k, v, d); p.HoldGuide(a, b); m.SetSelected(true); group.Open(WorldClasses.Panel, null, x); " +
+                                   "/" + "/ p.LineKind = k;\n var t = \"p.LineCell = f\";";
+            Assert.AreEqual(9, CardWorldLines("Assets/Framework/Card/Runtime/OnWall/World/PlantedWall.cs", planted), "a panel door, the line's kind and cell, the held shape, the destroy, the leave, the guide, the marker and the raw door in the card: red");
+            Assert.AreEqual(0, CardWorldLines("Assets/Framework/Wall/Runtime/Panel/World/WorldPanel.cs", planted), "the container itself may");
+            Assert.AreEqual(0, CardWorldLines("Assets/Framework/Card/Runtime/OnWall/World/CardOnWallView.cs", "var opened = WorldLayer.Of(session).Place(poiId)?.Open(new PanelAsk { Line = LineKind, LineCell = () => w });"), "the one ask (its initialiser names fields, not writes to a panel) is no world line");
         }
 
         public const string ArPlacement = "Assets/Framework/Card/Runtime/ArPlacement/";

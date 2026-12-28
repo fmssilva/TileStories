@@ -1,6 +1,6 @@
 // On tap's host: a marker's tap opens its On tap.
 // The flow (the Lab's on-tap.js; OT-11/14/15/17, plan U-OT5 4b): the place's row (OnTapRule.Buttons over the app's one action registry, Actions, set by the composition root at boot) in an OnTapView, opened on its place by one call (PlaceWorldGroup.Open(PanelAsk), U-CL-WALL-WORLD):
-// the ask carries On tap's plan (line, entrance, lift and its layered parts, rest wave, marker); the container does the rest, ‹ included. SortingOrder is the Wall panel band the card on the wall still reads (U-CL-CARD-WORLD).
+// the ask carries On tap's plan (line, entrance, lift and its layered parts, rest wave, marker); the container does the rest, ‹ included; its own button's run keeps it open for the place's next ask (D8 swap).
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -16,13 +16,13 @@ namespace TileStories.Wall
     {
         public const string HostName = "on tap";
         public const float PartMaxPx = 12f;
-        public const int SortingOrder = WorldStackRule.Panel;
 
         public static Func<ActionRegistry> Actions { get; set; }
 
         private WallSession _session;
         private OnTapSettings _settings;
         private bool _subscribed;
+        private string _pressing;
 
         public OnTapView View { get; private set; }
         public IWorldPanel Opened { get; private set; }
@@ -103,7 +103,7 @@ namespace TileStories.Wall
             return motion.Reduce ? EffectForm.Reduced : motion.Calm ? EffectForm.Calm : EffectForm.Full;
         }
 
-        private void OnSelected(string poiId) => Close();
+        private void OnSelected(string poiId) { if (_pressing != poiId) Close(); }
 
         public bool TapPlace(string poiId)
         {
@@ -187,11 +187,14 @@ namespace TileStories.Wall
                 Ran?.Invoke(action, true);
                 return;
             }
-            bool ran = registry != null && registry.Run(action, place.Context());
+            _pressing = place.Id;
+            bool ran;
+            try { ran = registry != null && registry.Run(action, place.Context()); }
+            finally { _pressing = null; }
             Ran?.Invoke(action, ran);
             var def = registry?.Find(action);
             if (action == "save" && def != null && View != null) View.SetSaved(ActionRegistry.LabelNow(def, place.Context()) != "");
-            if (def != null && !def.Stays) Close(false);
+            if (def != null && !def.Stays) Close();
         }
 
         private void OpenCardFromEdge(OnTapPlace place)

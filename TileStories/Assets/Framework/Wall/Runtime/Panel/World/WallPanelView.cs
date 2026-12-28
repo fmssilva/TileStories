@@ -1,6 +1,6 @@
 // The wall panel: any content put on the wall beside a place.
 // The wall panel: any content put on the wall beside a place, by the world container's rules. Per frame from its class (WorldClassResolver): anchor and line, spot (WorldSpotRule), size, turn, edge guide, the visitor's pinch/move/home; the laid pieces are hard obstacles (LaidRects), and when nothing fits clear of them even through the Fit ladder it raises Crowded (CrowdedChanged); its place group then docks it.
-// Made only by its place's PlaceWorldGroup (Spawn; D8 lives there); Make is the clients' old door, routed through the group. Its renderers sit in the Wall panel row (Stack: WorldLayers.Seat, every frame, for every client: over the pieces, under their controls), Lift off the wall (its distance from a plane wall, whatever the marker's own; empty: Classes › Wall panel › In front of the wall, WorldLayer.PanelCm); its guide chevron on the world's screen layer, shown only while wall.pointers is on; pressed at an edge it keeps the chevron's reach free outside it and slides along it clear of the laid pieces first, then the side rows, the Azu (his spot is taken) and the wall plan (no clear spot: the least weighted overlap within the band; the pill and the Azu yield), the chevron following it; Touched while a finger holds it, and while one finger holds it the seat holds (HoldsSeat: the tap lands where it went down; the next seat after the lift, U-ONTAP-SEAT).
+// Made only by its place's PlaceWorldGroup (Spawn; D8 lives there). Its renderers sit in the Wall panel row (Stack: WorldLayers.Seat, every frame, for every client: over the pieces, under their controls), Lift off the wall (its distance from a plane wall, whatever the marker's own; empty: Classes › Wall panel › In front of the wall, WorldLayer.PanelCm); its guide chevron on the world's screen layer, shown only while wall.pointers is on; pressed at an edge it keeps the chevron's reach free outside it and slides along it clear of the laid pieces first, then the side rows, the Azu (his spot is taken) and the wall plan (no clear spot: the least weighted overlap within the band; the pill and the Azu yield), the chevron following it; Touched while a finger holds it, and while one finger holds it the seat holds (HoldsSeat: the tap lands where it went down; the next seat after the lift, U-ONTAP-SEAT).
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -138,9 +138,6 @@ namespace TileStories.Wall
         public event Action<bool> MovedChanged;
         public event Action<WallPanelView> Laid;
         public IReadOnlyList<SpotPoint> LineSeen { get; private set; }
-
-        public static WallPanelView Make(WallSession session, string poiId, string cls, Func<WorldCell> cell, IWallPanelContent content) =>
-            session == null ? null : WorldLayer.Of(session).Place(poiId)?.Open(cls, cell, content);
 
         internal static WallPanelView Spawn(WorldLayer layer, string poiId, string cls, Func<WorldCell> cell, IWallPanelContent content)
         {

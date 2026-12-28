@@ -81,7 +81,7 @@ namespace TileStories.Tests
         public IEnumerator Panel_StandsItsOwnNumberOffTheWall_TheMarkersCellDoesNotMoveIt()
         {
             string place = Place;
-            Layer.Place(place).Open(WorldClasses.Panel, null, WallPanelDemo.Card(_session, place));
+            Layer.Place(place).Open(PanelAsk.Bare(WallPanelDemo.Card(_session, place)));
             WallPanelView panel = null;
             yield return Until(() => (panel = OpenPanel) != null);
             yield return Wait(0.5f);
@@ -146,7 +146,7 @@ namespace TileStories.Tests
             Assert.IsTrue(_shaped.All(p => p != null && p.Body.Renderer != null), "precondition: both pieces laid");
             var right = OnFace("u_right", 1);
             Assert.IsNotNull(right, "precondition: a second place on the right arm for the panel");
-            Layer.Place(right.PoiId).Open(WorldClasses.Panel, null, WallPanelDemo.Card(_session, right.PoiId));
+            Layer.Place(right.PoiId).Open(PanelAsk.Bare(WallPanelDemo.Card(_session, right.PoiId)));
             yield return Until(() => OpenPanel != null);
             yield return Wait(0.6f);
             Assert.IsNotNull(OpenPanel, "precondition: the panel open from the right arm");

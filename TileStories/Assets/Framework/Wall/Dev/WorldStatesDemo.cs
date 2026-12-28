@@ -45,7 +45,7 @@ namespace TileStories.Wall
             var view = PlaceGroupRule.Of(state);
             if (view.OnTap == PlaceSeen.Shown && OnTapHost.Actions != null) OnTapHost.Of(session).TapPlace(place);
             if (view.Page != PlaceSeen.None && view.Page != PlaceSeen.Kept || state == PlaceState.Handling || state == PlaceState.Lost)
-                group.Open(WorldClasses.Panel, null, WallPanelDemo.Card(session, place));
+                group.Open(PanelAsk.Bare(WallPanelDemo.Card(session, place)));
             if (view.Laid != PlaceSeen.None) Lay(session, group, place, state == PlaceState.Placing);
             group.Enter(state);
             return group;

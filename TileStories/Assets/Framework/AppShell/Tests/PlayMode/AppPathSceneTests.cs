@@ -455,6 +455,22 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
+        public IEnumerator TheCardOnTheWall_Back_ClosesItsPanel_TheCardGoesToTheMini()
+        {
+            yield return OpenCard(Painting);
+            Assert.IsTrue(Card.FlowOn, "the main screen runs the card's flow");
+            Card.GoTo(CardFlowRule.Place.Tablet);
+            yield return CardTestInput.Settle(0.3f);
+            Assert.AreEqual(CardFlowRule.Place.Tablet, Card.FlowPlace, "precondition: the card on the wall");
+            var panel = Card.OnWall.Opened;
+            Router.Back();
+            yield return CardTestInput.Settle(0.3f);
+            Assert.IsFalse(panel.IsOpen, "‹ closes the card's panel");
+            Assert.IsTrue(Sheet.IsOpen, "the card stays");
+            Assert.AreEqual(CardFlowRule.Place.Mini, Card.FlowPlace, "‹ at Tablet -> the Mini (Q3)");
+        }
+
+        [UnityTest]
         public IEnumerator MediaItem_FromTheCardsGallery_BackAsLeft_TheFilter_ThenThePanelTimeAndFilterAfterALink()
         {
             yield return OpenCardsGallery();

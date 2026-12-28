@@ -15,16 +15,14 @@ using UnityEditor.SceneManagement;
 
 namespace TileStories.Tests
 {
-    // Phase A promises of the visit family: practical_info (and the card's one icon set), wall_locator, today_map.
+    // Phase A promises of the visit family: practical_info, wall_locator, today_map.
+    // practical_info also proves the card's one icon set; the locator follows Standing's Walked.
     public partial class CardGalleryTests
     {
-        // ---------------- practical_info + the card's icon set ----------------
 
-        // An icon the App tab draws (AT-177, every card icon): its TsIcon shown at a real size, with a drawing
         private static bool DrawnByKit(VisualElement icon) =>
             CardIconKeys.GlyphOf(icon) is { } kit && kit.resolvedStyle.display == DisplayStyle.Flex && kit.worldBound.width > 0f && UiIcons.Of(kit.Key) != "";
 
-        // The colour an icon is drawn in: its line's colour
         private static Color IconInk(VisualElement icon) => CardIconKeys.GlyphOf(icon).resolvedStyle.color;
 
         [UnityTest]
@@ -36,7 +34,6 @@ namespace TileStories.Tests
             var drawings = new System.Collections.Generic.HashSet<string>();
             foreach (var row in info.Rows)
             {
-                // - every icon is the App tab's line icon, one drawing of its own: two keys must never draw the same picture
                 Assert.IsTrue(DrawnByKit(row.Icon), CardIconKeys.KeyOf(row.Icon) + ": drawn by the kit's TsIcon");
                 drawings.Add(CardIconKeys.GlyphOf(row.Icon).Key);
                 Assert.IsTrue(row.Icon.worldBound.Overlaps(CardIconKeys.GlyphOf(row.Icon).worldBound), CardIconKeys.KeyOf(row.Icon) + ": its line inside the icon");
@@ -82,9 +79,6 @@ namespace TileStories.Tests
             Assert.AreEqual(sticky.Label.resolvedStyle.color, IconInk(sticky.Icon), "on the accent button the icon wears the button's text colour");
         }
 
-        // ---------------- wall_locator (Tier 2 group B) ----------------
-
-        // Where a share of the strip is on screen: the track's left edge + share x its width
         private static float TrackX(WallLocatorBlockView view, float share) => view.Track.worldBound.x + share * view.Track.worldBound.width;
 
         [UnityTest]
@@ -94,7 +88,6 @@ namespace TileStories.Tests
             yield return ShowBlock("wall_locator_strip_short", v => view = (WallLocatorBlockView)v);
             Assert.AreEqual("On this wall", _harness.Sheet.Stack.HeadingOf(view).Words, "no heading written: the kind's own (Card Texts)");
             Assert.AreEqual(2, view.Dots.Count, "a dot per OTHER point of the wall");
-            // - West Gate x = -2, this point 0, East Tower 3: the ends of the strip are the wall's end points
             Assert.AreEqual(0.4f, view.SelfShare, 1e-3f, "this point: 2 m of the wall's 5 from its left end");
             var dotsX = view.Dots.Select(d => d.worldBound.center.x).OrderBy(x => x).ToList();
             Assert.AreEqual(TrackX(view, 0f), dotsX[0], 1f, "West Gate at the left end");
@@ -108,13 +101,14 @@ namespace TileStories.Tests
             Assert.IsTrue(CardTestInput.IsShown(view.YouLegend, view.Root));
             yield return Render("Card_wall_locator_strip_you");
 
-            // - the visitor walks to the West Gate: the ring follows while the block is shown
             _harness.Sheet.Viewer = () => new Vector3(-2f, 1.6f, 1f);
-            yield return new WaitForSecondsRealtime(WallLocatorBlockView.ViewerRefreshMs / 1000f * 2.5f);
+            _harness.Sheet.Walked();
+            yield return null;
             Assert.AreEqual(0f, view.YouShare, 1e-3f, "the visitor's ring followed them to the wall's left end");
             Assert.AreEqual(TrackX(view, 0f), view.You.worldBound.center.x, 1f);
             _harness.Sheet.Viewer = () => null;
-            yield return new WaitForSecondsRealtime(WallLocatorBlockView.ViewerRefreshMs / 1000f * 2.5f);
+            _harness.Sheet.Walked();
+            yield return null;
             Assert.IsFalse(CardTestInput.IsShown(view.You, view.Root), "the visitor lost (no camera): no ring...");
             Assert.IsFalse(CardTestInput.IsShown(view.YouLegend, view.Root), "...and no 'You are here'");
 
@@ -168,9 +162,6 @@ namespace TileStories.Tests
             SelectionEventBus.ResetState();
         }
 
-        // ---------------- today_map (Tier 2 group B) ----------------
-
-        // What the card would hand to the device (the IUrlOpener seam: nothing leaves Unity)
         private sealed class RecordingOpener : IUrlOpener
         {
             public readonly System.Collections.Generic.List<string> Opened = new();

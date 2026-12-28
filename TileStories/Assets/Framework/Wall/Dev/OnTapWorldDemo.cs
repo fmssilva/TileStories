@@ -1,6 +1,6 @@
 // On tap in the world ▶ (1.2.8), asked of the container.
 // Each press a step (Steps): open, Media open, beside a laid piece (its neighbour's), the spot slid 2 m and 4 m off (squeezed, then the chevron), the wall
-// turned away, the wall lost with only On tap open (frozen, no question), closed by ‹ (WorldStage.ReturnLaid). Reuses WorldStatesDemo's Reset, Lay, Look, Away.
+// turned away, the wall lost with only On tap open (frozen, no question), the card asked on the same place (D8: it takes On tap's panel, same side and line), closed by ‹ (WorldStage.ReturnLaid). Reuses WorldStatesDemo's Reset, Lay, Look, Away.
 using System.Linq;
 using UnityEngine;
 using TileStories.Services;
@@ -9,7 +9,7 @@ namespace TileStories.Wall
 {
     public static class OnTapWorldDemo
     {
-        public static readonly string[] Steps = { "Open", "Media open", "Beside a laid piece", "Squeezed 2 m", "Off screen 4 m", "Away", "Lost", "Closed (‹)" };
+        public static readonly string[] Steps = { "Open", "Media open", "Beside a laid piece", "Squeezed 2 m", "Off screen 4 m", "Away", "Lost", "Swapped to the card (D8)", "Closed (‹)" };
         public const float SqueezeM = 2f, OffM = 4f, CloseM = 0.7f;
         public static int Step { get; private set; } = -1;
         public static string Place { get; private set; }
@@ -40,6 +40,7 @@ namespace TileStories.Wall
             if (step == 1) host.View?.OpenMedia(true);
             if (step == 5) WorldStatesDemo.Away(session, true, Neighbour(session, Place));
             if (step == 6) Lose(session);
+            if (step == 7) group.Open(Swap(session, Place));
             return true;
         }
 
@@ -50,6 +51,9 @@ namespace TileStories.Wall
             Step = -1;
             return closed || OnTapHost.Current == null;
         }
+
+        public static PanelAsk Swap(WallSession session, string place) =>
+            new() { Content = WallPanelDemo.Card(session, place), State = PlaceState.Inside, Line = "string", Enter = "rise" };
 
         public static string Neighbour(WallSession session, string place)
         {

@@ -39,6 +39,7 @@ namespace TileStories.Card
         public const string DraggingClass = TsSheet.DraggingClass;
         public CardGuideButton Guide { get; }
         public Func<bool> GuideButtonOn { get; set; }
+        public Func<bool> WallBack { get; set; }
         public bool GuideHeld
         {
             get => _guideHeld;
@@ -545,6 +546,10 @@ namespace TileStories.Card
             SelectionEventBus.Select(poiId);
         }
 
+        public event Action ViewerMoved;
+
+        public void Walked() => ViewerMoved?.Invoke();
+
         public bool TryGetViewer(out Vector3 wallPosition)
         {
             var viewer = Viewer?.Invoke();
@@ -559,6 +564,7 @@ namespace TileStories.Card
 
         private bool InnerThings()
         {
+            if (WallBack?.Invoke() == true) return true;
             switch (NavBackRule.Next(_context?.Settings?.navigation, Takeover.IsOpen, Overlay.IsOpen, Stack.OpenRows.Count > 0, Stop))
             {
                 case NavBackRule.Step.CloseFullView: Takeover.View.Path.Back(); return true;

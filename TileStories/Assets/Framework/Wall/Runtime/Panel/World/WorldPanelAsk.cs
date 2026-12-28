@@ -1,6 +1,6 @@
 // What a client hands its place to open a panel.
-// PlaceWorldGroup.Open(PanelAsk) puts the place in State (On tap; D8: one panel a place), holds Content in its class (cell), names the line's kind and the edge guide's photo and name, plays the entrance once the line is drawn (OT-39/99/102),
-// lifts it (PanelLiftRule; Layered: each part's share, its shift handed back to the content, PartsShifted), waves it at rest (Idle: paused under a finger, OT-38) and marks its marker chosen (OT-128); the answer (IWorldPanel) closes it the same way back (OT-124). U-CL-WALL-WORLD.
+// PlaceWorldGroup.Open(PanelAsk) puts the place in State (D8: one panel a place; a second ask on it swaps the content in the same panel: Swapped), holds Content in its class (cell) and its line's (LineCell), names the line's kind and the edge guide's photo and name,
+// plays the entrance once the line is drawn, lifts it (PanelLiftRule), waves it at rest and marks its marker chosen; BackOwned: the client's page answers ‹, not the world (U-CL-CARD-WORLD); the answer (IWorldPanel) closes it the same way back; Bare: a plain panel at rest (demos, tests).
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -23,6 +23,7 @@ namespace TileStories.Wall
     {
         public string Class = WorldClasses.Panel;
         public Func<WorldCell> Cell;
+        public Func<WorldCell> LineCell;
         public UiDocumentContent Content;
         public PlaceState State = PlaceState.OnTap;
         public string Line = "";
@@ -41,12 +42,17 @@ namespace TileStories.Wall
         public double PartMaxPx;
         public PanelIdle Idle;
         public bool ChoosesMarker = true;
+        public bool BackOwned;
+
+        public static PanelAsk Bare(UiDocumentContent content, Func<WorldCell> cell = null, string cls = WorldClasses.Panel) =>
+            new() { Class = cls, Cell = cell, Content = content, State = PlaceState.Rest, ChoosesMarker = false };
     }
 
     public interface IWorldPanel
     {
         WallPanelView Panel { get; }
         bool IsOpen { get; }
+        bool Swapped { get; }
         event Action SmallTapped;
         event Action Closed;
         void Close(bool seen = true);

@@ -1,5 +1,5 @@
 // Helpers, the helpers' one owner: Show, Celebrate, the census, Move, Hide, Dispose.
-// Show builds each kind's part on its host or under its world parent, seated by the client's seat (no seat = refused); the census lists a handle (a celebration too) while shown, Move follows the global choices unless the handle overrides them; no file in the world container's
+// Show builds each kind's part on its host (a highlight by form: corners, bar, ring; a picture's zoom handing the pinch back) or under its world parent, seated by the client's seat (no seat = refused); the census lists a handle (a celebration too) while shown, Move follows the global choices unless the handle overrides them; no file in the world container's
 // folder builds, draws or pulses a helper, no client runtime folder plays a celebration or draws a highlight by itself (Azu's trail included; a planted one turns the guards red); the wall frame on its own stroke tokens and breath low; the edge light and the goal's rays soft (SoftFill: smooth falloff, clear at the tip, the hole empty, one winding).
 using System.Collections.Generic;
 using System.IO;
@@ -57,6 +57,46 @@ namespace TileStories.Editor.Tests
                 Assert.AreEqual(("h-" + kind, PickingMode.Ignore, kind), (h.View.name, h.View.pickingMode, h.Kind), kind + ": named, under every tap");
             }
             Assert.IsTrue(Helpers.Show(HelperKind.Turn, HelperTarget.On(host), this).Part<EdgeIndicatorView>().Angle, "Turn: the true angle");
+        }
+
+        [Test]
+        public void AHighlight_ByForm_CornersBarOrRing_FollowsItsElement_TheZoomHandsThePinchBack()
+        {
+            var host = new VisualElement();
+            var block = new VisualElement();
+            var picture = new VisualElement();
+            host.Add(block);
+            host.Add(picture);
+            HelperTarget Form(string form, VisualElement zoom = null)
+            {
+                var t = HelperTarget.On(host, "h-" + form);
+                (t.Form, t.Follow, t.Zoom) = (form, block, zoom);
+                return t;
+            }
+            var corners = Helpers.Show(HelperKind.Highlight, Form(Helpers.Corners, picture), this);
+            var bar = Helpers.Show(HelperKind.Highlight, Form(Helpers.Bar), this);
+            var ring = Helpers.Show(HelperKind.Highlight, Form(Helpers.Ring), this);
+            Assert.AreEqual((typeof(TsShowFrame), typeof(HelperBar), typeof(TsHalo)), (corners.View.GetType(), bar.View.GetType(), ring.View.GetType()), "one part per form");
+            Assert.AreSame(block, ((HelperBar)bar.View).On, "the bar follows its element");
+            Assert.AreEqual(TsHalo.Box, ((TsHalo)ring.View).Shape, "the ring is the CTA light's box");
+            Assert.IsNull(bar.Zoom, "no zoom without a picture");
+            Assert.IsNotNull(corners.Zoom, "a picture to zoom: the kit's zoom");
+            var got = new List<float>();
+            corners.Zoom.Pinched += (f, _) => got.Add(f);
+            corners.Zoom.Spread(1.5f);
+            corners.Zoom.Spread(3f);
+            Assert.AreEqual(new[] { 1.5f, 2f }, got.ToArray(), "the pinch handed back step by step");
+            corners.Dispose();
+            Assert.IsNull(corners.View.parent, "gone on dispose");
+        }
+
+        [Test]
+        public void TheBar_FadesIn_HoldsThenBreathesLow_StillUnderReducedMotion()
+        {
+            Assert.AreEqual(0f, HelperBar.Opacity(0f, false), 1e-4f, "fades in");
+            Assert.AreEqual(1f, HelperBar.Opacity(ShowFrameRule.BarFadeS, false), 1e-4f, "whole once in");
+            Assert.AreEqual(ShowFrameRule.BarBreathLow, HelperBar.Opacity(ShowFrameRule.BarBreathAfterS + ShowFrameRule.BarBreathS / 2f, false), 1e-3f, "breathes down to its low");
+            Assert.AreEqual(1f, HelperBar.Opacity(0f, true), "Reduce motion: whole at once, no breath");
         }
 
         [Test]

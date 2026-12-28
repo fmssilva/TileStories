@@ -177,7 +177,7 @@ namespace TileStories.Tests
             Assert.GreaterOrEqual(bar.worldBound.xMin, 0f, "on the screen");
             var gold = Color.clear;
             Assert.IsTrue(ThemeController.TryResolverFor(bar, out var theme) && theme.TryColour("--ts-wall-mark", out gold), "precondition: the CTA gold");
-            Assert.AreEqual(gold, bar.resolvedStyle.backgroundColor, "in the CTA gold");
+            Assert.AreEqual(gold, ((HelperBar)bar).Ink, "in the CTA gold (the helpers' bar, C13)");
             Assert.LessOrEqual(bar.worldBound.yMax, Sheet.Stack.Scroll.worldBound.yMax, "clipped to the card's scroller");
         }
 

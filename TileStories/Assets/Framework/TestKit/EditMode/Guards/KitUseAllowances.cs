@@ -133,6 +133,10 @@ namespace TileStories.Editor.Tests
                 ["GlowRings"] = "shape: the edge light's falloff rings, centre to rim (one smooth mesh, SoftFill)",
                 ["ContrastMin"] = "a11y: the run's gold on its ink under-line, least contrast",
             },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Helpers/HelperMarks.cs"] = new()
+            {
+                ["WheelStep"] = "gesture: wheel notches per doubling of the guide's zoom (no look value; U-CL-CARD-WORLD)",
+            },
             ["Assets/Framework/Services/Runtime/Ui/Components/Helpers/HelperBeacon.cs"] = new()
             {
                 ["points"] = "shape: the Playful beacon's star points (H5; U-KIT-HELPERS-1)",
@@ -471,8 +475,7 @@ namespace TileStories.Editor.Tests
             ["G-L"] = new()
             {
                 ["Assets/Apps/LivingRoom/Scripts/SizeComparison/SizeComparisonBlockView.cs"] = (2, "A11"),
-                ["Assets/Framework/Card/Runtime/ArPlacement/Screen/PlacedModelChipView.cs"] = (2, "A10"),
-                ["Assets/Framework/Card/Runtime/Blocks/About/ActionsBlockView.cs"] = (1, "A9"),
+                                ["Assets/Framework/Card/Runtime/Blocks/About/ActionsBlockView.cs"] = (1, "A9"),
                 ["Assets/Framework/Card/Runtime/Blocks/About/FunFactBlockView.cs"] = (1, "A9"),
                 ["Assets/Framework/Card/Runtime/Blocks/About/HeaderBlockView.cs"] = (4, "A6"),
                 ["Assets/Framework/Card/Runtime/Blocks/About/HeroWordsOnPicture.cs"] = (1, "A6"),
@@ -483,7 +486,7 @@ namespace TileStories.Editor.Tests
                 ["Assets/Framework/Card/Runtime/Blocks/About/StatusBlockView.cs"] = (4, "A9"),
                 ["Assets/Framework/Card/Runtime/Blocks/About/SwatchesBlockView.cs"] = (3, "A9"),
                 ["Assets/Framework/Card/Runtime/Blocks/Ar/PlaceInArBlockView.cs"] = (2, "A10"),
-                ["Assets/Framework/Card/Runtime/Blocks/Ar/ShowOnWallBlockView.cs"] = (3, "A10"),
+                ["Assets/Framework/Card/Runtime/Blocks/Ar/ShowOnWallBlockView.cs"] = (1, "A10"),
                 ["Assets/Framework/Card/Runtime/Blocks/Community/FeedbackBlockView.cs"] = (2, "A9"),
                 ["Assets/Framework/Card/Runtime/Blocks/Guides/AudioGuideBlockView.cs"] = (4, "A10"),
                 ["Assets/Framework/Card/Runtime/Blocks/Media/GalleryBlockView.cs"] = (3, "A10"),
@@ -504,7 +507,7 @@ namespace TileStories.Editor.Tests
                 ["Assets/Framework/Card/Runtime/Blocks/Visit/PracticalInfoBlockView.cs"] = (2, "A9"),
                 ["Assets/Framework/Card/Runtime/Blocks/Visit/RelatedBlockView.cs"] = (2, "A9"),
                 ["Assets/Framework/Card/Runtime/Blocks/Visit/TodayMapBlockView.cs"] = (4, "A9"),
-                ["Assets/Framework/Card/Runtime/Blocks/Visit/WallLocatorBlockView.cs"] = (3, "A9"),
+                ["Assets/Framework/Card/Runtime/Blocks/Visit/WallLocatorBlockView.cs"] = (2, "A9"),
                 ["Assets/Framework/Card/Runtime/Elements/CalloutElement.cs"] = (1, "A8"),
                 ["Assets/Framework/Card/Runtime/Elements/LineElement.cs"] = (1, "A8"),
                 ["Assets/Framework/Card/Runtime/Elements/ListElement.cs"] = (2, "A8"),
@@ -550,7 +553,7 @@ namespace TileStories.Editor.Tests
                 ["Assets/Framework/Card/Runtime/Navigation/Screen/NavItems.cs"] = (2, "A7"),
                 ["Assets/Framework/Card/Runtime/Sheet/Screen/BlockStackView.cs"] = (1, "A7"),
                 ["Assets/Framework/Card/Runtime/Sheet/Screen/CardImage.cs"] = (2, "A7"),
-                ["Assets/Framework/Card/Runtime/Sheet/Screen/CardShowMark.cs"] = (6, "A7"),
+                ["Assets/Framework/Card/Runtime/Sheet/Screen/CardShowMark.cs"] = (3, "A7"),
                 ["Assets/Framework/Card/Runtime/Sheet/Screen/Light/RimLightView.cs"] = (3, "A7"),
                 ["Assets/Framework/Card/Runtime/Sheet/Screen/OpenSectionView.cs"] = (3, "A7"),
                 ["Assets/Framework/Find/Runtime/Screen/Minimap/MinimapView.cs"] = (7, "A14"),

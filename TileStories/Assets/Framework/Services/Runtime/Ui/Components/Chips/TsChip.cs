@@ -91,7 +91,20 @@ namespace TileStories.Services
                 _icon ??= new TsIcon();
                 _icon.Function = value;
                 IconState();
-                if (_icon.parent != this) Insert(IndexOf(_words), _icon);
+                if (_icon.parent != this) Insert(IndexOf(_words) + (IconAtEnd ? 1 : 0), _icon);
+            }
+        }
+
+        [UxmlAttribute]
+        public bool IconAtEnd
+        {
+            get => ClassListContains(Block + "--icon-end");
+            set
+            {
+                EnableInClassList(Block + "--icon-end", value);
+                if (_icon == null) return;
+                _icon.RemoveFromHierarchy();
+                Insert(IndexOf(_words) + (value ? 1 : 0), _icon);
             }
         }
 

@@ -1,6 +1,6 @@
 // The App tab's Helpers demo page (1.2.5): every helper over a wall.
 // Frames over the normal or the interior wall, the screen UI on top (search, dock, nav bar), each helper asked of Helpers: the right edge, a corner,
-// the dock, run lengths 1-2-3-5, the rim light, the light's peak options, Toward with its edge light + the mini-plan beacon, Full / Calm / Reduced, the show frame's 4 uses at 3 moments + Reduced; the 3D helpers have their own stage on the running wall (HelpersWorldDemo).
+// the dock, run lengths 1-2-3-5, the rim light, the light's peak options, Toward with its edge light + the mini-plan beacon, Full / Calm / Reduced, the show frame's 4 uses at 3 moments + Reduced, its card forms (bar, ring, corners zooming a detail); the 3D helpers have their own stage on the running wall (HelpersWorldDemo).
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -54,7 +54,51 @@ namespace TileStories.DevTools
             foreach (var (words, key, at) in FrameMoments)
                 Add(scroll, "Highlight: the show frame " + words + " · a wall region, a point in a photo, look here, a piece's spot", "helpers-frame-" + key, wall, tint, false,
                     f => Highlights(f, at, key == "reduced"));
+            Add(scroll, "Highlight on a card: a block's bar · the ring round a block · the corners on a picture's detail, zoomed", "helpers-card", wall, tint, false, f => CardForms(f, wall));
             return scroll;
+        }
+
+        private static void CardForms(Frame f, Texture2D wall)
+        {
+            var lane = new VisualElement { name = f.Root.name + "-lane", pickingMode = PickingMode.Ignore };
+            Place(lane, 0f, 0f, Width, FrameH);
+            f.World.Add(lane);
+            var block = new TsText("A block the guide shows", "body") { name = f.Root.name + "-block" };
+            Place(block, 28f, f.Area.yMin + 10f, Width - 56f, 48f);
+            var ringed = new TsText("A block in a ring", "body") { name = f.Root.name + "-ringed" };
+            Place(ringed, 28f, f.Area.yMin + 70f, Width - 56f, 48f);
+            var frame = new VisualElement { name = f.Root.name + "-picture-frame" };
+            Place(frame, 28f, f.Area.yMin + 132f, 168f, 96f);
+            frame.style.overflow = Overflow.Hidden;
+            var picture = new VisualElement { name = f.Root.name + "-picture", pickingMode = PickingMode.Ignore };
+            Place(picture, 0f, 0f, 168f, 96f);
+            if (wall != null) picture.style.backgroundImage = wall;
+            frame.Add(picture);
+            lane.Add(block);
+            lane.Add(ringed);
+            lane.Add(frame);
+            var bar = HelperTarget.On(lane, f.Root.name + "-bar");
+            (bar.Form, bar.Follow) = (Helpers.Bar, block);
+            Helpers.Show(HelperKind.Highlight, bar, Owner);
+            var ring = HelperTarget.On(lane, f.Root.name + "-ring");
+            (ring.Form, ring.Follow) = (Helpers.Ring, ringed);
+            Helpers.Show(HelperKind.Highlight, ring, Owner);
+            var corners = HelperTarget.On(frame, f.Root.name + "-corners");
+            corners.Zoom = picture;
+            var h = Helpers.Show(HelperKind.Highlight, corners, Owner);
+            h.Pinned = Pin;
+            var detail = new Rect(72f, 30f, 36f, 26f);
+            h.Part<TsShowFrame>().SetRect(detail);
+            float zoom = ShowFrameRule.Factor(detail.size, new Vector2(168f, 96f));
+            h.Zoom.Glide(ShowFrameRule.ZoomS, u =>
+            {
+                float k = Mathf.Lerp(1f, zoom, u);
+                var at = new Vector2(84f, 48f) - detail.center * k;
+                picture.style.transformOrigin = new TransformOrigin(0f, 0f);
+                picture.style.scale = new Scale(new Vector3(k, k, 1f));
+                picture.style.translate = new Translate(at.x * Mathf.Clamp01(u), at.y * Mathf.Clamp01(u));
+                h.Part<TsShowFrame>().SetRect(new Rect(at * Mathf.Clamp01(u) + detail.position * k, detail.size * k));
+            });
         }
 
         internal static void Add(ScrollView page, string words, string name, Texture2D wall, Vector4 tint, bool dock, System.Action<Frame> fill)

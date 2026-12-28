@@ -1,3 +1,6 @@
+// The show_on_wall block: a kit button showing the card's marker.
+// The button lowers the card to its peek (IBlockHost.ShowOnWall). with_neighbours: the nearest points on the wall (RelatedPoisRule's nearest) as kit chips by their card titles, a tap selects one (IBlockHost.SelectPoi);
+// the point stays selected; the button and the chips are the kit's (TsButton, TsChip; C33, U-CL-CARD-WORLD), Ar.uss only lays them out.
 using System.Collections.Generic;
 using UnityEngine.UIElements;
 using TileStories.Data;
@@ -5,26 +8,17 @@ using TileStories.Services;
 
 namespace TileStories.Card
 {
-    // The show_on_wall block (_3.1 Tier 3, step 8B): one button that lowers the card to its peek so the visitor sees this point's
-    // marker on the wall, through IBlockHost.ShowOnWall -- the same host call the actions block's show_on_wall button makes. The
-    // point stays selected (the selection bus is untouched), so its marker stays lit and the others dim as after a tap on it.
-    //   button          -- just the button
-    //   with_neighbours -- the button and, under it, the nearest points on the wall by their card titles (RelatedPoisRule, the
-    //                      related block's own "nearest" pick); a tap on one selects it through IBlockHost.SelectPoi
-    // Only classes here; Ar.uss draws it.
     public sealed class ShowOnWallBlockView : IBlockView
     {
-        // One neighbouring point: its tap target, its name, the point it selects
         public sealed class Neighbour
         {
-            public Button Button;
+            public TsChip Button;
             public Label Title;
             public string PoiId;
         }
 
         public VisualElement Root { get; }
-        public Button Button { get; }
-        public VisualElement Icon { get; }
+        public TsButton Button { get; }
         public Label ButtonLabel { get; }
         public Label Caption { get; }
         public VisualElement NeighboursRow { get; }
@@ -39,22 +33,14 @@ namespace TileStories.Card
             Root = new VisualElement { name = "card-show-on-wall" };
             Root.AddToClassList("card-block");
             Root.AddToClassList("card-show-on-wall");
-            Button = new Button(() => _host?.ShowOnWall()) { name = "card-show-on-wall-button" };
+            Button = new TsButton("", "tonal", clicked: () => _host?.ShowOnWall()) { name = "card-show-on-wall-button", Icon = TsIcons.OnTheWall };
             Button.AddToClassList("card-show-on-wall__button");
-            Button.AddToClassList("card-pill");
-            Button.AddToClassList("card-tap");
-            Icon = CardIconKeys.Slot();
-            CardIconKeys.Set(Icon, CardIconKeys.ShowOnWall);
-            Icon.AddToClassList("card-show-on-wall__icon");
-            ButtonLabel = new Label { pickingMode = PickingMode.Ignore };
-            ButtonLabel.AddToClassList("card-show-on-wall__label");
-            Button.Add(Icon);
-            Button.Add(ButtonLabel);
+            ButtonLabel = Button.Q<Label>("words");
+            Root.Add(Button);
             Caption = new Label();
             Caption.AddToClassList("card-show-on-wall__caption");
             NeighboursRow = new VisualElement();
             NeighboursRow.AddToClassList("card-show-on-wall__neighbours");
-            Root.Add(Button);
             Root.Add(Caption);
             Root.Add(NeighboursRow);
             _neighbours = new ElementPool<Neighbour>(_ => NewNeighbour(), neighbour => neighbour.Button.RemoveFromHierarchy());
@@ -66,16 +52,16 @@ namespace TileStories.Card
             _host = context.Host;
             _variantClass = "card-show-on-wall--" + context.Variant;
             Root.AddToClassList(_variantClass);
-            ButtonLabel.text = context.Strings?.Get(CardStrings.Keys.ShowOnWallButton) ?? "";
-            Button.tooltip = ButtonLabel.text;
+            Button.Words = context.Strings?.Get(CardStrings.Keys.ShowOnWallButton) ?? "";
+            Button.tooltip = Button.Words;
             bool withNeighbours = context.Variant == BuiltInBlocks.ShowOnWallWithNeighbours;
             var picked = withNeighbours ? RelatedPoisRule.Pick(context.Poi, RelatedPoisRule.SourceNearest, null, context.Taxonomy?.pois) : new List<POIData>();
             for (int i = 0; i < picked.Count && i < BuiltInBlocks.ShowOnWallNeighbourCount; i++)
             {
                 var neighbour = _neighbours.Take();
                 neighbour.PoiId = picked[i].id;
-                neighbour.Title.text = BlockStackBuilder.CardTitleOf(picked[i], context.At);
-                neighbour.Button.tooltip = neighbour.Title.text;
+                neighbour.Button.Words = BlockStackBuilder.CardTitleOf(picked[i], context.At);
+                neighbour.Button.tooltip = neighbour.Button.Words;
                 NeighboursRow.Add(neighbour.Button);
             }
             Caption.text = context.Strings?.Get(CardStrings.Keys.ShowOnWallNearby) ?? "";
@@ -92,18 +78,15 @@ namespace TileStories.Card
             _variantClass = null;
         }
 
-        // One neighbour chip: a tap selects whichever point it names at the time
         private Neighbour NewNeighbour()
         {
-            var neighbour = new Neighbour { Button = new Button(), Title = new Label { pickingMode = PickingMode.Ignore } };
-            neighbour.Button.AddToClassList("card-show-on-wall__neighbour");
-            neighbour.Button.AddToClassList("card-tap");
-            neighbour.Title.AddToClassList("card-show-on-wall__neighbour-title");
-            neighbour.Button.Add(neighbour.Title);
-            neighbour.Button.clicked += () =>
+            var neighbour = new Neighbour();
+            neighbour.Button = new TsChip("", "suggestion", clicked: () =>
             {
                 if (!string.IsNullOrEmpty(neighbour.PoiId)) _host?.SelectPoi(neighbour.PoiId);
-            };
+            });
+            neighbour.Button.AddToClassList("card-show-on-wall__neighbour");
+            neighbour.Title = neighbour.Button.Q<Label>("words");
             return neighbour;
         }
     }

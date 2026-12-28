@@ -256,7 +256,7 @@ namespace TileStories.Tests
         {
             yield return Lay("2 floating");
             var layer = WorldLayer.Of(Session);
-            var view = WallPanelView.Make(Session, Place, WorldClasses.Panel, null, WallPanelDemo.Card(Session, Place));
+            var view = WorldLayer.Of(Session).Place(Place)?.Open(PanelAsk.Bare(WallPanelDemo.Card(Session, Place)))?.Panel;
             _panels.Add(view);
             yield return Until(() => view != null && view.Placed, 2f);
             bool Clear()
@@ -287,7 +287,7 @@ namespace TileStories.Tests
             var group = layer.Place(Place);
             try
             {
-                var view = group.Open(WorldClasses.Panel, null, WallPanelDemo.Card(Session, Place));
+                var view = group.Open(PanelAsk.Bare(WallPanelDemo.Card(Session, Place)))?.Panel;
                 Assert.IsNotNull(view, "the card panel opens through its place group");
                 bool Clear()
                 {

@@ -1,6 +1,6 @@
 // An asked wall panel: its coming, rest and going.
 // Made by PlaceWorldGroup.Open(PanelAsk) only: the line draws in (--ts-duration-draw), the entrance waits for it, parts one by one; each frame (the panel's Laid) the lift and Layered parts (PanelLiftRule), the rest wave paused while touched and HoldS after;
-// one of Wall Life's loops in view while it waves; Close plays the entrance back to the anchor (Reduce motion, unseen: at once), takes the panel only while it still holds this content (D8), and the place goes back to rest. U-CL-WALL-WORLD.
+// one of Wall Life's loops in view while it waves; Close plays the entrance back to the anchor (Reduce motion, unseen: at once; the content is given back whole, enabled and visible, on a new ask or a hand-over too, for a client that keeps it), takes the panel only while it still holds this content, and the place goes back to rest; HandOver (D8: another ask on the same place) lets the panel go to the next content as it stands: no leave, no destroy, the marker kept (Swapped). U-CL-WALL-WORLD, U-CL-CARD-WORLD.
 using System;
 using System.Collections;
 using UnityEngine;
@@ -23,6 +23,7 @@ namespace TileStories.Wall
 
         public WallPanelView Panel { get; private set; }
         public bool IsOpen => Panel != null && !_leaving;
+        public bool Swapped { get; private set; }
         public PanelAsk Ask => _ask;
         public event Action SmallTapped;
         public event Action Closed;
@@ -34,7 +35,9 @@ namespace TileStories.Wall
             (_layer, _group, Panel, _ask) = (layer, group, panel, ask);
             _shifts = new float[ask.PartShares.Count];
             if (!string.IsNullOrEmpty(ask.Line)) panel.LineKind = ask.Line;
+            panel.LineCell = ask.LineCell;
             panel.HoldGuide(ask.GuidePhoto, ask.GuideName);
+            Whole();
             panel.SmallTapped += OnSmall;
             panel.Laid += Tick;
             foreach (var m in layer.Session.SpawnedMarkers)
@@ -110,19 +113,47 @@ namespace TileStories.Wall
         public void Close(bool seen = true)
         {
             if (Panel == null || _leaving) return;
+            var panel = Let(true);
+            bool atOnce = !seen || string.IsNullOrEmpty(_ask.Enter) || !UiMotion.Plays(View, MotionRule.Transition) || !panel.isActiveAndEnabled;
+            if (atOnce) { Gone(); return; }
+            var picking = View.pickingMode;
+            View.pickingMode = PickingMode.Ignore;
+            View.SetEnabled(false);
+            UiEffects.Leave(View, EffectRoles.EnterPanel, _ask.Enter, _ask.Pivot, () =>
+            {
+                View.SetEnabled(true);
+                View.pickingMode = picking;
+                Gone();
+            });
+        }
+
+        internal void HandOver(bool keepMarker)
+        {
+            if (Panel == null || _leaving) return;
+            Let(!keepMarker);
+            Whole();
+            Swapped = true;
+            Panel = null;
+            Closed?.Invoke();
+        }
+
+        private void Whole()
+        {
+            View.SetEnabled(true);
+            View.style.visibility = StyleKeyword.Null;
+        }
+
+        private WallPanelView Let(bool unmark)
+        {
             _leaving = true;
             var panel = Panel;
             panel.Laid -= Tick;
             panel.SmallTapped -= OnSmall;
-            if (_ask.ChoosesMarker && _marker != null) _marker.SetSelected(false);
+            if (unmark && _ask.ChoosesMarker && _marker != null) _marker.SetSelected(false);
             Loops(false);
             panel.IdlePt = Vector2.zero;
             panel.IdleDeg = 0f;
-            bool atOnce = !seen || string.IsNullOrEmpty(_ask.Enter) || !UiMotion.Plays(View, MotionRule.Transition) || !panel.isActiveAndEnabled;
-            if (atOnce) { Gone(); return; }
-            View.pickingMode = PickingMode.Ignore;
-            View.SetEnabled(false);
-            UiEffects.Leave(View, EffectRoles.EnterPanel, _ask.Enter, _ask.Pivot, Gone);
+            return panel;
         }
 
         private void Gone()

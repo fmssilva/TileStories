@@ -1,5 +1,5 @@
 // One place in the world: state, one panel, laid pieces.
-// Enter sets the state and Apply shows each child as PlaceGroupRule's PlaceView says (the one applier: identity, region, page, laid pieces, others; the panel docks when its page says so or when it is Crowded by laid pieces). Open puts a content beside the place (WP-48);
+// Enter sets the state and Apply shows each child as PlaceGroupRule's PlaceView says (the one applier: identity, region, page, laid pieces, others; the panel docks when its page says so or when it is Crowded by laid pieces). Open(PanelAsk), the one door, puts a content beside the place (WP-48);
 // Lay lays a piece by the one aids sequence (WorldPiece); Print lays the pictures a dock's text scrolls past (WorldPrintRule along y, or x Across; a Held slot prints at once and stays; a slot waits while its piece still returns; printed again, an item keeps its piece and a dropped one flies back, no return for RelistHoldS after a re-list while the page lays out; a second Fit on a taken spot floats near it, U-MD11); ReturnAll and StopPrint act per owner (ReturnAll(owner) unpins what that owner pinned in place; ReturnAll() spares pinned pieces (an open item page's item stays and its place stays Inside when its panel closes, U-MD10) and a page's printed ones (Paged: that page's ‹ leaves them, U-MD11); a Pinned item already in the world is pinned in place, never laid again (U-WC2-SELECT-1); Close (a piece's ✕) sends one piece to its slot or dock. Placing and Handling hold the wall inert. Made by WorldLayer.Place, never by a client. A Snap spot is its item's 3 points, else its place's outline box (WorldMatchRule, U-WC2-6), else centred on the place's undisplaced symbol at the item's size (a tab or a displacement never drags its piece). U-CL-GUIDE-WORLD: Spot() = the place's chosen frame (FrameOf its marker); AzuRole from its state (PlaceGroupRule.AzuOf), AzuSpot/AzuPiece what the Azu looks at or stands beside.
 using System;
 using System.Collections.Generic;
@@ -143,7 +143,7 @@ namespace TileStories.Wall
             if (panel == _panel && panel != null) panel.Docked = _page == PlaceSeen.Dock || panel.Crowded;
         }
 
-        public WallPanelView Open(string cls, Func<WorldCell> cell, IWallPanelContent content)
+        private WallPanelView Hold(string cls, Func<WorldCell> cell, IWallPanelContent content)
         {
             if (content == null || WorldClasses.Of(cls) == null) return null;
             if (Asked != null && Asked.Ask.Content != content) Asked.Close(false);
@@ -160,10 +160,16 @@ namespace TileStories.Wall
         public IWorldPanel Open(PanelAsk ask)
         {
             if (ask?.Content == null) return null;
-            if (Asked != null && Asked.IsOpen) Asked.Close(false);
-            var panel = Open(ask.Class, ask.Cell, ask.Content);
+            var before = Asked;
+            if (before != null && before.IsOpen && Panel != null && Panel.Content == before.Ask.Content)
+            {
+                Asked = null;
+                before.HandOver(ask.ChoosesMarker && before.Ask.ChoosesMarker);
+            }
+            else if (before != null && before.IsOpen) before.Close(false);
+            var panel = Hold(ask.Class, ask.Cell, ask.Content);
             if (panel == null) return null;
-            if (State == PlaceState.Rest || State == PlaceState.OnTap) Enter(ask.State);
+            if (State == PlaceState.Rest || State == PlaceState.OnTap || before != null && before.Ask.State == State) Enter(ask.State);
             Asked = new WorldPanel(_layer, this, panel, ask);
             return Asked;
         }

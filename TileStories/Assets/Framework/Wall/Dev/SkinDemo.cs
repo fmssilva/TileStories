@@ -85,7 +85,7 @@ namespace TileStories.Wall
                     break;
                 case Part.Edge:
                 case Part.Squeeze:
-                    group.Open(WorldClasses.Panel, null, WallPanelDemo.Card(session, poiId));
+                    group.Open(PanelAsk.Bare(WallPanelDemo.Card(session, poiId)));
                     float slideM = CloseM + (part == Part.Edge ? EdgeOffM : SqueezeOffM);
                     if (Flat() is FlatWallView flatWall && SpotOf(group, poiId) is var (at, right, up)) FlatSlide(flatWall, at, right, up, CloseM * 2f / DemoViewRule.Fill, slideM);
                     else WorldStatesDemo.Look(session, group, poiId, DemoView.Front, widthM: CloseM * 2f, slideM: slideM);

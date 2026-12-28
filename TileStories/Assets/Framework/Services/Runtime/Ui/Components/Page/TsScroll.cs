@@ -120,6 +120,17 @@ namespace TileStories.Services
             return float.IsNaN(to) ? null : GlideTo(scroll, () => to, done);
         }
 
+        public static EffectHandle RevealAcross(ScrollView scroll, VisualElement target, Action done = null)
+        {
+            Rect view = scroll.contentViewport.worldBound, at = target.worldBound;
+            float now = scroll.scrollOffset.x;
+            float to = at.xMax > view.xMax ? now + Mathf.Min(at.xMax - view.xMax, at.xMin - view.xMin) : at.xMin < view.xMin ? now - (view.xMin - at.xMin) : now;
+            if (float.IsNaN(to)) return null;
+            float seconds = (float)EnterExitPresetRule.Seconds(UiMotion.TokenReader(scroll)(GlideToken));
+            return Glide(scroll, scroll, MotionRule.ScrollTo, seconds, now, () => Mathf.Clamp(to, 0f, Mathf.Max(0f, scroll.horizontalScroller.highValue)),
+                x => scroll.scrollOffset = new Vector2(x, scroll.scrollOffset.y), null, done);
+        }
+
         public static void Place(ScrollView scroll, float y) => scroll.scrollOffset = new Vector2(scroll.scrollOffset.x, y);
 
         public static void Drag(ScrollView scroll, float dy) => Place(scroll, scroll.scrollOffset.y - dy);

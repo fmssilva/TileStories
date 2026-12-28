@@ -98,7 +98,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsAvatarButton* | .ts-avbtn | `Ui/Components/Buttons/TsAvatarButton.cs` | The Avatar button: the guide's face, ring, badge and gold light. | Size | Levels, Pages, V11Page, V12Page |
 | TsButton | .ts-btn | `Ui/Components/Buttons/TsButton.cs` | The Button: main, tonal, glass, outline, text, soft, positive or CTA. | Words; Kind; Size; Icon; Full; Kinds: main, tonal, glass, outline, outline-bold, text, positive, cta; Sizes: s, m | Icons, Levels, Pages, Templates, V11Page |
 | TsButtonStack* | .ts-button-stack | `Ui/Components/Buttons/TsButtonStack.cs` | A button pair or stack: equal widths side by side, stacked when words overflow. | - | Templates, V12Page |
-| TsChip | .ts-chip | `Ui/Components/Chips/TsChip.cs` | The Chip: a filter or a suggestion, with icon, dot or value. | Words; Kind; On; IconDisc; Icon; Value; Kinds: filter, suggestion | Level4, Levels, Marks, Pages, Sheet |
+| TsChip | .ts-chip | `Ui/Components/Chips/TsChip.cs` | The Chip: a filter or a suggestion, with icon, dot or value. | Words; Kind; On; IconDisc; Icon; IconAtEnd; Value; Kinds: filter, suggestion | Level4, Levels, Marks, Pages, Sheet |
 | TsChipRow* | .ts-chiprow | `Ui/Components/Chips/TsChipRow.cs` | The Chip row: one scrolling line fading at its far edge, or wrapped. | Wrap; FadeOff | Level4, Pages, Sheet, V11Page |
 | TsField | .ts-field | `Ui/Components/Fields/TsField.cs` | The Text field, search box and Field button of the kit. | Lead; Rest; Size; Chosen; Open; Kind; Context; Material; State; Value; Placeholder; PlaceholderShort; Lines; Lift; Error; Kinds: text, search, button; Sizes: regular, compact; Contexts: content, chrome; Materials: ... | Helpers, Level4, Levels, MediaControls, Pages |
 | TsIcon* | - | `Ui/Components/Icons/TsIcon.cs` | One UI line icon, drawn with Painter2D at the look's icon stroke. | Function; Bold; Filled | Icons, Level4, MediaControls, Pages, Sheet |
@@ -149,10 +149,11 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsVeil* | .ts-veil | `Ui/Components/Surfaces/TsVeil.cs` | The Veil: the mode's glass over what lies under a piece. | Form; Forms: glass, scrim | - |
 | TsVolume | .ts-volume | `Ui/Components/Surfaces/TsVolume.cs` | The volume child: VolumeRule's layers for a surface. | - | - |
 
-## Kit utilities (no level) (6)
+## Kit utilities (no level) (7)
 
 | part | block | file | what | options | demo pages |
 |---|---|---|---|---|---|
+| HelperBar | .ts-helper-bar | `Ui/Components/Helpers/HelperMarks.cs` | The show highlight's other screen forms: bar, ring, guide's zoom. | - | - |
 | HelperBeacon | .ts-helper-beacon | `Ui/Components/Helpers/HelperBeacon.cs` | The beacon (H5): a place to go to; asked of Helpers.Show. | - | - |
 | TsHelperArrow | - | `Ui/Components/Helpers/TsHelperArrow.cs` | The pointer arrow (H3): an extruded 3D arrow facing the camera. | - | - |
 | TsHelperFigure | - | `Ui/Components/Helpers/TsHelperFigure.cs` | The visitor figure (H4-D) and its green chevrons lying on the floor. | - | - |

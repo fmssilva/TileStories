@@ -129,12 +129,11 @@
     /* the arrow badge a spot that opens a block wears (step 10): a dark disc with a light edge over the picture, its radius half its size */
     --ts-hotspot-jump: 20px;
     --ts-hotspot-jump-radius: 10px;
-    /* wall_locator (Visit.uss): the strip's height, a POI's dot, this POI's dot, the visitor's ring, a neighbour's chevron */
+    /* wall_locator (Visit.uss): the strip's height, a POI's dot, this POI's dot, the visitor's ring */
     --ts-locator-height: 24px;
     --ts-locator-dot: 8px;
     --ts-locator-self: 18px;
     --ts-locator-you: 16px;
-    --ts-chevron: 10px;
     /* today_map (Visit.uss): a bridge side's small picture (the wall's, today's map) */
     --ts-today-thumb: 120px;
     /* related (Visit.uss): a carousel card's width and picture height */

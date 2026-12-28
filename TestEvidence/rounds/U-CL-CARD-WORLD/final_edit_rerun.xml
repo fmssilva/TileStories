@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="12" result="Passed" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-28 00:45:00Z" end-time="2026-12-28 00:45:01Z" duration="1.5636411">
+  <test-suite type="TestSuite" id="1000" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="5275" result="Passed" start-time="2026-12-28 00:45:00Z" end-time="2026-12-28 00:45:01Z" duration="1.563641" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1002" name="TileStories.Editor.Tests.dll" fullname="EditModeRunSetUp" classname="EditModeRunSetUp" runstate="Runnable" testcasecount="5229" result="Passed" start-time="2026-12-28 00:45:00Z" end-time="2026-12-28 00:45:01Z" duration="1.474507" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="34884" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="7042" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="5229" result="Passed" start-time="2026-12-28 00:45:00Z" end-time="2026-12-28 00:45:01Z" duration="1.372198" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="7044" name="Editor" fullname="TileStories.Editor" runstate="Runnable" testcasecount="4419" result="Passed" start-time="2026-12-28 00:45:00Z" end-time="2026-12-28 00:45:01Z" duration="1.279545" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="7045" name="Tests" fullname="TileStories.Editor.Tests" runstate="Runnable" testcasecount="4419" result="Passed" start-time="2026-12-28 00:45:00Z" end-time="2026-12-28 00:45:01Z" duration="1.179377" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="5821" name="ControlGuardTests" fullname="TileStories.Editor.Tests.ControlGuardTests" classname="TileStories.Editor.Tests.ControlGuardTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-12-28 00:45:00Z" end-time="2026-12-28 00:45:01Z" duration="0.750578" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="TestKit" />
+              </properties>
+              <test-suite type="ParameterizedMethod" id="5827" name="APlantedControlInASheet_TurnsTheGuardRed" fullname="TileStories.Editor.Tests.ControlGuardTests.APlantedControlInASheet_TurnsTheGuardRed" classname="TileStories.Editor.Tests.ControlGuardTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-28 00:45:00Z" end-time="2026-12-28 00:45:00Z" duration="0.211076" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="5823" name="APlantedControlInASheet_TurnsTheGuardRed(&quot;.card-story__button { background-color: var(--ts-tonal); }&quot;)" fullname="TileStories.Editor.Tests.ControlGuardTests.APlantedControlInASheet_TurnsTheGuardRed(&quot;.card-story__button { background-color: var(--ts-tonal); }&quot;)" methodname="APlantedControlInASheet_TurnsTheGuardRed" classname="TileStories.Editor.Tests.ControlGuardTests" runstate="Runnable" seed="1949270104" result="Passed" start-time="2026-12-28 00:45:00Z" end-time="2026-12-28 00:45:00Z" duration="0.100920" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="5824" name="APlantedControlInASheet_TurnsTheGuardRed(&quot;.card-quiz__choice--x { border-radius: var(--ts-radius-l); }&quot;)" fullname="TileStories.Editor.Tests.ControlGuardTests.APlantedControlInASheet_TurnsTheGuardRed(&quot;.card-quiz__choice--x { border-radius: var(--ts-radius-l); }&quot;)" methodname="APlantedControlInASheet_TurnsTheGuardRed" classname="TileStories.Editor.Tests.ControlGuardTests" runstate="Runnable" seed="822398991" result="Passed" start-time="2026-12-28 00:45:00Z" end-time="2026-12-28 00:45:00Z" duration="0.001766" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="5825" name="APlantedControlInASheet_TurnsTheGuardRed(&quot;.card-x .card-sources__chip { opacity: 0.6; }&quot;)" fullname="TileStories.Editor.Tests.ControlGuardTests.APlantedControlInASheet_TurnsTheGuardRed(&quot;.card-x .card-sources__chip { opacity: 0.6; }&quot;)" methodname="APlantedControlInASheet_TurnsTheGuardRed" classname="TileStories.Editor.Tests.ControlGuardTests" runstate="Runnable" seed="1882584294" result="Passed" start-time="2026-12-28 00:45:00Z" end-time="2026-12-28 00:45:00Z" duration="0.001624" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="5826" name="APlantedControlInASheet_TurnsTheGuardRed(&quot;.card-x__knob { --vol: \&quot;raised\&quot;; }&quot;)" fullname="TileStories.Editor.Tests.ControlGuardTests.APlantedControlInASheet_TurnsTheGuardRed(&quot;.card-x__knob { --vol: \&quot;raised\&quot;; }&quot;)" methodname="APlantedControlInASheet_TurnsTheGuardRed" classname="TileStories.Editor.Tests.ControlGuardTests" runstate="Runnable" seed="1512298765" result="Passed" start-time="2026-12-28 00:45:00Z" end-time="2026-12-28 00:45:00Z" duration="0.001574" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="5832" name="APlantedRawControlInCode_TurnsTheGuardRed" fullname="TileStories.Editor.Tests.ControlGuardTests.APlantedRawControlInCode_TurnsTheGuardRed" classname="TileStories.Editor.Tests.ControlGuardTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-28 00:45:00Z" end-time="2026-12-28 00:45:00Z" duration="0.008007" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="5828" name="APlantedRawControlInCode_TurnsTheGuardRed(&quot;var b = new Button(() =&gt; { });&quot;)" fullname="TileStories.Editor.Tests.ControlGuardTests.APlantedRawControlInCode_TurnsTheGuardRed(&quot;var b = new Button(() =&gt; { });&quot;)" methodname="APlantedRawControlInCode_TurnsTheGuardRed" classname="TileStories.Editor.Tests.ControlGuardTests" runstate="Runnable" seed="597235597" result="Passed" start-time="2026-12-28 00:45:00Z" end-time="2026-12-28 00:45:00Z" duration="0.002855" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="5829" name="APlantedRawControlInCode_TurnsTheGuardRed(&quot;var t = new UnityEngine.UIElements.Toggle(\&quot;x\&quot;);&quot;)" fullname="TileStories.Editor.Tests.ControlGuardTests.APlantedRawControlInCode_TurnsTheGuardRed(&quot;var t = new UnityEngine.UIElements.Toggle(\&quot;x\&quot;);&quot;)" methodname="APlantedRawControlInCode_TurnsTheGuardRed" classname="TileStories.Editor.Tests.ControlGuardTests" runstate="Runnable" seed="925719615" result="Passed" start-time="2026-12-28 00:45:00Z" end-time="2026-12-28 00:45:00Z" duration="0.001336" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="5830" name="APlantedRawControlInCode_TurnsTheGuardRed(&quot;Slider size = new(0f, 1f);&quot;)" fullname="TileStories.Editor.Tests.ControlGuardTests.APlantedRawControlInCode_TurnsTheGuardRed(&quot;Slider size = new(0f, 1f);&quot;)" methodname="APlantedRawControlInCode_TurnsTheGuardRed" classname="TileStories.Editor.Tests.ControlGuardTests" runstate="Runnable" seed="1054183268" result="Passed" start-time="2026-12-28 00:45:00Z" end-time="2026-12-28 00:45:00Z" duration="0.001311" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="5831" name="APlantedRawControlInCode_TurnsTheGuardRed(&quot;var d = new DropdownField();&quot;)" fullname="TileStories.Editor.Tests.ControlGuardTests.APlantedRawControlInCode_TurnsTheGuardRed(&quot;var d = new DropdownField();&quot;)" methodname="APlantedRawControlInCode_TurnsTheGuardRed" classname="TileStories.Editor.Tests.ControlGuardTests" runstate="Runnable" seed="1393944516" result="Passed" start-time="2026-12-28 00:45:00Z" end-time="2026-12-28 00:45:00Z" duration="0.001255" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="5822" name="OnlyTheKit_PaintsOrBuildsAButtonOrControl_BeyondItsAllowance" fullname="TileStories.Editor.Tests.ControlGuardTests.OnlyTheKit_PaintsOrBuildsAButtonOrControl_BeyondItsAllowance" methodname="OnlyTheKit_PaintsOrBuildsAButtonOrControl_BeyondItsAllowance" classname="TileStories.Editor.Tests.ControlGuardTests" runstate="Runnable" seed="1878342075" result="Passed" start-time="2026-12-28 00:45:00Z" end-time="2026-12-28 00:45:01Z" duration="0.425061" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="5833" name="TheKit_PlacingAControl_AWorldBarAndAComment_StayGreen" fullname="TileStories.Editor.Tests.ControlGuardTests.TheKit_PlacingAControl_AWorldBarAndAComment_StayGreen" methodname="TheKit_PlacingAControl_AWorldBarAndAComment_StayGreen" classname="TileStories.Editor.Tests.ControlGuardTests" runstate="Runnable" seed="13686821" result="Passed" start-time="2026-12-28 00:45:01Z" end-time="2026-12-28 00:45:01Z" duration="0.000307" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="2657" name="FloatingSlotTests" fullname="TileStories.Editor.Tests.FloatingSlotTests" classname="TileStories.Editor.Tests.FloatingSlotTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-28 00:45:01Z" end-time="2026-12-28 00:45:01Z" duration="0.354725" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="Card" />
+              </properties>
+              <test-case id="2659" name="TheChip_DrawsTheOneOwner_ThisCardOffersRemove_AnotherNamesThePoint_NoneHidesIt_AndAClosedCardLetsGo" fullname="TileStories.Editor.Tests.FloatingSlotTests.TheChip_DrawsTheOneOwner_ThisCardOffersRemove_AnotherNamesThePoint_NoneHidesIt_AndAClosedCardLetsGo" methodname="TheChip_DrawsTheOneOwner_ThisCardOffersRemove_AnotherNamesThePoint_NoneHidesIt_AndAClosedCardLetsGo" classname="TileStories.Editor.Tests.FloatingSlotTests" runstate="Runnable" seed="2030640568" result="Passed" start-time="2026-12-28 00:45:01Z" end-time="2026-12-28 00:45:01Z" duration="0.346935" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2658" name="TheFloatingLayer_SitsOverTheSheet_UnderTheMenuLayerAndTheFullView_AndIsHiddenWithNoCard" fullname="TileStories.Editor.Tests.FloatingSlotTests.TheFloatingLayer_SitsOverTheSheet_UnderTheMenuLayerAndTheFullView_AndIsHiddenWithNoCard" methodname="TheFloatingLayer_SitsOverTheSheet_UnderTheMenuLayerAndTheFullView_AndIsHiddenWithNoCard" classname="TileStories.Editor.Tests.FloatingSlotTests" runstate="Runnable" seed="1414874175" result="Passed" start-time="2026-12-28 00:45:01Z" end-time="2026-12-28 00:45:01Z" duration="0.003856" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 2 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -474,6 +474,30 @@ namespace TileStories.Tests
             Assert.AreEqual(0, Card.Media.LoadedCount, "a closed card holds no media");
         }
 
+        [UnityTest]
+        public IEnumerator TheWallBlocks_AreKitParts_AndTheLocatorFollowsTheVisitor_ThroughStanding()
+        {
+            yield return OpenFull("lamp");
+            var show = Sheet.Stack.BoundViews.OfType<ShowOnWallBlockView>().FirstOrDefault();
+            var locator = Sheet.Stack.BoundViews.OfType<WallLocatorBlockView>().FirstOrDefault();
+            Assert.IsNotNull(show, "the Lamp shows «Show on the wall»");
+            Assert.IsNotNull(locator, "the Lamp shows the wall locator");
+            Assert.IsInstanceOf<TsButton>(show.Button, "the kit's button");
+            Assert.IsTrue(show.Neighbours.All(n => n.Button is TsChip), "the neighbours are kit chips");
+            Assert.IsTrue(locator.Left is TsChip && locator.Right is TsChip, "the locator's neighbours are kit chips");
+            Assert.AreEqual((TsIcons.Back, false, TsIcons.Forward, true), (locator.Left.Icon, locator.Left.IconAtEnd, locator.Right.Icon, locator.Right.IconAtEnd), "each neighbour with its side's chevron");
+            Assume.That(Cam.orthographic, Is.False, "a standing visitor (AR camera)");
+            yield return ScrollTo(locator);
+            float before = locator.YouShare;
+            var right = Session.MarkerSpawnRoot.right;
+            Cam.transform.position += right * 0.8f;
+            for (int i = 0; i < 4; i++) yield return null;
+            Assert.AreNotEqual(before, locator.YouShare, "the ring followed the visitor (WorldLayer.Standing.Walked)");
+            Cam.transform.position -= right * 0.8f;
+            for (int i = 0; i < 4; i++) yield return null;
+            Assert.AreEqual(before, locator.YouShare, 1e-3f, "and back");
+        }
+
         [Category("CardSmoke")]
         [Category("Core")]
         [UnityTest]

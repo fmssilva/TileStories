@@ -1,6 +1,6 @@
 // Where the visitor stands for the piece in hand, applied each frame.
 // One per WorldLayer, ticked with it: the newest laid piece (or its gallery entry) gives the spots' union; the camera's pose and fields of view, the wall's safe spots and Too close
-// go through StandingRule; it draws nothing: the lead piece's aids ask the helpers' owner for the visitor figure (Helpers Walk, a 3D helper: Figure, its feet about its height above the free area's foot (FigureFoot: clear of the Guide, room for a back run), its way on the floor (a diagonal when both axes are off, StandingRule.Way), ArrivedAt; wall.hints; Too close alone with hints off: no figure), the pill beside the figure (FigureBox, PillAt: the clear spot nearest it, above first, else at its side or slid past what it meets, clear of the screen rows, the Guide and the bar; StandingPillView draws it). PoseStandIn: the stage's and tests' visitor. A TooFar arrangement asks the visitor to come closer. The flat wall has no visitor position (§19, U-WC2-8c): no hint, chevron nor pill. U-WORLD-FACES: the lead piece's face (WorldPiece.Wall) is the visitor's frame; each piece's box is measured on its own face (the developed x).
+// go through StandingRule; it draws nothing: the lead piece's aids ask the helpers' owner for the visitor figure (Helpers Walk, a 3D helper: Figure, its feet about its height above the free area's foot (FigureFoot: clear of the Guide, room for a back run), its way on the floor (a diagonal when both axes are off, StandingRule.Way), ArrivedAt; wall.hints; Too close alone with hints off: no figure), the pill beside the figure (FigureBox, PillAt: the clear spot nearest it, above first, else at its side or slid past what it meets, clear of the screen rows, the Guide and the bar; StandingPillView draws it). PoseStandIn: the stage's and tests' visitor. Viewer: the visitor in the wall's frame (its marker root), every tick, null on the flat wall; Walked when it moved WalkStepM or came or went (a card block follows it, U-CL-CARD-WORLD). A TooFar arrangement asks the visitor to come closer. The flat wall has no visitor position (§19, U-WC2-8c): no hint, chevron nor pill. U-WORLD-FACES: the lead piece's face (WorldPiece.Wall) is the visitor's frame; each piece's box is measured on its own face (the developed x).
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -59,10 +59,16 @@ namespace TileStories.Wall
             ArrivedAt = double.NaN;
         }
 
+        public const float WalkStepM = 0.05f;
+
+        public Vector3? Viewer { get; private set; }
+        public event Action Walked;
+
         internal void Tick(double dt)
         {
             var cam = Camera.main;
             var session = _layer.Session;
+            Follow(cam, session);
             var lead = Lead;
             Lead = session != null ? Newest() : null;
             var wall = Lead != null ? Lead.Wall : null;
@@ -110,6 +116,15 @@ namespace TileStories.Wall
             if (Shown != StandingHint.Ok || !onWall) ArrivedAt = double.NaN;
             else if (was != StandingHint.Ok && _status.Hint == StandingHint.Ok && hints && lead == Lead) ArrivedAt = Time.unscaledTimeAsDouble;
             Pill = _status.Pill == StandingHint.TooClose || hints ? _status.Pill : StandingHint.Ok;
+        }
+
+        private void Follow(Camera cam, WallSession session)
+        {
+            Vector3? now = cam == null || cam.orthographic || session == null || session.MarkerSpawnRoot == null ? null
+                : session.MarkerSpawnRoot.InverseTransformPoint(PoseStandIn?.Invoke() ?? cam.transform.position);
+            if (now.HasValue == Viewer.HasValue && (!now.HasValue || Vector3.Distance(now.Value, Viewer.Value) < WalkStepM)) return;
+            Viewer = now;
+            Walked?.Invoke();
         }
 
         public const float FigureM = 1.2f, FigureShare = 0.6f, FigureFoot = 1.1f;

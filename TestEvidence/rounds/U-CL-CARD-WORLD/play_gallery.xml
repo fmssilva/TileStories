@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="9" result="Passed" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-27 23:44:37Z" end-time="2026-12-27 23:44:49Z" duration="12.5981429">
+  <test-suite type="TestSuite" id="3639" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2238" result="Passed" start-time="2026-12-27 23:44:37Z" end-time="2026-12-27 23:44:49Z" duration="12.598143" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1052" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="2204" result="Passed" start-time="2026-12-27 23:44:37Z" end-time="2026-12-27 23:44:49Z" duration="12.581918" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="34884" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="3632" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2204" result="Passed" start-time="2026-12-27 23:44:37Z" end-time="2026-12-27 23:44:49Z" duration="12.563646" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="3633" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="2204" result="Passed" start-time="2026-12-27 23:44:37Z" end-time="2026-12-27 23:44:49Z" duration="12.546751" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1792" name="CardGalleryTests" fullname="TileStories.Tests.CardGalleryTests" classname="TileStories.Tests.CardGalleryTests" runstate="Runnable" testcasecount="307" result="Passed" start-time="2026-12-27 23:44:37Z" end-time="2026-12-27 23:44:49Z" duration="12.517392" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Card" />
+            </properties>
+            <test-suite type="ParameterizedMethod" id="2100" name="EveryBlockEntry_BuildsFitsReadsAndRenders" fullname="TileStories.Tests.CardGalleryTests.EveryBlockEntry_BuildsFitsReadsAndRenders" classname="TileStories.Tests.CardGalleryTests" runstate="Runnable" testcasecount="169" result="Passed" start-time="2026-12-27 23:44:37Z" end-time="2026-12-27 23:44:46Z" duration="9.284029" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <test-case id="2025" name="EveryBlockEntry_BuildsFitsReadsAndRenders(&quot;wall_locator_strip_short&quot;)" fullname="TileStories.Tests.CardGalleryTests.EveryBlockEntry_BuildsFitsReadsAndRenders(&quot;wall_locator_strip_short&quot;)" methodname="EveryBlockEntry_BuildsFitsReadsAndRenders" classname="TileStories.Tests.CardGalleryTests" runstate="Runnable" seed="1208959466" result="Passed" start-time="2026-12-27 23:44:37Z" end-time="2026-12-27 23:44:38Z" duration="1.353595" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2026" name="EveryBlockEntry_BuildsFitsReadsAndRenders(&quot;wall_locator_strip_long&quot;)" fullname="TileStories.Tests.CardGalleryTests.EveryBlockEntry_BuildsFitsReadsAndRenders(&quot;wall_locator_strip_long&quot;)" methodname="EveryBlockEntry_BuildsFitsReadsAndRenders" classname="TileStories.Tests.CardGalleryTests" runstate="Runnable" seed="200471465" result="Passed" start-time="2026-12-27 23:44:38Z" end-time="2026-12-27 23:44:39Z" duration="1.327086" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2027" name="EveryBlockEntry_BuildsFitsReadsAndRenders(&quot;wall_locator_strip_noviewer&quot;)" fullname="TileStories.Tests.CardGalleryTests.EveryBlockEntry_BuildsFitsReadsAndRenders(&quot;wall_locator_strip_noviewer&quot;)" methodname="EveryBlockEntry_BuildsFitsReadsAndRenders" classname="TileStories.Tests.CardGalleryTests" runstate="Runnable" seed="836939041" result="Passed" start-time="2026-12-27 23:44:39Z" end-time="2026-12-27 23:44:41Z" duration="1.373010" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2028" name="EveryBlockEntry_BuildsFitsReadsAndRenders(&quot;wall_locator_neighbours_long&quot;)" fullname="TileStories.Tests.CardGalleryTests.EveryBlockEntry_BuildsFitsReadsAndRenders(&quot;wall_locator_neighbours_long&quot;)" methodname="EveryBlockEntry_BuildsFitsReadsAndRenders" classname="TileStories.Tests.CardGalleryTests" runstate="Runnable" seed="15268177" result="Passed" start-time="2026-12-27 23:44:41Z" end-time="2026-12-27 23:44:42Z" duration="1.312042" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2029" name="EveryBlockEntry_BuildsFitsReadsAndRenders(&quot;wall_locator_neighbours_end&quot;)" fullname="TileStories.Tests.CardGalleryTests.EveryBlockEntry_BuildsFitsReadsAndRenders(&quot;wall_locator_neighbours_end&quot;)" methodname="EveryBlockEntry_BuildsFitsReadsAndRenders" classname="TileStories.Tests.CardGalleryTests" runstate="Runnable" seed="268880837" result="Passed" start-time="2026-12-27 23:44:42Z" end-time="2026-12-27 23:44:43Z" duration="1.270707" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2064" name="EveryBlockEntry_BuildsFitsReadsAndRenders(&quot;show_on_wall_button_short&quot;)" fullname="TileStories.Tests.CardGalleryTests.EveryBlockEntry_BuildsFitsReadsAndRenders(&quot;show_on_wall_button_short&quot;)" methodname="EveryBlockEntry_BuildsFitsReadsAndRenders" classname="TileStories.Tests.CardGalleryTests" runstate="Runnable" seed="672963344" result="Passed" start-time="2026-12-27 23:44:43Z" end-time="2026-12-27 23:44:45Z" duration="1.313291" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2065" name="EveryBlockEntry_BuildsFitsReadsAndRenders(&quot;show_on_wall_with_neighbours_long&quot;)" fullname="TileStories.Tests.CardGalleryTests.EveryBlockEntry_BuildsFitsReadsAndRenders(&quot;show_on_wall_with_neighbours_long&quot;)" methodname="EveryBlockEntry_BuildsFitsReadsAndRenders" classname="TileStories.Tests.CardGalleryTests" runstate="Runnable" seed="716931025" result="Passed" start-time="2026-12-27 23:44:45Z" end-time="2026-12-27 23:44:46Z" duration="1.318901" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="1854" name="EveryKind_IsACompactRow_ThatARealTapOpensAndCloses" fullname="TileStories.Tests.CardGalleryTests.EveryKind_IsACompactRow_ThatARealTapOpensAndCloses" classname="TileStories.Tests.CardGalleryTests" runstate="Runnable" testcasecount="34" result="Passed" start-time="2026-12-27 23:44:46Z" end-time="2026-12-27 23:44:49Z" duration="3.220265" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <test-case id="1842" name="EveryKind_IsACompactRow_ThatARealTapOpensAndCloses(&quot;wall_locator&quot;)" fullname="TileStories.Tests.CardGalleryTests.EveryKind_IsACompactRow_ThatARealTapOpensAndCloses(&quot;wall_locator&quot;)" methodname="EveryKind_IsACompactRow_ThatARealTapOpensAndCloses" classname="TileStories.Tests.CardGalleryTests" runstate="Runnable" seed="1793165224" result="Passed" start-time="2026-12-27 23:44:46Z" end-time="2026-12-27 23:44:48Z" duration="1.615913" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1850" name="EveryKind_IsACompactRow_ThatARealTapOpensAndCloses(&quot;show_on_wall&quot;)" fullname="TileStories.Tests.CardGalleryTests.EveryKind_IsACompactRow_ThatARealTapOpensAndCloses(&quot;show_on_wall&quot;)" methodname="EveryKind_IsACompactRow_ThatARealTapOpensAndCloses" classname="TileStories.Tests.CardGalleryTests" runstate="Runnable" seed="876619886" result="Passed" start-time="2026-12-27 23:44:48Z" end-time="2026-12-27 23:44:49Z" duration="1.595744" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Waits] UntilSettled hit its cap 0 times
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 1 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

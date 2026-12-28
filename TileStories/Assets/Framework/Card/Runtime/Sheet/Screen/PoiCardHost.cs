@@ -124,7 +124,9 @@ namespace TileStories.Card
             var sheet = layer.Add(WorldRow.Control, () => Sheet != null && Sheet.IsOpen ? ScreenFrame.RectOf(Sheet.Root) : null);
             var mini = layer.Add(WorldRow.Control, () => Mini != null && Mini.Shown ? ScreenFrame.RectOf(Mini.Mini) : null);
             var cover = layer.Add(WorldRow.Control, Cover);
-            _unrows = () => { sheet(); mini(); cover(); };
+            var standing = layer.Standing;
+            standing.Walked += Sheet.Walked;
+            _unrows = () => { sheet(); mini(); cover(); standing.Walked -= Sheet.Walked; };
         }
 
         private System.Action _unrows;
@@ -178,6 +180,14 @@ namespace TileStories.Card
             _owners.CloseRequested += SelectionEventBus.Clear;
             WireMiniFace();
             OnWall = new CardOnWallView(Sheet);
+            OnWall.Gone += FlowChanged;
+            Sheet.WallBack = () =>
+            {
+                if (!OnWall.Shown) return false;
+                OnWall.Close();
+                FlowChanged();
+                return true;
+            };
             Sheet.Flow.Moved += Go;
             Sheet.StopChanged += _ => FlowChanged();
         }
@@ -271,12 +281,7 @@ namespace TileStories.Card
             else if (Sheet != null && Sheet.Stop == SheetStopRule.Stop.Peek) Sheet.SetStop(SheetStopRule.Stop.Half);
         }
 
-        private Vector3? ViewerOnTheWall()
-        {
-            var cam = Camera.main;
-            if (cam == null || wallSession == null) return null;
-            return wallSession.MarkerSpawnRoot.InverseTransformPoint(cam.transform.position);
-        }
+        private Vector3? ViewerOnTheWall() => wallSession != null ? WorldLayer.Of(wallSession).Standing.Viewer : null;
 
         public IReadOnlyList<StyleSheet> BlockStyles => blockStyles ?? System.Array.Empty<StyleSheet>();
 
@@ -567,7 +572,6 @@ namespace TileStories.Card
             var slot = Sheet?.Stack.SlotOfBlock(blockKey);
             if (slot == null) yield break;
             ShowMark.Focus = () => wallSession?.Config?.guide?.focus;
-            ShowMark.Still = !UiMotion.Plays(slot, MotionRule.Cue);
             var page = Sheet.Takeover.IsOpen ? Sheet.Takeover.Page : null;
             if (page != null) ShowMark.Show(page, mark.Kind == CardShowMark.Kind.Block ? CardShowMark.Mark.Picture(0) : mark);
             else

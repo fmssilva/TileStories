@@ -71,6 +71,8 @@ namespace TileStories.Card
 
         bool TryGetViewer(out UnityEngine.Vector3 wallPosition);
 
+        event System.Action ViewerMoved;
+
         void OpenUrl(string url);
 
         void OpenTakeover(string name, int pageCount, int startPage, TakeoverPageDrawer drawPage);

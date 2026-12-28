@@ -149,7 +149,7 @@ namespace TileStories.Tests
             bool arrows = snapped != null && snapped.GizmoOpen;
             WorldStatesDemo.Look(_session, group, place, DemoView.Front, 1f, 0f, PanelRoomFrame * (float)WorldItem.DefaultWidthM);
             yield return Wait(0.4f);
-            group.Open(WorldClasses.Panel, null, WallPanelDemo.Card(_session, place));
+            group.Open(PanelAsk.Bare(WallPanelDemo.Card(_session, place)));
             WallPanelView panel = null;
             yield return Until(() => (panel = OpenPanel) != null);
             yield return Wait(0.8f);

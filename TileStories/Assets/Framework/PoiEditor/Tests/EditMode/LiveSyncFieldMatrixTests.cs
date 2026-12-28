@@ -212,6 +212,7 @@ namespace TileStories.Editor.Tests
             yield return CardRow("card_settings.demo_card", c => { c.card_settings.demo_card.enabled = true; c.card_settings.demo_card.poi_id = DefaultPoi; });
             yield return CardRow("card_settings.components", c => c.card_settings.components.open_row_emphasis = ElementOptions.EmphasisShine);
             yield return CardRow("card_settings.sections", c => c.card_settings.sections.start = CardOptions.SectionStartWave);
+            yield return CardRow("card_settings.on_the_wall", c => { c.card_settings.on_the_wall.world.size_cm = 33f; c.card_settings.on_the_wall.line.size_cm = 0.9f; });
             yield return CardRow("pois[].card", c => P(c).card.blocks.Add(new BlockInstanceData { key = "block_live_sync", kind = "show_on_wall" }));
             yield return DockRow("card_settings.dock", c => c.card_settings.dock.height_cm.Add(new CardDockHeight { family = FamilyOf(DockBlock(c)), cm = 7.5f }));
             yield return DockRow("pois[].card.blocks[].dock_cm", c => DockBlock(c).dock_cm = 6.5f);
@@ -334,7 +335,6 @@ namespace TileStories.Editor.Tests
             { "select_filter_search", "SearchSceneTests" }, { "search_demo", "SearchDemoTests" },
             { "search_fields", "SearchFilterEditorTabTests" }, { "synonym_groups", "SearchFilterEditorTabTests" },
             { "card_settings.block_templates", "Editor-only presets: no runtime reader (LivePlayModeStoryEditorTests)" },
-            { "card_settings.on_the_wall", "the card on the wall's world cells: no running reader until WC W7 (WallWorldClassResolverTests)" },
             { "pois[].tour", "the guide script: read when the step plays (GuideTourSceneTests)" },
             { "guide", "the guide's settings: read when a step plays (GuideTourSceneTests)" },
             { "pois[].on_wall", "Wall Life uses: read by the effect director at load (EffectDirectorSceneTests); 3.3.5's rows not built yet" },

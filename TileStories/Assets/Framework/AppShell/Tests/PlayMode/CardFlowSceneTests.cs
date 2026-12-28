@@ -1,4 +1,5 @@
-// The card's five states (WP-110) on LivingRoom, by real taps
+// The card's five states (WP-110) on LivingRoom, by real taps.
+// D8: On tap > Wall swaps the card into the same panel; the card-on-the-wall print walk (U-CL-CARD-WORLD).
 using System.Collections;
 using System.IO;
 using System.Linq;
@@ -187,6 +188,195 @@ namespace TileStories.Tests
                 Assert.AreEqual(CardFlowRule.Place.Closed, Card.FlowPlace, "X closes everything");
                 Assert.IsFalse(Card.OnWall.Shown, "nothing left on the wall");
             }
+        }
+
+        [UnityTest]
+        public IEnumerator D8_OnTapWall_SwapsTheCardIntoTheSamePanel_SideAnchorLineKept_AWorldCloseGoesToTheMini()
+        {
+            yield return FlatWall();
+            UnityEngine.Object.FindFirstObjectByType<TileStories.Wall.FlatWallView>()?.ZoomTo(2f);
+            yield return Frames(4);
+            var anchor = Anchor("painting");
+            var settings = OnTap.Settings;
+            var withWall = new OnTapSettings { world = settings.world, recipe = settings.recipe, compose = settings.compose, media = settings.media, found = settings.found };
+            withWall.buttons = new System.Collections.Generic.List<ItemRef>(settings.buttons) { new ItemRef(CardActions.OnTheWall, "", "card_where_wall") };
+            OnTap.Use(withWall);
+            try
+            {
+                foreach (var (style, mode) in new[] { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") })
+                {
+                    ThemeController.SetTheme(style);
+                    ThemeController.SetMode(mode);
+                    string look = "_" + style + "_" + mode;
+                    yield return Reframe(anchor.PoiId, TabletZoom);
+                    Assert.IsTrue(OnTapHost.Tap(Session, anchor.PoiId), "On tap opened");
+                    yield return new WaitForSecondsRealtime(0.8f);
+                    var panel = OnTap.Panel;
+                    Assert.IsNotNull(panel, "On tap's panel");
+                    string side = panel.State.Side;
+                    string line = panel.LineKind;
+                    var wall = OnTap.View.Button(CardActions.OnTheWall);
+                    Assert.IsNotNull(wall, "On tap offers «Wall»");
+                    yield return FingerOn(OnTap.Panel.Document, wall);
+                    yield return Frames(10);
+                    AssertAt(CardFlowRule.Place.Tablet, "On tap > Wall -> Tablet + Mini");
+                    Assert.AreSame(panel, Card.OnWall.Panel, "D8: the same panel holds the card");
+                    Assert.AreEqual(side, panel.State.Side, "D8: the same side");
+                    Assert.AreEqual(anchor.PoiId, panel.AnchorId, "D8: the same place");
+                    Assert.AreEqual(line, panel.LineKind, "D8: the line kept");
+                    Assert.IsNull(OnTap.Opened, "On tap handed its panel over");
+                    Assert.IsTrue(Card.OnWall.Frame.enabledInHierarchy, "the card whole on the wall (a close before gives it back enabled)");
+                    Assert.AreEqual(1, Object.FindObjectsByType<WallPanelView>(FindObjectsSortMode.None).Count(p => p.AnchorId == anchor.PoiId), "one panel at the place");
+                    yield return Print("d8_swap" + look);
+                    Card.OnWall.Opened.Close(true);
+                    yield return Frames(6);
+                    AssertAt(CardFlowRule.Place.Mini, "a close from the world -> the Mini");
+                    Card.GoTo(CardFlowRule.Place.Closed);
+                    yield return Frames(6);
+                }
+            }
+            finally { OnTap.Use(settings); }
+        }
+
+        [UnityTest]
+        public IEnumerator TheCardOnTheWall_FollowsALivePushOfItsCells_TheWorldAndTheLine()
+        {
+            yield return FlatWall();
+            var anchor = Anchor("painting");
+            SelectionEventBus.Select(anchor.PoiId);
+            yield return Frames(6);
+            Card.GoTo(CardFlowRule.Place.Tablet);
+            yield return Frames(10);
+            Assert.IsTrue(Card.OnWall.Shown, "precondition: the card on the wall");
+            var panel = Card.OnWall.Panel;
+            string before = JsonUtility.ToJson(Session.Config);
+            try
+            {
+                var pushed = JsonUtility.FromJson<WallConfigData>(before);
+                pushed.card_settings.on_the_wall.world.size_cm = 33f;
+                pushed.card_settings.on_the_wall.line.size_cm = 0.9f;
+                CardHost.Of(Session).ApplyCardSettings(pushed);
+                yield return Frames(6);
+                Assert.AreSame(panel, Card.OnWall.Panel, "the same panel");
+                Assert.AreEqual(33.0, panel.Class.Cm ?? 0, 1e-3, "the panel follows the pushed world cell (4.9)");
+                Assert.AreEqual(0.9, panel.LineClass.Cm ?? 0, 1e-3, "its line follows the pushed line cell (4.9)");
+            }
+            finally { CardHost.Of(Session).ApplyCardSettings(JsonUtility.FromJson<WallConfigData>(before)); }
+        }
+
+        [UnityTest]
+        public IEnumerator OnTapAbout_OpensTheCard_AndOnTapLeavesWithItsExitMotion()
+        {
+            yield return FlatWall();
+            var anchor = Anchor("painting");
+            yield return Reframe(anchor.PoiId);
+            Assert.IsTrue(OnTapHost.Tap(Session, anchor.PoiId), "On tap opened");
+            yield return new WaitForSecondsRealtime(0.8f);
+            var opened = OnTap.Opened;
+            float ranAt = -1f, goneAt = -1f;
+            void Ran(string id, bool ok) => ranAt = Time.realtimeSinceStartup;
+            OnTap.Ran += Ran;
+            opened.Closed += () => goneAt = Time.realtimeSinceStartup;
+            try { yield return FingerOn(OnTap.Panel.Document, OnTap.View.Button(CardActions.Card)); }
+            finally { OnTap.Ran -= Ran; }
+            yield return Until(() => goneAt >= 0f, 3f);
+            Assert.GreaterOrEqual(ranAt, 0f, "«About» ran");
+            Assert.Greater(goneAt - ranAt, 0.1f, "On tap left by its exit motion, not at once");
+            AssertAt(CardFlowRule.Place.Half, "On tap > About -> Half");
+        }
+
+        private static IEnumerator RoundPrint(string name)
+        {
+            yield return new WaitForSecondsRealtime(0.5f);
+            yield return new WaitForEndOfFrame();
+            var tex = ScreenCapture.CaptureScreenshotAsTexture();
+            try { File.WriteAllBytes(TestEvidence.PathFor("rounds/U-CL-CARD-WORLD/prints", name + ".png"), tex.EncodeToPNG()); }
+            finally { Object.Destroy(tex); }
+        }
+
+        [UnityTest, Explicit("the print walk"), Timeout(600000)]
+        public IEnumerator Print_CardWorld_Open_Swap_Edge_Burst_Highlight_InTheFourLooks()
+        {
+            yield return FlatWall();
+            UnityEngine.Object.FindFirstObjectByType<TileStories.Wall.FlatWallView>()?.ZoomTo(2f);
+            yield return Frames(4);
+            var anchor = Anchor("painting");
+            var settings = OnTap.Settings;
+            var withWall = new OnTapSettings { world = settings.world, recipe = settings.recipe, compose = settings.compose, media = settings.media, found = settings.found };
+            withWall.buttons = new System.Collections.Generic.List<ItemRef>(settings.buttons) { new ItemRef(CardActions.OnTheWall, "", "card_where_wall") };
+            OnTap.Use(withWall);
+            try
+            {
+                foreach (var (style, mode) in new[] { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") })
+                {
+                    ThemeController.SetTheme(style);
+                    ThemeController.SetMode(mode);
+                    string look = "_" + style + "_" + mode;
+                    yield return Reframe(anchor.PoiId, TabletZoom);
+                    SelectionEventBus.Select(anchor.PoiId);
+                    yield return Frames(6);
+                    Card.GoTo(CardFlowRule.Place.Tablet);
+                    yield return new WaitForSecondsRealtime(1f);
+                    yield return RoundPrint("open" + look);
+                    Card.GoTo(CardFlowRule.Place.Closed);
+                    yield return Frames(6);
+
+                    Assert.IsTrue(OnTapHost.Tap(Session, anchor.PoiId), "On tap opened");
+                    yield return new WaitForSecondsRealtime(0.8f);
+                    yield return FingerOn(OnTap.Panel.Document, OnTap.View.Button(CardActions.OnTheWall));
+                    yield return new WaitForSecondsRealtime(1f);
+                    yield return RoundPrint("swap" + look);
+
+                    var home = Cam.transform.position;
+                    var flat = UnityEngine.Object.FindFirstObjectByType<TileStories.Wall.FlatWallView>();
+                    var right = Cam.transform.right;
+                    var pb = flat.Photo.bounds;
+                    float lo = float.MaxValue, hi = float.MinValue;
+                    for (int c = 0; c < 8; c++)
+                    {
+                        float d = Vector3.Dot(new Vector3((c & 1) == 0 ? pb.min.x : pb.max.x, (c & 2) == 0 ? pb.min.y : pb.max.y, (c & 4) == 0 ? pb.min.z : pb.max.z), right);
+                        (lo, hi) = (Mathf.Min(lo, d), Mathf.Max(hi, d));
+                    }
+                    float from = Vector3.Dot(home, right), at = Vector3.Dot(anchor.transform.position, right);
+                    float side = hi - at >= at - lo ? 1f : -1f, halfW = Cam.orthographicSize * Cam.aspect;
+                    float centre = side > 0 ? Mathf.Min(at + halfW + 2.5f, hi - halfW) : Mathf.Max(at - halfW - 2.5f, lo + halfW);
+                    Cam.transform.position = home + right * (centre - from);
+                    yield return Frames(8);
+                    Debug.Log("[CardWorld] edge" + look + ": " + Card.OnWall.Panel?.Guide?.Stage + " off " + (Mathf.Abs(centre - at) - halfW).ToString("F2") + " m");
+                    yield return RoundPrint("edge" + look);
+                    var cell = CardHost.Of(Session).CardSettings.on_the_wall.world;
+                    var was = (cell.guide_squeeze_m, cell.guide_burst_m);
+                    (cell.guide_squeeze_m, cell.guide_burst_m) = (1f, 2.5f);
+                    try
+                    {
+                        float room = side > 0 ? hi - at : at - lo;
+                        float far = side > 0 ? hi - halfW : lo + halfW;
+                        Cam.transform.position = home + right * (far - from);
+                        yield return Frames(8);
+                        Debug.Log("[CardWorld] burst" + look + ": " + Card.OnWall.Panel?.Guide?.Stage + " off " + (room - 2f * halfW).ToString("F2") + " m (the card's cell: burst from 2.5 m; the wall photo has no 4 m beside this place)");
+                        yield return RoundPrint("burst" + look);
+                    }
+                    finally { (cell.guide_squeeze_m, cell.guide_burst_m) = was; }
+                    Cam.transform.position = home;
+                    Card.GoTo(CardFlowRule.Place.Closed);
+                    yield return Frames(6);
+
+                    SelectionEventBus.Select(anchor.PoiId);
+                    yield return Frames(6);
+                    Card.GoTo(CardFlowRule.Place.Half);
+                    yield return Frames(6);
+                    Assert.IsTrue(Card.ShowBlock(anchor.PoiId, "block_21", CardShowMark.Mark.Block(), "For about 250 years the kings of Portugal lived by the river."));
+                    yield return new WaitForSecondsRealtime(1.2f);
+                    yield return RoundPrint("highlight_bar" + look);
+                    Assert.IsTrue(Card.ShowBlock(anchor.PoiId, "block_10", CardShowMark.Mark.Detail(0, new Rect(0.46f, 0.4f, 0.08f, 0.14f))));
+                    yield return new WaitForSecondsRealtime(1.6f);
+                    yield return RoundPrint("highlight_zoom" + look);
+                    Card.ShowMark.Clear();
+                    Card.GoTo(CardFlowRule.Place.Closed);
+                    yield return Frames(6);
+                }
+            }
+            finally { OnTap.Use(settings); }
         }
 
         [UnityTest]

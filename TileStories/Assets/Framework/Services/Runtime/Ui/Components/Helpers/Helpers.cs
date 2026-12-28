@@ -1,6 +1,6 @@
 // The helpers' one owner (kit L4): clients ask Show or Celebrate.
-// Show(kind, target, owner) builds the kind's part on target.Host (edge run, show frame, comet, beacon) or in the world under target.World, seated by target.Seat (pointer
-// arrow, visitor figure, move arrows; a Highlight with World = the frame's line mesh on the wall), moved per frame on the motion gate; Celebrate plays app/helpers.json's form; Live = the census.
+// Show(kind, target, owner) builds the kind's part on target.Host (edge run, show frame or its Form: bar, ring on target.Follow; comet, beacon) or in the world under target.World, seated by target.Seat
+// (pointer arrow, visitor figure, move arrows; a Highlight with World = the frame's line mesh on the wall), moved per frame on the motion gate; a Highlight with Zoom carries the guide's zoom (Zoom); Celebrate plays app/helpers.json's form; Live = the census.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -34,6 +34,8 @@ namespace TileStories.Services
         public int Stars;
         public Action Next;
         public string NextWords, Form;
+        public VisualElement Follow, Zoom;
+        public Func<(float Top, float Bottom, float Band)> Clip;
 
         public static HelperTarget On(VisualElement host, string name = null) => new() { Host = host, Name = name, Plate = -1f };
     }
@@ -62,6 +64,7 @@ namespace TileStories.Services
 
         public HelperKind Kind { get; }
         public object Owner { get; }
+        public HelperZoom Zoom { get; internal set; }
         public VisualElement View { get; }
         public HelperBody Body { get; }
         public CelebrateEffect.Layer Celebration => View as CelebrateEffect.Layer;
@@ -150,6 +153,7 @@ namespace TileStories.Services
             if (Disposed) return;
             Disposed = true;
             Helpers.Seen(this, false);
+            Zoom?.Dispose();
             Celebration?.Leave();
             View?.RemoveFromHierarchy();
             Body?.Dispose();
@@ -166,6 +170,7 @@ namespace TileStories.Services
         public static string SnapForm { get; private set; } = CelebrateRule.Rim;
         public static string GoalForm { get; private set; } = CelebrateRule.Stars;
         public static IReadOnlyList<HelperHandle> Live => Shown;
+        public const string Corners = "corners", Bar = "bar", Ring = "ring";
 
         public static double TowardLow => KitTheme.Double("--ts-cmp-helper-toward-low");
 
@@ -225,6 +230,8 @@ namespace TileStories.Services
                 HelperKind.Turn => new EdgeIndicatorView { Icon = TsIcons.TurnPhone, Angle = true },
                 HelperKind.Toward => new EdgeIndicatorView(),
                 HelperKind.Target => new TsShowFrame { Look = TsShowFrame.TargetLook },
+                HelperKind.Highlight when target.Form == Bar => new HelperBar(target.Follow, target.Clip),
+                HelperKind.Highlight when target.Form == Ring => HelperRing.Make(target.Follow, target.Area),
                 HelperKind.Highlight => new TsShowFrame { Look = TsShowFrame.ShowLook },
                 HelperKind.CarryArrow => new TsComet { Ribbon = true },
                 HelperKind.Trail => new TsComet(),
@@ -234,6 +241,7 @@ namespace TileStories.Services
             view.pickingMode = PickingMode.Ignore;
             var handle = new HelperHandle(kind, view, owner);
             target.Host?.Add(view);
+            if (kind == HelperKind.Highlight && target.Zoom != null && target.Host != null) handle.Zoom = new HelperZoom(target.Host, target.Zoom, view);
             if (view is EdgeIndicatorView edge)
             {
                 edge.RunLength = RunLength;
