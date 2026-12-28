@@ -1,3 +1,6 @@
+// The zoom_image block (_3.1 Tier 2): one picture in a ZoomPanSurface.
+// Two fingers or Ctrl + wheel zoom 1x..4x about the point; at 1x a one-finger drag scrolls the stack.
+// This view adds the caption and the hint (TsText).
 using UnityEngine;
 using UnityEngine.UIElements;
 using TileStories.Data;
@@ -6,16 +9,13 @@ using TileStories.Services;
 
 namespace TileStories.Card
 {
-    // The zoom_image block (_3.1 Tier 2), pinch: one picture in a frame the visitor looks into -- a ZoomPanSurface (two
-    // fingers or Ctrl + wheel zoom 1x..4x about the point, one finger moves an enlarged picture; at 1x a one-finger drag
-    // is left to the stack, which scrolls as usual). This view adds the caption and the hint.
     public sealed class ZoomImageBlockView : IBlockView
     {
         public VisualElement Root { get; }
         public VisualElement Frame => _surface.Frame;
         public CardImage Image => _surface.Image;
-        public Label Caption { get; }
-        public Label Hint { get; }
+        public TsText Caption { get; }
+        public TsText Hint { get; }
 
         public ZoomPan State => _surface.State;
         public float Scale => _surface.Scale;
@@ -29,10 +29,8 @@ namespace TileStories.Card
             Root.AddToClassList("card-zoom");
             Frame.name = "card-zoom-frame";
             BlockFrame.BleedOnColumn(Frame);
-            Caption = new Label();
-            Caption.AddToClassList("card-zoom__caption");
-            Hint = new Label();
-            Hint.AddToClassList("card-zoom__hint");
+            Caption = new TsText("", "caption") { Quiet = true, Below = true };
+            Hint = new TsText("", "caption") { Quiet = true, Below = true };
             Root.Add(Frame);
             Root.Add(Caption);
             Root.Add(Hint);
@@ -49,7 +47,6 @@ namespace TileStories.Card
 
         public void Unbind() => _surface.Clear();
 
-        // Zoom by `factor` about `point` (frame coordinates), as a pinch or a wheel does
         public void ZoomAbout(float factor, Vector2 point) => _surface.ZoomAbout(factor, point);
     }
 }

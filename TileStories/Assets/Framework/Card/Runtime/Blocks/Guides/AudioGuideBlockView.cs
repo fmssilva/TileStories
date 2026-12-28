@@ -1,5 +1,5 @@
 // The audio_guide block (_3.1 Tier 4): one clip, played by ICardAudio.
-// player: TsTransport play key beside title and «time / length», scrubber, speed and captions TsChips, the caption
+// player: TsTransport play key beside title and «time / length», TsProgress time bar, speed and captions TsChips, the caption
 // line of the moment (VttRule); it draws what the owner says (Changed). A clip that cannot load shows «Audio unavailable».
 using System.Collections.Generic;
 using UnityEngine;
@@ -18,7 +18,7 @@ namespace TileStories.Card
         public TsText Title { get; }
         public TsText TimeText { get; }
         public TsText Note { get; }
-        public AudioScrubber Scrubber { get; }
+        public TsProgress Scrubber { get; }
         public TsChip SpeedChip { get; }
         public TsChip CaptionsButton { get; }
         public TsText CaptionLine { get; }
@@ -48,10 +48,11 @@ namespace TileStories.Card
             top.Add(Title);
             top.Add(TimeText);
             top.Add(Note);
-            Scrubber = new AudioScrubber();
-            Scrubber.Scrubbed += fraction =>
+            Scrubber = new TsProgress("time", 0f) { name = "card-audio-scrubber" };
+            Scrubber.Sought += fraction =>
             {
-                if (_audio != null && _audio.IsCurrent(Track)) _audio.Seek(AudioTimeRule.TimeAt(fraction, _audio.Length));
+                if (Variant == BuiltInBlocks.AudioGuidePlayer && ClipAvailable && _audio != null && _audio.IsCurrent(Track))
+                    _audio.Seek(AudioTimeRule.TimeAt(fraction, _audio.Length));
             };
             var chips = new TsChipRow();
             SpeedChip = new TsChip("") { name = "card-audio-speed" };
@@ -62,7 +63,7 @@ namespace TileStories.Card
             chips.Add(CaptionsButton);
             CaptionLine = new TsText("", "body") { name = "card-audio-caption-line", pickingMode = PickingMode.Ignore };
             Root.Add(top);
-            Root.Add(Scrubber.Root);
+            Root.Add(Scrubber);
             Root.Add(chips);
             Root.Add(CaptionLine);
         }
@@ -101,8 +102,9 @@ namespace TileStories.Card
             CaptionsButton.Words = _strings?.Get(CardStrings.Keys.AudioCaptions) ?? "";
             CaptionsButton.tooltip = CaptionsButton.Words;
             SpeedChip.tooltip = _strings?.Get(CardStrings.Keys.AudioSpeed) ?? "";
-            Scrubber.Root.tooltip = _strings?.Get(CardStrings.Keys.AudioSeek) ?? "";
-            Scrubber.SetInteractive(Variant == BuiltInBlocks.AudioGuidePlayer && ClipAvailable);
+            Scrubber.tooltip = _strings?.Get(CardStrings.Keys.AudioSeek) ?? "";
+            Scrubber.style.display = ClipAvailable ? DisplayStyle.Flex : DisplayStyle.None;
+            Scrubber.Band.pickingMode = Scrubber.pickingMode = Variant == BuiltInBlocks.AudioGuidePlayer && ClipAvailable ? PickingMode.Position : PickingMode.Ignore;
             PlayButton.SetEnabled(ClipAvailable);
             if (_audio != null) _audio.Changed += Refresh;
             Refresh();
@@ -140,7 +142,7 @@ namespace TileStories.Card
             PlayButton.tooltip = _strings?.Get(playing ? CardStrings.Keys.AudioPause : CardStrings.Keys.AudioPlay) ?? "";
 
             TimeText.text = length > 0f ? AudioTimeRule.Format(position) + " / " + AudioTimeRule.Format(length) : AudioTimeRule.Format(position);
-            Scrubber.SetFraction(AudioTimeRule.Fraction(position, length));
+            Scrubber.ShowPlayed(AudioTimeRule.Fraction(position, length));
             SpeedChip.Words = AudioSpeedRule.Label(_audio != null ? _audio.Speed : AudioSpeedRule.Normal);
 
             string note = !ClipAvailable ? _strings?.Get(CardStrings.Keys.AudioUnavailable) ?? "" : queued ? _strings?.Get(CardStrings.Keys.AudioQueued) ?? "" : "";

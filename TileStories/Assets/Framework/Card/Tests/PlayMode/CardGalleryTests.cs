@@ -74,6 +74,8 @@ namespace TileStories.Tests
         [UnityTearDown]
         public IEnumerator TearDown()
         {
+            ThemeController.SetTheme("");
+            ThemeController.SetMode("");
             var scene = SceneManager.GetSceneByPath(ScenePath);
             SceneManager.SetActiveScene(SceneManager.CreateScene("AfterCardGalleryTest"));
             if (scene.IsValid() && scene.isLoaded) yield return SceneManager.UnloadSceneAsync(scene);

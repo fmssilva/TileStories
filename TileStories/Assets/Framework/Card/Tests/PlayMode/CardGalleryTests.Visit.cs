@@ -177,7 +177,7 @@ namespace TileStories.Tests
             Assert.AreEqual("Where it is today", _harness.Sheet.Stack.HeadingOf(view).Words, "no heading written: the default");
             yield return PixelAt(view.Map.Root, view.Map.Root.worldBound.center + new Vector2(10f, 10f), c => AssertColour(PictureColour("wide.png"), c, "the map picture"));
             Assert.AreEqual("38.71390, -9.13340", view.Coordinates.text, "both coordinates, joined by the card's format");
-            Assert.AreEqual("Directions", view.Directions.text);
+            Assert.AreEqual("Directions", view.Directions.Words);
             Assert.IsTrue(CardTestInput.IsShown(view.Directions, view.Root));
 
             yield return CardTestInput.Tap(view.Root.panel, view.Directions.worldBound.center);

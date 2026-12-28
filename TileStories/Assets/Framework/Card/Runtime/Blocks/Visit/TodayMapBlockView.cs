@@ -1,3 +1,6 @@
+// The today_map block (_3.1 Tier 2 group B): the place today.
+// static: the map, coordinates, Directions (TsButton through IBlockHost.OpenUrl); bridge: the wall's header picture
+// and title beside a small map of today. Coordinates show only when both latitude and longitude were written.
 using System.Globalization;
 using UnityEngine.UIElements;
 using TileStories.Data;
@@ -5,26 +8,18 @@ using TileStories.Services;
 
 namespace TileStories.Card
 {
-    // The today_map block (_3.1 Tier 2 group B): where the place the wall shows is in the city today.
-    //   static -- the map picture, the coordinates under it, a Directions button
-    //   bridge -- from the wall to today: the point as the wall shows it ("On the wall": its header picture, when it has one,
-    //             and its card title) beside a small map of where it is now ("Today"), then the coordinates and Directions
-    // The coordinates show only when both Latitude and Longitude were written (CardStrings' format joins them). Directions
-    // shows only for a link WebLinkRule opens, and asks the card's host to open it (IBlockHost.OpenUrl: the device in the
-    // app, a recorder in a test). Only classes here; Visit.uss draws it.
     public sealed class TodayMapBlockView : IBlockView
     {
         public VisualElement Root { get; }
         public VisualElement Bridge { get; }
-        public Label ThenLabel { get; }
+        public TsText ThenLabel { get; }
         public CardImage ThenPicture { get; }
-        public Label ThenTitle { get; }
-        public Label NowLabel { get; }
+        public TsText ThenTitle { get; }
+        public TsText NowLabel { get; }
         public CardImage NowMap { get; }
         public CardImage Map { get; }
-        public Label Coordinates { get; }
-        public Button Directions { get; }
-        // The link Directions opens ("" = no button)
+        public TsText Coordinates { get; }
+        public TsButton Directions { get; }
         public string DirectionsUrl { get; private set; } = "";
 
         private IBlockHost _host;
@@ -40,11 +35,9 @@ namespace TileStories.Card
             Bridge.AddToClassList("card-today__bridge");
             var then = new VisualElement();
             then.AddToClassList("card-today__side");
-            ThenLabel = new Label();
-            ThenLabel.AddToClassList("card-today__side-label");
+            ThenLabel = new TsText("", "caption") { Weight = "bold" };
             ThenPicture = new CardImage("card-today__thumb");
-            ThenTitle = new Label();
-            ThenTitle.AddToClassList("card-today__then-title");
+            ThenTitle = new TsText("", "body") { Below = true };
             then.Add(ThenLabel);
             then.Add(ThenPicture.Root);
             then.Add(ThenTitle);
@@ -52,8 +45,7 @@ namespace TileStories.Card
             arrow.AddToClassList("card-today__arrow");
             var now = new VisualElement();
             now.AddToClassList("card-today__side");
-            NowLabel = new Label();
-            NowLabel.AddToClassList("card-today__side-label");
+            NowLabel = new TsText("", "caption") { Weight = "bold" };
             NowMap = new CardImage("card-today__thumb");
             now.Add(NowLabel);
             now.Add(NowMap.Root);
@@ -62,12 +54,10 @@ namespace TileStories.Card
             Bridge.Add(now);
 
             Map = new CardImage("card-today__map");
-            Coordinates = new Label();
-            Coordinates.AddToClassList("card-today__coordinates");
-            Directions = new Button(() => _host?.OpenUrl(DirectionsUrl)) { name = "card-today-directions" };
-            Directions.AddToClassList("card-pill");
+            Coordinates = new TsText("", "caption") { Quiet = true, Below = true };
+            Directions = new TsButton("", "main", "m") { name = "card-today-directions", Full = true };
+            Directions.clicked += () => _host?.OpenUrl(DirectionsUrl);
             Directions.AddToClassList("card-today__directions");
-            Directions.AddToClassList("card-tap");
 
             Root.Add(Bridge);
             Root.Add(Map.Root);
@@ -108,7 +98,7 @@ namespace TileStories.Card
                 : "";
 
             DirectionsUrl = read.OpenableUrl(BuiltInBlocks.TodayMapUrlField);
-            Directions.text = context.Strings?.Get(CardStrings.Keys.TodayMapDirections) ?? "";
+            Directions.Words = context.Strings?.Get(CardStrings.Keys.TodayMapDirections) ?? "";
             Directions.style.display = DirectionsUrl.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
@@ -123,8 +113,6 @@ namespace TileStories.Card
             _variantClass = null;
         }
 
-        // The picture this POI's own header SHOWS (its hero), or "": the header's own rule decides (HeaderShowsPicture), so the
-        // bridge never shows a picture the card's header does not (a text-only header with a stored picture shows none)
         private static string HeaderPictureOf(POIData poi)
         {
             var blocks = poi?.card?.blocks;

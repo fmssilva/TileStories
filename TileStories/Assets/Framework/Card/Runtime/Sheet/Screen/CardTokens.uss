@@ -127,19 +127,6 @@
        units, no "px": a CustomStyleProperty<float> does not parse a dimension) by CardTrackFit on this card root, like --ts-sheet-top-gap;
        small enough that two whole cards still fit the phone strip beside it */
     --ts-track-peek: 32;
-    /* audio_guide (Guides.uss): the play / pause glyph inside its round button, the scrubber's thin track and its knob (and the
-       knob's radius, half its size), the caption line's minimum height (so switching captions on does not move the block) */
-    --ts-audio-track: 4px;
-    --ts-audio-knob: 16px;
-    --ts-audio-knob-radius: 8px;
-    --ts-audio-caption-min: 48px;
-    /* video (Media.uss, step 9B): the round play button over a poster (and its radius, half its size), its glyph, the full-screen button's
-       glyph, and a chapter button's widest (its name wraps under it past that) */
-    --ts-video-overlay: 64px;
-    --ts-video-overlay-radius: 32px;
-    --ts-video-overlay-glyph: 28px;
-    --ts-video-icon: 20px;
-    --ts-video-chapter-max: 200px;
     /* the mini-player on the wall (PoiCard.uss): its distance from the bottom edge -- above the AR zoom buttons (ZoomControlView: 14 px from
        the edge, a 60 px strip) so it never covers them -- and how wide it grows */
     --ts-mini-bottom: 88px;

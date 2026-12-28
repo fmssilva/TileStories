@@ -15,7 +15,7 @@ using UnityEditor.SceneManagement;
 
 namespace TileStories.Tests
 {
-    // Phase A promises of the media family: gallery and its lightbox, hotspot_image, before_after, zoom_image.
+    // Phase A promises of the media family's blocks.
     public partial class CardGalleryTests
     {
         [UnityTest]
@@ -356,7 +356,7 @@ namespace TileStories.Tests
         }
 
         [UnityTest, Explicit("prints")]
-        public IEnumerator Prints_K8CardIcons()
+        public IEnumerator Prints_K8CardIcons([ValueSource(nameof(K8Looks))] string look)
         {
             string[] blocks =
             {
@@ -365,26 +365,18 @@ namespace TileStories.Tests
                 "collect_add_to_story_defaults", "hotspot_image_numbered_short", "show_on_wall_button_short", "pull_quote_serif_short",
                 "story_magazine_sheet_divider", "audio_guide_player_short", "video_inline_poster", "video_chapters_poster", "model_3d_turntable_default",
             };
-            try
+            string theme = look.Split(' ')[0], mode = look.Split(' ')[1];
+            ThemeController.SetTheme(theme);
+            ThemeController.SetMode(mode);
+            foreach (string block in blocks)
             {
-                foreach (var (theme, mode) in new[] { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") })
-                {
-                    ThemeController.SetTheme(theme);
-                    ThemeController.SetMode(mode);
-                    foreach (string block in blocks)
-                    {
-                        yield return ShowBlock(block, _ => { });
-                        yield return CardTestInput.Settle(0.3f);
-                        yield return Render("k8_" + block + "_" + theme + "_" + mode);
-                    }
-                }
-            }
-            finally
-            {
-                ThemeController.SetTheme("");
-                ThemeController.SetMode("");
+                yield return ShowBlock(block, _ => { });
+                yield return CardTestInput.Settle(0.3f);
+                yield return Render("k8_" + block + "_" + theme + "_" + mode);
             }
         }
+
+        private static readonly string[] K8Looks = { "premium light", "premium dark", "playful light", "playful dark" };
 
         [UnityTest]
         public IEnumerator ZoomImage_CtrlWheelZoomsAboutThePointer_ADragPans_AndAtOneAPlainWheelScrollsTheStack()

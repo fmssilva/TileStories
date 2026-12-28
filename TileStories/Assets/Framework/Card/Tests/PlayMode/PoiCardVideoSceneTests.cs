@@ -196,7 +196,7 @@ namespace TileStories.Tests
             var teaser = Teaser;
             Assert.AreEqual(BuiltInBlocks.VideoChapters, teaser.Variant);
             Assert.AreEqual(DisplayStyle.None, teaser.Panel.Root.resolvedStyle.display, "the takeover display: no player on the card");
-            Assert.AreEqual("0:54", teaser.TeaserLength.text);
+            Assert.AreEqual("0:54", teaser.TeaserLength.Words);
             Assert.AreEqual("castle_photo_1", teaser.TeaserPoster.Texture.name);
             yield return CardTestInput.IntoReach(Sheet, teaser.TeaserButton);
             float offset = Sheet.Stack.Scroll.scrollOffset.y;
@@ -210,12 +210,12 @@ namespace TileStories.Tests
             Assert.AreEqual(CardVideoState.Playing, _video.State, "and started it");
             var full = teaser.FullScreenPanel;
             CollectionAssert.AreEqual(new[] { "0:00  The square", "0:20  The view", "0:28  In the castle" },
-                full.ChapterButtons.Select(b => b.text).ToList(), "the three chapters, EN (one per joined clip)");
+                full.ChapterButtons.Select(b => b.Words).ToList(), "the three chapters, EN (one per joined clip)");
             yield return Tap(full.ChapterButtons[2]);
             Advance(1f);
             yield return null;
             Assert.AreEqual(29f, _video.Position, 0.01f, "a real tap on In the castle jumped to 0:28 (+ the 1 s advanced)");
-            Assert.IsTrue(full.ChapterButtons[2].ClassListContains("card-video__chapter--current"), "and lights it");
+            Assert.IsTrue(full.ChapterButtons[2].On, "and lights it");
             Assert.IsTrue(full.ShowsFrames);
             yield return Capture("Lamp_Video_Takeover_Chapters");
 
@@ -244,7 +244,7 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle(0.2f);
             Assert.AreEqual("A praça e o castelo, capítulo a capítulo", Sheet.Takeover.TitleText);
             CollectionAssert.AreEqual(new[] { "0:00  A praça", "0:20  A vista", "0:28  No castelo" },
-                Teaser.FullScreenPanel.ChapterButtons.Select(b => b.text).ToList());
+                Teaser.FullScreenPanel.ChapterButtons.Select(b => b.Words).ToList());
             Assert.AreEqual("Pausar", Teaser.FullScreenPanel.PlayButton.tooltip);
             Advance(1f);
             yield return null;

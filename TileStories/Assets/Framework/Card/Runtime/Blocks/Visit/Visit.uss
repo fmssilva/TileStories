@@ -25,24 +25,8 @@
     flex-shrink: 1;
 }
 
-.card-today__side-label {
-    font-size: var(--ts-size-caption);
-    color: var(--ts-accent-text);
-    -unity-font-style: bold;
-    margin: 0 0 var(--ts-space-1) 0;
-    padding: 0;
-}
-
 .card-today__thumb {
     height: var(--ts-today-thumb);
-}
-
-.card-today__then-title {
-    font-size: var(--ts-size-body);
-    color: var(--ts-ink);
-    white-space: normal;
-    margin: var(--ts-space-1) 0 0 0;
-    padding: 0;
 }
 
 /* from the wall to today: the App tab's Secondary chevron (TsChevron, AT-86), placed only */
@@ -53,20 +37,8 @@
     align-self: center;
 }
 
-.card-today__coordinates {
-    margin: var(--ts-space-2) 0 0 0;
-    padding: 0;
-    font-size: var(--ts-size-caption);
-    color: var(--ts-ink-2);
-}
-
 .card-today__directions {
     margin: var(--ts-space-3) 0 0 0;
-    border-width: 0;
-    background-color: var(--ts-accent);
-    color: var(--ts-on-accent);
-    font-size: var(--ts-size-body);
-    -unity-font-style: bold;
 }
 
 /* ---- related: carousel, next_along_wall. A strip of small cards, or one "next" button along the wall ---- */

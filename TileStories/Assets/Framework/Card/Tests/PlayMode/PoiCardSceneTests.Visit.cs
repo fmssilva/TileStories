@@ -98,7 +98,7 @@ namespace TileStories.Tests
             SelectionEventBus.Clear();
             yield return OpenFull("lamp");
             bridge = Sheet.Stack.BoundViews.OfType<TodayMapBlockView>().Last();
-            Assert.AreEqual("Como chegar", bridge.Directions.text);
+            Assert.AreEqual("Como chegar", bridge.Directions.Words);
             Assert.AreEqual("Na parede", bridge.ThenLabel.text);
             Assert.AreEqual("Hoje", bridge.NowLabel.text);
             Assert.AreEqual("Do painel a hoje", Sheet.Stack.HeadingOf(bridge).Words, "the wall's Portuguese heading");

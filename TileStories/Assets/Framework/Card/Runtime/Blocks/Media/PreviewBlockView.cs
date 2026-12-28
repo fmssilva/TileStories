@@ -18,7 +18,7 @@ namespace TileStories.Card
         public Label Loading { get; }
         public Label Hint { get; }
         public Label TeaserName { get; }
-        public Button TeaserOpenButton { get; }
+        public TsIconButton TeaserOpenButton { get; }
 
         public bool ShowsSubject { get; private set; }
         public RenderTexture Texture => _slot?.Texture;
@@ -64,10 +64,7 @@ namespace TileStories.Card
 
             TeaserName = new Label { name = "card-preview-teaser-name", pickingMode = PickingMode.Ignore };
             TeaserName.AddToClassList("card-preview__teaser-name");
-            TeaserOpenButton = new TsPressable("card-video__overlay", OpenFullScreen) { name = "card-preview-teaser-open" };
-            var glyph = CardIconKeys.Glyph(TsIcons.FullScreen);
-            glyph.AddToClassList("card-video__overlay-glyph");
-            TeaserOpenButton.Add(glyph);
+            TeaserOpenButton = new TsIconButton(TsIcons.FullScreen, "main", "l", OpenFullScreen) { name = "card-preview-teaser-open" };
             Frame.Add(TeaserName);
             Frame.Add(TeaserOpenButton);
 

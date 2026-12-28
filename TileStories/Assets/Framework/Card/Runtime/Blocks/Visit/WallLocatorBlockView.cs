@@ -166,11 +166,11 @@ namespace TileStories.Card
             if (!string.IsNullOrEmpty(poiId)) _host?.SelectPoi(poiId);
         }
 
-        private static TsStatusDot SelfMark() => new("event") { On = true, Marked = true, pickingMode = PickingMode.Ignore };
+        private static TsStatusDot SelfMark() => new("point") { On = true, pickingMode = PickingMode.Ignore };
 
         private static TsStatusDot YouMark() => new("status") { Status = "off", pickingMode = PickingMode.Ignore };
 
-        private static TsStatusDot NewDot() => new("event") { pickingMode = PickingMode.Ignore };
+        private static TsStatusDot NewDot() => new("point") { pickingMode = PickingMode.Ignore };
 
         private static (TsChip, Label) NeighbourButton(string chevron, bool atEnd, System.Action clicked)
         {

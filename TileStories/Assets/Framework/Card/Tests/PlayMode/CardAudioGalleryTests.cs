@@ -86,7 +86,7 @@ namespace TileStories.Tests
             yield return Show("audio_guide_player_short", v => view = v);
             Assert.AreEqual("play", view.PlayGlyph.Key, "idle: the play shape");
             Assert.AreEqual("0:00 / 0:12", Words(view), "the clip's real length is known before it plays");
-            Assert.AreEqual(0f, view.Scrubber.Fraction);
+            Assert.AreEqual(0f, view.Scrubber.Played);
             Assert.AreEqual("1x", view.SpeedChip.Words);
             Assert.AreEqual(CardGalleryDefinitions.AudioTitle, view.Title.text);
             Assert.AreEqual("Play", view.PlayButton.tooltip, "the button's name comes from the card's texts");
@@ -103,9 +103,9 @@ namespace TileStories.Tests
 
             _harness.AdvanceAudio(3f);
             Assert.AreEqual("0:03 / 0:12", Words(view), "the time follows the clip");
-            Assert.AreEqual(0.25f, view.Scrubber.Fraction, 0.01f, "and so does the bar");
+            Assert.AreEqual(0.25f, view.Scrubber.Played, 0.01f, "and so does the bar");
             yield return null;
-            Assert.AreEqual(0.25f, view.Scrubber.Fill.resolvedStyle.width / view.Scrubber.Track.resolvedStyle.width, 0.02f, "drawn as a quarter of the track");
+            Assert.AreEqual(0.25f, view.Scrubber.Segments[0][0].resolvedStyle.width / view.Scrubber.Segments[0].resolvedStyle.width, 0.02f, "drawn as a quarter of the track");
 
             yield return Tap(view.PlayButton);
             Assert.AreEqual(CardAudioState.Paused, Audio.State);
@@ -127,25 +127,25 @@ namespace TileStories.Tests
         {
             AudioGuideBlockView view = null;
             yield return Show("audio_guide_player_short", v => view = v);
-            Rect bar = view.Scrubber.Root.worldBound;
-            Assert.GreaterOrEqual(bar.height, 48f - 0.5f, "the bar's hit area is finger-tall");
+            Rect bar = view.Scrubber.worldBound;
+            Assert.GreaterOrEqual(view.Scrubber.TouchBound.height, 48f - 0.5f, "the bar's hit area is finger-tall");
             var panel = view.Root.panel;
 
             yield return CardTestInput.Tap(panel, new Vector2(bar.x + bar.width * 0.5f, bar.center.y));
             Assert.AreEqual(CardAudioState.Idle, Audio.State);
-            Assert.AreEqual(0f, view.Scrubber.Fraction, "idle: the bar stays empty");
+            Assert.AreEqual(0f, view.Scrubber.Played, "idle: the bar stays empty");
 
             yield return Tap(view.PlayButton);
             yield return CardTestInput.Tap(panel, new Vector2(bar.x + bar.width * 0.25f, bar.center.y));
             Assert.AreEqual(3f, Audio.Position, 0.2f, "a press at a quarter of the bar: a quarter of the twelve seconds");
-            Assert.AreEqual(0.25f, view.Scrubber.Fraction, 0.02f);
+            Assert.AreEqual(0.25f, view.Scrubber.Played, 0.02f);
 
             yield return CardTestInput.DragFrom(panel, new Vector2(bar.x + bar.width * 0.25f, bar.center.y), new Vector2(bar.width * 0.55f, 0f), 6);
             yield return null;
             Assert.AreEqual(9.6f, Audio.Position, 0.2f, "dragged to four fifths: nine and a half seconds");
             Assert.AreEqual("0:09 / 0:12", Words(view));
-            Assert.IsFalse(view.Scrubber.IsDragging, "the finger lifted: the drag is over");
-            Assert.AreEqual(0.8f, view.Scrubber.Knob.resolvedStyle.left / view.Scrubber.Track.resolvedStyle.width, 0.02f, "the knob sits at four fifths of the track");
+            Assert.IsFalse(view.Scrubber.Seeking, "the finger lifted: the drag is over");
+            Assert.AreEqual(0.8f, view.Scrubber.Knob.resolvedStyle.left / view.Scrubber.Width, 0.02f, "the knob sits at four fifths of the track");
             Assert.AreEqual(CardAudioState.Playing, Audio.State, "scrubbing does not pause");
 
             yield return CardTestInput.DragFrom(panel, new Vector2(bar.x + bar.width * 0.9f, bar.center.y), new Vector2(bar.width * 0.5f, 0f), 6);
@@ -204,7 +204,7 @@ namespace TileStories.Tests
             _harness.AdvanceAudio(0.3f);
             Assert.AreEqual(CardGalleryDefinitions.ShortCaptionThree, view.CaptionLine.text, "at 0:08.5 the third");
 
-            Rect bar = view.Scrubber.Root.worldBound;
+            Rect bar = view.Scrubber.worldBound;
             yield return CardTestInput.Tap(view.Root.panel, new Vector2(bar.x + bar.width * 0.1f, bar.center.y));
             Assert.AreEqual(CardGalleryDefinitions.ShortCaptionOne, view.CaptionLine.text, "scrubbed back to the start: the first line again");
 
@@ -304,7 +304,7 @@ namespace TileStories.Tests
             Assert.AreEqual("Reproduzir", view.PlayButton.tooltip);
             Assert.AreEqual("Legendas", view.CaptionsButton.Words);
             Assert.AreEqual("Velocidade de reprodução", view.SpeedChip.tooltip);
-            Assert.AreEqual("Posição no áudio", view.Scrubber.Root.tooltip);
+            Assert.AreEqual("Posição no áudio", view.Scrubber.tooltip);
             yield return Tap(view.PlayButton);
             Assert.AreEqual("Pausar", view.PlayButton.tooltip);
             yield return Show("audio_guide_player_unavailable", v => view = v);

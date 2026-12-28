@@ -112,7 +112,7 @@ namespace TileStories.Tests
             Assert.AreEqual(DisplayStyle.None, panel.ChapterRow.resolvedStyle.display, "the inline look shows no chapter buttons, even with rows written");
             Assert.AreEqual(DisplayStyle.Flex, panel.FullScreenButton.resolvedStyle.display);
             Assert.AreEqual("Full screen", panel.FullScreenButton.tooltip);
-            foreach (var button in new[] { panel.PlayOverlay, panel.FullScreenButton, panel.CaptionsButton })
+            foreach (var button in new VisualElement[] { panel.PlayOverlay, panel.FullScreenButton, panel.CaptionsButton })
             {
                 var hit = button is TsPressable kit ? kit.TouchBound : button.worldBound;
                 Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(hit.width, hit.height), button.name + " is finger-sized: " + hit);
@@ -153,7 +153,7 @@ namespace TileStories.Tests
             yield return Tap(panel.PlayOverlay);
             Assert.AreEqual(CardVideoState.Playing, Video.State, "and a tap resumes");
 
-            Rect bar = panel.Scrubber.Root.worldBound;
+            Rect bar = panel.Scrubber.worldBound;
             yield return CardTestInput.Tap(panel.Root.panel, new Vector2(bar.x + bar.width * 0.75f, bar.center.y));
             Assert.AreEqual(9f, Video.Position, 0.6f, "a real press three quarters along the bar: 9 s of 12");
             Assert.AreEqual(1, Output.LoadCount, "one load from the first tap to now");
@@ -189,7 +189,7 @@ namespace TileStories.Tests
             Assert.AreEqual(DisplayStyle.None, view.Panel.PlayOverlay.resolvedStyle.display, "no play button to press");
             Assert.AreEqual(DisplayStyle.None, view.Panel.FullScreenButton.resolvedStyle.display);
             Assert.IsFalse(view.Panel.PlayButton.enabledSelf);
-            Assert.AreEqual(DisplayStyle.None, view.Panel.Scrubber.Root.resolvedStyle.display, "no bar with a knob that only looks draggable");
+            Assert.AreEqual(DisplayStyle.None, view.Panel.Scrubber.resolvedStyle.display, "no bar with a knob that only looks draggable");
             yield return Tap(view.Panel.PlayButton);
             Assert.AreEqual(CardVideoState.Idle, Video.State);
         }
@@ -212,19 +212,19 @@ namespace TileStories.Tests
             VideoBlockView view = null;
             yield return Show("video_chapters_poster", v => view = v);
             var panel = view.Panel;
-            CollectionAssert.AreEqual(new[] { "0:00  Opening", "0:04  The walls", "0:08  The view" }, panel.ChapterButtons.Select(b => b.text).ToList(),
+            CollectionAssert.AreEqual(new[] { "0:00  Opening", "0:04  The walls", "0:08  The view" }, panel.ChapterButtons.Select(b => b.Words).ToList(),
                 "written out of order, shown in time order");
             Assert.AreEqual("Chapters", panel.ChapterRow.tooltip);
             foreach (var chip in panel.ChapterButtons)
-                Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(chip.worldBound.width, chip.worldBound.height), chip.text + " is finger-sized");
+                Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(chip.TouchBound.width, chip.TouchBound.height), chip.Words + " is finger-sized");
 
             yield return Tap(panel.ChapterButtons[1]);
             Assert.AreEqual(CardVideoState.Playing, Video.State, "a chapter button of an idle video starts it...");
             Assert.AreEqual(4f, Video.Position, 0.01f, "...at its chapter");
             _harness.AdvanceVideo(0.5f);
             yield return null;
-            Assert.IsTrue(panel.ChapterButtons[1].ClassListContains("card-video__chapter--current"), "the chapter playing is lit");
-            Assert.IsFalse(panel.ChapterButtons[0].ClassListContains("card-video__chapter--current"));
+            Assert.IsTrue(panel.ChapterButtons[1].On, "the chapter playing is lit");
+            Assert.IsFalse(panel.ChapterButtons[0].On);
             Color atWalls = default, atView = default;
             yield return ColourIn(panel.Surface, c => atWalls = c);
 
@@ -232,7 +232,7 @@ namespace TileStories.Tests
             _harness.AdvanceVideo(0.5f);
             yield return null;
             Assert.AreEqual(8.5f, Video.Position, 0.01f, "the last chapter");
-            Assert.IsTrue(panel.ChapterButtons[2].ClassListContains("card-video__chapter--current"));
+            Assert.IsTrue(panel.ChapterButtons[2].On);
             yield return ColourIn(panel.Surface, c => atView = c);
             Assert.IsFalse(Near(atWalls, atView), "the picture moved to another second of the video: " + atWalls + " then " + atView);
             yield return CardGalleryChecks.Render("Card_video_chapters_playing");
@@ -247,8 +247,8 @@ namespace TileStories.Tests
             Assert.AreEqual(8, panel.ChapterButtons.Count, "ten rows written: 'later' is no time and 2:00 is past the 95 s clip");
             Rect card = _harness.Sheet.Root.worldBound;
             foreach (var chip in panel.ChapterButtons)
-                Assert.LessOrEqual(chip.worldBound.xMax, card.xMax + 0.5f, chip.text + " stays inside the card");
-            var first = panel.ChapterButtons[0];
+                Assert.LessOrEqual(chip.worldBound.xMax, card.xMax + 0.5f, chip.Words + " stays inside the card");
+            var first = panel.ChapterButtons[0].Q<TsText>(className: TsChip.Block + "__words");
             float line = first.MeasureTextSize("0:00", 0, VisualElement.MeasureMode.Undefined, 0, VisualElement.MeasureMode.Undefined).y;
             float words = first.MeasureTextSize(first.text, first.contentRect.width, VisualElement.MeasureMode.Exactly, 0, VisualElement.MeasureMode.Undefined).y;
             Assert.Greater(line, 0f, "precondition: one line of the chip has a height");
@@ -321,7 +321,7 @@ namespace TileStories.Tests
             Assert.AreEqual(DisplayStyle.None, view.Panel.Root.resolvedStyle.display, "no player on the card");
             Assert.AreEqual(DisplayStyle.Flex, view.Teaser.resolvedStyle.display, "a teaser instead");
             Assert.IsNotNull(view.TeaserPoster.Texture, "its poster");
-            Assert.AreEqual("0:12", view.TeaserLength.text, "and the clip's length");
+            Assert.AreEqual("0:12", view.TeaserLength.Words, "and the clip's length");
             Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(view.TeaserButton.worldBound.width, view.TeaserButton.worldBound.height));
             yield return CardGalleryChecks.Render("Card_video_takeover_teaser");
 

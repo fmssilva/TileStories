@@ -40,7 +40,6 @@ TileStories/Assets/Framework/Card/Runtime/Blocks/Community	the Community family:
 TileStories/Assets/Framework/Card/Runtime/Blocks/Community/BuiltInBlocks.Community.cs	feedback (thumbs / stars; one Question field, empty = the card's own for the look)
 TileStories/Assets/Framework/Card/Runtime/Blocks/Community/Community.uss	the community family's looks (the vote buttons, the painted thumb / star glyphs' size and colour, the thank-you)
 TileStories/Assets/Framework/Card/Runtime/Blocks/Guides	the Guides family: kinds, views and their .uss
-TileStories/Assets/Framework/Card/Runtime/Blocks/Guides/AudioScrubber.cs	the player look's seek bar: a pointer-captured drag seeks (Position, never scrolls the stack), the fill tracks AudioTimeRule's fraction
 TileStories/Assets/Framework/Card/Runtime/Blocks/Guides/BuiltInBlocks.Guides.cs	audio_guide
 TileStories/Assets/Framework/Card/Runtime/Blocks/Guides/Guides.uss	the guides family's looks (the round play/pause button, scrubber, speed chip, captions line, the hero_chip's thin progress line)
 TileStories/Assets/Framework/Card/Runtime/Blocks/Media	the Media family: kinds, views and their .uss

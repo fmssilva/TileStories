@@ -116,7 +116,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsSegmented | .ts-seg | `Ui/Components/Controls/TsSegmented.cs` | The Segmented control: two to five exclusive segments, the chosen one marked. | Selected; Size; Selections: thumb, fill, auto; Sizes: regular, compact | Levels, MediaControls, Pages, TapLooks, Templates |
 | TsSlider | .ts-slider | `Ui/Components/Controls/TsSlider.cs` | The Slider: Unity's Slider on the theme's tokens, with marks. | Words; Value; ValueHidden | Pages, V12Page |
 | TsStars | .ts-stars | `Ui/Components/Helpers/TsStars.cs` | The Stars (Level 3): 0-3 stars, the middle one larger. | Count | Celebrations |
-| TsStatusDot | .ts-status-dot | `Ui/Components/Buttons/TsStatusDot.cs` | The kit's one round mark: a status dot on a corner. | Cta; Kind; Icon; Tone; Size; On; Moment; Marked; Corner; Status; Kinds: status, wall, family, notice, stop, event, record, disc, sample; Statuses: ok, look, limited, gone, error, off, chosen; Sizes: m, s; Families: ... | Levels, Marks, Pages, V12Page |
+| TsStatusDot | .ts-status-dot | `Ui/Components/Buttons/TsStatusDot.cs` | The kit's one round mark: a status dot on a corner. | Cta; Kind; Icon; Tone; Size; On; Moment; Marked; Corner; Status; Kinds: status, wall, family, notice, stop, event, record, disc, sample, point; Statuses: ok, look, limited, gone, error, off, chosen; Sizes: m, s; ... | Levels, Marks, Pages, V12Page |
 | TsSwitch | .ts-switch | `Ui/Components/Controls/TsSwitch.cs` | The Switch: Unity's Toggle drawn as a track and a knob. | - | Pages, Templates, V12Page |
 | TsTap* | - | `Ui/Components/Buttons/TsTap.cs` | The kit's one tap answer: press look, cue, then the action. | - | TapLooks |
 

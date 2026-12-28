@@ -89,15 +89,15 @@ namespace TileStories.DevTools
             hug.Add(new TsButton("Show me where it is", "tonal", "m") { Icon = TsIcons.OnTheWall, Hug = true });
             hug.Add(new TsText("Point the camera at the wall first, then place it.", "caption") { Quiet = true, Below = true });
             var axis = new TsAxis { name = "marks-axis" };
-            axis.Place(new TsStatusDot("stop"), 0.1f);
-            axis.Place(new TsStatusDot("stop"), 0.8f);
+            axis.Place(new TsStatusDot("point") { name = "marks-axis-point" }, 0.1f);
+            axis.Place(new TsStatusDot("point"), 0.8f);
             axis.Place(new TsStatusDot("status") { Status = "off" }, 0.6f);
-            axis.Place(new TsStatusDot("stop") { On = true }, 0.4f);
+            axis.Place(new TsStatusDot("point") { On = true, name = "marks-axis-here" }, 0.4f);
             var row = new TsListRow("The siege") { name = "marks-row-mark", Trailing = new TsText("3 min", "caption") { Quiet = true } };
             var read = new TsStatusDot("stop") { On = true };
             read.Add(new TsIcon(TsIcons.Check));
             row.Mark = read;
-            return Section("Place parts (U-CL-CARD-3 B3a): a hugging button with a note below, an axis of stops, a row with a leading mark",
+            return Section("Place parts (U-CL-CARD-3 B3a): a hugging button with a note below, an axis of points, a row with a leading mark",
                 Cell("Button, hug + text below", hug), Cell("Axis", axis), Cell("Row with mark (a stop holding a tick)", row));
         }
 
@@ -220,7 +220,9 @@ namespace TileStories.DevTools
             }, true);
             bar.ShowKnob(147f);
             bar.ShowTouched("2 The tower", 159f);
-            return El("cg-marks-bar", bar);
+            var played = new TsProgress("time", 0f) { name = "marks-timebar-played" };
+            played.ShowPlayed(0.4f);
+            return El("cg-marks-bar", bar, new TsText("Played: one line, a knob, press or drag to seek", "caption"), played);
         }
 
         private static VisualElement DemoLabel(Texture2D backdrop)

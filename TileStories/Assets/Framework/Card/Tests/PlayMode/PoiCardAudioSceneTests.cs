@@ -172,8 +172,8 @@ namespace TileStories.Tests
             Assert.AreEqual(CaptionOf2, player.CaptionLine.text, "at 0:12 the second caption (7.17 s to 14.12 s), the cue of that moment");
             yield return Capture("Lamp_Audio_Player_Captions");
 
-            yield return CardTestInput.IntoReach(Sheet, player.Scrubber.Root);
-            Rect bar = player.Scrubber.Root.worldBound;
+            yield return CardTestInput.IntoReach(Sheet, player.Scrubber);
+            Rect bar = player.Scrubber.worldBound;
             yield return CardTestInput.Tap(player.Root.panel, new Vector2(bar.x + bar.width * 0.5f, bar.center.y));
             Assert.AreEqual(82.26f, _audio.Position, 1.5f, "a real press in the middle of the bar: half of the 164.52 s");
             Assert.AreEqual("It served as a barracks, and even as a prison.", player.CaptionLine.text, "the caption line moved with the audio (cue 81.19 s to 85.69 s)");

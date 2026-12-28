@@ -1,4 +1,5 @@
 ﻿// Progress as a bar, segments or a media time bar.
+// ShowPlayed: the time bar as one played line with a knob; a press or drag on it reports Sought (0..1).
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -104,6 +105,34 @@ namespace TileStories.Services
 
         public event Action<float> Touched;
         public event Action<float> Resized;
+        public event Action<float> Sought;
+
+        private PressDrag _seek;
+        private float _played = float.NaN;
+
+        public float Played => float.IsNaN(_played) ? 0f : _played;
+        public bool Seeking => _seek != null && _seek.IsDragging;
+        public Rect TouchBound => _band is TouchBand b ? b.TouchBound : worldBound;
+
+        private sealed class TouchBand : VisualElement
+        {
+            private float Slop => float.IsNaN(layout.height) ? 0f : Mathf.Max(0f, (Mathf.Max(UIAccessibility.MinTapTarget, KitTheme.Number("--ts-touch-target")) - layout.height) / 2f);
+            public Rect TouchBound => new(worldBound.x, worldBound.y - Slop, worldBound.width, worldBound.height + 2f * Slop);
+            public override bool ContainsPoint(Vector2 p) => p.x >= 0f && p.x <= layout.width && p.y >= -Slop && p.y <= layout.height + Slop;
+        }
+
+        public void ShowPlayed(float fraction)
+        {
+            _played = Mathf.Clamp01(float.IsNaN(fraction) ? 0f : fraction);
+            Show(new[] { new Span(0f, Width, true, _played, "") }, false);
+            ShowKnob(Width > 0f ? _played * Width : -1f);
+        }
+
+        private void Seek(float x)
+        {
+            Touched?.Invoke(x);
+            if (Width > 0f) Sought?.Invoke(Mathf.Clamp01(x / Width));
+        }
 
         public VisualElement Band => _band;
         public IReadOnlyList<VisualElement> Segments => _spans;
@@ -207,7 +236,7 @@ namespace TileStories.Services
 
         private void BuildTime()
         {
-            _band = new VisualElement { name = "band" };
+            _band = new TouchBand { name = "band" };
             _band.AddToClassList(Block + "__band");
             _timeTrack = new VisualElement { name = "track", pickingMode = PickingMode.Ignore };
             _timeTrack.AddToClassList(Block + "__time-track");
@@ -225,10 +254,14 @@ namespace TileStories.Services
             _band.Add(_touched);
             ShowTouched("", 0f);
             pickingMode = PickingMode.Position;
-            var seek = Gesture.Press(_band, leftOnly: false);
-            seek.Started += at => Touched?.Invoke(_band.WorldToLocal(at).x);
-            seek.Moved += (_, at) => Touched?.Invoke(_band.WorldToLocal(at).x);
-            _band.RegisterCallback<GeometryChangedEvent>(_ => Resized?.Invoke(Width));
+            _seek = Gesture.Press(_band, leftOnly: false);
+            _seek.Started += at => Seek(_band.WorldToLocal(at).x);
+            _seek.Moved += (_, at) => Seek(_band.WorldToLocal(at).x);
+            _band.RegisterCallback<GeometryChangedEvent>(_ =>
+            {
+                if (!float.IsNaN(_played)) ShowPlayed(_played);
+                Resized?.Invoke(Width);
+            });
         }
 
         private void AddSpan()

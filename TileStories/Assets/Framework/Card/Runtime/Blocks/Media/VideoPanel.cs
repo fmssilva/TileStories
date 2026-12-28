@@ -16,17 +16,17 @@ namespace TileStories.Card
         public VisualElement Surface { get; }
         public CardImage Poster { get; }
         public VisualElement Frames { get; }
-        public Button PlayOverlay { get; }
-        public Button PlayButton { get; }
-        public TsIcon PlayGlyph { get; }
-        public Label TimeText { get; }
-        public Label Note { get; }
+        public TsIconButton PlayOverlay { get; }
+        public TsIconButton PlayButton { get; }
+        public TsIcon PlayGlyph => PlayButton.Q<TsIcon>();
+        public TsText TimeText { get; }
+        public TsText Note { get; }
         public TsChip CaptionsButton { get; }
-        public Button FullScreenButton { get; }
-        public AudioScrubber Scrubber { get; }
-        public Label CaptionLine { get; }
-        public VisualElement ChapterRow { get; }
-        public IReadOnlyList<Button> ChapterButtons => _chapterButtons;
+        public TsIconButton FullScreenButton { get; }
+        public TsProgress Scrubber { get; }
+        public TsText CaptionLine { get; }
+        public TsChipRow ChapterRow { get; }
+        public IReadOnlyList<TsChip> ChapterButtons => _chapterButtons;
 
         public VideoTrack Track { get; private set; }
         public bool ClipAvailable { get; private set; }
@@ -37,7 +37,7 @@ namespace TileStories.Card
 
         public event Action FullScreenRequested;
 
-        private readonly List<Button> _chapterButtons = new();
+        private readonly List<TsChip> _chapterButtons = new();
         private ICardVideo _video;
         private CardStrings _strings;
         private float _clipLength;
@@ -54,66 +54,41 @@ namespace TileStories.Card
             Poster = new CardImage("card-video__poster");
             Frames = new VisualElement { name = "card-video-frames", pickingMode = PickingMode.Ignore };
             Frames.AddToClassList("card-video__frames");
-            PlayOverlay = new Button { name = "card-video-play-overlay" };
-            PlayOverlay.AddToClassList("card-video__overlay");
-            var overlayGlyph = CardIconKeys.Glyph("play");
-            overlayGlyph.Filled = true;
-            overlayGlyph.AddToClassList("card-video__overlay-glyph");
-            PlayOverlay.Add(overlayGlyph);
-            PlayOverlay.clicked += Toggle;
+            PlayOverlay = TsTransport.Key(TsIcons.Play, Toggle, name: "card-video-play-overlay");
             Surface.Add(Poster.Root);
             Surface.Add(Frames);
             Surface.Add(PlayOverlay);
 
             var controls = new VisualElement { pickingMode = PickingMode.Ignore };
             controls.AddToClassList("card-video__controls");
-            PlayButton = new Button { name = "card-video-play" };
-            PlayButton.AddToClassList("card-audio__play");
-            PlayButton.AddToClassList("card-tap");
-            PlayGlyph = CardIconKeys.Glyph("play");
-            PlayGlyph.Filled = true;
-            PlayGlyph.AddToClassList("card-audio__glyph");
-            PlayButton.Add(PlayGlyph);
-            PlayButton.clicked += Toggle;
+            PlayButton = TsTransport.Key(TsIcons.Play, Toggle, name: "card-video-play");
             var words = new VisualElement { pickingMode = PickingMode.Ignore };
             words.AddToClassList("card-video__words");
-            TimeText = new Label { pickingMode = PickingMode.Ignore };
-            TimeText.AddToClassList("card-audio__time");
-            Note = new Label { pickingMode = PickingMode.Ignore };
-            Note.AddToClassList("card-audio__note");
+            TimeText = new TsText("", "caption") { Quiet = true, pickingMode = PickingMode.Ignore };
+            Note = new TsText("", "caption") { pickingMode = PickingMode.Ignore };
             words.Add(TimeText);
             words.Add(Note);
             CaptionsButton = new TsChip("") { name = "card-video-captions" };
-            CaptionsButton.AddToClassList("card-audio__chip");
-            CaptionsButton.AddToClassList("card-tap");
             CaptionsButton.clicked += () => SetCaptionsShown(!CaptionsShown);
-            FullScreenButton = new Button { name = "card-video-full-screen" };
-            FullScreenButton.AddToClassList("card-video__full-screen");
-            FullScreenButton.AddToClassList("card-tap");
-            var fullGlyph = CardIconKeys.Glyph(TsIcons.FullScreen);
-            fullGlyph.AddToClassList("card-video__full-screen-glyph");
-            FullScreenButton.Add(fullGlyph);
-            FullScreenButton.clicked += () => FullScreenRequested?.Invoke();
+            FullScreenButton = new TsIconButton(TsIcons.FullScreen, "glass", "m", () => FullScreenRequested?.Invoke()) { name = "card-video-full-screen" };
             controls.Add(PlayButton);
             controls.Add(words);
             controls.Add(CaptionsButton);
             controls.Add(FullScreenButton);
 
-            Scrubber = new AudioScrubber();
-            Scrubber.Scrubbed += fraction =>
+            Scrubber = new TsProgress("time", 0f) { name = "card-video-scrubber" };
+            Scrubber.Sought += fraction =>
             {
-                if (IsMine()) _video.Seek(AudioTimeRule.TimeAt(fraction, _video.Length));
+                if (ClipAvailable && IsMine()) _video.Seek(AudioTimeRule.TimeAt(fraction, _video.Length));
             };
 
-            CaptionLine = new Label { name = "card-video-caption-line", pickingMode = PickingMode.Ignore };
-            CaptionLine.AddToClassList("card-audio__caption-line");
+            CaptionLine = new TsText("", "body") { name = "card-video-caption-line", pickingMode = PickingMode.Ignore };
 
-            ChapterRow = new VisualElement { name = "card-video-chapters" };
-            ChapterRow.AddToClassList("card-video__chapters");
+            ChapterRow = new TsChipRow(true) { name = "card-video-chapters" };
 
             Root.Add(Surface);
             Root.Add(controls);
-            Root.Add(Scrubber.Root);
+            Root.Add(Scrubber);
             Root.Add(CaptionLine);
             Root.Add(ChapterRow);
         }
@@ -140,8 +115,9 @@ namespace TileStories.Card
             CaptionsButton.tooltip = CaptionsButton.Words;
             FullScreenButton.style.display = offerFullScreen && ClipAvailable ? DisplayStyle.Flex : DisplayStyle.None;
             FullScreenButton.tooltip = strings?.Get(CardStrings.Keys.VideoFullScreen) ?? "";
-            Scrubber.Root.tooltip = strings?.Get(CardStrings.Keys.AudioSeek) ?? "";
-            Scrubber.SetInteractive(ClipAvailable);
+            Scrubber.tooltip = strings?.Get(CardStrings.Keys.AudioSeek) ?? "";
+            Scrubber.style.display = ClipAvailable ? DisplayStyle.Flex : DisplayStyle.None;
+            Scrubber.Band.pickingMode = Scrubber.pickingMode = ClipAvailable ? PickingMode.Position : PickingMode.Ignore;
             PlayButton.SetEnabled(ClipAvailable);
             PlayOverlay.SetEnabled(ClipAvailable);
 
@@ -151,9 +127,8 @@ namespace TileStories.Card
             foreach (var chapter in Chapters)
             {
                 float start = chapter.Start;
-                var button = new Button(() => JumpTo(start)) { text = AudioTimeRule.Format(start) + "  " + chapter.Label };
-                button.AddToClassList("card-video__chapter");
-                button.AddToClassList("card-tap");
+                var button = new TsChip(AudioTimeRule.Format(start) + "  " + chapter.Label);
+                button.clicked += () => JumpTo(start);
                 _chapterButtons.Add(button);
                 ChapterRow.Add(button);
             }
@@ -191,7 +166,7 @@ namespace TileStories.Card
             Root.EnableInClassList("card-video--frames", ShowsFrames);
             if (ShowsFrames) Frames.MarkDirtyRepaint();
 
-            PlayGlyph.Key = playing ? "pause" : "play";
+            PlayButton.Icon = playing ? TsIcons.Pause : TsIcons.Play;
             PlayButton.tooltip = _strings?.Get(playing ? CardStrings.Keys.AudioPause : CardStrings.Keys.AudioPlay) ?? "";
             PlayOverlay.tooltip = _strings?.Get(CardStrings.Keys.AudioPlay) ?? "";
             PlayOverlay.style.display = playing || !ClipAvailable ? DisplayStyle.None : DisplayStyle.Flex;
@@ -200,7 +175,7 @@ namespace TileStories.Card
             Root.EnableInClassList("card-video--unavailable", !ClipAvailable);
 
             TimeText.text = length > 0f ? AudioTimeRule.Format(position) + " / " + AudioTimeRule.Format(length) : AudioTimeRule.Format(position);
-            Scrubber.SetFraction(AudioTimeRule.Fraction(position, length));
+            Scrubber.ShowPlayed(AudioTimeRule.Fraction(position, length));
             Note.text = ClipAvailable ? "" : _strings?.Get(CardStrings.Keys.VideoUnavailable) ?? "";
             Note.style.display = Note.text.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
 
@@ -209,7 +184,7 @@ namespace TileStories.Card
             CaptionLine.text = CaptionsShown && mine ? VttRule.TextAt(Cues, position) : "";
 
             int lit = mine ? ChapterRule.IndexAt(Chapters, position) : -1;
-            for (int i = 0; i < _chapterButtons.Count; i++) _chapterButtons[i].EnableInClassList("card-video__chapter--current", i == lit);
+            for (int i = 0; i < _chapterButtons.Count; i++) _chapterButtons[i].On = i == lit;
         }
 
         private bool IsMine() => _video != null && Track != null && _video.IsCurrent(Track) && !_video.PlayingLoop;

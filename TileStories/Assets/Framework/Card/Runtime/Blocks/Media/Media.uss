@@ -601,19 +601,6 @@
     background-color: var(--ts-surface-2);
 }
 
-.card-zoom__caption {
-    margin-top: var(--ts-space-2);
-    font-size: var(--ts-size-caption);
-    color: var(--ts-ink-2);
-    white-space: normal;
-}
-
-.card-zoom__hint {
-    margin-top: var(--ts-space-1);
-    font-size: var(--ts-size-caption);
-    color: var(--ts-ink-2);
-}
-
 /* ---- hotspot_image: numbered, loupes. The picture whole in its frame, every spot placed ON the picture by the view
    (HotspotImageBlockView), centred on its point; a tapped spot's text opens under the picture ---- */
 
@@ -839,19 +826,6 @@
     display: none;
 }
 
-/* a clip that cannot be loaded: a quiet button and no bar with a knob that only looks draggable (the audio guide's unavailable look) */
-.card-video--unavailable .card-audio__play {
-    background-color: var(--ts-surface-2);
-}
-
-.card-video--unavailable .card-audio__glyph {
-    color: var(--ts-ink-3);
-}
-
-.card-video--unavailable .card-audio__scrubber {
-    display: none;
-}
-
 /* while the video's frames show: the poster steps back and the bars around a video of another shape are one plain colour */
 .card-video--frames .card-video__poster {
     display: none;
@@ -861,35 +835,11 @@
     background-color: var(--ts-video-letterbox);
 }
 
-.card-video__overlay {
-    width: var(--ts-video-overlay);
-    height: var(--ts-video-overlay);
-    margin: 0;
-    padding: 0;
-    align-items: center;
-    justify-content: center;
-    border-width: 0;
-    border-radius: var(--ts-video-overlay-radius);
-    background-color: var(--ts-accent);
-}
-
-.card-video__overlay-glyph {
-    width: var(--ts-video-overlay-glyph);
-    height: var(--ts-video-overlay-glyph);
-    color: var(--ts-on-accent);
-}
-
 /* the teaser's length, bottom right on the poster */
 .card-video__length {
     position: absolute;
     right: var(--ts-space-2);
     bottom: var(--ts-space-2);
-    padding: var(--ts-space-1) var(--ts-space-2);
-    border-radius: var(--ts-radius-s);
-    background-color: var(--ts-surface);
-    color: var(--ts-ink);
-    font-size: var(--ts-size-caption);
-    -unity-font-style: bold;
 }
 
 .card-video__controls {
@@ -903,57 +853,6 @@
     flex-shrink: 1;
     min-width: 0;
     margin-left: var(--ts-space-3);
-}
-
-/* the captions chip keeps the audio guide's look (Guides.uss); here it sits in the row, not under the bar */
-.card-video__controls .card-audio__chip {
-    margin: 0 var(--ts-space-2) 0 0;
-}
-
-.card-video__full-screen {
-    flex-shrink: 0;
-    width: var(--ts-touch-target);
-    height: var(--ts-touch-target);
-    margin: 0;
-    padding: 0;
-    align-items: center;
-    justify-content: center;
-    border-width: var(--ts-choice-border);
-    border-color: var(--ts-line);
-    border-radius: var(--ts-pill-radius);
-    background-color: var(--ts-surface-2);
-}
-
-.card-video__full-screen-glyph {
-    width: var(--ts-video-icon);
-    height: var(--ts-video-icon);
-    color: var(--ts-ink);
-}
-
-.card-video__chapters {
-    flex-direction: row;
-    flex-wrap: wrap;
-    margin-top: var(--ts-space-2);
-}
-
-.card-video__chapter {
-    min-height: var(--ts-touch-target);
-    max-width: var(--ts-video-chapter-max);
-    margin: 0 var(--ts-space-2) var(--ts-space-2) 0;
-    padding: var(--ts-space-1) var(--ts-space-3);
-    font-size: var(--ts-size-caption);
-    color: var(--ts-ink);
-    white-space: normal;
-    -unity-text-align: middle-left;
-    border-width: var(--ts-choice-border);
-    border-color: var(--ts-line);
-    border-radius: var(--ts-radius-m);
-    background-color: var(--ts-surface-2);
-}
-
-.card-video__chapter--current {
-    color: var(--ts-accent-text);
-    border-color: var(--ts-accent);
 }
 
 /* full screen: the surface takes the page's height, the rest stays under it */
@@ -1013,8 +912,7 @@
     color: var(--ts-ink-2);
 }
 
-/* Display Takeover's teaser (10A.3.1): the name badge opposite corner from Loading's, the open-full-screen button
-   reuses video's own centred round overlay (card-video__overlay/-glyph) so both media kinds share one look */
+/* Display Takeover's teaser (10A.3.1): the name badge opposite corner from Loading's; the open button is a kit TsIconButton */
 /* the full-screen page (10A.3.1): the frame takes ALL the height the page leaves it, same as card-video--full */
 .card-preview--full {
     flex-grow: 1;

@@ -136,6 +136,8 @@
 .ts-status-dot--stop.ts-status-dot--on > .ts-halo { display: flex; }
 .ts-status-dot--moment > .ts-ring { display: flex; color: var(--ts-wall-mark); }
 .ts-status-dot--event { width: var(--ts-dot-event); height: var(--ts-dot-event); }
+.ts-status-dot--point { background-color: var(--ts-ink-2); }
+.ts-status-dot--point.ts-status-dot--on { width: var(--ts-status-dot); height: var(--ts-status-dot); border-width: var(--ts-dot-wall-ring); border-color: var(--ts-on-accent); background-color: var(--ts-accent); }
 .ts-status-dot--event.ts-status-dot--on { width: var(--ts-timeline-now); height: var(--ts-timeline-now); }
 .ts-status-dot--event.ts-status-dot--marked { background-color: var(--ts-time-highlight); }
 .ts-status-dot--sample { width: var(--ts-el-swatch); height: var(--ts-el-swatch); border-top-left-radius: var(--ts-radius-s); border-top-right-radius: var(--ts-radius-s); border-bottom-left-radius: var(--ts-radius-s); border-bottom-right-radius: var(--ts-radius-s); border-width: var(--ts-line-width); border-color: var(--ts-line); }

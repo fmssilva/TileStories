@@ -1,4 +1,4 @@
-// No code reads Button.text off a kit tap part: its words are its TsText.
+// No code reads Button.text off a kit tap part.
 // (U-CL K6f) Button.text is always empty there. Tap parts and the members typed as one come from reflection; every .cs under
 // Framework and Apps is scanned for member.text, list(x => x.text) and new-part locals; a file with no .text read is skipped.
 using System;
@@ -107,7 +107,7 @@ namespace TileStories.Editor.Tests
         [TestCase("var words = panel.AskChips.Select(c => c.text).ToList();", 1)]
         [TestCase("Assert.AreEqual(\"Captions\", panel.CaptionsButton.Words);", 0)]
         [TestCase("Assert.AreEqual(\"0:00\", panel.TimeText.text);", 0)]
-        [TestCase("var names = panel.ChapterButtons.Select(b => b.text).ToList();", 0)]
+        [TestCase("var names = panel.ChapterButtons.Select(b => b.text).ToList();", 1)]
         [TestCase("var b = new Button(); b.text = \"x\";", 0)]
         [TestCase("// panel.CaptionsButton.text", 0)]
         public void APlantedRead_IsCounted(string line, int expected)

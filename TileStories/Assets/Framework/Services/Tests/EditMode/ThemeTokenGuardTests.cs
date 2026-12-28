@@ -218,7 +218,7 @@ namespace TileStories.Tests
             ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss"] = (1, "A1"),
             ["Assets/Framework/Card/Runtime/Elements/Components.uss"] = (7, "A8"),
             ["Assets/Framework/Card/Runtime/Elements/ElementTokens.uss"] = (44, "A8 (D-17)"),
-            ["Assets/Framework/Card/Runtime/Sheet/Screen/CardTokens.uss"] = (76, "A6"),
+            ["Assets/Framework/Card/Runtime/Sheet/Screen/CardTokens.uss"] = (67, "A6"),
             ["Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss"] = (7, "A14"),
             ["Assets/Framework/Wall/Runtime/Panel/World/WallPanel.uss"] = (2, "A12"),
         };

@@ -1,4 +1,5 @@
 // The kit's one round mark: a status dot on a corner.
+// point: a place on a line in ink; On marks this place, accent ringed.
 using System;
 using UnityEngine.UIElements;
 
@@ -10,7 +11,7 @@ namespace TileStories.Services
         public const string Block = "ts-status-dot";
         public const string BeatClass = Block + "--beat";
         public const string BeatToken = "--ts-duration-pulse";
-        public static readonly string[] Kinds = { "status", "wall", "family", "notice", "stop", "event", "record", "disc", "sample" };
+        public static readonly string[] Kinds = { "status", "wall", "family", "notice", "stop", "event", "record", "disc", "sample", "point" };
         public static readonly string[] Statuses = { "ok", "look", "limited", "gone", "error", "off", "chosen" };
         public static readonly string[] Sizes = { "m", "s" };
         public static readonly string[] Families = { "stories", "media", "play", "guides", "visit", "community" };

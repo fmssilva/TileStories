@@ -149,6 +149,27 @@ namespace TileStories.Tests
             }
         }
 
+        [UnityTest]
+        public IEnumerator ThePointDots_StandOffThePage_AndThisPlaceIsTheAccent_InEveryLook()
+        {
+            for (int look = 0; look < ComponentGalleryHarness.Looks.Length; look++)
+            {
+                yield return Show(look);
+                var point = Root.Q<TsStatusDot>("marks-axis-point");
+                var here = Root.Q<TsStatusDot>("marks-axis-here");
+                Assert.IsNotNull(point, Where(look) + ": a point on the axis");
+                Assert.IsTrue(ThemeController.TryResolverFor(point, out var theme), "precondition: the look's theme");
+                Assert.IsTrue(theme.TryColour("--ts-accent", out var accent), "precondition: --ts-accent");
+                foreach (string ground in new[] { "--ts-bg", "--ts-surface" })
+                {
+                    Assert.IsTrue(theme.TryColour(ground, out var page), "precondition: " + ground);
+                    Assert.GreaterOrEqual(UIAccessibility.ContrastRatio(point.resolvedStyle.backgroundColor, page), 3f, Where(look) + ": a point stands off " + ground);
+                }
+                Assert.Less(Vector4.Distance(accent, here.resolvedStyle.backgroundColor), 0.01f, Where(look) + ": this place is the accent");
+                Assert.Greater(here.layout.width, point.layout.width, Where(look) + ": this place is larger");
+            }
+        }
+
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_CardMarks_FourLooks_AndTheirOptions()
         {
