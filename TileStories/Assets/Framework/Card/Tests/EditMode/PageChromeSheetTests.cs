@@ -46,7 +46,7 @@ namespace TileStories.Editor.Tests
             return context;
         }
 
-        private static bool FootIsOnThePage(PoiCardSheetView sheet) => sheet.FullView.Foot.hierarchy.parent == sheet.FullView.Scroll.contentContainer;
+        private static bool FootIsOnThePage(PoiCardSheetView sheet) => sheet.FullView.Foot.Root.hierarchy.parent == sheet.FullView.Scroll.contentContainer;
 
         [Test]
         public void TheHeadsButtons_DrawNoWord_TheirTooltipsAreTheirNames()

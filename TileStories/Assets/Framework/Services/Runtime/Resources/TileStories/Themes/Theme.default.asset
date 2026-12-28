@@ -2811,6 +2811,13 @@ MonoBehaviour:
       role: 
       state: 0
       note: 'AT-255 (U-CL V12 cycle 2): the V12d head pill and item picture'
+    - name: --ts-cmp-page-link-min
+      value:
+        value: 60
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3 E1: TsPageLink, a neighbour page card''s least height (the card page foot)'
     - name: --ts-cmp-plink-picture-stacked
       value:
         value: 96

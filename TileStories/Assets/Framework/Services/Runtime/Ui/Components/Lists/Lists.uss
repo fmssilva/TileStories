@@ -76,6 +76,17 @@
 }
 .ts-open-row__words { color: var(--ts-accent-text); white-space: normal; flex-shrink: 1; margin: 0; padding: 0; }
 .ts-open-row__chevron { flex-shrink: 0; margin: 0 0 0 var(--ts-space-2); }
+.ts-page-link { flex-grow: 1; flex-basis: 0; flex-direction: row; align-items: center; min-height: var(--ts-cmp-page-link-min); margin: 0; padding: var(--ts-space-3); border-width: var(--ts-choice-border); border-color: var(--ts-line); border-top-left-radius: var(--ts-radius-m); border-top-right-radius: var(--ts-radius-m); border-bottom-left-radius: var(--ts-radius-m); border-bottom-right-radius: var(--ts-radius-m); background-color: var(--ts-clear); }
+.ts-page-link--end { flex-direction: row-reverse; }
+.ts-page-link__chevron { flex-shrink: 0; }
+.ts-page-link__column { flex-grow: 1; flex-shrink: 1; margin: 0 var(--ts-space-2); }
+.ts-page-link--end .ts-page-link__column { align-items: flex-end; }
+.ts-page-link__label, .ts-page-link__name { margin: 0; padding: 0; -unity-text-align: middle-left; }
+.ts-page-link__name { white-space: normal; }
+.ts-page-link--end .ts-page-link__label, .ts-page-link--end .ts-page-link__name { -unity-text-align: middle-right; }
+.ts-style-balloons .ts-page-link { border-width: 0; border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.ts-style-balloons.ts-mode-light .ts-page-link { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/btn2-up.png#btn2-up"); }
+.ts-style-balloons.ts-mode-dark .ts-page-link { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/btn2-up-d.png#btn2-up-d"); }
 
 .ts-open-row-plate { padding: var(--ts-space-3) var(--ts-space-4); }
 .ts-open-row-plate__preview { color: var(--ts-ink); white-space: nowrap; margin: 0; }

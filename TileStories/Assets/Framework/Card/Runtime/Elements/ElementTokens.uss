@@ -1,6 +1,6 @@
-/* The element components' own sizes (_3.3 R14.2, AT-49): their type sizes per size option, the rows' gaps, the page's and the media
-   rows' sizes, the preview's cap, the page foot's cards. Token definitions only (Components.uss imports this sheet and draws with
-   them); each defaults to a theme token or to a value on the 4 / 8 scale (D7). */
+/* The element components' own sizes (_3.3 R14.2, AT-49).
+   Type sizes per size option, the rows' gaps, the page's and media rows' sizes, the preview's cap, the page foot's gap;
+   definitions only (Components.uss draws with them), on theme tokens or the 4 / 8 scale (D7). */
 
 .ts-composed,
 .ts-el {
@@ -61,6 +61,5 @@
 
 .ts-page-foot {
     /* the foot's cards: least height and the gap between */
-    --ts-page-card-min: 60px;
     --ts-page-card-gap: 10px;
 }

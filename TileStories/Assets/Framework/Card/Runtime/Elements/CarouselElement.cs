@@ -6,7 +6,7 @@ using TileStories.Services;
 
 namespace TileStories.Card
 {
-    public sealed class CarouselElement : VisualElement, IElementComponent
+    public sealed class CarouselElement : IElementComponent
     {
         public sealed class Item
         {
@@ -18,7 +18,7 @@ namespace TileStories.Card
         public const string GlidesClass = "ts-el-carousel__row--glides";
         private const string LastClass = "ts-el-carousel__item--last";
 
-        public VisualElement Root => this;
+        public VisualElement Root { get; } = new();
         public NavStrip Strip { get; }
         public IReadOnlyList<Item> Items => _shown;
 
@@ -27,17 +27,17 @@ namespace TileStories.Card
 
         public CarouselElement()
         {
-            ElementStyle.Init(this, BuiltInElements.Carousel);
-            AddToClassList("ts-el-media");
+            ElementStyle.Init(Root, BuiltInElements.Carousel);
+            Root.AddToClassList("ts-el-media");
             Strip = new NavStrip("ts-el-carousel", "ts-el-carousel__viewport", "ts-el-carousel__row") { SnapsToItems = true };
-            Add(Strip.Viewport);
+            Root.Add(Strip.Viewport);
         }
 
         public void Bind(ElementRow row, ElementBindContext context)
         {
             Unbind();
-            ElementStyle.Apply(this, row, context);
-            Strip.Row.EnableInClassList(GlidesClass, UiMotion.Plays(this, MotionRule.ScrollTo));
+            ElementStyle.Apply(Root, row, context);
+            Strip.Row.EnableInClassList(GlidesClass, UiMotion.Plays(Root, MotionRule.ScrollTo));
             bool arch = ElementStyle.IsArch(row, context);
             foreach (var media in row.Media)
             {

@@ -719,6 +719,7 @@
     /* AT-255 (U-CL V12 cycle 2): the V12d head pill and item picture */
     --ts-media-progress-height: 4px;
     --ts-cmp-plink-picture-stacked: 96px;
+    --ts-cmp-page-link-min: 60px;
     /* AT-255 (U-CL V12 cycle 2): the V12d item command floors */
     --ts-commands-item-height: 62px;
     /* AT-255 (U-CL V12 cycle 2): the V12d item command floors */
@@ -2240,6 +2241,7 @@
     --ts-media-progress-foot: 8px;
     --ts-media-progress-height: 4px;
     --ts-cmp-plink-picture-stacked: 96px;
+    --ts-cmp-page-link-min: 60px;
     --ts-commands-item-height: 62px;
     --ts-commands-item-pad: 5px;
     --ts-commands-key: 52px;

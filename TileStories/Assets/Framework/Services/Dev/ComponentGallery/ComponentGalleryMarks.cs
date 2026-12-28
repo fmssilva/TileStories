@@ -124,14 +124,21 @@ namespace TileStories.DevTools
             pager.Put(new TsText("Chapter one: the siege.", "body"));
             pager.Put(new TsText("Chapter two: a royal palace, a longer page that sets the pager's height for both.", "body"));
             pager.Show(0);
+            var foot = new VisualElement { name = "marks-page-links", style = { flexDirection = FlexDirection.Row } };
+            var before = new TsPageLink(false) { name = "marks-page-link-previous", style = { marginRight = 8 } };
+            before.Show("Previous", "The keep");
+            var after = new TsPageLink(true) { name = "marks-page-link-next" };
+            after.Show("Next", "The royal palace, a longer name that wraps");
+            foot.Add(before);
+            foot.Add(after);
             var column = new TsGrid(1) { Spaced = true, name = "marks-grid-spaced" };
             var stamp = column.Put(new TsRingMark(RingMarkRule.Solid));
             stamp.Add(new TsIcon(TsIcons.Rating));
             column.Put(new TsButton("Add to my story", "main", "m"));
             column.Put(new TsProgress("bar", 0.5f));
-            return Section("Talk and stories parts (U-CL-CARD-3 B2): initials, centred grid, a plain thread, a choice's verdict, a pager, a spaced column with a held ring icon",
+            return Section("Talk and stories parts (U-CL-CARD-3 B2): initials, centred grid, a plain thread, a choice's verdict, a pager, page links, a spaced column with a held ring icon",
                 Cell("Initials", person), Cell("Grid, centred", sides), Cell("Thread: plain and mine", thread), Cell("Verdict: right and wrong", verdict),
-                Cell("Pager", pager), Cell("Grid, spaced (one column)", column));
+                Cell("Pager", pager), Cell("Page links: previous, next (End)", foot), Cell("Grid, spaced (one column)", column));
         }
 
         private static VisualElement Pair(string words, string value, string role)

@@ -70,7 +70,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(first.GetType(), sheet.FullView.View.GetType(), "precondition: two blocks of one kind");
             Assert.AreEqual(1, sheet.FullView.Scroll.contentContainer.Children().Count(c => c.ClassListContains(BlockFullView.BlockClass)),
                 "ONE view on the page: the previous binding left it");
-            Assert.AreEqual(1, sheet.FullView.Scroll.contentContainer.Children().Count(c => c == sheet.FullView.Foot), "and ONE Page Chrome foot at its end");
+            Assert.AreEqual(1, sheet.FullView.Scroll.contentContainer.Children().Count(c => c == sheet.FullView.Foot.Root), "and ONE Page Chrome foot at its end");
             Assert.AreNotSame(sheet.Stack.ViewOfBlock(next), sheet.FullView.View, "a second view, never the card's own");
             Assert.AreEqual(sheet.Nav.RowOf(next).Words, takeover.TitleText, "the title follows");
             Assert.IsTrue(takeover.Chips[at + 1].ClassListContains(TakeoverView.CurrentChipClass), "and the chip");

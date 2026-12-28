@@ -80,7 +80,6 @@ Assets/Framework/Card/Runtime/Elements/Components.uss: background-color: var(--t
 Assets/Framework/Card/Runtime/Elements/Components.uss: background-color: var(--ts-surface-2) (client look)
 Assets/Framework/Card/Runtime/Elements/Components.uss: border-color: var(--ts-hair) (client look)
 Assets/Framework/Card/Runtime/Elements/Components.uss: border-color: var(--ts-ink) (client look)
-Assets/Framework/Card/Runtime/Elements/Components.uss: border-color: var(--ts-line) (client look)
 Assets/Framework/Card/Runtime/Elements/Components.uss: border-color: var(--ts-surface-2) (client look)
 Assets/Framework/Card/Runtime/Elements/Components.uss: color: var(--ts-accent-text) (client look)
 Assets/Framework/Card/Runtime/Elements/Components.uss: color: var(--ts-ink) (client look)
@@ -212,20 +211,14 @@ Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: .card-zoompan (domain USS 
 Assets/Framework/Card/Runtime/Blocks/Visit/Visit.uss: .card-related (domain USS block)
 Assets/Framework/Card/Runtime/Blocks/Visit/Visit.uss: .card-today (domain USS block)
 Assets/Framework/Card/Runtime/Elements/CalloutElement.cs: class CalloutElement (domain UI class)
-Assets/Framework/Card/Runtime/Elements/CarouselElement.cs: class CarouselElement (domain UI class)
 Assets/Framework/Card/Runtime/Elements/Components.uss: .card-block-slot (domain USS block)
 Assets/Framework/Card/Runtime/Elements/Components.uss: .card-image (domain USS block)
 Assets/Framework/Card/Runtime/Elements/Components.uss: .card-text (domain USS block)
 Assets/Framework/Card/Runtime/Elements/Components.uss: .uss (domain USS block)
 Assets/Framework/Card/Runtime/Elements/LineElement.cs: class LineElement (domain UI class)
 Assets/Framework/Card/Runtime/Elements/ListElement.cs: class ListElement (domain UI class)
-Assets/Framework/Card/Runtime/Elements/PageFootView.cs: class PageFootView (domain UI class)
-Assets/Framework/Card/Runtime/Elements/PictureElement.cs: class PictureElement (domain UI class)
-Assets/Framework/Card/Runtime/Elements/PicturePairElement.cs: class PicturePairElement (domain UI class)
 Assets/Framework/Card/Runtime/Elements/ProseElement.cs: class ProseElement (domain UI class)
 Assets/Framework/Card/Runtime/Elements/PullQuoteElement.cs: class PullQuoteElement (domain UI class)
-Assets/Framework/Card/Runtime/Elements/SpacerElement.cs: class SpacerElement (domain UI class)
-Assets/Framework/Card/Runtime/Elements/VideoElement.cs: class VideoElement (domain UI class)
 Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: .card-menu (domain USS block)
 Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: .card-pager (domain USS block)
 Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: .nav-bar (domain USS block)
@@ -313,11 +306,6 @@ Assets/Framework/Wall/Runtime/Session/Screen/ArStatus.uss: .ar-pop (domain USS b
 ## 10 path by hand · the path and Back outside the router (U-KIT-PAGE, U-KIT-GUARD2); a reason a line
 
 ## 11 raw controls · raw Unity controls and own taps outside the kit (U-KIT-GUARD2 snapshot, U-KIT-AUDIT2 findings); a reason a line
-Assets/Framework/Card/Runtime/Elements/ComposedBlockView.cs: new Clickable( x1 (raw control) | why: finding 7: own tap → TsTap.Hook: U-CL-CARD-3
-Assets/Framework/Card/Runtime/Elements/PageFootView.cs: new Button( x2 (raw control) | why: finding 10: nav piece with plain buttons → TsButton: U-CL-CARD-3
-Assets/Framework/Card/Runtime/Elements/PictureElement.cs: new Clickable( x1 (raw control) | why: finding 7: own picture tap → TsTap.Hook: U-CL-CARD-3
-Assets/Framework/Card/Runtime/Elements/PicturePairElement.cs: new Clickable( x1 (raw control) | why: finding 7: own picture tap → TsTap.Hook: U-CL-CARD-3
-Assets/Framework/Card/Runtime/Elements/VideoElement.cs: new Clickable( x1 (raw control) | why: finding 7: own tap → TsTap.Hook: U-CL-CARD-3
 Assets/Framework/Card/Runtime/Navigation/Screen/CardChromeView.cs: RegisterCallback<PointerUpEvent> x1 (raw control) | why: not in U-KIT-AUDIT2: a lone PointerUp as the chrome's tap → TsTap.Hook: U-CL-CARD-3
 Assets/Framework/Card/Runtime/Navigation/Screen/CardMenuOverlay.cs: new Clickable( x1 (raw control) | why: finding 7: own tap → TsTap.Hook: U-CL-CARD-3
 Assets/Framework/Card/Runtime/Navigation/Screen/DrawerTreeNavView.cs: new ScrollView( x1 (raw control) | why: finding 5: plain ScrollView → TsScroll: U-CL-CARD-3

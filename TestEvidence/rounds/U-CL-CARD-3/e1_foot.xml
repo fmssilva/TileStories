@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Passed" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-28 19:57:10Z" end-time="2026-12-28 19:57:25Z" duration="14.4702478">
+  <test-suite type="TestSuite" id="9833" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2274" result="Passed" start-time="2026-12-28 19:57:10Z" end-time="2026-12-28 19:57:25Z" duration="14.470248" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="7201" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="2240" result="Passed" start-time="2026-12-28 19:57:10Z" end-time="2026-12-28 19:57:25Z" duration="14.443229" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="34884" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="9828" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2240" result="Passed" start-time="2026-12-28 19:57:10Z" end-time="2026-12-28 19:57:25Z" duration="14.358014" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="9829" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="2240" result="Passed" start-time="2026-12-28 19:57:11Z" end-time="2026-12-28 19:57:25Z" duration="14.331620" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="8636" name="PoiCardPageChromeSceneTests" fullname="TileStories.Tests.PoiCardPageChromeSceneTests" classname="TileStories.Tests.PoiCardPageChromeSceneTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-28 19:57:11Z" end-time="2026-12-28 19:57:25Z" duration="14.302741" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Card" />
+            </properties>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 454ms.
+]]></output>
+            <test-suite type="ParameterizedMethod" id="8647" name="AnotherBlocksPage_TheGallery_WearsTheSameChrome_AndKeepsItsOwnGutter" fullname="TileStories.Tests.PoiCardPageChromeSceneTests.AnotherBlocksPage_TheGallery_WearsTheSameChrome_AndKeepsItsOwnGutter" classname="TileStories.Tests.PoiCardPageChromeSceneTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-28 19:57:14Z" end-time="2026-12-28 19:57:18Z" duration="3.885613" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <test-case id="8646" name="AnotherBlocksPage_TheGallery_WearsTheSameChrome_AndKeepsItsOwnGutter(&quot;pt&quot;,&quot;light&quot;)" fullname="TileStories.Tests.PoiCardPageChromeSceneTests.AnotherBlocksPage_TheGallery_WearsTheSameChrome_AndKeepsItsOwnGutter(&quot;pt&quot;,&quot;light&quot;)" methodname="AnotherBlocksPage_TheGallery_WearsTheSameChrome_AndKeepsItsOwnGutter" classname="TileStories.Tests.PoiCardPageChromeSceneTests" runstate="Runnable" seed="1449112340" result="Passed" start-time="2026-12-28 19:57:14Z" end-time="2026-12-28 19:57:18Z" duration="3.869651" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="8644" name="TheFoot_RealTapsOnNextAndPrevious_TurnThePage_AndTheCardsNameTheNeighbours" fullname="TileStories.Tests.PoiCardPageChromeSceneTests.TheFoot_RealTapsOnNextAndPrevious_TurnThePage_AndTheCardsNameTheNeighbours" classname="TileStories.Tests.PoiCardPageChromeSceneTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-28 19:57:18Z" end-time="2026-12-28 19:57:23Z" duration="4.850754" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <test-case id="8643" name="TheFoot_RealTapsOnNextAndPrevious_TurnThePage_AndTheCardsNameTheNeighbours(&quot;pt&quot;,&quot;dark&quot;)" fullname="TileStories.Tests.PoiCardPageChromeSceneTests.TheFoot_RealTapsOnNextAndPrevious_TurnThePage_AndTheCardsNameTheNeighbours(&quot;pt&quot;,&quot;dark&quot;)" methodname="TheFoot_RealTapsOnNextAndPrevious_TurnThePage_AndTheCardsNameTheNeighbours" classname="TileStories.Tests.PoiCardPageChromeSceneTests" runstate="Runnable" seed="1186282598" result="Passed" start-time="2026-12-28 19:57:18Z" end-time="2026-12-28 19:57:23Z" duration="4.835520" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 42ms.
+[Waits] UntilSettled hit its cap 4 times: SearchSceneFixture's ready wait: 9 markers revealing || TileStories.Tests.PoiCardPageChromeSceneTests.AnotherBlocksPage_TheGallery_WearsTheSameChrome_AndKeepsItsOwnGutter("pt","light") (cap 0.45 s): 0.0,794.0,0.0,0.0,1.00;0.0|0.0,795.0,0.0,0.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,0.0,0.0,1.00;0.0,5665.0,0.0,0.0,1.00;0.0,7613.0,0.0,0.0,1.00;0.0,10798.0,0.0,0.0,1.00;0.0,12235.0,0.0,0.0,1.00;0.0,13478.0,0.0,0.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,0.0,0.0,1.00;1.00| || TileStories.Tests.PoiCardPageChromeSceneTests.TheFoot_RealTapsOnNextAndPrevious_TurnThePage_AndTheCardsNameTheNeighbours("pt","dark") (cap 0.45 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,215.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,618.0,390.0,4010.0,1.00;0.0,4628.0,390.0,1948.0,1.00;0.0,6576.0,390.0,3185.0,1.00;0.0,9761.0,390.0,1437.0,1.00;0.0,11198.0,390.0,1243.0,1.00;0.0,12441.0,390.0,728.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 9 markers revealing
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 1 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

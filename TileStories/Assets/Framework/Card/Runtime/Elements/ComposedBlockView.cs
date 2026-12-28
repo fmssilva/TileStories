@@ -67,7 +67,8 @@ namespace TileStories.Card
             OpenRow.AddToClassList("card-tap");
             Preview.Add(Clip);
             Preview.Add(OpenRow);
-            Preview.AddManipulator(new Clickable(evt => { if (OpensFrom(evt)) OpenPage(); }));
+            Preview.RegisterCallback<PointerDownEvent>(e => _pressAt = e.position, TrickleDown.TrickleDown);
+            TsTap.Hook(Preview, () => { if (OpensAt(_pressAt)) OpenPage(); }, look: TsTap.Looks.None);
 
             Page = new VisualElement { name = "ts-composed-page", pickingMode = PickingMode.Ignore };
             Page.AddToClassList(RootClass + "__page");
@@ -273,12 +274,13 @@ namespace TileStories.Card
             Fade.style.display = cut ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
-        private bool OpensFrom(EventBase evt)
+        private Vector2 _pressAt;
+
+        private bool OpensAt(Vector2 at)
         {
             if (_instance == null || BlockSurfaces.PreviewTap(_instance) == ElementOptions.PreviewTapOpenPage) return true;
             if (OpenRow.resolvedStyle.display == DisplayStyle.None) return false;
-            Vector2? at = evt is IPointerEvent pointer ? (Vector2)pointer.position : evt is IMouseEvent mouse ? mouse.mousePosition : (Vector2?)null;
-            return at.HasValue && OpenRow.worldBound.Contains(at.Value);
+            return OpenRow.worldBound.Contains(at);
         }
 
         private void OpenPage()

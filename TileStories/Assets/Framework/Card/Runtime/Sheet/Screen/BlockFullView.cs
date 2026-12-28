@@ -87,7 +87,7 @@ namespace TileStories.Card
             string next = page < last ? _takeover.NameOf(page + 1) : null;
             _foot.Show(strings?.Get(CardStrings.Keys.PagePrevious), previous, () => _takeover.Turn(-1),
                 strings?.Get(CardStrings.Keys.PageNext), next, () => _takeover.Turn(1));
-            Scroll.Add(_foot);
+            Scroll.Add(_foot.Root);
         }
 
         private void Release(string kind, IBlockView view)
@@ -96,7 +96,7 @@ namespace TileStories.Card
             view.Unbind();
             view.Root.RemoveFromClassList(BlockClass);
             view.Root.RemoveFromHierarchy();
-            _foot.RemoveFromHierarchy();
+            _foot.Root.RemoveFromHierarchy();
             _views.Return(kind, view);
             if (View != view) return;
             View = null;

@@ -44,6 +44,10 @@ Each slice commits on its own after I look at its sheet: message «U-CL-CARD-3 <
 - B3a: `PoiCardLiveUpdateTests.AnEditedText…` scroll-keep red on the long lamp card (17272 expected, 953 got) is the card's → slice D (sheet / scroll). Diagnosis: KeepScroll's hold reaches 17272 and releases; then a second, unkept Show rebuilds the stack content from 0. Passed 27 Dec (U-HEALTH); U-CL-CARD-WORLD (7a8dc81e7) landed after and never ran it. Fix: find the second Show (live push → rebind) and keep the scroll through it, or let one Show carry the edit; a ScrollPart pass-count change did not help (reverted).
 
 ## Baselines
+Baseline: kept TileStories/Assets/Framework/Card/Runtime/Elements/Components.uss — U-CL-CARD-3 slice E2 (the text elements' size and tone rules go with the TsText size-token option; their --ts-el-* names map onto kit type tokens)
+Baseline: kept TileStories/Assets/Framework/Card/Runtime/Elements/ComposedBlockView.cs — U-CL-CARD-3 slice D (it reads the card's preview tokens --ts-preview-max / --ts-preview-picture-min, which move to theme names with CardTokens.uss in D)
+Baseline: kept TileStories/Assets/Framework/Card/Runtime/Elements/ElementTokens.uss — U-CL-CARD-3 slice E2 (the --ts-el-* size scale maps onto kit type tokens; the preview and page-gap names move in D)
+Baseline: kept TileStories/Assets/Framework/Card/Tests/PlayMode/PoiCardStorySceneTests.cs — U-CL-CARD-3 slice D (it reads --ts-sheet-open, the sheet paper that becomes TsSurface sheet in D)
 Baseline: kept TileStories/Assets/Framework/Card/Tests/PlayMode/CardTrackGalleryTests.cs — U-CL-CARD-3 slice D (it reads the card tokens --ts-related-card / --ts-timeline-cell / --ts-track-peek; CardTokens.uss is deleted in D)
 Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Components/Media/Media.uss — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
 Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Components/Page/TsScroll.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)

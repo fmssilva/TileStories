@@ -1,3 +1,6 @@
+// The Page Chrome and the edge-to-edge block page, on the real LivingRoomScene.
+// Head: names short to very long in EN and PT, light and dark, title on one line, round targets; foot: the kit page links turn pages.
+// Body: the hero's pixels reach the phone's edges while the text keeps its gutter; the story video plays in place.
 using System.Collections;
 using System.IO;
 using System.Linq;
@@ -13,12 +16,6 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // The Page Chrome and the edge-to-edge block page (_3.3 S2c) on the REAL LivingRoomScene with real input.
-    // Phase A -- the page's head on its own (AP1b), a name short and long and very long, English and Portuguese, light and dark, at the run's
-    //   390 pt frame: ✕ left, the title bold on ONE line (an ellipsis cuts it), ‹ right; text >= 7:1 on the page; both whole round targets
-    // Phase B -- The Painting's story page: a real tap on Back returns to the card at its stop and scroll; real taps on the foot's Previous /
-    //   Next cards turn the page and the cards name the neighbours; the hero picture's left and right PIXELS are the phone's edges while the
-    //   text keeps its 16 pt gutter; another block's page (the gallery) wears the same chrome; The Painting's story video plays in place
     [Category("Card")]
     public class PoiCardPageChromeSceneTests : SearchSceneFixture
     {
@@ -55,7 +52,6 @@ namespace TileStories.Tests
             Assert.AreEqual(language, Sheet.Context.Language, "precondition: the card speaks " + language);
         }
 
-        // The story's page opened by a REAL tap on its preview, its motion settled
         private IEnumerator OpenStoryPage(System.Action<ComposedBlockView, ComposedBlockView> got)
         {
             var block = StoryBlock();
@@ -84,7 +80,6 @@ namespace TileStories.Tests
             yield return null;
         }
 
-        // ---------------- Phase A: the page's head on its own ----------------
 
         private const string ShortName = "A block";
         private const string LongName = "Two hundred and fifty years of the Ribeira Palace by the river";
@@ -93,15 +88,12 @@ namespace TileStories.Tests
         private static float Natural(Label label, string text) =>
             Mathf.Ceil(label.MeasureTextSize(text, 0f, VisualElement.MeasureMode.Undefined, 0f, VisualElement.MeasureMode.Undefined).x) + 1f;
 
-        // The head opened by the takeover itself on a page name, as a block page would
         private void OpenBar(string name)
         {
             var context = Sheet.Context;
             Sheet.Takeover.Open(_ => name, 1, 0, context.Media, (t, c, m, p) => { }, context.Strings);
         }
 
-        // AP1b (MD-95): ✕ at the left, the page's name as the title on ONE line (cut with an ellipsis), ‹ at the right; text >= 7:1 on the
-        // page; both buttons whole round targets that draw no word
         [UnityTest]
         [TestCase("en", "light", ShortName, ExpectedResult = null)]
         [TestCase("pt", "dark", LongName, ExpectedResult = null)]
@@ -134,7 +126,6 @@ namespace TileStories.Tests
             Sheet.Takeover.Close();
         }
 
-        // ---------------- Phase B: The Painting ----------------
 
         [UnityTest]
         [TestCase("en", "light", ExpectedResult = null)]
@@ -144,7 +135,6 @@ namespace TileStories.Tests
             ComposedBlockView preview = null, page = null;
             var block = StoryBlock();
             preview = (ComposedBlockView)Sheet.Stack.ViewOfBlock(block.key);
-            // - where the finger will tap it (the tap leaves the scroll there), then read the scroll Back must give back
             yield return CardTestInput.IntoReach(Sheet, preview.Preview);
             float offset = Scroll.scrollOffset.y;
             yield return OpenStoryPage((p, g) => { preview = p; page = g; });
@@ -153,7 +143,6 @@ namespace TileStories.Tests
             var bar = takeover.Bar;
             var rows = BlockSurfaces.PageRows(block, BuiltInBlocks.Story).Select(r => new ElementRow(r)).ToList();
             string title = new WordAt(language, "expert").Of(rows.First(r => r.Kind == BuiltInElements.Title).Field(BuiltInElements.TextField).text);
-            // - the story shows its own big title, so the head does not name it again (the S2c review): its path is the context
             Assert.AreEqual("", takeover.TitleText, "the story's title is not repeated: the page shows it in large type");
             Assert.AreEqual(DisplayStyle.None, bar.Title.resolvedStyle.display, "the title is not drawn");
             Assert.IsFalse(string.IsNullOrEmpty(title), "precondition: the story has a title of its own");
@@ -182,9 +171,9 @@ namespace TileStories.Tests
             PageScroll.scrollOffset = new Vector2(0f, PageScroll.verticalScroller.highValue);
             yield return CardTestInput.Settle(0.3f);
             page.Motion.Finish();
-            Assert.IsTrue(foot.worldBound.yMax <= PageScroll.contentViewport.worldBound.yMax + 1f && foot.worldBound.yMin >= PageScroll.contentViewport.worldBound.yMin
-                          && foot.worldBound.height > 40f,
-                "precondition: the foot is at the page's end, in view -- foot " + foot.worldBound + ", viewport " + PageScroll.contentViewport.worldBound +
+            Assert.IsTrue(foot.Root.worldBound.yMax <= PageScroll.contentViewport.worldBound.yMax + 1f && foot.Root.worldBound.yMin >= PageScroll.contentViewport.worldBound.yMin
+                          && foot.Root.worldBound.height > 40f,
+                "precondition: the foot is at the page's end, in view -- foot " + foot.Root.worldBound + ", viewport " + PageScroll.contentViewport.worldBound +
                 ", offset " + PageScroll.scrollOffset.y + " of " + PageScroll.verticalScroller.highValue + ", content " + PageScroll.contentContainer.layout.height +
                 ", page " + page.Root.worldBound + ", previous visible " + foot.Previous.visible + ", next visible " + foot.Next.visible);
             int at = takeover.PageIndex;
@@ -219,7 +208,6 @@ namespace TileStories.Tests
             }
         }
 
-        // The pixels the screen shows at a panel point, averaged over a short column so a picture's texture does not decide it
         private static IEnumerator ScreenColumn(VisualElement inPanel, float panelX, float panelY, System.Action<Color> got)
         {
             yield return new WaitForEndOfFrame();
@@ -257,7 +245,6 @@ namespace TileStories.Tests
             float width = PanelWidth;
             Assert.AreEqual(390f, width, 0.5f, "precondition: the run's phone frame");
 
-            // - the palace front is inset; the ruins (the third picture) are full bleed
             var bleeding = page.Shown.Select(s => s.Component).OfType<PictureElement>().Where(p => p.Root.ClassListContains("ts-el--width-full-bleed")).ToList();
             Assert.GreaterOrEqual(bleeding.Count, 1, "precondition: the story holds a full-bleed picture row");
             var hero = bleeding[0];
@@ -269,7 +256,6 @@ namespace TileStories.Tests
             Assert.AreEqual(width, frame.worldBound.xMax, 1f, "...and ends at its right edge");
             Assert.IsNotNull(hero.Frame.Image.Texture, "precondition: the picture is loaded");
 
-            // - the PIXELS: the screen's first and last columns are the picture's, not the page's ground
             float y = Mathf.Clamp(frame.worldBound.center.y, PageScroll.contentViewport.worldBound.yMin + 20f, PageScroll.contentViewport.worldBound.yMax - 20f);
             Color left = default, leftIn = default, right = default, rightIn = default;
             yield return ScreenColumn(frame, 0.5f, y, c => left = c);
@@ -283,7 +269,6 @@ namespace TileStories.Tests
             Assert.Less(Distance(right, rightIn), Distance(right, ground), "the right edge looks like the picture beside it");
             yield return Grab("story_bleed");
 
-            // - the text keeps the 16 pt gutter: the first title's words start there, the page's scroll reaches the edges
             PageScroll.scrollOffset = Vector2.zero;
             yield return CardTestInput.Settle(0.2f);
             var title = (LineElement)page.Shown.First(s => s.Content.Kind == BuiltInElements.Title).Component;
@@ -309,21 +294,18 @@ namespace TileStories.Tests
             Assert.AreEqual(Sheet.Takeover.NameOf(Sheet.Takeover.PageIndex), takeover.TitleText, "the gallery's page is named in its head");
             Assert.Less(bar.Title.worldBound.xMax, bar.Back.worldBound.xMin + 0.5f, "the same head on the gallery's page");
             Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(bar.Back.worldBound.width, bar.Back.worldBound.height));
-            // - a block that is not composed keeps the 16 pt gutter for its content
             var view = Sheet.FullView.View.Root;
             Assert.GreaterOrEqual(view.worldBound.xMin, 15f, "the gallery's content starts at the gutter, not at the phone's edge");
             Assert.AreEqual(0f, PageScroll.worldBound.xMin, 1f, "its scroll reaches the phone's edge like every block page's");
             yield return Grab("gallery_page_top_" + language + "_" + mode);
             PageScroll.scrollOffset = new Vector2(0f, PageScroll.verticalScroller.highValue);
             yield return CardTestInput.Settle(0.3f);
-            if (Sheet.FullView.Foot.hierarchy.parent != null) yield return Grab("gallery_page_foot_" + language + "_" + mode);
+            if (Sheet.FullView.Foot.Root.hierarchy.parent != null) yield return Grab("gallery_page_foot_" + language + "_" + mode);
             yield return CardTestInput.Tap(bar.Back.panel, bar.Back.worldBound.center);
             yield return CardTestInput.Settle(0.3f);
             Assert.IsFalse(takeover.IsOpen, "a real tap on Back closed it");
         }
 
-        // The Painting's story video row: a tap on its poster plays it IN PLACE (S2b review 5) -- the page stays, the card's ONE video owner
-        // plays it, no full-screen player opens
         [UnityTest]
         public IEnumerator TheStoryVideo_ARealTapOnThePoster_PlaysInPlace_NoPlayerOpens()
         {
@@ -353,8 +335,6 @@ namespace TileStories.Tests
             Assert.AreNotEqual(CardVideoState.Playing, owner.State, "leaving the page paused the clip");
         }
 
-        // The S2c review (5): a video playing in place keeps a full-screen button; a real tap on it opens the card's player over the SAME
-        // playback (still the story's clip, still playing), and Back returns to the story's page
         [UnityTest]
         public IEnumerator TheStoryVideo_PlayingInPlace_ARealTapOnFullScreen_OpensTheCardsPlayer_OnTheSamePlayback_BackReturnsToThePage()
         {
@@ -372,7 +352,6 @@ namespace TileStories.Tests
             var track = video.Track;
             var button = video.Panel.FullScreenButton;
             Assert.AreEqual(DisplayStyle.Flex, button.resolvedStyle.display, "the in-place player shows its full-screen button");
-            // - the player's controls sit under its picture: the visitor scrolls them into view first
             PageScroll.ScrollTo(button);
             yield return CardTestInput.Settle(0.2f);
             Assert.IsTrue(PageScroll.contentViewport.worldBound.Contains(button.worldBound.center), "precondition: the button is in view (" +

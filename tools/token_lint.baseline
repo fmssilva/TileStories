@@ -588,7 +588,6 @@
 --ts-outline-width
 --ts-page-bleed
 --ts-page-card-gap
---ts-page-card-min
 --ts-page-ground
 --ts-page-peek
 --ts-panelbar-fade

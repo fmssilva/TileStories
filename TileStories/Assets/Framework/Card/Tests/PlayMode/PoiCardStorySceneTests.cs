@@ -1,3 +1,6 @@
+// The Painting's story block on the real LivingRoomScene, with real input.
+// Preview: picture, eyebrow, title, first text and the Open Row; a real tap opens the page with every row drawn and every picture loaded,
+// captions in the card's language, the media rows (hero, inset, ruins, pair, carousel, video) each on their kit parts.
 using System.Collections;
 using System.IO;
 using System.Linq;
@@ -13,17 +16,6 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // Phase B of the story (_3.3 S2a, S2b) on the REAL LivingRoomScene with real input: The Painting's own story block (composed through the
-    // POI Editor's config path, EN + PT), its text rows and its six media rows (the full-bleed hero, the palace front inset with its caption,
-    // the opera ruins full bleed, the before / today pair, the carousel, the video):
-    //   - on its card, its PREVIEW: the Page's picture, eyebrow + title and first text in the card's language, no slot heading over it (its
-    //     title is its heading), capped at --ts-preview-max of the card's full height, the Open Row saying the kind's words and the minutes
-    //   - a real tap opens its PAGE in the full view: every row in order, drawn, every picture loaded, every caption in the card's language,
-    //     the breadcrumb naming the story; Previous / Next by real taps on the sibling chips; Back returns to the card at its stop and scroll
-    //   - the carousel: a real sideways finger moves its strip (an item rests on the margin) and not the page; an up / down one scrolls the page
-    //   - the video: its tap (play in place) is PoiCardPageChromeSceneTests'; the player look is CardStoryMediaGalleryTests'
-    //   - light and dark, English and Portuguese renders (TestEvidence/Card/Story/painting_*), for the eye beside the prototype
-    //   - the gated cost of the page's motion (TestEvidence/Story/MEASURING): batches and UI Toolkit's CPU with the rows moving vs still
     [Category("Card")]
     public class PoiCardStorySceneTests : SearchSceneFixture
     {
@@ -34,7 +26,6 @@ namespace TileStories.Tests
         private ScrollView PageScroll => Sheet.FullView.Scroll;
         private float OnePixel => Sheet.Layer.panel.visualTree.layout.height / Screen.height;
 
-        // The Painting's story block as the shipped config holds it
         private BlockInstanceData StoryBlock(out POIData painting)
         {
             painting = ConfigCopy().pois.Single(p => p.id == Painting);
@@ -68,8 +59,6 @@ namespace TileStories.Tests
             Assert.AreEqual(language, Sheet.Context.Language, "precondition: the card speaks " + language);
         }
 
-        // The story's view on the card, brought where a finger reaches it (the middle of ReachableStack, held still: a tap on it then
-        // scrolls no further, so the offset read after this is the one Back gives back), its entry settled
         private IEnumerator Preview(System.Action<ComposedBlockView> got)
         {
             var block = StoryBlock(out _);
@@ -80,7 +69,6 @@ namespace TileStories.Tests
             got((ComposedBlockView)view);
         }
 
-        // A real tap on the preview: the page in the full view, its rows' motion settled
         private IEnumerator OpenPage(ComposedBlockView preview, System.Action<ComposedBlockView> got)
         {
             yield return CardTestInput.TapInReach(Sheet, preview.Preview);
@@ -100,7 +88,6 @@ namespace TileStories.Tests
             Object.Destroy(shot);
         }
 
-        // A label's words without its rich-text tags (the leading, glossary marks)
         private static string Shown(string text) => System.Text.RegularExpressions.Regex.Replace(text ?? "", "<[^>]+>", "");
 
         [UnityTearDown]
@@ -110,7 +97,6 @@ namespace TileStories.Tests
             yield return null;
         }
 
-        // The preview on the real card (Portuguese, dark; the page flow below runs English, light): the hero picture, eyebrow + title, the lede
         [UnityTest]
         [TestCase("pt", "dark", ExpectedResult = null)]
         public IEnumerator ThePaintingsStoryPreview_ShowsItsPictureEyebrowTitleAndLede_CappedWithItsOpenRow(string language, string mode)
@@ -128,13 +114,10 @@ namespace TileStories.Tests
             Assert.IsNotNull(picture.Frame.Image.Texture, "...loaded from the wall's media folder");
             Assert.IsFalse(picture.OpensViewer, "on the preview the picture takes no finger: the whole block opens the page");
             Assert.AreEqual(DisplayStyle.None, picture.Words.Root.resolvedStyle.display, "a summary: the picture without its caption (the page has it)");
-            // - inset on the card (U-DC24, DC-327, mockup dc-14): the picture on the text column, as wide as the block
             float margin = preview.Rows.resolvedStyle.paddingLeft;
             Assert.Greater(margin, 0f, "precondition: the rows keep the text's margin");
             Assert.AreEqual(preview.Root.worldBound.width, picture.Frame.Root.worldBound.width, 1f, "the hero stands on the text column (inset)");
             Assert.AreEqual(preview.Root.worldBound.xMin, picture.Frame.Root.worldBound.xMin, 1f, "...from the column's left edge");
-            // - the words on the card's text column (C1: open sections, the default, once left them on the bleed's edge, 24 px out of it):
-            //   where the block itself starts and its Open Row stands; the cut fades into the open sheet's paper it lies on
             Assert.IsTrue(SectionStyleRule.IsOpen(CardHost.Of(Session).CardSettings.container), "precondition: the framework default -- the blocks open");
             var titleRow = preview.Shown[2].Component.Root;
             Assert.AreEqual(preview.Root.worldBound.xMin, titleRow.worldBound.xMin, 1f, "the title starts on the text's margin");
@@ -144,7 +127,6 @@ namespace TileStories.Tests
             string Words(ElementRow row) => new WordAt(language, "expert").Of(row.Field(BuiltInElements.TextField).text);
             Assert.AreEqual(Words(rows.First(r => r.Kind == BuiltInElements.Title)), Shown(((LineElement)preview.Shown[2].Component).Text.text), "the title in " + language);
             Assert.AreEqual(Words(rows.First(r => r.Kind == BuiltInElements.Lede)), Shown(((ProseElement)preview.Shown[3].Component).Text.Paragraphs[0].text), "the lede in " + language);
-            // - the review fix: no slot heading over the story (its own title is its heading)
             var heading = Sheet.Stack.HeadingOf(preview);
             Assert.IsTrue(heading.ClassListContains(BlockStackView.OwnTitleClass), "the slot heading is marked as the block's own title");
             Assert.AreEqual(DisplayStyle.None, heading.resolvedStyle.display, "...and not drawn (with or without words of its own)");
@@ -164,8 +146,6 @@ namespace TileStories.Tests
             yield return Grab("painting_preview_" + language + "_" + mode);
         }
 
-        // A real tap opens the page: every row in order and drawn, every picture loaded, every caption in the card's language; Previous / Next
-        // by real taps; Back returns to the card unchanged
         [UnityTest]
         [TestCase("en", "light", Category = "Core", ExpectedResult = null)]
         public IEnumerator ARealTap_OpensTheStoryPage_EveryRowDrawnInOrder_NextAndPreviousTurn_BackReturns(string language, string mode)
@@ -215,8 +195,8 @@ namespace TileStories.Tests
                     case VideoElement video:
                         Assert.IsNotNull(video.Poster.Image.Texture, "the video's poster loaded");
                         Assert.Greater(video.ClipLength, 50f, "the clip's real length was read (the 55 s castle clip)");
-                        StringAssert.StartsWith(Caption(0), video.BadgeWords.text, "its badge: the caption in " + language + "...");
-                        StringAssert.EndsWith(AudioTimeRule.Format(video.ClipLength), video.BadgeWords.text, "...then its length");
+                        StringAssert.StartsWith(Caption(0), video.Badge.Words, "its badge: the caption in " + language + "...");
+                        StringAssert.EndsWith(AudioTimeRule.Format(video.ClipLength), video.Badge.Words, "...then its length");
                         break;
                     default:
                         Assert.Fail("row " + i + " (" + rows[i].Kind + ") holds media but is drawn by " + component.GetType().Name);
@@ -224,7 +204,6 @@ namespace TileStories.Tests
                 }
             }
             string title = new WordAt(language, "expert").Of(rows.First(r => r.Kind == BuiltInElements.Title).Field(BuiltInElements.TextField).text);
-            // - the page shows the story's title in large type: the breadcrumb carries only the context (the S2c review)
             Assert.AreEqual("", takeover.TitleText, "the head does not repeat the story's title");
             yield return Grab("painting_page_top_" + language + "_" + mode);
             foreach (int at in new[] { 5, 9, 13, 15, 16 })
@@ -235,7 +214,6 @@ namespace TileStories.Tests
                 yield return Grab("painting_page_" + at + "_" + language + "_" + mode);
             }
 
-            // - Next / Previous: the story's siblings (its section's blocks), a chip each
             Assert.Greater(takeover.PageCount, 1, "precondition: the story opens among its section's blocks");
             int story = takeover.PageIndex;
             int next = story + 1 < takeover.PageCount ? story + 1 : story - 1;
@@ -258,11 +236,6 @@ namespace TileStories.Tests
             Assert.AreSame(preview, Sheet.Stack.ViewOfBlock(block.key), "the preview stayed bound");
         }
 
-        // The carousel on the real page: a real sideways finger moves the strip and rests an item on the margin, the page stays; an up / down
-        // finger that starts on it scrolls the page and leaves the strip (R10.5)
-        // _3.3 S3b on the real card: the story's Preview Tap and Block Entry, set through the live seam the POI Editor uses. Tap Nothing: a real
-        // tap on the preview's picture opens nothing, a real tap on its Open Row still opens the page. Block Entry None: the rebound preview is
-        // simply there -- no entry bound, at full opacity and rest position without being finished; the shipped default rises in
         [Category("CardSmoke")]
         [UnityTest]
         public IEnumerator ThePreviewsTapNothing_OpensOnlyFromItsOpenRow_AndBlockEntryNone_IsSimplyThere_OnTheRealCard()
@@ -280,13 +253,11 @@ namespace TileStories.Tests
             CardHost.Of(Session).ApplyCardSettings(copy);
             yield return CardTestInput.Settle(0.3f);
 
-            // - Block Entry None, read BEFORE any Finish: nothing bound to move the block, and it stands at rest
             var rebound = (ComposedBlockView)Sheet.Stack.ViewOfBlock(story.key);
             Assert.AreEqual("", rebound.Motion.EffectOf(rebound.Root), "Block Entry None: no entry bound to the preview");
             Assert.AreEqual(1f, rebound.Root.resolvedStyle.opacity, 0.001f, "it is simply there: full opacity");
             Assert.AreEqual(0f, rebound.Root.resolvedStyle.translate.y, OnePixel, "...at its rest position");
 
-            // - Tap Nothing: a real finger on the preview's picture opens nothing; on the Open Row it opens the page
             yield return Preview(v => preview = v);
             var picture = preview.Shown.First(s => s.Content.Kind == BuiltInElements.Picture).Component.Root;
             yield return CardTestInput.TapInReach(Sheet, picture);
@@ -307,7 +278,6 @@ namespace TileStories.Tests
             yield return OpenPage(preview, v => page = v);
             var carousel = page.Shown.Select(s => s.Component).OfType<CarouselElement>().Single();
             var strip = carousel.Strip;
-            // - the strip in the middle of the view, with page above and below it to scroll
             PageScroll.scrollOffset = new Vector2(0f, carousel.Root.layout.y - PageScroll.contentViewport.layout.height * 0.4f);
             yield return CardTestInput.Settle(0.2f);
             Vector2 on = strip.Viewport.worldBound.center;
@@ -334,7 +304,6 @@ namespace TileStories.Tests
             Assert.AreEqual(strip0, strip.Offset, 0.5f, "...and left the strip");
         }
 
-        // ---------------- the gated cost of the page's motion ----------------
 
         private const int Frames = 60;
 
@@ -344,7 +313,6 @@ namespace TileStories.Tests
             public override string ToString() => $"batches {Batches:0.0}, UI cpu {UiMs:0.000} ms";
         }
 
-        // The page scrolled 4 pt a frame (the parallax works every frame) while the counters run
         private IEnumerator Measure(float from, System.Action<Cost> got)
         {
             for (int i = 0; i < 10; i++) yield return null;
@@ -364,9 +332,6 @@ namespace TileStories.Tests
             got(cost);
         }
 
-        // Batches and UI Toolkit's CPU on The Painting's page while it scrolls past its full-bleed ruins (parallax) and the pair: the rows'
-        // motion running vs the same scroll with the motion let go. Editor numbers rank the two on one machine; a phone's cost is the device
-        // check. Written to TestEvidence/Story/cost.txt
         [UnityTest]
         public IEnumerator ThePagesMotion_Cost_WhileItScrolls()
         {
@@ -377,7 +342,7 @@ namespace TileStories.Tests
             yield return Preview(v => preview = v);
             yield return OpenPage(preview, v => page = v);
             var ruins = page.Shown.Select(s => s.Component).OfType<PictureElement>().ElementAt(2);
-            float from = Mathf.Max(0f, ruins.layout.y - PageScroll.contentViewport.layout.height);
+            float from = Mathf.Max(0f, ruins.Root.layout.y - PageScroll.contentViewport.layout.height);
             Assert.Greater(page.Motion.Count, 0, "precondition: the page's rows move");
 
             Cost moving = default, still = default;

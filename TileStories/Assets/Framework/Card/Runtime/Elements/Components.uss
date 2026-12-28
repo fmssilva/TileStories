@@ -443,20 +443,6 @@
     left: var(--ts-space-3);
     bottom: var(--ts-space-3);
     max-width: 80%;
-    padding: var(--ts-space-1) var(--ts-space-2);
-    border-radius: var(--ts-radius-s);
-    background-color: var(--ts-surface);
-}
-
-.ts-el-video__badge-words {
-    color: var(--ts-ink);
-    font-size: var(--ts-size-caption);
-    -unity-font-style: bold;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    margin: 0;
-    padding: 0;
 }
 
 /* (the Open Row is the kit's TsOpenRow: Lists.uss) */
@@ -537,7 +523,6 @@
 
 /* ---------------- the Page Chrome's foot (PageFootView; _3.3 R17.5, S2c); its head is the App tab's TsTopBar (Services Page.uss) ---------------- */
 
-/* The foot: two cards side by side at the end of the page */
 .ts-page-foot {
     flex-direction: row;
     flex-shrink: 0;
@@ -545,67 +530,5 @@
 }
 
 .ts-page-foot__card {
-    flex-grow: 1;
-    flex-basis: 0;
-    flex-direction: row;
-    align-items: center;
-    min-height: var(--ts-page-card-min);
-    margin: 0 var(--ts-page-card-gap) 0 0;
-    padding: var(--ts-space-3);
-    border-width: var(--ts-choice-border);
-    border-color: var(--ts-line);
-    border-radius: var(--ts-radius-m);
-    background-color: var(--ts-clear);
-    color: var(--ts-ink);
+    margin-right: var(--ts-page-card-gap);
 }
-
-.ts-page-foot__card--next {
-    margin: 0;
-    justify-content: flex-end;
-}
-
-.ts-page-foot__column {
-    flex-grow: 1;
-    flex-shrink: 1;
-    margin: 0 var(--ts-space-2);
-}
-
-.ts-page-foot__column--end {
-    align-items: flex-end;
-}
-
-.ts-page-foot__label {
-    margin: 0;
-    padding: 0;
-    font-size: var(--ts-size-caption);
-    color: var(--ts-ink-2);
-}
-
-.ts-page-foot__name {
-    margin: 0;
-    padding: 0;
-    font-size: var(--ts-size-body);
-    -unity-font-style: bold;
-    color: var(--ts-ink);
-    white-space: normal;
-}
-
-.ts-page-foot__chevron {
-    flex-shrink: 0;
-}
-
-/* the foot's words sit on the side of their card: Previous's at the left, Next's at the right */
-.ts-page-foot__label,
-.ts-page-foot__name {
-    -unity-text-align: middle-left;
-}
-
-.ts-page-foot__column--end .ts-page-foot__label,
-.ts-page-foot__column--end .ts-page-foot__name {
-    -unity-text-align: middle-right;
-}
-
-/* Playful (M2.0, the Lab's components/card.css): the page foot's cards on the second button frame (btn2-up per mode) */
-.ts-style-balloons .ts-page-foot__card { border-width: 0; border-radius: 0; background-color: var(--ts-clear); }
-.ts-style-balloons.ts-mode-light .ts-page-foot__card { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/btn2-up.png#btn2-up"); }
-.ts-style-balloons.ts-mode-dark .ts-page-foot__card { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/btn2-up-d.png#btn2-up-d"); }

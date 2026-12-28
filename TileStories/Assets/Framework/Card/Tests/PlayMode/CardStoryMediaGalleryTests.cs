@@ -246,7 +246,7 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle(0.15f);
             float offset = PageScroll.scrollOffset.y;
             Assert.IsTrue(PageScroll.contentViewport.worldBound.Contains(picture.Frame.Root.worldBound.center), "precondition: the picture is in view");
-            yield return CardTestInput.Tap(picture.panel, picture.Frame.Root.worldBound.center);
+            yield return CardTestInput.Tap(picture.Root.panel, picture.Frame.Root.worldBound.center);
             yield return CardTestInput.Settle(0.3f);
             Assert.IsTrue(takeover.IsOpen && !_harness.Sheet.FullView.IsOpen, "the viewer replaced the page in the full-screen view");
             var router = ScreenRouter.Current;
@@ -322,8 +322,8 @@ namespace TileStories.Tests
             var video = page.Shown.Select(s => s.Component).OfType<VideoElement>().Single();
             Assert.AreEqual(ElementOptions.TapPlayInPlace, video.Tap, "the row's tap");
             Assert.Greater(video.ClipLength, 0f, "precondition: the clip's length was read");
-            StringAssert.EndsWith(AudioTimeRule.Format(video.ClipLength), video.BadgeWords.text, "the badge ends with the length");
-            StringAssert.StartsWith("The square today", video.BadgeWords.text, "...after the caption");
+            StringAssert.EndsWith(AudioTimeRule.Format(video.ClipLength), video.Badge.Words, "the badge ends with the length");
+            StringAssert.StartsWith("The square today", video.Badge.Words, "...after the caption");
             yield return CardTestInput.TapInView(PageScroll, video.Teaser);
             yield return CardTestInput.Settle(0.2f);
             var owner = _harness.VideoService;
@@ -436,9 +436,9 @@ namespace TileStories.Tests
             yield return ShowStory(content, CardOptions.ModeLight, reduce, v => preview = v);
             yield return OpenPage(preview, true, v => page = v);
             var picture = page.Shown.Select(s => s.Component).OfType<PictureElement>().Single();
-            Assert.AreEqual(!reduce, picture.ClassListContains(ElementMotion.MovesPictureClass), "the moving picture overhangs its frame (not under Reduce Motion)");
+            Assert.AreEqual(!reduce, picture.Root.ClassListContains(ElementMotion.MovesPictureClass), "the moving picture overhangs its frame (not under Reduce Motion)");
             var viewport = PageScroll.contentViewport;
-            float start = Mathf.Max(0f, picture.layout.y - viewport.layout.height * 0.8f);
+            float start = Mathf.Max(0f, picture.Root.layout.y - viewport.layout.height * 0.8f);
             PageScroll.scrollOffset = new Vector2(0f, start);
             yield return null;
             var offsets = new List<float>();
@@ -457,7 +457,7 @@ namespace TileStories.Tests
                 {
                     Assert.LessOrEqual(drawn.yMin, frame.yMin + 0.5f, "frame " + f + ": never an empty edge at the top");
                     Assert.GreaterOrEqual(drawn.yMax, frame.yMax - 0.5f, "frame " + f + ": nor at the bottom");
-                    var box = picture.parent.ChangeCoordinatesTo(viewport, picture.layout);
+                    var box = picture.Root.parent.ChangeCoordinatesTo(viewport, picture.Root.layout);
                     float room = (picture.Frame.Picture.layout.height - picture.Frame.Root.layout.height) * 0.5f;
                     float expected = ElementMotionRule.ParallaxOffset(box.center.y, viewport.layout.height * 0.5f, ElementOptions.StrengthSubtle, room);
                     Assert.AreEqual(expected, offsets[f], 0.75f, "frame " + f + ": the rule's offset");
@@ -486,7 +486,7 @@ namespace TileStories.Tests
             var zoom = pictures[0];
             var pan = pictures[1];
             var viewport = PageScroll.contentViewport;
-            PageScroll.scrollOffset = new Vector2(0f, Mathf.Max(0f, zoom.layout.center.y - viewport.layout.height * 0.5f));
+            PageScroll.scrollOffset = new Vector2(0f, Mathf.Max(0f, zoom.Root.layout.center.y - viewport.layout.height * 0.5f));
             yield return null;
             page.Motion.Finish();
             var scales = new List<float>();
@@ -498,7 +498,7 @@ namespace TileStories.Tests
                 page.Motion.Tick();
                 yield return null;
                 scales.Add(zoom.Frame.Picture.resolvedStyle.scale.value.x);
-                if (!reduce) Assert.AreSame(zoom, page.Motion.Mover, "frame " + f + ": the zoom (nearest the centre) is the one mover");
+                if (!reduce) Assert.AreSame(zoom.Root, page.Motion.Mover, "frame " + f + ": the zoom (nearest the centre) is the one mover");
                 Assert.AreEqual(panX, pan.Frame.Picture.resolvedStyle.translate.x, 0.01f, "frame " + f + ": the pan holds still meanwhile");
                 yield return Capture("Motion", "zoom_" + (reduce ? "reduced" : "full") + "_" + f.ToString("00"), shot => shots.Add(Region(shot, page.Root, zoom.Frame.Root.worldBound)));
             }
@@ -512,7 +512,7 @@ namespace TileStories.Tests
             for (int f = 1; f < scales.Count; f++) Assert.Greater(scales[f], scales[f - 1], "frame " + f + ": pushing in");
             Assert.Less(scales[10] - 1f, ElementMotionRule.ZoomMax - 1f, "slow: one second is a fraction of the push-in");
 
-            PageScroll.scrollOffset = new Vector2(0f, Mathf.Max(0f, pan.layout.center.y - viewport.layout.height * 0.5f));
+            PageScroll.scrollOffset = new Vector2(0f, Mathf.Max(0f, pan.Root.layout.center.y - viewport.layout.height * 0.5f));
             yield return null;
             float held = zoom.Frame.Picture.resolvedStyle.scale.value.x;
             float pan0 = float.NaN;
@@ -521,7 +521,7 @@ namespace TileStories.Tests
                 _time = 20f + f * 0.1f;
                 page.Motion.Tick();
                 yield return null;
-                Assert.AreSame(pan, page.Motion.Mover, "the pan nearest the centre now moves");
+                Assert.AreSame(pan.Root, page.Motion.Mover, "the pan nearest the centre now moves");
                 Assert.AreEqual(held, zoom.Frame.Picture.resolvedStyle.scale.value.x, 1e-4f, "the zoom holds where it stopped");
                 if (float.IsNaN(pan0)) pan0 = pan.Frame.Picture.resolvedStyle.translate.x;
             }
