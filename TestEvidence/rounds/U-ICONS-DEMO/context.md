@@ -1,10 +1,10 @@
 # Context: U-ICONS-DEMO (generated: `python tools/ctx.py --round U-ICONS-DEMO`; never edit by hand)
-<!-- ctx-fingerprint {"card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Components/Balloon": "48a45489da67", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Components/Icons": "171441ed4fb4", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Components/Surfaces": "69be11bfa2c2", "card:ed:1.2.3": "2205afd3d8ef", "card:ed:1.2.5": "196933b50ce4", "card:kit parts": "1864dde49bfc", "pack": "9079cb96d23e", "proj_guides/domains/app-tab/_app-tab.md#15": "a88df71443c1", "proj_guides/domains/app-tab/_app-tab.md#16": "90bac305d7a0", "proj_guides/domains/app-tab/_app-tab.md#2": "f71d430f4ff1"} -->
+<!-- ctx-fingerprint {"card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Components/Balloon": "48a45489da67", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Components/Icons": "171441ed4fb4", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Components/Surfaces": "69be11bfa2c2", "card:ed:1.2.3": "2205afd3d8ef", "card:ed:1.2.5": "196933b50ce4", "card:kit parts": "66abd407da78", "pack": "4f5ab90d8814", "proj_guides/domains/app-tab/_app-tab.md#15": "a88df71443c1", "proj_guides/domains/app-tab/_app-tab.md#16": "90bac305d7a0", "proj_guides/domains/app-tab/_app-tab.md#2": "f71d430f4ff1"} -->
 
 - The floor, not the ceiling: plan from these cards, and descend with `ctx.py --level L2 <id>` (or L1 of any domain) wherever the plan needs more. The plan lists the nodes it read and any owner missing here (= a question).
 - Sources: proj_guides/domains/app-tab/_app-tab.md S2; proj_guides/domains/app-tab/_app-tab.md S15; proj_guides/domains/app-tab/_app-tab.md S16.
 - Owners named: 18; names that resolve to nothing: 0.
-- Bytes per card: L0 4599, rules 1771, kit 4519, app-tab rules 14221, code:Framework/Services/Runtime/Ui/Components/Balloon 779, code:Framework/Services/Runtime/Ui/Components/Icons 661, code:Framework/Services/Runtime/Ui/Components/Surfaces 426, kit parts 2249, ed:1.2.3 2663, ed:1.2.5 8023, kit:L2 858, kit:L4 4359, kit parts in Paths 2648, planned 112
+- Bytes per card: L0 4599, rules 1771, kit 4519, app-tab rules 14221, code:Framework/Services/Runtime/Ui/Components/Balloon 779, code:Framework/Services/Runtime/Ui/Components/Icons 661, code:Framework/Services/Runtime/Ui/Components/Surfaces 426, kit parts 2250, ed:1.2.3 2663, ed:1.2.5 8023, kit:L2 858, kit:L4 4359, kit parts in Paths 2648, planned 112
 
 # L0 project (always; 5 dimensions, one line a node; descend: `ctx.py --level L1 <Domain>`, `--level L2 <id>`)
 
@@ -250,7 +250,7 @@ the Panel, Sheet, Top bar, Dialog and RoughFrame, their family USS; SheetStopRul
 - TsIcons: file ``Ui/Components/Icons/TsIcons.cs`` . block -
 - The kit's icons by function: drawing, family, state pair, frames, mood.
 - options: -
-- demo pages: Gestures, Icons, ItemPage, Level4, Pages
+- demo pages: Gestures, Icons, ItemPage, Level4, Levels
 - TsMini: file ``Ui/Components/Mini/TsMini.cs`` . block .ts-mini
 - The Mini: the card's small sheet at the screen's foot.
 - options: -
@@ -479,4 +479,4 @@ unity: ComponentPicks (theme picks --ts-cmp-*, valores.md) worn by TsSurface.Wea
 
 - novo:TsPointer
 
-- Total 49404 bytes (budget 28771: one section 22000, each more 2500, + the rules block): WARNING over budget by 20633, nothing cut; biggest cards: app-tab rules 14221, ed:1.2.5 8023, L0 4599
+- Total 49405 bytes (budget 28771: one section 22000, each more 2500, + the rules block): WARNING over budget by 20634, nothing cut; biggest cards: app-tab rules 14221, ed:1.2.5 8023, L0 4599

@@ -64,8 +64,8 @@ namespace TileStories.DevTools
             var head = El("cg-md-head", new TsSegmented(new[] { "Grid", "Timeline" }, 0, "auto") { Size = "compact" },
                 new TsField("button") { name = "md22-field", Lead = "All" + Dot + "12", Size = "compact", Open = true });
             var sub = new SubRowView { Shown = true, Head = true, name = "md22-subrow" };
-            foreach (var (words, icon) in new[] { ("All", "grid"), ("3D", "model3d"), ("360\u00b0", "compass"), ("Animations", "animate"), ("Then & now", "compare"), ("Photos", "image") })
-                sub.AddKind(words, UiIcons.Of(icon) != "" ? icon : "sparkles");
+            foreach (var (words, icon) in new[] { ("All", TsIcons.Grid), ("3D", TsIcons.Model3d), ("360\u00b0", TsIcons.View360), ("Animations", TsIcons.Animate), ("Then & now", TsIcons.Compare), ("Photos", TsIcons.Media) })
+                sub.AddKind(words, icon);
             sub.ChosenKind = 0;
             sub.Kinds[3].Cta = true;
             foreach (string era in new[] { "MEDIEVAL", "THE PALACE", "POMBALINE", "MODERN" }) sub.AddPeriodKey(era);
@@ -84,8 +84,8 @@ namespace TileStories.DevTools
         private static VisualElement Well(string look)
         {
             var sub = new SubRowView { Shown = true, WellLook = look, name = "well-" + look };
-            sub.AddKind("All", "grid");
-            sub.AddKind("360\u00b0", "compass");
+            sub.AddKind("All", TsIcons.Grid);
+            sub.AddKind("360\u00b0", TsIcons.View360);
             foreach (string year in new[] { "1128", "1755", "Today" }) sub.AddPeriodDot(year);
             sub.ChosenDot = 1;
             return Cell(look, sub);
@@ -105,16 +105,16 @@ namespace TileStories.DevTools
         private static VisualElement Icons()
         {
             var moving = Line();
-            foreach (var (glyph, words) in new[] { ("animate", "Animate"), ("compose", "Compose"), ("onWall", "On the wall") })
+            foreach (var (function, words, key) in new[] { (TsIcons.Animate, "Animate", "animate"), (TsIcons.Compose, "Compose", "compose"), (TsIcons.OnTheWall, "On the wall", "onWall") })
             {
-                var b = new TsIconButton(glyph, "glass", "m") { Label = words, name = "animated-" + glyph };
-                b.Animate(glyph);
+                var b = new TsIconButton(function, "glass", "m") { Label = words, name = "animated-" + key };
+                b.Animate(function);
                 moving.Add(b);
             }
             var frames = El("cg-icons");
-            foreach (string glyph in new[] { "animate", "onWall", "compose" })
-                for (int i = 0; i < AnimatedIconRule.Animate.Frames; i++) frames.Add(new TsIcon(glyph + "_" + i));
-            var pair = Line(Cell("To the screen", new TsIcon("toScreen") { name = "to-screen" }), Cell("On the wall", new TsIcon("onWall")));
+            foreach (string function in new[] { TsIcons.Animate, TsIcons.OnTheWall, TsIcons.Compose })
+                for (int i = 0; i < AnimatedIconRule.Animate.Frames; i++) frames.Add(new TsIcon(UiIcons.FrameKey(TsIcons.Of(function).Drawing, i)));
+            var pair = Line(Cell("To the screen", new TsIcon(TsIcons.ToScreen) { name = "to-screen" }), Cell("On the wall", new TsIcon(TsIcons.OnTheWall)));
             return El("", moving, frames, pair);
         }
 

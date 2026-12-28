@@ -133,10 +133,6 @@ namespace TileStories.Editor.Tests
                 ["GlowRings"] = "shape: the edge light's falloff rings, centre to rim (one smooth mesh, SoftFill)",
                 ["ContrastMin"] = "a11y: the run's gold on its ink under-line, least contrast",
             },
-            ["Assets/Framework/Services/Runtime/Ui/Components/Helpers/HelperMarks.cs"] = new()
-            {
-                ["WheelStep"] = "gesture: wheel notches per doubling of the guide's zoom (no look value; U-CL-CARD-WORLD)",
-            },
             ["Assets/Framework/Services/Runtime/Ui/Components/Helpers/HelperBeacon.cs"] = new()
             {
                 ["points"] = "shape: the Playful beacon's star points (H5; U-KIT-HELPERS-1)",

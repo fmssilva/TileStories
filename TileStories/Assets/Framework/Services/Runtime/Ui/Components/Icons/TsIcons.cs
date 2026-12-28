@@ -33,7 +33,7 @@ namespace TileStories.Services
             Back10 = "back10", Fwd10 = "fwd10", Compare = "compare", Arrow = "arrow", CameraOff = "camera_off", Camera = "camera", TurnModel = "turn_model", Style = "style",
             Flip = "flip", ThumbUp = "thumb_up", ThumbDown = "thumb_down", Rating = "rating", Quote = "quote", Read = "read",
             Time = "time", Accessibility = "accessibility", Tickets = "tickets", Light = "light", JumpTo = "jump_to", Grid = "grid",
-            Timeline = "timeline", Chat = "chat", Chart = "chart";
+            Timeline = "timeline", Chat = "chat", Chart = "chart", Film = "film", Magic = "magic", Phone = "phone", Royal = "royal", Motion = "motion";
 
         public const string MediaFamily = "media", ArFamily = "ar", Guides = "guides", AboutFamily = "about", Stories = "stories", Cta = "cta",
             PlayFamily = "play", Nav = "nav", VisitFamily = "visit", CommunityFamily = "community", MoodFamily = "mood", App = "app", Meta = "meta";
@@ -141,6 +141,11 @@ namespace TileStories.Services
             F(Timeline, "timeline", Stories, "Timeline"),
             F(Chat, "chat", CommunityFamily, "Conversation"),
             F(Chart, "chart", AboutFamily, "Figures"),
+            F(Film, "film", MediaFamily, "Film"),
+            F(Magic, "wand", App, "Magic touch"),
+            F(Phone, "phone", ArFamily, "Your phone"),
+            F(Royal, "crown", Stories, "Kings and queens"),
+            F(Motion, "motion", App, "Motion"),
         };
 
         public static readonly IReadOnlyDictionary<string, string> Aliases = new Dictionary<string, string>

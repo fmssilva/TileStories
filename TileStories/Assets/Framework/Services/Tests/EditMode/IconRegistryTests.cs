@@ -97,6 +97,25 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
+        public void TheDemosFunctions_KeepTheDrawingTheyHad_InTheirFamilies()
+        {
+            var families = new Dictionary<string, (string drawing, string family)>
+            {
+                [TsIcons.Film] = ("film", TsIcons.MediaFamily), [TsIcons.Magic] = ("wand", TsIcons.App), [TsIcons.Phone] = ("phone", TsIcons.ArFamily),
+                [TsIcons.Royal] = ("crown", TsIcons.Stories), [TsIcons.Motion] = ("motion", TsIcons.App),
+            };
+            foreach (var kv in families)
+            {
+                var fn = TsIcons.Of(kv.Key);
+                Assert.IsNotNull(fn, kv.Key + ": in the register");
+                Assert.AreEqual(kv.Value, (fn.Drawing, fn.Family), kv.Key + ": its drawing and family");
+                Assert.AreEqual((IconPair.None, "", false, (AnimatedIcon?)null), (fn.Pair, fn.Mood, fn.Proposed, fn.Frames), kv.Key + ": a still, decided icon");
+                Assert.IsFalse(TsIcons.IsSymbol(kv.Key), kv.Key + ": no clash with a line symbol");
+            }
+            Assert.AreEqual(("", "crown"), (TsIcons.FunctionOf("crown"), TsIcons.Drawing("crown")), "crown stays a line symbol, drawn as itself");
+        }
+
+        [Test]
         public void OldDrawingNames_LoadAsTheirFunction_AndSymbolsStayWords()
         {
             foreach (var kv in TsIcons.Aliases)
@@ -340,9 +359,7 @@ namespace TileStories.Editor.Tests
         private static readonly Dictionary<string, int> StillByName = new()
         {
             ["Assets/Framework/Card/Runtime/Blocks/Play/CollectBlockView.cs"] = 1,
-            ["Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryLevels.cs"] = 5, ["Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryMediaControls.cs"] = 3,
             ["Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryPages.cs"] = 2, ["Assets/Framework/Services/Dev/ComponentGallery/ComponentGallerySheet.cs"] = 2,
-            ["Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryV11Page.cs"] = 1, ["Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryV12Page.cs"] = 22,
         };
 
         private static IEnumerable<string> IconScope(string project)

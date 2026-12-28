@@ -93,6 +93,29 @@ namespace TileStories.Tests
         }
 
         [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_IconsDemo([Values("before", "after")] string run)
+        {
+            string from = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "DesignSystem");
+            string to = System.IO.Path.Combine(Application.dataPath, "..", "..", "TestEvidence", "rounds", "U-ICONS-DEMO", run);
+            System.IO.Directory.CreateDirectory(to);
+            var pages = new[]
+            {
+                ComponentGalleryHarness.Page.DemoLevel1, ComponentGalleryHarness.Page.DemoLevel2, ComponentGalleryHarness.Page.DemoLevel3, ComponentGalleryHarness.Page.DemoDiscStates,
+                ComponentGalleryHarness.Page.MediaControls, ComponentGalleryHarness.Page.DemoV11Card, ComponentGalleryHarness.Page.DemoV11Chat, ComponentGalleryHarness.Page.DemoV11Cta,
+                ComponentGalleryHarness.Page.DemoV12Item, ComponentGalleryHarness.Page.DemoV12Alerts, ComponentGalleryHarness.Page.DemoV12Controls, ComponentGalleryHarness.Page.DemoV12HomeBar,
+                ComponentGalleryHarness.Page.DemoV12SubRow, ComponentGalleryHarness.Page.DemoV12Media1, ComponentGalleryHarness.Page.DemoV12Media2, ComponentGalleryHarness.Page.DemoV12Parts,
+                ComponentGalleryHarness.Page.DemoV12CardBar, ComponentGalleryHarness.Page.DemoSub1,
+            };
+            yield return _harness.Capture(pages, null, new[] { 0, 3 }, new[] { "phone" });
+            foreach (var p in pages)
+                foreach (int i in new[] { 0, 3 })
+                {
+                    string stem = p.ToString().ToLowerInvariant() + "_" + ComponentGalleryHarness.Looks[i].style + "_" + ComponentGalleryHarness.Looks[i].mode + "_phone.png";
+                    System.IO.File.Copy(System.IO.Path.Combine(from, stem), System.IO.Path.Combine(to, stem), true);
+                }
+        }
+
+        [UnityTest, Explicit("prints")]
         public IEnumerator Prints_KitAudit([Values("before", "after", "demo")] string run)
         {
             string from = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "DesignSystem");

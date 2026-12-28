@@ -75,9 +75,9 @@ namespace TileStories.DevTools
             phone.Add(row);
             var search = new TileStories.Find.SearchOverlayView(row);
             search.Field.style.flexGrow = 1f;
-            foreach (string icon in new[] { "gear", "ar" })
+            foreach (var (icon, key) in new[] { (TsIcons.Settings, "gear"), (TsIcons.Ar, "ar") })
             {
-                var top = new TsIconButton(icon, "glass", "m") { name = "v11-" + icon, Status = icon == "ar" ? "ok" : "" };
+                var top = new TsIconButton(icon, "glass", "m") { name = "v11-" + key, Status = icon == TsIcons.Ar ? "ok" : "" };
                 top.style.marginLeft = 8f;
                 row.Add(top);
             }
@@ -92,7 +92,7 @@ namespace TileStories.DevTools
             panel.Show(new GuidePanelState
             {
                 PlaceName = "the Ribeira Palace", Mood = ChatMood, ThreadVersion = 1, Gear = true, Grab = true,
-                AskIcons = new Dictionary<string, string> { { "Show me on the wall", "eye" } },
+                AskIcons = new Dictionary<string, string> { { "Show me on the wall", TsIcons.SeeThrough } },
                 Context = new AskContext { Screen = AskContextRule.ScreenCard, Section = AskContextRule.MediaSection, SectionName = "The wall", BlockTitle = "3 places in view" },
                 Asks = new List<string> { "Show me on the wall", "What happened in 1755?" },
                 Thread = new List<GuideThread.Line>
@@ -122,7 +122,7 @@ namespace TileStories.DevTools
             MascotProfile.Dress(avatar.Face);
             Place(avatar, 22f, 42f, float.NaN, float.NaN);
             phone.Add(avatar);
-            var button = new TsButton("Start the tour", "glass") { name = "v11-cta-button", Icon = "spark", Cta = true };
+            var button = new TsButton("Start the tour", "glass") { name = "v11-cta-button", Icon = TsIcons.Spark, Cta = true };
             Place(button, 120f, 48f, float.NaN, float.NaN);
             phone.Add(button);
             var cardBar = CardBar("v11-cta-cardbar", new[] { Groups[0] });
@@ -136,11 +136,11 @@ namespace TileStories.DevTools
         }
 
         private static readonly (string words, string icon, string family)[] Groups =
-            { ("About", "info", "about"), ("Stories", "bookOpen", "stories"), ("Media", "image", "media"), ("Games", "star", "play"), ("Visit", "pin", "visit") };
+            { ("About", TsIcons.About, "about"), ("Stories", "bookOpen", "stories"), ("Media", TsIcons.Media, "media"), ("Games", TsIcons.Rating, "play"), ("Visit", TsIcons.Visit, "visit") };
 
         private static VisualElement CardBar(string name, (string words, string icon, string family)[] groups)
         {
-            var items = new List<TsNavBar.ItemLook> { new() { Words = "Guide", Icon = "spark", SelectedIcon = "spark", IconToken = "--ts-guide-star", ChosenToken = "--ts-accent", DiscInkToken = NavBarLookRule.InkOn("--ts-accent") } };
+            var items = new List<TsNavBar.ItemLook> { new() { Words = "Guide", Icon = TsIcons.Spark, SelectedIcon = TsIcons.Spark, IconToken = "--ts-guide-star", ChosenToken = "--ts-accent", DiscInkToken = NavBarLookRule.InkOn("--ts-accent") } };
             foreach (var (words, icon, family) in groups)
             {
                 string token = "--ts-family-" + family;
@@ -158,7 +158,7 @@ namespace TileStories.DevTools
         private static VisualElement MainBar(string name, bool you, bool chosen)
         {
             var items = new List<TsNavBar.ItemLook>();
-            var entries = you ? new[] { ("Explore", "list"), ("", "spark"), ("You", "user") } : new[] { ("Explore", "list"), ("", "spark") };
+            var entries = you ? new[] { ("Explore", "list"), ("", TsIcons.Spark), ("You", TsIcons.You) } : new[] { ("Explore", "list"), ("", TsIcons.Spark) };
             foreach (var (words, icon) in entries)
                 items.Add(new TsNavBar.ItemLook { Words = words, Icon = icon, SelectedIcon = icon, IconToken = NavBarLookRule.IconToken(NavBarLookRule.IconNeutral, "--ts-accent"),
                     ChosenToken = "--ts-accent", DiscInkToken = NavBarLookRule.InkOn("--ts-accent") });

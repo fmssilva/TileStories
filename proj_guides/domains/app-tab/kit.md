@@ -104,7 +104,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsField | .ts-field | `Ui/Components/Fields/TsField.cs` | The Text field, search box and Field button of the kit. | Lead; Rest; Size; Chosen; Open; Kind; Context; Material; State; Value; Placeholder; PlaceholderShort; Lines; Lift; Error; Kinds: text, search, button; Sizes: regular, compact; Contexts: content, chrome; Materials: ... | Helpers, Level4, Levels, MediaControls, Pages |
 | TsIcon* | - | `Ui/Components/Icons/TsIcon.cs` | One UI line icon, drawn with Painter2D at the look's icon stroke. | Function; Bold; Filled | Icons, Level4, MediaControls, Pages, Sheet |
 | TsIconButton | .ts-ibtn | `Ui/Components/Buttons/TsIconButton.cs` | The Icon button: the kit's disc in a 48 pt target. | Icon; Kind; Size; Context; OverMedia; Label; Named; Kinds: glass, solid, main, plain; Sizes: s, m, l; Contexts: chrome, field, head; Faces: balloon | Gestures, Icons, ItemPage, Level4, Levels |
-| TsIcons* | - | `Ui/Components/Icons/TsIcons.cs` | The kit's icons by function: drawing, family, state pair, frames, mood. | - | Gestures, Icons, ItemPage, Level4, Pages |
+| TsIcons* | - | `Ui/Components/Icons/TsIcons.cs` | The kit's icons by function: drawing, family, state pair, frames, mood. | - | Gestures, Icons, ItemPage, Level4, Levels |
 | TsPeriodKey | .ts-period-key | `Ui/Components/Timeline/TsPeriodKey.cs` | The period key: the one raised date key, worn by the sub-row's period keys and the period head's key (AT-261). | - | Levels |
 | TsPressable* | - | `Ui/Components/Buttons/TsPressable.cs` | The kit's tap base: still, pressed, lit and strong states. | Tones: danger, system | - |
 | TsProgress | .ts-progress | `Ui/Components/Messages/TsProgress.cs` | Progress as a bar, segments or a media time bar. | Thin; Listening; Marks; Shapes: bar, segments, time | Levels, Marks, Pages |
@@ -206,7 +206,7 @@ tracks fingers itself (kit_lint section 25). Thresholds: `GestureRule`. Demo pag
 | LongPress | `Services/Runtime/Gestures/LongPress.cs` | A long press on a button: held Seconds, `held` runs. | On, DueOnLaterFrame |
 | GestureRule | `Services/Runtime/Gestures/GestureRule.cs` | The gesture part's thresholds and steps, pure: one table. | WheelFactor, PinchFactor, Span, Mid, PastSlop, Hold |
 
-## Icons by function (99)
+## Icons by function (104)
 
 A page asks for a function, never a drawing: `new TsIconButton(TsIcons.Map)`, `Icon = TsIcons.Close` (kit_lint sections 15-16).
 Chosen or on draws the same drawing bold (`TsIcon.Bold`, `--ts-icon-stroke-bold`); a pair shows its second drawing when on
@@ -316,6 +316,11 @@ Pairs: an action pair shows the NEXT action (playing → pause, on the wall → 
 | timeline | Timeline | timeline | stories | Timeline | - |
 | chat | Chat | chat | community | Conversation | - |
 | chart | Chart | chart | about | Figures | - |
+| film | Film | film | media | Film | - |
+| magic | Magic | wand | app | Magic touch | - |
+| phone | Phone | phone | ar | Your phone | - |
+| royal | Royal | crown | stories | Kings and queens | - |
+| motion | Motion | motion | app | Motion | - |
 
 ## USS blocks no class owns
 
