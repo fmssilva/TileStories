@@ -14,7 +14,7 @@ namespace TileStories.Editor
     public static class ElementRows
     {
         public const string Node = "app.design-system.elements", Part = "ap:elements", Prefix = Node + ".";
-        public const string DemoRow = Prefix + "demo-screen", SheetsRow = Prefix + "element-sheets";
+        public const string DemoRow = Prefix + "demo-screen", SheetsRow = Prefix + "element-sheets", RingMarkRow = Prefix + "ring-mark";
         public const string IconsPart = "ap:icons", IconsRow = "app.design-system.ui-icons", StrokeRow = Prefix + "icon-stroke", IconsPageRow = Prefix + "icons-page";
         public const string LabelsRow = Prefix + "icon-labels";
 
@@ -56,7 +56,7 @@ namespace TileStories.Editor
 
         internal static ThemeAsset AssetForTest;
         internal static System.Action<ComponentGalleryHarness.Page> OpenForTest;
-        private static string _wall = "", _sheet = "", _icons = "";
+        private static string _wall = "", _sheet = "", _icons = "", _ringWall = "";
         private static ThemeAsset Asset => AssetForTest != null ? AssetForTest : ThemeController.Load(ThemeController.DefaultThemeKey);
         private static readonly Dictionary<string, (string Theme, string Mode)> LayoutCell = new();
         private static bool _save;
@@ -87,6 +87,9 @@ namespace TileStories.Editor
 
         [EditorRow(DemoRow)]
         private static void DrawDemo(EditorPartContext ctx, EditorIndex.Row row) => SurfaceRows.Demo(row, ref _wall, DemoOf, OpenForTest);
+
+        [EditorRow(RingMarkRow)]
+        private static void DrawRingMark(EditorPartContext ctx, EditorIndex.Row row) => SurfaceRows.Demo(row, ref _ringWall, LineRows.MarksDemoOf, OpenForTest);
 
         [EditorRow(IconsPageRow)]
         private static void DrawIconsPage(EditorPartContext ctx, EditorIndex.Row row) => SurfaceRows.Demo(row, ref _icons, IconsPageOf, OpenForTest);

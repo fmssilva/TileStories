@@ -815,6 +815,10 @@
     --ts-subrow-stop-cell: 60px;
     /* V12d (G-A D9): the track from the first dot to the last (half a stop cell in) */
     --ts-subrow-stop-half: 30px;
+    /* U-CL-CARD-3: the ring mark's line, a share of its side (the markers' ring pictures) */
+    --ts-el-ring-mark-stroke: 0.06;
+    /* U-CL-CARD-3: the ring's outer edge, a share of its side */
+    --ts-el-ring-mark-reach: 0.9;
     --ts-arch-rise: 0.32;
     --ts-scrim-start: 40;
     --ts-scrim-alpha: 0.78;
@@ -2279,6 +2283,8 @@
     --ts-statusrow-gap: 12px;
     --ts-subrow-stop-cell: 60px;
     --ts-subrow-stop-half: 30px;
+    --ts-el-ring-mark-stroke: 0.06;
+    --ts-el-ring-mark-reach: 0.9;
     --ts-arch-rise: 0.32;
     --ts-scrim-start: 40;
     --ts-scrim-alpha: 0.78;
@@ -2900,6 +2906,10 @@
     --ts-audio-glyph: 24px;
     --ts-progress-height: 6px;
     --ts-segment-height: 4px;
+    /* U-CL-CARD-3: the ring mark's side (the card's status ring, C31) */
+    --ts-el-ring-mark-m: 56px;
+    /* U-CL-CARD-3: the small ring mark's side (a status scale step) */
+    --ts-el-ring-mark-s: 28px;
     --ts-dot-size: 8px;
     --ts-status-dot: 16px;
     /* AT-163 the wall's gold dot on a media tile (TsStatusDot wall; was --md-wall-dot) */

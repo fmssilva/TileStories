@@ -1,4 +1,5 @@
-// A list row: icon, words, a line and a trailing part.
+// A list row: icon, words, line, value and a trailing part.
+// Value: a fact row's value at its end; a long value drops under its words (DC-306).
 using System;
 using UnityEngine.UIElements;
 
@@ -17,6 +18,7 @@ namespace TileStories.Services
         private VisualElement _picture;
         private VisualElement _trailing;
         private Label _about;
+        private TsText _value;
         private TsProgress _progress;
 
         public TsTap Answer { get; }
@@ -100,6 +102,38 @@ namespace TileStories.Services
                 if (_picture == null) { _picture = new VisualElement { name = "picture", pickingMode = PickingMode.Ignore }; _picture.AddToClassList(Block + "__pic"); TsMediaFrame.Thumb(_picture); Insert(0, _picture); }
                 _picture.style.backgroundImage = new StyleBackground(value);
             }
+        }
+
+        public const string FactClass = Block + "--fact", BelowClass = Block + "--value-below";
+
+        [UxmlAttribute]
+        public string Value
+        {
+            get => _value?.text ?? "";
+            set
+            {
+                bool fact = !string.IsNullOrEmpty(value);
+                EnableInClassList(FactClass, fact);
+                if (!fact) { _value?.RemoveFromHierarchy(); _value = null; return; }
+                if (_value == null)
+                {
+                    _value = new TsText("", "heading") { UnityBox = true, name = "value", pickingMode = PickingMode.Ignore };
+                    _value.AddToClassList(Block + "__value");
+                    Insert(IndexOf(_text) + 1, _value);
+                    RegisterCallback<GeometryChangedEvent>(_ => PlaceValue());
+                }
+                _value.text = value;
+                PlaceValue();
+            }
+        }
+
+        private void PlaceValue()
+        {
+            float room = contentRect.width;
+            if (_value == null || float.IsNaN(room) || room <= 0f) return;
+            float words = _words.MeasureTextSize(_words.text, float.NaN, MeasureMode.Undefined, float.NaN, MeasureMode.Undefined).x;
+            float value = _value.MeasureTextSize(_value.text, float.NaN, MeasureMode.Undefined, float.NaN, MeasureMode.Undefined).x;
+            EnableInClassList(BelowClass, words + _text.resolvedStyle.marginRight + value > room);
         }
 
         [UxmlAttribute] public bool Expanded { get => ClassListContains(Block + "--expanded"); set { EnableInClassList(Block + "--expanded", value); ShowAbout(); } }

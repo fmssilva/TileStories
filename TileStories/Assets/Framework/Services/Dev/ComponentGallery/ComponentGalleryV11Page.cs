@@ -1,4 +1,5 @@
-// U-CL GUIDE (AT-247), dev only: the decided V11 Guide AI panel and CTA (design_review/at1/v11/v11_mock.html, its card, chat and CTA // frames) built from the real Guide panel and kit parts only over the V8 mock's wall photo; every look value the theme's.
+// The decided V11 Guide AI panel and CTA (U-CL GUIDE, AT-247).
+// Built from the real Guide panel and kit parts over the V8 mock's wall photo (design_review/at1/v11/v11_mock.html); look values the theme's.
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;

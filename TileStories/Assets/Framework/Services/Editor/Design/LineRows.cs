@@ -16,6 +16,12 @@ namespace TileStories.Editor
         public const string SeparatorsPart = "ap:separators";
         public const string DemoRow = Prefix + "demo-screen", SeparatorsDemoRow = Prefix + "separators-demo";
         public const string LightRow = Prefix + "divider-light", FineRow = Prefix + "divider-light-fine";
+        public const string ReadingLightRow = Prefix + "reading-light";
+
+        public static readonly IReadOnlyDictionary<string, ComponentGalleryHarness.Page> MarksDemoOf = new Dictionary<string, ComponentGalleryHarness.Page>
+        {
+            ["normal"] = ComponentGalleryHarness.Page.CardMarks,
+        };
 
         public static readonly IReadOnlyDictionary<string, ComponentGalleryHarness.Page> DemoOf = new Dictionary<string, ComponentGalleryHarness.Page>
         {
@@ -69,7 +75,7 @@ namespace TileStories.Editor
 
         internal static ThemeAsset AssetForTest;
         internal static System.Action<ComponentGalleryHarness.Page> OpenForTest;
-        private static string _wall = "", _separatorsWall = "";
+        private static string _wall = "", _separatorsWall = "", _readingWall = "";
         private static bool _save;
         private static ThemeAsset Asset => AssetForTest != null ? AssetForTest : ThemeController.Load(ThemeController.DefaultThemeKey);
 
@@ -78,6 +84,9 @@ namespace TileStories.Editor
 
         [EditorRow(SeparatorsDemoRow)]
         private static void DrawSeparatorsDemo(EditorPartContext ctx, EditorIndex.Row row) => SurfaceRows.Demo(row, ref _separatorsWall, SeparatorsDemoOf, OpenForTest);
+
+        [EditorRow(ReadingLightRow)]
+        private static void DrawReadingLight(EditorPartContext ctx, EditorIndex.Row row) => SurfaceRows.Demo(row, ref _readingWall, MarksDemoOf, OpenForTest);
 
         [EditorRow(Prefix + "outline-normal")]
         [EditorRow(Prefix + "outline-fine")]

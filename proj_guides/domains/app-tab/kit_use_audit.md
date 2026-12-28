@@ -164,8 +164,8 @@ lines stay; baseline lines tagged U-CL-CARD-1 have no round on BOARD's order (SH
 3. **World marker part** + **world motion gate**: the wall's marker disc, cluster, halo, ripple, ring and their motion in kit tokens, gated
    like UiMotion (W2, W4).
 4. **World line part**: the On tap line and the leader line (W6).
-5. **Reading light** on a block (C12).
-6. **Ring mark** (solid / dashed / dotted status ring) (C31).
+5. ~~**Reading light** on a block (C12)~~: in the kit U-CL-CARD-3 A (`TsReadingLight`, L2); the card moves onto it in D.
+6. ~~**Ring mark** (solid / dashed / dotted status ring) (C31)~~: in the kit U-CL-CARD-3 A (`TsRingMark`, L3, `RingMarkRule`); About moves onto it in B1.
 7. **Helpers carry / drop kind**: Azu's carry shadow and drop marks (G5).
 8. **Guide head and figure**: an avatar lead on TsTopBar (G1) and a guide figure part (G7), unless the kit declares the figure content.
 9. **Auto-close timer** for an idle control (T3); **stage-ease motion kind** for 3D / 360 easing (M5) if UiMotion has none.

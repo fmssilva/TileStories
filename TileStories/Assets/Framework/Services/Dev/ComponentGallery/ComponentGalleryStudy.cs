@@ -1,4 +1,5 @@
-// U-AT5 look study: named family variants as theme cells and kit options, laid in memory; a harness owns its State (U-CL K10, no // statics): the variant shown, its ground, the column style being built (its kit options over the app's) and the run's progress.
+// The look study (U-AT5): family variants as theme cells, kit options.
+// Laid in memory; a harness owns its State (U-CL K10): the variant shown, its ground, the column style and the run's progress.
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -309,6 +310,15 @@ namespace TileStories.DevTools
             V("f22", "a", "Chosen face opaque tint", "guide", PremiumLooks, "camera", new[] { C(Glass, Light, "--ts-result-fill", "#DCDFE8@1"), C(Glass, Dark, "--ts-result-fill", "#302A22@1") }),
             V("f22", "b", "Chosen face tint 0.3", "guide", PremiumLooks, "camera", new[] { C(Glass, Light, "--ts-result-fill", "#1E3A8A@0.3"), C(Glass, Dark, "--ts-result-fill", "#F2B544@0.24") }),
             V("f22", "c", "Today (0.14 / 0.10)", "guide", PremiumLooks, "camera", None),
+            V("f23", "a", "Ring line: today 0.06 of its side", "cardmarks", AllLooks, "plain", None),
+            V("f23", "b", "Ring line: finer 0.035", "cardmarks", AllLooks, "plain", new[] { C("", "", RingMarkRule.StrokeToken, "0.035") }),
+            V("f23", "c", "Ring line: bolder 0.1", "cardmarks", AllLooks, "plain", new[] { C("", "", RingMarkRule.StrokeToken, "0.1") }),
+            V("f24", "a", "Reading light: today (light 62 deg, 3 px; dark 40 deg, 1 px)", "cardmarks", AllLooks, "plain", None),
+            V("f24", "b", "Reading light: wider (light 120 deg, 6 px; dark 90 deg, 3 px)", "cardmarks", AllLooks, "plain", new[]
+            {
+                C("", Light, TsLight.SweepArcToken, "120"), C("", Light, TsLight.RimBandToken, "6px"), C("", Dark, TsLight.SweepArcToken, "90"), C("", Dark, TsLight.RimBandToken, "3px"),
+            }),
+            V("f24", "c", "Reading light: its family hue at 0.7 in both modes (today: light grey glass, dark hue at 0.45)", "cardmarks", AllLooks, "plain", new[] { C("", Light, TsReadingLight.SweepToken("stories"), "#EB8CAA@0.7"), C("", Dark, TsReadingLight.SweepToken("stories"), "#EB8CAA@0.7") }),
         };
 
         public static readonly string[] RecommendedKeys = { "f1b", "f2b", "f3b", "f4b", "f5b", "f6b", "f7b", "f8b", "f9b", "f10b", "f11b", "f15b", "f16b" };
@@ -429,6 +439,7 @@ namespace TileStories.DevTools
             "timeline" => ComponentGalleryHarness.Page.Timeline,
             "v11card" => ComponentGalleryHarness.Page.DemoV11Card,
             "v11chat" => ComponentGalleryHarness.Page.DemoV11Chat,
+            "cardmarks" => ComponentGalleryHarness.Page.CardMarks,
             _ => ComponentGalleryHarness.Page.DemoV12Controls,
         };
 

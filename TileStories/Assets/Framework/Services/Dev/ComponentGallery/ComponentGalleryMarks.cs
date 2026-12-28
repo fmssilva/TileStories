@@ -1,4 +1,5 @@
-// The ComponentGallery's Marks page: progress, dots, status dots and word pills, every shape, kind and form.
+// The ComponentGallery's Marks pages: progress, dots, status dots and word pills;
+// the card's marks (U-CL-CARD-3): ring marks, fact rows and the reading light (its sweep held still for the sheet).
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -35,6 +36,54 @@ namespace TileStories.DevTools
                 Cell("Time bar, a segment touched", TimeBar()), DemoLabel(backdrop), new TsText("Demo hand: the skipped middle", "caption")));
             page.Add(Options(backdrop));
             return page;
+        }
+
+        public static VisualElement Card()
+        {
+            var page = new ScrollView(ScrollViewMode.Vertical) { verticalScrollerVisibility = ScrollerVisibility.Hidden, horizontalScrollerVisibility = ScrollerVisibility.Hidden };
+            page.AddToClassList("cg-page");
+            page.Add(Rings());
+            page.Add(Section("Fact rows: the value at the end; a long value drops under its words (DC-306)", Facts()));
+            page.Add(Section("Reading light: the block being read lights its rim, in its family's colour (C12)", Reading()));
+            return page;
+        }
+
+        private static VisualElement Rings()
+        {
+            var lines = Line();
+            for (int i = 0; i < RingMarkRule.Lines.Length; i++)
+                lines.Add(Cell(RingMarkRule.Lines[i], new TsRingMark(RingMarkRule.Lines[i]) { Tone = TsRingMark.Tones[i], name = "marks-ring-" + RingMarkRule.Lines[i] }));
+            var small = Line();
+            foreach (string line in RingMarkRule.Lines) small.Add(Cell("s", new TsRingMark(line, "s") { Tone = "2", name = "marks-ring-s-" + line }));
+            var plain = Line(Cell("No tone: ink", new TsRingMark(RingMarkRule.DashMedium) { name = "marks-ring-ink" }));
+            return Section("Ring marks (C31): solid, dashed, dotted; m and s; the status tones", lines, small, plain);
+        }
+
+        private static VisualElement Facts()
+        {
+            var list = new TsList { name = "marks-facts" };
+            list.Add(new TsListRow("Royal home for") { Value = "About 250 years", name = "marks-fact-short" });
+            list.Add(new TsListRow("Lost") { Value = "1 November 1755", name = "marks-fact-date" });
+            list.Add(new TsListRow("Built for") { Value = "King Manuel I and the court that followed him to the river", name = "marks-fact-long" });
+            return list;
+        }
+
+        private static VisualElement Reading()
+        {
+            var column = new VisualElement { name = "marks-reading" };
+            var light = TsLight.Of(column);
+            light.Clock = () => 0f;
+            var reading = new TsReadingLight(light);
+            string[] families = { "about", "stories", "media" };
+            foreach (string family in families)
+            {
+                var panel = new TsPanel("solid") { name = "marks-reading-" + family };
+                panel.Add(new TsText(family, "eyebrow"));
+                panel.Add(new TsText("A block the visitor is reading.", "body"));
+                column.Add(Cell(family == "stories" ? "being read" : "", panel));
+            }
+            column.RegisterCallback<GeometryChangedEvent>(_ => reading.Light(column.Q<TsPanel>("marks-reading-stories"), 0, "stories"));
+            return column;
         }
 
         private static VisualElement Options(Texture2D backdrop)

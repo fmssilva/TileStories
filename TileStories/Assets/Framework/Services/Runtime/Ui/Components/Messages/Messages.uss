@@ -59,6 +59,16 @@
 .ts-dots--on-scrim > .ts-dots__dot--now { opacity: 1; background-color: var(--ts-on-scrim); }
 .ts-dots--pill { padding: var(--ts-space-2) var(--ts-space-3); }
 
+/* the ring mark: a status ring the part paints in its color; a tone class picks the status colour */
+.ts-ring-mark { flex-shrink: 0; align-items: center; justify-content: center; color: var(--ts-ink-2); }
+.ts-ring-mark--m { width: var(--ts-el-ring-mark-m); height: var(--ts-el-ring-mark-m); }
+.ts-ring-mark--s { width: var(--ts-el-ring-mark-s); height: var(--ts-el-ring-mark-s); }
+.ts-ring-mark--tone-0 { color: var(--ts-status-0); }
+.ts-ring-mark--tone-1 { color: var(--ts-status-1); }
+.ts-ring-mark--tone-2 { color: var(--ts-status-2); }
+.ts-ring-mark--tone-3 { color: var(--ts-status-3); }
+.ts-ring-mark--tone-4 { color: var(--ts-status-4); }
+
 .ts-status-dot {
     flex-shrink: 0;
     width: var(--ts-dot-size);

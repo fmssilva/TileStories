@@ -1,0 +1,9 @@
+{
+ "_about": "U-CL-CARD-3 slice A option sheets: python tools/sheet.py --skin TestEvidence/rounds/U-CL-CARD-3/kit_gaps.json. Raw = the Explicit print walk CardMarksSceneTests.Prints_CardMarks_FourLooks_AndTheirOptions, renamed <part>_<option>__<look>.png into the temp folder. First option = today (the default the card keeps).",
+ "raw": "C:/Users/franc/AppData/Local/Temp/ts_U-CL-CARD-3/kit_gaps_raw",
+ "out": "C:/Users/franc/AppData/Local/Temp/ts_U-CL-CARD-3/kit_gaps_out",
+ "parts": [
+  {"id": "ring", "name": "Ring mark (C31): stroke 0.06 today | 0.035 thin | 0.1 bold", "mockup": "proj_guides/domains/detail-card/screens/dc-02-full-card-top.jpg", "options": ["today", "thin", "bold"], "same_width": true},
+  {"id": "light", "name": "Reading light (C12): sweep/band today (light 62deg 3px, dark 40deg 1px) | wider (light 120deg 6px, dark 90deg 3px) | hue (the family hue at 0.7 in both modes; today light grey glass, dark hue 0.45); the sweep held still at clock 0 (it runs on the card)", "mockup": "proj_guides/domains/detail-card/screens/dc-07-reading.jpg", "options": ["today", "wider", "hue"], "same_width": true}
+ ]
+}

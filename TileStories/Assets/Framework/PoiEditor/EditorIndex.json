@@ -2758,6 +2758,23 @@
          "default": "normal"
         },
         {
+         "id": "app.design-system.lines.reading-light",
+         "name": "Reading light",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:lines",
+         "help": "Opens the Marks demo page: the light on the inner rim of the block being read, in its family's colour, fading from one block to the next. Its band and width are the theme's rim band and sweep arc; the options are on its option sheet.",
+         "block": "U-CL-CARD-3",
+         "mark": "new (round U-CL-CARD-3)",
+         "options": [
+          {
+           "key": "normal",
+           "name": "Normal wall"
+          }
+         ],
+         "default": "normal"
+        },
+        {
          "id": "app.design-system.lines.divider",
          "name": "Base line",
          "kind": "row",
@@ -5250,6 +5267,23 @@
           "max": 24,
           "step": 1
          }
+        },
+        {
+         "id": "app.design-system.elements.ring-mark",
+         "name": "Ring mark",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:elements",
+         "help": "Opens the Marks demo page: the status ring, solid, dashed or dotted, large or small, in a status colour or the wall's own (a place's condition on its card). Its line is a share of its side; the options are on its option sheet.",
+         "block": "U-CL-CARD-3",
+         "mark": "new (round U-CL-CARD-3)",
+         "options": [
+          {
+           "key": "normal",
+           "name": "Normal wall"
+          }
+         ],
+         "default": "normal"
         },
         {
          "id": "app.design-system.elements.demo-screen",

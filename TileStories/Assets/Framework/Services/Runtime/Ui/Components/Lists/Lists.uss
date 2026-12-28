@@ -83,3 +83,8 @@
 
 /* The play list (TsPlayList, U-KIT-ITEM): each row's end, its ▶/❚❚ and ⌄. */
 .ts-play-list__end { flex-direction: row; align-items: center; }
+/* a fact row (Value): the words at the start, the value at the end; a long value wraps under the words, still at the end */
+.ts-row--fact > .ts-row__text { flex-grow: 0; margin-right: var(--ts-space-4); }
+.ts-row--value-below { flex-direction: column; align-items: stretch; }
+.ts-row--value-below > .ts-row__text { margin-right: 0; }
+.ts-row__value { flex-grow: 1; flex-shrink: 1; color: var(--ts-ink); padding: 0; margin: 0; white-space: normal; -unity-text-align: middle-right; }

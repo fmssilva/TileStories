@@ -96,10 +96,10 @@ namespace TileStories.Editor.Tests
             var node = EditorIndex.Shared.Find(LineRows.Node).Node;
             Assert.AreEqual(("1.2.3", "Level 2 · Lines and light"), (node.Number, node.Name), "Lines and light is 1.2.3, level 2 (AT-270)");
             var rows = node.RowsOf(LineRows.Part).ToList();
-            CollectionAssert.AreEqual(LineRows.TokenOf.Keys.Append(EdgesRow).Append(LineRows.DemoRow), rows.Select(r => r.Id),
-                "one row per level-2 look, Control edges, then Demo screen: one place edits level 2");
+            CollectionAssert.AreEqual(LineRows.TokenOf.Keys.Append(EdgesRow).Append(LineRows.DemoRow).Append(LineRows.ReadingLightRow), rows.Select(r => r.Id),
+                "one row per level-2 look, Control edges, Demo screen, then the reading light's demo: one place edits level 2");
             Assert.AreEqual("choice", _drawn.Single(x => x.Id == EdgesRow).Family, "Control edges is the style's knob");
-            foreach (var row in rows.Where(r => r.Id != LineRows.DemoRow && r.Id != EdgesRow))
+            foreach (var row in rows.Where(r => r.Id != LineRows.DemoRow && r.Id != LineRows.ReadingLightRow && r.Id != EdgesRow))
             {
                 var d = _drawn.Single(x => x.Id == row.Id);
                 Assert.AreEqual((row.Name, row.Help, "number"), (d.Label, d.Help, d.Family), row.Id + ": the index's name and (i), a slider");

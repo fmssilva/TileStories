@@ -308,3 +308,17 @@
 .ts-glass-source--hidden { opacity: 0; }
 /* a baked picture face's edge (TsPlaceFloat's panel, OT-19): the glass edge round the picture */
 .ts-surface-edge--picture { border-width: 1px; border-color: var(--ts-glass-edge); }
+/* the reading light (TsReadingLight): one layer over the lit part's rim, fading between parts; --still moves at once */
+.ts-reading-light {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--ts-surface);
+    transition-property: opacity;
+    transition-duration: var(--ts-duration);
+    transition-timing-function: var(--ts-ease-in-out);
+}
+.ts-reading-light--still { transition-duration: 0s; }
+.ts-reading-light--out { opacity: 0; }

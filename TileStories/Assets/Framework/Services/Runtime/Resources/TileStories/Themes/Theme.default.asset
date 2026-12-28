@@ -3151,6 +3151,16 @@ MonoBehaviour:
       note: 'V12d (G-A D9): the track from the first dot to the last (half a stop
         cell in)'
     numbers:
+    - name: --ts-el-ring-mark-stroke
+      value: 0.06
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3: the ring mark''s line, a share of its side (the markers'' ring pictures)'
+    - name: --ts-el-ring-mark-reach
+      value: 0.9
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3: the ring''s outer edge, a share of its side'
     - name: --ts-arch-rise
       value: 0.32
       role: 
@@ -5071,6 +5081,20 @@ MonoBehaviour:
       role: 
       state: 0
       note: 
+    - name: --ts-el-ring-mark-m
+      value:
+        value: 56
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3: the ring mark''s side (the card''s status ring, C31)'
+    - name: --ts-el-ring-mark-s
+      value:
+        value: 28
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3: the small ring mark''s side (a status scale step)'
     - name: --ts-dot-size
       value:
         value: 8

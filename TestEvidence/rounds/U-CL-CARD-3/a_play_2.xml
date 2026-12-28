@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="4" result="Passed" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-28 04:57:05Z" end-time="2026-12-28 04:57:34Z" duration="28.7362659">
+  <test-suite type="TestSuite" id="3678" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2269" result="Passed" start-time="2026-12-28 04:57:05Z" end-time="2026-12-28 04:57:34Z" duration="28.736266" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1052" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="2235" result="Passed" start-time="2026-12-28 04:57:06Z" end-time="2026-12-28 04:57:34Z" duration="28.685010" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="34884" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="3673" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2235" result="Passed" start-time="2026-12-28 04:57:06Z" end-time="2026-12-28 04:57:34Z" duration="28.594951" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="3674" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="2235" result="Passed" start-time="2026-12-28 04:57:06Z" end-time="2026-12-28 04:57:34Z" duration="28.573548" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="2756" name="CardMarksSceneTests" fullname="TileStories.Tests.CardMarksSceneTests" classname="TileStories.Tests.CardMarksSceneTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-28 04:57:06Z" end-time="2026-12-28 04:57:34Z" duration="28.567634" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Services" />
+            </properties>
+            <test-case id="2758" name="AFactRow_KeepsAShortValueOnItsLine_AndDropsALongOneUnderItsWords" fullname="TileStories.Tests.CardMarksSceneTests.AFactRow_KeepsAShortValueOnItsLine_AndDropsALongOneUnderItsWords" methodname="AFactRow_KeepsAShortValueOnItsLine_AndDropsALongOneUnderItsWords" classname="TileStories.Tests.CardMarksSceneTests" runstate="Runnable" seed="2044691477" result="Passed" start-time="2026-12-28 04:57:06Z" end-time="2026-12-28 04:57:12Z" duration="6.679103" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2760" name="Prints_CardMarks_FourLooks_AndTheirOptions" fullname="TileStories.Tests.CardMarksSceneTests.Prints_CardMarks_FourLooks_AndTheirOptions" methodname="Prints_CardMarks_FourLooks_AndTheirOptions" classname="TileStories.Tests.CardMarksSceneTests" runstate="Explicit" seed="882074262" result="Passed" start-time="2026-12-28 04:57:12Z" end-time="2026-12-28 04:57:23Z" duration="10.890951" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2759" name="TheReadingLight_LightsOneBlock_AndMovesToTheNextWithoutTwoLit" fullname="TileStories.Tests.CardMarksSceneTests.TheReadingLight_LightsOneBlock_AndMovesToTheNextWithoutTwoLit" methodname="TheReadingLight_LightsOneBlock_AndMovesToTheNextWithoutTwoLit" classname="TileStories.Tests.CardMarksSceneTests" runstate="Runnable" seed="782612655" result="Passed" start-time="2026-12-28 04:57:23Z" end-time="2026-12-28 04:57:29Z" duration="5.443671" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2757" name="TheRingMark_WearsItsStatusTone_AtItsTokenSide_InEveryLook" fullname="TileStories.Tests.CardMarksSceneTests.TheRingMark_WearsItsStatusTone_AtItsTokenSide_InEveryLook" methodname="TheRingMark_WearsItsStatusTone_AtItsTokenSide_InEveryLook" classname="TileStories.Tests.CardMarksSceneTests" runstate="Runnable" seed="1684039703" result="Passed" start-time="2026-12-28 04:57:29Z" end-time="2026-12-28 04:57:34Z" duration="5.533507" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Waits] UntilSettled hit its cap 0 times
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 1 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

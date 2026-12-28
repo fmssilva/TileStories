@@ -1,6 +1,6 @@
-// U-CL KIT-U3: App > 1.2.4 Level 3 · Elements in the real POI Editor window: the level-3 rows (one surface pick per element, disc sizes,
-// the two demos) are the index's; one pick per element row writes its theme cell (its line marks kept) and what the elements
-// read; one slider per measure; Demo screen and Disc states demo open their pages. Found by key.
+// App > 1.2.4 Level 3 · Elements in the POI Editor.
+// Its rows (surface pick per element, disc sizes, ring mark, demos) are the index's; a pick writes its theme cell, a slider its
+// measure; Demo screen and Disc states open their pages. Found by key (U-CL KIT-U3).
 using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
@@ -78,8 +78,8 @@ namespace TileStories.Editor.Tests
             var node = EditorIndex.Shared.Find(ElementRows.Node).Node;
             Assert.AreEqual(("1.2.4", "Level 3 · Elements"), (node.Number, node.Name), "Elements is 1.2.4, level 3 (AT-270)");
             var rows = node.RowsOf(ElementRows.Part).ToList();
-            var want = PickRows().Concat(MeasureRows()).Append(ElementRows.DemoRow).Append(ElementRows.SheetsRow);
-            CollectionAssert.AreEqual(want, rows.Select(r => r.Id), "one row per element pick, the measures, then the two demos (the group colours are 1.2.1's)");
+            var want = PickRows().Concat(MeasureRows()).Append(ElementRows.RingMarkRow).Append(ElementRows.DemoRow).Append(ElementRows.SheetsRow);
+            CollectionAssert.AreEqual(want, rows.Select(r => r.Id), "one row per element pick, the measures, the ring mark's demo, then the two demos (the group colours are 1.2.1's)");
             foreach (var row in rows)
             {
                 var d = _drawn.Single(x => x.Id == row.Id);
