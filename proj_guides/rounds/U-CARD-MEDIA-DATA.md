@@ -1,8 +1,8 @@
 # U-CARD-MEDIA-DATA · detail-card · the card's media block data moves into Média records
 Size: M
-Stage: plan
+Stage: build
 Base: 81e849d10
-Paths: TileStories/Assets/Framework/Media/Editor/*; TileStories/Assets/Framework/Media/Runtime/Data/*; TileStories/Assets/Framework/Media/Tests/*; TileStories/Assets/Framework/Card/Runtime/Data/*; TileStories/Assets/StreamingAssets/**/places/*; TileStories/Assets/StreamingAssets/**/media/*; tools/owner_lint.baseline
+Paths: TileStories/Assets/Framework/Media/Editor/*; TileStories/Assets/Framework/Media/Runtime/Data/*; TileStories/Assets/Framework/Media/Tests/*; TileStories/Assets/Framework/Card/Runtime/Data/*; TileStories/Assets/Apps/*/Data/places/*; TileStories/Assets/Apps/*/Data/media/*; tools/owner_lint.baseline
 Model: Opus, high
 
 Goal: every place with card media blocks has an explicit `places/<id>.json › media.items` in today's card order, and everything the media blocks store lives in the Média records; the gallery and every item page show the same as before. The blocks stay on the card (R2 removes them).
