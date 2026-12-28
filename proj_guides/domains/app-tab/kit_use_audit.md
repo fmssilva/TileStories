@@ -159,7 +159,7 @@ lines stay; baseline lines tagged U-CL-CARD-1 have no round on BOARD's order (SH
 ## (b) Kit gaps (a new kit part first)
 
 1. ~~**Gesture part**~~: done U-KIT-GESTURE (`Gesture`: Swipe, Press, Pinch = PinchPan, Carry = HoldCarry; kit_lint §25). Left to
-   U-KIT-GESTURE-2: TimeControlView (T2), TsCompare, TsProgress, TsVoiceRecorder, HelperMarks; AudioScrubber with U-CL-CARD-3 (C9).
+   ~~U-KIT-GESTURE-2: TimeControlView (T2), TsCompare, TsProgress, TsVoiceRecorder, HelperMarks~~ done 28 Dez; AudioScrubber with U-CL-CARD-3 (C9).
 2. ~~**Icon functions** missing in TsIcons (C32)~~: done U-ICONS-CARD (menu = Read).
 3. **World marker part** + **world motion gate**: the wall's marker disc, cluster, halo, ripple, ring and their motion in kit tokens, gated
    like UiMotion (W2, W4).
