@@ -1,6 +1,6 @@
 // A drag that starts at touch-down: the finger is the part's.
 // The gesture part's press form (U-KIT-GESTURE): capture at down, follow, end on lift; a cancel or a lost capture also ends it.
-// Down / Move / Up / Cancel are the same steps without a panel (tests). Clients: SheetDrag, the piece's size key.
+// A handed press takes a finger another element got (Take: the mic's down). Clients: SheetDrag, the size key, compare, progress, recorder, time ruler.
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -23,13 +23,13 @@ namespace TileStories.Services
         private readonly bool _ownOnly, _leftOnly;
         private int _pointer = -1;
 
-        public PressDrag(VisualElement area, bool trickle = false, bool ownOnly = false, bool leftOnly = true)
+        public PressDrag(VisualElement area, bool trickle = false, bool ownOnly = false, bool leftOnly = true, bool handed = false)
         {
             Area = area ?? throw new ArgumentNullException(nameof(area));
             _ownOnly = ownOnly;
             _leftOnly = leftOnly;
             var phase = trickle ? TrickleDown.TrickleDown : TrickleDown.NoTrickleDown;
-            area.RegisterCallback<PointerDownEvent>(OnDown, phase);
+            if (!handed) area.RegisterCallback<PointerDownEvent>(OnDown, phase);
             area.RegisterCallback<PointerMoveEvent>(OnMove, phase);
             area.RegisterCallback<PointerUpEvent>(OnUp, phase);
             area.RegisterCallback<PointerCancelEvent>(e => { if (e.pointerId == _pointer) Cancel(); });
@@ -43,6 +43,13 @@ namespace TileStories.Services
             _pointer = pointer;
             Start = at;
             Started?.Invoke(at);
+            return true;
+        }
+
+        public bool Take(int pointer, Vector2 at)
+        {
+            if (!Down(pointer, at)) return false;
+            Area.CapturePointer(pointer);
             return true;
         }
 
@@ -64,7 +71,9 @@ namespace TileStories.Services
         public void Cancel()
         {
             if (_pointer < 0) return;
+            int pointer = _pointer;
             _pointer = -1;
+            if (Area.HasPointerCapture(pointer)) Area.ReleasePointer(pointer);
             Cancelled?.Invoke();
         }
 

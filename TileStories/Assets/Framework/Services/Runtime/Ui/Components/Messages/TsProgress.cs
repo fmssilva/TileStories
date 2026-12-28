@@ -1,4 +1,4 @@
-﻿// Progress as a bar, segments or a media time bar, with its two clocks.
+﻿// Progress as a bar, segments or a media time bar.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -40,7 +40,6 @@ namespace TileStories.Services
         private TsBadge _touched;
         private readonly List<VisualElement> _spans = new();
         private readonly List<Label> _captions = new();
-        private bool _dragging;
 
         public TsProgress() : this("bar", 0.5f) { }
 
@@ -226,10 +225,9 @@ namespace TileStories.Services
             _band.Add(_touched);
             ShowTouched("", 0f);
             pickingMode = PickingMode.Position;
-            _band.RegisterCallback<PointerDownEvent>(Down);
-            _band.RegisterCallback<PointerMoveEvent>(Move);
-            _band.RegisterCallback<PointerUpEvent>(Up);
-            _band.RegisterCallback<PointerCaptureOutEvent>(_ => _dragging = false);
+            var seek = Gesture.Press(_band, leftOnly: false);
+            seek.Started += at => Touched?.Invoke(_band.WorldToLocal(at).x);
+            seek.Moved += (_, at) => Touched?.Invoke(_band.WorldToLocal(at).x);
             _band.RegisterCallback<GeometryChangedEvent>(_ => Resized?.Invoke(Width));
         }
 
@@ -246,26 +244,6 @@ namespace TileStories.Services
             caption.AddToClassList(Block + "__name");
             _names.Add(caption);
             _captions.Add(caption);
-        }
-
-        private void Down(PointerDownEvent e)
-        {
-            _dragging = true;
-            _band.CapturePointer(e.pointerId);
-            Touched?.Invoke(e.localPosition.x);
-            e.StopPropagation();
-        }
-
-        private void Move(PointerMoveEvent e)
-        {
-            if (!_dragging || !_band.HasPointerCapture(e.pointerId)) return;
-            Touched?.Invoke(e.localPosition.x);
-        }
-
-        private void Up(PointerUpEvent e)
-        {
-            _dragging = false;
-            if (_band.HasPointerCapture(e.pointerId)) _band.ReleasePointer(e.pointerId);
         }
 
         private void Show()

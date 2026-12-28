@@ -14,6 +14,8 @@ namespace TileStories.Services
         public static PressDrag Press(VisualElement area, bool trickle = false, bool ownOnly = false, bool leftOnly = true) =>
             new(area, trickle, ownOnly, leftOnly);
 
+        public static PressDrag Handed(VisualElement area) => new(area, handed: true);
+
         public static PinchPan Pinch(VisualElement frame) => new(frame);
 
         public static HoldCarry Carry(VisualElement area, float hold = GestureRule.CarryHold, float slop = GestureRule.CarrySlop) => new(area, hold, slop);

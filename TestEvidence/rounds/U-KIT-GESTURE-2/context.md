@@ -1,10 +1,10 @@
 # Context: U-KIT-GESTURE-2 (generated: `python tools/ctx.py --round U-KIT-GESTURE-2`; never edit by hand)
-<!-- ctx-fingerprint {"card:code:TileStories/Assets/Framework/Services/Runtime/Gestures": "27d51631f876", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Components/Surfaces": "69be11bfa2c2", "card:ed:1.2.3": "2205afd3d8ef", "card:kit parts": "18c8af3ab7fb", "pack": "4f0cc42e9c3b", "proj_guides/domains/app-tab/_app-tab.md#2": "f71d430f4ff1", "proj_guides/domains/app-tab/_app-tab.md#25": "da39a3ee5e6b", "proj_guides/domains/app-tab/kit_use_audit.md#1": "da39a3ee5e6b"} -->
+<!-- ctx-fingerprint {"card:code:TileStories/Assets/Framework/Services/Runtime/Gestures": "27d51631f876", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Components/Surfaces": "69be11bfa2c2", "card:ed:1.2.3": "2205afd3d8ef", "card:kit parts": "10935e81e852", "pack": "9785dfa6fc6d", "proj_guides/domains/app-tab/_app-tab.md#2": "f71d430f4ff1", "proj_guides/domains/app-tab/_app-tab.md#25": "da39a3ee5e6b", "proj_guides/domains/app-tab/kit_use_audit.md#1": "da39a3ee5e6b"} -->
 
 - The floor, not the ceiling: plan from these cards, and descend with `ctx.py --level L2 <id>` (or L1 of any domain) wherever the plan needs more. The plan lists the nodes it read and any owner missing here (= a question).
 - Sources: proj_guides/domains/app-tab/_app-tab.md S25; proj_guides/domains/app-tab/_app-tab.md S2; proj_guides/domains/app-tab/kit_use_audit.md S1.
-- Owners named: 7; names that resolve to nothing: 0.
-- Bytes per card: L0 4599, rules 1771, code:Framework/Services/Runtime/Gestures 1231, code:Framework/Services/Runtime/Ui/Components/Surfaces 426, kit parts 832, ed:1.2.3 2663, kit:L2 858, kit parts in Paths 2119
+- Owners named: 10; names that resolve to nothing: 0.
+- Bytes per card: L0 4599, rules 1771, code:Framework/Services/Runtime/Gestures 1231, code:Framework/Services/Runtime/Ui/Components/Surfaces 426, kit parts 1626, ed:1.2.3 2663, kit:L2 858, kit parts in Paths 2114
 
 # L0 project (always; 5 dimensions, one line a node; descend: `ctx.py --level L1 <Domain>`, `--level L2 <id>`)
 
@@ -21,7 +21,7 @@
 - Media (176; Media L7) the media of a place and of the wall: the record (picture, video, audio, 3D, 360, animation), the place's...
 - PoiEditor (253; Editor) the POI Editor: the Editor assembly's home
 - Routes (0; no asm) routes, My list and suggestions (M10): today only its interface words
-- Services (641; Services L1) the shared ground every domain reads (words, media, audio, saves, metrics, speech, paths, the theme)...
+- Services (642; Services L1) the shared ground every domain reads (words, media, audio, saves, metrics, speech, paths, the theme)...
 - SharedPlay (0; no asm) several phones (M8): today only its interface words
 - Stories (0; no asm) stories, moments and the wall's scenes (M6): today only its interface words
 - TestKit (90; Editor.Tests) the test assemblies' homes: shared fixtures and the architecture guards
@@ -95,6 +95,10 @@ the Panel, Sheet, Top bar, Dialog and RoughFrame, their family USS; SheetStopRul
 
 # L2 design: the pack's kit parts (kit.md rows)
 
+- TsChip: file ``Ui/Components/Chips/TsChip.cs`` . block .ts-chip
+- The Chip: a filter or a suggestion, with icon, dot or value.
+- options: Words; Kind; On; IconDisc; Icon; IconAtEnd; Value; Kinds: filter, suggestion
+- demo pages: Level4, Levels, Marks, Pages, Sheet
 - TsCompare: file ``Ui/Components/Media/TsCompare.cs`` . block .ts-compare
 - The compare frame: then over now, cut at a handle or faded.
 - options: Framed
@@ -107,10 +111,18 @@ the Panel, Sheet, Top bar, Dialog and RoughFrame, their family USS; SheetStopRul
 - The CTA light round a lit part's shape, painted only outside it.
 - options: Shape; Radius; Sparks; Edged
 - demo pages: V12Page
+- TsIconButton: file ``Ui/Components/Buttons/TsIconButton.cs`` . block .ts-ibtn
+- The Icon button: the kit's disc in a 48 pt target.
+- options: Icon; Kind; Size; Context; OverMedia; Label; Named; Kinds: glass, solid, main, plain; Sizes: s, m, l; Contexts: chrome, field, head; Faces: balloon
+- demo pages: Gestures, Icons, ItemPage, Level4, Levels
 - TsRoughFrame: file ``Ui/Components/Surfaces/TsRoughFrame.cs`` . block .ts-rough-frame
 - Playful's hand-drawn part, painted past its box.
 - options: Seed; TailAt; Tail; TailSide; Sides: bottom, top, left, right
 - demo pages: -
+- TsVoiceRecorder: file ``Ui/Components/Talk/TsVoiceRecorder.cs`` . block .ts-vrec
+- The Voice recorder: veil, tap plate, hold pill and gestures.
+- options: -
+- demo pages: Pages
 
 # L2 editor: 1.2.3 Level 2 . Lines and light [decided] -- level 2: the outlines (normal, fine, CTA, chosen), the light line and the disc light, the...
 unity: LineRule (outline, ring, brush, light, halo) on TsSurface + TsVolume, TsGlint, TsRoughFrame; theme level-2 tokens (valores.md); TsDivider (Separators: track, light, symbol, tiles, flourish; --ts-line-*...
@@ -152,9 +164,9 @@ unity: LineRule (outline, ring, brush, light, halo) on TsSurface + TsVolume, TsG
 - TsText -- A line of words in one type role, on its size token.
 - TsTiles -- The tiles loader: five azulejo tiles moving in turn (Premium breathes, Playful...
 
-# L2 design: kit parts the Paths files use (9, most used first; reuse them, never copy)
+# L2 design: kit parts the Paths files use (8, most used first; reuse them, never copy)
 
-- EdgeIndicatorView, TsShowFrame, TsComet, TsStars, TsVoiceRecorder, TsField, TsMiniPlan, TsPanel, TsSheet; the full rows of the first 8 below, the rest `--level L2 kit:<Part>`
+- EdgeIndicatorView, TsShowFrame, TsComet, TsField, TsStars, TsPanel, TsMiniPlan, TsSheet
 - EdgeIndicatorView: file ``Ui/Components/Edge/EdgeIndicatorView.cs`` . block .ts-edge-indicator
 - The screen's edge a line leaves by, drawn for Helpers.
 - options: Icon; Angle; RunLength; EdgeLight
@@ -167,25 +179,25 @@ unity: LineRule (outline, ring, brush, light, halo) on TsSurface + TsVolume, TsG
 - The App tab effect "Comet": a gold trail along a path.
 - options: Ribbon
 - demo pages: -
-- TsStars: file ``Ui/Components/Helpers/TsStars.cs`` . block .ts-stars
-- The Stars (Level 3): 0-3 stars, the middle one larger.
-- options: Count
-- demo pages: Celebrations
-- TsVoiceRecorder: file ``Ui/Components/Talk/TsVoiceRecorder.cs`` . block .ts-vrec
-- The Voice recorder: veil, tap plate, hold pill and gestures.
-- options: -
-- demo pages: Pages
 - TsField: file ``Ui/Components/Fields/TsField.cs`` . block .ts-field
 - The Text field, search box and Field button of the kit.
 - options: Lead; Rest; Size; Chosen; Open; Kind; Context; Material; State; Value; Placeholder; PlaceholderShort; Lines; Lift; Error; Kinds: text, search, button; Sizes: regular, compact; Contexts: content, chrome; Materials: ...
 - demo pages: Helpers, Level4, Levels, MediaControls, Pages
-- TsMiniPlan: file ``Ui/Components/Media/TsMiniPlan.cs`` . block .ts-mini-plan
-- A mini-plan: a 360's compass tile or a wall seen from above.
-- options: Forms: Compass, Wall
-- demo pages: Helpers
+- TsStars: file ``Ui/Components/Helpers/TsStars.cs`` . block .ts-stars
+- The Stars (Level 3): 0-3 stars, the middle one larger.
+- options: Count
+- demo pages: Celebrations
 - TsPanel: file ``Ui/Components/Surfaces/TsPanel.cs`` . block .ts-panel
 - The Panel: the container that wears a surface kind (TsSurface); lit (CTA), with its head.
 - options: Kind; Size; Cta; Sizes: s, m, l
 - demo pages: Helpers, MediaControls, Pages, Templates, V11Page
+- TsMiniPlan: file ``Ui/Components/Media/TsMiniPlan.cs`` . block .ts-mini-plan
+- A mini-plan: a 360's compass tile or a wall seen from above.
+- options: Forms: Compass, Wall
+- demo pages: Helpers
+- TsSheet: file ``Ui/Components/Surfaces/TsSheet.cs`` . block .ts-sheet
+- The kit sheet: a dock form and a Peek/Half/Full stops form.
+- options: Title; Line; Stacked; GrabberOff; Fit; Side; HeadOff; Stops: peek, half, full
+- demo pages: Pages, Sheet, Templates
 
-- Total 15739 bytes (budget 28771: one section 22000, each more 2500, + the rules block)
+- Total 16530 bytes (budget 28771: one section 22000, each more 2500, + the rules block)

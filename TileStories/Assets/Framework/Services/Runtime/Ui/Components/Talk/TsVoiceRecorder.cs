@@ -36,8 +36,7 @@ namespace TileStories.Services
         private readonly List<float> _levels = new();
         private readonly IVisualElementScheduledItem _tick;
         private RecorderStep _step = RecorderStep.Idle;
-        private Vector2 _from;
-        private int _pointer = -1;
+        private readonly PressDrag _press;
         private float _previewFrom, _played;
         private IVoiceCapture _capture;
 
@@ -94,9 +93,10 @@ namespace TileStories.Services
             Add(_pill);
             Add(_lock);
             Add(_held);
-            RegisterCallback<PointerMoveEvent>(OnMove);
-            RegisterCallback<PointerUpEvent>(OnUp);
-            RegisterCallback<PointerCaptureOutEvent>(_ => { if (_step.Mode == RecorderMode.Pressed || VoiceRecorderRule.IsHold(_step.Mode)) Apply(VoiceRecorderRule.Up(_step, Clock())); });
+            _press = Gesture.Handed(this);
+            _press.Moved += Slide;
+            _press.Ended += _ => Apply(VoiceRecorderRule.Up(_step, Clock()));
+            _press.Cancelled += () => { if (_step.Mode == RecorderMode.Pressed || VoiceRecorderRule.IsHold(_step.Mode)) Apply(VoiceRecorderRule.Up(_step, Clock())); };
             _wave.RegisterCallback<GeometryChangedEvent>(e => { if (!Mathf.Approximately(e.oldRect.width, e.newRect.width)) Show(); });
             _tick = schedule.Execute(Tick).Every(TickMs);
             _tick.Pause();
@@ -134,11 +134,9 @@ namespace TileStories.Services
         public void Begin(IPointerEvent e)
         {
             if (_step.Mode != RecorderMode.Idle) return;
-            _from = e.position;
-            _pointer = e.pointerId;
             _levels.Clear();
             Apply(VoiceRecorderRule.Down(_step, Clock()));
-            this.CapturePointer(_pointer);
+            _press.Take(e.pointerId, e.position);
         }
 
         public void Pose(RecorderMode mode, float seconds, IReadOnlyList<float> levels, float played = 1f)
@@ -153,20 +151,11 @@ namespace TileStories.Services
             if (mode != RecorderMode.Idle) _tick.Pause();
         }
 
-        private void OnMove(PointerMoveEvent e)
+        private void Slide(Vector2 from, Vector2 at)
         {
-            if (e.pointerId != _pointer) return;
-            Vector2 d = (Vector2)e.position - _from;
+            Vector2 d = at - from;
             float target = Target();
             Apply(VoiceRecorderRule.Move(_step, d.x, d.y, target * CancelTargets, target * LockTargets));
-        }
-
-        private void OnUp(PointerUpEvent e)
-        {
-            if (e.pointerId != _pointer) return;
-            Apply(VoiceRecorderRule.Up(_step, Clock()));
-            if (_pointer >= 0 && this.HasPointerCapture(_pointer)) this.ReleasePointer(_pointer);
-            _pointer = -1;
         }
 
         private void Tick()
@@ -198,8 +187,7 @@ namespace TileStories.Services
             if (next.Mode == RecorderMode.Paused) _played = before == RecorderMode.Previewing && _played < 1f ? _played : 1f;
             if (before != RecorderMode.Idle && next.Mode == RecorderMode.Idle)
             {
-                if (_pointer >= 0 && this.HasPointerCapture(_pointer)) this.ReleasePointer(_pointer);
-                _pointer = -1;
+                _press.Cancel();
                 bool sent = next.Outcome == RecorderOutcome.Sent;
                 var clip = Capture.End(sent);
                 if (sent) Sent?.Invoke(new VoiceTake(next.Banked, _levels.ToArray(), clip));

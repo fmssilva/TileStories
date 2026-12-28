@@ -2,7 +2,6 @@
 // Bar: the gold bar at a marked block's left (ShowFrameRule.Bar, clipped to the view the client names), fading in then breathing (the motion door's Cue holds it whole); Ring: the CTA light (TsHalo Box) round
 // an element or a part of it; both re-seat every frame while shown. HelperZoom: the guide's move of a picture (eased, a fade under Reduce motion) and the visitor's pinch or Ctrl + wheel handed back (U-CL-CARD-WORLD).
 using System;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -112,11 +111,8 @@ namespace TileStories.Services
 
     public sealed class HelperZoom : IDisposable
     {
-        public const float WheelStep = 12f;
-
         private readonly VisualElement _frame, _picture, _driver;
         private readonly TwoFingerPinch _pinch = new();
-        private readonly Dictionary<int, Vector2> _fingers = new();
         private float _last = 1f;
 
         public HelperZoom(VisualElement frame, VisualElement picture, VisualElement driver)
@@ -125,9 +121,6 @@ namespace TileStories.Services
             _frame.AddManipulator(_pinch);
             _pinch.Began += () => _last = 1f;
             _pinch.Changed += Spread;
-            _frame.RegisterCallback<PointerDownEvent>(Track, TrickleDown.TrickleDown);
-            _frame.RegisterCallback<PointerMoveEvent>(Track, TrickleDown.TrickleDown);
-            _frame.RegisterCallback<PointerUpEvent>(Lift, TrickleDown.TrickleDown);
             _frame.RegisterCallback<WheelEvent>(Wheel, TrickleDown.TrickleDown);
         }
 
@@ -165,46 +158,21 @@ namespace TileStories.Services
         {
             float factor = _last > 0f ? scale / _last : 1f;
             _last = scale;
-            Pinched?.Invoke(factor, _frame.WorldToLocal(Mid()));
+            Pinched?.Invoke(factor, _frame.WorldToLocal(_pinch.Mid));
         }
-
-        private void Track(PointerDownEvent e) => _fingers[e.pointerId] = e.position;
-
-        private void Track(PointerMoveEvent e)
-        {
-            if (_fingers.ContainsKey(e.pointerId)) _fingers[e.pointerId] = e.position;
-        }
-
-        private void Lift(PointerUpEvent e) => _fingers.Remove(e.pointerId);
 
         private void Wheel(WheelEvent e)
         {
             if (!e.ctrlKey && !e.commandKey) return;
-            Pinched?.Invoke(Mathf.Pow(2f, -e.delta.y / WheelStep), _frame.WorldToLocal(e.mousePosition));
+            Pinched?.Invoke(GestureRule.WheelFactor(e.delta.y), _frame.WorldToLocal(e.mousePosition));
             e.StopPropagation();
-        }
-
-        private Vector2 Mid()
-        {
-            Vector2 sum = Vector2.zero;
-            int n = 0;
-            foreach (var p in _fingers.Values)
-            {
-                sum += p;
-                if (++n == 2) break;
-            }
-            return n > 0 ? sum / n : _frame.worldBound.center;
         }
 
         public void Dispose()
         {
             Stop();
             _frame.RemoveManipulator(_pinch);
-            _frame.UnregisterCallback<PointerDownEvent>(Track, TrickleDown.TrickleDown);
-            _frame.UnregisterCallback<PointerMoveEvent>(Track, TrickleDown.TrickleDown);
-            _frame.UnregisterCallback<PointerUpEvent>(Lift, TrickleDown.TrickleDown);
             _frame.UnregisterCallback<WheelEvent>(Wheel, TrickleDown.TrickleDown);
-            _fingers.Clear();
         }
     }
 }

@@ -1,3 +1,6 @@
+// The wall's time control: stop now, ruler, As painted, Done.
+// A "Through time" chip opens it; a drag on the ruler follows the finger (Gesture.Press), a tap sweeps there, As painted sweeps home;
+// Done or 25 s untouched close it. Every sweep is the wall's one runner (WallTimeHost.Sweeper); it writes TimeState only.
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -8,12 +11,6 @@ using TileStories.Wall;
 
 namespace TileStories.WallTime
 {
-    // The time control (the Lab's world/time-control.js and time-control.css, round B1): one control on the app's glass, the wall's one
-    // clock under the visitor's finger. A "Through time" chip opens it; three rows: the stop now (its date and name), the track over the
-    // stops the visitor sees (equal steps, each stop's words under its tick) and the actions (As painted -- the wall's home -- and Done).
-    // A drag follows the finger, a tap on the track sweeps there, As painted sweeps home; Done or 25 s untouched close it and the wall
-    // goes home. Every sweep is the wall's one runner (WallTimeHost.Sweeper); a drag stops it. It mounts into the scene's UIDocument (the
-    // Shared PanelSettings) and writes TimeState only (TimeMover.Visitor / Home).
     public class TimeControlView : MonoBehaviour
     {
         public const string RootName = "ts-time-root";
@@ -35,7 +32,6 @@ namespace TileStories.WallTime
         private readonly List<VisualElement> _tickMarks = new List<VisualElement>();
         private float _lastTouch;
         private IVisualElementScheduledItem _idle;
-        private Vector2 _pressAt;
         private bool _dragging;
 
         public bool IsOpen => _panel != null && _panel.style.display == DisplayStyle.Flex;
@@ -62,14 +58,12 @@ namespace TileStories.WallTime
             _root?.RemoveFromHierarchy();
         }
 
-        // Build the control on the document for this clock (no Years axis: nothing to show)
         public void Mount(TimeState state)
         {
             var axis = state?.Rule.YearsAxis;
             if (axis == null || _root != null) return;
             _state = state;
             _sweeper = wallSession != null ? WallTimeHost.Of(wallSession).Sweeper : null;
-            // - the visitor's language (no profile service: the wall's fallback)
             _language = AppProfile.Service?.Language.Lang;
             if (string.IsNullOrEmpty(_language))
                 _language = WallLanguageRule.Fallback(wallSession != null && wallSession.Config != null ? wallSession.Config.langs : null);
@@ -88,7 +82,7 @@ namespace TileStories.WallTime
             _panel.style.display = DisplayStyle.None;
             _value = new Label { name = "ts-time-value" };
             _value.AddToClassList("ts-time__value");
-            _value.AddToClassList("ts-el--display");   // the theme's display face (its type roles decide every face)
+            _value.AddToClassList("ts-el--display");
             _panel.Add(_value);
             _panel.Add(BuildRuler(axis));
             var acts = new VisualElement();
@@ -103,11 +97,7 @@ namespace TileStories.WallTime
             document.rootVisualElement.Add(_root);
             ThemeController.Apply(document.rootVisualElement);
             _state.Changed += OnTimeChanged;
-            // - the chip hides under a screen control (the guide's panel, a sheet) or a shown wall panel (a pinched tablet's buttons): never a
-            //   ghost pill through it
             _root.schedule.Execute(HideWhenCovered).Every(100);
-            // - the chip and the open control stand at the side of the wall's world: the wall's pieces keep clear of them (WorldLayer,
-            //   WP-64: Azu's home, the wall panels); hidden (display none) they have no rectangle
             if (wallSession != null)
             {
                 var layer = WorldLayer.Of(wallSession);
@@ -130,7 +120,6 @@ namespace TileStories.WallTime
             _root.style.visibility = covered ? Visibility.Hidden : Visibility.Visible;
         }
 
-        // Open the control from its chip
         public void Open()
         {
             if (_panel == null) return;
@@ -143,7 +132,6 @@ namespace TileStories.WallTime
             Draw();
         }
 
-        // Done: close, and the wall glides home
         public void Close()
         {
             if (_panel == null) return;
@@ -154,14 +142,12 @@ namespace TileStories.WallTime
             if (wallSession != null) WallTimeHost.Of(wallSession).ControlOpen = false;
         }
 
-        // As painted: the wall's home, gliding
         public void GoHome()
         {
             Touch();
             Glide(TimeRule.Home(_state.Rule.YearsAxis), TimeMover.Home);
         }
 
-        // Move to a share of the track now (a drag)
         public void SetShare(float share)
         {
             Touch();
@@ -169,7 +155,6 @@ namespace TileStories.WallTime
             _state.SetTime(_state.Rule.YearsId, System.Math.Round(TimeControlRule.ValueOf(_ticks, share), 2), TimeMover.Visitor);
         }
 
-        // Sweep to a share of the track (a tap)
         public void SweepTo(float share)
         {
             Touch();
@@ -205,30 +190,24 @@ namespace TileStories.WallTime
             _thumb.AddToClassList("ts-time__thumb");
             _ruler.Add(_thumb);
 
-            _ruler.RegisterCallback<PointerDownEvent>(e =>
+            var press = Gesture.Press(_ruler, leftOnly: false);
+            press.Swallows = false;
+            press.Started += _ => _dragging = false;
+            press.Moved += (from, at) =>
             {
-                _pressAt = e.localPosition;
-                _dragging = false;
-                _ruler.CapturePointer(e.pointerId);
-            });
-            _ruler.RegisterCallback<PointerMoveEvent>(e =>
-            {
-                if (!_ruler.HasPointerCapture(e.pointerId)) return;
-                if (!_dragging && Mathf.Abs(e.localPosition.x - _pressAt.x) < 6f) return;
+                if (!_dragging && Mathf.Abs(at.x - from.x) < GestureRule.RulerSlop) return;
                 _dragging = true;
-                SetShare(ShareAt(e.localPosition.x));
-            });
-            _ruler.RegisterCallback<PointerUpEvent>(e =>
+                SetShare(ShareAt(_ruler.WorldToLocal(at).x));
+            };
+            press.Ended += at =>
             {
-                if (!_ruler.HasPointerCapture(e.pointerId)) return;
-                _ruler.ReleasePointer(e.pointerId);
-                if (!_dragging) SweepTo(ShareAt(e.localPosition.x));
+                if (!_dragging) SweepTo(ShareAt(_ruler.WorldToLocal(at).x));
                 _dragging = false;
-            });
+            };
+            press.Cancelled += () => _dragging = false;
             return _ruler;
         }
 
-        // The share of the track under a point of the ruler (the track spans the ruler's content box)
         private float ShareAt(float x)
         {
             float width = _ruler.contentRect.width;
@@ -240,7 +219,6 @@ namespace TileStories.WallTime
             if (moved.Axis == _state.Rule.YearsId) Draw();
         }
 
-        // The value line, the thumb, the fill, the current tick and As painted's quiet state follow the clock
         private void Draw()
         {
             if (_state == null || _value == null) return;
@@ -257,7 +235,6 @@ namespace TileStories.WallTime
             _home.EnableInClassList("ts-time__chip--quiet", atHome);
         }
 
-        // Sweep from where the wall is to v (the wall's one runner: its places' beats, Calm, Reduce Motion); no runner: there at once
         private void Glide(double target, TimeMover by)
         {
             if (_sweeper != null) _sweeper.Run(_state.Rule.YearsId, target, by);

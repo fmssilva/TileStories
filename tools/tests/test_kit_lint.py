@@ -215,6 +215,11 @@ class OwnerRuleTests(unittest.TestCase):
         self.assertEqual([], hit("pointer capture by hand", "Assets/Framework/Services/Runtime/Gestures/PinchPan.cs", code))
         self.assertEqual([], hit("pointer capture by hand", CARD, "class V { // Frame.CapturePointer(id)\n string s = \"CapturePointer(\"; }"))
 
+    def test_25_a_mouse_capture_by_hand_is_red_too(self):
+        code = "class V { void D(MouseDownEvent e) { Frame.CaptureMouse(); MouseCaptureController.CaptureMouse(this); bool h = Frame.HasMouseCapture(); } }"
+        self.assertEqual(["CaptureMouse(", "MouseCaptureController."], hit("pointer capture by hand", CARD, code))
+        self.assertEqual([], hit("pointer capture by hand", "Assets/Framework/Services/Runtime/Gestures/PressDrag.cs", code))
+
     def test_25_a_screen_finger_set_is_red_a_world_touch_set_and_the_part_not(self):
         screen = "class V { Dictionary<int, Vector2> _f = new(); void A() { x.RegisterCallback<PointerDownEvent>(D); } }"
         self.assertEqual(["Dictionary<int,Vector2>"], [k.replace(" ", "") for k in hit("finger set by hand", CARD, screen)])

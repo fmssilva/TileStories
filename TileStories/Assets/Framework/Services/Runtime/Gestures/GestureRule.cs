@@ -1,5 +1,5 @@
 // The gesture part's thresholds and steps, pure: one table.
-// Swipe claims past SwipeGrabRule.Slop; a hold-carry hands off past CarrySlop before CarryHold; the menu hold is LongPress's; taps are TapRule's.
+// Swipe claims past SwipeGrabRule.Slop; a hold-carry hands off past CarrySlop before CarryHold; a ruler press follows past RulerSlop sideways; taps are TapRule's.
 // Pinch: the spread's change since the last move, about the fingers' middle; Ctrl + wheel doubles every WheelNotchesPerDoubling notches.
 using UnityEngine;
 
@@ -9,6 +9,7 @@ namespace TileStories.Services
     {
         public const float CarryHold = 0.35f;
         public const float CarrySlop = 8f;
+        public const float RulerSlop = 6f;
         public const float WheelNotchesPerDoubling = 12f;
 
         public enum HoldStep { Waiting, HandedOff, Due }

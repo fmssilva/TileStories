@@ -1,6 +1,6 @@
 // Fingers on a frame: drag or pan, pinch, taps, Ctrl + wheel.
 // The gesture part's pinch-pan form (U-KIT-GESTURE; was Media's PreviewSurface): Takes gates a press, TakesOneFinger a lone finger (else it stays the page's).
-// Clients: the 3D / 360 stages (card and Media) and the card's zoom-pan picture; the client keeps its own maths (TurntableRule, ZoomPanRule).
+// A finger another element captured (the page's scroll) leaves it at the next touch-down. Clients: the 3D / 360 stages and the card's zoom picture.
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -50,6 +50,7 @@ namespace TileStories.Services
         private void OnDown(PointerDownEvent evt)
         {
             if (!Takes()) return;
+            DropTakenElsewhere();
             _fingers.Set(evt.pointerId, evt.localPosition);
             if (_fingers.Count == 1)
             {
@@ -112,6 +113,17 @@ namespace TileStories.Services
             if (PinchRule.DoubleTap(_lastTapAt, now)) { _lastTapAt = -1; DoubleTapped?.Invoke(); return; }
             _lastTapAt = now;
             Tapped?.Invoke(at);
+        }
+
+        private void DropTakenElsewhere()
+        {
+            var panel = Frame.panel;
+            if (panel == null) return;
+            foreach (int id in new System.Collections.Generic.List<int>(_fingers.Ids))
+            {
+                var holder = panel.GetCapturingElement(id);
+                if (holder != null && holder != Frame) Lift(id);
+            }
         }
 
         private void Lift(int pointerId)

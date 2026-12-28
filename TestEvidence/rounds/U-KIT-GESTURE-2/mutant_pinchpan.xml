@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Failed(Child)" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-28 03:58:02Z" end-time="2026-12-28 03:58:06Z" duration="4.0941926">
+  <test-suite type="TestSuite" id="3670" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2263" result="Failed" site="Child" start-time="2026-12-28 03:58:02Z" end-time="2026-12-28 03:58:06Z" duration="4.094193" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="SetUpFixture" id="1052" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="2229" result="Failed" site="Child" start-time="2026-12-28 03:58:02Z" end-time="2026-12-28 03:58:06Z" duration="4.063708" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="34884" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="3665" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2229" result="Failed" site="Child" start-time="2026-12-28 03:58:02Z" end-time="2026-12-28 03:58:06Z" duration="4.013701" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="3666" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="2229" result="Failed" site="Child" start-time="2026-12-28 03:58:02Z" end-time="2026-12-28 03:58:06Z" duration="4.000173" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="2870" name="GestureFormsTests" fullname="TileStories.Tests.GestureFormsTests" classname="TileStories.Tests.GestureFormsTests" runstate="Runnable" testcasecount="7" result="Failed" site="Child" start-time="2026-12-28 03:58:02Z" end-time="2026-12-28 03:58:02Z" duration="0.293845" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Services" />
+            </properties>
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="2874" name="PinchPan_AFingerTheScrollTook_LeavesTheFrame_SoTheNextFingerNeverPinchesAt1x" fullname="TileStories.Tests.GestureFormsTests.PinchPan_AFingerTheScrollTook_LeavesTheFrame_SoTheNextFingerNeverPinchesAt1x" methodname="PinchPan_AFingerTheScrollTook_LeavesTheFrame_SoTheNextFingerNeverPinchesAt1x" classname="TileStories.Tests.GestureFormsTests" runstate="Runnable" seed="2000961412" result="Failed" start-time="2026-12-28 03:58:02Z" end-time="2026-12-28 03:58:02Z" duration="0.283101" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  the scroll's finger is not half of a pinch: no jump
+  Expected: 0
+  But was:  1
+]]></message>
+                <stack-trace><![CDATA[at TileStories.Tests.GestureFormsTests+<PinchPan_AFingerTheScrollTook_LeavesTheFrame_SoTheNextFingerNeverPinchesAt1x>d__18.MoveNext () [0x001b9] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Services\Tests\PlayMode\GestureFormsTests.cs:205
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="3649" name="TimeControlSceneTests" fullname="TileStories.Tests.TimeControlSceneTests" classname="TileStories.Tests.TimeControlSceneTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-28 03:58:02Z" end-time="2026-12-28 03:58:06Z" duration="3.702396" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="WallTime" />
+            </properties>
+            <test-suite type="ParameterizedMethod" id="3657" name="Prints_GestureMid" fullname="TileStories.Tests.TimeControlSceneTests.Prints_GestureMid" classname="TileStories.Tests.TimeControlSceneTests" runstate="Explicit" testcasecount="2" result="Passed" start-time="2026-12-28 03:58:02Z" end-time="2026-12-28 03:58:06Z" duration="3.698521" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <test-case id="3655" name="Prints_GestureMid(&quot;before&quot;)" fullname="TileStories.Tests.TimeControlSceneTests.Prints_GestureMid(&quot;before&quot;)" methodname="Prints_GestureMid" classname="TileStories.Tests.TimeControlSceneTests" runstate="Runnable" seed="1872903910" result="Passed" start-time="2026-12-28 03:58:02Z" end-time="2026-12-28 03:58:06Z" duration="3.694512" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 232ms.
+
+IgnoreFailingMessages:true
+[Waits] UntilSettled hit its cap 1 times: SearchSceneFixture's ready wait: 9 markers revealing
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 2 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -504,8 +504,3 @@ Assets/Framework/AppShell/Runtime/Onboarding/Screen/ScanFrameView.cs: TsShowFram
 
 ## 25 gesture by hand · pointer captures and finger sets outside the gesture part (U-KIT-GESTURE snapshot); a reason a line
 Assets/Framework/Card/Runtime/Blocks/Guides/AudioScrubber.cs: CapturePointer( x1 (pointer capture by hand) | why: C9 the scrub bar becomes TsProgress's seek drag in U-CL-CARD-3
-Assets/Framework/Services/Runtime/Ui/Components/Helpers/HelperMarks.cs: Dictionary<int, Vector2> x1 (finger set by hand) | why: the Helpers' zoom keeps its own midpoint fingers; TwoFingerPinch.Mid takes over in U-KIT-GESTURE-2
-Assets/Framework/Services/Runtime/Ui/Components/Media/TsCompare.cs: CapturePointer( x1 (pointer capture by hand) | why: the compare handle drag → Gesture.Press in U-KIT-GESTURE-2
-Assets/Framework/Services/Runtime/Ui/Components/Messages/TsProgress.cs: CapturePointer( x1 (pointer capture by hand) | why: the seek drag → Gesture.Press in U-KIT-GESTURE-2
-Assets/Framework/Services/Runtime/Ui/Components/Talk/TsVoiceRecorder.cs: CapturePointer( x1 (pointer capture by hand) | why: the hold-slide pill → the hold forms in U-KIT-GESTURE-2
-Assets/Framework/WallTime/Runtime/Control/Screen/TimeControlView.cs: CapturePointer( x1 (pointer capture by hand) | why: T2 the ruler drag → TsSlider in WallTime's U-CL round (U-KIT-USE-AUDIT T2; U-KIT-GESTURE-2 if it comes first)

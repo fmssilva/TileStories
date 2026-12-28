@@ -19,9 +19,11 @@ namespace TileStories.Services
         public TsBadge NowTag { get; }
         public float Position { get; private set; } = ThenNowRule.Start;
         public string Mode { get; private set; } = ThenNowRule.Slide;
-        public bool Dragging { get; private set; }
+        public bool Dragging => _press.IsDragging;
 
         public event Action<float> Moved;
+
+        private readonly PressDrag _press;
 
         [UxmlAttribute] public bool Framed { get => ClassListContains(Block + "--framed"); set => EnableInClassList(Block + "--framed", value); }
 
@@ -45,9 +47,9 @@ namespace TileStories.Services
             Add(Handle);
             ThenTag = Tag("then-tag", Block + "__tag--then");
             NowTag = Tag("now-tag", Block + "__tag--now");
-            RegisterCallback<PointerDownEvent>(OnDown);
-            RegisterCallback<PointerMoveEvent>(OnMove);
-            RegisterCallback<PointerUpEvent>(OnUp);
+            _press = Gesture.Press(this);
+            _press.Started += at => Follow(this.WorldToLocal(at).x);
+            _press.Moved += (_, at) => Follow(this.WorldToLocal(at).x);
             RegisterCallback<GeometryChangedEvent>(_ => Then.style.width = contentRect.width);
             Show();
         }
@@ -101,30 +103,6 @@ namespace TileStories.Services
         {
             tag.Words = words ?? "";
             tag.style.display = string.IsNullOrEmpty(words) ? DisplayStyle.None : DisplayStyle.Flex;
-        }
-
-        private void OnDown(PointerDownEvent evt)
-        {
-            if (evt.button != 0 && evt.pointerType == UnityEngine.UIElements.PointerType.mouse) return;
-            this.CapturePointer(evt.pointerId);
-            Dragging = true;
-            Follow(evt.localPosition.x);
-            evt.StopPropagation();
-        }
-
-        private void OnMove(PointerMoveEvent evt)
-        {
-            if (!Dragging || !this.HasPointerCapture(evt.pointerId)) return;
-            Follow(evt.localPosition.x);
-            evt.StopPropagation();
-        }
-
-        private void OnUp(PointerUpEvent evt)
-        {
-            if (!this.HasPointerCapture(evt.pointerId)) return;
-            this.ReleasePointer(evt.pointerId);
-            Dragging = false;
-            evt.StopPropagation();
         }
 
         private void Follow(float x)

@@ -106,7 +106,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsIcons* | - | `Ui/Components/Icons/TsIcons.cs` | The kit's icons by function: drawing, family, state pair, frames, mood. | - | Gestures, Icons, ItemPage, Level4, Pages |
 | TsPeriodKey | .ts-period-key | `Ui/Components/Timeline/TsPeriodKey.cs` | The period key: the one raised date key, worn by the sub-row's period keys and the period head's key (AT-261). | - | Levels |
 | TsPressable* | - | `Ui/Components/Buttons/TsPressable.cs` | The kit's tap base: still, pressed, lit and strong states. | Tones: danger, system | - |
-| TsProgress | .ts-progress | `Ui/Components/Messages/TsProgress.cs` | Progress as a bar, segments or a media time bar, with its two clocks. | Thin; Listening; Marks; Shapes: bar, segments, time | Levels, Marks, Pages |
+| TsProgress | .ts-progress | `Ui/Components/Messages/TsProgress.cs` | Progress as a bar, segments or a media time bar. | Thin; Listening; Marks; Shapes: bar, segments, time | Levels, Marks, Pages |
 | TsSegmented | .ts-seg | `Ui/Components/Controls/TsSegmented.cs` | The Segmented control: two to five exclusive segments, the chosen one marked. | Selected; Size; Selections: thumb, fill, auto; Sizes: regular, compact | Levels, MediaControls, Pages, TapLooks, Templates |
 | TsSlider | .ts-slider | `Ui/Components/Controls/TsSlider.cs` | The Slider: Unity's Slider on the theme's tokens, with marks. | Words; Value; ValueHidden | Pages, V12Page |
 | TsStars | .ts-stars | `Ui/Components/Helpers/TsStars.cs` | The Stars (Level 3): 0-3 stars, the middle one larger. | Count | Celebrations |
@@ -196,9 +196,9 @@ tracks fingers itself (kit_lint section 25). Thresholds: `GestureRule`. Demo pag
 
 | entry | file | what | calls |
 |---|---|---|---|
-| Gesture | `Services/Runtime/Gestures/Gesture.cs` | The kit's one gesture door: swipe, press, pinch-pan, hold-carry. | Swipe, Press, Pinch, Carry |
+| Gesture | `Services/Runtime/Gestures/Gesture.cs` | The kit's one gesture door: swipe, press, pinch-pan, hold-carry. | Swipe, Press, Handed, Pinch, Carry |
 | SwipeGrab | `Services/Runtime/Gestures/SwipeGrab.cs` | A swipeable part claims a finger once it moved, never at touch-down. | - |
-| PressDrag | `Services/Runtime/Gestures/PressDrag.cs` | A drag that starts at touch-down: the finger is the part's. | Down, Move, Up, Cancel |
+| PressDrag | `Services/Runtime/Gestures/PressDrag.cs` | A drag that starts at touch-down: the finger is the part's. | Down, Take, Move, Up, Cancel |
 | PinchPan | `Services/Runtime/Gestures/PinchPan.cs` | Fingers on a frame: drag or pan, pinch, taps, Ctrl + wheel. | Clear |
 | HoldCarry | `Services/Runtime/Gestures/HoldCarry.cs` | Hold a thing to lift and carry it; dragging first scrolls. | Down, Move, Tick, End, Let |
 | TwoFingerPinch | `Services/Runtime/Gestures/TwoFingerPinch.cs` | Two fingers on an element as one pinch: began, spread scale, ended. | Begin, Spread, End |

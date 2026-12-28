@@ -1,3 +1,6 @@
+// The wall's time control on LivingRoom, by real taps and drags.
+// The chip opens it at home; a drag moves the years, a tap sweeps, As painted sweeps home; the card's chip says the year and its x
+// takes the wall home; Done closes it. Prints_GestureMid: the ruler mid-drag (U-KIT-GESTURE-2).
 using System.Collections;
 using NUnit.Framework;
 using UnityEngine;
@@ -10,14 +13,9 @@ using TileStories.Services;
 
 namespace TileStories.Tests
 {
-    // The wall's time on the REAL LivingRoom scene, with real taps and drags on the panel (the Lab's world/time-control.js and
-    // time-card.js): the chip opens the control at the wall's home; a drag moves the years and the value line follows; a tap on the track
-    // sweeps there (the wall's one runner); As painted sweeps home; the card's chip says the year while the wall is away and its x takes
-    // the wall home; Done closes the control and the wall goes home.
     [Category("WallTime")]
     public class TimeControlSceneTests : SearchSceneFixture
     {
-        // A fresh wall before every test: the wall's time and its control keep their state between tests, no reset seam (red on a shared wall: Done_ClosesTheControl)
         protected override string ReloadsEachTest => "the wall's time and its control keep their state between tests, no reset seam (red on a shared wall: Done_ClosesTheControl)";
 
         private TimeControlView _control;
@@ -46,7 +44,6 @@ namespace TileStories.Tests
             yield return CardTestInput.Tap(e.panel, e.worldBound.center);
         }
 
-        // A point of the ruler's track at a share of its width, in panel coordinates
         private Vector2 RulerAt(float share)
         {
             var r = _control.Ruler;
@@ -55,7 +52,6 @@ namespace TileStories.Tests
             return new Vector2(left + share * r.contentRect.width, box.center.y);
         }
 
-        // Until the wall's sweep arrives (at most SweepCapSeconds: the longest sweep's, TimeFixedRules.SweepMaxSeconds, with room)
         private IEnumerator Settle()
         {
             Assert.IsTrue(_host.Sweeper.Running, "precondition: a sweep runs");
@@ -113,7 +109,6 @@ namespace TileStories.Tests
             Assert.IsNotNull(chip, "the chip sits in the card");
             Assert.AreEqual(DisplayStyle.Flex, chip.resolvedStyle.display, "shown while the wall is away");
             StringAssert.StartsWith("In 1755", chip.text);
-            // - under the hero and its pieces (Azu's panel on the card since U-DC20), above the card's first section
             var content = chip.parent;
             int at = content.IndexOf(chip);
             Assert.AreEqual(0, content.IndexOf(content.Q(className: "card-hero")), "precondition: the hero first");
@@ -131,8 +126,6 @@ namespace TileStories.Tests
             Assert.AreEqual(DisplayStyle.None, chip.resolvedStyle.display, "and the chip goes");
         }
 
-        // DC-307: the painting's Quick Facts end on «Its life» (built 1500 · lost 1755 · today, from its place data); a real tap on a
-        // dot takes the wall to that year and the card's chip says it
         [UnityTest]
         public IEnumerator LifeLine_ADotsRealTap_TakesTheWallToItsYear_AndTheChipSaysIt()
         {
@@ -147,7 +140,6 @@ namespace TileStories.Tests
             Assert.GreaterOrEqual(built.Hit.worldBound.width, 44f, "a dot is a touch target");
             Assert.AreEqual(built.Mark.worldBound.center.y, facts.LifeDots[2].Mark.worldBound.center.y, 0.5f, "the dots on one line");
 
-            // - the row near the top of the view, clear of the bar at the bottom (ScrollTo leaves it on the bottom edge, under the bar)
             var scroll = Card.Sheet.Stack.Scroll;
             scroll.scrollOffset += new Vector2(0f, facts.Life.worldBound.yMin - scroll.contentViewport.worldBound.yMin - 120f);
             yield return CardTestInput.Settle(0.3f);
@@ -172,7 +164,24 @@ namespace TileStories.Tests
             Assert.AreEqual(DisplayStyle.Flex, _control.EntryButton.resolvedStyle.display, "the chip is back");
         }
 
-        // The Years axis's stop indices by id, and its home
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_GestureMid([Values("before", "after")] string run)
+        {
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                yield return TapOn(_control.EntryButton);
+                yield return CardTestInput.Settle(0.4f);
+                var panel = _control.Ruler.panel;
+                var home = RulerAt((float)TimeControlRule.ShareOf(_control.Ticks, Years));
+                CardTestInput.TouchDown(panel, home);
+                yield return null;
+                for (int i = 1; i <= 6; i++) { CardTestInput.TouchMove(panel, home + new Vector2(12f * i, 0f)); yield return null; }
+                yield return RoundPrint("U-KIT-GESTURE-2", "ruler_mid_" + run);
+                CardTestInput.TouchUp(panel, home + new Vector2(72f, 0f));
+                yield return null;
+            }
+        }
+
         private readonly struct TimeAxisDefinitionView
         {
             private readonly TimeState _s;

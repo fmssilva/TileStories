@@ -15,6 +15,7 @@ namespace TileStories.Services
 
         public bool Active { get; private set; }
         public float Scale { get; private set; } = 1f;
+        public Vector2 Mid => _fingers.Count > 0 ? _fingers.Mid() : target?.worldBound.center ?? Vector2.zero;
 
         private readonly Fingers _fingers = new();
         private float _span0;

@@ -912,11 +912,11 @@ OWNER_RULES = (
               ("TsIconButton", "Slot", "TsChevron", "MenuHeader", "HeadRow"),
               scope=lambda p, code: p.startswith("Assets/Framework/Card/")),
     OwnerRule("25 gesture by hand", "pointer capture by hand",
-              r"\bCapturePointer\s*\(|\bPointerCaptureHelper\s*\.",
+              r"\bCapturePointer\s*\(|\bCaptureMouse\s*\(|\bPointerCaptureHelper\s*\.|\bMouseCaptureController\s*\.",
               # the gesture part owns every finger it keeps (Gesture: swipe, press, pinch-pan, hold-carry; TwoFingerPinch; U-KIT-GESTURE)
               (GESTURES,),
               "a pointer captured by hand: ask the gesture part, Gesture.Swipe / Press / Pinch / Carry (kit.md «Gestures»)",
-              ("CapturePointer", "PointerCaptureHelper")),
+              ("CapturePointer", "CaptureMouse", "PointerCaptureHelper", "MouseCaptureController")),
     OwnerRule("25 gesture by hand", "finger set by hand",
               r"\bDictionary\s*<\s*int\s*,\s*Vector2\s*>",
               # a screen part that tracks its own fingers: the part's pinch-pan or TwoFingerPinch hold them (world touches are the world container's)

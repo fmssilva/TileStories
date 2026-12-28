@@ -187,6 +187,36 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
+        public IEnumerator PinchPan_AFingerTheScrollTook_LeavesTheFrame_SoTheNextFingerNeverPinchesAt1x()
+        {
+            var frame = Area(0f, 0f, 300f, 300f);
+            yield return null;
+            var pinch = Gesture.Pinch(frame);
+            pinch.TakesOneFinger = () => false;
+            int pinched = 0;
+            float factor = 0f;
+            pinch.Pinched += (f, _) => { factor = f; pinched++; };
+
+            yield return Finger(0, TouchPhase.Began, new Vector2(100f, 150f));
+            Assert.IsFalse(frame.HasPointerCapture(Id(0)), "at 1x one finger stays the page's");
+            yield return Steal(0);
+            yield return Finger(1, TouchPhase.Began, new Vector2(200f, 150f));
+            yield return Finger(1, TouchPhase.Moved, new Vector2(250f, 150f));
+            Assert.AreEqual(0, pinched, "the scroll's finger is not half of a pinch: no jump");
+            Assert.IsTrue(_thief.HasPointerCapture(Id(0)), "the scroll keeps its finger");
+            yield return Finger(1, TouchPhase.Ended, new Vector2(250f, 150f));
+            _thief.ReleasePointer(Id(0));
+            yield return Finger(0, TouchPhase.Ended, Vector2.zero);
+
+            yield return Finger(2, TouchPhase.Began, new Vector2(100f, 150f));
+            yield return Finger(3, TouchPhase.Began, new Vector2(200f, 150f));
+            yield return Finger(3, TouchPhase.Moved, new Vector2(250f, 150f));
+            Assert.AreEqual(1.5f, factor, 0.01f, "two fresh fingers at 1x still pinch");
+            yield return Finger(3, TouchPhase.Ended, new Vector2(250f, 150f));
+            yield return Finger(2, TouchPhase.Ended, new Vector2(100f, 150f));
+        }
+
+        [UnityTest]
         public IEnumerator TwoFingerPinch_ALostFingerEndsThePinch()
         {
             var area = Area(0f, 0f, 300f, 300f);
