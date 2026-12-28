@@ -1,3 +1,6 @@
+// The gallery block: the POI's pictures in four looks.
+// carousel (swipe track + dots), grid (the kit media grid, two a row), filmstrip (large + strip), stack (up to three fanned prints).
+// Pictures are CardImage (kit plain media frames) through the block's scope; best_of / wow / strip draw GalleryMediaLook.
 using System.Collections.Generic;
 using UnityEngine.UIElements;
 using TileStories.Data;
@@ -5,18 +8,8 @@ using TileStories.Services;
 
 namespace TileStories.Card
 {
-    // The gallery block (_3.1 Tier 2): the POI's pictures in one of four looks, and in every look a tap on a picture opens
-    // it full screen (the lightbox: the shared PictureViewer, one page per picture, caption + credit under it).
-    //   carousel  -- one picture at a time on a horizontal swipe track, dots under it following the scroll
-    //   grid      -- small pictures two per row
-    //   filmstrip -- one large picture + caption, the others as a strip of small ones; a tap on a small one shows it large
-    //   stack     -- up to three pictures fanned like prints, "n pictures" under them
-    // Only complete rows are shown (a picture MediaPathRule accepts). Pictures load through the block's own media scope.
-    // The media looks the card adds (best_of, wow, strip) draw the place's media set instead, through GalleryMediaLook (MediaLook).
-    // Only classes here; Media.uss holds every size and colour.
     public sealed class GalleryBlockView : IBlockView
     {
-        // One picture on the card: its tap target, its CardImage, its caption (carousel only), its page in the lightbox
         public sealed class Shot
         {
             public VisualElement Box;
@@ -32,22 +25,17 @@ namespace TileStories.Card
         }
 
         public VisualElement Root { get; }
-        // carousel / filmstrip: the horizontal track of pictures (the filmstrip's small ones)
         public ScrollView Track { get; }
-        // carousel: one dot per picture, the shown one marked
         public VisualElement Dots { get; }
-        // filmstrip: the large picture and its caption
         public CardImage Main { get; }
         public Label MainCaption { get; }
-        // stack: "n pictures"
         public Label Count { get; }
-        // grid / stack: the pictures' own container
         public VisualElement Grid { get; }
+        public TsMediaGrid Rows { get; }
 
         public GalleryMediaLook MediaLook { get; private set; }
         public IReadOnlyList<Shot> Shots => _shown;
         public int PictureCount => _pictures.Count;
-        // filmstrip: which picture is large; carousel: which one the dots mark
         public int Current { get; private set; }
 
         private readonly List<Shot> _pool = new();
@@ -62,11 +50,7 @@ namespace TileStories.Card
             Root = new VisualElement();
             Root.AddToClassList("card-block");
             Root.AddToClassList("card-gallery");
-            Track = new ScrollView(ScrollViewMode.Horizontal)
-            {
-                horizontalScrollerVisibility = ScrollerVisibility.Hidden,
-                verticalScrollerVisibility = ScrollerVisibility.Hidden,
-            };
+            Track = new TsScroll(ScrollViewMode.Horizontal);
             Track.AddToClassList("card-gallery__track");
             BlockFrame.Bleed(Track);
             Track.contentContainer.AddToClassList("card-gallery__track-content");
@@ -76,13 +60,15 @@ namespace TileStories.Card
             Main = new CardImage("card-gallery__main");
             Main.Root.AddToClassList("card-tap");
             BlockFrame.BleedOnColumn(Main.Root);
-            Main.Root.AddManipulator(new Clickable(() => OpenLightbox(Current)));
+            TsTap.Hook(Main.Root, () => OpenLightbox(Current));
             MainCaption = new Label();
             MainCaption.AddToClassList("card-gallery__caption");
             Count = new Label();
             Count.AddToClassList("card-gallery__count");
             Grid = new VisualElement();
             Grid.AddToClassList("card-gallery__grid");
+            Rows = new TsMediaGrid { name = "rows" };
+            BlockFrame.BleedOnColumn(Rows);
         }
 
         public void Bind(BlockInstanceData instance, BlockBindContext context)
@@ -107,14 +93,17 @@ namespace TileStories.Card
                     read.ItemText(item, BuiltInBlocks.GalleryCaptionField), read.ItemText(item, BuiltInBlocks.GalleryCreditField)));
             }
 
-            // - the grid runs to the frame's edge like any picture (on the text column in an open section, DC-327); the stack keeps its own
-            //   inset (its prints' offset IS the look)
-            BlockFrame.SetBleedOnColumn(Grid, context.Variant == BuiltInBlocks.GalleryGrid);
             switch (context.Variant)
             {
                 case BuiltInBlocks.GalleryGrid:
-                    Root.Add(Grid);
-                    for (int i = 0; i < _pictures.Count; i++) Grid.Add(TakeShot(i, withCaption: false).Box);
+                    Root.Add(Rows);
+                    VisualElement row = null;
+                    for (int i = 0; i < _pictures.Count; i++)
+                    {
+                        if (i % 2 == 0) row = Rows.AddRow();
+                        Rows.PlaceCell(row, TakeShot(i, withCaption: false).Box);
+                    }
+                    if (_pictures.Count % 2 == 1) Rows.AddHole(row);
                     break;
                 case BuiltInBlocks.GalleryFilmstrip:
                     Root.Add(Main.Root);
@@ -130,7 +119,6 @@ namespace TileStories.Card
                     break;
                 case BuiltInBlocks.GalleryStack:
                     Root.Add(Grid);
-                    // - drawn back to front: the first picture ends on top
                     for (int i = System.Math.Min(_pictures.Count, 3) - 1; i >= 0; i--)
                     {
                         var shot = TakeShot(i, withCaption: false);
@@ -166,6 +154,7 @@ namespace TileStories.Card
             foreach (var shot in _shown)
             {
                 shot.Box.RemoveFromHierarchy();
+                TsMediaGrid.Release(shot.Box);
                 shot.Box.RemoveFromClassList("card-gallery__thumb");
                 for (int i = 0; i < 3; i++) shot.Box.RemoveFromClassList("card-gallery__print--" + i);
                 shot.Image.Clear(null);
@@ -179,19 +168,18 @@ namespace TileStories.Card
             Root.Clear();
             Track.Clear();
             Grid.Clear();
-            Track.scrollOffset = UnityEngine.Vector2.zero;
+            Rows.Clear();
+            TsScroll.PlaceAcross(Track, 0f);
             if (_variantClass != null) Root.RemoveFromClassList(_variantClass);
             _variantClass = null;
             _context = null;
             Current = 0;
         }
 
-        // The filmstrip's large picture: picture `index`, its small one marked
         public void ShowLarge(int index)
         {
             if (index < 0 || index >= _pictures.Count) return;
             Current = index;
-            // - the large picture shown before goes back to the source now, not at unbind (ScopedMediaSource.Release: one load)
             if (Main.Texture != null) _context.Media.Release(Main.Path);
             Main.Show(_context.Media, _pictures[index].Path, _context.Strings);
             MainCaption.text = _pictures[index].Caption;
@@ -199,7 +187,6 @@ namespace TileStories.Card
             foreach (var shot in _shown) shot.Box.EnableInClassList("card-gallery__thumb--current", shot.Page == index);
         }
 
-        // Open picture `page` full screen in the shared picture viewer (the card stays as it is underneath)
         public void OpenLightbox(int page)
         {
             if (_context?.Host == null || _pictures.Count == 0) return;
@@ -225,7 +212,7 @@ namespace TileStories.Card
                 shot.Box.Add(shot.Image.Root);
                 shot.Box.Add(shot.Caption);
                 var s = shot;
-                shot.Box.AddManipulator(new Clickable(() => OnShotTapped(s)));
+                TsTap.Hook(shot.Box, () => OnShotTapped(s));
             }
             shot.Page = page;
             shot.Image.Show(_context.Media, _pictures[page].Path, _context.Strings);
@@ -235,7 +222,6 @@ namespace TileStories.Card
             return shot;
         }
 
-        // A tap on a small filmstrip picture shows it large; on any other picture it opens the lightbox there
         private void OnShotTapped(Shot shot)
         {
             if (_context == null) return;
@@ -243,7 +229,6 @@ namespace TileStories.Card
             else OpenLightbox(shot.Page);
         }
 
-        // Carousel: the dot of the picture nearest the track's left edge
         private void FollowTrack()
         {
             if (_dots.Count == 0 || _shown.Count == 0) return;

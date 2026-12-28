@@ -223,7 +223,7 @@ namespace TileStories.Tests
                 Assert.AreEqual(SpotPoint(view, i).x, spot.Pin.worldBound.center.x, 1f, "the small ring sits on the spot");
                 Rect box = spot.Loupe.LocalToWorld(spot.Loupe.contentRect);
                 var crop = SpotlightCropRule.Place(box.size, spot.LoupeImage.Aspect, spot.At, HotspotImageBlockView.LoupeZoom);
-                Assert.AreEqual(crop.Size.x, spot.LoupeImage.Root.worldBound.width, 1f, "loupe " + (i + 1) + ": the picture enlarged " + HotspotImageBlockView.LoupeZoom + " times");
+                Assert.AreEqual(crop.Size.x, spot.LoupeImage.Picture.worldBound.width, 1f, "loupe " + (i + 1) + ": the picture enlarged " + HotspotImageBlockView.LoupeZoom + " times");
                 Assert.AreEqual(box.x + crop.Focus.x, spot.LoupeRing.worldBound.center.x, 1f, "...and its ring on the spot inside the close-up");
                 Assert.AreEqual(box.y + crop.Focus.y, spot.LoupeRing.worldBound.center.y, 1f);
                 Assert.IsTrue(box.Contains(spot.LoupeRing.worldBound.center), "the spot is inside its close-up");

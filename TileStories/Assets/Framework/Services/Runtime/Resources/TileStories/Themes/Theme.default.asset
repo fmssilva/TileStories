@@ -2811,6 +2811,13 @@ MonoBehaviour:
       role: 
       state: 0
       note: 'AT-255 (U-CL V12 cycle 2): the V12d head pill and item picture'
+    - name: --ts-cmp-plink-picture-stacked
+      value:
+        value: 96
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3 B3b2: TsPictureLink Stacked, the picture over the words (the card''s related strip)'
     - name: --ts-commands-item-height
       value:
         value: 62

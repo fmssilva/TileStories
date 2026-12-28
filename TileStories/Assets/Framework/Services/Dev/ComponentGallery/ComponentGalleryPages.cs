@@ -561,8 +561,10 @@ namespace TileStories.DevTools
                 new TsText("Media frame", "title"),
                 new TsText("The app's frame: dim in dark", "caption"),
                 new TsMediaFrame(backdrop),
+                new TsText("Plain: cover, contain, stretch; missing (its words); a round crop round a focus (Crop)", "caption"), PlainFrames(backdrop),
                 new TsText("Media tile", "title"),
                 new TsText("A grid's tile: big with its Full disc, a video's Play, a mark; the card's (Size s) with its kind chip", "caption"), MediaTiles(backdrop),
+                new TsText("A mosaic (TsMediaGrid Fill): the big tile and a column of two share the block's height", "caption"), Mosaic(backdrop),
                 new TsText("The audio's wide row", "caption"), El("cg-row", MediaTile(backdrop, "wide", t => t.Gallery(false, false, false, "Audio · 2:10", "The bells of the chapel"))),
                 new TsText("Compare", "title"),
                 new TsText("Then over now, cut at the handle; a press or a drag moves it", "caption"), Compare(backdrop),
@@ -574,10 +576,43 @@ namespace TileStories.DevTools
                 new TsText("A link to a media item inside words: its picture, its kind, its name", "caption"),
                 new TsPictureLink(backdrop, "3D", "The palace in 3D"),
                 new TsPictureLink(backdrop, "", "on the wall"),
+                new TsText("Stacked: a place's card in a strip, the picture over its name", "caption"),
+                El("cg-row", new TsPictureLink(backdrop, "", "Castle Keep") { Stacked = true, style = { width = 140 } }),
                 new TsText("Surfaces (TsSurface): glass, solid, ink, raised, stage, card; materials worn (TsMaterial): balloon, frame", "caption"), Materials(backdrop),
                 new TsText("Content motifs (TsMaskedImage): soft, arch, scallop, cartouche", "caption"), motifs,
                 new TsText("The look's own motif, with the hero scrim", "caption"), look));
             return page;
+        }
+
+        private static VisualElement PlainFrames(Texture2D backdrop)
+        {
+            var row = El("cg-row");
+            foreach (string fit in TsMediaFrame.Fits)
+            {
+                var frame = new TsMediaFrame { Plain = true, Fit = fit, name = "plain-" + fit, style = { width = 96, height = 72, marginRight = 8 } };
+                frame.PlainPicture.style.backgroundImage = backdrop;
+                row.Add(frame);
+            }
+            var missing = new TsMediaFrame { Plain = true, Missing = true, name = "plain-missing", style = { width = 96, height = 72, marginRight = 8 } };
+            missing.Unavailable.Words = "Picture unavailable";
+            row.Add(missing);
+            var crop = new TsMediaFrame { Plain = true, name = "plain-crop", style = { width = 72, height = 72, borderTopLeftRadius = 36, borderTopRightRadius = 36, borderBottomLeftRadius = 36, borderBottomRightRadius = 36 } };
+            crop.PlainPicture.style.backgroundImage = backdrop;
+            crop.RegisterCallback<GeometryChangedEvent>(_ => crop.Crop(new Vector2(0.3f, 0.4f), 3f, backdrop != null && backdrop.height > 0 ? (float)backdrop.width / backdrop.height : 1f));
+            row.Add(crop);
+            return row;
+        }
+
+        private static VisualElement Mosaic(Texture2D backdrop)
+        {
+            var grid = new TsMediaGrid { Fill = true, name = "mosaic", style = { height = 180 } };
+            var row = grid.AddRow();
+            grid.Place(row, MediaTile(backdrop, "big", null));
+            var column = grid.AddColumn(row);
+            grid.Place(column, MediaTile(backdrop, "square", t => t.ShowChip("Video", "play"), "s"));
+            grid.Place(column, MediaTile(backdrop, "square", null, "s"));
+            foreach (var t in grid.Query<TsMediaTile>().ToList()) t.style.height = StyleKeyword.Null;
+            return grid;
         }
 
         private static VisualElement MediaTile(Texture2D backdrop, string shape, System.Action<TsMediaTile> form, string size = "m")

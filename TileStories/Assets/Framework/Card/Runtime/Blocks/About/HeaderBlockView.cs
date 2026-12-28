@@ -113,8 +113,8 @@ namespace TileStories.Card
             HeroPart.Add(ToneLayer);
             HeroPart.Add(Foot);
 
-            Picture = new CardImage("card-hero__picture");
-            SecondPicture = new CardImage("card-hero__picture");
+            Picture = new CardImage("card-hero__picture", flush: true);
+            SecondPicture = new CardImage("card-hero__picture", flush: true);
             SecondPicture.Root.AddToClassList("card-hero__picture--now");
             ThenLabel = new Label { pickingMode = PickingMode.Ignore };
             ThenLabel.AddToClassList("card-hero__label");

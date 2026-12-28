@@ -1,4 +1,5 @@
 // The Picture link: a link to a media item, picture first.
+// Stacked: a plate with the picture over the words, no arrow (a card in a strip of places).
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -37,6 +38,11 @@ namespace TileStories.Services
             Words = words;
             Answer = TsTap.Hook(this, null);
         }
+
+        [UxmlAttribute] public bool Stacked { get => ClassListContains(Block + "--stacked"); set => EnableInClassList(Block + "--stacked", value); }
+
+        public VisualElement PictureBox => _picture;
+        public TsText WordsText => _words;
 
         [UxmlAttribute] public Texture2D Picture { get => _picture.style.backgroundImage.value.texture; set { _picture.style.backgroundImage = value; _picture.EnableInClassList(Block + "__picture--none", value == null); } }
         [UxmlAttribute] public string Tag { get => _tag.text; set { _tag.text = value ?? ""; _tag.style.display = string.IsNullOrEmpty(value) ? DisplayStyle.None : DisplayStyle.Flex; } }

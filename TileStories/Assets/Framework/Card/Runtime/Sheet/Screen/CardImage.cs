@@ -1,46 +1,38 @@
+// One picture on the card: the kit's plain media frame.
+// Loads lazily in Show through the block's media scope, only a path MediaPathRule accepts; Fit cover / contain / stretch.
+// card-image, card-image__picture and card-image--unavailable stay on it: the show marks, motion and region maths read them.
 using UnityEngine;
 using UnityEngine.UIElements;
 using TileStories.Services;
 
 namespace TileStories.Card
 {
-    // One picture on the card (_3.1 step 7): a frame (Root, clipped), the picture inside it (Picture, a background image)
-    // and the "picture unavailable" words shown instead when the file cannot be shown. Every picture of every Tier 2 kind
-    // is one of these. It loads LAZILY in Show through the block's own media scope (the stack releases that scope when the
-    // block is unbound; the full-screen view has a scope of its own), and only a path MediaPathRule accepts. How the
-    // picture fills its frame (cover / fit), and every size, is USS (Media.uss): here only classes.
     public sealed class CardImage
     {
-        public VisualElement Root { get; }
+        public TsMediaFrame Frame { get; }
+        public VisualElement Root => Frame;
         public VisualElement Picture { get; }
-        public Label Unavailable { get; }
+        public TsText Unavailable { get; }
 
-        // The loaded picture (null: none, or it could not be loaded)
         public Texture2D Texture { get; private set; }
         public string Path { get; private set; } = "";
-        // width / height of the loaded picture (1 when none)
         public float Aspect => Texture != null && Texture.height > 0 ? (float)Texture.width / Texture.height : 1f;
 
-        // A block's pictures in their order: its card pictures and its media tiles (TsMediaTile, AT-170), what the show marks and targets
         public static System.Collections.Generic.List<VisualElement> FramesIn(VisualElement slot) =>
             slot.Query<VisualElement>().Where(e => e.ClassListContains("card-image") || e.ClassListContains(TsMediaTile.Block)).ToList();
 
-        public CardImage(string modifierClass = null)
+        public CardImage(string modifierClass = null, string fit = "cover", bool flush = false)
         {
-            Root = new VisualElement();
-            Root.AddToClassList("card-image");
-            if (modifierClass != null) Root.AddToClassList(modifierClass);
-            Picture = new VisualElement { pickingMode = PickingMode.Ignore };
+            Frame = new TsMediaFrame { Plain = true, Fit = fit, Flush = flush };
+            Frame.AddToClassList("card-image");
+            if (modifierClass != null) Frame.AddToClassList(modifierClass);
+            Picture = Frame.PlainPicture;
             Picture.AddToClassList("card-image__picture");
-            Unavailable = new Label { pickingMode = PickingMode.Ignore };
+            Unavailable = Frame.Unavailable;
             Unavailable.AddToClassList("card-image__unavailable");
-            Root.Add(Picture);
-            Root.Add(Unavailable);
             Clear(null);
         }
 
-        // Show the picture at `path` (a path inside the wall's media folder) loaded through `media`; a path the rule
-        // refuses, or a file that is not there, shows the unavailable words. Returns whether a picture shows.
         public bool Show(IMediaSource media, string path, CardStrings strings)
         {
             Path = (path ?? "").Trim();
@@ -51,18 +43,23 @@ namespace TileStories.Card
                 return false;
             }
             Picture.style.backgroundImage = new StyleBackground(Texture);
-            Root.RemoveFromClassList("card-image--unavailable");
-            Unavailable.text = "";
+            Mark(false);
+            Unavailable.Words = "";
             return true;
         }
 
-        // Forget the picture (the media scope gives the file back) and show the unavailable state
         public void Clear(CardStrings strings)
         {
             Texture = null;
             Picture.style.backgroundImage = StyleKeyword.None;
-            Root.AddToClassList("card-image--unavailable");
-            Unavailable.text = strings?.Get(CardStrings.Keys.MediaUnavailable) ?? "";
+            Mark(true);
+            Unavailable.Words = strings?.Get(CardStrings.Keys.MediaUnavailable) ?? "";
+        }
+
+        private void Mark(bool missing)
+        {
+            Frame.Missing = missing;
+            Frame.EnableInClassList("card-image--unavailable", missing);
         }
     }
 }

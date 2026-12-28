@@ -39,7 +39,6 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/AppShell/Runtime/Router/AppScreensHost.cs"] = 1,
             ["Assets/Framework/Card/Runtime/Blocks/About/HeaderBlockView.cs"] = 3,
             ["Assets/Framework/Card/Runtime/Blocks/About/HeroWordsOnPicture.cs"] = 1,
-            ["Assets/Framework/Card/Runtime/Blocks/Media/Media.uss"] = 2,
             ["Assets/Framework/Card/Runtime/Blocks/Play/KnowledgeCheckBlockView.cs"] = 1,
             ["Assets/Framework/Card/Runtime/Elements/Components.uss"] = 19,
             ["Assets/Framework/Card/Runtime/Elements/ElementTokens.uss"] = 21,

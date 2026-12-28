@@ -26,7 +26,7 @@ namespace TileStories.Card
             Frame = new VisualElement();
             Frame.AddToClassList("card-zoompan");
             Frame.AddToClassList(frameClass);
-            Image = new CardImage(imageClass);
+            Image = new CardImage(imageClass, "stretch");
             Image.Root.AddToClassList("card-zoompan__image");
             Image.Root.pickingMode = PickingMode.Ignore;
             Frame.Add(Image.Root);

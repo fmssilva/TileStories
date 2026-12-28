@@ -8,12 +8,6 @@
     height: var(--ts-media-height);
 }
 
-/* a map (and the wall's picture beside it) shows WHOLE: a crop could cut the pin, or the place, out of view */
-.card-today__map .card-image__picture,
-.card-today__thumb .card-image__picture {
-    -unity-background-scale-mode: scale-to-fit;
-}
-
 .card-today__bridge {
     flex-direction: row;
     align-items: flex-start;
@@ -41,7 +35,7 @@
     margin: var(--ts-space-3) 0 0 0;
 }
 
-/* ---- related: carousel, next_along_wall. A strip of small cards, or one "next" button along the wall ---- */
+/* ---- related: carousel (kit picture links, Stacked, in a strip), next_along_wall (one kit button) ---- */
 
 .card-related__track {
     flex-direction: row;
@@ -56,55 +50,6 @@
 .card-related__card {
     width: var(--ts-related-card);
     min-width: var(--ts-related-card);
-    min-height: var(--ts-touch-target);
     flex-shrink: 0;
     margin-right: var(--ts-space-3);
-    border-width: 0;
-    border-radius: var(--ts-radius-m);
-    padding: var(--ts-space-2);
-    justify-content: center;
-    background-color: var(--ts-surface-2);
-}
-
-.card-related__picture {
-    height: var(--ts-related-picture);
-    border-radius: var(--ts-radius-m);
-    margin-bottom: var(--ts-space-1);
-}
-
-.card-related__title {
-    font-size: var(--ts-size-caption);
-    color: var(--ts-ink);
-    white-space: normal;
-    margin: 0;
-    padding: 0;
-}
-
-/* one "next" button: the same chevron and pill look as a wall_locator neighbour, pointing right (wrap: pointing left) */
-.card-related__next {
-    flex-direction: row;
-    align-items: center;
-    min-height: var(--ts-touch-target);
-    width: 100%;
-    margin: 0;
-    padding: 0 var(--ts-space-3);
-    border-width: 0;
-    border-radius: var(--ts-pill-radius);
-    background-color: var(--ts-surface-2);
-}
-
-.card-related__chevron {
-    flex-shrink: 0;
-    margin-right: var(--ts-space-2);
-}
-
-.card-related__next-title {
-    flex-shrink: 1;
-    flex-grow: 1;
-    font-size: var(--ts-size-body);
-    color: var(--ts-ink);
-    white-space: normal;
-    margin: 0;
-    padding: var(--ts-space-2) 0;
-    -unity-text-align: middle-left;
 }

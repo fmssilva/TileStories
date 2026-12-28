@@ -1,3 +1,6 @@
+// The swipe tracks on the gallery card: timeline and related carousel.
+// Peek Next Card off: the strip ends on a whole card (CardTrackRule) and every title is whole; on: a --ts-track-peek slice of the next,
+// and the swipe still ends on a whole last card.
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,11 +18,6 @@ using UnityEditor.SceneManagement;
 
 namespace TileStories.Tests
 {
-    // Phase A of the swipe tracks (_3.1 15.3.4, 15.4.6, 40-testing.md 4.4): the horizontal timeline and the related carousel on the real
-    // gallery card, both ways of Peek Next Card (card_settings.container.peek_next_card). OFF: a track never shows a card cut in half at rest
-    // or at the end of the swipe (the audit read "1755 / The" and "Lamp -" as broken), so the strip ends on a card edge: the cells are
-    // stretched to a whole number (CardTrackRule) and every title is whole. ON (the default): at rest the strip shows its whole cells and a
-    // slice of the next one exactly as wide as the --ts-track-peek token, and the swipe still ends on a whole last card.
     [Category("Card")]
     public class CardTrackGalleryTests
     {
@@ -54,7 +52,6 @@ namespace TileStories.Tests
             if (scene.IsValid() && scene.isLoaded) yield return SceneManager.UnloadSceneAsync(scene);
         }
 
-        // No cell may overlap the strip's edge without being inside it: a cell is wholly in view or wholly out
         private static void AssertNoneCut(ScrollView track, IReadOnlyList<VisualElement> cells, string when)
         {
             Rect strip = track.contentViewport.worldBound;
@@ -68,8 +65,6 @@ namespace TileStories.Tests
             }
         }
 
-        // Some cell ends exactly where the strip does, or on the text column at its end (the gap after a card is part of the strip it fills;
-        // DC-327: the strip's content ends on the column)
         private static void AssertStripEndsOnACard(ScrollView track, IReadOnlyList<VisualElement> cells, float gap, string when)
         {
             Rect strip = track.contentViewport.worldBound;
@@ -85,7 +80,6 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle(0.2f);
         }
 
-        // Show a gallery entry with Peek Next Card set: the entry's own fabricated wall and its setup, then the option
         private IEnumerator ShowWithPeek(string name, bool peek, System.Action<IBlockView> got)
         {
             var entry = CardGalleryDefinitions.All[IndexOf(name)];
@@ -96,8 +90,6 @@ namespace TileStories.Tests
             yield return CardGalleryChecks.SettledBlock(_harness, name, got);
         }
 
-        // At rest with Peek Next Card: every cell wholly in view except the one the strip's right edge cuts, and of that one exactly the
-        // token's slice shows
         private static void AssertSliceOfTheNext(ScrollView track, IReadOnlyList<VisualElement> cells, string when)
         {
             Rect strip = track.contentViewport.worldBound;
@@ -110,7 +102,6 @@ namespace TileStories.Tests
             Assert.GreaterOrEqual(cells.Count(c => c.worldBound.xMin >= strip.xMin - tol && c.worldBound.xMax <= strip.xMax + tol), 1, when + ": at least one whole card");
         }
 
-        // ---------------- timeline ----------------
 
         [UnityTest]
         public IEnumerator TheHorizontalTimeline_NeverShowsAHalfEvent_AtRestOrAtTheEndOfTheSwipe([Values("timeline_horizontal_long", "timeline_horizontal_short")] string name)
@@ -132,7 +123,6 @@ namespace TileStories.Tests
             AssertNoneCut(track, boxes, "at rest");
             AssertStripEndsOnACard(track, boxes, 0f, "at rest");
             Assert.Greater(boxes.Count(b => b.worldBound.xMax <= track.contentViewport.worldBound.xMax + 1f && b.worldBound.xMin >= track.contentViewport.worldBound.xMin - 1f), 0, "at least one whole event");
-            // - P4.4b part 2: the track runs to the frame's edge, its words never touch it -- the first event's date and title keep air
             float air = CardTestInput.TokenPx("--ts-space-3");
             foreach (var words in new VisualElement[] { timeline.Events[0].Date, timeline.Events[0].Title })
                 Assert.GreaterOrEqual(words.worldBound.xMin - track.contentViewport.worldBound.xMin, air - onePixel, name + ": the first event's words start inside the strip's edge");
@@ -147,7 +137,6 @@ namespace TileStories.Tests
             yield return CardGalleryChecks.Render("Card_" + name + "_end");
         }
 
-        // ---------------- related ----------------
 
         [UnityTest]
         public IEnumerator TheRelatedCarousel_NeverShowsAHalfCard_AtRestOrAtTheEnd_AndEveryTitleIsWhole([Values("related_carousel_nearest", "related_carousel_manual")] string name)
@@ -178,7 +167,6 @@ namespace TileStories.Tests
             }
         }
 
-        // ---------------- Peek Next Card (on: the default) ----------------
 
         [UnityTest]
         public IEnumerator WithPeekNextCard_ATrackShowsASliceOfTheNextCardAtRest_AndTheSwipeEndsOnAWholeLastCard(
@@ -229,16 +217,14 @@ namespace TileStories.Tests
             yield return CardGalleryChecks.Render("Card_" + name);
         }
 
-        // The track, its cells and the gap after each, of a timeline or a related block
         private static (ScrollView Track, List<VisualElement> Cells, float Gap) TrackOf(IBlockView view)
         {
             if (view is TimelineBlockView timeline) return (timeline.Track, timeline.Events.Select(e => e.Box).ToList(), 0f);
             var related = (RelatedBlockView)view;
-            var boxes = related.Cards.Select(c => c.Box).ToList();
+            var boxes = related.Cards.Select(c => (VisualElement)c.Box).ToList();
             return (related.Track, boxes, boxes[0].resolvedStyle.marginRight);
         }
 
-        // A picture-less card shows its whole title: the label lies inside its card, and its text is laid out in full (no clipped line)
         private static void AssertTitlesWhole(RelatedBlockView related)
         {
             foreach (var card in related.Cards)

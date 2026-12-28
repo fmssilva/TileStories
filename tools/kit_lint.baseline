@@ -70,8 +70,6 @@ Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: color: var(--ts-on-accent)
 Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: color: var(--ts-on-scrim) (client look)
 Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: color: var(--ts-on-scrim-2) (client look)
 Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: color: var(--ts-text-halo) (client look)
-Assets/Framework/Card/Runtime/Blocks/Visit/Visit.uss: background-color: var(--ts-surface-2) (client look)
-Assets/Framework/Card/Runtime/Blocks/Visit/Visit.uss: color: var(--ts-ink) (client look)
 Assets/Framework/Card/Runtime/Elements/Components.uss: -unity-background-image-tint-color: var(--ts-sheet-open) (client look)
 Assets/Framework/Card/Runtime/Elements/Components.uss: -unity-background-image-tint-color: var(--ts-surface) (client look)
 Assets/Framework/Card/Runtime/Elements/Components.uss: background-color: var(--ts-accent) (client look)
@@ -205,14 +203,12 @@ Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: .card-header (domain USS b
 Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: .card-hero (domain USS block)
 Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: .card-hotspot (domain USS block)
 Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: .card-icon (domain USS block)
-Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: .card-image (domain USS block)
 Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: .card-media-look (domain USS block)
 Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: .card-preview (domain USS block)
 Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: .card-takeover (domain USS block)
 Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: .card-video (domain USS block)
 Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: .card-zoom (domain USS block)
 Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: .card-zoompan (domain USS block)
-Assets/Framework/Card/Runtime/Blocks/Visit/Visit.uss: .card-image (domain USS block)
 Assets/Framework/Card/Runtime/Blocks/Visit/Visit.uss: .card-related (domain USS block)
 Assets/Framework/Card/Runtime/Blocks/Visit/Visit.uss: .card-today (domain USS block)
 Assets/Framework/Card/Runtime/Elements/CalloutElement.cs: class CalloutElement (domain UI class)
@@ -317,13 +313,6 @@ Assets/Framework/Wall/Runtime/Session/Screen/ArStatus.uss: .ar-pop (domain USS b
 ## 10 path by hand · the path and Back outside the router (U-KIT-PAGE, U-KIT-GUARD2); a reason a line
 
 ## 11 raw controls · raw Unity controls and own taps outside the kit (U-KIT-GUARD2 snapshot, U-KIT-AUDIT2 findings); a reason a line
-Assets/Framework/Card/Runtime/Blocks/Media/GalleryBlockView.cs: new Clickable( x2 (raw control) | why: finding 7: own picture taps → TsTap.Hook: U-CL-CARD-3
-Assets/Framework/Card/Runtime/Blocks/Media/GalleryBlockView.cs: new ScrollView( x1 (raw control) | why: finding 5: plain ScrollView → TsScroll: U-CL-CARD-3
-Assets/Framework/Card/Runtime/Blocks/Media/GalleryMediaLook.cs: RegisterCallback<ClickEvent> x1 (raw control) | why: finding 7: own picture tap → TsTap.Hook: U-CL-CARD-3
-Assets/Framework/Card/Runtime/Blocks/Media/HotspotImageBlockView.cs: new Button( x2 (raw control) | why: finding 6: plain buttons → TsButton/TsIconButton: U-CL-CARD-3
-Assets/Framework/Card/Runtime/Blocks/Visit/RelatedBlockView.cs: new Button( x1 (raw control) | why: not in U-KIT-AUDIT2 (line 60): plain button → TsButton: U-CL-CARD-3
-Assets/Framework/Card/Runtime/Blocks/Visit/RelatedBlockView.cs: new Clickable( x1 (raw control) | why: finding 7: own picture tap → TsTap.Hook: U-CL-CARD-3
-Assets/Framework/Card/Runtime/Blocks/Visit/RelatedBlockView.cs: new ScrollView( x1 (raw control) | why: finding 5: plain ScrollView → TsScroll: U-CL-CARD-3
 Assets/Framework/Card/Runtime/Elements/ComposedBlockView.cs: new Clickable( x1 (raw control) | why: finding 7: own tap → TsTap.Hook: U-CL-CARD-3
 Assets/Framework/Card/Runtime/Elements/PageFootView.cs: new Button( x2 (raw control) | why: finding 10: nav piece with plain buttons → TsButton: U-CL-CARD-3
 Assets/Framework/Card/Runtime/Elements/PictureElement.cs: new Clickable( x1 (raw control) | why: finding 7: own picture tap → TsTap.Hook: U-CL-CARD-3
@@ -345,8 +334,6 @@ Assets/Framework/WallTime/Runtime/Control/Screen/TimeControlView.cs: new Button(
 ## 12 motion read · motion read outside the gate UiMotion.Of (U-KIT-GUARD2 snapshot); a reason a line
 
 ## 13 hand scroll · scroll by hand outside TsScroll / PathPage (U-KIT-GUARD2 snapshot); a reason a line
-Assets/Framework/Card/Runtime/Blocks/Media/GalleryBlockView.cs: scrollOffset= x1 (hand scroll) | why: finding 5: the plain ScrollView's offset by hand → TsScroll: U-CL-CARD-3
-Assets/Framework/Card/Runtime/Blocks/Visit/RelatedBlockView.cs: scrollOffset= x1 (hand scroll) | why: finding 5: the plain ScrollView's offset by hand → TsScroll: U-CL-CARD-3
 Assets/Framework/Card/Runtime/Navigation/Screen/DrawerTreeNavView.cs: scrollOffset= x1 (hand scroll) | why: finding 5: the plain ScrollView's offset by hand → TsScroll: U-CL-CARD-3
 Assets/Framework/Services/Runtime/Ui/Components/Timeline/TsTimeline.cs: scrollOffset= x2 (hand scroll) | why: not a hand glide: Drive is TsScroll.GlideTo's drive callback (and the snap/period hold); the refill reset to top is the other: U-KIT-SKEL
 

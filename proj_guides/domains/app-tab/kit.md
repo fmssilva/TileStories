@@ -69,8 +69,8 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsList* | .ts-list | `Ui/Components/Lists/TsList.cs` | A list: rows with dividers between them, on the card's frame in Playful. | - | Marks, Pages |
 | TsListRow* | .ts-row | `Ui/Components/Lists/TsListRow.cs` | A list row: icon, words, line, value and a trailing part. | Chosen; ChosenPlain; ShowPressed; ShowFocus; Words; Bare; WallDot; Line; Icon; IconWell; Value; Expanded; About; Progress | Level4, Marks, Pages, Sheet, TapLooks |
 | TsMaskedImage* | .ts-masked | `Ui/Components/Media/TsMaskedImage.cs` | A picture clipped to the look's content motif by the TsMaskedImage UI Shader Graph. | Picture; Motif; Reveal; Motifs: soft, arch, scallop, cartouche | Pages |
-| TsMediaFrame* | .ts-media | `Ui/Components/Media/TsMediaFrame.cs` | The Media frame: every block picture's frame. | Picture; Flush; Bleed; ThumbRadii: m, s, round | Helpers, Pages, V12Page |
-| TsMediaGrid* | .ts-media-grid | `Ui/Components/Media/TsMediaGrid.cs` | The media grid (U-CL C7): rows of TsMediaTile, a tall or big tile's column of two beside it, holes that keep a short row's widths. | Dense; BigSpan | - |
+| TsMediaFrame* | .ts-media | `Ui/Components/Media/TsMediaFrame.cs` | The Media frame: every block picture's frame. | Plain; Fit; Missing; Picture; Flush; Bleed; Fits: cover, contain, stretch; ThumbRadii: m, s, round | Helpers, Pages, V12Page |
+| TsMediaGrid* | .ts-media-grid | `Ui/Components/Media/TsMediaGrid.cs` | The media grid (U-CL C7): rows of media tiles, columns and holes. | Dense; Fill; BigSpan | Pages |
 | TsMediaTile* | .ts-media-tile | `Ui/Components/Media/TsMediaTile.cs` | The media tile: one picture tile for every grid and strip. | Shape; Size; Stage; Mark; Shapes: square, big, wide, tall; Sizes: m, s | Pages, TapLooks, Timeline |
 | TsMini | .ts-mini | `Ui/Components/Mini/TsMini.cs` | The Mini: the card's small sheet at the screen's foot. | - | Levels |
 | TsMiniPlan* | .ts-mini-plan | `Ui/Components/Media/TsMiniPlan.cs` | A mini-plan: a 360's compass tile or a wall seen from above. | Forms: Compass, Wall | Helpers |
@@ -79,7 +79,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsOpenRow | .ts-open-row | `Ui/Components/Lists/TsOpenRow.cs` | The Open Row: a preview's last line that opens a page. | - | V12Page |
 | TsPager* | .ts-pager | `Ui/Components/Lists/TsPager.cs` | The Pager: side-by-side pages in a clipped row, tallest page sets height. | - | Marks |
 | TsPeriodHead* | .ts-period | `Ui/Components/Timeline/TsPeriodHead.cs` | The period section header: date key, name, count, line to the end. | Words | - |
-| TsPictureLink* | .ts-plink | `Ui/Components/Media/TsPictureLink.cs` | The Picture link: a link to a media item, picture first. | Picture; Tag; Words | Pages, TapLooks |
+| TsPictureLink* | .ts-plink | `Ui/Components/Media/TsPictureLink.cs` | The Picture link: a link to a media item, picture first. | Stacked; Picture; Tag; Words | Pages, TapLooks |
 | TsPlaceFloat | .ts-place-float | `Ui/Components/Balloon/TsPlaceFloat.cs` | The place float: what a place opens on the wall (On tap). | - | V12Page |
 | TsPlayList* | .ts-play-list | `Ui/Components/Lists/TsPlayList.cs` | The Play list: an in-page list of things that play (U-KIT-ITEM, MD-139/153/559). | - | ItemPage |
 | TsPointLayer* | .ts-pointlayer | `Ui/Components/Page/TsPointLayer.cs` | The Point layer: numbered points over a picture, model or 360. | - | Pages |

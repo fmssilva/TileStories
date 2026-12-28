@@ -118,11 +118,11 @@
     /* the arrow badge a spot that opens a block wears (step 10): a dark disc with a light edge over the picture, its radius half its size */
     --ts-hotspot-jump: 20px;
     --ts-hotspot-jump-radius: 10px;
+    --ts-cmp-card-jump-out: -6px;
     /* today_map (Visit.uss): a bridge side's small picture (the wall's, today's map) */
     --ts-today-thumb: 120px;
     /* related (Visit.uss): a carousel card's width and picture height */
     --ts-related-card: 140px;
-    --ts-related-picture: 96px;
     /* The swipe tracks (timeline, related) with Peek Next Card: the slice of the next card shown at rest, read as a plain number (panel
        units, no "px": a CustomStyleProperty<float> does not parse a dimension) by CardTrackFit on this card root, like --ts-sheet-top-gap;
        small enough that two whole cards still fit the phone strip beside it */

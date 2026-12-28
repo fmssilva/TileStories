@@ -19,7 +19,7 @@ namespace TileStories.Card
         public VisualElement Overline { get; }
         public TsText OverlineWords { get; }
         public TsText Sentence { get; }
-        public VisualElement Mosaic { get; }
+        public TsMediaGrid Mosaic { get; }
         public TsListRow Explore { get; }
         public VisualElement WowDisc { get; }
         public TsAnimatedIcon WowIcon { get; }
@@ -30,7 +30,6 @@ namespace TileStories.Card
         private readonly List<MediaTileView> _pool = new();
         private readonly List<MediaTileView> _shown = new();
         private readonly List<MediaRecord> _picks = new();
-        private readonly List<VisualElement> _columns = new();
         private readonly List<MediaTileMotion> _motions = new();
         private BlockBindContext _context;
         private bool _pressOnBlock;
@@ -45,14 +44,14 @@ namespace TileStories.Card
             Overline = OverlineWords;
             Sentence = new TsText("", "title") { name = "sentence", pickingMode = PickingMode.Ignore };
             Sentence.AddToClassList(Block + "__sentence");
-            Mosaic = new VisualElement { name = "mosaic" };
+            Mosaic = new TsMediaGrid { name = "mosaic", Fill = true };
             Mosaic.AddToClassList(Block + "__mosaic");
             Explore = new TsListRow("") { name = "explore" };
             Explore.AddToClassList(Block + "__explore");
             Explore.Trailing = TsChevron.Glyph(TsChevron.Right);
             Explore.Tapped += OpenGallery;
             Root.RegisterCallback<PointerDownEvent>(e => _pressOnBlock = OnBlockNotATile(e.target as VisualElement), TrickleDown.TrickleDown);
-            Root.RegisterCallback<ClickEvent>(BlockTapped);
+            TsTap.Hook(Root, BlockTapped, look: TsTap.Looks.None);
             WowDisc = new VisualElement { name = "wow-disc", pickingMode = PickingMode.Ignore };
             WowDisc.AddToClassList(Block + "__wow-disc");
             WowIcon = new TsAnimatedIcon("animate") { pickingMode = PickingMode.Ignore };
@@ -85,7 +84,7 @@ namespace TileStories.Card
                 int count = MediaKindsRule.Count(set, kind);
                 OverlineWords.Words = OverlineOf(kind, count, Get);
                 Root.Add(Mosaic);
-                AddColumn(_picks, 0, _picks.Count, row: true);
+                Place(Mosaic.AddRow(), _picks, 0, _picks.Count);
                 if (_shown.Count > 0) Wow(_shown[0], count, Get);
                 return;
             }
@@ -94,15 +93,16 @@ namespace TileStories.Card
             {
                 _picks.AddRange(MediaHighlightsRule.Tiles(set, variant));
                 Root.Add(Mosaic);
-                AddColumn(_picks, 0, _picks.Count, row: true);
+                Place(Mosaic.AddRow(), _picks, 0, _picks.Count);
                 return;
             }
             _picks.AddRange(MediaHighlightsRule.Tiles(set, variant));
             Sentence.Words = string.Format(Get(CardStrings.Keys.BestOfLine), PlaceText.Name(context.Poi, context.At));
             Root.Add(Sentence);
             Root.Add(Mosaic);
-            if (_picks.Count > 0) Mosaic.Add(TakeTile(_picks[0], big: true).Root);
-            if (_picks.Count > 1) AddColumn(_picks, 1, _picks.Count - 1, row: false);
+            var row = Mosaic.AddRow();
+            if (_picks.Count > 0) Mosaic.Place(row, TakeTile(_picks[0], big: true).Root);
+            if (_picks.Count > 1) Place(Mosaic.AddColumn(row), _picks, 1, _picks.Count - 1);
             Explore.Words = string.Format(Get(CardStrings.Keys.BestOfExplore), items.Count);
             Root.Add(Explore);
         }
@@ -115,13 +115,12 @@ namespace TileStories.Card
             foreach (var tile in _shown)
             {
                 tile.Root.RemoveFromClassList(MediaTileView.Block + "--big");
+                TsMediaGrid.Release(tile.Root);
                 tile.Unbind();
                 _pool.Add(tile);
             }
             _shown.Clear();
             _picks.Clear();
-            foreach (var column in _columns) column.RemoveFromHierarchy();
-            _columns.Clear();
             Mosaic.Clear();
             Root.Clear();
             if (_variantClass != null) Root.RemoveFromClassList(_variantClass);
@@ -140,9 +139,9 @@ namespace TileStories.Card
             return true;
         }
 
-        private void BlockTapped(ClickEvent e)
+        private void BlockTapped()
         {
-            bool onBlock = _pressOnBlock && OnBlockNotATile(e.target as VisualElement);
+            bool onBlock = _pressOnBlock;
             _pressOnBlock = false;
             if (_context == null || !onBlock) return;
             UiEffects.Press(Root);
@@ -181,18 +180,9 @@ namespace TileStories.Card
             kind == MediaRecordKinds.Animation ? string.Format(get(CardStrings.Keys.BestOfComesAlive), count)
                 : string.Format(get("md_count"), get("md_kind_" + kind), count);
 
-        private void AddColumn(List<MediaRecord> records, int from, int count, bool row)
+        private void Place(VisualElement into, List<MediaRecord> records, int from, int count)
         {
-            var group = new VisualElement { pickingMode = PickingMode.Ignore };
-            group.AddToClassList(Block + (row ? "__row" : "__column"));
-            Mosaic.Add(group);
-            _columns.Add(group);
-            for (int i = from; i < from + count && i < records.Count; i++)
-            {
-                var tile = TakeTile(records[i], big: false);
-                tile.Root.EnableInClassList(Block + "__tile--next", i > from);
-                group.Add(tile.Root);
-            }
+            for (int i = from; i < from + count && i < records.Count; i++) Mosaic.Place(into, TakeTile(records[i], big: false).Root);
         }
 
         private MediaTileView TakeTile(MediaRecord record, bool big)
@@ -210,7 +200,6 @@ namespace TileStories.Card
                 tile.Tapped += t => { if (t.Record != null) _context?.OpenMedia?.Invoke(CarouselRule.KeyOf(t.Record), t.Root); };
             }
             tile.Root.EnableInClassList(MediaTileView.Block + "--big", big);
-            tile.Root.RemoveFromClassList(Block + "__tile--next");
             string path = MediaTileView.PictureOf(record);
             var picture = string.IsNullOrEmpty(path) ? null : _context.Media?.Load<Texture2D>(path);
             tile.Bind(record, picture, ChipOf(record, big));

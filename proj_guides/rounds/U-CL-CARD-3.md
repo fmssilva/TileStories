@@ -44,10 +44,13 @@ Each slice commits on its own after I look at its sheet: message «U-CL-CARD-3 <
 - B3a: `PoiCardLiveUpdateTests.AnEditedText…` scroll-keep red on the long lamp card (17272 expected, 953 got) is the card's → slice D (sheet / scroll). Diagnosis: KeepScroll's hold reaches 17272 and releases; then a second, unkept Show rebuilds the stack content from 0. Passed 27 Dec (U-HEALTH); U-CL-CARD-WORLD (7a8dc81e7) landed after and never ran it. Fix: find the second Show (live push → rebind) and keep the scroll through it, or let one Show carry the edit; a ScrollPart pass-count change did not help (reverted).
 
 ## Baselines
-Baseline: kept TileStories/Assets/Framework/Card/Runtime/Blocks/Media/Media.uss — U-CL-CARD-3 slice B3b2 (the picture blocks' rules and the px → tokens pass)
+Baseline: kept TileStories/Assets/Framework/Card/Tests/PlayMode/CardTrackGalleryTests.cs — U-CL-CARD-3 slice D (it reads the card tokens --ts-related-card / --ts-timeline-cell / --ts-track-peek; CardTokens.uss is deleted in D)
+Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Components/Media/Media.uss — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
+Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Components/Page/TsScroll.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
+Baseline: kept TileStories/Assets/Framework/Card/Runtime/Blocks/Media/Media.uss — U-CL-CARD-3 slice D (after B3b2 only block structure stays: hero words, takeover, video, before/after, zoom, hotspot pins, media-look heights; their sizes move to theme names with CardTokens.uss in D)
 Baseline: kept TileStories/Assets/Framework/Card/Tests/PlayMode/CardGalleryTests.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
 Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Components/Messages/TsProgress.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
-Baseline: kept TileStories/Assets/Framework/Card/Runtime/Blocks/Visit/Visit.uss — U-CL-CARD-3 slice B3b (its today_map / related rules go with the picture blocks)
+Baseline: kept TileStories/Assets/Framework/Card/Runtime/Blocks/Visit/Visit.uss — U-CL-CARD-3 slice D (after B3b2 only the today / related strip structure stays, sized by CardTokens.uss names that move to theme in D)
 Baseline: kept TileStories/Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss — U-CL-CARD-3 slice C (the card nav looks move to kit parts there)
 Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Components/Buttons/TsButton.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
 Baseline: kept TileStories/Assets/Framework/TestKit/EditMode/Guards/KitUseGuardTests.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)

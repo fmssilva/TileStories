@@ -1,3 +1,6 @@
+// The related block: other points worth seeing, picked by RelatedPoisRule.
+// carousel: a strip of kit picture links (Stacked), whole cards by CardTrackFit; next_along_wall: one kit button, wrapping at the wall's end.
+// A tap selects that point through the card's host (the selection bus).
 using System.Collections.Generic;
 using UnityEngine.UIElements;
 using TileStories.Data;
@@ -5,32 +8,19 @@ using TileStories.Services;
 
 namespace TileStories.Card
 {
-    // The related block (_3.1 Tier 2 group B): other points worth seeing from here, picked by RelatedPoisRule (manual rows,
-    // or automatically by category / distance).
-    //   carousel        -- a horizontal strip, one card per point (its header picture when it has one, and its title); a
-    //                       tap selects that point through the card's host (the selection bus: the card rebinds, zoom-on-
-    //                       select as a marker tap)
-    //   next_along_wall -- one button, the nearest picked point to the right along the wall (RelatedPoisRule.NextAlongWall,
-    //                       wall_locator's own axis rule), wrapping to the left at the wall's end; same tap behaviour
-    // Only classes and picks here; Visit.uss draws it.
     public sealed class RelatedBlockView : IBlockView
     {
-        // One carousel card: its tap target, its picture, its title, the point it selects
         public sealed class Card
         {
-            public VisualElement Box;
-            public CardImage Image;
-            public Label Title;
+            public TsPictureLink Box;
+            public TsText Title;
             public string PoiId;
         }
 
         public VisualElement Root { get; }
         public ScrollView Track { get; }
         public VisualElement NextRow { get; }
-        public Button Next { get; }
-        public TsChevron NextChevron { get; }
-        public Label NextTitle { get; }
-        // next_along_wall: the point Next selects ("" = none, the block would not be shown)
+        public TsButton Next { get; }
         public string NextPoiId { get; private set; } = "";
         public IReadOnlyList<Card> Cards => _shown;
 
@@ -38,7 +28,6 @@ namespace TileStories.Card
         private readonly List<Card> _shown = new();
         private IBlockHost _host;
         private string _variantClass;
-        // Peek Next Card (card_settings.container.peek_next_card), read at bind: a live edit rebinds the card
         private bool _peekNext = true;
         private readonly List<VisualElement> _cells = new();
 
@@ -48,31 +37,18 @@ namespace TileStories.Card
             Root.AddToClassList("card-block");
             Root.AddToClassList("card-related");
 
-            Track = new ScrollView(ScrollViewMode.Horizontal)
-            {
-                horizontalScrollerVisibility = ScrollerVisibility.Hidden,
-                verticalScrollerVisibility = ScrollerVisibility.Hidden,
-            };
+            Track = new TsScroll(ScrollViewMode.Horizontal);
             Track.AddToClassList("card-related__track");
             BlockFrame.Bleed(Track);
             Track.contentContainer.AddToClassList("card-related__track-content");
 
-            Next = new Button(() => Pick(NextPoiId)) { name = "card-related-next" };
-            Next.AddToClassList("card-related__next");
-            Next.AddToClassList("card-tap");
-            NextChevron = new TsChevron(TsChevron.Right, TsChevron.Secondary) { Passive = true };
-            NextChevron.AddToClassList("card-related__chevron");
-            NextTitle = new Label { pickingMode = PickingMode.Ignore };
-            NextTitle.AddToClassList("card-related__next-title");
-            Next.Add(NextChevron);
-            Next.Add(NextTitle);
+            Next = new TsButton("", "tonal", "m", () => Pick(NextPoiId)) { name = "card-related-next", Full = true, Icon = TsIcons.Forward };
             NextRow = new VisualElement();
             NextRow.AddToClassList("card-related__next-row");
             NextRow.Add(Next);
 
             Root.Add(Track);
             Root.Add(NextRow);
-            // - the strip only has a width once the card lays it out (and a new one when the sheet changes): fit the cards then
             Track.contentViewport.RegisterCallback<GeometryChangedEvent>(_ => FitCards());
         }
 
@@ -97,12 +73,12 @@ namespace TileStories.Card
             foreach (var card in _shown)
             {
                 card.Box.RemoveFromHierarchy();
-                card.Image.Clear(null);
+                card.Box.Picture = null;
                 _pool.Add(card);
             }
             _shown.Clear();
             Track.Clear();
-            Track.scrollOffset = UnityEngine.Vector2.zero;
+            TsScroll.PlaceAcross(Track, 0f);
             NextPoiId = "";
             _host = null;
             if (_variantClass != null) Root.RemoveFromClassList(_variantClass);
@@ -115,9 +91,8 @@ namespace TileStories.Card
             {
                 var card = TakeCard();
                 string picture = HeaderPictureOf(poi);
-                card.Image.Root.style.display = picture.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
-                if (picture.Length > 0) card.Image.Show(context.Media, picture, context.Strings);
-                card.Title.text = BlockStackBuilder.CardTitleOf(poi, context.At);
+                card.Box.Picture = picture.Length > 0 ? context.Media?.Load<UnityEngine.Texture2D>(picture) : null;
+                card.Box.Words = BlockStackBuilder.CardTitleOf(poi, context.At);
                 card.PoiId = poi.id;
                 Track.Add(card.Box);
                 _shown.Add(card);
@@ -125,9 +100,6 @@ namespace TileStories.Card
             FitCards();
         }
 
-        // Size the cards for the swipe strip (CardTrackFit): whole cards only, or -- with Peek Next Card -- whole cards and a slice of the next
-        // at rest; never a card cut at the end of the swipe (a picture-less card once read "Lamp -"). The narrowest a card may be is its USS
-        // min-width (the card token); the gap is its right margin.
         private void FitCards()
         {
             _cells.Clear();
@@ -139,9 +111,9 @@ namespace TileStories.Card
         {
             var (next, direction) = RelatedPoisRule.NextAlongWall(context.Poi, picked, wallPois);
             NextPoiId = next?.id ?? "";
-            NextTitle.text = next != null ? BlockStackBuilder.CardTitleOf(next, context.At) : "";
+            Next.Words = next != null ? BlockStackBuilder.CardTitleOf(next, context.At) : "";
             NextRow.style.visibility = next != null ? Visibility.Visible : Visibility.Hidden;
-            NextChevron.Direction = direction < 0 ? TsChevron.Left : TsChevron.Right;
+            Next.Icon = direction < 0 ? TsIcons.Back : TsIcons.Forward;
         }
 
         private void Pick(string poiId)
@@ -159,20 +131,15 @@ namespace TileStories.Card
             }
             else
             {
-                card = new Card { Box = new VisualElement(), Image = new CardImage("card-related__picture"), Title = new Label() };
-                card.Box.AddToClassList("card-related__card");
-                card.Box.AddToClassList("card-tap");
-                card.Title.AddToClassList("card-related__title");
-                card.Box.Add(card.Image.Root);
-                card.Box.Add(card.Title);
+                card = new Card();
                 var c = card;
-                card.Box.AddManipulator(new Clickable(() => Pick(c.PoiId)));
+                card.Box = new TsPictureLink(null, "", "", () => Pick(c.PoiId)) { Stacked = true };
+                card.Box.AddToClassList("card-related__card");
+                card.Title = card.Box.WordsText;
             }
             return card;
         }
 
-        // The picture this POI's own header SHOWS (its hero), or "": the header's own rule decides (HeaderShowsPicture),
-        // as TodayMapBlockView's bridge side also reads it (the one rule for "does this point have a header picture")
         private static string HeaderPictureOf(POIData poi)
         {
             var blocks = poi?.card?.blocks;

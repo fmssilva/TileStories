@@ -1,18 +1,15 @@
+// The spotlight crop: a picture enlarged round a focus, covering its frame.
+// Place gives the picture's size and top-left in the frame and where the focus lands; TsMediaFrame.Crop and the header spotlight use it.
 using UnityEngine;
 
-namespace TileStories.Card
+namespace TileStories.Services
 {
-    // The header's spotlight_crop look (_3.1 Tier 2), pure: the picture covers its frame (no empty edge), enlarged `zoom`
-    // times, moved so the focus point (0..1 across and down the picture) sits as near the frame's centre as the picture's
-    // edges allow; the ring goes on the focus point wherever it ends up.
     public static class SpotlightCropRule
     {
         public readonly struct Placement
         {
-            // The picture's size and its top-left corner in the frame
             public readonly Vector2 Size;
             public readonly Vector2 Offset;
-            // Where the focus point lands in the frame
             public readonly Vector2 Focus;
 
             public Placement(Vector2 size, Vector2 offset, Vector2 focus)
@@ -23,7 +20,6 @@ namespace TileStories.Card
             }
         }
 
-        // The size that covers `frame` with the picture's aspect (width / height): one side fits, the other overflows
         public static Vector2 CoverSize(Vector2 frame, float aspect)
         {
             if (frame.x <= 0f || frame.y <= 0f || aspect <= 0f) return Vector2.zero;

@@ -1,4 +1,7 @@
 // The Media frame: every block picture's frame.
+// Plain: a background picture (Fit cover / contain / stretch) instead of the masked one, the frame behind the root's own
+// children; Missing shows the Unavailable words, Crop shows the plain picture enlarged round a focus (SpotlightCropRule).
+using System;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -14,6 +17,10 @@ namespace TileStories.Services
         private readonly TsMaskedImage _picture = new() { name = "picture" };
         private TsProgress _progress;
         private VisualElement _fill;
+        private VisualElement _plain;
+        private TsText _unavailable;
+
+        public static readonly string[] Fits = { "cover", "contain", "stretch" };
 
         public TsMediaFrame() : this(null) { }
 
@@ -31,6 +38,72 @@ namespace TileStories.Services
         }
 
         public TsMaskedImage Image => _picture;
+        public VisualElement PlainPicture => _plain;
+
+        [UxmlAttribute]
+        public bool Plain
+        {
+            get => ClassListContains(Block + "--plain");
+            set
+            {
+                EnableInClassList(Block + "--plain", value);
+                if (value)
+                {
+                    if (_plain == null)
+                    {
+                        _plain = new VisualElement { name = "plain", pickingMode = PickingMode.Ignore };
+                        _plain.AddToClassList(Block + "__plain");
+                    }
+                    _picture.RemoveFromHierarchy();
+                    _frame.Insert(0, _plain);
+                }
+                else if (_plain != null && _plain.parent != null)
+                {
+                    _plain.RemoveFromHierarchy();
+                    _frame.Insert(0, _picture);
+                }
+            }
+        }
+
+        private string _fit = "cover";
+        [UxmlAttribute]
+        public string Fit
+        {
+            get => _fit;
+            set
+            {
+                _fit = Array.IndexOf(Fits, value) >= 0 ? value : "cover";
+                foreach (string f in Fits) EnableInClassList(Block + "--" + f, f == _fit && f != "cover");
+            }
+        }
+
+        public TsText Unavailable
+        {
+            get
+            {
+                if (_unavailable != null) return _unavailable;
+                _unavailable = new TsText("", "caption") { Quiet = true, name = "unavailable", pickingMode = PickingMode.Ignore };
+                _unavailable.AddToClassList(Block + "__unavailable");
+                _frame.Add(_unavailable);
+                return _unavailable;
+            }
+        }
+
+        public Vector2? Crop(Vector2 focus, float zoom, float aspect)
+        {
+            if (_plain == null) return null;
+            var box = _frame.contentRect.size;
+            if (float.IsNaN(box.x) || box.x <= 0f || box.y <= 0f) return null;
+            Fit = "stretch";
+            var place = SpotlightCropRule.Place(box, aspect, focus, zoom);
+            _plain.style.left = place.Offset.x;
+            _plain.style.top = place.Offset.y;
+            _plain.style.width = place.Size.x;
+            _plain.style.height = place.Size.y;
+            return place.Focus;
+        }
+
+        [UxmlAttribute] public bool Missing { get => ClassListContains(Block + "--missing"); set => EnableInClassList(Block + "--missing", value); }
         public VisualElement Frame => _frame;
 
         [UxmlAttribute] public Texture2D Picture { get => _picture.Picture; set => _picture.Picture = value; }

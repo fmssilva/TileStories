@@ -1,3 +1,6 @@
+// Hotspot spots that open a block, on the real LivingRoomScene.
+// A spot whose Opens Block the card can reach moves the card there (one nav_jump) and opens no text; every other spot opens its text.
+// The Lamp's block_35 (numbered) and block_36 (loupes) are read, never re-typed; a pick that leads nowhere draws no jump.
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,12 +15,6 @@ using TileStories.Services;
 
 namespace TileStories.Tests
 {
-    // Step 10's second piece (_3.2 section 5.5, E4) on the REAL LivingRoomScene with The Lamp's two hotspot blocks and real taps: a spot whose
-    // Opens Block names a block the card can scroll to MOVES the card there (the same jump every navigation element makes, raised as one
-    // nav_jump named by the hotspot_image kind) and opens no text of its own; every other spot still opens its title and text. The fixture is
-    // the wall's own config: block_35 (numbered) and block_36 (loupes) each carry ONE Opens Block, read from it below, never re-typed. A pick
-    // that leads nowhere (the title block, a footer look, a deleted block, a block waiting for Show After Reading) draws no jump -- the spot
-    // keeps its popup -- pushed through the live seam like an Editor edit.
     [Category("Card")]
     public partial class PoiCardNavSceneTests
     {
@@ -27,7 +24,6 @@ namespace TileStories.Tests
         private HotspotImageBlockView HotspotOf(string block) =>
             Sheet.Stack.BoundViews.OfType<HotspotImageBlockView>().Single(v => Sheet.Stack.SlotOf(v) == Slot(block));
 
-        // The Opens Block of each spot of a Lamp block, as the wall's config holds them ("" = none)
         private List<string> OpensBlockOf(string block)
         {
             var lamp = ConfigCopy().pois.Single(p => p.id == Lamp);
@@ -47,7 +43,6 @@ namespace TileStories.Tests
 
         private IEnumerator ShowHotspots(string block)
         {
-            // - selecting the point that is already selected would not open it again: clear first
             SelectionEventBus.Clear();
             yield return CardTestInput.Settle();
             yield return Open(Lamp, SheetStopRule.Stop.Full);
@@ -55,9 +50,8 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle(0.3f);
         }
 
-        private static Button TargetOf(HotspotImageBlockView view, int spot, bool loupes) => loupes ? view.Spots[spot].Loupe : view.Spots[spot].Pin;
+        private static VisualElement TargetOf(HotspotImageBlockView view, int spot, bool loupes) => loupes ? view.Spots[spot].Loupe : view.Spots[spot].Pin;
 
-        // The numbered look: a real tap on the pin that opens a block moves the card to it, a real tap on a pin without one opens its text
         [UnityTest]
         public IEnumerator ARealTapOnANumberedPinWithOpensBlock_JumpsToItsBlock_AndOpensNoText_APinWithoutOneStillOpensItsPopup()
         {
@@ -72,7 +66,6 @@ namespace TileStories.Tests
             yield return ShowHotspots(NumberedHotspots);
             var view = HotspotOf(NumberedHotspots);
             Assert.AreEqual(opens.Count, view.Spots.Count, "every spot is drawn");
-            // - the cue: only the spot that jumps wears the arrow (a badge on the pin's corner, inside its tap area), never colour alone
             for (int i = 0; i < opens.Count; i++)
             {
                 var pin = view.Spots[i].Pin;
@@ -98,14 +91,12 @@ namespace TileStories.Tests
             Assert.AreEqual(-1, view.OpenIndex, "the pin moved the card and opened no text of its own");
             Assert.IsFalse(view.Detail.ClassListContains("card-hotspot__detail--open"), "the detail stays closed");
 
-            // - a spot with nothing picked: its popup, no jump
             yield return CardTestInput.TapInReach(Sheet, view.Spots[plain].Pin);
             Assert.AreEqual(plain, view.OpenIndex, "a pin without Opens Block opens its title and text");
             Assert.AreEqual(view.Spots[plain].Title, view.DetailTitle.text, "the spot's own title");
             Assert.AreEqual(jumps + 1, NavJumps.Count, "and no second jump");
         }
 
-        // The loupes look: the round close-up is what a visitor taps, and it follows the same rule
         [UnityTest]
         public IEnumerator ARealTapOnALoupeWithOpensBlock_JumpsToItsBlock_AndALoupeWithoutOneOpensItsText()
         {
@@ -136,8 +127,6 @@ namespace TileStories.Tests
             Assert.AreEqual(jumps + 1, NavJumps.Count, "and jumps nowhere");
         }
 
-        // A pick that leads nowhere draws no jump: pushed through the live seam like an Editor edit, the spot keeps its popup -- the title block,
-        // a pinned footer look, a deleted block and a block waiting for Show After Reading; the same spot given a real target jumps again
         [UnityTest]
         public IEnumerator AnOpensBlockThatLeadsNowhere_DrawsNoJump_TheSpotKeepsItsPopup_AndAGoodPickJumpsAgain()
         {

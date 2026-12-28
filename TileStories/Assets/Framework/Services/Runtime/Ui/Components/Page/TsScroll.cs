@@ -133,6 +133,8 @@ namespace TileStories.Services
 
         public static void Place(ScrollView scroll, float y) => scroll.scrollOffset = new Vector2(scroll.scrollOffset.x, y);
 
+        public static void PlaceAcross(ScrollView scroll, float x) => scroll.scrollOffset = new Vector2(x, scroll.scrollOffset.y);
+
         public static void Drag(ScrollView scroll, float dy) => Place(scroll, scroll.scrollOffset.y - dy);
 
         private void Refade(GeometryChangedEvent e) => Fade();

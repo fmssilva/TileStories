@@ -1,4 +1,5 @@
-// The media grid (U-CL C7): rows of TsMediaTile, a tall or big tile's column of two beside it, holes that keep a short row's widths.
+// The media grid (U-CL C7): rows of media tiles, columns and holes.
+// Fill: the grid has a given height and its rows and column tiles share it (a mosaic block). PlaceCell: any part as an equal cell.
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
@@ -7,12 +8,13 @@ namespace TileStories.Services
     public partial class TsMediaGrid : VisualElement
     {
         public const string Block = "ts-media-grid";
-        public const string RowClass = Block + "__row", ColumnClass = Block + "__column", HoleClass = Block + "__hole";
+        public const string RowClass = Block + "__row", ColumnClass = Block + "__column", HoleClass = Block + "__hole", CellClass = Block + "__cell";
         public const string NextClass = Block + "__tile--next";
 
         public TsMediaGrid() => AddToClassList(Block);
 
         [UxmlAttribute] public bool Dense { get => ClassListContains(Block + "--dense"); set => EnableInClassList(Block + "--dense", value); }
+        [UxmlAttribute] public bool Fill { get => ClassListContains(Block + "--fill"); set => EnableInClassList(Block + "--fill", value); }
         [UxmlAttribute] public bool BigSpan { get => ClassListContains(Block + "--big-span"); set => EnableInClassList(Block + "--big-span", value); }
 
         public VisualElement AddRow()
@@ -35,9 +37,19 @@ namespace TileStories.Services
             into.Add(tile);
         }
 
+        public void PlaceCell(VisualElement into, VisualElement cell)
+        {
+            cell.AddToClassList(CellClass);
+            Place(into, cell);
+        }
+
         public void AddHole(VisualElement row) => row.Add(Part(HoleClass));
 
-        public static void Release(VisualElement tile) => tile.RemoveFromClassList(NextClass);
+        public static void Release(VisualElement tile)
+        {
+            tile.RemoveFromClassList(NextClass);
+            tile.RemoveFromClassList(CellClass);
+        }
 
         private static VisualElement Part(string cls)
         {

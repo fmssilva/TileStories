@@ -2,42 +2,6 @@
    CardImage, the header's hero, the gallery, the full-screen view (TakeoverView), before / after and zoom (_3.1 Tier 2). Written only with var(--ts-*) tokens (CardTokens.uss).
    Added to the card by its host after CardParts.uss (PoiCardHost / CardGalleryHarness blockStyles). */
 
-/* ---- CardImage: one picture in a clipped frame; the "unavailable" words instead of a picture that cannot be shown ---- */
-
-.card-image {
-    position: relative;
-    overflow: hidden;
-    background-color: var(--ts-surface-2);
-    border-radius: var(--ts-radius-m);
-}
-
-.card-image__picture {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    -unity-background-scale-mode: scale-and-crop;
-}
-
-.card-image__unavailable {
-    display: none;
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    bottom: 0;
-    -unity-text-align: middle-center;
-    white-space: normal;
-    font-size: var(--ts-size-caption);
-    color: var(--ts-ink-2);
-    padding: var(--ts-space-2);
-}
-
-.card-image--unavailable > .card-image__unavailable {
-    display: flex;
-}
-
 /* ---- the header's hero (_3.3 R11 v3-v4, P4.4a): first in what scrolls -- the picture full width with the title, a line and the card's
    actions ON it, over a graded scrim; the text looks draw it as a plain plate. Its height is set by the sheet (HeroRule.Height, by the
    stop); the frame, the moving media and the scrim fill it, the words and the actions sit at its foot ---- */
@@ -83,7 +47,6 @@
     top: 0;
     width: 100%;
     height: 100%;
-    border-radius: 0;
 }
 
 /* the FOOT: the words and the actions, minimal on the picture (_3.3 S4a; the premium target, v5) -- no plate. Words On Picture (_3.3 P3c
@@ -122,7 +85,7 @@
     color: var(--ts-text-halo);
     -unity-text-outline-width: var(--ts-text-halo-wide-width);
     -unity-text-outline-color: var(--ts-text-halo);
-    text-shadow: 0 1px var(--ts-text-halo-wide-blur) var(--ts-text-halo);
+    text-shadow: 0 var(--ts-text-halo-drop) var(--ts-text-halo-wide-blur) var(--ts-text-halo);
 }
 
 .card-hero--no-halo .card-hero__halo-layer {
@@ -156,7 +119,7 @@
     font-size: var(--ts-hero-eyebrow-size);
     -unity-font-style: bold;
     color: var(--ts-on-scrim-2);
-    text-shadow: 0 1px var(--ts-text-halo-blur) var(--ts-text-halo);
+    text-shadow: 0 var(--ts-text-halo-drop) var(--ts-text-halo-blur) var(--ts-text-halo);
     /* a kicker: one line, cut only when it truly does not fit */
     white-space: nowrap;
     overflow: hidden;
@@ -211,7 +174,7 @@
     flex-shrink: 1;
     font-size: var(--ts-hero-line-size);
     color: var(--ts-on-scrim);
-    text-shadow: 0 1px var(--ts-text-halo-blur) var(--ts-text-halo);
+    text-shadow: 0 var(--ts-text-halo-drop) var(--ts-text-halo-blur) var(--ts-text-halo);
     white-space: normal;
     margin: 0;
     padding: 0;
@@ -255,7 +218,7 @@
 
 .card-hero__primary .card-action__label {
     color: var(--ts-on-scrim);
-    text-shadow: 0 1px var(--ts-text-halo-blur) var(--ts-text-halo);
+    text-shadow: 0 var(--ts-text-halo-drop) var(--ts-text-halo-blur) var(--ts-text-halo);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -420,16 +383,6 @@
 }
 
 /* grid: two per row */
-.card-gallery__grid {
-    flex-direction: row;
-    flex-wrap: wrap;
-}
-
-.card-gallery--grid .card-gallery__shot {
-    width: 50%;
-    padding: var(--ts-space-1);
-}
-
 .card-gallery--grid .card-gallery__picture {
     height: var(--ts-grid-cell-height);
 }
@@ -591,10 +544,6 @@
     background-color: var(--ts-clear);
 }
 
-.card-zoompan__image .card-image__picture {
-    -unity-background-scale-mode: stretch-to-fill;
-}
-
 .card-zoom__frame {
     height: var(--ts-media-height);
     border-radius: var(--ts-radius-m);
@@ -615,10 +564,6 @@
     position: absolute;
     border-radius: 0;
     background-color: var(--ts-clear);
-}
-
-.card-hotspot__picture .card-image__picture {
-    -unity-background-scale-mode: stretch-to-fill;
 }
 
 /* a spot: a touch-target square centred on its point, the numbered circle in its middle */
@@ -660,8 +605,8 @@
 .card-hotspot__jump {
     display: none;
     position: absolute;
-    right: -6px;
-    bottom: -6px;
+    right: var(--ts-cmp-card-jump-out);
+    bottom: var(--ts-cmp-card-jump-out);
     width: var(--ts-hotspot-jump);
     height: var(--ts-hotspot-jump);
     align-items: center;
@@ -710,17 +655,17 @@
 
 .card-hotspot__loupe-picture {
     position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
     border-radius: 0;
     background-color: var(--ts-clear);
 }
 
-.card-hotspot__loupe-picture .card-image__picture {
-    -unity-background-scale-mode: stretch-to-fill;
-}
-
 /* a close-up of a missing picture stays an empty circle: the picture above already says it is unavailable, and the
    words do not fit a loupe */
-.card-hotspot__loupe-picture.card-image--unavailable > .card-image__unavailable {
+.card-hotspot__loupe-picture.ts-media--missing .ts-media__unavailable {
     display: none;
 }
 
@@ -960,7 +905,6 @@
 }
 
 .card-media-look__mosaic {
-    flex-direction: row;
     height: var(--ts-best-of-height);
 }
 
@@ -989,27 +933,6 @@
     width: var(--ts-space-5);
     height: var(--ts-space-5);
     color: var(--ts-on-accent);
-}
-
-.card-media-look__column {
-    flex-grow: 1;
-    flex-basis: 0;
-    margin-left: var(--ts-space-2);
-}
-
-.card-media-look__row {
-    flex-direction: row;
-    flex-grow: 1;
-    flex-basis: 0;
-}
-
-.card-media-look__tile--next {
-    margin-left: var(--ts-space-2);
-}
-
-.card-media-look__column > .card-media-look__tile--next {
-    margin-left: 0;
-    margin-top: var(--ts-space-2);
 }
 
 .card-media-look__explore {
