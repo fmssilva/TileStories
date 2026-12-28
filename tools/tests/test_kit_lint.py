@@ -346,5 +346,35 @@ class OneGlassUnderAnOptionTests(unittest.TestCase):
         self.assertTrue(kit_lint.glass_bad("var(--ts-glass-sheet)", kit_lint.glass_faces(), kit_lint.look_vars({"ts-buttons-soft"})))
 
 
+class _Out(list):
+    def append(self, msg, key=None):
+        super().append(msg)
+
+
+class IconMapTests(unittest.TestCase):
+    """Section 15 reads a word-to-icon map (CardIconKeys.Icons, U-ICONS-CARD): a drawing name in it is red, a function is not."""
+    CARD = "Assets/Framework/Card/Runtime/Sheet/Screen/CardIconKeys.cs"
+
+    def check(self, body):
+        code = "class K { private static readonly Dictionary<string, string> Icons = new()\n{\n" + body + "\n};\n}"
+        out = _Out()
+        kit_lint.check_icons(out, [(self.CARD, code)], 15)
+        return out
+
+    def test_a_drawing_name_in_the_card_map_is_red(self):
+        out = self.check('[OpenBlock] = "jumpTo", [Menu] = "lines", [Info] = TsIcons.About,')
+        self.assertEqual(1, len(out))
+        self.assertIn("2 icon(s) by drawing name", out[0])
+
+    def test_functions_and_symbols_in_the_card_map_pass(self):
+        self.assertEqual([], self.check('[Time] = TsIcons.Time, [Info] = "about", [Mark] = "anchor",'))
+
+    def test_the_real_card_map_names_no_drawing(self):
+        path = kit_lint.PROJECT / self.CARD
+        out = _Out()
+        kit_lint.check_icons(out, [(self.CARD, path.read_text(encoding="utf-8"))], 15)
+        self.assertEqual([], out)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

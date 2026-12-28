@@ -1,5 +1,6 @@
 // The Icons page: every function, bold only on chosen, its prints.
 // U-ICONS-PRINTS: the page in four looks and a Premium stroke option sheet (test-only IconStrokeOptions.uss), Explicit.
+// U-ICONS-CARD: the card's new functions beside their family and every card word's icon, four looks, Explicit.
 using System.Collections;
 using System.Linq;
 using NUnit.Framework;
@@ -7,6 +8,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
+using TileStories.Card;
 using TileStories.DevTools;
 using TileStories.Services;
 #if UNITY_EDITOR
@@ -66,6 +68,8 @@ namespace TileStories.Tests
                 if (fn.Frames.HasValue) Assert.IsInstanceOf<TsAnimatedIcon>(icons[3], fn.Id + ": its loop");
                 Assert.Greater(icons[0].worldBound.width, 0f, fn.Id + ": laid out");
             }
+            foreach (string id in CardFunctions)
+                Assert.IsNotNull(root.Q(name: "fn-" + id), id + ": the card's function has its row");
             var wall = root.Q(name: "fn-" + TsIcons.OnTheWall).Q<TsAnimatedIcon>();
             var seen = new System.Collections.Generic.HashSet<int>();
             for (float end = Time.realtimeSinceStartup + AnimatedIconRule.OnTheWall.Cycle * 2f; Time.realtimeSinceStartup < end && seen.Count < 2;)
@@ -93,6 +97,114 @@ namespace TileStories.Tests
                 string stem = "icons_" + style + "_" + mode + "_phone.png";
                 System.IO.File.Copy(System.IO.Path.Combine(from, stem), System.IO.Path.Combine(to, stem), true);
             }
+        }
+
+        private static readonly string[] CardFunctions =
+        {
+            TsIcons.Time, TsIcons.Accessibility, TsIcons.Tickets, TsIcons.Light, TsIcons.JumpTo, TsIcons.Grid, TsIcons.Timeline, TsIcons.Chat, TsIcons.Chart,
+        };
+
+        [UnityTest, Explicit("print walk")]
+        public IEnumerator Prints_CardIcons_FourLooks()
+        {
+            string to = System.IO.Path.Combine(Application.dataPath, "..", "..", "TestEvidence", "rounds", "U-ICONS-CARD", "raw");
+            System.IO.Directory.CreateDirectory(to);
+            try
+            {
+                foreach (var (style, mode) in ComponentGalleryHarness.Looks)
+                {
+                    yield return Shoot(_harness, () => NewBesideFamily(style, mode), 390, 560, 2f, System.IO.Path.Combine(to, "icons_new_" + style + "_" + mode + ".png"));
+                    foreach (string id in CardFunctions)
+                        Assert.Greater(_harness.GetComponent<UIDocument>().rootVisualElement.Q("new-" + id).Q<TsIcon>().worldBound.width, 0f, id + ": drawn");
+                    yield return Shoot(_harness, () => CardWords(style, mode), 390, 560, 2f, System.IO.Path.Combine(to, "card_icons_" + style + "_" + mode + ".png"));
+                    foreach (string word in CardIconKeys.All)
+                    {
+                        var glyph = CardIconKeys.GlyphOf(_harness.GetComponent<UIDocument>().rootVisualElement.Q("word-" + word));
+                        Assert.IsTrue(TsIcons.IsFunction(glyph.Function) && glyph.Drawn.Length > 0, word + ": a function, drawn");
+                    }
+                }
+            }
+            finally
+            {
+                _harness.Show(ComponentGalleryHarness.Page.Icons, -1);
+            }
+        }
+
+        private static VisualElement Column(string style, string mode, string title)
+        {
+            var col = new VisualElement();
+            col.AddToClassList("cg-col");
+            col.AddToClassList("cg-col--full");
+            ThemeController.ApplyLook(col, style, mode);
+            col.style.paddingLeft = 12f;
+            col.style.paddingTop = 8f;
+            col.Add(new TsText(style + " " + mode + ": " + title, "caption"));
+            return col;
+        }
+
+        private static TsIcon At20(string id, bool bold = false)
+        {
+            var icon = new TsIcon(id) { Bold = bold };
+            icon.style.width = 20f;
+            icon.style.height = 20f;
+            icon.style.marginRight = 10f;
+            return icon;
+        }
+
+        private static VisualElement NewBesideFamily(string style, string mode)
+        {
+            var col = Column(style, mode, "two family neighbours | NEW normal, bold (20 pt)");
+            foreach (string id in CardFunctions)
+            {
+                var fn = TsIcons.Of(id);
+                var row = new VisualElement { name = "new-" + id };
+                row.style.flexDirection = FlexDirection.Row;
+                row.style.alignItems = Align.Center;
+                row.style.height = 52f;
+                foreach (var near in TsIcons.All.Where(f => f.Family == fn.Family && !CardFunctions.Contains(f.Id)).Take(2)) row.Add(At20(near.Id));
+                var bar = new TsText("|", "caption");
+                bar.style.marginRight = 12f;
+                row.Add(bar);
+                row.Add(At20(id));
+                row.Add(At20(id, true));
+                row.Add(new TsText("NEW " + id + " · " + fn.Family, "caption"));
+                col.Add(row);
+            }
+            return col;
+        }
+
+        private static VisualElement CardWords(string style, string mode)
+        {
+            var col = Column(style, mode, "every card word -> its kit function (20 pt)");
+            VisualElement line = null;
+            for (int i = 0; i < CardIconKeys.All.Count; i++)
+            {
+                if (i % 3 == 0)
+                {
+                    line = new VisualElement();
+                    line.style.flexDirection = FlexDirection.Row;
+                    line.style.height = 52f;
+                    col.Add(line);
+                }
+                string word = CardIconKeys.All[i];
+                var cell = new VisualElement { name = "word-" + word };
+                cell.style.width = 122f;
+                cell.style.flexDirection = FlexDirection.Row;
+                cell.style.alignItems = Align.Center;
+                var slot = CardIconKeys.Slot();
+                CardIconKeys.Set(slot, word);
+                var glyph = CardIconKeys.GlyphOf(slot);
+                glyph.style.width = 20f;
+                glyph.style.height = 20f;
+                slot.style.marginRight = 6f;
+                cell.Add(slot);
+                var words = new VisualElement();
+                words.Add(new TsText(word.Replace("_", " "), "caption"));
+                words.Add(new TsText(glyph.Function, "small"));
+                cell.Add(words);
+                line.Add(cell);
+            }
+            return col;
         }
 
         private static readonly (string cls, float stroke, string words)[] StrokeOptions =

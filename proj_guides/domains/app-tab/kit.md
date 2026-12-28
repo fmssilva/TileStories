@@ -186,7 +186,7 @@ with every laid piece (`WorldLayer.Standing`: the person chevron and the pill); 
 | StandingFlow | `Wall/Runtime/Panel/World/StandingFlow.cs` | Where the visitor stands for the piece in hand, applied each frame. | SideFor, WayFor, ArrivedFor, Forget, Figure, PillAt, Beside, Spots |
 | StandingRule | `Wall/Runtime/Rules/Session/StandingRule.cs` | Visitor position: a piece's best spot and the hint to reach it. | Hfov, Distance, Best, Step, Side, Word |
 
-## Icons by function (90)
+## Icons by function (99)
 
 A page asks for a function, never a drawing: `new TsIconButton(TsIcons.Map)`, `Icon = TsIcons.Close` (kit_lint sections 15-16).
 Chosen or on draws the same drawing bold (`TsIcon.Bold`, `--ts-icon-stroke-bold`); a pair shows its second drawing when on
@@ -287,6 +287,15 @@ Pairs: an action pair shows the NEXT action (playing → pause, on the wall → 
 | rating | Rating | star | community | Rating | - |
 | quote | Quote | quote | stories | Quote | - |
 | read | Read | lines | about | Read | - |
+| time | Time | clock | visit | Opening hours | - |
+| accessibility | Accessibility | access | visit | Getting in | - |
+| tickets | Tickets | ticket | visit | Tickets | - |
+| light | Light | sun | visit | Best light | - |
+| jump_to | JumpTo | jumpTo | nav | Go to | - |
+| grid | Grid | grid | nav | Grid | - |
+| timeline | Timeline | timeline | stories | Timeline | - |
+| chat | Chat | chat | community | Conversation | - |
+| chart | Chart | chart | about | Figures | - |
 
 ## USS blocks no class owns
 

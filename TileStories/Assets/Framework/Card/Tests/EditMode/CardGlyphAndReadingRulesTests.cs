@@ -1,4 +1,4 @@
-// The card's swipe, icon words, languages and reading rules, pure.
+// The card's swipe, languages and reading rules, pure.
 using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
@@ -69,35 +69,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(0f, SwipePageRule.DragOffset(0f, hasPrevious: false, hasNext: false));
         }
 
-
-        [Test]
-        public void EveryCardWord_MapsToAKitDrawing_AnUnknownWordDrawsNothing()
-        {
-            foreach (string word in CardIconKeys.All)
-            {
-                string key = CardIconKeys.KitKeyOf(word);
-                Assert.IsNotEmpty(key, word + " maps to a kit key");
-                Assert.IsTrue(TsIcons.Resolves(key), word + ": the kit draws " + key);
-                Assert.IsNotEmpty(IconPathRule.Parse(TsIcons.Svg(TsIcons.Drawing(key))), word + ": " + key + " parses");
-            }
-            Assert.AreEqual("", CardIconKeys.KitKeyOf("no_such_word"));
-            Assert.AreEqual("", CardIconKeys.KitKeyOf(null));
-        }
-
-        [Test]
-        public void ASlot_HoldsOneTsIcon_DrawingItsWord()
-        {
-            var slot = CardIconKeys.Slot();
-            Assert.IsTrue(slot.ClassListContains(CardIconKeys.SlotClass));
-            Assert.IsNull(CardIconKeys.KeyOf(slot), "no word yet");
-            CardIconKeys.Set(slot, CardIconKeys.Time);
-            Assert.AreEqual(CardIconKeys.Time, CardIconKeys.KeyOf(slot));
-            Assert.AreEqual("clock", CardIconKeys.GlyphOf(slot).Key);
-            Assert.IsTrue(CardIconKeys.GlyphOf(slot).ClassListContains(CardIconKeys.GlyphClass));
-            CardIconKeys.Set(slot, "no_such_word");
-            Assert.IsNull(CardIconKeys.KeyOf(slot));
-            Assert.AreEqual("", CardIconKeys.GlyphOf(slot).Key, "an unknown word draws nothing");
-        }
 
         [Test]
         public void ALanguage_IsNamedByItsNativeName_ACodeWithNoNameShowsTheCode()

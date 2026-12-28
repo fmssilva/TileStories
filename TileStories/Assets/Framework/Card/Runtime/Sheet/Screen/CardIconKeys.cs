@@ -1,5 +1,5 @@
-// The card's icon words and the kit icon each one draws.
-// A word maps to a kit function (TsIcons, U-ICONS-1) or, until U-CL-CARD-2, a kit drawing; saved words stay valid. A slot is a box
+// The card's icon words and the kit icon function each one shows.
+// Every word maps to a TsIcons function, never a drawing (U-ICONS-CARD); saved words stay valid. A slot is a box
 // the part's sheet sizes, holding one TsIcon; a mark (MarkClass) is a part's own glyph, inked as words for Words On Picture.
 using System.Collections.Generic;
 using UnityEngine.UIElements;
@@ -37,13 +37,14 @@ namespace TileStories.Card
         public const string Star = "star";
         public const string Animate = "animate";
 
-        private static readonly Dictionary<string, string> Kit = new()
+        private static readonly Dictionary<string, string> Icons = new()
         {
-            [ShowOnWall] = TsIcons.OnTheWall, [Time] = "clock", [Access] = "access", [Location] = TsIcons.Visit, [Info] = TsIcons.About,
-            [Ticket] = "ticket", [Light] = "sun", [OpenBlock] = "jumpTo", [Picture] = TsIcons.Media, [Listen] = TsIcons.Listen, [Book] = TsIcons.Story,
-            [Play] = TsIcons.Games, [People] = TsIcons.Community, [Sources] = TsIcons.Sources, [More] = TsIcons.More, [Menu] = "lines", [Grid] = "grid",
-            [Split] = TsIcons.Compare, [Zoom] = TsIcons.Search, [Cube] = TsIcons.Model3d, [Panorama] = TsIcons.View360, [Video] = TsIcons.Video,
-            [Timeline] = "timeline", [Chat] = "chat", [Chart] = "chart", [Star] = "star", [Animate] = TsIcons.Animate,
+            [ShowOnWall] = TsIcons.OnTheWall, [Time] = TsIcons.Time, [Access] = TsIcons.Accessibility, [Location] = TsIcons.Visit, [Info] = TsIcons.About,
+            [Ticket] = TsIcons.Tickets, [Light] = TsIcons.Light, [OpenBlock] = TsIcons.JumpTo, [Picture] = TsIcons.Media, [Listen] = TsIcons.Listen,
+            [Book] = TsIcons.Story, [Play] = TsIcons.Games, [People] = TsIcons.Community, [Sources] = TsIcons.Sources, [More] = TsIcons.More,
+            [Menu] = TsIcons.Read, [Grid] = TsIcons.Grid, [Split] = TsIcons.Compare, [Zoom] = TsIcons.Search, [Cube] = TsIcons.Model3d,
+            [Panorama] = TsIcons.View360, [Video] = TsIcons.Video, [Timeline] = TsIcons.Timeline, [Chat] = TsIcons.Chat, [Chart] = TsIcons.Chart,
+            [Star] = TsIcons.Rating, [Animate] = TsIcons.Animate,
         };
 
         public static readonly IReadOnlyList<string> All = new[]
@@ -63,7 +64,7 @@ namespace TileStories.Card
             return glyph;
         }
 
-        public static string KitKeyOf(string word) => word != null && Kit.TryGetValue(word, out string k) ? k : "";
+        public static string KitKeyOf(string word) => word != null && Icons.TryGetValue(word, out string k) ? k : "";
 
         public static VisualElement Slot()
         {
@@ -83,6 +84,6 @@ namespace TileStories.Card
             if (GlyphOf(slot) is { } glyph) glyph.Key = KitKeyOf(word);
         }
 
-        public static string KeyOf(VisualElement slot) => slot?.userData as string is { Length: > 0 } w && Kit.ContainsKey(w) ? w : null;
+        public static string KeyOf(VisualElement slot) => slot?.userData as string is { Length: > 0 } w && Icons.ContainsKey(w) ? w : null;
     }
 }

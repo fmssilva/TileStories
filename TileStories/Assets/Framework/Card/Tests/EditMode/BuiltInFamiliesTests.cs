@@ -29,7 +29,7 @@ namespace TileStories.Editor.Tests
         {
             Assert.IsTrue(BlockRegistry.Shared.TryGetFamily(BuiltInFamilies.Play, out var play));
             Assert.AreEqual(CardIconKeys.Star, play.IconKey, "the kit's star");
-            Assert.AreEqual("star", CardIconKeys.KitKeyOf(play.IconKey), "drawn by the kit's TsIcon");
+            Assert.AreEqual(TsIcons.Rating, CardIconKeys.KitKeyOf(play.IconKey), "the kit's Rating function");
             Assert.AreEqual("Games", new CardStrings(AppWords.Table, "en", AppWords.Audience).Get(play.LabelKey));
             Assert.AreEqual("Jogos", new CardStrings(AppWords.Table, "pt", AppWords.Audience).Get(play.LabelKey));
         }

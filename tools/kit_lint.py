@@ -66,7 +66,8 @@ Checks (each a section in the output):
                         (TsIcons.Symbols) is exempt. Runtime files and the demo pages (Dev/); baseline: Card U-CL-CARD-2, demos U-ICONS-DEMO.
                         U-ICONS-2 (24 Dec): an old name kept as an alias (TsIcons.Aliases: "gear", "heart") counts as a drawing, and the
                         wide positions count too: TsTransport.Key("x"), AddOption/AddKind(.., "x"), *Icon/*Icons = "x" or a list of them,
-                        the result arms of an *Icon*(..)/MarkOf(..) switch. Mirrored by IconRegistryTests.NoClientPageNamesADrawing
+                        the result arms of an *Icon*(..)/MarkOf(..) switch. Mirrored by IconRegistryTests.NoClientPageNamesADrawing.
+                        U-ICONS-CARD (28 Dec): the card's word map is the field CardIconKeys.Icons, so it is read as a list of icons
   16 icon outside the list  the same positions holding a name that is no function, alias, symbol or drawing: red, no baseline
   17 separators       U-KIT-SEP-1 (24 Dec): every separator is TsDivider (Ui/Components/Lists/): outside it no C# class named *Divider* or
                         *Separator* on VisualElement, no *Divider*/*Separator* element's height, background or border set by hand, and no

@@ -52,7 +52,7 @@ Size: S = one file, a swap to an existing part; M = several files or a part's wi
 | C29 | Sheet/Screen/CardTokens.uss:11 (106 defs, 75 px), Elements/ElementTokens.uss:7 (44 defs, 21 px) | domain-local size tokens | theme tokens (Theme.default.asset), sizes owned by the kit parts | M | new |
 | C30 | Elements/Components.uss:167–506 (14 px), PoiCard.uss:663, Blocks/Media/Media.uss:676 | raw px sizes (6 px dots, 48 × 3 bar, 56 × 44 key) | the owning kit part (TsDots, TsGrabber) or tokens | S | new |
 | C31 | Blocks/About/About.uss:430 | status rings drawn with Wall's marker PNGs (`Wall/Runtime/Markers/World/Rings/*.png`) | kit gap: ring mark (near TsStatusDot) | S | new |
-| C32 | Sheet/Screen/CardIconKeys.cs:43 | 11 icons asked by drawing name: clock, access, ticket, sun, jumpTo, lines, grid, timeline, chat, chart, star | TsIcons functions (lines = Read, star = Rating exist; 9 missing: kit gap) | S | new (§15 does not read it) |
+| C32 | Sheet/Screen/CardIconKeys.cs:43 | 11 icons asked by drawing name: clock, access, ticket, sun, jumpTo, lines, grid, timeline, chat, chart, star | TsIcons functions (lines = Read, star = Rating exist; 9 missing: kit gap) | S | done U-ICONS-CARD (9 functions in `TsIcons`: time, accessibility, tickets, light, jump_to, grid, timeline, chat, chart; map `CardIconKeys.Icons` read by §15) |
 | C33 | ArPlacement/Screen/PlacedModelChipView.cs:43, ShowOnWallBlockView.cs:98, WallLocatorBlockView.cs:155 | AR chip buttons; neighbour buttons; own viewer-follow tick | TsChip / TsIconButton; TsButton; WorldLayer.Standing | M | done U-CL-CARD-WORLD (chips suggestion, Remove = TsIconButton Trash, «Show on the wall» = TsButton tonal, locator follows `Standing.Walked`; baseline lines gone) |
 
 ## Media
@@ -161,7 +161,7 @@ lines stay; baseline lines tagged U-CL-CARD-1 have no round on BOARD's order (SH
 1. **Gesture part** (one-finger drag with slop and late capture, hand-off to scroll; pinch / pan form): SwipeGrab (C7), ZoomPanSurface (C8),
    PreviewBlockView (C10), PreviewSurface (M6), PieceControlsView size (X2), AzuOnCardView carry (G3). PinchRule / TwoFingerPinch and
    SheetDrag exist in Services but no L3/L4 part a client calls.
-2. **Icon functions** missing in TsIcons: time, access, ticket, light, open block, menu, grid, timeline, chat, chart (C32).
+2. ~~**Icon functions** missing in TsIcons (C32)~~: done U-ICONS-CARD (menu = Read).
 3. **World marker part** + **world motion gate**: the wall's marker disc, cluster, halo, ripple, ring and their motion in kit tokens, gated
    like UiMotion (W2, W4).
 4. **World line part**: the On tap line and the leader line (W6).

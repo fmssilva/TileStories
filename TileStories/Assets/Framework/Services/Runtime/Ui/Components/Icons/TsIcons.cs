@@ -31,7 +31,9 @@ namespace TileStories.Services
             Check = "check", Up = "up", Down = "down", Forward = "forward", More = "more", Add = "add", Mic = "mic", Trash = "trash",
             Lock = "lock", Spark = "spark", Sparkles = "sparkles", Pause = "pause", Stop = "stop", Prev = "prev", Next = "next",
             Back10 = "back10", Fwd10 = "fwd10", Compare = "compare", Arrow = "arrow", CameraOff = "camera_off", Camera = "camera", TurnModel = "turn_model", Style = "style",
-            Flip = "flip", ThumbUp = "thumb_up", ThumbDown = "thumb_down", Rating = "rating", Quote = "quote", Read = "read";
+            Flip = "flip", ThumbUp = "thumb_up", ThumbDown = "thumb_down", Rating = "rating", Quote = "quote", Read = "read",
+            Time = "time", Accessibility = "accessibility", Tickets = "tickets", Light = "light", JumpTo = "jump_to", Grid = "grid",
+            Timeline = "timeline", Chat = "chat", Chart = "chart";
 
         public const string MediaFamily = "media", ArFamily = "ar", Guides = "guides", AboutFamily = "about", Stories = "stories", Cta = "cta",
             PlayFamily = "play", Nav = "nav", VisitFamily = "visit", CommunityFamily = "community", MoodFamily = "mood", App = "app", Meta = "meta";
@@ -130,6 +132,15 @@ namespace TileStories.Services
             F(Rating, "star", CommunityFamily, "Rating"),
             F(Quote, "quote", Stories, "Quote"),
             F(Read, "lines", AboutFamily, "Read"),
+            F(Time, "clock", VisitFamily, "Opening hours"),
+            F(Accessibility, "access", VisitFamily, "Getting in"),
+            F(Tickets, "ticket", VisitFamily, "Tickets"),
+            F(Light, "sun", VisitFamily, "Best light"),
+            F(JumpTo, "jumpTo", Nav, "Go to"),
+            F(Grid, "grid", Nav, "Grid"),
+            F(Timeline, "timeline", Stories, "Timeline"),
+            F(Chat, "chat", CommunityFamily, "Conversation"),
+            F(Chart, "chart", AboutFamily, "Figures"),
         };
 
         public static readonly IReadOnlyDictionary<string, string> Aliases = new Dictionary<string, string>
