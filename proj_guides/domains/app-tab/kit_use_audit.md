@@ -27,10 +27,10 @@ Size: S = one file, a swap to an existing part; M = several files or a part's wi
 | C4 | 14 files: ElementMotion.cs:10, HeaderBlockView.cs:49, CardContextBuilder.cs:38, Data/CardConfigData.cs:59, CardPagerView.cs:49, OpenSectionView.cs:63 … | the card's own ReduceMotion flag, fed by the wall data | UiMotion.Of | M | §12 ×19 (U-CL-CARD-MOTION) |
 | C5 | Navigation/Screen/NavController.cs:240, CardChromeView.cs:45, Blocks/Stories/DialogueBlockView.cs:164, Sheet/Screen/CardShowMark.cs:209 | own glide `Every(16)` / ScrollTo | TsScroll.GlideTo | S | done U-CL-CARD-SHEET for CardChromeView (GlideTo seconds) and DialogueBlockView (`TsScroll.Reveal`); kept: NavController (its jump holds the landing after the glide: GlideTo has no hold) → U-CL-CARD-MOTION; CardShowMark → done U-CL-CARD-WORLD (`TsScroll.RevealAcross`; zoom via `HelperZoom.Glide`) |
 | C6 | Navigation/Screen/CardPagerView.cs:176, :279 | own page-turn settle timer and inset poll | TsScroll.GlideTo (paged) | M | new (flag part in §12) |
-| C7 | Sheet/Screen/SwipeGrab.cs:55 (used by KnowledgeCheck, Carousel, CardPager, NavStrip, BlockFullView, PoiCardSheetView) | the card's own one-finger swipe owner: slop, late capture, hand-off | kit gap: gesture part | M | new |
-| C8 | Sheet/Screen/ZoomPanSurface.cs:42 | own pinch / pan frame (kit PinchRule, local gesture) | kit gap: gesture part, zoom-pan form | M | new |
+| C7 | Sheet/Screen/SwipeGrab.cs:55 (used by KnowledgeCheck, Carousel, CardPager, NavStrip, BlockFullView, PoiCardSheetView) | the card's own one-finger swipe owner: slop, late capture, hand-off | kit gap: gesture part | M | done U-KIT-GESTURE (`Gesture.Swipe`, SwipeGrab in `Services/Runtime/Gestures`) |
+| C8 | Sheet/Screen/ZoomPanSurface.cs:42 | own pinch / pan frame (kit PinchRule, local gesture) | kit gap: gesture part, zoom-pan form | M | done U-KIT-GESTURE (`Gesture.Pinch` = PinchPan) |
 | C9 | Blocks/Guides/AudioScrubber.cs:40 | own scrub bar: track, fill, knob, capture | TsProgress (time shape, seek drag) | S | new |
-| C10 | Blocks/Media/PreviewBlockView.cs:243, :266 (+ ModelTurntableBlockView.cs:50, PanoramaBlockView.cs:80) | own drag and auto-move tick for 3D / 360 previews | gesture part + UiMotion; TsStage | M | new |
+| C10 | Blocks/Media/PreviewBlockView.cs:243, :266 (+ ModelTurntableBlockView.cs:50, PanoramaBlockView.cs:80) | own drag and auto-move tick for 3D / 360 previews | gesture part + UiMotion; TsStage | M | done U-KIT-GESTURE (`Gesture.Pinch`; auto-move through `UiMotion.Plays(AutoSpin)`, also off under Calm) |
 | C11 | Elements/ElementMotion.cs:61 | own row-reveal driver `Every(16)` | UiMotion.Enter / Of | M | new (its flag in §12) |
 | C12 | Sheet/Screen/Light/RimLightView.cs:85 | own rim-light layer, fade and move timing | kit gap: reading light (near TsHalo / TsLight) | M | new |
 | C13 | Sheet/Screen/CardShowMark.cs:14 | own show frame, bar breath `Every(16)`, zoom ease, drag | Helpers.Show(Highlight) | M | done U-CL-CARD-WORLD: Helpers forms corners/bar/ring + Follow/Clip + HelperZoom (pinch, Ctrl+wheel handed back); CardShowMark asks one Helpers.Show; baseline lines gone |
@@ -64,7 +64,7 @@ Size: S = one file, a swap to an existing part; M = several files or a part's wi
 | M3 | Page/MediaGallery.uss:9, :23 | 2 domain blocks; own fade transition | TsScrollPage / TsVeil | S | §9 ×2; transition new |
 | M4 | Page/MediaTileMotion.cs:99 | own tile motion tick, no motion gate | TsMediaTile + UiMotion.Of | S | new |
 | M5 | Page/Pieces/ModelPiece.cs:276, PanoramaPiece.cs:197 | own ease `Every(16)` with EaseShare | UiMotion (stage-ease kind; kit gap if none) | M | new |
-| M6 | Preview/PreviewSurface.cs:37 | own drag / pinch / tap / double-tap surface | kit gap: gesture part | M | new |
+| M6 | Preview/PreviewSurface.cs:37 | own drag / pinch / tap / double-tap surface | kit gap: gesture part | M | done U-KIT-GESTURE (PreviewSurface became the kit's PinchPan; Model/PanoramaPiece call `Gesture.Pinch`) |
 | M7 | Page/Pieces/ModelPiece.cs:230 | PointerDown StopPropagation on a part chip | TsChip / TsTap | S | new |
 | M8 | Page/MediaItemPage.cs:378 | a slot's `clicked` hooked by its name | TsCommandRows command | S | new |
 
@@ -85,7 +85,7 @@ Size: S = one file, a swap to an existing part; M = several files or a part's wi
 | # | file:line | what is local | kit owner | size | baselined / new |
 |---|---|---|---|---|---|
 | X1 | Panel/World/WallPanel.uss:8 | own glass face and ink | TsSurface glass / TsPanel | S | §7, §8 ×3 (U-CL-WALL-WORLD) |
-| X2 | Panel/World/PieceControlsView.cs:52, :128 | own size drag on the Size key | kit gap: gesture part | S | new |
+| X2 | Panel/World/PieceControlsView.cs:52, :128 | own size drag on the Size key | kit gap: gesture part | S | done U-KIT-GESTURE (`Gesture.Press`) |
 | X3 | Panel/World/WorldPanel.cs:62, :69 | own enter wait (`WaitForSecondsRealtime`) | UiMotion.Enter | S | new |
 
 Draw order and depth: no hand orders left (§18–§20 empty); WorldLayer.cs:816 only compares document orders.
@@ -105,8 +105,8 @@ Draw order and depth: no hand orders left (§18–§20 empty); WorldLayer.cs:816
 |---|---|---|---|---|---|
 | G1 | Ask/Screen/GuidePanelView.cs:76 | own head: avatar + two lines + tap | TsTopBar with an avatar lead (kit gap if it has none) | M | §9 |
 | G2 | Ask/Screen/GuidePanel.uss:3, :48 | 2 blocks, 2 looks | the head's kit part | S | §8 ×2, §9 ×2 |
-| G3 | Mascot/Screen/AzuOnCardView.cs:71, :237 | own carry drag with capture | kit gap: gesture part | M | §8, §9 (class); drag new |
-| G4 | Mascot/DropHomeRule.cs:12, AzuOnCardView.cs:222 | own long-press threshold 0.35 s | LongPress.On (the kit's hold time) | S | new |
+| G3 | Mascot/Screen/AzuOnCardView.cs:71, :237 | own carry drag with capture | kit gap: gesture part | M | §8, §9 (class); drag done U-KIT-GESTURE (`Gesture.Carry` = HoldCarry) |
+| G4 | Mascot/DropHomeRule.cs:12, AzuOnCardView.cs:222 | own long-press threshold 0.35 s | LongPress.On (the kit's hold time) | S | done U-KIT-GESTURE (the carry hold 0.35 s is `GestureRule.CarryHold`; LongPress.On stays the menu hold 0.5 s) |
 | G5 | Mascot/Screen/AzuOnCardView.cs:392 | own Painter2D carry shadow and drop marks | kit gap: Helpers carry / drop kind | M | new |
 | G6 | Mascot/Screen/GuideCapsule.cs:24, MascotJumpView.cs:34 | own ticks (60 ms talk level, 16 ms jump) | UiMotion.Of; TsVoiceWave level | S | §9 (GuideCapsule); ticks new |
 | G7 | Mascot/Screen/MascotFigureView.cs:10, Mascot.uss:3 | the guide's figure as a domain UI class | kit gap: guide figure part (or declared content) | S | §9 ×2 |
@@ -158,9 +158,8 @@ lines stay; baseline lines tagged U-CL-CARD-1 have no round on BOARD's order (SH
 
 ## (b) Kit gaps (a new kit part first)
 
-1. **Gesture part** (one-finger drag with slop and late capture, hand-off to scroll; pinch / pan form): SwipeGrab (C7), ZoomPanSurface (C8),
-   PreviewBlockView (C10), PreviewSurface (M6), PieceControlsView size (X2), AzuOnCardView carry (G3). PinchRule / TwoFingerPinch and
-   SheetDrag exist in Services but no L3/L4 part a client calls.
+1. ~~**Gesture part**~~: done U-KIT-GESTURE (`Gesture`: Swipe, Press, Pinch = PinchPan, Carry = HoldCarry; kit_lint §25). Left to
+   U-KIT-GESTURE-2: TimeControlView (T2), TsCompare, TsProgress, TsVoiceRecorder, HelperMarks; AudioScrubber with U-CL-CARD-3 (C9).
 2. ~~**Icon functions** missing in TsIcons (C32)~~: done U-ICONS-CARD (menu = Read).
 3. **World marker part** + **world motion gate**: the wall's marker disc, cluster, halo, ripple, ring and their motion in kit tokens, gated
    like UiMotion (W2, W4).

@@ -209,6 +209,19 @@ class OwnerRuleTests(unittest.TestCase):
         code = "class P { void A() { Chevron = new TsChevron(TsChevron.Down, TsChevron.Secondary) { Passive = true }; var c = new TsChevron(direction, TsChevron.Secondary, Go); } }"
         self.assertEqual([], hit("card head by hand", "Assets/Framework/Card/Runtime/Sheet/Screen/CompactRowView.cs", code))
 
+    def test_25_a_pointer_capture_by_hand_is_red_the_gesture_part_not(self):
+        code = "class V { void D(PointerDownEvent e) { Frame.CapturePointer(e.pointerId); PointerCaptureHelper.CapturePointer(this, 1); bool h = Frame.HasPointerCapture(1); } }"
+        self.assertEqual(["CapturePointer(", "PointerCaptureHelper."], hit("pointer capture by hand", CARD, code))
+        self.assertEqual([], hit("pointer capture by hand", "Assets/Framework/Services/Runtime/Gestures/PinchPan.cs", code))
+        self.assertEqual([], hit("pointer capture by hand", CARD, "class V { // Frame.CapturePointer(id)\n string s = \"CapturePointer(\"; }"))
+
+    def test_25_a_screen_finger_set_is_red_a_world_touch_set_and_the_part_not(self):
+        screen = "class V { Dictionary<int, Vector2> _f = new(); void A() { x.RegisterCallback<PointerDownEvent>(D); } }"
+        self.assertEqual(["Dictionary<int,Vector2>"], [k.replace(" ", "") for k in hit("finger set by hand", CARD, screen)])
+        world = "class W { Dictionary<int, Vector2> _from = new(); void A() { foreach (var t in Touch.activeTouches) { } } }"
+        self.assertEqual([], hit("finger set by hand", "Assets/Framework/Wall/Runtime/Panel/World/PieceGestures.cs", world))
+        self.assertEqual([], hit("finger set by hand", "Assets/Framework/Services/Runtime/Gestures/Fingers.cs", screen))
+
     def test_24_the_kit_bar_is_green(self):
         code = ("class P { void A() { var bar = new TsTopBar(Close, Back, List) { Form = TsTopBar.InPanel }; bar.SetClose(c); "
                 "bar.AddTrail(TsTopBar.Slot(TsIcons.More, \"s\", Open)); var h = new HeaderBlockView(); } }")

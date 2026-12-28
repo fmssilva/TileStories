@@ -8222,6 +8222,12 @@
          "block": "U-KIT-HELPERS-3"
         },
         {
+         "id": "ap:gestures",
+         "name": "Gestures",
+         "status": "decided",
+         "block": "U-KIT-GESTURE"
+        },
+        {
          "id": "ap:fxdef",
          "name": "Effect defaults",
          "status": "decided",
@@ -8372,6 +8378,17 @@
          ],
          "help": "Plays one form on the running wall: a snap form lays a piece on a place and celebrates it when it snaps; a goal form shows its panel over the screen until Next. Beside it: the form's particles against the phone budget (at most 4 draw calls and 40 particles a celebration, no full-screen flash). Needs Play mode.",
          "unity": "CelebrateDemo (Wall/Dev), CelebrationRows (Services/Editor/Design)"
+        },
+        {
+         "id": "app.design-system.gestures.page",
+         "name": "Gestures page",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:gestures",
+         "block": "U-KIT-GESTURE",
+         "mark": "new (round U-KIT-GESTURE)",
+         "help": "Opens the Gestures page in the Game view, in the four looks: a strip that a sideways drag moves (an up or down drag still scrolls the page), a size key that follows the finger at once, a picture that two fingers or Ctrl + wheel enlarge and one finger then moves (a double tap puts it back), and a token that a hold lifts and carries (a drag before the hold scrolls). Its first line says the thresholds every gesture shares: read only.",
+         "unity": "Gesture (Services/Runtime/Gestures): Swipe, Press, Pinch, Carry; ComponentGalleryGestures (Services/Dev/ComponentGallery), GestureRows (Services/Editor/Design)"
         },
         {
          "id": "app.design-system.effects.sound",

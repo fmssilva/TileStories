@@ -1,4 +1,4 @@
-// Azu on the card on the real LivingRoom scene (U-DC20; DC-157, DC-172, DC-193..195, LY2-06).
+// Azu on the card, on the real LivingRoom scene (U-DC20).
 // Playful: he walks out and sits on the picture's edge; a long press picks him up, a drop by his button sends him home.
 // Premium: he stays and the button's face looks toward the thing; the prints test is the visual walk (TestEvidence/U-DC20).
 using System.Collections;
@@ -393,6 +393,26 @@ namespace TileStories.Tests
             yield return Shown(true);
             yield return Print("format_" + format + "_" + look);
             yield return Clear();
+        }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_GestureMid([Values("before", "after")] string run)
+        {
+            Look("playful", "light");
+            yield return Open();
+            SitOn(true);
+            yield return ShowTheTower();
+            yield return OutAndLanded();
+            var panel = Azu.panel;
+            var at = Azu.Box.center;
+            CardTestInput.TouchDown(panel, at);
+            yield return new WaitForSecondsRealtime(0.45f);
+            yield return Frames(2);
+            var far = new Vector2(panel.visualTree.worldBound.center.x, at.y + 120f);
+            for (int i = 1; i <= 8; i++) { CardTestInput.TouchMove(panel, Vector2.Lerp(at, far, i / 8f)); yield return null; }
+            yield return RoundPrint("U-KIT-GESTURE", "azu_carry_" + run);
+            CardTestInput.TouchUp(panel, far);
+            yield return Frames(3);
         }
     }
 }

@@ -1,5 +1,5 @@
 // A laid piece's own controls: close, size, move, reset, the held halo.
-// §19 R2 / R3 / §20e: ✕ at the piece's top-left, a column at its top-right: size (a one-finger drag on it sizes the piece), move (opens the move arrows, PieceGizmoView; the chosen disc while open), reset (shown once the piece differs from its automatic pose, until reset); the held halo (TsHalo Edged) while a finger holds it. Kit parts only, no words.
+// §19 R2 / R3 / §20e: ✕ at the piece's top-left, a column at its top-right: size (a one-finger drag on it sizes the piece: the gesture part's press form), move (opens the move arrows, PieceGizmoView; the chosen disc while open), reset (shown once the piece differs from its automatic pose, until reset); the held halo (TsHalo Edged) while a finger holds it. Kit parts only, no words.
 // WorldPiece drives it each frame (where, what shows); it sits in the world's own document under the screen UI (WorldLayer.WorldRoot), kept inside the free area.
 using System;
 using UnityEngine;
@@ -15,8 +15,6 @@ namespace TileStories.Wall
         private readonly VisualElement _host = new() { name = HostName, pickingMode = PickingMode.Ignore };
         private readonly VisualElement _haloHost = new() { name = "piece-held", pickingMode = PickingMode.Ignore };
         private readonly VisualElement _column = new() { name = "piece-controls-column", pickingMode = PickingMode.Ignore };
-        private Vector2 _sizeFrom;
-        private int _sizePointer = -1;
 
         public TsIconButton Close { get; }
         public TsIconButton Scale { get; }
@@ -49,9 +47,12 @@ namespace TileStories.Wall
             _column.Add(Scale);
             _column.Add(Move);
             _column.Add(Reset);
-            Scale.RegisterCallback<PointerDownEvent>(SizeDown, TrickleDown.TrickleDown);
-            Scale.RegisterCallback<PointerMoveEvent>(SizeMove, TrickleDown.TrickleDown);
-            Scale.RegisterCallback<PointerUpEvent>(SizeUp, TrickleDown.TrickleDown);
+            var size = Gesture.Press(Scale, trickle: true, leftOnly: false);
+            size.Swallows = false;
+            size.Started += _ => SizeStarted?.Invoke();
+            size.Moved += (from, at) => SizeDragged?.Invoke(from, at);
+            size.Ended += _ => SizeEnded?.Invoke();
+            size.Cancelled += () => SizeEnded?.Invoke();
             AttachTo(root);
         }
 
@@ -120,28 +121,6 @@ namespace TileStories.Wall
         }
 
         public Rect? Box(VisualElement e) => e.resolvedStyle.display == DisplayStyle.Flex && e.panel != null ? e.worldBound : (Rect?)null;
-
-        private void SizeDown(PointerDownEvent e)
-        {
-            _sizePointer = e.pointerId;
-            _sizeFrom = e.position;
-            Scale.CapturePointer(e.pointerId);
-            SizeStarted?.Invoke();
-        }
-
-        private void SizeMove(PointerMoveEvent e)
-        {
-            if (e.pointerId != _sizePointer) return;
-            SizeDragged?.Invoke(_sizeFrom, e.position);
-        }
-
-        private void SizeUp(PointerUpEvent e)
-        {
-            if (e.pointerId != _sizePointer) return;
-            Scale.ReleasePointer(e.pointerId);
-            _sizePointer = -1;
-            SizeEnded?.Invoke();
-        }
 
         internal void Dispose() => _host.RemoveFromHierarchy();
     }

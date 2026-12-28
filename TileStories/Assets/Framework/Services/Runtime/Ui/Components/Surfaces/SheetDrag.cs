@@ -1,4 +1,5 @@
 // A sheet's vertical drag: the height follows the finger; SheetMotion rests it.
+// The finger is the gesture part's press form (Gesture.Press); this keeps the height, the travel and the release speed.
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -24,37 +25,15 @@ namespace TileStories.Services
 
         public void TakeFrom(VisualElement area, bool ownOnly = false, bool beforeItsButton = false)
         {
-            area.RegisterCallback<PointerDownEvent>(e => { if (!ownOnly || e.target == e.currentTarget) OnDown(e); },
-                beforeItsButton ? TrickleDown.TrickleDown : TrickleDown.NoTrickleDown);
-            area.RegisterCallback<PointerMoveEvent>(OnMove);
-            area.RegisterCallback<PointerUpEvent>(OnUp);
+            var press = Gesture.Press(area, beforeItsButton, ownOnly);
+            press.Takes = () => Enabled();
+            press.Started += at => Begin(at.y);
+            press.Moved += (_, at) => To(at.y);
+            press.Ended += _ => End();
+            press.Cancelled += End;
         }
 
         public void Forget() => IsDragging = false;
-
-        private void OnDown(PointerDownEvent evt)
-        {
-            if (!Enabled() || evt.button != 0) return;
-            ((VisualElement)evt.currentTarget).CapturePointer(evt.pointerId);
-            Begin(evt.position.y);
-            evt.StopPropagation();
-        }
-
-        private void OnMove(PointerMoveEvent evt)
-        {
-            if (!IsDragging || !((VisualElement)evt.currentTarget).HasPointerCapture(evt.pointerId)) return;
-            To(evt.position.y);
-            evt.StopPropagation();
-        }
-
-        private void OnUp(PointerUpEvent evt)
-        {
-            var area = (VisualElement)evt.currentTarget;
-            if (!IsDragging || !area.HasPointerCapture(evt.pointerId)) return;
-            area.ReleasePointer(evt.pointerId);
-            End();
-            evt.StopPropagation();
-        }
 
         public void Begin(float pointerY)
         {

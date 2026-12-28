@@ -56,7 +56,7 @@ TileStories/Assets/Framework/Services/Editor/Profile	App > 1.1 Profiles' own Edi
 TileStories/Assets/Framework/Services/Runtime/Secrets	the device's secret store
 TileStories/Assets/Framework/Services/Runtime/Speech	speech input seams: ITranscriber and the voice search state machine
 TileStories/Assets/Framework/Services/Runtime/Ui	assembly TileStories.Services.Ui (L2, namespace TileStories.Services): the UI shared by every domain, the theme and the panel kit
-TileStories/Assets/Framework/Services/Runtime/Ui/Path	the app's path: the line under a page's title, the list Your path history, the long press, their USS
+TileStories/Assets/Framework/Services/Runtime/Ui/Path	the app's path: the line under a page's title, the list Your path history, their USS
 TileStories/Assets/Framework/Services/Runtime/Ui/Shared	the panel kit both UI systems use: PanelSettings, safe area, screen hit test, accessibility helpers, sprite and font key libraries
 TileStories/Assets/Framework/Services/Runtime/Ui/Shared/PanelSettings.asset	the one runtime panel; 390x844 reference resolution; themeUss = Theme/TileStoriesTheme.tss
 TileStories/Assets/Framework/Services/Runtime/Ui/Shared/ScreenUIHit.cs	IsOverScreenUI: an EventSystem raycast hit by a PanelRaycaster (a UI Toolkit element takes pointer input there; world-space markers do not count)
@@ -157,7 +157,7 @@ TileStories/Assets/Framework/Services/Runtime/Rules/Voice	pure rules of a render
 TileStories/Assets/Framework/Services/Editor/Device	App > 1.5 > Performance > The phone's tier: read only, one line per tier and how it is found
 TileStories/Assets/Framework/Services/Editor/Secrets	the Editor's local keys file reader (Play Mode only, never in a build)
 TileStories/Assets/Framework/Services/Runtime/Ui/Effects/Celebrate	The Celebration's layer (CelebrateEffect): Premium's gold seal, Playful's confetti, the still form; played through UiEffects.Play's Celebrate role (U-MD2b).
-TileStories/Assets/Framework/Services/Runtime/Gestures	pure gesture rules: tap versus drag or long press, pinch and double tap. Not views or input wiring (the page or kit part that uses them)
+TileStories/Assets/Framework/Services/Runtime/Gestures	the kit's gesture part (Gesture: swipe, press, pinch-pan, hold-carry; TwoFingerPinch, LongPress) and its pure rules. The one owner of pointer capture (kit_lint §25); not what a gesture does (its client)
 TileStories/Assets/Framework/Services/Runtime/Libraries	the shared key -> asset lookup assets (sprite libraries). Not a wall's own libraries (Apps/<Wall>/Content/Symbols)
 TileStories/Assets/Framework/Services/Runtime/Navigation	where a page stands and how it opens: the router port, the screen registries, page place (screen or wall). Not the router itself (AppShell) nor any page
 TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Ui/Glass	the glass blur shader loaded by name at run time. Its plan and source live in Ui/Components/Surfaces/Glass

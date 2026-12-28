@@ -28,6 +28,7 @@ namespace TileStories.DevTools
                 case ComponentGalleryHarness.Page.Downloads: return Downloads(backdrop);
                 case ComponentGalleryHarness.Page.Effects: return ComponentGalleryEffects.Build(backdrop);
                 case ComponentGalleryHarness.Page.TapLooks: return ComponentGalleryTapLooks.Build(backdrop);
+                case ComponentGalleryHarness.Page.Gestures: return ComponentGalleryGestures.Build();
                 case ComponentGalleryHarness.Page.Icons: return ComponentGalleryIcons.Build(backdrop);
                 case ComponentGalleryHarness.Page.Nav: return Nav(backdrop);
                 case ComponentGalleryHarness.Page.Fields: return Fields(backdrop);

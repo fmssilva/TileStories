@@ -697,5 +697,32 @@ namespace TileStories.Editor.Tests
             }
             finally { CloseCelebration(); }
         }
+
+        [UnityTest]
+        public IEnumerator GesturesPage_InEffectsAndMotion_OnePressOpensIt()
+        {
+            var opened = new List<ComponentGalleryHarness.Page>();
+            GestureRows.OpenForTest = opened.Add;
+            try
+            {
+                EditorPartContext.SetOpen(GestureRows.Part, null, true);
+                OutlineFolds.SetNodeOpen(GestureRows.Node, true);
+                yield return Open("glass");
+                var node = EditorIndex.Shared.Find(GestureRows.Node).Node;
+                Assert.AreEqual("1.2.7", node.Number, "Gestures sit in 1.2.7 Effects and motion");
+                CollectionAssert.AreEqual(new[] { GestureRows.PageRow }, node.RowsOf(GestureRows.Part).Select(r => r.Id));
+                Assert.AreEqual(("press", GestureRows.OpenWords), _drawn.Where(x => x.Id == GestureRows.PageRow).Select(x => (x.Family, x.Value)).Single(), "a \u25b6");
+                Assert.IsEmpty(opened, "drawing opens nothing");
+                Assert.IsTrue(Click(GestureRows.PageRow, null), "precondition: the press took the click");
+                yield return Repaint();
+                CollectionAssert.AreEqual(new[] { ComponentGalleryHarness.Page.Gestures }, opened, "one press opens the Gestures page");
+            }
+            finally
+            {
+                GestureRows.OpenForTest = null;
+                EditorPartContext.SetOpen(GestureRows.Part, null, false);
+                OutlineFolds.ForgetNode(GestureRows.Node);
+            }
+        }
     }
 }

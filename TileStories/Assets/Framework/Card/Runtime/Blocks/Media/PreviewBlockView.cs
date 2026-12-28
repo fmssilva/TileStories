@@ -1,6 +1,6 @@
 // What model_3d and panorama_360 share: a stage drawing one preview.
-// A RenderTexture stage, one-finger drag, pinch, an auto-move timer, the Fallback Picture and loading note, the Takeover teaser and its
-// full-screen page; a subclass says only its field, its drag and its own words. The full-screen mark is the kit's button.
+// A RenderTexture stage, the gesture part's pinch-pan (drag, pinch), a timer asked again when motion changes, the Fallback Picture and loading
+// note, the Takeover teaser and its full-screen page; a subclass says its field, drag, ticks and words. The full-screen mark is the kit's button.
 using UnityEngine;
 using UnityEngine.UIElements;
 using TileStories.Data;
@@ -37,7 +37,7 @@ namespace TileStories.Card
         private bool _teaser;
         private bool _fullScreen;
         private string _title = "";
-        private readonly PreviewSurface _gestures;
+        private readonly PinchPan _gestures;
         private IVisualElementScheduledItem _tick;
 
         protected PreviewBlockView(string kindClass, string modifierClass)
@@ -77,10 +77,14 @@ namespace TileStories.Card
             Root.Add(Frame);
             Root.Add(Hint);
 
-            _gestures = new PreviewSurface(Frame) { Takes = () => !_teaser, Ready = () => IsReady };
+            _gestures = Gesture.Pinch(Frame);
+            _gestures.Takes = () => !_teaser;
+            _gestures.Ready = () => IsReady;
             _gestures.Dragged += Drag;
-            _gestures.Pinched += Pinch;
+            _gestures.Pinched += (factor, _) => Pinch(factor);
             _gestures.Resized += OnFrameResized;
+            UiMotion.Follow(Root, Retick);
+            Root.RegisterCallback<AttachToPanelEvent>(_ => Retick());
         }
 
         protected abstract BlockKindDefinition Kind { get; }
@@ -235,6 +239,11 @@ namespace TileStories.Card
         {
             ApplySize(width, height);
             Refresh();
+        }
+
+        private void Retick()
+        {
+            if (_context != null) SetTicking(!_teaser && WantsTicks);
         }
 
         private void SetTicking(bool on)

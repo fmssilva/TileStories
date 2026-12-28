@@ -23,7 +23,7 @@ namespace TileStories.Media
         public TsPointLayer Points { get; }
         public TsPanel PlanTile { get; }
         public TsMiniPlan Plan { get; }
-        public PreviewSurface Gestures { get; }
+        public PinchPan Gestures { get; }
         public IReadOnlyList<TsPointMarker> Markers => Points.Markers;
         public PanoramaViewState State { get; private set; }
         public PanoramaViewState Entry { get; }
@@ -90,7 +90,8 @@ namespace TileStories.Media
                 _points.Add((address, point));
             }
 
-            Gestures = new PreviewSurface(Root) { Ready = () => IsReady };
+            Gestures = Gesture.Pinch(Root);
+            Gestures.Ready = () => IsReady;
             Gestures.Dragged += d =>
             {
                 if (IsFollowingSensor) return;
@@ -98,7 +99,7 @@ namespace TileStories.Media
                 State = _target = PanoramaViewRule.Drag(State, d, PanoramaViewRule.DegreesPerUnit(State.Fov, Mathf.Min(_width, Root.contentRect.height)));
                 Render();
             };
-            Gestures.Pinched += f => { Stopped(); State = _target = PanoramaViewRule.Pinch(State, f); Render(); };
+            Gestures.Pinched += (f, _) => { Stopped(); State = _target = PanoramaViewRule.Pinch(State, f); Render(); };
             Gestures.DoubleTapped += () => EaseTo(Entry);
             Gestures.Resized += (w, h) => Resize(w, h);
             Root.RegisterCallback<CustomStyleResolvedEvent>(Restyled);

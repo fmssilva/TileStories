@@ -1,6 +1,6 @@
 ﻿// A swipeable part claims a finger once it moved, never at touch-down.
 // A finger is remembered at touch-down (a tap still reaches the button under it); once it moved, `claims` judges its travel (SwipeGrabRule)
-// and a claimed drag captures the pointer (Moved, Released, Cancelled). The card's parts and TsSheet.GrabZone(swipe) use it (U-CL-CARD-SHEET; the kit gesture piece is U-KIT-GESTURE).
+// and a claimed drag captures the pointer (Moved, Released, Cancelled). The gesture part's swipe form (Gesture.Swipe, U-KIT-GESTURE): the card's parts and TsSheet.GrabZone(swipe) use it.
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -42,6 +42,7 @@ namespace TileStories.Services
             area.RegisterCallback<PointerCancelEvent>(evt => { if (evt.target == Area) OnPointerCancel(evt); });
             area.RegisterCallback<PointerCaptureEvent>(OnSomeoneCaptured);
             area.RegisterCallback<PointerCaptureOutEvent>(OnSomeoneLetGo);
+            area.RegisterCallback<DetachFromPanelEvent>(_ => Cancel());
         }
 
         private VisualElement _capturedChild;

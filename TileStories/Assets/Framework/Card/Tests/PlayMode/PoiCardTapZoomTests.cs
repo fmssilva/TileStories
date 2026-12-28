@@ -283,6 +283,26 @@ namespace TileStories.Tests
             Assert.Less(stack.Scroll.scrollOffset.y, scroll - 5f, "...it scrolled the long card up");
         }
 
+        [UnityTest]
+        public IEnumerator AVerticalDrag_OnTheZoomImageAtOneX_ScrollsTheStack()
+        {
+            yield return OpenLampCard();
+            Card.Sheet.SetStop(SheetStopRule.Stop.Full);
+            yield return CardTestInput.Settle();
+            var stack = Card.Sheet.Stack;
+            var zoom = System.Linq.Enumerable.Single(System.Linq.Enumerable.OfType<ZoomImageBlockView>(stack.BoundViews));
+            yield return CardTestInput.IntoReach(Card.Sheet, zoom.Frame);
+            Assert.AreEqual(1f, zoom.Scale, "precondition: the whole picture");
+            var centre = CardTestInput.ScreenPointOf(zoom.Frame);
+            Assert.IsTrue(ScreenUIHit.IsOverScreenUI(centre), "precondition: the finger goes down on the card");
+            float scroll = stack.Scroll.scrollOffset.y;
+
+            yield return Swipe(centre, new Vector2(0f, 220f), frames: 10);
+            yield return CardTestInput.Settle(0.3f);
+            Assert.Greater(stack.Scroll.scrollOffset.y, scroll + 20f, "a lone finger on the whole picture is the page's: the stack scrolled");
+            Assert.AreEqual(1f, zoom.Scale, "and the picture did not zoom or move");
+        }
+
         private static void AssertStageHoldsNoPointer(KnowledgeCheckBlockView quiz, string when)
         {
             Assert.IsFalse(quiz.IsSwiping, when + ": not a swipe");

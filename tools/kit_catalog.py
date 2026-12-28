@@ -52,6 +52,11 @@ WORLD_PARTS = (("IWorldStage", SHORT + "Screens/IWorldStage.cs"), ("WorldLayer",
                ("WorldBudgetRule", WALL + "Rules/World/WorldBudgetRule.cs"), ("WorldPiece", WALL + "Panel/World/WorldPiece.cs"),
                ("WorldFlyRule", WALL + "Rules/World/WorldFlyRule.cs"), ("WorldPrintRule", WALL + "Rules/World/WorldPrintRule.cs"),
                ("StandingFlow", WALL + "Panel/World/StandingFlow.cs"), ("StandingRule", WALL + "Rules/Session/StandingRule.cs"))
+# the gesture part (U-KIT-GESTURE): every drag, pinch and carry is one form asked here, never a pointer capture of a page's own
+GESTURE = "Assets/Framework/Services/Runtime/Gestures/"
+GESTURE_PARTS = (("Gesture", GESTURE + "Gesture.cs"), ("SwipeGrab", GESTURE + "SwipeGrab.cs"), ("PressDrag", GESTURE + "PressDrag.cs"),
+                 ("PinchPan", GESTURE + "PinchPan.cs"), ("HoldCarry", GESTURE + "HoldCarry.cs"), ("TwoFingerPinch", GESTURE + "TwoFingerPinch.cs"),
+                 ("LongPress", GESTURE + "LongPress.cs"), ("GestureRule", GESTURE + "GestureRule.cs"))
 DOOR = re.compile(r"^\s+public (?:static )?(?!class|enum|struct|interface|const|readonly|event)[\w<>\[\],.?]+ (\w+)\s*\(", re.M)
 
 
@@ -193,10 +198,10 @@ def skeleton_problems(found=None, without=None):
     return out
 
 
-def world_rows():
-    """[(name, file, what, calls)] of the world container's entry points, from their code."""
+def world_rows(parts=WORLD_PARTS):
+    """[(name, file, what, calls)] of the world container's (or the gesture part's) entry points, from their code."""
     out = []
-    for name, rel in WORLD_PARTS:
+    for name, rel in parts:
         f = PROJECT / rel
         if not f.is_file():
             continue
@@ -290,6 +295,17 @@ def render():
                 "with every laid piece (`WorldLayer.Standing`: the person chevron and the pill); a gallery laid together passes one `WorldItem.Entry`.", "",
                 "| entry | file | what | calls |", "|---|---|---|---|"]
         out += [f"| {n} | `{rel.replace(SHORT, 'Ui/').replace('Assets/Framework/', '')}` | {cell(what)} | {cell(calls)} |" for n, rel, what, calls in world]
+        out.append("")
+    gestures = world_rows(GESTURE_PARTS)
+    if gestures:
+        out += ["## Gestures", "",
+                "Every drag, pinch and carry is one form of the gesture part (`Services/Runtime/Gestures`, door `Gesture`): `Gesture.Swipe` (claims",
+                "past the slop, hands the rest to the scroll), `Gesture.Press` (the finger at once: a sheet, a size key), `Gesture.Pinch` (one finger",
+                "drags or pans, two pinch, taps, Ctrl + wheel), `Gesture.Carry` (hold to lift, a drag before the hold scrolls); a gallery's spread",
+                "is `TwoFingerPinch`, a button's hold `LongPress.On`. The client keeps what the gesture does; it never captures a pointer or",
+                "tracks fingers itself (kit_lint section 25). Thresholds: `GestureRule`. Demo page Gestures (App tab 1.2.7).", "",
+                "| entry | file | what | calls |", "|---|---|---|---|"]
+        out += [f"| {n} | `{rel.replace(SHORT, 'Ui/').replace('Assets/Framework/', '')}` | {cell(what)} | {cell(calls)} |" for n, rel, what, calls in gestures]
         out.append("")
     icons = icon_rows()
     if icons:

@@ -27,7 +27,7 @@ namespace TileStories.Media
         public VisualElement Chips { get; }
         public TsPointLayer Points { get; }
         public IReadOnlyList<TsPointMarker> Markers => Points.Markers;
-        public PreviewSurface Gestures { get; }
+        public PinchPan Gestures { get; }
         public TurntableState State { get; private set; }
         public TurntableState Entry { get; }
         public bool PartsOn { get; private set; }
@@ -88,9 +88,10 @@ namespace TileStories.Media
             Hint.Query<VisualElement>().ForEach(e => e.pickingMode = PickingMode.Ignore);
             Root.Add(Hint);
 
-            Gestures = new PreviewSurface(Root) { Ready = () => IsReady };
+            Gestures = Gesture.Pinch(Root);
+            Gestures.Ready = () => IsReady;
             Gestures.Dragged += d => { Stopped(); State = _target = TurntableRule.Drag(State, d, DegreesPerUnit); Render(); };
-            Gestures.Pinched += f => { Stopped(); State = _target = TurntableRule.Pinch(State, f); Render(); };
+            Gestures.Pinched += (f, _) => { Stopped(); State = _target = TurntableRule.Pinch(State, f); Render(); };
             Gestures.DoubleTapped += () => EaseTo(Entry);
             Gestures.Tapped += Tapped;
             Gestures.Resized += (w, h) => Resize(w, h);

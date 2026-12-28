@@ -536,5 +536,27 @@ namespace TileStories.Tests
             }
             _suffix = "";
         }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_GestureMid([Values("before", "after")] string run)
+        {
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                PickLook("premium", "light");
+                yield return Open("m_arch");
+                yield return CardTestInput.Settle(0.6f);
+                var panel = Page.panel;
+                var at = Middle(Model.Root);
+                CardTestInput.TouchDown(panel, at);
+                yield return null;
+                for (int i = 1; i <= 8; i++) { CardTestInput.TouchMove(panel, at + new Vector2(-15f * i, 4f * i)); yield return null; }
+                yield return RoundPrint("U-KIT-GESTURE", "media3d_drag_" + run);
+                CardTestInput.TouchUp(panel, at + new Vector2(-120f, 32f));
+                yield return null;
+                yield return CardTestInput.CtrlWheel(panel, at, -6f);
+                yield return Frames(2);
+                yield return RoundPrint("U-KIT-GESTURE", "media3d_zoom_" + run);
+            }
+        }
     }
 }

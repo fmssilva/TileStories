@@ -805,6 +805,8 @@ GUIDE_WORLD_FILES = ("Assets/Framework/Wall/Runtime/Panel/World/AzuWorldView.cs"
 
 WORLD_ALWAYS = re.compile(r"AddComponent\s*<\s*UIDocument\s*>|\bworldSpaceSizeMode\b")
 
+GESTURES = "Assets/Framework/Services/Runtime/Gestures/"
+
 OWNER_RULES = (
     OwnerRule("10 path by hand", "back key",
               r"\bKeyCode\s*\.\s*Escape\b|\bescapeKey\b|\bOwnsBackKey\b|(?<=\.)GoBack\s*\(",
@@ -909,6 +911,19 @@ OWNER_RULES = (
               "a card head by hand: the card's ✕, ‹ and ⌄ and its menu's head are TsTopBar's (Close, Back, Down; Form InPanel for a menu)",
               ("TsIconButton", "Slot", "TsChevron", "MenuHeader", "HeadRow"),
               scope=lambda p, code: p.startswith("Assets/Framework/Card/")),
+    OwnerRule("25 gesture by hand", "pointer capture by hand",
+              r"\bCapturePointer\s*\(|\bPointerCaptureHelper\s*\.",
+              # the gesture part owns every finger it keeps (Gesture: swipe, press, pinch-pan, hold-carry; TwoFingerPinch; U-KIT-GESTURE)
+              (GESTURES,),
+              "a pointer captured by hand: ask the gesture part, Gesture.Swipe / Press / Pinch / Carry (kit.md «Gestures»)",
+              ("CapturePointer", "PointerCaptureHelper")),
+    OwnerRule("25 gesture by hand", "finger set by hand",
+              r"\bDictionary\s*<\s*int\s*,\s*Vector2\s*>",
+              # a screen part that tracks its own fingers: the part's pinch-pan or TwoFingerPinch hold them (world touches are the world container's)
+              (GESTURES,),
+              "fingers tracked by hand on a screen part: Gesture.Pinch (pinch-pan) or TwoFingerPinch (kit.md «Gestures»)",
+              ("Dictionary",),
+              scope=lambda p, code: re.search(r"RegisterCallback\s*<\s*Pointer", code) is not None),
 )
 
 
@@ -1307,10 +1322,10 @@ SECTION_OF_TAG = {"literal ratchet": "1 literal ratchet", "one glass": "7 one gl
                   "order in assets": "20 order in assets", **{r.tag: r.section for r in OWNER_RULES}}
 SECTION_ORDER = ["1 literal ratchet", "7 one glass", "8 client pages", "9 domain UI classes", "10 path by hand", "11 raw controls",
                  "12 motion read", "13 hand scroll", "14 world by hand", "15 icon by name", "16 icon outside the list", "18 world order by hand",
-                 "19 world depth by hand", "20 order in assets", "21 helper by hand", "22 item by hand", "23 dock head by hand", "24 card head by hand", "other"]
+                 "19 world depth by hand", "20 order in assets", "21 helper by hand", "22 item by hand", "23 dock head by hand", "24 card head by hand", "25 gesture by hand", "other"]
 # sections born with U-KIT-GUARD2: every baseline line says why it stays (its finding, its round)
 REASONED = {"10 path by hand", "11 raw controls", "12 motion read", "13 hand scroll", "14 world by hand", "15 icon by name",
-            "18 world order by hand", "19 world depth by hand", "20 order in assets", "21 helper by hand", "22 item by hand", "23 dock head by hand", "24 card head by hand"}
+            "18 world order by hand", "19 world depth by hand", "20 order in assets", "21 helper by hand", "22 item by hand", "23 dock head by hand", "24 card head by hand", "25 gesture by hand"}
 NAMES_OWNER = re.compile(r"\bfinding \d+|\bU-[A-Z0-9]+")
 COUNTED = re.compile(r"^(.*) x(\d+) \(([^()]+)\)$")
 
@@ -1400,6 +1415,7 @@ BLOCK_WHY = {
     "22 item by hand": "an item page's divider, full view or Back inside outside TsItemPage (U-KIT-ITEM snapshot); a reason a line",
     "23 dock head by hand": "never baselined: a page reaches the dock's head by TsSheet.Seat / SetLine / Panel (U-KIT-DOCKHEAD)",
     "24 card head by hand": "never baselined: the card's heads are TsTopBar's (U-CL-CARD-2)",
+    "25 gesture by hand": "pointer captures and finger sets outside the gesture part (U-KIT-GESTURE snapshot); a reason a line",
     "other": "problems with no section tag",
 }
 

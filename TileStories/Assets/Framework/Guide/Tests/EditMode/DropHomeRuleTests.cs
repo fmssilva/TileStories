@@ -1,4 +1,5 @@
-// DropHomeRule (DC-193, DC-219): the 0.35 s long press, the 2 cm drop zone at the screen's dpi, Premium never drags on the card.
+// DropHomeRule: the 2 cm drop zone, and Premium never drags.
+// DC-193, DC-219: the zone at the screen's dpi; the hold that lifts him is GesturePartTests'.
 using NUnit.Framework;
 using UnityEngine;
 using TileStories.Guide;
@@ -21,10 +22,8 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void OnlyALongPressPicksHimUp_PremiumNeverDragsOnTheCard()
+        public void PremiumNeverDragsOnTheCard()
         {
-            Assert.IsFalse(DropHomeRule.LongPress(0.34f), "0.34 s: a tap or a scroll");
-            Assert.IsTrue(DropHomeRule.LongPress(0.35f), "0.35 s: picked up");
             Assert.IsTrue(DropHomeRule.Drags(true), "Playful");
             Assert.IsFalse(DropHomeRule.Drags(false), "Premium");
         }

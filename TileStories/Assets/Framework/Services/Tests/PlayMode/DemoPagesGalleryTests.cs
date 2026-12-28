@@ -59,6 +59,20 @@ namespace TileStories.Tests
         }
 
         [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_GesturesPage()
+        {
+            string from = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "DesignSystem");
+            string to = System.IO.Path.Combine(Application.dataPath, "..", "..", "TestEvidence", "rounds", "U-KIT-GESTURE");
+            System.IO.Directory.CreateDirectory(to);
+            yield return _harness.Capture(new[] { ComponentGalleryHarness.Page.Gestures }, null, null, new[] { "phone" });
+            foreach (var (style, mode) in ComponentGalleryHarness.Looks)
+            {
+                string stem = "gestures_" + style + "_" + mode + "_phone.png";
+                System.IO.File.Copy(System.IO.Path.Combine(from, stem), System.IO.Path.Combine(to, stem), true);
+            }
+        }
+
+        [UnityTest, Explicit("prints")]
         public IEnumerator Prints_SkeletonPages([Values("before", "after")] string run)
         {
             string from = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "DesignSystem");

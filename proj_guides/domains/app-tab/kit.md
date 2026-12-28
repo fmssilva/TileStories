@@ -102,8 +102,8 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsChipRow* | .ts-chiprow | `Ui/Components/Chips/TsChipRow.cs` | The Chip row: one scrolling line fading at its far edge, or wrapped. | Wrap; FadeOff | Level4, Pages, Sheet, V11Page |
 | TsField | .ts-field | `Ui/Components/Fields/TsField.cs` | The Text field, search box and Field button of the kit. | Lead; Rest; Size; Chosen; Open; Kind; Context; Material; State; Value; Placeholder; PlaceholderShort; Lines; Lift; Error; Kinds: text, search, button; Sizes: regular, compact; Contexts: content, chrome; Materials: ... | Helpers, Level4, Levels, MediaControls, Pages |
 | TsIcon* | - | `Ui/Components/Icons/TsIcon.cs` | One UI line icon, drawn with Painter2D at the look's icon stroke. | Function; Bold; Filled | Icons, Level4, MediaControls, Pages, Sheet |
-| TsIconButton | .ts-ibtn | `Ui/Components/Buttons/TsIconButton.cs` | The Icon button: the kit's disc in a 48 pt target. | Icon; Kind; Size; Context; OverMedia; Label; Named; Kinds: glass, solid, main, plain; Sizes: s, m, l; Contexts: chrome, field, head; Faces: balloon | Icons, ItemPage, Level4, Levels, Marks |
-| TsIcons* | - | `Ui/Components/Icons/TsIcons.cs` | The kit's icons by function: drawing, family, state pair, frames, mood. | - | Icons, ItemPage, Level4, Pages, Sheet |
+| TsIconButton | .ts-ibtn | `Ui/Components/Buttons/TsIconButton.cs` | The Icon button: the kit's disc in a 48 pt target. | Icon; Kind; Size; Context; OverMedia; Label; Named; Kinds: glass, solid, main, plain; Sizes: s, m, l; Contexts: chrome, field, head; Faces: balloon | Gestures, Icons, ItemPage, Level4, Levels |
+| TsIcons* | - | `Ui/Components/Icons/TsIcons.cs` | The kit's icons by function: drawing, family, state pair, frames, mood. | - | Gestures, Icons, ItemPage, Level4, Pages |
 | TsPeriodKey | .ts-period-key | `Ui/Components/Timeline/TsPeriodKey.cs` | The period key: the one raised date key, worn by the sub-row's period keys and the period head's key (AT-261). | - | Levels |
 | TsPressable* | - | `Ui/Components/Buttons/TsPressable.cs` | The kit's tap base: still, pressed, lit and strong states. | Tones: danger, system | - |
 | TsProgress | .ts-progress | `Ui/Components/Messages/TsProgress.cs` | Progress as a bar, segments or a media time bar, with its two clocks. | Thin; Listening; Marks; Shapes: bar, segments, time | Levels, Marks, Pages |
@@ -126,7 +126,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsReadAlong* | - | `Ui/Components/Type/TsReadAlong.cs` | The read-along: lights the words being said in any text. | - | Pages, V11Page |
 | TsRoughFrame | .ts-rough-frame | `Ui/Components/Surfaces/TsRoughFrame.cs` | Playful's hand-drawn part, painted past its box. | Seed; TailAt; Tail; TailSide; Sides: bottom, top, left, right | - |
 | TsSpinner* | .ts-spinner | `Ui/Components/Type/TsSpinner.cs` | The spinner loader: a round track whose accent quarter turns. | - | Pages |
-| TsText* | .ts-type | `Ui/Components/Type/TsText.cs` | A line of words in one type role, on its size token. | Caps; Gold; Quiet; Lead; Words; Role; Weight; UnityBox; Italic; Ellipsis; Align; On; LeadRule; WallDot; Roles: display-xl, display, title, heading, body, open, label, lead, chip, caption, small, tab, eyebrow, stat, ... | Celebrations, Effects, Helpers, Icons, ItemPage |
+| TsText* | .ts-type | `Ui/Components/Type/TsText.cs` | A line of words in one type role, on its size token. | Caps; Gold; Quiet; Lead; Words; Role; Weight; UnityBox; Italic; Ellipsis; Align; On; LeadRule; WallDot; Roles: display-xl, display, title, heading, body, open, label, lead, chip, caption, small, tab, eyebrow, stat, ... | Celebrations, Effects, Gestures, Helpers, Icons |
 | TsTiles* | .ts-tiles | `Ui/Components/Type/TsTiles.cs` | The tiles loader: five azulejo tiles moving in turn (Premium breathes, Playful hops). | - | Pages |
 
 ## L1 surfaces (15)
@@ -144,7 +144,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsPanel* | .ts-panel | `Ui/Components/Surfaces/TsPanel.cs` | The Panel: the container that wears a surface kind (TsSurface); lit (CTA), with its head. | Kind; Size; Cta; Sizes: s, m, l | Helpers, MediaControls, Pages, Templates, V11Page |
 | TsPanelBar* | .ts-panelbar | `Ui/Components/Surfaces/TsPanelBar.cs` | The Panel bar (1.2.6, MD-482): a page's top or bottom bar surface. | Surface; Side | Pages, Templates, V12Page |
 | TsSheet* | .ts-sheet | `Ui/Components/Surfaces/TsSheet.cs` | The kit sheet: a dock form and a Peek/Half/Full stops form. | Title; Line; Stacked; GrabberOff; Fit; Side; HeadOff; Stops: peek, half, full | Pages, Sheet, Templates |
-| TsSurface | .ts-surface | `Ui/Components/Surfaces/TsSurface.cs` | TsSurface: the App tab's surfaces. | Kinds: glass, solid, ink, well, stage, card, nested, bar, sheet, stack; Sizes: s, m, l; LevelSizes: s, m, l, round; Hues: about, stories, media, play, visit, guides, community, animate; Inks: about, stories, media, ... | Levels, Pages, Separators, V11Page, V12Page |
+| TsSurface | .ts-surface | `Ui/Components/Surfaces/TsSurface.cs` | TsSurface: the App tab's surfaces. | Kinds: glass, solid, ink, well, stage, card, nested, bar, sheet, stack; Sizes: s, m, l; LevelSizes: s, m, l, round; Hues: about, stories, media, play, visit, guides, community, animate; Inks: about, stories, media, ... | Gestures, Levels, Pages, Separators, V11Page |
 | TsTextPanel* | .ts-textpanel | `Ui/Components/Surfaces/TsTextPanel.cs` | The text panel (V12d item page, AT-255): a glass panel with its grab handle on its top edge, the eyebrow, the title and the body, | - | V12Page |
 | TsVeil* | .ts-veil | `Ui/Components/Surfaces/TsVeil.cs` | The Veil: the mode's glass over what lies under a piece. | Form; Forms: glass, scrim | - |
 | TsVolume | .ts-volume | `Ui/Components/Surfaces/TsVolume.cs` | The volume child: VolumeRule's layers for a surface. | - | - |
@@ -185,6 +185,25 @@ with every laid piece (`WorldLayer.Standing`: the person chevron and the pill); 
 | WorldPrintRule | `Wall/Runtime/Rules/World/WorldPrintRule.cs` | The printer: a picture leaves the dock and returns (MD-195/325). | Act |
 | StandingFlow | `Wall/Runtime/Panel/World/StandingFlow.cs` | Where the visitor stands for the piece in hand, applied each frame. | SideFor, WayFor, ArrivedFor, Forget, Figure, PillAt, Beside, Spots |
 | StandingRule | `Wall/Runtime/Rules/Session/StandingRule.cs` | Visitor position: a piece's best spot and the hint to reach it. | Hfov, Distance, Best, Step, Side, Word |
+
+## Gestures
+
+Every drag, pinch and carry is one form of the gesture part (`Services/Runtime/Gestures`, door `Gesture`): `Gesture.Swipe` (claims
+past the slop, hands the rest to the scroll), `Gesture.Press` (the finger at once: a sheet, a size key), `Gesture.Pinch` (one finger
+drags or pans, two pinch, taps, Ctrl + wheel), `Gesture.Carry` (hold to lift, a drag before the hold scrolls); a gallery's spread
+is `TwoFingerPinch`, a button's hold `LongPress.On`. The client keeps what the gesture does; it never captures a pointer or
+tracks fingers itself (kit_lint section 25). Thresholds: `GestureRule`. Demo page Gestures (App tab 1.2.7).
+
+| entry | file | what | calls |
+|---|---|---|---|
+| Gesture | `Services/Runtime/Gestures/Gesture.cs` | The kit's one gesture door: swipe, press, pinch-pan, hold-carry. | Swipe, Press, Pinch, Carry |
+| SwipeGrab | `Services/Runtime/Gestures/SwipeGrab.cs` | A swipeable part claims a finger once it moved, never at touch-down. | - |
+| PressDrag | `Services/Runtime/Gestures/PressDrag.cs` | A drag that starts at touch-down: the finger is the part's. | Down, Move, Up, Cancel |
+| PinchPan | `Services/Runtime/Gestures/PinchPan.cs` | Fingers on a frame: drag or pan, pinch, taps, Ctrl + wheel. | Clear |
+| HoldCarry | `Services/Runtime/Gestures/HoldCarry.cs` | Hold a thing to lift and carry it; dragging first scrolls. | Down, Move, Tick, End, Let |
+| TwoFingerPinch | `Services/Runtime/Gestures/TwoFingerPinch.cs` | Two fingers on an element as one pinch: began, spread scale, ended. | Begin, Spread, End |
+| LongPress | `Services/Runtime/Gestures/LongPress.cs` | A long press on a button: held Seconds, `held` runs. | On, DueOnLaterFrame |
+| GestureRule | `Services/Runtime/Gestures/GestureRule.cs` | The gesture part's thresholds and steps, pure: one table. | WheelFactor, PinchFactor, Span, Mid, PastSlop, Hold |
 
 ## Icons by function (99)
 

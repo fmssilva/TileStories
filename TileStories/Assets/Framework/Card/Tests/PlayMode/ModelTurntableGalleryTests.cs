@@ -1,3 +1,6 @@
+// The model_3d turntable on the gallery card, through the real preview stage.
+// A real one-finger drag turns the model; the pinch goes through ModelTurntableBlockView.Pinch; auto-spin rests under Reduced and Calm.
+// Generic fit, contrast and tap-target checks are CardGalleryTests' own.
 using System.Collections;
 using System.Linq;
 using NUnit.Framework;
@@ -15,14 +18,6 @@ using UnityEditor.SceneManagement;
 
 namespace TileStories.Tests
 {
-    // Phase A of model_3d, turntable (_3.1 step 10A.2b.3): the real CardPreviewStage and CardPreviewService behind the
-    // gallery card (CardGalleryHarness wires the SAME real stage as the wall's card -- a `default:` model resolves
-    // through the real Framework library regardless of media source, so this proves the seam production uses). A real
-    // one-finger drag rotates the model (CardTestInput.DragFrom, exactly the pointer events a finger sends); the pinch
-    // is driven through ModelTurntableBlockView.Pinch (a mouse alone cannot produce two simultaneous pointers, the same
-    // reason ZoomImageBlockView exposes ZoomAbout for its own tests) -- the pointer-tracking code that turns a real
-    // second finger into that same call is plain, inspectable C# (OnPointerMove), not re-derived here. Generic fit /
-    // contrast / tap-target / heading / render checks of every entry are CardGalleryTests' own.
     [Category("Card")]
     public class ModelTurntableGalleryTests
     {
@@ -49,15 +44,20 @@ namespace TileStories.Tests
             yield return null;
         }
 
+        [UnityTearDown]
+        public IEnumerator TearDown()
+        {
+            var scene = SceneManager.GetSceneByPath(ScenePath);
+            SceneManager.SetActiveScene(SceneManager.CreateScene("AfterModelTurntableGalleryTest"));
+            if (scene.IsValid() && scene.isLoaded) yield return SceneManager.UnloadSceneAsync(scene);
+        }
+
         private IEnumerator ShowBlock(string name, System.Action<ModelTurntableBlockView> got)
         {
             _harness.Show(IndexOf(name));
             yield return CardGalleryChecks.SettledBlock(_harness, name, v => got((ModelTurntableBlockView)v));
         }
 
-        // The average colour of the slot's own RenderTexture: reads the real pixels the surface draws, not a screen
-        // capture (a lit 3D render has no flat "darkest pixel" the way a gallery picture does, so CardGalleryChecks.PixelAt's
-        // picture-tuned heuristic is the wrong tool here)
         private static Color AverageColorOf(RenderTexture tex)
         {
             var prev = RenderTexture.active;
@@ -79,7 +79,7 @@ namespace TileStories.Tests
         {
             ModelTurntableBlockView view = null;
             yield return ShowBlock("model_3d_turntable_default", v => view = v);
-            yield return null; // Request()'s onReady already fired synchronously; one frame settles the first Refresh
+            yield return null;
 
             Assert.IsTrue(view.ShowsModel, "the Framework's own default model loaded and is drawn");
             Assert.AreEqual("Drag to rotate, pinch to zoom", view.Hint.text);
@@ -99,13 +99,11 @@ namespace TileStories.Tests
             Assert.AreEqual(yawAfterDrag, view.State.Yaw, "a pinch never turns the model, only its zoom");
             Assert.AreEqual(1.5f, view.State.Zoom, 0.001f);
 
-            view.Pinch(100f); // - way past the limit
+            view.Pinch(100f);
             yield return null;
             Assert.AreEqual(TurntableRule.MaxZoom, view.State.Zoom, 0.001f, "zoom stays inside TurntableRule's own limits");
         }
 
-        // _3.1 10A.3-fix.2: a real 90 degree drag (DegreesPerPixel 0.3 -> 300 px) is the turn that used to put the arch's base on
-        // the frame's edge. Its real drawn pixels, read back from the slot's own texture, stay inside with a margin.
         [UnityTest]
         public IEnumerator DefaultModel_ARealNinetyDegreeDrag_KeepsEveryPixelInsideTheStage()
         {
@@ -130,21 +128,42 @@ namespace TileStories.Tests
             Assert.IsTrue(view.ShowsModel);
 
             float startYaw = view.State.Yaw;
-            // - TurntableRule.AutoSpinResumeAfter (2s) then it turns: real wall-clock time, the UI Toolkit scheduler's own
             yield return new WaitForSecondsRealtime(2.6f);
             Assert.AreNotEqual(startYaw, view.State.Yaw, "auto spin turned the model on its own after the pause");
 
-            // - a real touch stops it: the drag itself resets the idle clock (TurntableRule.Drag's IdleSeconds = 0)
             float yawOnTouch = view.State.Yaw;
             yield return CardTestInput.DragFrom(view.Frame.panel, view.Frame.worldBound.center, Vector2.zero, frames: 1);
             yield return new WaitForSecondsRealtime(0.5f);
             Assert.AreEqual(yawOnTouch, view.State.Yaw, 0.5f, "just touched: the pause has not elapsed again yet, so no new spin");
         }
 
-        // _3.1 10A.2c.2: auto-spin used to tick (and render) every 33 ms for as long as the block was bound, even
-        // scrolled out of the stack's viewport or sitting under the sheet's Peek stop. Scrolling the block out (a
-        // real ScrollView.ScrollTo, the same one the stack itself uses) proves the state stops advancing; scrolling
-        // it back proves it resumes without needing a rebind.
+        [UnityTest]
+        public IEnumerator AutoSpin_StandsStillUnderReducedAndCalm_TurnsWhenMotionComesBack()
+        {
+            var before = ThemeController.Motion;
+            bool cut = ThemeController.ReduceCut;
+            try
+            {
+                ModelTurntableBlockView view = null;
+                yield return ShowBlock("model_3d_turntable_autospin", v => view = v);
+                yield return null;
+                Assert.IsTrue(view.ShowsModel);
+                foreach (var level in new[] { MotionLevel.Reduced, MotionLevel.Calm })
+                {
+                    ThemeController.SetMotion(level, false);
+                    yield return null;
+                    float yaw = view.State.Yaw;
+                    yield return new WaitForSecondsRealtime(TurntableRule.AutoSpinResumeAfter + 0.6f);
+                    Assert.AreEqual(yaw, view.State.Yaw, 0f, level + ": the 3D auto-spin kind is off, the model stands still");
+                }
+                ThemeController.SetMotion(MotionLevel.Follow, false);
+                float still = view.State.Yaw;
+                yield return new WaitForSecondsRealtime(TurntableRule.AutoSpinResumeAfter + 0.6f);
+                Assert.AreNotEqual(still, view.State.Yaw, "motion back: it turns again, no rebind");
+            }
+            finally { ThemeController.SetMotion(before, cut); }
+        }
+
         [UnityTest]
         public IEnumerator AutoSpin_StopsAdvancing_WhileScrolledOutOfTheViewport_AndResumesBackInView()
         {
@@ -157,13 +176,13 @@ namespace TileStories.Tests
             var slot = stack.SlotOf(view);
             var farAway = new VisualElement { style = { height = 4000f } };
             stack.Scroll.contentContainer.Add(farAway);
-            yield return null; // let the new spacer's height enter layout before asking to scroll to it
+            yield return null;
             stack.Scroll.ScrollTo(farAway);
             yield return CardTestInput.Settle(0.2f);
             Assert.IsFalse(slot.worldBound.Overlaps(stack.Scroll.contentViewport.worldBound), "the block's slot is really out of the viewport now");
 
             float yawWhileHidden = view.State.Yaw;
-            yield return new WaitForSecondsRealtime(2.6f); // past TurntableRule.AutoSpinResumeAfter
+            yield return new WaitForSecondsRealtime(2.6f);
             Assert.AreEqual(yawWhileHidden, view.State.Yaw, "scrolled out: auto spin asked for nothing, so the state never advanced");
 
             stack.Scroll.ScrollTo(slot);
@@ -197,10 +216,6 @@ namespace TileStories.Tests
             Assert.AreNotEqual("", view.Fallback.Unavailable.text, "no Fallback Picture authored: CardImage's own 'unavailable' words");
         }
 
-        // _3.1 10A.3.1: Display Takeover shows a non-interactive teaser (the same first render, the model's name, an
-        // open-full-screen button); a real tap opens the model full screen through a SECOND preview slot (the card's
-        // own resting slot, and its picture, are untouched); Back closes it and releases that second slot, leaving
-        // nothing behind.
         [UnityTest]
         public IEnumerator DisplayTakeover_IsANonInteractiveTeaser_ARealTapOpensItFullScreen_ARealDragRotatesIt_BackReleasesTheSecondSlot()
         {
@@ -215,7 +230,6 @@ namespace TileStories.Tests
             Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(view.TeaserOpenButton.worldBound.width, view.TeaserOpenButton.worldBound.height));
             yield return CardGalleryChecks.Render("Card_model3d_takeover_teaser");
 
-            // - dragging the teaser's own picture must never rotate it: only the open-full-screen button reacts
             float restingYaw = view.State.Yaw;
             yield return CardTestInput.DragFrom(view.Frame.panel, view.Frame.worldBound.center, new Vector2(120f, 0f));
             yield return null;

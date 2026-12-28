@@ -581,5 +581,31 @@ namespace TileStories.Tests
             Assert.IsEmpty(Pager.NextRows, "the teaser is cleared once the turn is done");
             AssertShowsOnly(1, "after the turn");
         }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_GestureMid([Values("before", "after")] string run)
+        {
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                PickLook("premium", "light");
+                yield return OpenFull(Lamp);
+                yield return UsePages();
+                yield return Rested();
+                var panel = Sheet.Root.panel;
+                var start = EdgePoint();
+                CardTestInput.TouchDown(panel, start);
+                yield return null;
+                foreach (var step in Line(Vector2.zero, new Vector2(-Pager.PageWidth * 0.35f, 0f), 8))
+                {
+                    CardTestInput.TouchMove(panel, start + step);
+                    yield return null;
+                }
+                yield return RoundPrint("U-KIT-GESTURE", "pager_" + run);
+                CardTestInput.TouchUp(panel, start + new Vector2(-Pager.PageWidth * 0.35f, 0f));
+                yield return Rested();
+                SelectionEventBus.Clear();
+                yield return CardTestInput.Settle(0.4f);
+            }
+        }
     }
 }

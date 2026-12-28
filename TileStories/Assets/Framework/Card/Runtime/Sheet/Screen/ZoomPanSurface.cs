@@ -1,7 +1,6 @@
 // A picture in a frame the visitor can look into
 // The zoom_image block's frame and the lightbox's page: two fingers pinch it (1x..4x about the fingers), Ctrl + wheel does the same,
-// one finger moves an enlarged picture; PinchRule turns the spread into a scale, ZoomPanRule keeps it inside the frame.
-using System.Collections.Generic;
+// one finger moves an enlarged picture, or turns the page when Swipes; the fingers are the gesture part's pinch-pan, ZoomPanRule keeps it inside the frame.
 using UnityEngine;
 using UnityEngine.UIElements;
 using TileStories.Media;
@@ -20,13 +19,7 @@ namespace TileStories.Card
 
         public event System.Action<int> Swiped;
 
-        private const float WheelNotchesPerDoubling = 12f;
-
-        private readonly Dictionary<int, Vector2> _pointers = new();
-        private float _lastPinchDistance;
-        private Vector2 _lastPanPoint;
-        private int _swipePointer = -1;
-        private Vector2 _swipeStart;
+        private readonly PinchPan _fingers;
 
         public ZoomPanSurface(string frameClass, string imageClass)
         {
@@ -38,11 +31,11 @@ namespace TileStories.Card
             Image.Root.pickingMode = PickingMode.Ignore;
             Frame.Add(Image.Root);
 
-            Frame.RegisterCallback<PointerDownEvent>(OnPointerDown);
-            Frame.RegisterCallback<PointerMoveEvent>(OnPointerMove);
-            Frame.RegisterCallback<PointerUpEvent>(OnPointerUp);
-            Frame.RegisterCallback<PointerCancelEvent>(evt => Lift(evt.pointerId));
-            Frame.RegisterCallback<WheelEvent>(OnWheel);
+            _fingers = Gesture.Pinch(Frame);
+            _fingers.TakesOneFinger = () => Enlarged || Swipes;
+            _fingers.Pinched += ZoomAbout;
+            _fingers.Dragged += delta => { if (Enlarged) Place(ZoomPanRule.Pan(State, delta, FrameSize, Image.Aspect)); };
+            _fingers.Released += Turn;
             Frame.RegisterCallback<GeometryChangedEvent>(_ => Place(ZoomPanRule.Clamp(State, FrameSize, Image.Aspect)));
         }
 
@@ -54,7 +47,7 @@ namespace TileStories.Card
 
         public void Clear()
         {
-            foreach (int id in new List<int>(_pointers.Keys)) Lift(id);
+            _fingers.Clear();
             Image.Clear(null);
             State = new ZoomPan(1f, Vector2.zero);
         }
@@ -76,102 +69,10 @@ namespace TileStories.Card
 
         private bool Enlarged => State.Scale > 1.001f;
 
-        private void OnPointerDown(PointerDownEvent evt)
+        private void Turn(Vector2 travel)
         {
-            _pointers[evt.pointerId] = evt.localPosition;
-            if (_pointers.Count == 2)
-            {
-                _swipePointer = -1;
-                _lastPinchDistance = PinchDistance();
-                foreach (int id in _pointers.Keys) if (!Frame.HasPointerCapture(id)) Frame.CapturePointer(id);
-                evt.StopPropagation();
-            }
-            else if (_pointers.Count == 1 && Enlarged)
-            {
-                _lastPanPoint = evt.localPosition;
-                Frame.CapturePointer(evt.pointerId);
-                evt.StopPropagation();
-            }
-            else if (_pointers.Count == 1 && Swipes)
-            {
-                _swipePointer = evt.pointerId;
-                _swipeStart = evt.localPosition;
-                Frame.CapturePointer(evt.pointerId);
-                evt.StopPropagation();
-            }
-        }
-
-        private void OnPointerMove(PointerMoveEvent evt)
-        {
-            if (!_pointers.ContainsKey(evt.pointerId)) return;
-            _pointers[evt.pointerId] = evt.localPosition;
-            if (_pointers.Count >= 2)
-            {
-                float distance = PinchDistance();
-                if (_lastPinchDistance > 0f && distance > 0f) ZoomAbout(PinchFactor(distance), PinchMidpoint());
-                _lastPinchDistance = distance;
-                evt.StopPropagation();
-            }
-            else if (Frame.HasPointerCapture(evt.pointerId) && evt.pointerId != _swipePointer)
-            {
-                Vector2 point = evt.localPosition;
-                Place(ZoomPanRule.Pan(State, point - _lastPanPoint, FrameSize, Image.Aspect));
-                _lastPanPoint = point;
-                evt.StopPropagation();
-            }
-        }
-
-        private void OnPointerUp(PointerUpEvent evt)
-        {
-            bool mine = Frame.HasPointerCapture(evt.pointerId);
-            int turn = evt.pointerId == _swipePointer && !Enlarged
-                ? SwipePageRule.Direction((Vector2)evt.localPosition - _swipeStart, Frame.layout.width) : 0;
-            Lift(evt.pointerId);
-            if (mine) evt.StopPropagation();
+            int turn = Swipes && !Enlarged ? SwipePageRule.Direction(travel, Frame.layout.width) : 0;
             if (turn != 0) Swiped?.Invoke(turn);
-        }
-
-        private void Lift(int pointerId)
-        {
-            _pointers.Remove(pointerId);
-            if (pointerId == _swipePointer) _swipePointer = -1;
-            if (Frame.HasPointerCapture(pointerId)) Frame.ReleasePointer(pointerId);
-            _lastPinchDistance = _pointers.Count >= 2 ? PinchDistance() : 0f;
-            foreach (var p in _pointers.Values) _lastPanPoint = p;
-        }
-
-        private void OnWheel(WheelEvent evt)
-        {
-            if (!evt.ctrlKey && !evt.commandKey) return;
-            ZoomAbout(Mathf.Pow(2f, -evt.delta.y / WheelNotchesPerDoubling), evt.localMousePosition);
-            evt.StopPropagation();
-        }
-
-        private float PinchFactor(float distance) =>
-            (float)PinchRule.Zoom(State.Scale, _lastPinchDistance, distance, 1f, ZoomPanRule.MaxScale) / Mathf.Max(State.Scale, 1e-4f);
-
-        private float PinchDistance()
-        {
-            Vector2? a = null;
-            foreach (var p in _pointers.Values)
-            {
-                if (a == null) { a = p; continue; }
-                return Vector2.Distance(a.Value, p);
-            }
-            return 0f;
-        }
-
-        private Vector2 PinchMidpoint()
-        {
-            Vector2 sum = Vector2.zero;
-            int n = 0;
-            foreach (var p in _pointers.Values)
-            {
-                if (n == 2) break;
-                sum += p;
-                n++;
-            }
-            return n > 0 ? sum / n : Vector2.zero;
         }
     }
 }

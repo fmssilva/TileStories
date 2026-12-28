@@ -75,3 +75,16 @@ Thresholds (feel unchanged; all named in `GestureRule`, nothing new): drag slop 
 - **Q4 Baseline**: AzuOnCardView's 2 lines (§8 `--ts-glass-shadow`, §9 class) need G5 / G7 kit gaps → the round file needs `Baseline: kept Guide/Runtime/Mascot/Screen/AzuOnCardView.cs — G5/G7 kit gaps open (U-CL-GUIDE)`. Rec.: Architect adds it.
 - **Q5 Calm**: the block's Auto Spin stops under Calm too (the `3D auto-spin` kind says off in Calm; the header already does). Rec.: yes, it is the decided kind, not a new rule.
 - Note: `HeaderBlockView:291` gates auto-spin at bind by hand; redundant after step 6 → U-CL-CARD-3 (not in Paths).
+
+## Build notes: old vs new per owner (git diff HEAD, review follow-up)
+
+| owner | slop / hold | button filter | capture timing | cancel / lost capture | same? |
+|---|---|---|---|---|---|
+| SheetDrag (Press) | none / none | left only (`evt.button != 0` → `leftOnly: true`) | at touch-down, trickle when `beforeItsButton`, own-only kept | old: cancel and lost capture left the drag open; new: both end it (`End()`) | values same; cancel is the fix |
+| PieceControlsView size (Press) | none / none | none (`leftOnly: false`) | at touch-down, trickle, not swallowed (`Swallows = false`) | old: none; new: cancel / lost capture → `SizeEnded` | values same; a second finger is now ignored (old took any down) |
+| ZoomPanSurface (Pinch) | swipe turn `SwipePageRule.Direction` on release; Ctrl wheel 12 notches per doubling | none | one finger captured only if enlarged or swipes (`TakesOneFinger`); 2+ fingers all captured | old: cancel lifted the finger; new: cancel, lost capture and detach lift it | values same; pinch factor now raw, clamped by `ZoomPanRule.ZoomAbout` as before |
+| PreviewBlockView, ModelTurntable, Panorama (Pinch) | Ctrl wheel 12; double tap `PinchRule.DoubleTapSeconds`; tap `TapRule` | none | every finger at down (default `TakesOneFinger`), teaser takes none (`Takes`) | as ZoomPan | same; auto-spin now gated by `UiMotion.Plays(AutoSpin)` (Q5: off under Calm too) |
+| Media ModelPiece / PanoramaPiece (Pinch, was PreviewSurface) | as above | none | as above | as ZoomPan | same code moved; `Pinched` gains the middle point |
+| AzuOnCardView (Carry) | slop 8 (`Slop` → `GestureRule.CarrySlop`), hold 0.35 s (`DropHomeRule.LongPressS` → `GestureRule.CarryHold`), lifts on a later frame (`LongPress.DueOnLaterFrame`) | none | at touch-down when seen (`Takes = _seen`) | old: cancel / lost capture ended the press and, if still, pressed his home button; new: they end it without a tap (review L1); another finger's cancel is ignored | values same; no-carry (Premium) still hands off like the old `_scrolling = true` |
+
+Review B2 also adds lost capture and detach to every form (SwipeGrab, PressDrag, PinchPan, TwoFingerPinch, HoldCarry). Proof: `GestureFormsTests` (PlayMode, real touch events), one mutant per form red (Swipe detach, Press capture-out, PinchPan capture-out, TwoFingerPinch capture-out, HoldCarry tap-on-cancel). Not changed (review finding 4, LATER): a finger PinchPan did not take and the page's scroll then took is kept until its id comes back, as in the old ZoomPanSurface.

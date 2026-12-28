@@ -1,5 +1,6 @@
 // Azu on the card: walks to the shown picture, carried home.
-// him up and a drop by his button sends him home. Premium (and Reduce Motion): he stays and his button's face looks toward the thing.
+// Playful: he walks to what the card shows; the gesture part's hold-carry lifts him, a drag before the hold scrolls the card, a drop by
+// his button sends him home. Premium (and Reduce Motion): he stays and his button's face looks toward the thing.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -25,7 +26,7 @@ namespace TileStories.Guide
     {
         public const string Block = "azu-on-card", FigureName = "azu-on-card-figure";
         public const string HintKey = GuideRegistrations.GuidePrefix + "drag_home_shown", HintWord = "drag_me_home";
-        public const float CarriedScale = 1.08f, Slop = 8f;
+        public const float CarriedScale = 1.08f;
         public const float HintPressS = 0.5f, HintDragS = 0.9f, HintWordsS = 2.2f;
         private const long FrameMs = 16;
         private const string GoldToken = "--ts-wall-mark", ShadowToken = "--ts-glass-shadow";
@@ -44,11 +45,9 @@ namespace TileStories.Guide
         private Vector2? _lastCentre;
         private AzuCardScene _scene;
         private TsAvatarButton _home, _looking;
-        private int _pointer = -1;
-        private float _downAt, _hintAt = -1f;
-        private Vector2 _down, _last, _grab;
-        private bool _scrolling;
-        private int _holdDueFrame = -1;
+        private readonly HoldCarry _hold;
+        private float _hintAt = -1f;
+        private Vector2 _grab;
         private Rect _carry;
         private VisualElement _hintRoot;
 
@@ -68,11 +67,16 @@ namespace TileStories.Guide
             _figure.style.height = AzuPlacement.Height;
             _figure.style.display = DisplayStyle.None;
             _figure.pickingMode = PickingMode.Position;
-            _figure.RegisterCallback<PointerDownEvent>(OnDown);
-            _figure.RegisterCallback<PointerMoveEvent>(OnMove);
-            _figure.RegisterCallback<PointerUpEvent>(OnUp);
-            _figure.RegisterCallback<PointerCancelEvent>(_ => End(_last));
-            _figure.RegisterCallback<PointerCaptureOutEvent>(_ => { if (_pointer >= 0) End(_last); });
+            _hold = Gesture.Carry(_figure);
+            _hold.Takes = () => _seen;
+            _hold.CanCarry = () => PicksUp && DropHomeRule.Drags(Walks);
+            _hold.Clock = () => Clock();
+            _hold.Pressed += StopHint;
+            _hold.Scrolled += dy => _scene.Scroll?.Invoke(dy);
+            _hold.Lifted += PickUp;
+            _hold.Carried += Carry;
+            _hold.Dropped += Drop;
+            _hold.Tapped += () => { if (_home != null) TsDemoHand.Press(_home); };
             Add(_marks);
             Add(_figure);
             _tick = schedule.Execute(Follow).Every(FrameMs);
@@ -219,67 +223,22 @@ namespace TileStories.Guide
                 _figure.style.opacity = fade;
                 if (!HintDone && !Carried) StartHint();
             }
-            bool due = _pointer >= 0 && !Carried && !_scrolling && Clock() - _downAt >= DropHomeRule.LongPressS;
-            if (LongPress.DueOnLaterFrame(due, ref _holdDueFrame, Time.frameCount)) PickUp();
+            _hold.Tick(Time.frameCount);
             TickHint();
             _marks.MarkDirtyRepaint();
         }
 
-        private void OnDown(PointerDownEvent e)
+        private void Carry(Vector2 at)
         {
-            if (!_seen || _pointer >= 0) return;
-            StopHint();
-            _pointer = e.pointerId;
-            _downAt = Clock();
-            _holdDueFrame = -1;
-            _down = _last = e.position;
-            _scrolling = false;
-            _figure.CapturePointer(e.pointerId);
-            e.StopPropagation();
+            _carry.position = at - _grab;
+            InZone = _home != null && DropHomeRule.Home(Px(_carry.center), Px(ZoneCentre), Dpi());
         }
 
-        private void OnMove(PointerMoveEvent e)
+        private void PickUp(Vector2 at)
         {
-            if (e.pointerId != _pointer) return;
-            Vector2 p = e.position;
-            if (Carried)
-            {
-                _carry.position = p - _grab;
-                InZone = _home != null && DropHomeRule.Home(Px(_carry.center), Px(ZoneCentre), Dpi());
-            }
-            else
-            {
-                if (!_scrolling && Vector2.Distance(p, _down) > Slop) _scrolling = true;
-                if (_scrolling) _scene.Scroll?.Invoke(p.y - _last.y);
-            }
-            _last = p;
-            e.StopPropagation();
-        }
-
-        private void OnUp(PointerUpEvent e)
-        {
-            if (e.pointerId != _pointer) return;
-            End(e.position);
-            e.StopPropagation();
-        }
-
-        private void End(Vector2 at)
-        {
-            if (_pointer < 0) return;
-            int pointer = _pointer;
-            _pointer = -1;
-            if (_figure.HasPointerCapture(pointer)) _figure.ReleasePointer(pointer);
-            if (Carried) Drop(at);
-            else if (!_scrolling && _home != null) TsDemoHand.Press(_home);
-            _scrolling = false;
-        }
-
-        private void PickUp()
-        {
-            if (!PicksUp || !DropHomeRule.Drags(Walks)) { _scrolling = true; return; }
             _carry = Box;
             Carried = true;
-            _grab = _last - _carry.position;
+            _grab = at - _carry.position;
             StopHint();
         }
 
@@ -310,8 +269,7 @@ namespace TileStories.Guide
         {
             Carried = false;
             InZone = false;
-            if (_pointer >= 0 && _figure.HasPointerCapture(_pointer)) _figure.ReleasePointer(_pointer);
-            _pointer = -1;
+            _hold.Let();
         }
 
         private Vector2 Px(Vector2 p) => p * PixelsPerPoint();

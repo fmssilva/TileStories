@@ -316,5 +316,30 @@ namespace TileStories.Tests
             int after = Object.FindObjectsByType<GameObject>(FindObjectsSortMode.None).Length;
             Assert.AreEqual(baseline, after, "three open/close cycles left nothing behind");
         }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_GestureMid([Values("before", "after")] string run)
+        {
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                PickLook("premium", "light");
+                SelectionEventBus.Select("lamp_religious");
+                yield return CardTestInput.UntilSettled(Sheet);
+                Sheet.SetStop(SheetStopRule.Stop.Half);
+                yield return CardTestInput.Settle(0.4f);
+                var model = ((HeaderBlockView)Sheet.Stack.BoundViews[0]).ModelView;
+                for (int i = 0; i < 120 && !model.ShowsModel; i++) yield return null;
+                var panel = model.Frame.panel;
+                var at = model.Frame.worldBound.center;
+                CardTestInput.TouchDown(panel, at);
+                yield return null;
+                for (int i = 1; i <= 8; i++) { CardTestInput.TouchMove(panel, at + new Vector2(-12f * i, 0f)); yield return null; }
+                yield return RoundPrint("U-KIT-GESTURE", "model3d_" + run);
+                CardTestInput.TouchUp(panel, at + new Vector2(-96f, 0f));
+                yield return null;
+                SelectionEventBus.Clear();
+                yield return CardTestInput.Settle(0.4f);
+            }
+        }
     }
 }
