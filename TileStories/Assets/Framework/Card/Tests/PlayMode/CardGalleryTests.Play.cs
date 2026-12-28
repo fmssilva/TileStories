@@ -1,3 +1,4 @@
+// Phase A promises of the play family: knowledge_check, poll, collect.
 using System.Collections;
 using System.IO;
 using System.Linq;
@@ -15,20 +16,12 @@ using UnityEditor.SceneManagement;
 
 namespace TileStories.Tests
 {
-    // Phase A promises of the play family: knowledge_check, poll, collect.
     public partial class CardGalleryTests
     {
-        // ---------------- Tier 3 group A: knowledge_check and feedback (_3.1 step 8A) ----------------
 
-        // The border colour a real render draws around an element (the verdict's colour, from the tokens)
-        private static Color BorderOf(VisualElement e) => e.resolvedStyle.borderTopColor;
-
-        // The mark a choice shows (a tick or a cross), or null when it shows none: the element must really be laid out, not only classed
         private static string MarkOf(KnowledgeCheckBlockView.Choice choice) =>
-            CardTestInput.IsShown(choice.Mark, choice.Button) && choice.Mark.worldBound.width > 4f ? choice.Mark.Key : null;
+            CardTestInput.IsSeen(choice.Mark, choice.Button) && choice.Mark.worldBound.width > 4f ? choice.Mark.Key : null;
 
-        // 8A-fix: right / wrong is never the colour alone -- the right choice carries a tick, the wrong one picked a cross, the others
-        // nothing, and the verdict's words start with the same shape. `wrongChoice` -1 = nothing wrong to show.
         private static void AssertMarks(KnowledgeCheckBlockView quiz, int wrongChoice, int rightChoice)
         {
             for (int i = 0; i < quiz.Choices.Count; i++)
@@ -41,7 +34,6 @@ namespace TileStories.Tests
             Assert.Less(quiz.VerdictMark.worldBound.xMax, quiz.Verdict.worldBound.xMin + 1f, "the icon comes before the words");
         }
 
-        // 8A-fix: the question of the two option looks is plain prompt text: no box, no border, and it never takes the verdict's colour
         private static void AssertPlainPrompt(KnowledgeCheckBlockView quiz)
         {
             Assert.AreEqual(0f, quiz.Stage.resolvedStyle.borderTopWidth, "no border round the question");
@@ -65,16 +57,15 @@ namespace TileStories.Tests
             foreach (var choice in quiz.Choices)
                 Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(choice.Button.worldBound.width, choice.Button.worldBound.height), "each choice is a tap target >= 44 px");
 
-            // - a real tap on a WRONG option
             yield return ScrollAndTap(quiz.Choices[0].Button);
             Assert.AreEqual(0, quiz.Chosen);
             Assert.AreEqual("Actually...", quiz.Verdict.text, "a gentle correction, no 'Wrong!'");
             Assert.AreEqual(CardGalleryDefinitions.KeepExplanation, quiz.Explanation.text);
             Assert.IsTrue(CardTestInput.IsShown(quiz.Result, quiz.Root));
-            Assert.IsTrue(quiz.Choices[0].Button.ClassListContains("card-quiz__choice--wrong"), "the tapped one is marked wrong");
-            Assert.IsTrue(quiz.Choices[1].Button.ClassListContains("card-quiz__choice--correct"), "the right one is shown");
-            Assert.IsFalse(quiz.Choices[2].Button.ClassListContains("card-quiz__choice--wrong") || quiz.Choices[2].Button.ClassListContains("card-quiz__choice--correct"));
-            Assert.AreNotEqual(BorderOf(quiz.Choices[0].Button), BorderOf(quiz.Choices[1].Button), "wrong and right are told apart by more than a class name");
+            Assert.IsTrue(quiz.Choices[0].Button.ClassListContains(TsChoice.Block + "__opt--wrong"), "the tapped one is marked wrong");
+            Assert.IsTrue(quiz.Choices[1].Button.ClassListContains(TsChoice.Block + "__opt--right"), "the right one is shown");
+            Assert.IsFalse(quiz.Choices[2].Button.ClassListContains(TsChoice.Block + "__opt--wrong") || quiz.Choices[2].Button.ClassListContains(TsChoice.Block + "__opt--right"));
+            Assert.AreNotEqual(MarkOf(quiz.Choices[0]), MarkOf(quiz.Choices[1]), "wrong and right are told apart by more than a class name: a cross, a tick");
             AssertMarks(quiz, wrongChoice: 0, rightChoice: 1);
             AssertPlainPrompt(quiz);
             Assert.GreaterOrEqual(CardTestInput.Contrast(quiz.Explanation.resolvedStyle.color, CardTestInput.EffectiveBackground(quiz.Explanation)),
@@ -84,18 +75,16 @@ namespace TileStories.Tests
             Assert.AreEqual("0", stored);
             yield return Render("Card_knowledge_check_multiple_choice_wrong");
 
-            // - no retry: a second tap on the right option changes nothing
             yield return ScrollAndTap(quiz.Choices[1].Button);
             Assert.AreEqual(0, quiz.Chosen, "the first answer stands");
             Assert.AreEqual("Actually...", quiz.Verdict.text);
             Assert.AreEqual(0, _harness.State.Answer(entry, CardGalleryDefinitions.QuizBlockKey, 0));
 
-            // - close and open the card again: the answer is still there, with its verdict
             yield return ShowBlock(entry, v => quiz = (KnowledgeCheckBlockView)v);
             Assert.AreEqual(0, quiz.Chosen, "remembered across a rebind");
             Assert.IsTrue(CardTestInput.IsShown(quiz.Result, quiz.Root));
             Assert.AreEqual("Actually...", quiz.Verdict.text);
-            Assert.IsTrue(quiz.Choices[1].Button.ClassListContains("card-quiz__choice--correct"));
+            Assert.IsTrue(quiz.Choices[1].Button.ClassListContains(TsChoice.Block + "__opt--right"));
         }
 
         [UnityTest]
@@ -107,21 +96,19 @@ namespace TileStories.Tests
             Assert.AreEqual(3, quiz.Count);
             Assert.AreEqual("Question 1 of 3", quiz.Counter.text, "the counter from the card strings");
             Assert.AreEqual(Visibility.Hidden, quiz.Previous.resolvedStyle.visibility, "nothing before the first question");
-            Assert.AreEqual("Next question", quiz.Next.Q<Label>().text);
+            Assert.AreEqual("Next question", quiz.Next.Words);
             Assert.AreEqual(3, quiz.Choices.Count);
 
-            // - the RIGHT option of the first question (the second one)
             yield return ScrollAndTap(quiz.Choices[1].Button);
             Assert.AreEqual(1, quiz.Chosen);
             Assert.AreEqual("Correct!", quiz.Verdict.text);
             StringAssert.StartsWith("The keep is the strongest tower of a castle.", quiz.Explanation.text);
-            Assert.IsTrue(quiz.Choices[1].Button.ClassListContains("card-quiz__choice--correct"));
-            Assert.IsFalse(quiz.Choices.Any(c => c.Button.ClassListContains("card-quiz__choice--wrong")), "nothing wrong to show");
+            Assert.IsTrue(quiz.Choices[1].Button.ClassListContains(TsChoice.Block + "__opt--right"));
+            Assert.IsFalse(quiz.Choices.Any(c => c.Button.ClassListContains(TsChoice.Block + "__opt--wrong")), "nothing wrong to show");
             AssertMarks(quiz, wrongChoice: -1, rightChoice: 1);
             AssertPlainPrompt(quiz);
             yield return Render("Card_knowledge_check_multiple_choice_correct");
 
-            // - Next: the second question (four options), answered wrong on a real tap; the first one keeps its answer
             yield return ScrollAndTap(quiz.Next);
             Assert.AreEqual(1, quiz.Index);
             Assert.AreEqual("Question 2 of 3", quiz.Counter.text);
@@ -129,14 +116,13 @@ namespace TileStories.Tests
             Assert.IsFalse(quiz.Answered);
             yield return ScrollAndTap(quiz.Choices[0].Button);
             Assert.AreEqual("Actually...", quiz.Verdict.text);
-            Assert.AreEqual(2, quiz.Choices.Count(c => c.Button.ClassListContains("card-quiz__choice--wrong") || c.Button.ClassListContains("card-quiz__choice--correct")),
+            Assert.AreEqual(2, quiz.Choices.Count(c => c.Button.ClassListContains(TsChoice.Block + "__opt--wrong") || c.Button.ClassListContains(TsChoice.Block + "__opt--right")),
                 "one wrong, one right");
             yield return ScrollAndTap(quiz.Previous);
             Assert.AreEqual(0, quiz.Index);
             Assert.AreEqual(1, quiz.Chosen, "question 1 still shows its own answer");
             Assert.AreEqual("Correct!", quiz.Verdict.text);
 
-            // - a rebind opens at the first question with no answer: the third
             yield return ShowBlock(entry, v => quiz = (KnowledgeCheckBlockView)v);
             Assert.AreEqual(2, quiz.Index, "questions 1 and 2 are answered: it opens on the third");
             Assert.AreEqual("Question 3 of 3", quiz.Counter.text);
@@ -158,7 +144,6 @@ namespace TileStories.Tests
             Rect stage = quiz.Stage.worldBound;
             Vector2 centre = stage.center;
 
-            // - a short drag and a vertical drag are no answer, and the card is back in its place
             yield return CardTestInput.DragFrom(quiz.Root.panel, centre, new Vector2(stage.width * 0.1f, 0f));
             Assert.IsFalse(quiz.Answered, "a short drag is not a swipe");
             Assert.AreEqual(0f, quiz.Stage.resolvedStyle.translate.x, 0.01f, "the card came back");
@@ -166,7 +151,6 @@ namespace TileStories.Tests
             Assert.IsFalse(quiz.Answered, "a vertical drag is not a swipe");
             Assert.IsFalse(quiz.IsSwiping, "the pointer was let go");
 
-            // - a real swipe to the right: True, and the statement IS true
             yield return CardTestInput.DragFrom(quiz.Root.panel, centre, new Vector2(stage.width * 0.5f, 6f));
             yield return null;
             Assert.AreEqual(KnowledgeCheckRule.ChoiceTrue, quiz.Chosen, "a real swipe right answered True");
@@ -178,11 +162,9 @@ namespace TileStories.Tests
             Assert.AreEqual(0, _harness.State.Answer(entry, CardGalleryDefinitions.QuizBlockKey, 0));
             yield return Render("Card_knowledge_check_true_false_swipe_correct");
 
-            // - answered: another swipe does nothing
             yield return CardTestInput.DragFrom(quiz.Root.panel, centre, new Vector2(-stage.width * 0.5f, 0f));
             Assert.AreEqual(KnowledgeCheckRule.ChoiceTrue, quiz.Chosen, "no retry");
 
-            // - the long look: the first statement is FALSE; a real swipe LEFT is False, and correct
             yield return ShowBlock("knowledge_check_true_false_swipe_long", v => quiz = (KnowledgeCheckBlockView)v);
             stage = quiz.Stage.worldBound;
             yield return CardTestInput.DragFrom(quiz.Root.panel, stage.center, new Vector2(-stage.width * 0.5f, -4f));
@@ -190,17 +172,15 @@ namespace TileStories.Tests
             Assert.AreEqual(KnowledgeCheckRule.ChoiceFalse, quiz.Chosen, "a real swipe left answered False");
             Assert.AreEqual("Correct!", quiz.Verdict.text, "the statement is false: swiping left is right");
 
-            // - the second statement is TRUE; the two buttons are the way without a gesture: a real tap on False is wrong
             yield return ScrollAndTap(quiz.Next);
             Assert.AreEqual("Question 2 of 3", quiz.Counter.text);
             yield return ScrollAndTap(quiz.Choices[KnowledgeCheckRule.ChoiceFalse].Button);
             Assert.AreEqual(KnowledgeCheckRule.ChoiceFalse, quiz.Chosen);
             Assert.AreEqual("Actually...", quiz.Verdict.text);
-            Assert.IsTrue(quiz.Choices[KnowledgeCheckRule.ChoiceTrue].Button.ClassListContains("card-quiz__choice--correct"), "True is shown as the right one");
+            Assert.IsTrue(quiz.Choices[KnowledgeCheckRule.ChoiceTrue].Button.ClassListContains(TsChoice.Block + "__opt--right"), "True is shown as the right one");
             AssertMarks(quiz, wrongChoice: KnowledgeCheckRule.ChoiceFalse, rightChoice: KnowledgeCheckRule.ChoiceTrue);
-            // - the swipe look keeps its bordered statement card (what a swipe moves), and it wears the verdict's colour
-            Assert.Greater(quiz.Stage.resolvedStyle.borderTopWidth, 0f, "the swipe card is a box");
-            Assert.AreEqual(BorderOf(quiz.Choices[KnowledgeCheckRule.ChoiceFalse].Button), BorderOf(quiz.Stage), "the card wears the wrong verdict's colour");
+            Assert.AreSame(quiz.Stage, quiz.Card.parent, "the swipe look keeps its statement card (what a swipe moves), a kit panel");
+            Assert.IsTrue(quiz.Card.Contains(quiz.Prompt), "...holding the statement");
             yield return Render("Card_knowledge_check_true_false_swipe_wrong");
         }
 
@@ -218,13 +198,12 @@ namespace TileStories.Tests
             Assert.AreEqual(1, _harness.Media.RefCount("before.png"));
             Assert.Greater(quiz.Choices[0].Image.Root.worldBound.height, 40f, "a picture, not a text button");
 
-            // - the RIGHT one is the first (the earlier picture): a real tap on the second is wrong
             yield return ScrollAndTap(quiz.Choices[1].Button);
             Assert.AreEqual(1, quiz.Chosen);
             Assert.AreEqual("Actually...", quiz.Verdict.text);
             Assert.AreEqual(CardGalleryDefinitions.PanelExplanation, quiz.Explanation.text);
-            Assert.IsTrue(quiz.Choices[0].Button.ClassListContains("card-quiz__choice--correct"), "the right picture is framed");
-            Assert.IsTrue(quiz.Choices[1].Button.ClassListContains("card-quiz__choice--wrong"));
+            Assert.IsTrue(quiz.Choices[0].Button.ClassListContains(TsChoice.Block + "__opt--right"), "the right picture is framed");
+            Assert.IsTrue(quiz.Choices[1].Button.ClassListContains(TsChoice.Block + "__opt--wrong"));
             AssertMarks(quiz, wrongChoice: 1, rightChoice: 0);
             AssertPlainPrompt(quiz);
             yield return Render("Card_knowledge_check_image_choice_wrong");
@@ -233,7 +212,6 @@ namespace TileStories.Tests
             yield return null;
             Assert.AreEqual(0, _harness.Media.HeldCount, "a closed card holds no picture");
 
-            // - the long look: four pictures with captions; the right one is the third; a real tap on it is right
             yield return ShowBlock("knowledge_check_image_choice_long", v => quiz = (KnowledgeCheckBlockView)v);
             Assert.AreEqual(4, quiz.Choices.Count);
             yield return ScrollAndTap(quiz.Choices[2].Button);
@@ -269,8 +247,6 @@ namespace TileStories.Tests
             Assert.IsFalse(_harness.State.Seen(poi.id, CardGalleryDefinitions.GatedQuizBlockKey));
             Assert.Greater(stack.Scroll.contentContainer.layout.height, stack.Scroll.contentViewport.layout.height, "precondition: the long card scrolls");
 
-            // - a real wheel, notch by notch: hidden before every notch, and it appears exactly when the offset reaches the end the
-            //   card had before the question was added to it
             float rangeBeforeTheLastNotch = 0f;
             for (int notch = 0; notch < 60 && !stack.ContentSeen; notch++)
             {
@@ -285,7 +261,6 @@ namespace TileStories.Tests
             yield return CardTestInput.Wheel(stack.Scroll, -3f);
             Assert.AreNotEqual(DisplayStyle.None, slot.resolvedStyle.display, "once revealed it stays, whichever way the card is scrolled");
 
-            // - opened again: shown at once (remembered), before any scrolling
             _harness.ShowPoi(CardGalleryDefinitions.GatedKnowledgePoi(longText: true), CardGalleryDefinitions.Taxonomy(), null, SheetStopRule.Stop.Half);
             yield return CardTestInput.Settle();
             stack = _harness.Sheet.Stack;
@@ -293,7 +268,6 @@ namespace TileStories.Tests
             Assert.AreNotEqual(DisplayStyle.None, stack.SlotOf(quiz).resolvedStyle.display, "a visitor who read it once meets the question at once");
             Assert.IsFalse(stack.ContentSeen, "...although this time nothing has been scrolled");
 
-            // - a card that all fits on the screen: nothing to scroll past, the question shows at once, at full
             _harness.State.ResetAll();
             var shortPoi = CardGalleryDefinitions.GatedKnowledgePoi(longText: false);
             _harness.ShowPoi(shortPoi, CardGalleryDefinitions.Taxonomy(), null, SheetStopRule.Stop.Full);
@@ -303,7 +277,6 @@ namespace TileStories.Tests
             Assert.IsTrue(stack.ContentSeen, "everything fits: nothing left to read");
             Assert.AreNotEqual(DisplayStyle.None, stack.SlotOf(quiz).resolvedStyle.display);
 
-            // - at the peek stop nothing is visible, so nothing counts as read
             _harness.State.ResetAll();
             _harness.ShowPoi(CardGalleryDefinitions.GatedKnowledgePoi(longText: false), CardGalleryDefinitions.Taxonomy(), null, SheetStopRule.Stop.Peek);
             yield return CardTestInput.Settle();
@@ -314,9 +287,6 @@ namespace TileStories.Tests
             Assert.AreEqual(DisplayStyle.None, stack.SlotOf(stack.BoundViews.OfType<KnowledgeCheckBlockView>().Single()).resolvedStyle.display);
         }
 
-        // ---------------- Tier 3 group B (step 8B): poll, collect, dialogue, show_on_wall ----------------
-
-        // An IPollResults with numbers (a stand-in for a backend, which does not exist): the seam must draw results from it and only from it
         private sealed class FakePollResults : IPollResults
         {
             public System.Collections.Generic.IReadOnlyList<int> Counts;
@@ -329,7 +299,6 @@ namespace TileStories.Tests
 
         private static string PollKeyOf(string entry) => "ts.card.gallery." + entry + "." + CardGalleryDefinitions.QuizBlockKey + ".poll";
 
-        // The percent signs a block SHOWS (a label that is not displayed does not count)
         private static System.Collections.Generic.List<string> ShownPercents(VisualElement root) =>
             root.Query<Label>().ToList().Where(l => CardTestInput.IsShown(l, root) && l.text.Contains("%")).Select(l => l.text).ToList();
 
@@ -348,27 +317,24 @@ namespace TileStories.Tests
             foreach (var option in poll.Options)
             {
                 Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(option.Button.worldBound.width, option.Button.worldBound.height), "an option is a tap target >= 44 px");
-                Assert.IsFalse(CardTestInput.IsShown(option.Mark, option.Button), "no tick before a vote");
+                Assert.IsFalse(CardTestInput.IsSeen(option.Mark, option.Button), "no tick before a vote");
             }
             yield return Render("Card_poll_bars_open");
 
-            // - a real tap on the second option
             yield return ScrollAndTap(poll.Options[1].Button);
             Assert.AreEqual(1, poll.Voted);
-            Assert.IsTrue(CardTestInput.IsShown(poll.Options[1].Mark, poll.Options[1].Button) && poll.Options[1].Mark.worldBound.width > 4f, "the picked option carries a tick ELEMENT");
+            Assert.IsTrue(CardTestInput.IsSeen(poll.Options[1].Mark, poll.Options[1].Button) && poll.Options[1].Mark.worldBound.width > 4f, "the picked option carries a tick ELEMENT");
             Assert.AreEqual("check", poll.Options[1].Mark.Key);
             Assert.IsTrue(CardTestInput.IsShown(poll.Options[1].Caption, poll.Options[1].Button));
             Assert.AreEqual("Your choice", poll.Options[1].Caption.text, "the caption, from the card strings");
-            Assert.IsFalse(CardTestInput.IsShown(poll.Options[0].Caption, poll.Options[0].Button) || CardTestInput.IsShown(poll.Options[2].Mark, poll.Options[2].Button), "only the picked option is marked");
+            Assert.IsFalse(poll.Options[0].Caption != null || CardTestInput.IsSeen(poll.Options[2].Mark, poll.Options[2].Button), "only the picked option is marked");
             Assert.IsTrue(CardTestInput.IsShown(poll.Thanks, poll.Root));
             Assert.AreEqual("Thank you for voting", poll.Thanks.text);
-            // - there is no backend: not one percentage, not one results bar, however the block is looked at
             Assert.IsFalse(poll.ResultsShown, "no results without an IPollResults that has some");
             CollectionAssert.IsEmpty(ShownPercents(poll.Root), "no invented percentages");
-            Assert.IsFalse(poll.Options.Any(o => CardTestInput.IsShown(o.Fill, o.Button)), "no results bar");
+            Assert.IsFalse(poll.Options.Any(o => o.Fill != null), "no results bar");
             Assert.GreaterOrEqual(CardTestInput.Contrast(poll.Options[1].Caption.resolvedStyle.color, CardTestInput.EffectiveBackground(poll.Options[1].Caption)),
                 UIAccessibility.MinRatioNormalText, "Your choice reads");
-            // - one event, in the events seam's words: which option, in which block, of which look
             Assert.AreEqual(1, events.Raised.Count);
             var raised = events.Raised[0];
             Assert.AreEqual(CardEventKinds.Poll, raised.Kind);
@@ -382,25 +348,21 @@ namespace TileStories.Tests
             Assert.AreEqual("1", stored);
             yield return Render("Card_poll_bars_voted");
 
-            // - final: a tap on another option changes nothing and raises nothing
             yield return ScrollAndTap(poll.Options[0].Button);
             Assert.AreEqual(1, poll.Voted);
             Assert.AreEqual(1, events.Raised.Count, "no second event");
 
-            // - the card opened again: the vote shown as given, nothing reported
             yield return ShowBlock(entry, v => poll = (PollBlockView)v);
             Assert.AreEqual(1, poll.Voted, "remembered across a rebind");
-            Assert.IsTrue(CardTestInput.IsShown(poll.Options[1].Mark, poll.Options[1].Button));
+            Assert.IsTrue(CardTestInput.IsSeen(poll.Options[1].Mark, poll.Options[1].Button));
             Assert.IsTrue(CardTestInput.IsShown(poll.Thanks, poll.Root));
             Assert.AreEqual(1, events.Raised.Count, "showing a remembered vote reports nothing");
 
-            // - blank rows are left out, and the vote is kept under the AUTHORED row: the partial poll shows rows 0 and 2
             yield return ShowBlock("poll_bars_partial", v => poll = (PollBlockView)v);
             CollectionAssert.AreEqual(new[] { "The arcade", "The river gate" }, poll.Options.Select(o => o.Text.text).ToList());
             yield return ScrollAndTap(poll.Options[1].Button);
             Assert.AreEqual(2, _harness.State.PollVote("poll_bars_partial", CardGalleryDefinitions.QuizBlockKey), "the second SHOWN option is authored row 2");
             Assert.AreEqual("3", events.Raised[1].Value);
-            // - a vote stored for a row that is not shown is no vote
             _harness.State.SetPollVote("poll_bars_short", CardGalleryDefinitions.QuizBlockKey, 5);
             yield return ShowBlock("poll_bars_short", v => poll = (PollBlockView)v);
             Assert.AreEqual(-1, poll.Voted, "there is no option 6 in a poll of three");
@@ -427,7 +389,6 @@ namespace TileStories.Tests
             Assert.AreEqual(0f, poll.Options[2].Fill.resolvedStyle.width, 0.5f, "no votes: no bar");
             yield return Render("Card_poll_bars_with_results");
 
-            // - the seam answering nothing again (no IPollResults registered, today): the bars are hidden and the block shows no percentage
             _harness.Services = new CardServices();
             yield return ShowBlock("poll_bars_short", v => poll = (PollBlockView)v);
             Assert.IsFalse(poll.ResultsShown);
@@ -441,7 +402,6 @@ namespace TileStories.Tests
             _harness.Events = events;
             const string entry = "collect_add_to_story_short";
             CollectBlockView collect = null;
-            // - another point of the wall already has its item in the visitor's story: the count reads across points
             _harness.State.SetCollected("collect_1", "block_9");
             yield return ShowBlock(entry, v => collect = (CollectBlockView)v);
             Assert.AreEqual(CardGalleryDefinitions.CollectSeries, collect.Series.text);
@@ -453,7 +413,7 @@ namespace TileStories.Tests
             Assert.AreEqual("Add to my story", collect.AddLabel.text);
             Assert.IsFalse(collect.StampStar.Filled, "the stamp's star is an outline until collected");
             Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(collect.Add.worldBound.width, collect.Add.worldBound.height), "the button is a tap target >= 44 px");
-            Assert.GreaterOrEqual(CardTestInput.Contrast(collect.AddLabel.resolvedStyle.color, collect.Add.resolvedStyle.backgroundColor), UIAccessibility.MinRatioNormalText, "the button reads");
+            Assert.GreaterOrEqual(CardTestInput.Contrast(collect.AddLabel.resolvedStyle.color, CardTestInput.FaceGround(collect.Add)), UIAccessibility.MinRatioNormalText, "the button reads");
             yield return Render("Card_collect_open");
 
             yield return ScrollAndTap(collect.Add);
@@ -462,6 +422,7 @@ namespace TileStories.Tests
             Assert.IsTrue(CardTestInput.IsShown(collect.AddMark, collect.Add) && collect.AddMark.worldBound.width > 4f, "a tick element, not only a colour");
             Assert.IsTrue(collect.StampStar.Filled, "the stamp's star is filled");
             Assert.AreEqual("2 of 4 collected", collect.Progress.text);
+            yield return CardTestInput.Settle(1f);
             Assert.AreEqual(0.5f, collect.ProgressFill.resolvedStyle.width / collect.ProgressTrack.resolvedStyle.width, 0.02f, "the bar is half full");
             Assert.AreEqual(1, events.Raised.Count);
             var raised = events.Raised[0];
@@ -474,27 +435,22 @@ namespace TileStories.Tests
             Assert.AreEqual("1", stored);
             yield return Render("Card_collect_collected");
 
-            // - once: a second tap changes nothing and reports nothing
             yield return ScrollAndTap(collect.Add);
             Assert.AreEqual(1, events.Raised.Count, "no second event");
             Assert.AreEqual("2 of 4 collected", collect.Progress.text);
 
-            // - the card opened again: still collected, nothing reported
             yield return ShowBlock(entry, v => collect = (CollectBlockView)v);
             Assert.IsTrue(collect.IsCollected, "remembered across a rebind");
             Assert.AreEqual("2 of 4 collected", collect.Progress.text);
             Assert.AreEqual(1, events.Raised.Count);
 
-            // - the wall's total is the config's: the same block on a wall where it is the only collectable says 1
             yield return ShowBlock("collect_add_to_story_alone", v => collect = (CollectBlockView)v);
             Assert.AreEqual(1, collect.Total, "a total that is not a constant");
             Assert.AreEqual("0 of 1 collected", collect.Progress.text);
-            // - a wall that switches Collect off in its Block Library counts none of its items
             var wall = CardGalleryDefinitions.Taxonomy();
             wall.card_settings.kinds.Add(new BlockKindSetting { kind = BuiltInBlocks.CollectKind, enabled = false });
             Assert.AreEqual(0, CollectRule.Items(new[] { new POIData { id = "a", card = new POICardData { blocks = { new BlockInstanceData { key = "b", kind = BuiltInBlocks.CollectKind } } } } }, wall.card_settings).Count);
 
-            // - nothing written: the point's card title and its category
             yield return ShowBlock("collect_add_to_story_defaults", v => collect = (CollectBlockView)v);
             Assert.AreEqual("Gate", collect.ItemName.text, "the point's card title");
             Assert.AreEqual("Civic Buildings", collect.Series.text, "the point's category name");

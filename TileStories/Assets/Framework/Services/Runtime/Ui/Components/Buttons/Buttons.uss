@@ -235,3 +235,8 @@
 .ts-ibtn--hosted > .ts-ibtn__disc { width: 100%; height: 100%; background-color: var(--ts-clear); border-width: 0; }
 .ts-style-balloons .ts-ibtn--hosted > .ts-ibtn__disc > .ts-frame { --hand-ink-swap: "off"; }
 .ts-avbtn--no-badge > .ts-avbtn__badge { display: none; }
+/* Initials: a person's letters on the disc, ringed in the accent; no ring, badge or volume */
+.ts-avbtn--initials > .ts-avbtn__disc { align-items: center; justify-content: center; border-width: var(--ts-line-mark-width); border-color: var(--ts-accent); }
+.ts-avbtn--initials > .ts-avbtn__ring, .ts-avbtn--initials > .ts-avbtn__badge { display: none; }
+.ts-app .ts-avbtn.ts-avbtn--initials > .ts-volume { display: none; }
+.ts-avbtn__initials { color: var(--ts-accent-text); padding: 0; margin: 0; -unity-text-align: middle-center; }

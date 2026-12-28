@@ -1,5 +1,5 @@
 // The Grid: equal-width cells in rows that wrap (one to six columns).
-// Lined: a hairline over each cell. The client puts its parts in with Put; the grid only lays them out.
+// Lined: a hairline over each cell; Centred: each cell's parts centred; Spaced: one column, a gap between cells. Parts go in with Put.
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
@@ -8,7 +8,8 @@ namespace TileStories.Services
     public partial class TsGrid : VisualElement
     {
         public const string Block = "ts-grid";
-        public const string CellClass = Block + "__cell", LinedClass = Block + "--lined";
+        public const string CellClass = Block + "__cell", LinedClass = Block + "--lined", CentredClass = Block + "--centred",
+            SpacedClass = Block + "--spaced", FirstClass = CellClass + "--first";
         public static readonly string[] ColumnCounts = { "1", "2", "3", "4", "5", "6" };
 
         private int _columns;
@@ -31,9 +32,14 @@ namespace TileStories.Services
 
         [UxmlAttribute] public bool Lined { get => ClassListContains(LinedClass); set => EnableInClassList(LinedClass, value); }
 
+        [UxmlAttribute] public bool Centred { get => ClassListContains(CentredClass); set => EnableInClassList(CentredClass, value); }
+
+        [UxmlAttribute] public bool Spaced { get => ClassListContains(SpacedClass); set => EnableInClassList(SpacedClass, value); }
+
         public T Put<T>(T cell) where T : VisualElement
         {
             cell.AddToClassList(CellClass);
+            cell.EnableInClassList(FirstClass, childCount == 0);
             Add(cell);
             return cell;
         }

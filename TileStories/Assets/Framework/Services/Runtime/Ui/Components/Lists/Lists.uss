@@ -99,6 +99,11 @@
 .ts-grid--cols-4 > .ts-grid__cell { width: 25%; }
 .ts-grid--cols-5 > .ts-grid__cell { width: 20%; }
 .ts-grid--cols-6 > .ts-grid__cell { width: 16.666%; }
+.ts-grid--centred > .ts-grid__cell { align-items: center; padding-left: var(--ts-space-2); padding-right: var(--ts-space-2); }
+.ts-grid--centred > .ts-grid__cell > .ts-type { -unity-text-align: upper-center; }
+.ts-grid--cols-1 > .ts-grid__cell { padding-right: 0; }
+.ts-grid--spaced > .ts-grid__cell { padding-top: var(--ts-space-3); }
+.ts-grid--spaced > .ts-grid__cell--first { padding-top: 0; }
 .ts-grid--lined > .ts-grid__cell { padding-top: var(--ts-space-3); padding-bottom: var(--ts-space-3); border-top-width: var(--ts-line-width); border-top-color: var(--ts-line); }
 
 /* TsBeside: a mark beside its body; its rail joins it to the next. */
@@ -111,3 +116,9 @@
 .ts-beside__body { flex-grow: 1; flex-shrink: 1; }
 .ts-beside--centred > .ts-beside__body { justify-content: center; }
 .ts-beside__lead { justify-content: center; -unity-text-align: middle-left; }
+
+/* TsPager: pages side by side in a clipped row (as tall as the tallest); Previous / Next at its ends. */
+.ts-pager__clip { overflow: hidden; }
+.ts-pager__track { flex-direction: row; }
+.ts-pager__page { width: 100%; flex-shrink: 0; }
+.ts-pager__nav { flex-direction: row; justify-content: space-between; margin-top: var(--ts-space-2); }

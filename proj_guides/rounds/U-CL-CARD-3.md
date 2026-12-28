@@ -66,3 +66,7 @@ Baseline: kept TileStories/Assets/Framework/Card/Tests/PlayMode/PoiCardSceneTest
 Baseline: kept TileStories/Assets/Framework/TestKit/EditMode/Guards/ControlGuardTests.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
 Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Components/Timeline/TsTimeline.cs — U-KIT-SKEL (its scrollOffset writes are TsScroll.GlideTo's drive and the refill reset, the baseline row's why)
 Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Theme/KitTheme.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
+Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Components/Buttons/Buttons.uss — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
+Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Components/Buttons/TsAvatarButton.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
+Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Components/Talk/Talk.uss — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
+Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Components/Talk/TsBubble.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)

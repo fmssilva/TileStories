@@ -116,7 +116,8 @@ namespace TileStories.Tests
             var chain = new System.Collections.Generic.List<Color>();
             for (var e = element; e != null; e = e.parent)
             {
-                var c = e.resolvedStyle.backgroundColor;
+                var volume = e.hierarchy.Children().OfType<TsVolume>().FirstOrDefault();
+                var c = volume != null && volume.FaceColour.a > 0f && volume.resolvedStyle.display != DisplayStyle.None ? volume.Composite : e.resolvedStyle.backgroundColor;
                 chain.Add(c);
                 if (c.a >= 0.999f) break;
             }
@@ -175,6 +176,9 @@ namespace TileStories.Tests
             }
             return false;
         }
+
+        public static bool IsSeen(VisualElement element, VisualElement root) =>
+            IsShown(element, root) && element.resolvedStyle.visibility == Visibility.Visible;
 
         public static VisualElement ChapterStart(VisualElement slot)
         {

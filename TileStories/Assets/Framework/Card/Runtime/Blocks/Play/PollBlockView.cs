@@ -1,3 +1,6 @@
+// The poll block: one question, two to six TsListRow options, one vote.
+// The vote is kept (CardLocalState) and reported once (ICardEvents); after it, the visitor's choice (a tick, «Your choice»)
+// and a thank-you. No backend: other visitors' shares come only from an IPollResults, as the row's TsProgress and percent.
 using System.Collections.Generic;
 using UnityEngine.UIElements;
 using TileStories.Data;
@@ -5,38 +8,27 @@ using TileStories.Services;
 
 namespace TileStories.Card
 {
-    // The poll block (_3.1 Tier 3, step 8B): one question, two to six options as tappable rows, one vote.
-    // A vote is remembered through the card's CardLocalState (the block opens showing it) under the option's authored row and
-    // reported ONCE as a poll event through ICardEvents; there is no changing it.
-    // There is NO backend: after voting the block shows the visitor's own choice (a tick and the words Your choice) and a
-    // thank-you -- never a percentage it invented. Other visitors' votes would come from an IPollResults; while that returns nothing
-    // (NoPollResults, today) the results bars stay hidden. Only classes here; Play.uss draws it.
     public sealed class PollBlockView : IBlockView
     {
-        // One option: its tap target, the results bar behind its words (hidden without results), the words, the tick and
-        // "Your choice" of the option picked, and the share when results exist
         public sealed class OptionRow
         {
             public TsListRow Button;
-            public VisualElement Fill;
+            public VisualElement Fill => Button.Q(className: TsProgress.Block + "__fill");
             public Label Text;
             public TsIcon Mark;
-            public Label Caption;
-            public Label Percent;
-            // The authored row this option is (what the vote is stored under)
+            public Label Caption => Button.Q<Label>(className: TsListRow.Block + "__line");
+            public TsText Percent;
             public int Row;
         }
 
         public VisualElement Root { get; }
-        public Label Question { get; }
+        public TsText Question { get; }
         public VisualElement OptionsColumn { get; }
-        public Label Thanks { get; }
+        public TsText Thanks { get; }
         public IReadOnlyList<OptionRow> Options => _rows.Shown;
 
-        // The authored row the visitor voted for (-1 = no vote yet)
         public int Voted { get; private set; } = -1;
 
-        // Whether the results bars are drawn (only after a vote, and only when an IPollResults gave numbers)
         public bool ResultsShown { get; private set; }
 
         private readonly ElementPool<OptionRow> _rows;
@@ -56,12 +48,9 @@ namespace TileStories.Card
             Root = new VisualElement { name = "card-poll" };
             Root.AddToClassList("card-block");
             Root.AddToClassList("card-poll");
-            Question = new Label();
-            Question.AddToClassList("card-poll__question");
-            OptionsColumn = new VisualElement();
-            OptionsColumn.AddToClassList("card-poll__options");
-            Thanks = new Label();
-            Thanks.AddToClassList("card-poll__thanks");
+            Question = new TsText("", "heading");
+            OptionsColumn = new TsList();
+            Thanks = new TsText("", "caption") { Quiet = true };
             Root.Add(Question);
             Root.Add(OptionsColumn);
             Root.Add(Thanks);
@@ -82,20 +71,18 @@ namespace TileStories.Card
             _poiId = context.Poi?.id ?? "";
             _blockKey = instance.key ?? "";
             var read = new BlockFieldReader(instance, context.At);
-            Question.text = read.Text(BuiltInBlocks.PollQuestionField);
-            Thanks.text = _strings?.Get(CardStrings.Keys.PollThanks) ?? "";
+            Question.Words = read.Text(BuiltInBlocks.PollQuestionField);
+            Thanks.Words = _strings?.Get(CardStrings.Keys.PollThanks) ?? "";
             _options.AddRange(PollRule.Options(read));
             foreach (var option in _options)
             {
                 var row = _rows.Take();
                 row.Row = option.Row;
-                row.Text.text = option.Text;
+                row.Button.Words = option.Text;
                 row.Button.tooltip = option.Text;
-                row.Caption.text = _strings?.Get(CardStrings.Keys.PollYourChoice) ?? "";
                 OptionsColumn.Add(row.Button);
             }
             int stored = _state?.PollVote(_poiId, _blockKey) ?? -1;
-            // - a vote stored for an option that is no longer shown is no vote
             Voted = stored >= 0 && PollRule.IsShownRow(_options, stored) ? stored : -1;
             ShowVoted();
         }
@@ -113,8 +100,6 @@ namespace TileStories.Card
             _variantClass = null;
         }
 
-        // Vote for the option of authored row `row` (an option that is shown; a block already voted on keeps its vote): remember it,
-        // tell the events sink once, show it as given
         public void Vote(int row)
         {
             if (Voted >= 0 || !PollRule.IsShownRow(_options, row)) return;
@@ -124,62 +109,43 @@ namespace TileStories.Card
             ShowVoted();
         }
 
-        // The block as it stands: nothing picked, or the vote given (a tick, "Your choice", the thank-you) and -- only when results
-        // exist -- each option's share
         private void ShowVoted()
         {
             bool voted = Voted >= 0;
-            Root.EnableInClassList("card-poll--voted", voted);
             Thanks.style.display = voted ? DisplayStyle.Flex : DisplayStyle.None;
             int[] shares = null;
             if (voted && _results != null && _results.TryGet(_wallId, _poiId, _blockKey, out var counts))
                 shares = PollRule.Percentages(_options, counts);
             ResultsShown = shares != null;
             string percentFormat = _strings?.Get(CardStrings.Keys.PollPercent) ?? "";
+            string yours = _strings?.Get(CardStrings.Keys.PollYourChoice) ?? "";
             var shown = _rows.Shown;
             for (int i = 0; i < shown.Count; i++)
             {
                 var row = shown[i];
                 bool mine = voted && row.Row == Voted;
                 row.Button.Chosen = mine;
-                row.Button.EnableInClassList("card-poll__option--other", voted && !mine);
-                row.Mark.style.display = mine ? DisplayStyle.Flex : DisplayStyle.None;
-                row.Caption.style.display = mine ? DisplayStyle.Flex : DisplayStyle.None;
-                row.Fill.style.display = ResultsShown ? DisplayStyle.Flex : DisplayStyle.None;
+                row.Button.Line = mine ? yours : "";
+                row.Mark.style.visibility = mine ? Visibility.Visible : Visibility.Hidden;
                 row.Percent.style.display = ResultsShown ? DisplayStyle.Flex : DisplayStyle.None;
-                if (!ResultsShown) continue;
-                row.Fill.style.width = new Length(shares[i], LengthUnit.Percent);
-                row.Percent.text = string.Format(System.Globalization.CultureInfo.InvariantCulture, percentFormat, shares[i]);
+                row.Button.Progress = ResultsShown ? shares[i] / 100f : -1f;
+                if (ResultsShown) row.Percent.Words = string.Format(System.Globalization.CultureInfo.InvariantCulture, percentFormat, shares[i]);
             }
         }
 
-        // One option button: a tap votes for whichever authored row it carries at the time
         private OptionRow NewOptionRow()
         {
             var button = new TsListRow("");
             var row = new OptionRow
             {
                 Button = button,
-                Fill = new VisualElement { pickingMode = PickingMode.Ignore },
-                Text = button.Q<Label>(className: TsListRow.Block + "__words"),
-                Mark = CardIconKeys.Glyph("check"),
-                Caption = new Label { pickingMode = PickingMode.Ignore },
-                Percent = new Label { pickingMode = PickingMode.Ignore },
+                Text = button.WordsPart,
+                Mark = new TsIcon(TsIcons.Check) { Bold = true },
+                Percent = new TsText("", "label") { Weight = "bold" },
             };
-            row.Button.AddToClassList("card-poll__option");
-            row.Button.AddToClassList("card-tap");
-            row.Fill.AddToClassList("card-poll__fill");
-            row.Text.AddToClassList("card-poll__option-text");
-            row.Mark.AddToClassList("card-poll__mark");
-            row.Caption.AddToClassList("card-poll__caption");
-            row.Percent.AddToClassList("card-poll__percent");
-            // - the words and "Your choice" stack in the row's text column; the share and the tick are its trailing part
-            button.Q(className: TsListRow.Block + "__text").Add(row.Caption);
-            button.Insert(0, row.Fill);
-            var end = new VisualElement { pickingMode = PickingMode.Ignore };
-            end.AddToClassList("card-poll__end");
+            row.Mark.style.visibility = Visibility.Hidden;
+            var end = new TsBeside(row.Mark, centred: true);
             end.Add(row.Percent);
-            end.Add(row.Mark);
             button.Trailing = end;
             button.Tapped += () => Vote(row.Row);
             return row;

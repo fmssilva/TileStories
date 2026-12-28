@@ -1,5 +1,5 @@
 // The ComponentGallery's Marks pages: progress, dots, status dots and word pills;
-// the card's marks (U-CL-CARD-3): ring marks, fact rows, the reading light (held still) and the block parts.
+// the card's marks (U-CL-CARD-3): rings, fact rows, the reading light (held still), block, talk and stories parts.
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -46,6 +46,7 @@ namespace TileStories.DevTools
             page.Add(Section("Fact rows: the value at the end; a long value drops under its words (DC-306)", Facts()));
             page.Add(Section("Reading light: the block being read lights its rim, in its family's colour (C12)", Reading()));
             page.Add(Blocks());
+            page.Add(Talk());
             return page;
         }
 
@@ -79,6 +80,39 @@ namespace TileStories.DevTools
             return Section("Block parts (U-CL-CARD-3): grid, lined grid, steps on a rail, beside a ring, tilted panel, sample, marked event",
                 Cell("Grid, 2 columns", grid), Cell("Lined grid", lined), Cell("Count badges on a rail", steps), Cell("Beside, centred", ring),
                 Cell("Tilted panel", tilted), Cell("Sample", sample), events);
+        }
+
+        private static VisualElement Talk()
+        {
+            var person = new TsBeside(new TsAvatarButton(AvatarBadgeRule.S) { Initials = "A", focusable = false, name = "marks-initials" });
+            person.Add(new TsText("Afonso Henriques", "heading"));
+            person.Add(new TsText("First king of Portugal", "caption") { Quiet = true });
+            var sides = new TsGrid(2) { Centred = true, name = "marks-grid-centred" };
+            sides.Put(new VisualElement()).Add(new TsText("St George's Castle", "label") { Weight = "bold" });
+            sides.Put(new VisualElement()).Add(new TsText("Castle Keep", "label") { Weight = "bold" });
+            var thread = new VisualElement { name = "marks-thread" };
+            thread.AddToClassList(TsBubble.ThreadClass);
+            thread.Add(new TsBubble("Welcome to the castle.", "none", "The stonemason") { Plain = true });
+            thread.Add(new TsBubble("No, tell me", "none", "You") { Mine = true });
+            var verdict = new TsChoice("list") { name = "marks-choice-verdict" };
+            verdict.AddOption("1095");
+            verdict.AddOption("1147");
+            verdict.AddOption("1255");
+            verdict.Verdict(1, 0);
+            var pager = new TsPager { name = "marks-pager" };
+            pager.Previous.Words = "Previous";
+            pager.Next.Words = "Next";
+            pager.Put(new TsText("Chapter one: the siege.", "body"));
+            pager.Put(new TsText("Chapter two: a royal palace, a longer page that sets the pager's height for both.", "body"));
+            pager.Show(0);
+            var column = new TsGrid(1) { Spaced = true, name = "marks-grid-spaced" };
+            var stamp = column.Put(new TsRingMark(RingMarkRule.Solid));
+            stamp.Add(new TsIcon(TsIcons.Rating));
+            column.Put(new TsButton("Add to my story", "main", "m"));
+            column.Put(new TsProgress("bar", 0.5f));
+            return Section("Talk and stories parts (U-CL-CARD-3 B2): initials, centred grid, a plain thread, a choice's verdict, a pager, a spaced column with a held ring icon",
+                Cell("Initials", person), Cell("Grid, centred", sides), Cell("Thread: plain and mine", thread), Cell("Verdict: right and wrong", verdict),
+                Cell("Pager", pager), Cell("Grid, spaced (one column)", column));
         }
 
         private static VisualElement Pair(string words, string value, string role)

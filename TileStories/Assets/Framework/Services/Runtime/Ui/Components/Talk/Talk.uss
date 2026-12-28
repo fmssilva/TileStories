@@ -18,6 +18,8 @@
 .ts-choice__sub { color: var(--ts-ink-2); padding: 0; margin: var(--ts-space-1) 0 0 0; white-space: normal; }
 .ts-choice--grid .ts-choice__words, .ts-choice--grid .ts-choice__sub { -unity-text-align: upper-center; }
 .ts-choice__icon { flex-shrink: 0; min-width: 0; min-height: 0; }
+/* a picture option: the client's picture over its words, the theme's height */
+.ts-choice__picture { height: var(--ts-choice-picture); align-self: stretch; }
 .ts-choice__mark {
     align-items: center;
     justify-content: center;
@@ -32,6 +34,7 @@
 .ts-choice--grid .ts-choice__mark { position: absolute; top: var(--ts-space-2); right: var(--ts-space-2); }
 .ts-choice__mark > .ts-icon { width: var(--ts-space-3); height: var(--ts-space-3); }
 .ts-choice__opt--on > .ts-choice__mark { visibility: visible; }
+.ts-choice__opt--right > .ts-choice__mark, .ts-choice__opt--wrong > .ts-choice__mark { visibility: visible; }
 
 .ts-style-balloons .ts-choice__opt > .ts-ring { display: none; }
 .ts-style-balloons .ts-choice__opt.ts--key-focus > .ts-frame, .ts-style-balloons .ts-choice__opt.ts--focus > .ts-frame { --hand-ring: var(--ts-accent-ring); }
@@ -47,6 +50,10 @@
 .ts-bubble__sign > .ts-icon { width: var(--ts-space-4); height: var(--ts-space-4); margin-right: var(--ts-space-1); color: var(--ts-accent-text); }
 .ts-bubble__who { color: var(--ts-accent-text); padding: 0; margin: 0; }
 .ts-bubble--unsigned .ts-bubble__sign { display: none; }
+.ts-bubble--plain .ts-bubble__sign > .ts-icon { display: none; }
+/* a thread: bubbles down a column, a gap between */
+.ts-bubble-thread { flex-direction: column; }
+.ts-bubble-thread > .ts-bubble { margin-bottom: var(--ts-space-2); }
 .ts-bubble__text { color: var(--ts-ink); padding: 0; margin: 0; white-space: normal; }
 .ts-bubble__acts { flex-direction: row; flex-wrap: wrap; align-items: center; }
 .ts-bubble__acts > * { margin-top: var(--ts-space-2); margin-right: var(--ts-space-2); }

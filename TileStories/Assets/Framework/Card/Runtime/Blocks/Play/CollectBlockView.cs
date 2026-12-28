@@ -1,3 +1,6 @@
+// The collect block (add_to_story): a stamp, an Add button, the wall's count.
+// The stamp is a TsRingMark holding a star (filled once collected), series and name on a nested TsPanel; the count («3 of 12»,
+// CollectRule.Items) on a TsProgress bar. Collecting is remembered (CardLocalState) and reported once (ICardEvents).
 using UnityEngine;
 using UnityEngine.UIElements;
 using TileStories.Data;
@@ -5,33 +8,24 @@ using TileStories.Services;
 
 namespace TileStories.Card
 {
-    // The collect block (_3.1 Tier 3, step 8B; look add_to_story): this point's collectable item -- a stamp with the series it
-    // belongs to and its name -- and one button, Add to my story. Collecting is remembered through the card's CardLocalState (the
-    // block opens showing it as collected) and reported ONCE as a collect event through ICardEvents. Under it: how many of THIS
-    // WALL's collectable items the visitor has ("3 of 12"), counted from the wall's config (CollectRule.Items: every collect
-    // block on every point of the wall), never a number written into the code. The stamp is a ring holding a star: outlined
-    // while the item is not yet collected, filled once it is (the shape says it, not only the colour). Only classes here;
-    // Play.uss draws it.
     public sealed class CollectBlockView : IBlockView
     {
         public VisualElement Root { get; }
-        public VisualElement Tile { get; }
-        public VisualElement Stamp { get; }
-        // The star inside the stamp: outlined = not collected, filled = collected
+        public TsPanel Tile { get; }
+        public TsRingMark Stamp { get; }
         public TsIcon StampStar { get; }
-        public Label Series { get; }
-        public Label ItemName { get; }
-        public Button Add { get; }
-        public Label AddLabel { get; }
-        public TsIcon AddMark { get; }
-        public Label Progress { get; }
-        public VisualElement ProgressTrack { get; }
-        public VisualElement ProgressFill { get; }
+        public TsText Series { get; }
+        public TsText ItemName { get; }
+        public TsButton Add { get; }
+        public Label AddLabel => Add.Q<Label>(className: TsButton.Block + "__words");
+        public TsIcon AddMark => Add.Q<TsIcon>();
+        public TsText Progress { get; }
+        public TsProgress Bar { get; }
+        public VisualElement ProgressTrack => Bar.Q(className: TsProgress.Block + "__track");
+        public VisualElement ProgressFill => Bar.Q(className: TsProgress.Block + "__fill");
 
-        // Whether this point's item is in the visitor's story
         public bool IsCollected { get; private set; }
 
-        // The visitor's count and the wall's total, as last shown
         public int Have { get; private set; }
         public int Total { get; private set; }
 
@@ -44,7 +38,6 @@ namespace TileStories.Card
         private string _blockKey = "";
         private string _variant = "";
         private string _variantClass;
-        // Collected items when the card has no state store to keep them in (the view then holds them until it is unbound)
         private readonly System.Collections.Generic.HashSet<string> _memory = new();
 
         public CollectBlockView()
@@ -52,47 +45,26 @@ namespace TileStories.Card
             Root = new VisualElement { name = "card-collect" };
             Root.AddToClassList("card-block");
             Root.AddToClassList("card-collect");
-            Tile = new VisualElement();
-            Tile.AddToClassList("card-collect__tile");
-            Stamp = new VisualElement { pickingMode = PickingMode.Ignore };
-            Stamp.AddToClassList("card-collect__stamp");
-            StampStar = CardIconKeys.Glyph("star");
-            StampStar.AddToClassList("card-collect__star");
+            Tile = new TsPanel("nested");
+            Stamp = new TsRingMark(RingMarkRule.Solid) { pickingMode = PickingMode.Ignore };
+            StampStar = new TsIcon(TsIcons.Rating);
             Stamp.Add(StampStar);
-            var words = new VisualElement();
-            words.AddToClassList("card-collect__words");
-            Series = new Label();
-            Series.AddToClassList("card-collect__series");
-            ItemName = new Label();
-            ItemName.AddToClassList("card-collect__item");
-            words.Add(Series);
-            words.Add(ItemName);
-            Tile.Add(Stamp);
-            Tile.Add(words);
-
-            Add = new Button(Collect) { name = "card-collect-add" };
-            Add.AddToClassList("card-collect__add");
-            Add.AddToClassList("card-pill");
-            Add.AddToClassList("card-tap");
-            AddMark = CardIconKeys.Glyph("check");
-            AddMark.AddToClassList("card-collect__add-mark");
-            AddLabel = new Label { pickingMode = PickingMode.Ignore };
-            AddLabel.AddToClassList("card-collect__add-label");
-            Add.Add(AddMark);
-            Add.Add(AddLabel);
-
-            Progress = new Label();
-            Progress.AddToClassList("card-collect__progress");
-            ProgressTrack = new VisualElement { pickingMode = PickingMode.Ignore };
-            ProgressTrack.AddToClassList("card-collect__track");
-            ProgressFill = new VisualElement { pickingMode = PickingMode.Ignore };
-            ProgressFill.AddToClassList("card-collect__fill");
-            ProgressTrack.Add(ProgressFill);
-
-            Root.Add(Tile);
-            Root.Add(Add);
-            Root.Add(Progress);
-            Root.Add(ProgressTrack);
+            var beside = new TsBeside(Stamp, centred: true);
+            Series = new TsText("", "caption") { Quiet = true };
+            ItemName = new TsText("", "heading");
+            beside.Add(Series);
+            beside.Add(ItemName);
+            Tile.Add(beside);
+            Add = new TsButton("", "main", "m", Collect) { name = "card-collect-add" };
+            Progress = new TsText("", "caption") { Quiet = true };
+            Bar = new TsProgress("bar", 0f);
+            var column = new TsGrid(1) { Spaced = true };
+            column.Put(Tile);
+            column.Put(Add);
+            var count = column.Put(new VisualElement());
+            count.Add(Progress);
+            count.Add(Bar);
+            Root.Add(column);
         }
 
         public void Bind(BlockInstanceData instance, BlockBindContext context)
@@ -109,10 +81,9 @@ namespace TileStories.Card
             _blockKey = instance.key ?? "";
             var read = new BlockFieldReader(instance, context.At);
             string series = CollectRule.Series(read, context.Poi, context.Taxonomy, context.Language);
-            Series.text = series;
+            Series.Words = series;
             Series.style.display = series.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
-            ItemName.text = CollectRule.ItemName(read, context.Poi, context.At);
-            // - the wall's collectable items come from its config: every collect block of every point
+            ItemName.Words = CollectRule.ItemName(read, context.Poi, context.At);
             _items = CollectRule.Items(context.Taxonomy?.pois, context.Settings);
             Add.tooltip = ItemName.text;
             Refresh();
@@ -129,7 +100,6 @@ namespace TileStories.Card
             _variantClass = null;
         }
 
-        // Add this point's item to the visitor's story (once): remember it, tell the events sink once, show it collected
         public void Collect()
         {
             if (IsCollected) return;
@@ -142,18 +112,16 @@ namespace TileStories.Card
         private bool Has(string poiId, string blockKey) =>
             _state != null ? _state.Collected(poiId, blockKey) : _memory.Contains(poiId + "/" + blockKey);
 
-        // The block as it stands: the stamp and the button in their state, and the count read again
         private void Refresh()
         {
             IsCollected = Has(_poiId, _blockKey);
-            Root.EnableInClassList("card-collect--collected", IsCollected);
             StampStar.Filled = IsCollected;
-            AddLabel.text = _strings?.Get(IsCollected ? CardStrings.Keys.CollectCollected : CardStrings.Keys.CollectAdd) ?? "";
-            AddMark.style.display = IsCollected ? DisplayStyle.Flex : DisplayStyle.None;
+            Add.Words = _strings?.Get(IsCollected ? CardStrings.Keys.CollectCollected : CardStrings.Keys.CollectAdd) ?? "";
+            Add.Icon = IsCollected ? TsIcons.Check : "";
             (Have, Total) = CollectRule.Progress(_items, _poiId, _blockKey, Has);
             string format = _strings?.Get(CardStrings.Keys.CollectProgress) ?? "";
-            Progress.text = string.Format(System.Globalization.CultureInfo.InvariantCulture, format, Have, Total);
-            ProgressFill.style.width = new Length(Total > 0 ? 100f * Have / Total : 0f, LengthUnit.Percent);
+            Progress.Words = string.Format(System.Globalization.CultureInfo.InvariantCulture, format, Have, Total);
+            Bar.Value = Total > 0 ? (float)Have / Total : 0f;
         }
     }
 }

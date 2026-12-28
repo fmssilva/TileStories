@@ -1,4 +1,5 @@
 // The Choice: a list or grid of options, the picked one marked.
+// Verdict: an answer's right option marked with a tick, a wrong pick with a cross (shape and colour, never colour alone).
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -10,6 +11,7 @@ namespace TileStories.Services
     public partial class TsChoice : VisualElement
     {
         public const string Block = "ts-choice";
+        public const string PictureClass = Block + "__picture";
         public static readonly string[] Layouts = { "list", "grid" };
 
         public event Action<int> Picked;
@@ -63,7 +65,7 @@ namespace TileStories.Services
             var mark = new VisualElement { pickingMode = PickingMode.Ignore };
             mark.AddToClassList(Block + "__mark");
             mark.Add(new TsIcon(TsIcons.Check) { Bold = true });
-            ButtonStates.Hook(mark, () => ButtonStates.Wear(mark, mark, ButtonStateRule.PickPrefix + "badge", size: "round"));
+            ButtonStates.Hook(mark, () => WearMark(mark, index));
             opt.Add(mark);
             _options.Add(opt);
             Add(opt);
@@ -74,6 +76,37 @@ namespace TileStories.Services
             TsSurface.Wear(opt, ComponentPicks.Of(opt, _options.IndexOf(opt) == _selected ? ComponentPicks.ChoiceOn : ComponentPicks.Choice), "m");
 
         public int Selected => _selected;
+
+        public IReadOnlyList<Button> Options => _options;
+
+        private int _right = -1, _wrong = -1;
+
+        public void Verdict(int right, int wrong)
+        {
+            _right = right;
+            _wrong = wrong;
+            for (int i = 0; i < _options.Count; i++)
+            {
+                _options[i].EnableInClassList(Block + "__opt--right", i == right);
+                _options[i].EnableInClassList(Block + "__opt--wrong", i == wrong);
+                if (_options[i].Q(className: Block + "__mark") is { } mark) WearMark(mark, i);
+            }
+        }
+
+        private void WearMark(VisualElement mark, int index)
+        {
+            bool right = index == _right, wrong = index == _wrong;
+            if (mark.Q<TsIcon>() is { } icon) icon.Function = wrong ? TsIcons.Close : TsIcons.Check;
+            ButtonStates.Wear(mark, mark, ButtonStateRule.PickPrefix + "badge", right ? TsSurface.OkHue : wrong ? TsSurface.WarnHue : null, size: "round");
+        }
+
+        public void ClearOptions()
+        {
+            foreach (var o in _options) o.RemoveFromHierarchy();
+            _options.Clear();
+            _selected = -1;
+            _right = _wrong = -1;
+        }
 
         public void Select(int index, bool raise = false)
         {

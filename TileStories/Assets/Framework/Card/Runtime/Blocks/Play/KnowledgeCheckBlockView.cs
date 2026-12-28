@@ -1,3 +1,6 @@
+// The knowledge_check block (_3.1 Tier 3): questions one at a time, unscored.
+// The answer is kept (CardLocalState) and never retried. multiple_choice: a TsChoice list; image_choice: a TsChoice grid, a
+// picture in each; true_false_swipe: the statement on a TsPanel the visitor swipes (right True, left False) or answers by choice.
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -6,59 +9,44 @@ using TileStories.Services;
 
 namespace TileStories.Card
 {
-    // The knowledge_check block (_3.1 Tier 3): questions asked one at a time, answered with no score and no penalty.
-    //   multiple_choice  -- the options as buttons
-    //   image_choice     -- the options as pictures (a caption under each, when it has one)
-    //   true_false_swipe -- a statement card the visitor swipes right (True) or left (False), or answers with the two buttons
-    // A right answer shows "Correct!" and the explanation; a wrong one a gentle "Actually..." and the same explanation, the right
-    // choice marked. The answer is remembered through the card's CardLocalState under the question's authored row, so the block
-    // opens showing what was answered; there is no retry. Which question shows is VIEW state (it starts at the first unanswered
-    // one and is never stored). Which rows count for the look is KnowledgeCheckRule's; a card with several questions gets
-    // Previous / Next. Only classes here; Play.uss draws it.
     public sealed class KnowledgeCheckBlockView : IBlockView
     {
-        // One answerable choice: its tap target, its words and (image_choice) its picture
         public sealed class Choice
         {
             public Button Button;
             public Label Text;
             public CardImage Image;
-            // The tick (the right choice) or cross (the wrong one picked) drawn on the choice once answered: the colour is never the only signal
             public TsIcon Mark;
             public int Index;
         }
 
         public VisualElement Root { get; }
-        public Label Counter { get; }
-        // The question, on its card: the true / false look's card is what a swipe moves
+        public TsText Counter { get; }
         public VisualElement Stage { get; }
-        public Label Prompt { get; }
-        public Label SwipeHint { get; }
-        public VisualElement ChoicesRow { get; }
-        public VisualElement Result { get; }
-        public VisualElement VerdictRow { get; }
-        // Before the verdict's words: a tick for a right answer, a cross for a wrong one
+        public TsPanel Card { get; }
+        public TsText Prompt { get; }
+        public TsText SwipeHint { get; }
+        public TsChoice ChoicesRow { get; }
+        public TsPanel Result { get; }
+        public TsBeside VerdictRow { get; }
         public TsIcon VerdictMark { get; }
-        public Label Verdict { get; }
-        public Label Explanation { get; }
-        public VisualElement Nav { get; }
-        public Button Previous { get; }
-        public Button Next { get; }
-        public IReadOnlyList<Choice> Choices => _choices.Shown;
+        public TsText Verdict { get; }
+        public TsText Explanation { get; }
+        public TsPager Nav { get; }
+        public TsButton Previous => Nav.Previous;
+        public TsButton Next => Nav.Next;
+        public IReadOnlyList<Choice> Choices => _choices;
 
-        // The question shown (0-based among the shown questions) and how many there are
         public int Index { get; private set; }
         public int Count => _questions.Count;
-        // The choice made for the question shown (-1 = not answered yet)
         public int Chosen => Index >= 0 && Index < _chosen.Count ? _chosen[Index] : -1;
         public bool Answered => Chosen >= 0;
         public bool IsSwiping => _swipe.IsClaimed;
 
         private readonly List<KnowledgeCheckRule.Question> _questions = new();
         private readonly List<int> _chosen = new();
-        private readonly ElementPool<Choice> _choices;
-        private readonly Label _previousLabel;
-        private readonly Label _nextLabel;
+        private readonly List<Choice> _choices = new();
+        private readonly List<CardImage> _images = new();
         private CardStrings _strings;
         private CardLocalState _state;
         private IMediaSource _media;
@@ -67,7 +55,6 @@ namespace TileStories.Card
         private string _variant = "";
         private string _variantClass;
         private bool _swipes;
-        // The statement card's swipe: a finger on it is only judged, not captured, until SwipeGrabRule says the drag is clearly sideways
         private readonly SwipeGrab _swipe;
 
         public KnowledgeCheckBlockView()
@@ -75,46 +62,28 @@ namespace TileStories.Card
             Root = new VisualElement { name = "card-quiz" };
             Root.AddToClassList("card-block");
             Root.AddToClassList("card-quiz");
-            _choices = new ElementPool<Choice>(NewChoice, choice => choice.Button.RemoveFromHierarchy());
-            Counter = new Label();
-            Counter.AddToClassList("card-quiz__counter");
+            Counter = new TsText("", "caption") { Quiet = true };
             Stage = new VisualElement { name = "card-quiz-stage" };
-            Stage.AddToClassList("card-quiz__stage");
-            Prompt = new Label { pickingMode = PickingMode.Ignore };
-            Prompt.AddToClassList("card-quiz__prompt");
-            SwipeHint = new Label { pickingMode = PickingMode.Ignore };
-            SwipeHint.AddToClassList("card-quiz__swipe-hint");
-            Stage.Add(Prompt);
-            Stage.Add(SwipeHint);
-            ChoicesRow = new VisualElement();
-            ChoicesRow.AddToClassList("card-quiz__choices");
-            Result = new VisualElement();
-            Result.AddToClassList("card-quiz__result");
-            VerdictRow = new VisualElement();
-            VerdictRow.AddToClassList("card-quiz__verdict-row");
-            VerdictMark = CardIconKeys.Glyph("check");
-            VerdictMark.AddToClassList("card-quiz__mark");
-            Verdict = new Label();
-            Verdict.AddToClassList("card-quiz__verdict");
-            Explanation = new Label();
-            Explanation.AddToClassList("card-quiz__explanation");
-            VerdictRow.Add(VerdictMark);
+            Card = new TsPanel("solid") { pickingMode = PickingMode.Ignore };
+            Prompt = new TsText("", "heading") { pickingMode = PickingMode.Ignore };
+            SwipeHint = new TsText("", "caption") { Quiet = true, pickingMode = PickingMode.Ignore };
+            ChoicesRow = new TsChoice("list");
+            ChoicesRow.Picked += Answer;
+            VerdictMark = new TsIcon(TsIcons.Check) { Bold = true };
+            Verdict = new TsText("", "heading");
+            Explanation = new TsText("", "body");
+            VerdictRow = new TsBeside(VerdictMark, centred: true);
             VerdictRow.Add(Verdict);
+            Result = new TsPanel("nested");
             Result.Add(VerdictRow);
             Result.Add(Explanation);
-            Nav = new VisualElement();
-            Nav.AddToClassList("card-quiz__nav");
-            (Previous, _previousLabel) = NavButton("card-quiz__previous", () => Show(Index - 1));
-            (Next, _nextLabel) = NavButton("card-quiz__next", () => Show(Index + 1));
-            Nav.Add(Previous);
-            Nav.Add(Next);
+            Nav = new TsPager();
+            Nav.Turned += Show;
             Root.Add(Counter);
             Root.Add(Stage);
             Root.Add(ChoicesRow);
             Root.Add(Result);
             Root.Add(Nav);
-
-            // - only an unanswered true / false statement swipes; a cancelled drag (the ScrollView took the finger) puts it back
             _swipe = new SwipeGrab(Stage, travel => _swipes && !Answered && _questions.Count > 0 && SwipeGrabRule.ClaimsPointer(travel));
             _swipe.Moved += OnSwipeMoved;
             _swipe.Released += OnSwipeReleased;
@@ -138,23 +107,26 @@ namespace TileStories.Card
             for (int i = 0; i < _questions.Count; i++)
             {
                 int stored = _state?.Answer(_poiId, _blockKey, _questions[i].Row) ?? -1;
-                // - an answer stored for a question that since lost an option is no answer
                 _chosen.Add(stored >= 0 && stored < _questions[i].Options.Count ? stored : -1);
                 if (firstOpen < 0 && _chosen[i] < 0) firstOpen = i;
             }
-            SwipeHint.text = _strings?.Get(CardStrings.Keys.KnowledgeSwipeHint) ?? "";
-            _previousLabel.text = _strings?.Get(CardStrings.Keys.KnowledgePrevious) ?? "";
-            _nextLabel.text = _strings?.Get(CardStrings.Keys.KnowledgeNext) ?? "";
-            Nav.style.display = _questions.Count > 1 ? DisplayStyle.Flex : DisplayStyle.None;
+            SwipeHint.Words = _strings?.Get(CardStrings.Keys.KnowledgeSwipeHint) ?? "";
+            Previous.Words = _strings?.Get(CardStrings.Keys.KnowledgePrevious) ?? "";
+            Next.Words = _strings?.Get(CardStrings.Keys.KnowledgeNext) ?? "";
+            VisualElement holder = _swipes ? Card : Stage;
+            if (_swipes) Stage.Add(Card);
+            else Card.RemoveFromHierarchy();
+            holder.Add(Prompt);
+            holder.Add(SwipeHint);
+            ChoicesRow.Layout = _swipes || _variant == BuiltInBlocks.KnowledgeCheckImageChoice ? "grid" : "list";
             Show(firstOpen >= 0 ? firstOpen : 0);
         }
 
         public void Unbind()
         {
             EndSwipe();
-            // - leaving the card: the choices' pictures go too (a question switch keeps them for the next bind of the row)
-            foreach (var choice in _choices.Shown) choice.Image.Clear(null);
-            _choices.ReleaseAll();
+            foreach (var image in _images) image.Clear(null);
+            ClearChoices();
             _questions.Clear();
             _chosen.Clear();
             Index = 0;
@@ -164,33 +136,25 @@ namespace TileStories.Card
             _variantClass = null;
         }
 
-        // Show question `index` (clamped): its words, its choices, and -- when it was answered -- the verdict and the explanation
         public void Show(int index)
         {
             if (_questions.Count == 0) return;
             Index = Mathf.Clamp(index, 0, _questions.Count - 1);
             var question = _questions[Index];
-            Prompt.text = question.Text;
+            Prompt.Words = question.Text;
             string format = _strings?.Get(CardStrings.Keys.KnowledgeQuestionOf) ?? "";
-            Counter.text = string.Format(System.Globalization.CultureInfo.InvariantCulture, format, Index + 1, _questions.Count);
+            Counter.Words = string.Format(System.Globalization.CultureInfo.InvariantCulture, format, Index + 1, _questions.Count);
             Counter.style.display = _questions.Count > 1 ? DisplayStyle.Flex : DisplayStyle.None;
-            _choices.ReleaseAll();
-            for (int i = 0; i < question.Options.Count; i++)
-            {
-                var choice = _choices.Take();
-                BindChoice(choice, question.Options[i]);
-                ChoicesRow.Add(choice.Button);
-            }
-            // - hidden, not removed: each button keeps its side of the row
-            Previous.style.visibility = Index > 0 ? Visibility.Visible : Visibility.Hidden;
-            Next.style.visibility = Index < _questions.Count - 1 ? Visibility.Visible : Visibility.Hidden;
+            ClearChoices();
+            for (int i = 0; i < question.Options.Count; i++) AddChoice(i, question.Options[i]);
+            Nav.ShowNav(Index, _questions.Count);
             ShowVerdict(question, Chosen);
         }
 
-        // Answer the question shown with `choice` (an index into its choices); a question already answered keeps its answer
         public void Answer(int choice)
         {
-            if (_questions.Count == 0 || Answered) return;
+            if (_questions.Count == 0) return;
+            if (Answered) { ChoicesRow.Select(-1); return; }
             var question = _questions[Index];
             if (choice < 0 || choice >= question.Options.Count) return;
             _chosen[Index] = choice;
@@ -198,94 +162,55 @@ namespace TileStories.Card
             ShowVerdict(question, choice);
         }
 
-        // The look of a question that is (not yet) answered: marks on the choices and the card, the verdict and the explanation
         private void ShowVerdict(KnowledgeCheckRule.Question question, int chosen)
         {
             bool answered = chosen >= 0;
             bool right = answered && KnowledgeCheckRule.IsCorrect(question, chosen);
-            Root.EnableInClassList("card-quiz--answered", answered);
-            Stage.EnableInClassList("card-quiz__stage--correct", answered && right);
-            Stage.EnableInClassList("card-quiz__stage--wrong", answered && !right);
-            foreach (var choice in _choices.Shown)
-            {
-                bool isRight = answered && choice.Index == question.Correct;
-                bool isWrong = answered && choice.Index == chosen && !right;
-                choice.Button.EnableInClassList("card-quiz__choice--correct", isRight);
-                choice.Button.EnableInClassList("card-quiz__choice--wrong", isWrong);
-                SetMark(choice.Mark, isRight, isWrong);
-            }
-            SetMark(VerdictMark, answered && right, answered && !right);
+            ChoicesRow.Select(-1);
+            ChoicesRow.Verdict(answered ? question.Correct : -1, answered && !right ? chosen : -1);
+            VerdictMark.Function = right ? TsIcons.Check : TsIcons.Close;
             Result.style.display = answered ? DisplayStyle.Flex : DisplayStyle.None;
-            Result.EnableInClassList("card-quiz__result--correct", answered && right);
-            Result.EnableInClassList("card-quiz__result--wrong", answered && !right);
-            Verdict.text = _strings?.Get(right ? CardStrings.Keys.KnowledgeCorrect : CardStrings.Keys.KnowledgeWrong) ?? "";
-            Explanation.text = answered ? question.Explanation : "";
+            SwipeHint.style.display = _swipes && !answered ? DisplayStyle.Flex : DisplayStyle.None;
+            Verdict.Words = _strings?.Get(right ? CardStrings.Keys.KnowledgeCorrect : CardStrings.Keys.KnowledgeWrong) ?? "";
+            Explanation.Words = answered ? question.Explanation : "";
         }
 
-        // Show `mark` as a tick, as a cross, or not at all (its colour follows its class; the shape carries the meaning too)
-        private static void SetMark(TsIcon mark, bool tick, bool cross)
-        {
-            mark.style.display = tick || cross ? DisplayStyle.Flex : DisplayStyle.None;
-            mark.Key = tick ? "check" : "close";
-            mark.EnableInClassList("card-quiz__mark--tick", tick);
-            mark.EnableInClassList("card-quiz__mark--cross", cross);
-        }
-
-        // Fill a choice for this look: True / False words, a caption, or a picture with its caption
-        private void BindChoice(Choice choice, KnowledgeCheckRule.Option option)
+        private void AddChoice(int index, KnowledgeCheckRule.Option option)
         {
             bool pictures = _variant == BuiltInBlocks.KnowledgeCheckImageChoice;
             string words = option.Text;
-            if (_swipes) words = _strings?.Get(choice.Index == KnowledgeCheckRule.ChoiceTrue ? CardStrings.Keys.KnowledgeTrue : CardStrings.Keys.KnowledgeFalse) ?? "";
-            choice.Text.text = words;
+            if (_swipes) words = _strings?.Get(index == KnowledgeCheckRule.ChoiceTrue ? CardStrings.Keys.KnowledgeTrue : CardStrings.Keys.KnowledgeFalse) ?? "";
+            var button = ChoicesRow.AddOption(words);
+            button.tooltip = words;
+            var choice = new Choice
+            {
+                Index = index,
+                Button = button,
+                Text = button.Q<Label>(className: TsChoice.Block + "__words"),
+                Mark = button.Q(className: TsChoice.Block + "__mark")?.Q<TsIcon>(),
+            };
             choice.Text.style.display = words.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
-            choice.Image.Root.style.display = pictures ? DisplayStyle.Flex : DisplayStyle.None;
-            if (pictures) choice.Image.Show(_media, option.Image, _strings);
-            // - the screen reader / desktop tooltip name: what the button says, or the caption of a picture
-            choice.Button.tooltip = words;
-        }
-
-        // The choice of place `index`: a tap answers with that place (the option the question shows there)
-        private Choice NewChoice(int index)
-        {
-            var choice = new Choice { Index = index, Button = new Button(), Text = new Label { pickingMode = PickingMode.Ignore }, Image = new CardImage("card-quiz__picture") };
-            choice.Button.AddToClassList("card-quiz__choice");
-            choice.Button.AddToClassList("card-tap");
-            choice.Text.AddToClassList("card-quiz__choice-text");
+            while (_images.Count <= index) _images.Add(new CardImage(TsChoice.PictureClass));
+            choice.Image = _images[index];
             choice.Image.Root.pickingMode = PickingMode.Ignore;
-            choice.Mark = CardIconKeys.Glyph("check");
-            choice.Mark.AddToClassList("card-quiz__mark");
-            choice.Mark.AddToClassList("card-quiz__choice-mark");
-            choice.Button.Add(choice.Image.Root);
-            choice.Button.Add(choice.Text);
-            choice.Button.Add(choice.Mark);
-            choice.Button.clicked += () => Answer(choice.Index);
-            return choice;
+            choice.Image.Root.style.display = pictures ? DisplayStyle.Flex : DisplayStyle.None;
+            if (pictures)
+            {
+                button.Insert(0, choice.Image.Root);
+                choice.Image.Show(_media, option.Image, _strings);
+            }
+            _choices.Add(choice);
         }
 
-        private static (Button, Label) NavButton(string className, System.Action onClick)
+        private void ClearChoices()
         {
-            var button = new Button(onClick);
-            button.AddToClassList("card-quiz__button");
-            // - the actions' pill shape (CardParts.uss), so every pill of the card is one shape
-            button.AddToClassList("card-pill");
-            button.AddToClassList(className);
-            button.AddToClassList("card-tap");
-            var label = new Label { pickingMode = PickingMode.Ignore };
-            label.AddToClassList("card-quiz__button-label");
-            button.Add(label);
-            return (button, label);
+            foreach (var choice in _choices) choice.Image.Root.RemoveFromHierarchy();
+            ChoicesRow.ClearOptions();
+            _choices.Clear();
         }
 
-        // ---- the true / false swipe: the statement card follows a finger that is clearly moving sideways ----
-        // A finger that goes down on the card is NOT captured (SwipeGrab): until its drag is clearly sideways the events stay with the
-        // stack's ScrollView, so a finger that lands on this big card and moves up or down scrolls the stack. Once it is sideways the
-        // card takes the pointer and follows it.
-
-        // - the card follows the finger sideways (panel coordinates: the card itself moves, so its local position would not change)
         private void OnSwipeMoved(Vector2 travel) => Stage.style.translate = new Translate(travel.x, 0f);
 
-        // The finger was lifted: far enough to one side answers (right = True, left = False), else the card goes back
         private void OnSwipeReleased(Vector2 travel)
         {
             EndSwipe();
@@ -293,7 +218,6 @@ namespace TileStories.Card
             if (choice >= 0) Answer(choice);
         }
 
-        // The card comes back to its place
         private void EndSwipe() => Stage.style.translate = StyleKeyword.Null;
     }
 }

@@ -117,7 +117,7 @@ namespace TileStories.Tests
             yield return Tap(view.PlayButton);
             _harness.AdvanceAudio(1f);
             Assert.AreEqual("0:04 / 0:12", Words(view), "resumed from where it paused");
-            Assert.GreaterOrEqual(CardTestInput.Contrast(view.PlayGlyph.resolvedStyle.color, view.PlayButton.resolvedStyle.backgroundColor), UIAccessibility.MinRatioLargeTextOrUIComponent,
+            Assert.GreaterOrEqual(CardTestInput.Contrast(view.PlayGlyph.resolvedStyle.color, CardTestInput.FaceGround(view.PlayButton.Q(className: TsIconButton.Block + "__disc"))), UIAccessibility.MinRatioLargeTextOrUIComponent,
                 "the glyph reads on the button");
             yield return CardGalleryChecks.Render("Card_audio_player_playing");
         }

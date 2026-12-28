@@ -1,4 +1,5 @@
 // The Avatar button: the guide's face, ring, badge and gold light.
+// Initials: a person's letters on the disc instead of a face (no ring, badge or light).
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -79,6 +80,30 @@ namespace TileStories.Services
         public TsIcon Star => _star;
         public TsHalo Halo => _halo;
 
+        public const string InitialsClass = Block + "--initials";
+        private TsText _initials;
+        public TsText InitialsText => _initials;
+
+        [UxmlAttribute]
+        public string Initials
+        {
+            get => _initials?.Words ?? "";
+            set
+            {
+                bool on = !string.IsNullOrEmpty(value);
+                EnableInClassList(InitialsClass, on);
+                if (on && _initials == null)
+                {
+                    _initials = new TsText("", "heading") { UnityBox = true, name = "initials", pickingMode = PickingMode.Ignore };
+                    _initials.AddToClassList(Block + "__initials");
+                    _disc.Add(_initials);
+                }
+                if (_initials != null) _initials.Words = value ?? "";
+                if (on) State = AvatarState.Normal;
+                else Show();
+            }
+        }
+
         [UxmlAttribute]
         public string Size
         {
@@ -131,12 +156,13 @@ namespace TileStories.Services
             _halo.style.display = lit ? DisplayStyle.Flex : DisplayStyle.None;
             EnableInClassList(Block + "--selected", _selected);
             EnableInClassList(Block + "--out", _out);
-            Face.style.display = AvatarBadgeRule.ShowsFace(_out) ? DisplayStyle.Flex : DisplayStyle.None;
+            bool initials = ClassListContains(InitialsClass);
+            Face.style.display = AvatarBadgeRule.ShowsFace(_out) && !initials ? DisplayStyle.Flex : DisplayStyle.None;
             _star.style.display = _out ? DisplayStyle.Flex : DisplayStyle.None;
             StarInk();
             EnableInClassList(Block + "--accent-badge", AvatarBadgeRule.BadgeOnAccent(_state));
             _icon.Key = AvatarBadgeRule.Icon(_state);
-            tooltip = AppWords.Get(AvatarBadgeRule.Word(_state));
+            tooltip = initials ? "" : AppWords.Get(AvatarBadgeRule.Word(_state));
             Face.style.opacity = _state == AvatarState.Pause ? PausedFace : 1f;
             bool spins = _state == AvatarState.Think && !Still;
             if (spins) _spin.Resume(); else _spin.Pause();

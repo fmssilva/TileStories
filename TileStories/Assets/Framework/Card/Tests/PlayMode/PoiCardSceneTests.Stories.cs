@@ -21,12 +21,12 @@ namespace TileStories.Tests
             var story = Sheet.Stack.BoundViews.OfType<StoryChaptersBlockView>().Single();
             Assert.AreEqual("Cap\u00edtulo 1 de 3", story.Counter.text, "the framework's Portuguese counter");
             Assert.AreEqual("O cerco", story.Title.text);
-            Assert.AreEqual("Seguinte", story.Next.Q<Label>().text);
+            Assert.AreEqual("Seguinte", story.Next.Words);
             yield return CardTestInput.TapInReach(Sheet, story.Next);
             yield return null;
             Assert.AreEqual("Cap\u00edtulo 2 de 3", story.Counter.text, "a real tap on Seguinte");
             Assert.AreEqual("O pal\u00e1cio", story.Title.text);
-            Assert.AreEqual("Anterior", story.Previous.Q<Label>().text);
+            Assert.AreEqual("Anterior", story.Previous.Words);
             yield return Capture("Card_Lamp_Story_pt");
 
             var person = Sheet.Stack.BoundViews.OfType<PersonBlockView>().Last();

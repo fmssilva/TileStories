@@ -84,39 +84,6 @@ Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: color: var(--ts-on-accent)
 Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: color: var(--ts-on-scrim) (client look)
 Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: color: var(--ts-on-scrim-2) (client look)
 Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: color: var(--ts-text-halo) (client look)
-Assets/Framework/Card/Runtime/Blocks/Play/Play.uss: background-color: var(--ts-accent) (client look)
-Assets/Framework/Card/Runtime/Blocks/Play/Play.uss: background-color: var(--ts-line) (client look)
-Assets/Framework/Card/Runtime/Blocks/Play/Play.uss: background-color: var(--ts-result-fill) (client look)
-Assets/Framework/Card/Runtime/Blocks/Play/Play.uss: background-color: var(--ts-surface) (client look)
-Assets/Framework/Card/Runtime/Blocks/Play/Play.uss: background-color: var(--ts-surface-2) (client look)
-Assets/Framework/Card/Runtime/Blocks/Play/Play.uss: border-color: var(--ts-accent) (client look)
-Assets/Framework/Card/Runtime/Blocks/Play/Play.uss: border-color: var(--ts-correct) (client look)
-Assets/Framework/Card/Runtime/Blocks/Play/Play.uss: border-color: var(--ts-ink-3) (client look)
-Assets/Framework/Card/Runtime/Blocks/Play/Play.uss: border-color: var(--ts-line) (client look)
-Assets/Framework/Card/Runtime/Blocks/Play/Play.uss: border-color: var(--ts-wrong) (client look)
-Assets/Framework/Card/Runtime/Blocks/Play/Play.uss: border-left-color: var(--ts-correct) (client look)
-Assets/Framework/Card/Runtime/Blocks/Play/Play.uss: border-left-color: var(--ts-line) (client look)
-Assets/Framework/Card/Runtime/Blocks/Play/Play.uss: border-left-color: var(--ts-wrong) (client look)
-Assets/Framework/Card/Runtime/Blocks/Play/Play.uss: color: var(--ts-accent) (client look)
-Assets/Framework/Card/Runtime/Blocks/Play/Play.uss: color: var(--ts-accent-text) (client look)
-Assets/Framework/Card/Runtime/Blocks/Play/Play.uss: color: var(--ts-correct) (client look)
-Assets/Framework/Card/Runtime/Blocks/Play/Play.uss: color: var(--ts-ink) (client look)
-Assets/Framework/Card/Runtime/Blocks/Play/Play.uss: color: var(--ts-ink-2) (client look)
-Assets/Framework/Card/Runtime/Blocks/Play/Play.uss: color: var(--ts-ink-3) (client look)
-Assets/Framework/Card/Runtime/Blocks/Play/Play.uss: color: var(--ts-on-accent) (client look)
-Assets/Framework/Card/Runtime/Blocks/Play/Play.uss: color: var(--ts-wrong) (client look)
-Assets/Framework/Card/Runtime/Blocks/Stories/Stories.uss: background-color: var(--ts-accent) (client look)
-Assets/Framework/Card/Runtime/Blocks/Stories/Stories.uss: background-color: var(--ts-accent-2) (client look)
-Assets/Framework/Card/Runtime/Blocks/Stories/Stories.uss: background-color: var(--ts-line) (client look)
-Assets/Framework/Card/Runtime/Blocks/Stories/Stories.uss: background-color: var(--ts-surface) (client look)
-Assets/Framework/Card/Runtime/Blocks/Stories/Stories.uss: background-color: var(--ts-surface-2) (client look)
-Assets/Framework/Card/Runtime/Blocks/Stories/Stories.uss: border-color: var(--ts-accent) (client look)
-Assets/Framework/Card/Runtime/Blocks/Stories/Stories.uss: border-color: var(--ts-line) (client look)
-Assets/Framework/Card/Runtime/Blocks/Stories/Stories.uss: border-top-color: var(--ts-accent) (client look)
-Assets/Framework/Card/Runtime/Blocks/Stories/Stories.uss: color: var(--ts-accent-text) (client look)
-Assets/Framework/Card/Runtime/Blocks/Stories/Stories.uss: color: var(--ts-ink) (client look)
-Assets/Framework/Card/Runtime/Blocks/Stories/Stories.uss: color: var(--ts-ink-2) (client look)
-Assets/Framework/Card/Runtime/Blocks/Stories/Stories.uss: color: var(--ts-on-accent) (client look)
 Assets/Framework/Card/Runtime/Blocks/Visit/Visit.uss: background-color: var(--ts-accent) (client look)
 Assets/Framework/Card/Runtime/Blocks/Visit/Visit.uss: background-color: var(--ts-ink-2) (client look)
 Assets/Framework/Card/Runtime/Blocks/Visit/Visit.uss: background-color: var(--ts-line) (client look)
@@ -274,14 +241,6 @@ Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: .card-takeover (domain USS
 Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: .card-video (domain USS block)
 Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: .card-zoom (domain USS block)
 Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: .card-zoompan (domain USS block)
-Assets/Framework/Card/Runtime/Blocks/Play/Play.uss: .card-collect (domain USS block)
-Assets/Framework/Card/Runtime/Blocks/Play/Play.uss: .card-poll (domain USS block)
-Assets/Framework/Card/Runtime/Blocks/Play/Play.uss: .card-quiz (domain USS block)
-Assets/Framework/Card/Runtime/Blocks/Stories/Stories.uss: .card-compare (domain USS block)
-Assets/Framework/Card/Runtime/Blocks/Stories/Stories.uss: .card-dialogue (domain USS block)
-Assets/Framework/Card/Runtime/Blocks/Stories/Stories.uss: .card-person (domain USS block)
-Assets/Framework/Card/Runtime/Blocks/Stories/Stories.uss: .card-story (domain USS block)
-Assets/Framework/Card/Runtime/Blocks/Stories/Stories.uss: .card-timeline (domain USS block)
 Assets/Framework/Card/Runtime/Blocks/Visit/Visit.uss: .card-image (domain USS block)
 Assets/Framework/Card/Runtime/Blocks/Visit/Visit.uss: .card-locator (domain USS block)
 Assets/Framework/Card/Runtime/Blocks/Visit/Visit.uss: .card-practical (domain USS block)
@@ -390,7 +349,6 @@ Assets/Framework/Wall/Runtime/Session/Screen/ArStatus.uss: .ar-pop (domain USS b
 
 ## 11 raw controls · raw Unity controls and own taps outside the kit (U-KIT-GUARD2 snapshot, U-KIT-AUDIT2 findings); a reason a line
 Assets/Framework/Card/Runtime/Blocks/Ar/PlaceInArBlockView.cs: new Button( x1 (raw control) | why: finding 6: plain button → TsButton: U-CL-CARD-3
-Assets/Framework/Card/Runtime/Blocks/Guides/AudioGuideBlockView.cs: new Button { x1 (raw control) | why: finding 6: plain transport button → TsTransport: U-CL-CARD-3
 Assets/Framework/Card/Runtime/Blocks/Media/GalleryBlockView.cs: new Clickable( x2 (raw control) | why: finding 7: own picture taps → TsTap.Hook: U-CL-CARD-3
 Assets/Framework/Card/Runtime/Blocks/Media/GalleryBlockView.cs: new ScrollView( x1 (raw control) | why: finding 5: plain ScrollView → TsScroll: U-CL-CARD-3
 Assets/Framework/Card/Runtime/Blocks/Media/GalleryMediaLook.cs: RegisterCallback<ClickEvent> x1 (raw control) | why: finding 7: own picture tap → TsTap.Hook: U-CL-CARD-3
@@ -399,10 +357,6 @@ Assets/Framework/Card/Runtime/Blocks/Media/VideoBlockView.cs: new Button { x1 (r
 Assets/Framework/Card/Runtime/Blocks/Media/VideoPanel.cs: new Button { x3 (raw control) | why: finding 6: plain transport buttons → TsTransport: U-CL-CARD-3
 Assets/Framework/Card/Runtime/Blocks/Media/VideoPanel.cs: new Button( x1 (raw control) | why: finding 6: plain transport button → TsTransport: U-CL-CARD-3
 Assets/Framework/Card/Runtime/Blocks/Navigation/NavContentsBlockView.cs: new Button( x1 (raw control) | why: finding 6: plain button → TsButton: U-CL-CARD-3
-Assets/Framework/Card/Runtime/Blocks/Play/CollectBlockView.cs: new Button( x1 (raw control) | why: finding 6: plain button → TsButton: U-CL-CARD-3
-Assets/Framework/Card/Runtime/Blocks/Play/KnowledgeCheckBlockView.cs: new Button( x2 (raw control) | why: finding 6: plain answer buttons → TsChoice: U-CL-CARD-3
-Assets/Framework/Card/Runtime/Blocks/Stories/DialogueBlockView.cs: new Button( x2 (raw control) | why: finding 6: plain choice buttons → TsChoice: U-CL-CARD-3
-Assets/Framework/Card/Runtime/Blocks/Stories/StoryChaptersBlockView.cs: new Button( x1 (raw control) | why: finding 6: plain button → TsButton: U-CL-CARD-3
 Assets/Framework/Card/Runtime/Blocks/Visit/RelatedBlockView.cs: new Button( x1 (raw control) | why: not in U-KIT-AUDIT2 (line 60): plain button → TsButton: U-CL-CARD-3
 Assets/Framework/Card/Runtime/Blocks/Visit/RelatedBlockView.cs: new Clickable( x1 (raw control) | why: finding 7: own picture tap → TsTap.Hook: U-CL-CARD-3
 Assets/Framework/Card/Runtime/Blocks/Visit/RelatedBlockView.cs: new ScrollView( x1 (raw control) | why: finding 5: plain ScrollView → TsScroll: U-CL-CARD-3

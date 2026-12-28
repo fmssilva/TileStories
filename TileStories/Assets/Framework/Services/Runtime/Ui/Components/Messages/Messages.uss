@@ -63,6 +63,7 @@
 .ts-ring-mark { flex-shrink: 0; align-items: center; justify-content: center; color: var(--ts-ink-2); }
 .ts-ring-mark--m { width: var(--ts-el-ring-mark-m); height: var(--ts-el-ring-mark-m); }
 .ts-ring-mark--s { width: var(--ts-el-ring-mark-s); height: var(--ts-el-ring-mark-s); }
+.ts-ring-mark--m > .ts-icon { width: var(--ts-icon-size); height: var(--ts-icon-size); }
 .ts-ring-mark--tone-0 { color: var(--ts-status-0); }
 .ts-ring-mark--tone-1 { color: var(--ts-status-1); }
 .ts-ring-mark--tone-2 { color: var(--ts-status-2); }

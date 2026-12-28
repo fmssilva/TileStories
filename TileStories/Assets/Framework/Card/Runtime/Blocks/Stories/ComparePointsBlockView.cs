@@ -1,3 +1,6 @@
+// The compare_points block: this point beside another, by their condition.
+// Bound only when both have a status. rings: a centred two-column TsGrid, this point first: its TsRingMark
+// (StatusBlockView.Paint), card title, condition.
 using System.Collections.Generic;
 using UnityEngine.UIElements;
 using TileStories.Data;
@@ -5,9 +8,6 @@ using TileStories.Services;
 
 namespace TileStories.Card
 {
-    // The compare_points block: this point beside another, by their condition.
-    // rings: two columns, this point first, each its marker's TsRingMark (StatusBlockView.Paint), card title and condition.
-    // BlockStackBuilder binds it only when both points have a status.
     public sealed class ComparePointsBlockView : IBlockView
     {
         public sealed class Side
@@ -32,20 +32,15 @@ namespace TileStories.Card
             Root = new VisualElement { name = "card-compare" };
             Root.AddToClassList("card-block");
             Root.AddToClassList("card-compare");
-            var row = new VisualElement();
-            row.AddToClassList("card-compare__row");
+            var row = new TsGrid(2) { Centred = true };
             for (int i = 0; i < 2; i++)
             {
-                var side = new Side { Box = new VisualElement(), Ring = new TsRingMark(RingMarkRule.Solid), UnknownMark = new TsText("", "heading"), Title = new Label(), Level = new Label() };
-                side.Box.AddToClassList("card-compare__side");
-                side.Ring.AddToClassList("card-compare__ring");
+                var side = new Side { Box = row.Put(new VisualElement()), Ring = new TsRingMark(RingMarkRule.Solid), UnknownMark = new TsText("", "heading"),
+                    Title = new TsText("", "label") { Weight = "bold" }, Level = new TsText("", "caption") { Quiet = true } };
                 side.Ring.Add(side.UnknownMark);
-                side.Title.AddToClassList("card-compare__title");
-                side.Level.AddToClassList("card-compare__level");
                 side.Box.Add(side.Ring);
                 side.Box.Add(side.Title);
                 side.Box.Add(side.Level);
-                row.Add(side.Box);
                 _sides.Add(side);
             }
             Root.Add(row);

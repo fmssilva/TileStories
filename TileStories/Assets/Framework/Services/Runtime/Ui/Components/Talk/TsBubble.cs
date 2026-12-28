@@ -1,5 +1,5 @@
 // The Bubble: the guide's signed tip, a tail down, its actions.
-// smooth in the accent, the Azu's a smooth tone beside it (no outline on either).
+// smooth in the accent, the Azu's a smooth tone beside it (no outline on either). Plain: a person's name, no spark.
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -10,6 +10,7 @@ namespace TileStories.Services
     public partial class TsBubble : VisualElement
     {
         public const string Block = "ts-bubble";
+        public const string ThreadClass = Block + "-thread";
         public static readonly string[] Tails = { "none", "down" };
 
         private readonly TsRoughFrame _frame = new() { name = "rough" };
@@ -75,9 +76,11 @@ namespace TileStories.Services
 
         [UxmlAttribute] public string Words { get => _words.text; set => _words.text = value ?? ""; }
         public TextElement WordsText => _words;
+        public TsText WhoText => _who;
         [UxmlAttribute] public string Who { get => _who.text; set => _who.text = value ?? ""; }
         [UxmlAttribute] public string Tail { get => _tailSide; set { _tailSide = Array.IndexOf(Tails, value) >= 0 ? value : "none"; TsParts.Option(this, Block, "tail", Tails, _tailSide); PlaceRoughTail(); } }
 
+        [UxmlAttribute] public bool Plain { get => ClassListContains(Block + "--plain"); set => EnableInClassList(Block + "--plain", value); }
         [UxmlAttribute] public bool Unsigned { get => ClassListContains(Block + "--unsigned"); set => EnableInClassList(Block + "--unsigned", value); }
         [UxmlAttribute] public bool Mine { get => ClassListContains(Block + "--mine"); set { EnableInClassList(Block + "--mine", value); Face(); } }
         [UxmlAttribute] public bool Note { get => ClassListContains(Block + "--note"); set { EnableInClassList(Block + "--note", value); ShowWords(); Face(); } }

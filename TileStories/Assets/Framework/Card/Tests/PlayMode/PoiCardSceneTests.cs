@@ -429,7 +429,7 @@ namespace TileStories.Tests
 
             var people = Sheet.Stack.BoundViews.OfType<PersonBlockView>().ToList();
             CollectionAssert.AreEqual(new[] { "Afonso Henriques", "King Manuel I" }, people.Select(p => p.Name.text));
-            Assert.AreEqual("A", people[0].Monogram.text);
+            Assert.AreEqual("A", people[0].Monogram.Initials);
 
             Sheet.Stack.Scroll.ScrollTo(timelines[0].Root);
             yield return CardTestInput.UntilSettled(Sheet, 0.2f);

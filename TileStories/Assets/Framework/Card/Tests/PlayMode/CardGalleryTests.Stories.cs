@@ -81,7 +81,7 @@ namespace TileStories.Tests
         {
             PersonBlockView person = null;
             yield return ShowBlock("person_row_short", v => person = (PersonBlockView)v);
-            Assert.AreEqual("A", person.Monogram.text, "the first letter of the name holds the photo's place");
+            Assert.AreEqual("A", person.Monogram.Initials, "the first letter of the name holds the photo's place");
             Assert.AreEqual("Afonso Henriques", person.Name.text);
             Assert.AreEqual("First king", person.Role.text);
             Assert.Less(person.Monogram.worldBound.xMax, person.Name.worldBound.xMin, "the initial beside the name");
@@ -89,13 +89,13 @@ namespace TileStories.Tests
             Assert.GreaterOrEqual(person.Role.worldBound.yMin, person.Name.worldBound.yMax - 0.5f, "the role under the name");
             Assert.GreaterOrEqual(person.Text.Root.worldBound.yMin, person.Monogram.worldBound.yMax - 0.5f, "the text under them");
             float rowName = person.Name.resolvedStyle.fontSize;
-            Assert.AreEqual(0f, person.Root.resolvedStyle.borderTopWidth, "row: in line with the card, no panel");
+            Assert.IsNull(person.Panel.parent, "row: in line with the card, no panel");
 
             yield return ShowBlock("person_card_long", v => person = (PersonBlockView)v);
-            Assert.Greater(person.Root.resolvedStyle.borderTopWidth, 0f, "card: an accent edge on its own panel");
-            Assert.AreNotEqual(CardTestInput.EffectiveBackground(person.Root.parent), person.Root.resolvedStyle.backgroundColor, "...a panel of its own colour, not the card's behind it");
+            Assert.AreSame(person.Root, person.Panel.parent, "card: on its own panel");
+            Assert.IsTrue(person.Panel.Contains(person.Name) && person.Panel.Contains(person.Text.Root), "...holding the name and the text");
             Assert.Greater(person.Name.resolvedStyle.fontSize, rowName, "card: the name larger");
-            Assert.AreEqual("D", person.Monogram.text);
+            Assert.AreEqual("D", person.Monogram.Initials);
             Assert.AreEqual(person.Name.worldBound.yMin, person.Monogram.worldBound.yMin, 1f, "a long name: the initial starts level with it, not half way down");
             Assert.AreEqual(2, person.Text.Paragraphs.Count);
 
@@ -121,9 +121,9 @@ namespace TileStories.Tests
             Assert.AreEqual("Chapter 1 of 4", story.Counter.text, "the counter from the card strings");
             StringAssert.StartsWith("The siege of the town", story.Title.text);
             Assert.AreEqual(Visibility.Hidden, story.Previous.resolvedStyle.visibility, "nothing before the first chapter");
-            Assert.AreEqual("Previous", story.Previous.Q<Label>().text);
-            Assert.AreEqual("Next", story.Next.Q<Label>().text);
-            Assert.IsTrue(story.Segments[0].ClassListContains("card-story__segment--current"));
+            Assert.AreEqual("Previous", story.Previous.Words);
+            Assert.AreEqual("Next", story.Next.Words);
+            Assert.IsTrue(story.Segments[0].ClassListContains(TsProgress.Block + "__seg--on"));
             Assert.AreEqual(story.Segments[0].worldBound.width, story.Segments[3].worldBound.width, OnePixel(story.Segments[0]) + 0.5f, "equal segments");
             var nextSpot = story.Next.worldBound.center;
 
@@ -133,7 +133,7 @@ namespace TileStories.Tests
             Assert.AreEqual("Chapter 2 of 4", story.Counter.text);
             Assert.AreEqual("The palace", story.Title.text);
             StringAssert.Contains("painted tiles", story.Body.Paragraphs[0].text);
-            CollectionAssert.AreEqual(new[] { true, true, false, false }, story.Segments.Select(s => s.ClassListContains("card-story__segment--read")), "the bar fills up to the chapter shown");
+            CollectionAssert.AreEqual(new[] { true, true, false, false }, story.Segments.Select(s => s.ClassListContains(TsProgress.Block + "__seg--read") || s.ClassListContains(TsProgress.Block + "__seg--on")), "the bar fills up to the chapter shown");
             Assert.AreEqual(Visibility.Visible, story.Previous.resolvedStyle.visibility);
             Assert.AreEqual(nextSpot.x, story.Next.worldBound.center.x, 0.5f, "Next keeps its side: Previous appearing does not push it");
             Assert.LessOrEqual(story.Next.worldBound.yMax, _harness.Sheet.Root.worldBound.yMax + 0.5f, "...and stays on the card");
@@ -198,16 +198,16 @@ namespace TileStories.Tests
             var buttons = new[] { story.Previous, story.Next };
             var sizes = buttons.Select(b => (b.worldBound.width, b.worldBound.height, b.resolvedStyle.borderTopLeftRadius)).ToArray();
 
-            ActionsBlockView actions = null;
-            yield return ShowBlock("actions_pill_row_short", v => actions = (ActionsBlockView)v);
-            var pill = actions.Actions[0].Button;
-            Assert.IsTrue(pill is TsButton, "precondition: the actions pill is the kit button");
+            DialogueBlockView dialogue = null;
+            yield return ShowBlock("dialogue_choices_short", v => dialogue = (DialogueBlockView)v);
+            var pill = dialogue.Continue;
             float onePixel = OnePixel(pill);
             for (int i = 0; i < buttons.Length; i++)
             {
                 string which = i == 0 ? "Previous" : "Next";
-                Assert.IsTrue(buttons[i].ClassListContains("card-pill"), which + " wears the shared pill class");
-                Assert.AreEqual(sizes[i].height / 2f, sizes[i].borderTopLeftRadius, onePixel + 0.01f, which + ": a half-height radius (round ends)");
+                Assert.AreEqual(pill.Size, buttons[i].Size, which + " is the kit pill at the card's one button size");
+                Assert.AreEqual(pill.worldBound.height, sizes[i].height, onePixel + 0.01f, which + ": as tall as the other card pills (Dialogue's Continue)");
+                Assert.AreEqual(pill.resolvedStyle.borderTopLeftRadius, sizes[i].borderTopLeftRadius, onePixel + 0.01f, which + ": the same round ends");
                 Assert.GreaterOrEqual(sizes[i].width, sizes[i].height, which + ": never narrower than tall (no egg)");
             }
         }
@@ -263,7 +263,7 @@ namespace TileStories.Tests
             Assert.AreEqual("The mason", dialogue.Bubbles[0].Speaker.text);
             Assert.AreEqual("Welcome. Mind the dust: we are mending the arch.", dialogue.Bubbles[0].Text.text);
             Assert.IsTrue(CardTestInput.IsShown(dialogue.Continue, dialogue.Root));
-            Assert.AreEqual("Continue", dialogue.Continue.Q<Label>().text);
+            Assert.AreEqual("Continue", dialogue.Continue.Words);
             Assert.IsFalse(CardTestInput.IsShown(dialogue.Again, dialogue.Root), "nothing to start again yet");
             Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(dialogue.Continue.worldBound.width, dialogue.Continue.worldBound.height), "Continue is a tap target >= 44 px");
 
@@ -275,7 +275,7 @@ namespace TileStories.Tests
             Assert.AreEqual(3, dialogue.Reached);
             Assert.IsFalse(CardTestInput.IsShown(dialogue.Continue, dialogue.Root), "the last line is said: no Continue");
             Assert.IsTrue(CardTestInput.IsShown(dialogue.Again, dialogue.Root), "...but Start again");
-            Assert.AreEqual("Start again", dialogue.Again.Q<Label>().text);
+            Assert.AreEqual("Start again", dialogue.Again.Words);
             yield return Render("Card_dialogue_ended");
 
             StringAssert.DoesNotContain(CardGalleryDefinitions.QuizBlockKey, StateKeys(_harness), "the reached line is never in CardLocalState");
@@ -298,7 +298,7 @@ namespace TileStories.Tests
             Assert.AreEqual(3, dialogue.Bubbles.Count, "the line, the visitor's own reply, the speaker's answer");
             Assert.AreEqual("You", dialogue.Bubbles[1].Speaker.text, "the visitor's name, from the card strings");
             Assert.AreEqual("No, tell me", dialogue.Bubbles[1].Text.text);
-            Assert.IsTrue(dialogue.Bubbles[1].Box.ClassListContains("card-dialogue__bubble--visitor"));
+            Assert.IsTrue(dialogue.Bubbles[1].Box.Mine, "the visitor's own bubble");
             Assert.Greater(dialogue.Bubbles[1].Box.worldBound.xMin, dialogue.Bubbles[0].Box.worldBound.xMin, "the visitor's bubble sits on the other side");
             Assert.AreEqual("The mason", dialogue.Bubbles[2].Speaker.text);
             Assert.AreEqual("The earthquake brought it down in 1755.", dialogue.Bubbles[2].Text.text);

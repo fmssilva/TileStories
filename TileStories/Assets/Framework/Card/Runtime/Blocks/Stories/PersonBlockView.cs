@@ -1,20 +1,23 @@
+// The person block: name, role and text beside the person's initial.
+// The initial is a TsAvatarButton (Initials). row: in line with the card; card: the same on a nested TsPanel, the name
+// larger (title role).
 using System.Globalization;
 using UnityEngine.UIElements;
 using TileStories.Data;
+using TileStories.Services;
 
 namespace TileStories.Card
 {
-    // The person block (_3.1 Tier 1 group B): someone in the point's story -- a name, an optional role and text (a
-    // CardTextView), beside a round monogram (the first letter of the name) that holds the place of the photo Tier 2 brings.
-    // row: in line with the card; card: on its own panel, the name larger. Only classes here; Stories.uss draws both.
     public sealed class PersonBlockView : IBlockView
     {
         public VisualElement Root { get; }
-        public Label Monogram { get; }
-        public Label Name { get; }
-        public Label Role { get; }
+        public TsAvatarButton Monogram { get; }
+        public TsText Name { get; }
+        public TsText Role { get; }
         public CardTextView Text { get; }
+        public TsPanel Panel { get; }
 
+        private readonly TsBeside _top;
         private string _variantClass;
 
         public PersonBlockView()
@@ -22,23 +25,14 @@ namespace TileStories.Card
             Root = new VisualElement { name = "card-person" };
             Root.AddToClassList("card-block");
             Root.AddToClassList("card-person");
-            var top = new VisualElement();
-            top.AddToClassList("card-person__top");
-            Monogram = new Label();
-            Monogram.AddToClassList("card-person__monogram");
-            var words = new VisualElement();
-            words.AddToClassList("card-person__words");
-            Name = new Label();
-            Name.AddToClassList("card-person__name");
-            Role = new Label();
-            Role.AddToClassList("card-person__role");
-            words.Add(Name);
-            words.Add(Role);
-            top.Add(Monogram);
-            top.Add(words);
+            Monogram = new TsAvatarButton(AvatarBadgeRule.S) { focusable = false, pickingMode = PickingMode.Ignore };
+            Name = new TsText("", "heading");
+            Role = new TsText("", "caption") { Quiet = true };
+            _top = new TsBeside(Monogram);
+            _top.Body.Add(Name);
+            _top.Body.Add(Role);
             Text = new CardTextView("card-person__paragraph");
-            Root.Add(top);
-            Root.Add(Text.Root);
+            Panel = new TsPanel("nested");
         }
 
         public void Bind(BlockInstanceData instance, BlockBindContext context)
@@ -46,12 +40,18 @@ namespace TileStories.Card
             Unbind();
             _variantClass = "card-person--" + context.Variant;
             Root.AddToClassList(_variantClass);
+            bool card = context.Variant == BuiltInBlocks.PersonCard;
+            VisualElement box = card ? Panel : Root;
+            if (card) Root.Add(Panel);
+            box.Add(_top);
+            box.Add(Text.Root);
             var read = new BlockFieldReader(instance, context.At);
             string name = read.Text(BuiltInBlocks.PersonNameField);
-            Name.text = name;
-            Monogram.text = InitialOf(name);
+            Name.Words = name;
+            Name.Role = card ? "title" : "heading";
+            Monogram.Initials = InitialOf(name);
             string role = read.Text(BuiltInBlocks.PersonRoleField);
-            Role.text = role;
+            Role.Words = role;
             Role.style.display = role.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
             var paragraphs = GlossaryMarkup.Paragraphs(read.Text(BuiltInBlocks.PersonTextField));
             Text.Bind(paragraphs, context.Glossary);
@@ -61,12 +61,11 @@ namespace TileStories.Card
         public void Unbind()
         {
             Text.Clear();
+            Panel.RemoveFromHierarchy();
             if (_variantClass != null) Root.RemoveFromClassList(_variantClass);
             _variantClass = null;
         }
 
-        // The first letter of the name, upper case ("King Manuel I" -> "K"); a name that starts with a digit or a mark
-        // skips to its first letter, and a name with none gives its first character
         public static string InitialOf(string name)
         {
             if (string.IsNullOrWhiteSpace(name)) return "";
