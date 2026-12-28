@@ -1,5 +1,5 @@
 # Copies of an owned function at the round that added owner_lint (tools/owners.json); shrink only, a line goes with its copy.
-# <file>: <function> = <hits> | <round that removes it> (M1-M4: detail-card/merge_audit.md S4, provisional on BOARD.md)
+# <file>: <function> = <hits> | <round that removes it> (M1-M4: detail-card/arquivo/merge_audit.md S4, provisional on BOARD.md)
 Assets/Framework/Card/Runtime/Audio/Screen/CardAudioCoordinator.cs: Mini / audio held = 1 | M2
 Assets/Framework/Card/Runtime/Blocks/Guides/AudioGuideBlockView.cs: video / audio player and controls = 3 | M2
 Assets/Framework/Card/Runtime/Blocks/Media/BeforeAfterBlockView.cs: then/now slider = 1 | M1
