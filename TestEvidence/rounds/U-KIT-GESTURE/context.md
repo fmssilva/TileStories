@@ -1,17 +1,17 @@
 # Context: U-KIT-GESTURE (generated: `python tools/ctx.py --round U-KIT-GESTURE`; never edit by hand)
-<!-- ctx-fingerprint {"card:code:TileStories/Assets/Framework/Services/Runtime/Gestures": "519be433b488", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Components/Surfaces": "69be11bfa2c2", "card:ed:1.2.3": "2205afd3d8ef", "card:kit parts": "dd8c8b61e2c0", "pack": "8434f46714dd", "proj_guides/domains/app-tab/_app-tab.md#2": "f71d430f4ff1", "proj_guides/domains/app-tab/kit_use_audit.md#all": "f7311dfc53c7"} -->
+<!-- ctx-fingerprint {"card:code:TileStories/Assets/Framework/Services/Editor/Design": "4f3f6f52a85f", "card:code:TileStories/Assets/Framework/Services/Runtime/Gestures": "519be433b488", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Components/Surfaces": "69be11bfa2c2", "card:ed:1.2.3": "2205afd3d8ef", "card:kit parts": "dd8c8b61e2c0", "pack": "15325c9d80f3", "proj_guides/domains/app-tab/_app-tab.md#2": "f71d430f4ff1", "proj_guides/domains/app-tab/kit_use_audit.md#all": "f7311dfc53c7"} -->
 
 - The floor, not the ceiling: plan from these cards, and descend with `ctx.py --level L2 <id>` (or L1 of any domain) wherever the plan needs more. The plan lists the nodes it read and any owner missing here (= a question).
 - Sources: proj_guides/domains/app-tab/_app-tab.md S2.
 - Owners named: 6; names that resolve to nothing: 0.
-- Bytes per card: L0 4599, rules 1771, code:Framework/Services/Runtime/Gestures 536, code:Framework/Services/Runtime/Ui/Components/Surfaces 426, kit parts 657, ed:1.2.3 2663, kit:L2 858, kit parts in Paths 2554
+- Bytes per card: L0 4599, rules 1771, code:Framework/Services/Runtime/Gestures 536, code:Framework/Services/Editor/Design 1253, code:Framework/Services/Runtime/Ui/Components/Surfaces 426, kit parts 657, ed:1.2.3 2663, kit:L2 858, kit parts in Paths 2808
 
 # L0 project (always; 5 dimensions, one line a node; descend: `ctx.py --level L1 <Domain>`, `--level L2 <id>`)
 
 ## code `TileStories/Assets/Framework/<Domain>` (.cs files; ids `code:<path>`)
 - Album (0; no asm) the album, keepsakes and What next (M11): today only its interface words
 - AppShell (143; AppShell L15) the composition root: what names every owner
-- Card (430; Card L8) the card: sheet, blocks, elements, navigation, media viewers, audio, video, preview, AR placement
+- Card (431; Card L8) the card: sheet, blocks, elements, navigation, media viewers, audio, video, preview, AR placement
 - DevTools (27; DevTools) assembly TileStories.DevTools (Editor and development builds only, namespace TileStories.DevTools): the...
 - Feedback (24; Feedback L14) consent, opinion and corrections, the study's surveys (M13): the questionnaire engine, its rules and words
 - Find (40; Find L7) the one finder: the search index, query state, filter, results and the minimap
@@ -79,6 +79,23 @@ pure gesture rules: tap versus drag or long press, pinch and double tap. Not vie
 - SwipeGrabRule.cs -- Which axis a finger's move belongs to; when a part keeps it.
 - TapRule.cs -- A tap versus a drag or a long press, pure (MD-415).
 
+# L2 code: Framework/Services/Editor/Design/ (13 .cs; TileStories.Editor)
+the POI Editor's App > 1.2 Design system and 1.3.1 Actions drawers
+
+- BarRows.cs -- App > 1.2.5 Level 4: Components > Bars and rows (KIT-U4A).
+- CelebrationRows.cs -- App > 1.2.7 Effects and motion > Celebration (U-KIT-HELPERS-3).
+- ColourRows.cs -- App > 1.2.1 Base > Global colours (U-CL KIT-U5, AT-269): the one...
+- DesignRows.cs -- App > 1.2 read-only rows: fonts, icons by function, comet, steps.
+- EffectRoleRows.cs -- App > 1.2.7 Effects and motion > Effect defaults (U-FX3, AT-07).
+- ElementRows.cs -- App > 1.2.4 Level 3: the Icons part, then the Buttons.
+- GlassRows.cs -- The old panels' glass rows of App > 1.2.2 Level 1 ....
+- HelperRows.cs -- App > 1.2.5 Level 4: Components > Helpers (U-KIT-HELPERS-1, -2).
+- ItemPageRows.cs -- App > 1.2.6 Level 5: Pages and templates > Item page (U-KIT-ITEM).
+- LineRows.cs -- App > 1.2.3 Lines and light, and its Separators group.
+- MessageRows.cs -- App > 1.2.5 Messages and Guide rows: surface picks and demo pages.
+- POIEditorToolWindow.DesignSystem.cs -- The design system's hand parts: 1.2.1 Base's token table, 1.3.1 Actions (with...
+- SurfaceRows.cs -- App > 1.2.2 Surfaces: level-1 sliders, top bar max and hold point.
+
 # L2 code: Framework/Services/Runtime/Ui/Components/Surfaces/ (36 .cs; TileStories.Services.Ui)
 the Panel, Sheet, Top bar, Dialog and RoughFrame, their family USS; SheetStopRule (stops, snap, SnapFree), DockHeightRule, DockHeadRule
 
@@ -140,13 +157,17 @@ unity: LineRule (outline, ring, brush, light, halo) on TsSurface + TsVolume, TsG
 - TsText -- A line of words in one type role, on its size token.
 - TsTiles -- The tiles loader: five azulejo tiles moving in turn (Premium breathes, Playful...
 
-# L2 design: kit parts the Paths files use (91, most used first; reuse them, never copy)
+# L2 design: kit parts the Paths files use (95, most used first; reuse them, never copy)
 
-- TsIcons, TsIconButton, TsDivider, TsTopBar, TsSurface, TsNavBar, TsSheet, TsIcon, EdgeIndicatorView, TsLight, TsButton, TsText, TsVolume, TsItemPage, TsField, TsTimeline, SubRowView, TsPanel, TsScreen, TsChevron, TsNotice, TsChip, TsPanelBar, TsShowFrame (+67 more); the full rows of the first 8 below, the rest `--level L2 kit:<Part>`
+- TsIcons, TsText, TsIconButton, TsDivider, TsNavBar, TsTopBar, TsButton, TsSurface, TsIcon, TsSheet, EdgeIndicatorView, TsChevron, TsPanel, TsLight, TsListRow, TsPanelBar, TsChip, TsField, TsItemPage, TsTimeline, TsVolume, TsScreen, SubRowView, TsNotice (+71 more); the full rows of the first 8 below, the rest `--level L2 kit:<Part>`
 - TsIcons: file ``Ui/Components/Icons/TsIcons.cs`` . block -
 - The kit's icons by function: drawing, family, state pair, frames, mood.
 - options: -
 - demo pages: Icons, ItemPage, Level4, Pages, Sheet
+- TsText: file ``Ui/Components/Type/TsText.cs`` . block .ts-type
+- A line of words in one type role, on its size token.
+- options: Caps; Gold; Quiet; Lead; Words; Role; Weight; UnityBox; Italic; Ellipsis; Align; On; LeadRule; WallDot; Roles: display-xl, display, title, heading, body, open, label, lead, chip, caption, small, tab, eyebrow, stat, ...
+- demo pages: Celebrations, Effects, Helpers, Icons, ItemPage
 - TsIconButton: file ``Ui/Components/Buttons/TsIconButton.cs`` . block .ts-ibtn
 - The Icon button: the kit's disc in a 48 pt target.
 - options: Icon; Kind; Size; Context; OverMedia; Label; Named; Kinds: glass, solid, main, plain; Sizes: s, m, l; Contexts: chrome, field, head; Faces: balloon
@@ -155,25 +176,21 @@ unity: LineRule (outline, ring, brush, light, halo) on TsSurface + TsVolume, TsG
 - The Divider: the kit's one separator, five levels from plain to artistic.
 - options: Form; Down; Fine; FormNames: Base line, Light line, Line with symbol, Tile line, Important line
 - demo pages: Levels, Separators, V12Page
-- TsTopBar: file ``Ui/Components/Page/TsTopBar.cs`` . block .ts-topbar
-- The Top bar (AT-65/136/204/214): every page head's one skeleton.
-- options: -
-- demo pages: Level4, Pages, Templates, V12Page
-- TsSurface: file ``Ui/Components/Surfaces/TsSurface.cs`` . block .ts-surface
-- TsSurface: the App tab's surfaces.
-- options: Kinds: glass, solid, ink, well, stage, card, nested, bar, sheet, stack; Sizes: s, m, l; LevelSizes: s, m, l, round; Hues: about, stories, media, play, visit, guides, community, animate; Inks: about, stories, media, ...
-- demo pages: Levels, Pages, Separators, V11Page, V12Page
 - TsNavBar: file ``Ui/Components/Nav/TsNavBar.cs`` . block .ts-navbar
 - The Navigation bar: one painted bar of items, one chosen.
 - options: -
 - demo pages: Level4, Pages, Templates, V11Page, V12Page
-- TsSheet: file ``Ui/Components/Surfaces/TsSheet.cs`` . block .ts-sheet
-- The kit sheet: a dock form and a Peek/Half/Full stops form.
-- options: Title; Line; Stacked; GrabberOff; Fit; Side; HeadOff; Stops: peek, half, full
-- demo pages: Pages, Sheet, Templates
-- TsIcon: file ``Ui/Components/Icons/TsIcon.cs`` . block -
-- One UI line icon, drawn with Painter2D at the look's icon stroke.
-- options: Function; Bold; Filled
-- demo pages: Icons, Level4, MediaControls, Pages, Sheet
+- TsTopBar: file ``Ui/Components/Page/TsTopBar.cs`` . block .ts-topbar
+- The Top bar (AT-65/136/204/214): every page head's one skeleton.
+- options: -
+- demo pages: Level4, Pages, Templates, V12Page
+- TsButton: file ``Ui/Components/Buttons/TsButton.cs`` . block .ts-btn
+- The Button: main, tonal, glass, outline, text, soft, positive or CTA.
+- options: Words; Kind; Size; Icon; Full; Kinds: main, tonal, glass, outline, outline-bold, text, positive, cta; Sizes: s, m
+- demo pages: Icons, Levels, Pages, Templates, V11Page
+- TsSurface: file ``Ui/Components/Surfaces/TsSurface.cs`` . block .ts-surface
+- TsSurface: the App tab's surfaces.
+- options: Kinds: glass, solid, ink, well, stage, card, nested, bar, sheet, stack; Sizes: s, m, l; LevelSizes: s, m, l, round; Hues: about, stories, media, play, visit, guides, community, animate; Inks: about, stories, media, ...
+- demo pages: Levels, Pages, Separators, V11Page, V12Page
 
-- Total 15145 bytes (budget 23771: one section 22000, each more 2500, + the rules block)
+- Total 16778 bytes (budget 23771: one section 22000, each more 2500, + the rules block)
