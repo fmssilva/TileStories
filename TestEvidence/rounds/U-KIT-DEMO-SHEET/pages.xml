@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Passed" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-29 12:05:00Z" end-time="2026-12-29 12:14:06Z" duration="546.2304833">
+  <test-suite type="TestSuite" id="3559" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2150" result="Passed" start-time="2026-12-29 12:05:00Z" end-time="2026-12-29 12:14:06Z" duration="546.230483" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1052" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="2116" result="Passed" start-time="2026-12-29 12:05:00Z" end-time="2026-12-29 12:14:06Z" duration="546.211023" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="33488" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="3554" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2116" result="Passed" start-time="2026-12-29 12:05:00Z" end-time="2026-12-29 12:14:06Z" duration="546.160091" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="3555" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="2116" result="Passed" start-time="2026-12-29 12:05:00Z" end-time="2026-12-29 12:14:06Z" duration="546.146776" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="2805" name="KitDemoSheetPrintsTests" fullname="TileStories.Tests.KitDemoSheetPrintsTests" classname="TileStories.Tests.KitDemoSheetPrintsTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-29 12:05:00Z" end-time="2026-12-29 12:14:06Z" duration="546.142985" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Services" />
+            </properties>
+            <test-case id="2807" name="Prints_DemoPages_AtTheirDefaults" fullname="TileStories.Tests.KitDemoSheetPrintsTests.Prints_DemoPages_AtTheirDefaults" methodname="Prints_DemoPages_AtTheirDefaults" classname="TileStories.Tests.KitDemoSheetPrintsTests" runstate="Explicit" seed="714936869" result="Passed" start-time="2026-12-29 12:05:00Z" end-time="2026-12-29 12:12:33Z" duration="453.560082" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+                <property name="Timeout" value="1800000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[TsIcons: 'onWall_4' is no icon function, alias, symbol or drawing; it draws nothing.
+TsIcons: 'onWall_5' is no icon function, alias, symbol or drawing; it draws nothing.
+TsIcons: 'onWall_6' is no icon function, alias, symbol or drawing; it draws nothing.
+TsIcons: 'onWall_7' is no icon function, alias, symbol or drawing; it draws nothing.
+TsIcons: 'compose_6' is no icon function, alias, symbol or drawing; it draws nothing.
+TsIcons: 'compose_7' is no icon function, alias, symbol or drawing; it draws nothing.
+]]></output>
+            </test-case>
+            <test-case id="2808" name="Prints_OldGalleryPages_NotOnTheAppTab" fullname="TileStories.Tests.KitDemoSheetPrintsTests.Prints_OldGalleryPages_NotOnTheAppTab" methodname="Prints_OldGalleryPages_NotOnTheAppTab" classname="TileStories.Tests.KitDemoSheetPrintsTests" runstate="Explicit" seed="1279646128" result="Passed" start-time="2026-12-29 12:12:33Z" end-time="2026-12-29 12:14:06Z" duration="92.558038" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+                <property name="Timeout" value="1800000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Waits] UntilSettled hit its cap 0 times
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 1 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

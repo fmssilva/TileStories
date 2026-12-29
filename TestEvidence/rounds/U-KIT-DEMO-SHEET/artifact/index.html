@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kit · páginas demo · defaults</title>
+<meta name="claude:search" content="Folha de avaliação das páginas demo do kit da app no Unity: prints a 1x nos 4 looks de cada parte (barras de topo, barras de navegação, doca, superfícies, botões, ícones, avisos, esqueletos de página, helpers). As decisões a tomar estão a vermelho no topo; seguem-se as folhas por área, os recortes 1:1 das barras e o índice das peças com as lacunas.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141416);--ink:light-dark(#18181a,#ececec);--soft:light-dark(#5c5c60,#a8a8ad);--line:light-dark(#dcdcd8,#333336);--band:light-dark(#0b2a6b,#0b2a6b);--red:light-dark(#c4121a,#ff5a5f);--ok:light-dark(#1d7a3a,#5fd58a);--warn:light-dark(#a66300,#ffb648)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff;padding:28px 16px 30px}
+header div,main{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 10px}
+header p{margin:0;max-width:70ch;color:#d6def0}
+main{padding:0 16px 60px}
+h2{font-size:28px;line-height:1.1;margin:44px 0 10px}
+h3{font-size:19px;margin:28px 0 6px}
+p{max-width:75ch}
+.dec{border-top:3px solid var(--red);margin-top:26px}
+.dec ol{padding-left:22px}
+.dec li{margin:14px 0}
+.q{color:var(--red);font-weight:800;font-size:18px}
+.rec{color:var(--soft)}
+.bad li{margin:6px 0}
+.bad b{color:var(--red)}
+.ok{color:var(--ok);font-weight:700}
+.scroll{overflow-x:auto;border:1px solid var(--line)}
+.scroll img{display:block;max-width:none}
+figure{margin:12px 0 26px}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+figcaption{color:var(--soft);font-size:14px;margin-top:6px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:14px}
+nav{display:flex;flex-wrap:wrap;gap:6px 14px;margin:18px 0 0;font-size:15px}
+nav a{color:var(--ink)}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:#fff;padding:1px 8px;margin-right:6px}
+.m{background:#c25a00}.d{background:#1f4fb0}
+</style>
+</head>
+<body>
+<header><div>
+<h1>Páginas demo do kit: os defaults, prontos a confirmar</h1>
+<p>Cada parte da página demo, como a app a vai usar (o valor por omissão, sem argumentos de aspeto), a 1x nos 4 looks. Também estão as barras a rolar sobre conteúdo e sobre a câmara. O vidro já inclui a correção U-KIT-GLASS-SEEN (ainda não está em commit).</p>
+</div></header>
+<main>
+<nav><a href="#decisoes">Decisões</a><a href="#defeitos">Defeitos</a><a href="#barras">Barras</a><a href="#zoom">Barras 1:1</a><a href="#areas">Folhas por área</a><a href="#indice">Índice e lacunas</a></nav>
+
+<section class="dec" id="decisoes">
+<h2>Decisões que tens de tomar</h2>
+<ol>
+<li><span class="q">1. Barras de navegação (principal e do cartão) sobre uma página de conteúdo: que vidro?</span><br>Hoje o vidro mostra a parede (a câmara) desfocada, e não a página que está por baixo: aparece textura de azulejo dentro de uma barra creme ou azul (folha «sobre conteúdo»). <span class="rec">Rec.: sobre uma página, a barra usa o vidro do papel (Sheet glass), que o kit já define para «a barra sólida sobre conteúdo». A própria peça escolhe pelo sítio onde está; o cliente não passa argumentos.</span></li>
+<li><span class="q">2. A barra principal sobre uma página de conteúdo nunca teve maqueta.</span> A n1 só a mostra sobre a parede. <span class="rec">Rec.: decide junto com a 1, a partir das prints da folha «sobre conteúdo».</span></li>
+<li><span class="q">3. A barra do cartão sobre conteúdo: o texto da página passa pela cava, ao lado do disco escolhido.</span> <span class="rec">Rec.: preencher a cava com o vidro da barra (como na n2), para nada se ler por trás da etiqueta.</span></li>
+<li><span class="q">4. Opacidade do vidro por look (S2: PL 0,70 · PD 0,88 · PlL 0,60 · PlD 0,88) nunca foi confirmada.</span> <span class="rec">Rec.: julgar agora, nas folhas, com o vidro já «visto = token».</span></li>
+<li><span class="q">5. A barra de topo sobre uma imagem é escura nos looks claros (TB4).</span> <span class="rec">Rec.: seguir o modo (clara nos looks claros).</span></li>
+<li><span class="q">6. O papel do cartão (Full) deixa ver muito a parede (S4).</span> <span class="rec">Rec.: quase opaco, só com um vestígio da parede, como na dc-13.</span></li>
+<li><span class="q">7. As celebrações ainda mostram linhas de opção (Confetti, Seal, Burst).</span> <span class="rec">Rec.: os defaults são o painel de estrelas para um objetivo e a medalha para um percurso; as opções saem da página.</span></li>
+<li><span class="q">8. Há 37 peças que só estão em páginas antigas da galeria, que a aba App não abre (Bubble, Choice, Dots, Compare, Item bar, Empty state…).</span> <span class="rec">Rec.: dar-lhes uma linha «como a app» numa página demo da aba App, na U-KIT-ONE-LOOK. A folha 12 mostra-as já.</span></li>
+<li><span class="q">9. Há 19 peças sem nenhuma linha demo (lacunas no índice).</span> <span class="rec">Rec.: criar demo só para as visíveis: lista do caminho, leitor flutuante, ilustração, cabeça do período, onda de voz, loader, anel de demo, cometa. As internas (Pressable, Volume, Fade, Veil…) ficam sem demo.</span></li>
+</ol>
+</section>
+
+<section id="defeitos">
+<h2>Defeitos encontrados (não corrigi nada; cada um corrige-se no seu dono no kit)</h2>
+<ul class="bad">
+<li><b>Avisos e toasts perderam o tom inverso</b>: saem no tom do próprio look (claro nos claros). A maqueta (alertas-looks, b4) é escura nos looks claros e creme nos escuros. A 21 Dez a demo estava certa, por isso é uma regressão: verificar se vem da U-KIT-GLASS-SEEN em curso (`TsVolume` «Seen»). O mesmo na faixa inversa das superfícies (nível 1).</li>
+<li><b>Looks escuros quase pretos</b>: a maqueta pede degraus cinza-carvão (PD) e índigo-real (PlD). No Unity os degraus quase não se veem.</li>
+<li><b>Doca, folha e papel da folha transparentes demais</b> (PD, PlL, PlD): a parede lê-se debaixo das linhas. A maqueta tb3 mostra papel quase opaco.</li>
+<li><b>DemoTopBarsPage</b>: o chão da página é transparente e as linhas da lista leem-se sobre a parede. A tb1 («página a rolar») mostra uma página opaca.</li>
+<li><b>Premium claro</b>: o campo de pesquisa quase desaparece sobre uma parede clara.</li>
+<li><b>Celebração</b>: o «Next» é uma pílula branca ou preta com aro dourado; a maqueta h1 pede pílula dourada cheia.</li>
+<li><b>CardMarks, grelha com linhas</b>: a etiqueta e «Tiles 12 000» sobrepõem-se ao «Step 1» nos 4 looks.</li>
+<li><b>PageBars</b>: o título «The royal process…» é cortado com reticências (a regra manda largar partes inteiras, nunca cortar palavras).</li>
+<li><b>Timeline</b>: com a faixa «now» aberta aparecem caixas vazias no lugar das imagens.</li>
+<li><b>Variantes «Dark» (parede interior)</b>: saem iguais às da parede normal, porque a gradação do interior não se vê.</li>
+<li>Só na demo: DemoV12Controls e DemoV12OnTap acabam a ~790 px, com uma faixa vazia por baixo.</li>
+</ul>
+<p><span class="ok">Certo:</span> a barra de topo sobre texto e sobre a parede (tb1); a barra principal sobre a parede (n1); o disco escolhido e a cava da barra do cartão (NB-101); a cabeça da doca (tb3); separadores, ícones, estados dos discos, helpers, comandos de 2 andares e efeitos.</p>
+</section>
+
+<section id="barras">
+<h2>Barras: a rolar sobre conteúdo e sobre a câmara</h2>
+<p>Linha demo nova, só de demo (<code>ComponentGallerySituations</code>). Usa as barras da própria demo (barra de topo com pesquisa, barra principal, barra do cartão), o esqueleto de página que rola e a doca, sem nenhum argumento de aspeto próprio. Conteúdo com scroll a 0, 300 e 900; parede em 3 sítios: azulejo liso, céu e cidade.</p>
+<figure><img src="bars_content.jpg" alt="Barras sobre uma página de conteúdo a rolar, 4 looks"><figcaption><span class="tag d">DEMO UNITY</span>sobre conteúdo · barra principal e barra do cartão · scroll 0 / 300 / 900</figcaption></figure>
+<figure><img src="bars_wall.jpg" alt="Barras sobre a parede, 4 looks"><figcaption><span class="tag d">DEMO UNITY</span>sobre a câmara · principal, cartão e doca · azulejo / céu / cidade</figcaption></figure>
+<h3>Maquetas de referência</h3>
+<div class="pair">
+<figure><img src="ref_n1.jpg" alt="Maqueta da barra principal"><figcaption><span class="tag m">MAQUETA</span>n1 · barra principal</figcaption></figure>
+<figure><img src="ref_n2.jpg" alt="Maqueta da barra do cartão"><figcaption><span class="tag m">MAQUETA</span>n2 · barra do cartão</figcaption></figure>
+<figure><img src="ref_tb1.jpg" alt="Maqueta da barra de topo"><figcaption><span class="tag m">MAQUETA</span>tb1 · barra de topo sobre câmara e página</figcaption></figure>
+<figure><img src="ref_tb3.jpg" alt="Maqueta da doca"><figcaption><span class="tag m">MAQUETA</span>tb3 · doca</figcaption></figure>
+</div>
+</section>
+
+<section id="zoom">
+<h2>Barras a 1:1</h2>
+<p>Recortes sem escala: os 150 px de cima (barra de topo e pesquisa) e os 130 px de baixo (barra de navegação ou doca), em todas as colunas e nos 4 looks. Desliza para o lado.</p>
+<div class="scroll"><img src="bars_zoom.jpg" alt="Recortes 1:1 das barras" width="3754"></div>
+</section>
+
+<section id="areas">
+<h2>Folhas por área</h2>
+<p>Cada página tal como o Editor a abre (a linha por omissão), a 1x nos 4 looks. Uma página mais alta que o ecrã aparece ecrã a ecrã, até 6. Por baixo de cada folha está a leitura crítica: verde = certo, vermelho = defeito, amarelo = nunca decidido.</p>
+<figure><img src="area_01_surfaces.jpg" alt="Superfícies"><figcaption>1 · Superfícies (nível 1) · Editor 1.2.2</figcaption></figure>
+<figure><img src="ref_superficies.jpg" alt="Maqueta das superfícies"><figcaption><span class="tag m">MAQUETA</span>superficies-looks</figcaption></figure>
+<figure><img src="area_02_lines.jpg" alt="Linhas"><figcaption>2 · Linhas, luz, separadores, marcas · Editor 1.2.3</figcaption></figure>
+<figure><img src="area_03_buttons.jpg" alt="Botões"><figcaption>3 · Botões e estados, controlos · Editor 1.2.4</figcaption></figure>
+<figure><img src="area_04_icons.jpg" alt="Ícones"><figcaption>4 · Ícones (primeiros 6 ecrãs) · Editor 1.2.4</figcaption></figure>
+<figure><img src="area_05_elements.jpg" alt="Elementos"><figcaption>5 · Fichas, campos, segmentado, interruptor, slider · Editor 1.2.4</figcaption></figure>
+<figure><img src="area_06_bars.jpg" alt="Barras e linhas"><figcaption>6 · Barras e linhas (nível 4) · Editor 1.2.5</figcaption></figure>
+<figure><img src="area_07_messages.jpg" alt="Avisos"><figcaption>7 · Avisos, toasts, transferência, On tap · Editor 1.2.5</figcaption></figure>
+<figure><img src="ref_b4.jpg" alt="Maqueta dos avisos"><figcaption><span class="tag m">MAQUETA</span>alertas-looks (b4): tom inverso</figcaption></figure>
+<figure><img src="area_08_skeletons.jpg" alt="Esqueletos de página"><figcaption>8 · Esqueletos: página do item, barras de página, folha/doca, modelos · Editor 1.2.6</figcaption></figure>
+<figure><img src="area_09_helpers.jpg" alt="Helpers"><figcaption>9 · Helpers, celebrações, gestos · Editor 1.2.7</figcaption></figure>
+<figure><img src="area_10_media.jpg" alt="Média"><figcaption>10 · Timeline e comandos de média (sem linha no Editor)</figcaption></figure>
+<figure><img src="area_11_motion.jpg" alt="Movimento"><figcaption>11 · Movimento: 5 fotogramas por papel</figcaption></figure>
+<figure><img src="area_12_old_pages.jpg" alt="Páginas antigas"><figcaption>12 · Páginas antigas da galeria (a aba App não as abre): só referência</figcaption></figure>
+</section>
+
+<section id="indice">
+<h2>Índice: as 111 peças do kit</h2>
+<p>55 impressas numa página demo da aba App · 37 só em páginas antigas · 19 sem nenhuma linha demo (a vermelho). Cada peça indica o nó do Editor do seu default.</p>
+<figure><img src="index.jpg" alt="Índice das peças do kit"></figure>
+</section>
+</main>
+</body>
+</html>

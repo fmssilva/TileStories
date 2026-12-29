@@ -1,0 +1,1001 @@
+[
+ {
+  "level": "L5",
+  "part": "PageView",
+  "what": "A page over its host: head, page area, path list.",
+  "demo": "ItemPage, Level4, Sheet, Templates",
+  "state": "printed",
+  "sheet": "area_06 / area_07 / bars_* · area_08",
+  "node": "1.2.6 (1.2.6)"
+ },
+ {
+  "level": "L5",
+  "part": "PathPage",
+  "what": "One page on the app's path: every page skeleton composes one (U-KIT-PA",
+  "demo": "-",
+  "state": "GAP: no demo row",
+  "sheet": "-",
+  "node": "1.2.6"
+ },
+ {
+  "level": "L5",
+  "part": "TsItemPage",
+  "what": "The item page skeleton (U-KIT-ITEM, level 5): one item over a PageView",
+  "demo": "ItemPage, DemoWorldStage",
+  "state": "printed",
+  "sheet": "area_08 · area_08 (DemoItem)",
+  "node": "1.2.6 (1.2.6)"
+ },
+ {
+  "level": "L5",
+  "part": "TsScreen",
+  "what": "The page frame: one full screen of one form.",
+  "demo": "Level4, Templates, V12Page",
+  "state": "printed",
+  "sheet": "area_06 / area_07 / bars_* · area_08",
+  "node": "1.2.6 (1.2.5)"
+ },
+ {
+  "level": "L5",
+  "part": "TsScrollPage",
+  "what": "The scroll page: a page body that scrolls inside its host.",
+  "demo": "Pages, Situations",
+  "state": "printed",
+  "sheet": "bars_content (demo-only Situation row)",
+  "node": "1.2.6"
+ },
+ {
+  "level": "L4",
+  "part": "DownloadsView",
+  "what": "Settings' Downloads area: the visit pack's size, state and button.",
+  "demo": "Pages",
+  "state": "old page only",
+  "sheet": "Pages",
+  "node": "1.2.5"
+ },
+ {
+  "level": "L4",
+  "part": "EdgeIndicatorView",
+  "what": "The screen's edge a line leaves by, drawn for Helpers.",
+  "demo": "Helpers, TapLooks, V12Page",
+  "state": "printed",
+  "sheet": "area_09",
+  "node": "1.2.5 (ui-components)"
+ },
+ {
+  "level": "L4",
+  "part": "FullBalloonView",
+  "what": "The App tab's Full balloon: a balloon, its line and the tape tied roun",
+  "demo": "V12Page",
+  "state": "old page only",
+  "sheet": "V12Page",
+  "node": "1.2.5"
+ },
+ {
+  "level": "L4",
+  "part": "PathLineView",
+  "what": "The app's path line under a page title, from the router's crumb.",
+  "demo": "-",
+  "state": "printed",
+  "sheet": "inside TsTopBar: area_06, bars_*",
+  "node": "1.2.5"
+ },
+ {
+  "level": "L4",
+  "part": "PathListView",
+  "what": "«Path history»: the path's pages in a glass panel.",
+  "demo": "-",
+  "state": "GAP: no demo row",
+  "sheet": "-",
+  "node": "1.2.5"
+ },
+ {
+  "level": "L4",
+  "part": "ScrollPaper",
+  "what": "The Sub-row's Scroll layout's paper: a parchment sheet between two woo",
+  "demo": "-",
+  "state": "GAP: no demo row",
+  "sheet": "-",
+  "node": "1.2.5"
+ },
+ {
+  "level": "L4",
+  "part": "SubRowArc",
+  "what": "The Sub-row's one top line (SubRowEdgeRule): straight between the corn",
+  "demo": "-",
+  "state": "GAP: no demo row",
+  "sheet": "-",
+  "node": "1.2.5"
+ },
+ {
+  "level": "L4",
+  "part": "SubRowView",
+  "what": "The Sub-row: the second row a client's open button shows.",
+  "demo": "Level4, MediaControls, Pages, V12Page",
+  "state": "printed",
+  "sheet": "area_06 / area_07 / bars_* · area_10",
+  "node": "1.2.5 (1.2.5)"
+ },
+ {
+  "level": "L4",
+  "part": "TsAnimatedIcon",
+  "what": "An animated UI icon: its function's frames in a smooth endless loop.",
+  "demo": "Icons, V12Page",
+  "state": "printed",
+  "sheet": "area_04",
+  "node": "1.2.5 (1.2.4 icons)"
+ },
+ {
+  "level": "L4",
+  "part": "TsAxis",
+  "what": "The Axis: a line with marks placed along it by share.",
+  "demo": "Marks",
+  "state": "old page only",
+  "sheet": "Marks",
+  "node": "1.2.5"
+ },
+ {
+  "level": "L4",
+  "part": "TsBadge",
+  "what": "The Badge: a tag, a photo caption, or a count disc.",
+  "demo": "Levels, Marks, Pages",
+  "state": "printed",
+  "sheet": "area_01..05",
+  "node": "1.2.5 (1.2.2-1.2.4)"
+ },
+ {
+  "level": "L4",
+  "part": "TsBeside",
+  "what": "The Beside: a mark (ring, number, sample, bar) beside its body.",
+  "demo": "Marks",
+  "state": "old page only",
+  "sheet": "Marks",
+  "node": "1.2.5"
+ },
+ {
+  "level": "L4",
+  "part": "TsBubble",
+  "what": "The Bubble: the guide's signed tip, a tail down, its actions.",
+  "demo": "Marks, Pages",
+  "state": "old page only",
+  "sheet": "Marks, Pages",
+  "node": "1.2.5"
+ },
+ {
+  "level": "L4",
+  "part": "TsChevron",
+  "what": "The Chevron: Primary opens a panel or page, Secondary a row.",
+  "demo": "Levels, Pages, Templates, V12Page",
+  "state": "printed",
+  "sheet": "area_01..05 · area_08",
+  "node": "1.2.5 (1.2.2-1.2.4)"
+ },
+ {
+  "level": "L4",
+  "part": "TsChoice",
+  "what": "The Choice: a list or grid of options, the picked one marked.",
+  "demo": "Marks, Pages, V12Page",
+  "state": "old page only",
+  "sheet": "Marks, Pages, V12Page",
+  "node": "1.2.5"
+ },
+ {
+  "level": "L4",
+  "part": "TsComet",
+  "what": "The App tab effect «Comet»: a gold trail along a path.",
+  "demo": "-",
+  "state": "GAP: no demo row",
+  "sheet": "-",
+  "node": "1.2.5"
+ },
+ {
+  "level": "L4",
+  "part": "TsCommandRows",
+  "what": "The Command rows: an item's two floors of commands (AT-208, MD-475/476",
+  "demo": "Level4, Pages, V12Page, DemoWorldStage",
+  "state": "printed",
+  "sheet": "area_06 / area_07 / bars_* · area_08 (DemoItem)",
+  "node": "1.2.5 (1.2.5)"
+ },
+ {
+  "level": "L4",
+  "part": "TsCompare",
+  "what": "The compare frame: then over now, cut at a handle or faded.",
+  "demo": "Pages",
+  "state": "old page only",
+  "sheet": "Pages",
+  "node": "1.2.5"
+ },
+ {
+  "level": "L4",
+  "part": "TsDemoArc",
+  "what": "The demo ring's dashed arc: the turn path drawn over a 3D tile.",
+  "demo": "V12Page",
+  "state": "old page only",
+  "sheet": "V12Page",
+  "node": "1.2.5"
+ },
+ {
+  "level": "L4",
+  "part": "TsDemoHand",
+  "what": "The App tab's «Demo hand» (1.2.7, DC-218): one layer over the whole sc",
+  "demo": "Marks",
+  "state": "old page only",
+  "sheet": "Marks",
+  "node": "1.2.5"
+ },
+ {
+  "level": "L4",
+  "part": "TsDemoRing",
+  "what": "The Demo hand's drag form (MD-156): a 40 pt glass ring; path DemoHandR",
+  "demo": "-",
+  "state": "GAP: no demo row",
+  "sheet": "-",
+  "node": "1.2.5"
+ },
+ {
+  "level": "L4",
+  "part": "TsDots",
+  "what": "Progress as dots, the kit's one dots part (U-CL K5).",
+  "demo": "Marks, Pages, V12Page",
+  "state": "old page only",
+  "sheet": "Marks, Pages, V12Page",
+  "node": "1.2.5"
+ },
+ {
+  "level": "L4",
+  "part": "TsEmptyState",
+  "what": "States > Empty: a target not there yet, with its own picture.",
+  "demo": "Pages",
+  "state": "old page only",
+  "sheet": "Pages",
+  "node": "1.2.5"
+ },
+ {
+  "level": "L4",
+  "part": "TsFilterPanel",
+  "what": "The Filters panel (KIT-U4A, D2): an eyebrow, then one inner box.",
+  "demo": "Levels, Sheet",
+  "state": "printed",
+  "sheet": "area_01..05 · area_08",
+  "node": "1.2.5 (1.2.2-1.2.4)"
+ },
+ {
+  "level": "L4",
+  "part": "TsFloatPlayer",
+  "what": "The Float player: a playing video left small at the top right.",
+  "demo": "-",
+  "state": "GAP: no demo row",
+  "sheet": "-",
+  "node": "1.2.5"
+ },
+ {
+  "level": "L4",
+  "part": "TsGrid",
+  "what": "The Grid: equal-width cells in rows that wrap (one to six columns).",
+  "demo": "Marks",
+  "state": "old page only",
+  "sheet": "Marks",
+  "node": "1.2.5"
+ },
+ {
+  "level": "L4",
+  "part": "TsIllustration",
+  "what": "The kit's pictures: empty-state grid, audio disc, camera-off disc.",
+  "demo": "-",
+  "state": "GAP: no demo row",
+  "sheet": "-",
+  "node": "1.2.5"
+ },
+ {
+  "level": "L4",
+  "part": "TsItemBar",
+  "what": "The Item bar: a bar panel holding the Guide, the list's thumbs (media ",
+  "demo": "Pages, V12Page",
+  "state": "old page only",
+  "sheet": "Pages, V12Page",
+  "node": "1.2.5"
+ },
+ {
+  "level": "L4",
+  "part": "TsItemPanel",
+  "what": "The item panel: an item page's description under the divider (U-KIT-IT",
+  "demo": "ItemPage",
+  "state": "printed",
+  "sheet": "area_08",
+  "node": "1.2.5 (1.2.6)"
+ },
+ {
+  "level": "L4",
+  "part": "TsList",
+  "what": "A list: rows with dividers between them, framed in Playful.",
+  "demo": "Marks, Pages",
+  "state": "old page only",
+  "sheet": "Marks, Pages",
+  "node": "1.2.5"
+ },
+ {
+  "level": "L4",
+  "part": "TsListPoint",
+  "what": "The List point: one reading-list line, its bullet or number, then word",
+  "demo": "Marks",
+  "state": "old page only",
+  "sheet": "Marks",
+  "node": "1.2.5"
+ },
+ {
+  "level": "L4",
+  "part": "TsListRow",
+  "what": "A list row: icon, words, line, value and a trailing part.",
+  "demo": "Level4, Marks, Pages, Sheet, Situations",
+  "state": "printed",
+  "sheet": "area_06 / area_07 / bars_* · area_08",
+  "node": "1.2.5 (1.2.5)"
+ },
+ {
+  "level": "L4",
+  "part": "TsMaskedImage",
+  "what": "A picture clipped to the look's content motif by the TsMaskedImage UI ",
+  "demo": "Pages",
+  "state": "old page only",
+  "sheet": "Pages",
+  "node": "1.2.5"
+ },
+ {
+  "level": "L4",
+  "part": "TsMediaFrame",
+  "what": "The Media frame: every block picture's frame.",
+  "demo": "Helpers, Pages, V12Page",
+  "state": "printed",
+  "sheet": "area_09",
+  "node": "1.2.5 (ui-components)"
+ },
+ {
+  "level": "L4",
+  "part": "TsMediaGrid",
+  "what": "The media grid (U-CL C7): rows of media tiles, columns and holes.",
+  "demo": "Pages",
+  "state": "old page only",
+  "sheet": "Pages",
+  "node": "1.2.5"
+ },
+ {
+  "level": "L4",
+  "part": "TsMediaTile",
+  "what": "The media tile: one picture tile for every grid and strip.",
+  "demo": "Pages, TapLooks, Timeline",
+  "state": "printed",
+  "sheet": "area_10",
+  "node": "1.2.5 (no row)"
+ },
+ {
+  "level": "L4",
+  "part": "TsMini",
+  "what": "The Mini: the card's small sheet at the screen's foot.",
+  "demo": "Levels",
+  "state": "printed",
+  "sheet": "area_01..05",
+  "node": "1.2.5 (1.2.2-1.2.4)"
+ },
+ {
+  "level": "L4",
+  "part": "TsMiniPlan",
+  "what": "A mini-plan: a 360's compass tile or a wall seen from above.",
+  "demo": "Helpers",
+  "state": "printed",
+  "sheet": "area_09",
+  "node": "1.2.5 (ui-components)"
+ },
+ {
+  "level": "L4",
+  "part": "TsNavBar",
+  "what": "The Navigation bar: one painted bar of items, one chosen.",
+  "demo": "Level4, Pages, Templates, V11Page, V12Page",
+  "state": "printed",
+  "sheet": "area_06 / area_07 / bars_* · area_08",
+  "node": "1.2.5 (1.2.5)"
+ },
+ {
+  "level": "L4",
+  "part": "TsNotice",
+  "what": "A system notice or toast: the app speaking about itself.",
+  "demo": "Level4, Marks, Pages, V12Page",
+  "state": "printed",
+  "sheet": "area_06 / area_07 / bars_*",
+  "node": "1.2.5 (1.2.5)"
+ },
+ {
+  "level": "L4",
+  "part": "TsOpenRow",
+  "what": "The Open Row: a preview's last line that opens a page.",
+  "demo": "V12Page",
+  "state": "old page only",
+  "sheet": "V12Page",
+  "node": "1.2.5"
+ },
+ {
+  "level": "L4",
+  "part": "TsPageLink",
+  "what": "The Page link: a neighbour page's card, label over name.",
+  "demo": "Marks",
+  "state": "old page only",
+  "sheet": "Marks",
+  "node": "1.2.5"
+ },
+ {
+  "level": "L4",
+  "part": "TsPager",
+  "what": "The Pager: side-by-side pages in a clipped row, tallest page sets heig",
+  "demo": "Marks",
+  "state": "old page only",
+  "sheet": "Marks",
+  "node": "1.2.5"
+ },
+ {
+  "level": "L4",
+  "part": "TsPeriodHead",
+  "what": "The period section header: date key, name, count, line to the end.",
+  "demo": "-",
+  "state": "GAP: no demo row",
+  "sheet": "-",
+  "node": "1.2.5"
+ },
+ {
+  "level": "L4",
+  "part": "TsPictureLink",
+  "what": "The Picture link: a link to a media item, picture first.",
+  "demo": "Pages, TapLooks",
+  "state": "old page only",
+  "sheet": "Pages, TapLooks",
+  "node": "1.2.5"
+ },
+ {
+  "level": "L4",
+  "part": "TsPlaceFloat",
+  "what": "The place float: what a place opens on the wall (On tap).",
+  "demo": "V12Page",
+  "state": "printed",
+  "sheet": "area_07 (DemoV12OnTap)",
+  "node": "1.2.5"
+ },
+ {
+  "level": "L4",
+  "part": "TsPlayList",
+  "what": "The Play list: an in-page list of things that play (U-KIT-ITEM, MD-139",
+  "demo": "ItemPage",
+  "state": "printed",
+  "sheet": "area_08",
+  "node": "1.2.5 (1.2.6)"
+ },
+ {
+  "level": "L4",
+  "part": "TsPointLayer",
+  "what": "The Point layer: numbered points over a picture, model or 360.",
+  "demo": "Pages",
+  "state": "old page only",
+  "sheet": "Pages",
+  "node": "1.2.5"
+ },
+ {
+  "level": "L4",
+  "part": "TsPointList",
+  "what": "The Point list: an item's numbered points in its panel (U-KIT-ITEM).",
+  "demo": "ItemPage",
+  "state": "printed",
+  "sheet": "area_08",
+  "node": "1.2.5 (1.2.6)"
+ },
+ {
+  "level": "L4",
+  "part": "TsPointMarker",
+  "what": "The Point marker: a numbered disc in its number's category colour.",
+  "demo": "Pages, TapLooks",
+  "state": "old page only",
+  "sheet": "Pages, TapLooks",
+  "node": "1.2.5"
+ },
+ {
+  "level": "L4",
+  "part": "TsScroll",
+  "what": "The page scroller: no bars; glides, pages, reveals, drags.",
+  "demo": "Level4, Sheet, Situations",
+  "state": "printed",
+  "sheet": "area_06 / area_07 / bars_* · area_08",
+  "node": "1.2.5 (1.2.5)"
+ },
+ {
+  "level": "L4",
+  "part": "TsShowFrame",
+  "what": "The App tab's «Show frame»: camera corners round what is shown.",
+  "demo": "Helpers, V12Page",
+  "state": "printed",
+  "sheet": "area_09",
+  "node": "1.2.5 (ui-components)"
+ },
+ {
+  "level": "L4",
+  "part": "TsStage",
+  "what": "The Stage: what stands in an item's frame, its slots (U-KIT-ITEM).",
+  "demo": "ItemPage, DemoWorldStage",
+  "state": "printed",
+  "sheet": "area_08 · area_08 (DemoItem)",
+  "node": "1.2.5 (1.2.6)"
+ },
+ {
+  "level": "L4",
+  "part": "TsStatusRow",
+  "what": "The status row: a state told on its own glass row.",
+  "demo": "V12Page",
+  "state": "printed",
+  "sheet": "area_03 / area_07",
+  "node": "1.2.5"
+ },
+ {
+  "level": "L4",
+  "part": "TsTimeline",
+  "what": "The Timeline: Media's lanes, period grid, or dated story events.",
+  "demo": "TapLooks, Timeline",
+  "state": "printed",
+  "sheet": "area_10",
+  "node": "1.2.5 (no row)"
+ },
+ {
+  "level": "L4",
+  "part": "TsTopBar",
+  "what": "The Top bar (AT-65/136/204/214): every page head's one skeleton.",
+  "demo": "Level4, Pages, Templates, V12Page",
+  "state": "printed",
+  "sheet": "area_06 / area_07 / bars_* · area_08",
+  "node": "1.2.5 (1.2.5)"
+ },
+ {
+  "level": "L4",
+  "part": "TsTransfer",
+  "what": "The Transfer: a download's plate with its state and one action.",
+  "demo": "Level4, V12Page",
+  "state": "printed",
+  "sheet": "area_06 / area_07 / bars_*",
+  "node": "1.2.5 (1.2.5)"
+ },
+ {
+  "level": "L4",
+  "part": "TsTransport",
+  "what": "The transport: one owner of the play, pause, seek and stop keys.",
+  "demo": "Level4, Pages, V12Page",
+  "state": "printed",
+  "sheet": "area_06 / area_07 / bars_*",
+  "node": "1.2.5 (1.2.5)"
+ },
+ {
+  "level": "L4",
+  "part": "TsVoiceRecorder",
+  "what": "The Voice recorder: veil, tap plate, hold pill and gestures.",
+  "demo": "Pages",
+  "state": "old page only",
+  "sheet": "Pages",
+  "node": "1.2.5"
+ },
+ {
+  "level": "L4",
+  "part": "TsVoiceWave",
+  "what": "The voice wave: rounded bars following a voice or a take.",
+  "demo": "-",
+  "state": "GAP: no demo row",
+  "sheet": "-",
+  "node": "1.2.5"
+ },
+ {
+  "level": "L3",
+  "part": "TsAvatarButton",
+  "what": "The Avatar button: the guide's face, ring, badge and gold light.",
+  "demo": "Levels, Marks, Pages, V11Page, V12Page",
+  "state": "printed",
+  "sheet": "area_01..05",
+  "node": "1.2.4 (1.2.2-1.2.4)"
+ },
+ {
+  "level": "L3",
+  "part": "TsButton",
+  "what": "The Button: main, tonal, glass, outline, text, soft, positive or CTA.",
+  "demo": "Icons, Levels, Marks, Pages, Situations",
+  "state": "printed",
+  "sheet": "area_01..05 · area_04",
+  "node": "1.2.4 (1.2.4 icons)"
+ },
+ {
+  "level": "L3",
+  "part": "TsButtonStack",
+  "what": "A button pair or stack: equal widths side by side, stacked when words ",
+  "demo": "Templates, V12Page",
+  "state": "printed",
+  "sheet": "area_08",
+  "node": "1.2.4 (1.2.6)"
+ },
+ {
+  "level": "L3",
+  "part": "TsChip",
+  "what": "The Chip: a filter or a suggestion, with icon, dot or value.",
+  "demo": "Level4, Levels, Marks, Pages, Sheet",
+  "state": "printed",
+  "sheet": "area_01..05 · area_06 / area_07 / bars_* · area_08",
+  "node": "1.2.4 (1.2.5)"
+ },
+ {
+  "level": "L3",
+  "part": "TsChipRow",
+  "what": "The Chip row: one scrolling line fading at its far edge, or wrapped.",
+  "demo": "Level4, Pages, Sheet, Situations, V11Page",
+  "state": "printed",
+  "sheet": "area_06 / area_07 / bars_* · area_08",
+  "node": "1.2.4 (1.2.5)"
+ },
+ {
+  "level": "L3",
+  "part": "TsField",
+  "what": "The Text field, search box and Field button of the kit.",
+  "demo": "Helpers, Level4, Levels, MediaControls, Pages",
+  "state": "printed",
+  "sheet": "area_01..05 · area_06 / area_07 / bars_* · area_09 · area_10",
+  "node": "1.2.4 (ui-components)"
+ },
+ {
+  "level": "L3",
+  "part": "TsIcon",
+  "what": "One UI line icon, drawn with Painter2D at the look's icon stroke.",
+  "demo": "Icons, Level4, Marks, MediaControls, Pages",
+  "state": "printed",
+  "sheet": "area_04 · area_06 / area_07 / bars_* · area_10",
+  "node": "1.2.4 (1.2.4 icons)"
+ },
+ {
+  "level": "L3",
+  "part": "TsIconButton",
+  "what": "The Icon button: the kit's disc in a 48 pt target.",
+  "demo": "Gestures, Icons, ItemPage, Level4, Levels",
+  "state": "printed",
+  "sheet": "area_01..05 · area_04 · area_06 / area_07 / bars_* · area_08 · area_09",
+  "node": "1.2.4 (1.2.7)"
+ },
+ {
+  "level": "L3",
+  "part": "TsIcons",
+  "what": "The kit's icons by function: drawing, family, state pair, frames, mood",
+  "demo": "Gestures, Icons, ItemPage, Level4, Levels",
+  "state": "printed",
+  "sheet": "area_01..05 · area_04 · area_06 / area_07 / bars_* · area_08 · area_09",
+  "node": "1.2.4 (1.2.7)"
+ },
+ {
+  "level": "L3",
+  "part": "TsPeriodKey",
+  "what": "The period key: the one raised date key, worn by the sub-row's period ",
+  "demo": "Levels",
+  "state": "printed",
+  "sheet": "area_01..05",
+  "node": "1.2.4 (1.2.2-1.2.4)"
+ },
+ {
+  "level": "L3",
+  "part": "TsPressable",
+  "what": "The kit's tap base: still, pressed, lit and strong states.",
+  "demo": "-",
+  "state": "GAP: no demo row",
+  "sheet": "-",
+  "node": "1.2.4"
+ },
+ {
+  "level": "L3",
+  "part": "TsProgress",
+  "what": "Progress as a bar, segments or a media time bar.",
+  "demo": "Levels, Marks, Pages",
+  "state": "printed",
+  "sheet": "area_01..05",
+  "node": "1.2.4 (1.2.2-1.2.4)"
+ },
+ {
+  "level": "L3",
+  "part": "TsRingMark",
+  "what": "The Ring mark (Level 3): a solid, dashed or dotted status ring.",
+  "demo": "Marks",
+  "state": "old page only",
+  "sheet": "Marks",
+  "node": "1.2.4"
+ },
+ {
+  "level": "L3",
+  "part": "TsSegmented",
+  "what": "The Segmented control: two to five exclusive segments, the chosen one ",
+  "demo": "Levels, MediaControls, Pages, TapLooks, Templates",
+  "state": "printed",
+  "sheet": "area_01..05 · area_08 · area_10",
+  "node": "1.2.4 (1.2.2-1.2.4)"
+ },
+ {
+  "level": "L3",
+  "part": "TsSlider",
+  "what": "The Slider: Unity's Slider on the theme's tokens, with marks.",
+  "demo": "Pages, V12Page",
+  "state": "printed",
+  "sheet": "area_03 (DemoV12Controls)",
+  "node": "1.2.4"
+ },
+ {
+  "level": "L3",
+  "part": "TsStars",
+  "what": "The Stars (Level 3): 0-3 stars, the middle one larger.",
+  "demo": "Celebrations",
+  "state": "printed",
+  "sheet": "area_09",
+  "node": "1.2.4 (1.2.7)"
+ },
+ {
+  "level": "L3",
+  "part": "TsStatusDot",
+  "what": "The kit's one round mark: a status dot on a corner.",
+  "demo": "Levels, Marks, Pages, V12Page",
+  "state": "printed",
+  "sheet": "area_01..05",
+  "node": "1.2.4 (1.2.2-1.2.4)"
+ },
+ {
+  "level": "L3",
+  "part": "TsSwitch",
+  "what": "The Switch: Unity's Toggle drawn as a track and a knob.",
+  "demo": "Pages, Templates, V12Page",
+  "state": "printed",
+  "sheet": "area_08",
+  "node": "1.2.4 (1.2.6)"
+ },
+ {
+  "level": "L3",
+  "part": "TsTap",
+  "what": "The kit's one tap answer: press look, cue, then the action.",
+  "demo": "TapLooks",
+  "state": "old page only",
+  "sheet": "TapLooks",
+  "node": "1.2.4"
+ },
+ {
+  "level": "L2",
+  "part": "TsDivider",
+  "what": "The Divider: the kit's one separator, five levels from plain to artist",
+  "demo": "Levels, Marks, Separators, V12Page",
+  "state": "printed",
+  "sheet": "area_01..05 · area_02",
+  "node": "1.2.3 (1.2.2-1.2.4)"
+ },
+ {
+  "level": "L2",
+  "part": "TsGlint",
+  "what": "The glass glints child (AT-236/238): GlintRule's lights, before the ha",
+  "demo": "-",
+  "state": "GAP: no demo row",
+  "sheet": "-",
+  "node": "1.2.3"
+ },
+ {
+  "level": "L2",
+  "part": "TsHalo",
+  "what": "The CTA light round a lit part's shape, painted only outside it.",
+  "demo": "V12Page",
+  "state": "old page only",
+  "sheet": "V12Page",
+  "node": "1.2.3"
+ },
+ {
+  "level": "L2",
+  "part": "TsLoader",
+  "what": "A loader's beat: the one copy the spinner and tiles share.",
+  "demo": "-",
+  "state": "GAP: no demo row",
+  "sheet": "-",
+  "node": "1.2.3"
+ },
+ {
+  "level": "L2",
+  "part": "TsMark",
+  "what": "The screen's one marked line over its style's Highlight (Playful: a br",
+  "demo": "Pages",
+  "state": "old page only",
+  "sheet": "Pages",
+  "node": "1.2.3"
+ },
+ {
+  "level": "L2",
+  "part": "TsReadAlong",
+  "what": "The read-along: lights the words being said in any text.",
+  "demo": "Pages, V11Page",
+  "state": "old page only",
+  "sheet": "Pages, V11Page",
+  "node": "1.2.3"
+ },
+ {
+  "level": "L2",
+  "part": "TsReadingLight",
+  "what": "The Reading light (Level 2): a light on the read part's rim.",
+  "demo": "Marks, Study",
+  "state": "old page only",
+  "sheet": "Marks, Study",
+  "node": "1.2.3"
+ },
+ {
+  "level": "L2",
+  "part": "TsRoughFrame",
+  "what": "Playful's hand-drawn part, painted past its box.",
+  "demo": "-",
+  "state": "GAP: no demo row",
+  "sheet": "-",
+  "node": "1.2.3"
+ },
+ {
+  "level": "L2",
+  "part": "TsSpinner",
+  "what": "The spinner loader: a round track whose accent quarter turns.",
+  "demo": "Pages",
+  "state": "old page only",
+  "sheet": "Pages",
+  "node": "1.2.3"
+ },
+ {
+  "level": "L2",
+  "part": "TsText",
+  "what": "A line of words in one type role, on its size token.",
+  "demo": "Celebrations, Effects, Gestures, Helpers, Icons",
+  "state": "printed",
+  "sheet": "area_04 · area_09 · area_11",
+  "node": "1.2.3 (1.2.7)"
+ },
+ {
+  "level": "L2",
+  "part": "TsTiles",
+  "what": "The tiles loader: five azulejo tiles moving in turn (Premium breathes,",
+  "demo": "Pages",
+  "state": "old page only",
+  "sheet": "Pages",
+  "node": "1.2.3"
+ },
+ {
+  "level": "L1",
+  "part": "TsBackdrop",
+  "what": "The picture backdrop: the wall's picture drifting, a drawn veil, Playf",
+  "demo": "Templates",
+  "state": "printed",
+  "sheet": "area_08",
+  "node": "1.2.2 (1.2.6)"
+ },
+ {
+  "level": "L1",
+  "part": "TsFade",
+  "what": "The fade part: a drawn one-colour gradient over its parent, stops from",
+  "demo": "-",
+  "state": "GAP: no demo row",
+  "sheet": "-",
+  "node": "1.2.2"
+ },
+ {
+  "level": "L1",
+  "part": "TsGlassSource",
+  "what": "The world behind the glass: a picture, its blurred copies.",
+  "demo": "Helpers, Levels, Situations, V12Page",
+  "state": "printed",
+  "sheet": "area_01..05 · area_09",
+  "node": "1.2.2 (ui-components)"
+ },
+ {
+  "level": "L1",
+  "part": "TsGrabber",
+  "what": "The Grabber: the short bar a sheet is pulled and tapped by.",
+  "demo": "TapLooks",
+  "state": "old page only",
+  "sheet": "TapLooks",
+  "node": "1.2.2"
+ },
+ {
+  "level": "L1",
+  "part": "TsHills",
+  "what": "Two hand-drawn hills (accent behind, ground in front), shown where --t",
+  "demo": "-",
+  "state": "GAP: no demo row",
+  "sheet": "-",
+  "node": "1.2.2"
+ },
+ {
+  "level": "L1",
+  "part": "TsLight",
+  "what": "The App tab's moving light: the one owner of the light shader.",
+  "demo": "Marks, Study, V11Page",
+  "state": "old page only",
+  "sheet": "Marks, Study, V11Page",
+  "node": "1.2.2"
+ },
+ {
+  "level": "L1",
+  "part": "TsLiveGround",
+  "what": "The Live ground's layer (AT-247, V11): LiveGroundRule's soft blobs dra",
+  "demo": "-",
+  "state": "GAP: no demo row",
+  "sheet": "-",
+  "node": "1.2.2"
+ },
+ {
+  "level": "L1",
+  "part": "TsMaterial",
+  "what": "Dresses a non-panel element in one of the theme's wear materials (ball",
+  "demo": "Pages",
+  "state": "old page only",
+  "sheet": "Pages",
+  "node": "1.2.2"
+ },
+ {
+  "level": "L1",
+  "part": "TsPanel",
+  "what": "The Panel: a container wearing a surface kind; lit, headed or tilted.",
+  "demo": "Helpers, Marks, MediaControls, Pages, Templates",
+  "state": "printed",
+  "sheet": "area_08 · area_09 · area_10",
+  "node": "1.2.2 (ui-components)"
+ },
+ {
+  "level": "L1",
+  "part": "TsPanelBar",
+  "what": "The Panel bar (1.2.6, MD-482): a page's top or bottom bar surface.",
+  "demo": "Pages, Templates, V12Page",
+  "state": "printed",
+  "sheet": "area_08",
+  "node": "1.2.2 (1.2.6)"
+ },
+ {
+  "level": "L1",
+  "part": "TsSheet",
+  "what": "The kit sheet: a dock form and a Peek/Half/Full stops form.",
+  "demo": "Marks, Pages, Sheet, Situations, Templates",
+  "state": "printed",
+  "sheet": "area_08",
+  "node": "1.2.2 (no row)"
+ },
+ {
+  "level": "L1",
+  "part": "TsSurface",
+  "what": "TsSurface: the App tab's surfaces.",
+  "demo": "Gestures, Levels, Pages, Separators, V11Page",
+  "state": "printed",
+  "sheet": "area_01..05 · area_02 · area_09",
+  "node": "1.2.2 (1.2.7)"
+ },
+ {
+  "level": "L1",
+  "part": "TsTextPanel",
+  "what": "The text panel (V12d item page, AT-255): a glass panel with its grab h",
+  "demo": "V12Page",
+  "state": "old page only",
+  "sheet": "V12Page",
+  "node": "1.2.2"
+ },
+ {
+  "level": "L1",
+  "part": "TsVeil",
+  "what": "The Veil: the mode's glass over what lies under a piece.",
+  "demo": "-",
+  "state": "GAP: no demo row",
+  "sheet": "-",
+  "node": "1.2.2"
+ },
+ {
+  "level": "L1",
+  "part": "TsVolume",
+  "what": "The volume child: VolumeRule's layers for a surface.",
+  "demo": "-",
+  "state": "GAP: no demo row",
+  "sheet": "-",
+  "node": "1.2.2"
+ },
+ {
+  "level": "L1",
+  "part": "TsWash",
+  "what": "The Wash (Level 1): a part's ground tinted in its family's colour, dee",
+  "demo": "Marks",
+  "state": "old page only",
+  "sheet": "Marks",
+  "node": "1.2.2"
+ }
+]

@@ -1,7 +1,7 @@
 # U-KIT-DEMO-SHEET · app-tab (kit) · prints of every App tab demo page: the reference the developer confirms
 Size: S
 Stage: build (prints only, no plan stage)
-Base: (set at launch)
+Base: bb5e1b1ad
 Paths: TileStories/Assets/Framework/Services/Tests/*; TileStories/Assets/Framework/TestKit/*; TileStories/Assets/Framework/Services/Dev/ComponentGallery/*; TestEvidence/rounds/U-KIT-DEMO-SHEET/*
 Model: Opus, medium
 
@@ -24,9 +24,9 @@ Goal: the developer confirms the kit's defaults by looking at the App tab demo p
 ## Acceptance
 | # | Dimension | Acceptance | Proof | Expected | State |
 |---|---|---|---|---|---|
-| 1 | design | one labelled sheet per kit area, 4 looks, 1x, defaults only; index with gaps | img: TestEvidence/rounds/U-KIT-DEMO-SHEET/index.jpg | every part shown or listed as gap | open |
-| 2 | code | n/a: prints only | n/a | — | open |
-| 3 | navigation | n/a | n/a | — | open |
-| 4 | editor | each part names its Editor default node | img: TestEvidence/rounds/U-KIT-DEMO-SHEET/index.jpg | listed | open |
-| 5 | data | n/a | n/a | — | open |
-| 6 | settings | n/a | n/a | — | open |
+| 1 | design | one labelled sheet per kit area, 4 looks, 1x, defaults only; index with gaps | img: TestEvidence/rounds/U-KIT-DEMO-SHEET/index.jpg | every part shown or listed as gap | done |
+| 2 | code | n/a: prints only | n/a: prints only (a demo-only gallery row + an [Explicit] print test) | — | done |
+| 3 | navigation | n/a | n/a: no page path changes | — | done |
+| 4 | editor | each part names its Editor default node | img: TestEvidence/rounds/U-KIT-DEMO-SHEET/index.jpg | listed | done |
+| 5 | data | n/a | n/a: no data file changes | — | done |
+| 6 | settings | n/a | n/a: no visitor choice | — | done |
