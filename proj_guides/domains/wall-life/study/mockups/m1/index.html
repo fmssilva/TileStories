@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M1 · A parede viva · MAQUETA</title>
+<style>
+@font-face{font-family:"Fraunces";src:url(fonts/Fraunces-SemiBold.ttf);font-weight:600}
+@font-face{font-family:"Atkinson";src:url(fonts/AtkinsonHyperlegibleNext-Regular.ttf);font-weight:400}
+@font-face{font-family:"Atkinson";src:url(fonts/AtkinsonHyperlegibleNext-Bold.ttf);font-weight:700}
+@font-face{font-family:"Fredoka";src:url(fonts/Fredoka-SemiBold.ttf);font-weight:600}
+*{box-sizing:border-box}
+body{margin:0;background:#efeae0;color:#1b1712;font:15px/1.45 "Atkinson",system-ui,sans-serif}
+main{max-width:1320px;margin:0 auto;padding:28px 28px 80px}
+h1{font:600 30px/1.2 "Fraunces",serif;margin:0 0 4px}
+h2{font:600 22px/1.25 "Fraunces",serif;margin:38px 0 8px;padding-top:14px;border-top:1px solid #d6cdbd}
+h3{font:700 16px/1.3 "Atkinson";margin:22px 0 6px}
+.sub{color:#5b5247;margin:0 0 18px}
+ul{margin:6px 0 10px 0;padding-left:20px} li{margin:2px 0}
+code{font:13px/1.3 Consolas,monospace;background:#e4ddcf;padding:1px 4px;border-radius:4px}
+/* decisions */
+.decide{border:3px solid #c0281c;background:#fff4f1;border-radius:14px;padding:16px 20px;margin:10px 0 24px}
+.decide h2{border:0;margin:0 0 8px;padding:0;color:#c0281c}
+.decide ol{padding-left:0;list-style:none;margin:0}
+.decide li{margin:9px 0;color:#b3170c;font-weight:700;font-size:16px}
+.decide li .rec{display:block;color:#1c7a33;font-weight:700;font-size:15px;margin-top:1px}
+.decide li .rec::before{content:"Recomendado: ";}
+.decide h3{color:#c0281c;margin:16px 0 2px}
+.rec-inline{color:#1c7a33;font-weight:700}
+/* grids */
+.grid{display:grid;gap:14px 12px;align-items:start}
+.g4{grid-template-columns:repeat(4,max-content)}
+.g5{grid-template-columns:repeat(5,max-content)}
+.g3{grid-template-columns:repeat(3,max-content)}
+.rowlabel{font:700 13px "Atkinson";letter-spacing:.06em;text-transform:uppercase;color:#7a6f60;margin:18px 0 6px}
+.cell{display:inline-flex;flex-direction:column;gap:6px;background:#efeae0;padding:6px}
+.cap{font:12.5px/1.3 "Atkinson";color:#3c352c;max-width:var(--cw)}
+.cap b{color:#1b1712}
+.cap .mq{display:inline-block;background:#1b1712;color:#fff;font-weight:700;font-size:10.5px;letter-spacing:.08em;padding:1px 5px;border-radius:3px;margin-right:4px}
+.cap .recom{display:inline-block;background:#1c7a33;color:#fff;font-weight:700;font-size:10.5px;letter-spacing:.06em;padding:1px 5px;border-radius:3px;margin-left:4px}
+.cap .why{display:block;color:#9a2a1c}
+.strip{max-width:100%;border-radius:8px;display:block;margin:6px 0 4px}
+.tree{font:13px/1.55 Consolas,monospace;background:#fbf8f2;border:1px solid #d6cdbd;border-radius:10px;padding:12px 16px;white-space:pre;overflow:auto}
+.tree .n{color:#1c7a33;font-weight:700}.tree .c{color:#c26a00;font-weight:700}.tree .x{color:#9a948a;text-decoration:line-through}.tree .d{color:#8a8172}
+table.t{border-collapse:collapse;margin:8px 0;font-size:14px}
+table.t td,table.t th{border:1px solid #d6cdbd;padding:5px 9px;text-align:left;vertical-align:top}
+table.t th{background:#e4ddcf}
+.refs{display:flex;gap:10px;flex-wrap:wrap}.refs figure{margin:0}.refs img{height:300px;border-radius:10px;display:block}
+.refs figcaption{font-size:12px;color:#5b5247}
+
+/* ===== phone (the mockup) ===== */
+.pwrap{position:relative;overflow:hidden;border-radius:calc(34px * var(--s));width:calc(390px * var(--s));height:calc(844px * var(--s));box-shadow:0 10px 30px -12px rgba(0,0,0,.45)}
+.phone{position:absolute;left:0;top:0;width:390px;height:844px;transform:scale(var(--s));transform-origin:0 0;overflow:hidden;border-radius:34px;font-family:"Atkinson";color:var(--ink);background:#222}
+.phone canvas.wall{position:absolute;inset:0;width:390px;height:844px}
+.look-pl{--glass:rgba(244,240,232,.70);--solid:rgb(244,240,232);--ink:#1b1712;--ink2:#5b5247;--disp:"Fraunces";--chosen:#1E3A8A;--anim:#8A2E22;--anim-face:#B25143;--about:#063533;--media:#0E2E5C;--stories:#412A11;--play:#5B1611;--visit:#0B351A;
+  --sh1:0 0 0 .75px rgba(20,17,13,.14),0 14px 26px -12px rgba(20,17,13,.42);--sh3:0 0 0 .75px rgba(20,17,13,.12),0 3px 6px -1px rgba(20,17,13,.30);--relief:inset 0 1.5px 0 rgba(255,255,255,.85),inset 0 -1.5px 0 rgba(20,17,13,.10);--grad:rgba(255,255,255,.30);--top:rgba(244,240,232,.93);--hl:rgba(242,202,113,.70);--hand:transparent;--sunk:rgba(20,17,13,.10)}
+.look-pd{--glass:rgba(0,0,0,.88);--solid:#000;--ink:#f4f0e8;--ink2:#e6dfd3;--disp:"Fraunces";--chosen:#E9DFC8;--anim:#F6C3B8;--anim-face:#B25143;--about:#B9ECE7;--media:#CEE0F9;--stories:#F1E1CC;--play:#FACECA;--visit:#C3EACC;
+  --sh1:0 0 0 1px rgba(0,0,0,.45),0 14px 26px -10px rgba(0,0,0,.65);--sh3:0 4px 8px -2px rgba(0,0,0,.75);--relief:inset 0 1.5px 0 rgba(255,255,255,.26),inset 0 -1.5px 0 rgba(0,0,0,.35);--grad:rgba(255,255,255,.04);--top:rgba(0,0,0,.94);--hl:rgba(242,202,113,.42);--hand:transparent;--sunk:rgba(255,255,255,.08)}
+.look-yl{--glass:rgba(244,240,232,.60);--solid:rgb(244,240,232);--ink:rgb(27,20,70);--ink2:#4a4370;--disp:"Fredoka";--chosen:#1E3A8A;--anim:#8A2E22;--anim-face:#B25143;--about:#063533;--media:#0E2E5C;--stories:#412A11;--play:#5B1611;--visit:#0B351A;
+  --sh1:0 0 0 .75px rgba(20,17,13,.14),0 14px 26px -12px rgba(20,17,13,.42);--sh3:0 0 0 .75px rgba(20,17,13,.12),0 3px 6px -1px rgba(20,17,13,.30);--relief:inset 0 1.5px 0 rgba(255,255,255,.85),inset 0 -1.5px 0 rgba(20,17,13,.10);--grad:rgba(255,255,255,.30);--top:rgba(244,240,232,.93);--hl:rgba(242,202,113,.70);--hand:rgb(27,20,70);--sunk:rgba(27,20,70,.10)}
+.look-yd{--glass:rgba(2,4,20,.88);--solid:rgb(2,4,20);--ink:#eeebfb;--ink2:#d9d6f0;--disp:"Fredoka";--chosen:#eeebfb;--anim:#FCD3CA;--anim-face:#B25143;--about:#CCF1EE;--media:#DDE9FB;--stories:#F7ECDC;--play:#FCDDD9;--visit:#D7F1DD;
+  --sh1:0 6px 14px -4px rgba(0,0,0,.55);--sh3:0 4px 8px -2px rgba(0,0,0,.75);--relief:inset 0 1.5px 0 rgba(214,226,255,.40),inset 0 -1.5px 0 rgba(0,0,0,.35);--grad:rgba(255,255,255,.04);--top:rgba(2,4,20,.94);--hl:rgba(242,202,113,.42);--hand:rgb(255,248,236);--sunk:rgba(214,226,255,.08)}
+.glass{background:linear-gradient(180deg,var(--grad),transparent 70%),var(--glass);box-shadow:var(--relief),var(--sh1)}
+.disc{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;flex:none;position:relative;background:linear-gradient(180deg,var(--grad),transparent 70%),var(--glass);box-shadow:var(--relief),var(--sh3);color:var(--ink)}
+.disc svg{width:22px;height:22px}
+.disc.s{width:42px;height:42px}.disc.s svg{width:19px;height:19px}
+.disc.chosen{box-shadow:var(--relief),var(--sh3),0 0 0 2.5px var(--chosen)}
+.disc.off{opacity:.42}
+.disc .tick{position:absolute;right:-5px;top:-5px;width:19px;height:19px;border-radius:50%;background:var(--chosen);display:grid;place-items:center}
+.disc .tick svg{width:12px;height:12px;color:var(--solid)}
+svg{fill:none;stroke:currentColor;stroke-width:var(--stroke,1.6);stroke-linecap:round;stroke-linejoin:round}
+.look-yl svg,.look-yd svg{--stroke:2}
+.topfade{position:absolute;left:0;right:0;top:0;height:132px;background:linear-gradient(180deg,var(--top) 0,var(--top) 55%,transparent 100%);pointer-events:none}
+.topbar{position:absolute;left:14px;right:14px;top:22px;height:56px;display:flex;align-items:center;gap:10px}
+.topbar .title{flex:1;font:600 25px/1.1 var(--disp);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.pill{position:absolute;left:50%;transform:translateX(-50%);top:96px;height:38px;padding:0 16px 0 12px;border-radius:19px;display:flex;align-items:center;gap:8px;font:700 15px "Atkinson";white-space:nowrap}
+.pill svg{width:19px;height:19px}
+.dock{position:absolute;left:8px;right:8px;bottom:104px;border-radius:26px;padding:10px 14px 14px}
+.dock .grab{width:44px;height:5px;border-radius:3px;background:var(--ink2);opacity:.5;margin:0 auto 8px}
+.dock .prog{position:absolute;left:22px;right:22px;top:0;height:3px;border-radius:2px;background:var(--sunk)}
+.dock .prog i{display:block;height:100%;background:var(--chosen);border-radius:2px}
+.ctl{display:flex;align-items:center;gap:9px}
+.ctl .time{font:700 15px "Atkinson";font-variant-numeric:tabular-nums;margin-left:4px;flex:1;white-space:nowrap}
+.eyebrow{font:700 12.5px "Atkinson";letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin:12px 0 4px}
+.read{font:17px/1.4 "Atkinson";color:var(--ink)}
+.read mark{background:var(--hl);color:inherit;border-radius:4px;padding:0 2px}
+.read span.dim{color:var(--ink2)}
+.navbar{position:absolute;left:8px;right:8px;bottom:12px;height:84px;border-radius:24px;display:flex;align-items:center;justify-content:space-around;padding:0 6px;background:var(--solid);box-shadow:var(--relief),var(--sh1)}
+.navbar .it{display:flex;flex-direction:column;align-items:center;gap:3px;font:700 13px "Atkinson";min-width:52px;padding:6px 4px;border-radius:16px}
+.navbar .it svg{width:24px;height:24px}
+.navbar .it.on{background:var(--sunk)}
+.navbar .it.on .ic{background:var(--anim-face);color:#fff;border-radius:50%;width:40px;height:40px;display:grid;place-items:center;margin-top:-4px}
+.navbar .guide{width:64px;height:64px;border-radius:50%;background:var(--solid);box-shadow:0 0 0 3px #F2B544,var(--sh3);display:grid;place-items:center;overflow:hidden;margin-top:-22px}
+.navbar .guide img{width:62px}
+.navbar .gl{font:700 13px "Atkinson";text-align:center}
+/* animate page (md-14) */
+.pageveil{position:absolute;inset:0;background:var(--glass)}
+.band{position:absolute;left:0;right:0;top:118px;height:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Crect width='30' height='30' fill='%23dfe8f4'/%3E%3Cpath d='M15 3c2 6 6 10 12 12-6 2-10 6-12 12-2-6-6-10-12-12 6-2 10-6 12-12z' fill='%232c4f8f'/%3E%3Ccircle cx='15' cy='15' r='2.5' fill='%23dfe8f4'/%3E%3C/svg%3E") repeat-x;opacity:.9}
+.apage{position:absolute;left:18px;right:18px;top:160px}
+.apage .h{display:flex;align-items:center;gap:10px;font:700 14px "Atkinson";letter-spacing:.14em;color:var(--anim)}
+.apage .h::before{content:"";width:26px;height:2.5px;background:var(--anim)}
+.seg{display:flex;align-items:center;gap:8px;margin:12px 0}
+.seg .keys{display:flex;border-radius:24px;padding:3px;background:var(--glass);box-shadow:inset 0 2px 6px var(--sunk),0 0 0 1px var(--sunk)}
+.seg .k{padding:9px 13px;border-radius:21px;font:700 15px "Atkinson";white-space:nowrap}
+.seg .k small{font-weight:400;color:var(--ink2)}
+.seg .k.on{background:var(--solid);box-shadow:var(--relief),var(--sh3)}
+.chip{height:44px;border-radius:22px;padding:0 14px;display:flex;align-items:center;gap:8px;font:700 15px "Atkinson";white-space:nowrap}
+.chip svg{width:19px;height:19px}
+.row{display:flex;align-items:center;gap:12px;border-radius:16px;padding:9px 10px;margin:9px 0}
+.row .th{width:72px;height:56px;border-radius:9px;background-size:cover;flex:none;position:relative;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.row .tx{flex:1;min-width:0}
+.row .tt{font:700 16px/1.2 "Atkinson"}
+.row .tl{font:13px/1.3 "Atkinson";color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row.on{box-shadow:var(--relief),var(--sh3),0 0 0 2.5px var(--chosen)}
+.tap{position:absolute;width:62px;height:62px;border-radius:50%;border:3px solid rgba(242,181,68,.95);box-shadow:0 0 0 7px rgba(242,181,68,.25);pointer-events:none}
+/* settings sheet */
+.sheet{position:absolute;left:8px;right:8px;bottom:104px;border-radius:26px;padding:10px 16px 14px}
+.sheet .st{font:600 22px var(--disp);margin:2px 0 8px}
+.opt{display:flex;align-items:center;gap:12px;padding:10px 4px;border-top:1px solid var(--sunk)}
+.opt:first-of-type{border-top:0}
+.opt .o{flex:1}.opt .o b{display:block;font:700 16px "Atkinson"}.opt .o span{font:13.5px/1.3 "Atkinson";color:var(--ink2)}
+.radio{width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--ink2);flex:none}
+.radio.on{box-shadow:inset 0 0 0 2px var(--chosen),inset 0 0 0 6px var(--solid),inset 0 0 0 12px var(--chosen)}
+.switch{width:50px;height:30px;border-radius:15px;background:var(--chosen);position:relative;flex:none}
+.switch::after{content:"";position:absolute;right:3px;top:3px;width:24px;height:24px;border-radius:50%;background:var(--solid);box-shadow:var(--sh3)}
+/* playful: the hand-drawn line on the lead pieces only (the dock, the chosen key) */
+.hand{position:absolute;inset:-1px;border-radius:inherit;border:1.6px solid var(--hand);filter:url(#wob);pointer-events:none}
+.look-pl .hand,.look-pd .hand{display:none}
+.veil{position:absolute;inset:0;background:rgba(8,12,34,.62);pointer-events:none}
+.tagmq{position:absolute;right:12px;top:4px;font:700 9px "Atkinson";letter-spacing:.1em;color:#fff;background:rgba(0,0,0,.55);padding:1px 5px;border-radius:3px;z-index:9}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="wob"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></svg>
+<main id="doc">
+<h1>M1 · A parede viva: noite, cor, rio e céu · MAQUETA</h1>
+<p class="sub">O que se decide: o aspeto e o movimento da primeira vida da parede (parede plana da LivingRoom, foto real <code>face_print_v2_a</code>, Belém), como o visitante a pede e como a UI a mostra. ~5 min. Estudo: <code>study/study.md</code> §2, §6, §7. Referência de aspeto: md-08, md-14, md-29 + tokens do kit (nunca o Lab).</p>
+
+<section class="decide" id="decide">
+<h2>Decisões que precisas de tomar</h2>
+<ol>
+<li>W1 · Um motor para tudo: item, lugar, zona e parede usam o mesmo look e a mesma parte (o item com reprodutor sem sessão).<span class="rec">Sim.</span></li>
+<li>W2 · Sem pacotes novos até 20 Jan (Timeline, Splines, VFX Graph, Rive, 2D Animation). A noite, a cor e o rio fazem-se com Shader Graph, que já existe.<span class="rec">Sim.</span></li>
+<li>W3 · Primeiro alvo: noite + cor (repaint) e rio + céu (flow) na parede plana da LivingRoom; prova no tablet a partir de 20 Jan.<span class="rec">Sim: é esta maqueta.</span></li>
+<li>W4 · O terramoto antes dos testes?<span class="rec">Decides a 20 Jan; até lá a ronda prepara-se só em plano. Fica fora da M1 (aparece só como 3.ª linha da lista).</span></li>
+<li>W5 · Compose: «Coming soon» até depois dos testes; depois o postal v0 a partir da foto da parede.<span class="rec">Sim. Na doca o botão Compose aparece desativado (0,42).</span></li>
+<li>W6 · Clips por IA como «foto viva»: média offline, com crédito «reconstituição» e revisão histórica.<span class="rec">Permitir.</span></li>
+<li>W7 · Vida ambiente ligada por omissão, calma: 2 loops (rio e céu). O grande «wow» (noite, cor) só quando se pede.<span class="rec">Sim. Em Calm e em Reduzir movimento a parede fica parada: é a regra que já existe (<code>MotionRule</code>: «um loop que o visitante não pediu» = off).</span></li>
+</ol>
+<h3>Novas desta maqueta</h3>
+<ol>
+<li>M1-1 · Onde se pede o wow: Card › Animate › Wall (md-14), ▶ → a doca toca (md-29). Nenhum botão novo sobre a parede.<span class="rec">Sim (os botões no mundo nunca levam comandos essenciais).</span></li>
+<li>M1-2 · Como entra a cor: nasce no lugar aberto (a Torre) e alastra pela parede, com uma orla dourada (a tinta da parede). Em Reduzir movimento entra a fundir, no sítio.<span class="rec">Alastrar a partir do lugar.</span></li>
+<li>M1-3 · O rio e o céu mexem só a tinta azul: as juntas e o vidrado dos azulejos ficam quietos.<span class="rec">Sim. A opção B, com tudo a ondular, parece uma avaria.</span></li>
+<li>M1-4 · A pílula da hora reutiliza o <code>TsChip</code> do kit (o mesmo de «Any time» / «1755»). Nada de peça nova.<span class="rec">Sim.</span></li>
+<li>M1-5 · No fim do wow a parede volta ao normal devagar (2 s); ■ volta já.<span class="rec">Volta ao normal (o look não fica preso na parede).</span></li>
+</ol>
+</section>
+
+<h2>A parede viva · Versão recomendada</h2>
+<ul>
+<li><b>Em repouso</b> (Explore): o rio corre para o mar e as nuvens passam devagar. Não há UI nenhuma para a vida ambiente.</li>
+<li><b>Pedir</b>: Card › Animate › Wall lista os wows da parede (md-14). Um toque no ▶ põe a parede a tocar.</li>
+<li><b>A tocar</b>: a cabeça da doca do <code>TsSheet</code> (md-29), com ▶/❚❚ · ■ · ✦ Style · tempo · Compose (desativado) · Full; «PLAYING · THE WHOLE WALL»; a frase acende-se (<code>TsReadAlong</code>); a pílula da hora no topo.</li>
+<li><b>Noite</b>: a parede escurece para azul-noite e a tinta continua a ler-se. <b>Cor</b>: o azul do pintor dá lugar às cores, a alastrar a partir do lugar aberto.</li>
+<li><b>Calm / Reduzir movimento</b>: a parede fica parada; o que o visitante pede toca na mesma (em Reduzir, a fundir).</li>
+<li>Os quadros abaixo estão <b>vivos</b> (WebGL, o mesmo cálculo que o Shader Graph fará). As tiras estáticas estão a seguir.</li>
+</ul>
+<div id="looks"></div>
+
+<h2>O movimento em tiras (quadros-chave)</h2>
+<ul>
+<li>Presets do Effects library: <code>life.flow</code> (rio 3 s por ciclo, céu 8 s), <code>life.repaint.night</code> (entra em 6 s, fica, sai em 2 s), <code>life.repaint.colour</code> (alastra do lugar em 8 s), forma <code>reduced</code> = fundir no sítio.</li>
+<li>Som e vibração: nenhum na v1 (o dono do som da parede decide-se com o Guia IA, study §3).</li>
+</ul>
+<div id="strips">
+<img class="strip" src="prints/strip_flow.jpg" alt="MAQUETA · tira do rio e do céu">
+<img class="strip" src="prints/strip_night.jpg" alt="MAQUETA · tira da noite">
+<img class="strip" src="prints/strip_colour.jpg" alt="MAQUETA · tira da cor">
+<img class="strip" src="prints/strip_reduced.jpg" alt="MAQUETA · tira da cor em Reduzir movimento">
+</div>
+
+<h2>Opções também analisadas</h2>
+<div id="options"></div>
+
+<h2>Maqueta final integrada</h2>
+<ul><li>O caminho todo, Premium claro: repouso → pedir → noite → cor → Calm.</li></ul>
+<div id="final"></div>
+
+<h2>Referências decididas (não são opções)</h2>
+<div class="refs">
+<figure><img src="../../img/md-14-animate.jpg"><figcaption>md-14 · Animate › Wall (onde se pede)</figcaption></figure>
+<figure><img src="../../img/md-29-wall-playing.jpg"><figcaption>md-29 · a parede a tocar (doca, frase, pílula)</figcaption></figure>
+<figure><img src="../../img/md-08-item-animation.jpg"><figcaption>md-08 · o mesmo look no item</figcaption></figure>
+<figure><img src="img/flow_map_preview.jpg"><figcaption>o mapa de fluxo (rascunho; na ronda pinta-se à mão): rio para o mar, céu para a direita; barcos, torre e forte de fora</figcaption></figure>
+<figure><img src="img/colour_layer.jpg"><figcaption>a camada de cor (rascunho pintado por zonas)</figcaption></figure>
+</div>
+
+<h2>No Editor</h2>
+<h3>O que muda e detalhes importantes</h3>
+<ul>
+<li>Os 4 looks nascem em 5.2 Media looks, cada um com as suas réguas; ▶ toca na página demo da tab App (é aí que se escolhem os valores, regra 8).</li>
+<li>Os 4 usos da LivingRoom ficam em 3.1.5 On the wall: rio e céu com a cue <code>view</code> (ambiente), noite e cor com a cue <code>button</code> (Animate).</li>
+<li>O visitante: 1.3.3 ganha «Living wall» (<code>wall.life</code>, ligado). «Motion» já existe.</li>
+<li>Fluxo do developer: 5.2 › New look… › parte flow › carregar o PNG do mapa › ▶ (3 cliques); 3.1.5 › + use › escolher o look (2 cliques).</li>
+</ul>
+<h3>Estrutura recomendada da tab</h3>
+<div class="tree">▸ 0 · Editor tools
+▾ 1 · App
+  ▾ 1.2 Styles
+    ▸ 1.2.1 Base · 1.2.2 … 1.2.6 · 1.2.8 … 1.2.10
+    ▾ 1.2.7 Effects and motion
+      <span class="c">~ Wall life: budget 33 ms · loops at most 3 (life.budget, life.max_loops; «PROPOSED» until measured)</span>
+  ▾ 1.3 Screens
+    ▸ 1.3.1 · 1.3.2 · 1.3.4 · 1.3.6 · 1.3.7
+    ▾ 1.3.3 Settings and You
+      <span class="d">  Motion: Phone · Full · Calm · Reduced (exists)</span>
+      <span class="n">+ Living wall: switch, on (wall.life)</span>
+  ▸ 1.1 · 1.4 · 1.5 · 1.6 · 1.7
+▸ 2 · Marker Config
+▾ 3 · Places
+  ▾ 3.1 The wall
+    ▸ 3.1.1 … 3.1.4 · 3.1.6 … 3.1.8
+    ▾ 3.1.5 On the wall
+      <span class="c">~ Its Media here (list): + 4 uses   name · look · target · cue · when · strength · ▶</span>
+      <span class="n">    + The river        flowing water · whole wall (mask: river) · view   · any · soft</span>
+      <span class="n">    + The sky          drifting sky  · whole wall (mask: sky)   · view   · any · soft</span>
+      <span class="n">    + Night falls      night         · whole wall               · button · c. 1700 · normal</span>
+      <span class="n">    + The colours of 1700  colour    · whole wall               · button · c. 1700 · normal</span>
+  ▸ 3.2 · 3.3
+▸ 4 · Detail Card
+▾ 5 · Library
+  ▸ 5.1 · 5.3 … 5.7
+  ▾ 5.2 Media looks
+    <span class="n">+ Night (repaint): strength · warmth · calm / reduced forms · ▶ demo</span>
+    <span class="n">+ Colour (repaint): colour layer (PNG) · entry: spread | fade · ▶ demo</span>
+    <span class="n">+ Flowing water (flow): flow map (PNG) · speed · strength · ▶ demo</span>
+    <span class="n">+ Drifting sky (flow): flow map (PNG) · speed · ▶ demo</span>
+▸ 6 · Experiences · 7 · Guide · 8 · Languages & Terms · 9 · Publish</div>
+
+<h2>Na estrutura do código</h2>
+<h3>O que muda e detalhes importantes</h3>
+<ul>
+<li>Nasce um desenhador por parte: <code>RepaintTemplate</code> e <code>FlowTemplate</code> (os primeiros <code>ILifeTemplate</code>). O <code>EffectDirector</code> fica como está.</li>
+<li>Por frame: <code>WallLifeDirector</code> → <code>EffectDirector</code> (orçamento, loops, calm) → o desenhador da parte → um material com o Shader Graph sobre a superfície da parede plana, no degrau do <code>WorldStackRule</code> (Repaint / TimeOfDay; Flow é linha nova).</li>
+<li>O Shader Graph lê: a foto da parede, o mapa de fluxo (R,G = direção, B = força), a máscara (rio, céu) e a camada de cor. Só a tinta azul se desloca.</li>
+<li>Os shaders vivem ao lado dos do kit (<code>Services/Runtime/Ui/Components/…</code>); a cabeça da doca e a pílula são peças do kit que já existem.</li>
+</ul>
+<h3>Estrutura de pastas</h3>
+<div class="tree">TileStories/Assets/Framework/
+  ▸ Album · AppShell · Card · DevTools · Feedback · Find · Games · Geo · Guide · Media · PoiEditor · Routes · SharedPlay · Stories · TestKit · WallTime
+  ▾ Wall/Runtime/
+    ▸ Data · FlatWall · Lines · Markers · OnTap · Panel · Records · Selection · Session · Show · Tracking · WallData · Words
+    ▾ WallLife/
+        EffectDirector.cs   <span class="d">(fica)</span>
+        WallLifePlayer.cs   <span class="d">(fica)</span>
+      <span class="n">+ Templates/RepaintTemplate.cs</span>
+      <span class="n">+ Templates/FlowTemplate.cs</span>
+    ▾ Rules/
+      ▾ WallLife/
+          WallLifeDirector.cs · WallLifeLookRule.cs · WallLifeFlashRule.cs · EffectGuardRule.cs <span class="d">(ficam)</span>
+        <span class="c">~ WallLifeLooks.cs   (semente: night, colour, flowing water, drifting sky)</span>
+      ▾ World/
+        <span class="c">~ WorldStackRule.cs   (degrau novo: Surface › Flow)</span>
+  ▾ Services/Runtime/
+    ▾ Rules/Effects/   EffectBudgetRule.cs · EffectKinds.cs <span class="d">(ficam)</span>
+    ▾ Rules/Motion/    MotionRule.cs <span class="d">(fica: AmbientLoop off em Calm e Reduced)</span>
+    ▾ Ui/Components/
+      <span class="n">+ WallLife/LifeRepaint.shadergraph</span>
+      <span class="n">+ WallLife/LifeFlow.shadergraph</span>
+Lab: <span class="d">nenhuma ronda Lab (a maqueta substitui; o Lab nunca é referência de aspeto)</span></div>
+
+<h2>Nos dados</h2>
+<h3>O que muda e detalhes importantes</h3>
+<ul>
+<li><b>Framework</b> (só leitura): as 4 receitas semente em <code>WallLifeLooks</code> (força, velocidade, formas calm e reduced).</li>
+<li><b>App</b> (LivingRoom): <code>Apps/LivingRoom/Data/wall-life.json</code> (ficheiro novo, ronda U-WL-DATA): os 4 looks e os 4 usos.</li>
+<li><b>Média</b>: o mapa de fluxo, a máscara e a camada de cor são registos de média (<code>Data/media/</code>) com o ficheiro em <code>Content/Media/</code>; o look aponta pelo id.</li>
+<li><b>Visitante</b>: <code>wall.life</code> (ligado) e <code>motion.reduce</code> no registo único de settings.</li>
+<li>O Editor escreve só a célula do look ou do uso no ficheiro da app; vazio = herda a semente.</li>
+</ul>
+<h3>Estrutura dos dados</h3>
+<div class="tree">Assets/
+  ▾ Framework/Wall/Runtime/Rules/WallLife/WallLifeLooks.cs   <span class="c">~ Seed: night · colour · flowing_water · drifting_sky</span>
+  ▾ Apps/LivingRoom/
+    ▾ Data/
+      <span class="n">+ wall-life.json</span>
+          looks[night]          { part: repaint, strength: normal, warmth, forms: {calm, reduced}, still }
+          looks[colour]         { part: repaint, layer: media:wl_colour_1700, entry: spread, forms.reduced: fade }
+          looks[flowing_water]  { part: flow, map: media:wl_flow_belem, mask: river, speed: 3 s }
+          looks[drifting_sky]   { part: flow, map: media:wl_flow_belem, mask: sky, speed: 8 s }
+          uses[]                { look, anchor: wall, cue: view | button, when: c. 1700, strength }
+      ▾ media/
+        <span class="n">+ wl_flow_belem.json · wl_mask_belem.json · wl_colour_1700.json</span>
+    ▾ Content/Media/<span class="n">+ wl_flow_belem.png · wl_mask_belem.png · wl_colour_1700.jpg</span>
+  ▾ settings registry   <span class="n">+ wall.life (bool, on)</span>   motion.reduce <span class="d">(exists)</span></div>
+
+<h2>O que construir · Caminho Unity</h2>
+<table class="t">
+<tr><th>Peça</th><th>Ronda</th><th>Caminho Unity</th></tr>
+<tr><td>Dados da LivingRoom (4 looks, 4 usos, 3 média)</td><td>U-WL-DATA (S)</td><td><code>Apps/LivingRoom/Data/wall-life.json</code> + <code>media/</code></td></tr>
+<tr><td>Noite e cor</td><td>U-WL-STAGE (M)</td><td><code>RepaintTemplate</code> + <code>LifeRepaint.shadergraph</code></td></tr>
+<tr><td>Rio e céu</td><td>U-WL-STAGE (M)</td><td><code>FlowTemplate</code> + <code>LifeFlow.shadergraph</code>; degrau Flow</td></tr>
+<tr><td>Living wall (setting)</td><td>U-WL-STAGE</td><td>leitor de <code>wall.life</code>; linha em 1.3.3</td></tr>
+<tr><td>Animate › Wall e a doca a tocar</td><td>U-MD9b p2 + U-WL-QUAKE</td><td><code>MediaGalleryPage</code> + <code>TsListRow</code>; <code>TsSheet</code> (cabeça) + <code>TsReadAlong</code> + <code>TsChip</code>; <code>WallPlayingRule</code></td></tr>
+<tr><td>Prova</td><td>U-WL-STAGE</td><td>prints deterministas na parede plana (tempo e sementes fixos), 4 aspetos; ms por parte medidos no tablet</td></tr>
+</table>
+<p><b>Depois da aprovação, atualizar</b> <code>EDITOR_INDEX.md</code> + <code>EditorIndex.json</code>, <code>PROTOTYPE_STRUCTURE.md</code> e a estrutura Unity em <code>_6.0_Unity_Implementation_Plan.md</code>.</p>
+<p><b>Riscos:</b> em RA o repaint e o flow cobrem os azulejos reais (um desvio do Immersal mostra imagem dupla) → aceitação só na parede plana; o custo em ms está por medir; o mapa de fluxo e a camada de cor são rascunhos e na ronda são pintados à mão.</p>
+</main>
+
+<script>
+/* ================= the wall renderer: one WebGL, the same maths as the Shader Graph ================= */
+const VIEW = {u0: 0.0, uw: 0.212, v0: 0.0, vh: 0.965}; // the flat wall view on the phone: the Tower of Belem, the creek, the clouds
+const RW = 780, RH = 1688;
+const gl_c = document.createElement('canvas'); gl_c.width = RW; gl_c.height = RH;
+const gl = gl_c.getContext('webgl', {preserveDrawingBuffer: true, premultipliedAlpha: false});
+const VS = `attribute vec2 p; varying vec2 vUv; uniform vec4 uView;
+void main(){ vec2 q = p*0.5+0.5; vUv = vec2(uView.x + q.x*uView.y, uView.z + (1.0-q.y)*uView.w); gl_Position = vec4(p,0.,1.); }`;
+const FS = `precision highp float; varying vec2 vUv;
+uniform sampler2D uWall, uFlow, uMask, uPaint; uniform float uTime, uNight, uColour, uFlowAmt, uBad, uSweep;
+float ink(vec3 c){ float l = dot(c, vec3(.3,.59,.11)); return clamp((c.b - c.r)*3.2 + (0.80 - l)*0.9, 0., 1.); }
+float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
+float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
+  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x), f.y); }
+void main(){
+  vec2 uv = vUv;
+  vec3 base = texture2D(uWall, uv).rgb;
+  vec4 fm = texture2D(uFlow, uv); vec3 mk = texture2D(uMask, uv).rgb;
+  vec2 dir = (fm.rg - 0.5) * 2.0; float str = fm.b;
+  float speed = mix(0.125, 0.33, mk.r);                    // sky 8 s, river 3 s
+  float p0 = fract(uTime*speed), p1 = fract(uTime*speed + 0.5);
+  float w = abs((p0 - 0.5) * 2.0);
+  vec2 off = dir * vec2(0.010, 0.021) * str * mix(0.4, 1.0, mk.r);
+  vec3 c0 = texture2D(uWall, uv - off*p0).rgb, c1 = texture2D(uWall, uv - off*p1).rgb;
+  vec3 flowed = mix(c0, c1, w);
+  float m = str * uFlowAmt;
+  float k = uBad > 0.5 ? m : m * max(ink(base), ink(flowed));   // only the blue ink moves; joints and glaze stay
+  vec3 col = mix(base, flowed, clamp(k*1.15, 0., 1.));
+  // colour: the painter's blue becomes colour
+  if (uColour > 0.001) {
+    vec3 paint = texture2D(uPaint, uv).rgb; float l = dot(col, vec3(.3,.59,.11)); float iv = ink(col);
+    vec3 paper = mix(col, paint * (0.60 + 0.44*l), 0.88);
+    vec3 line = mix(vec3(0.16,0.18,0.30), col, 0.45);
+    vec3 coloured = mix(paper, line, iv*0.85);
+    float a;
+    if (uSweep > 0.5) { float e = pow(uColour, 1.6)*1.85; float n = noise(uv*vec2(9.,20.))*0.10;
+      float d = length((uv - vec2(0.19, 0.62)) * vec2(2.1, 1.0)) + n;   // from the place that was opened
+      a = smoothstep(d - 0.035, d + 0.035, e);
+      float rim = (1.0 - abs(a - 0.5)*2.0); col = mix(col, coloured, a); col += vec3(0.95,0.79,0.44)*rim*0.45*step(0.02,a)*step(a,0.98); }
+    else { a = uColour; col = mix(col, coloured, a); }
+  }
+  // night: blue grade, the ink still reads; a soft moonlight top right
+  if (uNight > 0.001) {
+    float l = dot(col, vec3(.3,.59,.11));
+    vec3 nightc = mix(vec3(l), col, 0.35) * vec3(0.30, 0.37, 0.56) + vec3(0.012, 0.018, 0.05);
+    nightc += vec3(0.07,0.08,0.11) * smoothstep(0.9, 0.0, distance(uv, vec2(0.21, 0.05))*4.0);
+    nightc = mix(nightc, nightc*1.12, mk.r*0.4);
+    col = mix(col, nightc, uNight);
+  }
+  gl_FragColor = vec4(col, 1.0);
+}`;
+function sh(t, s){ const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if(!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(o); return o; }
+const prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog); gl.useProgram(prog);
+const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+const ap = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap, 2, gl.FLOAT, false, 0, 0);
+const U = n => gl.getUniformLocation(prog, n);
+function tex(unit, img){ const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); }
+function load(src){ return new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = src; }); }
+function render(p){ // p: {t, night, colour, flow, bad, sweep}
+  gl.viewport(0, 0, RW, RH);
+  gl.uniform4f(U('uView'), VIEW.u0, VIEW.uw, VIEW.v0, VIEW.vh);
+  gl.uniform1f(U('uTime'), p.t); gl.uniform1f(U('uNight'), p.night||0); gl.uniform1f(U('uColour'), p.colour||0);
+  gl.uniform1f(U('uFlowAmt'), p.flow||0); gl.uniform1f(U('uBad'), p.bad?1:0); gl.uniform1f(U('uSweep'), p.sweep===false?0:1);
+  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+}
+
+/* ================= timing of the wows (one cycle of the live demo = 14 s) ================= */
+const LEN = 20; // the look's length shown in the dock (0:20)
+const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t*t*(3-2*t); };
+const CYCLE = 14;
+function wow(kind, t){ // t = seconds since ▶ ; returns amount 0..1
+  if (kind === 'night') return ss(0.3, 6.3, t) * (1 - ss(12, 14, t));
+  if (kind === 'colour') return ss(0.3, 8.3, t) * (1 - ss(12, 14, t));
+  return 0;
+}
+
+/* ================= icons (24 grid, the kit's stroke) ================= */
+const I = {
+ close:'<path d="M6 6l12 12M18 6L6 18"/>', down:'<path d="M6 9l6 6 6-6"/>',
+ wall:'<rect x="9" y="3.5" width="11" height="9" rx="1"/><path d="M9 8h11M14.5 3.5v9M11 12.5l-6.5 8"/>',
+ pause:'<path d="M9 6v12M15 6v12" style="stroke-width:3"/>', stop:'<rect x="7" y="7" width="10" height="10" rx="1.5"/>',
+ play:'<path d="M8.5 5.5l10 6.5-10 6.5z"/>', spark:'<path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9zM18.5 16l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>',
+ wand:'<path d="M4 20L14.5 9.5M13 8l3 3M16 3.5v2M20.5 8h-2M19 4.5l-1.4 1.4M7 4v2M6 5h2"/>', full:'<path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/>',
+ clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', info:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.1"/>',
+ image:'<rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/>',
+ film:'<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 9h17M8 5v4M12 5v4M16 5v4"/><path d="M10 12.2l4.5 2.3-4.5 2.3z"/>',
+ book:'<path d="M3.5 6c3-1.2 6-1.2 8.5.8 2.5-2 5.5-2 8.5-.8v12c-3-1.2-6-1.2-8.5.8-2.5-2-5.5-2-8.5-.8zM12 6.8v12"/>',
+ star:'<path d="M12 3.8l2.5 5.2 5.6.7-4.1 3.9 1 5.6-5-2.7-5 2.7 1-5.6-4.1-3.9 5.6-.7z"/>',
+ compass:'<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>', user:'<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/>',
+ search:'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>', sliders:'<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
+ check:'<path d="M5 12.5l4.5 4.5L19 7.5" style="stroke-width:3"/>', quake:'<path d="M12 4l-2 5 3 2-3 4 2 5"/>'
+};
+const ic = (n, cls='') => `<svg viewBox="0 0 24 24" class="${cls}">${I[n]}</svg>`;
+
+/* ================= the phone's UI, from the kit's parts ================= */
+const LOOKS = [['pl','Premium claro'],['pd','Premium escuro'],['yl','Playful claro'],['yd','Playful escuro']];
+const LOOKNAME = Object.fromEntries(LOOKS);
+const fmt = s => `0:${String(Math.floor(s)).padStart(2,'0')}`;
+function topCard(){ return `<div class="topfade"></div><div class="topbar"><div class="disc">${ic('close')}</div><div class="title">Belém Tower</div><div class="disc chosen" style="box-shadow:var(--relief),var(--sh3),0 0 0 2.5px #F2B544">${ic('wall')}</div><div class="disc">${ic('down')}</div></div>`; }
+function navCard(){ return `<div class="navbar"><div style="display:flex;flex-direction:column;align-items:center"><div class="guide"><img src="img/azu.png"></div><div class="gl">Guide</div></div>
+  <div class="it" style="color:var(--about)">${ic('info')}About</div><div class="it" style="color:var(--media)">${ic('image')}Media</div>
+  <div class="it on" style="color:var(--anim)"><div class="ic">${ic('film')}</div>Animate</div><div class="it" style="color:var(--stories)">${ic('book')}Stories</div><div class="it" style="color:var(--play)">${ic('star')}Games</div></div>`; }
+function navApp(){ return `<div class="navbar" style="justify-content:space-evenly"><div class="it on">${ic('compass')}Explore</div><div style="display:flex;flex-direction:column;align-items:center"><div class="guide"><img src="img/azu.png"></div><div class="gl">Guide</div></div><div class="it">${ic('user')}You</div></div>`; }
+function thumb(kind){ const f = kind==='night' ? 'brightness(.42) sepia(.2) hue-rotate(180deg) saturate(1.6)' : kind==='colour' ? 'sepia(.65) saturate(1.7) hue-rotate(-12deg)' : 'grayscale(.2) contrast(1.1)';
+  return `<div class="th" style="background-image:url(img/wall.jpg);background-size:900% auto;background-position:${kind==='quake'?'62% 70%':kind==='colour'?'45% 45%':'4% 60%'};filter:${f}"></div>`; }
+function row(kind, title, line, on){ return `<div class="row glass${on?' on':''}">${thumb(kind)}<div class="tx"><div class="tt">${title}</div><div class="tl">${line}</div></div><div class="disc${on?' chosen':''}">${ic(on?'pause':'play')}${on?`<span class="tick">${ic('check')}</span>`:''}</div></div>`; }
+const SCRIPTS = {
+  night: {pill:'c. 1700 · dusk', lines:['The sun goes down behind Belém.', ' The river keeps running to the sea.']},
+  colour:{pill:'c. 1700 · as it was', lines:['Before the blue, the painter saw colour.', ' Ochre roofs, green hills, a grey-green river.']}
+};
+function dock(kind, t){ const s = SCRIPTS[kind]; const pos = Math.min(LEN, t*LEN/CYCLE*1.0); const k = t < CYCLE*0.5 ? 0 : 1;
+  const read = k===0 ? `<mark>${s.lines[0]}</mark><span>${s.lines[1]}</span>` : `<span class="dim">${s.lines[0]}</span><mark>${s.lines[1]}</mark>`;
+  return `<div class="pill glass">${ic('clock')}${s.pill}</div>
+  <div class="dock glass"><span class="hand"></span><div class="prog"><i style="width:${(pos/LEN*100).toFixed(1)}%"></i></div><div class="grab"></div>
+   <div class="ctl"><div class="disc chosen">${ic('pause')}<span class="tick">${ic('check')}</span><span class="hand" style="border-radius:50%"></span></div><div class="disc s">${ic('stop')}</div><div class="disc s">${ic('spark')}</div>
+   <div class="time">${fmt(pos)} / ${fmt(LEN)}</div><div class="disc s off">${ic('wand')}</div><div class="disc s">${ic('full')}</div></div>
+   <div class="eyebrow">Playing · the whole wall</div><div class="read">${read}</div></div>`; }
+function listPage(){ return `<div class="band"></div><div class="apage"><div class="h">ANIMATE</div>
+  <div class="seg"><div class="keys"><div class="k on">Wall <small>3</small></div><div class="k">Pictures <small>4</small></div><div class="k">3D <small>1</small></div></div><div class="chip glass">Any time ${ic('sliders')}</div></div>
+  ${row('night','Night falls','whole wall · c. 1700 · 0:20')}
+  ${row('colour','The colours of 1700','whole wall · c. 1700 · 0:20')}
+  ${row('quake','The earthquake','whole wall · 1755 · 0:40')}
+  </div><div class="tap" style="left:309px;top:262px"></div>`; }
+function settings(){ return `<div class="sheet glass"><span class="hand"></span><div class="grab" style="width:44px;height:5px;border-radius:3px;background:var(--ink2);opacity:.5;margin:0 auto 8px"></div><div class="st">Motion</div>
+  <div class="opt"><div class="o"><b>Follow the phone</b><span>Your phone says: full motion</span></div><div class="radio"></div></div>
+  <div class="opt"><div class="o"><b>Full</b></div><div class="radio"></div></div>
+  <div class="opt"><div class="o"><b>Calm</b><span>The wall stays still. What you ask for still plays.</span></div><div class="radio on"></div></div>
+  <div class="opt"><div class="o"><b>Reduced</b><span>Still, and changes fade in place</span></div><div class="radio"></div></div>
+  <div class="opt" style="border-top:1px solid var(--sunk);margin-top:4px"><div class="o"><b>Living wall</b><span>The river and the sky move gently</span></div><div class="switch"></div></div></div>`; }
+function topApp(){ return `<div class="topfade"></div><div class="topbar"><div class="disc">${ic('search')}</div><div class="title">Explore</div><div class="disc">${ic('user')}</div></div>`; }
+
+const STATES = {
+  rest:   {name:'Em repouso · vida calma (rio e céu)', gl: t => ({t, flow:1}), ui: () => topApp() + navApp()},
+  list:   {name:'Pedir · Card › Animate › Wall', gl: t => ({t, flow:1}), ui: () => '<div class="pageveil"></div>' + topCard() + listPage() + navCard()},
+  night:  {name:'Noite a tocar', gl: t => ({t, flow:1, night: wow('night', t)}), ui: t => topCard() + dock('night', t) + navCard()},
+  colour: {name:'A cor a entrar (alastra do lugar)', gl: t => ({t, flow:1, colour: wow('colour', t)}), ui: t => topCard() + dock('colour', t) + navCard()},
+  calm:   {name:'Calm · parede parada', gl: t => ({t, flow:0}), ui: () => topCard() + settings() + navCard()},
+  // options
+  badflow:{name:'Opção B · tudo ondula', gl: t => ({t, flow:1, bad:true}), ui: () => topApp() + navApp()},
+  veil:   {name:'Opção B · noite = véu escuro', gl: t => ({t, flow:1}), ui: t => `<div class="veil" style="opacity:${wow('night', t)}"></div>` + topCard() + dock('night', t) + navCard()},
+  fade:   {name:'Opção B · a cor funde (sem varrer)', gl: t => ({t, flow:1, colour: wow('colour', t), sweep:false}), ui: t => topCard() + dock('colour', t) + navCard()},
+  floatbtn:{name:'Opção B · botão «wow» na parede', gl: t => ({t, flow:1}), ui: () => topApp() + `<div class="disc chosen" style="position:absolute;left:250px;top:330px;width:62px;height:62px">${ic('spark')}</div>` + navApp()},
+};
+const phones = [];
+function phone(state, look, scale, cap, opt){
+  const cell = document.createElement('div'); cell.className = 'cell'; cell.style.setProperty('--cw', (390*scale)+'px');
+  cell.dataset.state = state; cell.dataset.look = look;
+  cell.innerHTML = `<div class="pwrap" style="--s:${scale}"><div class="phone look-${look}"><canvas class="wall" width="${Math.round(390*Math.max(1,scale*2))}" height="${Math.round(844*Math.max(1,scale*2))}"></canvas><div class="ui"></div></div></div>
+   <div class="cap"><span class="mq">MAQUETA</span><b>${LOOKNAME[look]}</b> · ${cap || STATES[state].name}${opt&&opt.rec?'<span class="recom">RECOMENDADO</span>':''}${opt&&opt.why?`<span class="why">${opt.why}</span>`:''}</div>`;
+  const o = {cell, state, look, cv: cell.querySelector('canvas'), ui: cell.querySelector('.ui'), lastUi: ''};
+  o.ctx = o.cv.getContext('2d'); phones.push(o); return cell;
+}
+function frame(o, t){
+  const S = STATES[o.state]; render(S.gl(t)); o.ctx.drawImage(gl_c, 0, 0, o.cv.width, o.cv.height);
+  const h = S.ui(t); if (h !== o.lastUi) { o.ui.innerHTML = h; o.lastUi = h; }
+}
+function build(){
+  const q = new URLSearchParams(location.search);
+  if (q.get('solo')) { // one phone, full size, for the prints
+    document.body.innerHTML = '<div id="solo" style="padding:8px;display:inline-block"></div>';
+    document.getElementById('solo').appendChild(phone(q.get('solo'), q.get('look') || 'pl', 1, q.get('cap') || null));
+    return;
+  }
+  const L = document.getElementById('looks'); const s = 0.62;
+  for (const st of ['rest','list','night','colour','calm']) {
+    const lab = document.createElement('div'); lab.className = 'rowlabel'; lab.textContent = STATES[st].name; L.appendChild(lab);
+    const g = document.createElement('div'); g.className = 'grid g4'; L.appendChild(g);
+    for (const [lk] of LOOKS) g.appendChild(phone(st, lk, s));
+  }
+  const O = document.getElementById('options');
+  const opts = [
+    ['Rio e céu', [['rest','Opção A · só a tinta corre',{rec:1}],['badflow','Opção B · tudo ondula',{why:'as juntas e o vidrado ondulam: parece avaria'}]]],
+    ['Noite', [['night','Opção A · gradação azul-noite',{rec:1}],['veil','Opção B · véu escuro por cima',{why:'apaga a tinta e fica um ecrã escuro, não uma noite'}]]],
+    ['Cor', [['colour','Opção A · alastrar do lugar, orla dourada',{rec:1}],['fade','Opção B · fundir no sítio',{why:'menos «wow»; fica como forma de Reduzir movimento'}]]],
+    ['Onde se pede', [['list','Opção A · Card › Animate › Wall',{rec:1}],['floatbtn','Opção B · botão ✦ sobre a parede',{why:'botão no mundo encolhe com a distância; peça nova fora do kit'}]]],
+  ];
+  for (const [title, list] of opts) {
+    const h = document.createElement('h3'); h.textContent = title; O.appendChild(h);
+    const g = document.createElement('div'); g.className = 'grid g3'; O.appendChild(g);
+    for (const [st, cap, o] of list) g.appendChild(phone(st, 'pl', 0.5, cap, o));
+  }
+  const F = document.getElementById('final'); const g = document.createElement('div'); g.className = 'grid g5'; F.appendChild(g);
+  for (const st of ['rest','list','night','colour','calm']) g.appendChild(phone(st, 'pl', 0.5));
+}
+let FROZEN = null;
+window.M1 = { freeze(t){ FROZEN = t; for (const o of phones) frame(o, t); } };
+(async () => {
+  const [w, f, m, p] = await Promise.all(['img/wall.jpg','img/flow_map.png','img/masks.png','img/colour_layer.jpg'].map(load));
+  tex(0, w); tex(1, f); tex(2, m); tex(3, p);
+  gl.useProgram(prog); gl.uniform1i(U('uWall'), 0); gl.uniform1i(U('uFlow'), 1); gl.uniform1i(U('uMask'), 2); gl.uniform1i(U('uPaint'), 3);
+  build(); await document.fonts.ready;
+  const t0 = performance.now();
+  const visible = new Set(); const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
+  phones.forEach(o => io.observe(o.cell));
+  phones.forEach(o => frame(o, 0));
+  function loop(){ if (FROZEN === null) { const t = ((performance.now() - t0) / 1000) % CYCLE; for (const o of phones) if (visible.has(o.cell)) frame(o, t); }
+    requestAnimationFrame(loop); }
+  requestAnimationFrame(loop); window.M1.ready = true;
+})();
+</script>
+</body>
+</html>
