@@ -1,7 +1,7 @@
 # U-KIT-ONE-LOOK · app-tab (kit) + all clients · the app looks exactly like the kit demo; clients cannot choose a look
 Size: L
 Stage: plan
-Base: (set at launch)
+Base: cf443e4e4
 Paths: TileStories/Assets/Framework/*; TileStories/Assets/Apps/LivingRoom/*; proj_guides/domains/app-tab/kit.md; proj_guides/domains/app-tab/valores.md; tools/kit_lint.py; tools/kit_lint.baseline; tools/tests/test_kit_lint.py; tools/token_lint.baseline; tools/owners.json
 Model: Opus, high
 
@@ -57,13 +57,13 @@ The kit default per part; demo AND app use it with no look arguments:
 ## Acceptance
 | # | Dimension | Acceptance | Proof | Expected | State |
 |---|---|---|---|---|---|
-| 1 | design | each part: demo row and real page side by side, identical, 4 looks; card bar = cradle | img: TestEvidence/rounds/U-KIT-ONE-LOOK/demo_vs_app.jpg | identical | open |
-| 2 | code | no client sets a look member | script: kit_lint | pass | open |
-| 3 | code | demo vs real resolved style equal for every listed part | test: DemoEqualsAppSceneTests | pass | open |
-| 4 | navigation | card bar cradle on section choice; guide button follows the one-mascot rule | test: PoiCardNavBarSceneTests | pass | open |
-| 5 | editor | the moved look choices are App tab rows with ▶ demo; the card's look rows are gone | test: EditorIndexTests | pass | open |
-| 6 | data | stored client look settings migrated or dropped | test: CardDataMigrationTests | pass | open |
-| 7 | settings | n/a: no visitor choice changes | n/a | — | open |
+| 1 | design | each part: demo row and real page side by side, identical, 4 looks; card bar = cradle | img: TestEvidence/rounds/U-KIT-ONE-LOOK/demo_vs_app.jpg | identical | open: missing TestEvidence/rounds/U-KIT-ONE-LOOK/demo_vs_app.jpg |
+| 2 | code | no client sets a look member | script: kit_lint | pass | open: proof must start with img: / test: / run: / file: / n/a: |
+| 3 | code | demo vs real resolved style equal for every listed part | test: DemoEqualsAppSceneTests | pass | open: no results newer than the code in TestEvidence/rounds/U-KIT-ONE-LOOK |
+| 4 | navigation | card bar cradle on section choice; guide button follows the one-mascot rule | test: PoiCardNavBarSceneTests | pass | open: no results newer than the code in TestEvidence/rounds/U-KIT-ONE-LOOK |
+| 5 | editor | the moved look choices are App tab rows with ▶ demo; the card's look rows are gone | test: EditorIndexTests | pass | open: no results newer than the code in TestEvidence/rounds/U-KIT-ONE-LOOK |
+| 6 | data | stored client look settings migrated or dropped | test: CardDataMigrationTests | pass | open: no results newer than the code in TestEvidence/rounds/U-KIT-ONE-LOOK |
+| 7 | settings | n/a: no visitor choice changes | n/a | — | open: proof must start with img: / test: / run: / file: / n/a: |
 
 - **Defaults page (29 Dez):** https://claude.ai/artifact/BwtcqRDwPs7iCQ6LDJM7ks — proposed default per component; build list in `U-KIT-ONE-LOOK.kit_changes.md`. Waits for his OK on the red list.
 
@@ -77,3 +77,10 @@ The kit default per part; demo AND app use it with no look arguments:
 ## Developer feedback 29 Dec, 15:00 (parts sheets)
 - The proof is ONE final print per real variant of each part (e.g. nav bar: main, card), 4 looks, the part alone, default state. No repeated rows from many demo pages.
 - Many demo pages repeat the same part: each variant gets ONE canonical demo. The duplicates are listed in this round and removed in the follow-up round U-KIT-DEMO-DEDUP (S).
+
+## Developer comments 29 Dec, 15:50 (final defaults page) — in force
+- **The ONE glass value = what TsTextPanel (item text panel) shows today**, per look; in the two DARK looks +0.02 opacity. This answers the open per-look glass question.
+- **Every surface uses it:** panels (goal panel, Guide panel…), chips, chip rows, buttons, item bar, dock, bars. No opaque buttons or panels anywhere (he found chips and several panels opaque, the dark goal panel more opaque than the rest).
+- **Sunk bar (sub-row):** the one glass + the sunk shading and glow for depth (never 100 % transparent where there is no shading); over a panel it reads nearly opaque by stacking, not by its own value.
+- **Glint line on buttons/chips:** today a straight white line on top; it must follow the button's curve as a real glint (all 4 looks).
+- **Proof:** a test measures the SEEN opacity of every surface part on the demo prints and fails if any part differs from the token (extend GlassSeenSceneTests to all surface parts).
