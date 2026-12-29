@@ -1,4 +1,5 @@
 // The hand shows the way on the real scene: taps, scrolls, opens.
+// The card starts in another section than the story's picture (About), so the way has its bar tap.
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -71,6 +72,21 @@ namespace TileStories.Tests
             yield return CardTestInput.EffectsDone();
             yield return Frames(4);
             Assert.IsTrue(Sheet.IsOpen && Card.ShownPoiId == Painting, "precondition: the painting's card");
+        }
+
+        private string _from;
+
+        private IEnumerator OpenInAnotherSection()
+        {
+            yield return OpenAtTheTop();
+            var other = Sheet.Nav.Model.BarSections.LastOrDefault(s => s.Key != SectionOf(Story) && s.Targets.Count > 0);
+            Assert.IsNotNull(other, "precondition: a bar section besides the story's");
+            _from = other.Targets[0];
+            Sheet.Nav.JumpToBlock(_from, "", _ => 0f);
+            yield return CardTestInput.UntilStill(Sheet);
+            yield return CardTestInput.EffectsDone();
+            yield return Frames(4);
+            Assert.AreEqual(other.Key, Sheet.Nav.CurrentSection?.Key, "precondition: the card stands in " + other.Key);
         }
 
         private string TowerPath(bool world = false, int picture = 0)
@@ -149,9 +165,7 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator TheHand_TapsTheBarItem_TheStackScrolls_ThePageOpens_ThenTheDetailIsLitOnIt()
         {
-            yield return OpenAtTheTop();
-            string about = Sheet.Nav.CurrentSection.Key;
-            Assert.AreNotEqual(SectionOf(Story), about, "precondition: the story is in another section");
+            yield return OpenInAnotherSection();
             Assert.IsTrue(Show(TowerPath()), "the show runs");
             Assert.IsTrue(Director.Playing, "the hand plays the way");
             CollectionAssert.AreEqual(new[] { ReachKind.BarItem, ReachKind.Scroll, ReachKind.Link }, Director.Steps.Select(s => s.Reach).ToArray(),
@@ -160,7 +174,7 @@ namespace TileStories.Tests
             Assert.AreEqual(GuideShowDirector.Phase.Glide, Director.Now, "it glides to the bar item first");
             yield return Until(() => Sheet.Nav.CurrentSection?.Key == SectionOf(Story), "the bar's tap changed the section");
             yield return UntilEnded();
-            CollectionAssert.AreEqual(new[] { "tap BarItem " + SectionOf(Story), "Scroll " + Story, "tap Link 1", "show" }, Director.Log);
+            CollectionAssert.AreEqual(new[] { "tap BarItem " + SectionOf(Story), "Scroll " + Story, "tap Link 0", "show" }, Director.Log);
             var media = MediaService.Of(Session);
             Assert.IsTrue(media.IsOpen && media.Levels.Last() == MediaDepthRule.Item, "Media's item page opened from the picture's preview");
             Assert.IsTrue(media.Set.Items.Any(r => r.id == media.State.Item || r.file == media.State.Item), "the item is a record of the painting's media set: " + media.State.Item);
@@ -237,17 +251,18 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator AVisitorsRealTap_MidWay_JumpsToTheEnd()
         {
-            yield return OpenAtTheTop();
+            yield return OpenInAnotherSection();
             Assert.IsTrue(Show("poi:" + Painting + "/b:" + Story + "/m:0/@0.3,0.3,0.06,0.06"));
             yield return Until(() => Director.Now == GuideShowDirector.Phase.Glide, "the hand on its way");
-            var title = Sheet.Stack.HeaderSlot;
-            yield return CardTestInput.Tap(title.panel, new Vector2(title.worldBound.center.x, title.worldBound.yMin + 12f));
+            var here = Sheet.Stack.SlotOfBlock(_from);
+            yield return CardTestInput.Tap(here.panel, new Vector2(here.worldBound.center.x, Mathf.Max(here.worldBound.yMin, Sheet.Stack.Scroll.contentViewport.worldBound.yMin) + 12f));
             yield return Frames(2);
             Assert.IsFalse(Director.Playing, "the visitor's hand wins: " + string.Join(" | ", Director.Log));
             Assert.Contains("skip", Director.Log);
             Assert.IsFalse(Director.Hand.HandShown, "the hand gone");
             for (int i = 0; i < 240 && Card.ShowMark.On == null; i++) yield return null;
-            Assert.IsNotNull(Card.ShowMark.Frame, "the target shown at once");
+            Assert.IsNotNull(Card.ShowMark.Frame, "the target shown at once: the corners on the story's picture (DC-245)");
+            Assert.IsFalse(MediaService.Of(Session).IsOpen, "an @area opens no page");
             yield return CardTestInput.UntilStill(Sheet);
             Assert.IsTrue(InView(Story), "the card at the target");
         }
@@ -255,7 +270,7 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator TheHandOff_TakesTheSameSteps_WithNoHand()
         {
-            yield return OpenAtTheTop();
+            yield return OpenInAnotherSection();
             Session.Config.guide.focus.hand = false;
             Assert.IsTrue(Show("poi:" + Painting + "/b:" + Story));
             bool seen = false;
@@ -269,7 +284,7 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator ReduceMotion_NoGlideNoTrail_TheRingAndTheTap()
         {
-            yield return OpenAtTheTop();
+            yield return OpenInAnotherSection();
             ThemeController.SetMotion(MotionLevel.Reduced, false);
             Assert.IsTrue(Show("poi:" + Painting + "/b:" + Story));
             bool hand = false, ring = false;
@@ -364,6 +379,12 @@ namespace TileStories.Tests
             }
         }
 
+        private void CloseMedia()
+        {
+            var media = MediaService.Of(Session);
+            for (int i = 0; i < 4 && media.IsOpen; i++) media.Close();
+        }
+
         private static IEnumerator Shot(string phase, string what, string look)
         {
             yield return new WaitForEndOfFrame();
@@ -383,7 +404,7 @@ namespace TileStories.Tests
                 {
                     yield return Frames(4);
                     string tag = "_" + f.name + "_" + look;
-                    yield return OpenAtTheTop();
+                    yield return OpenInAnotherSection();
                     Show(TowerPath());
                     yield return Until(() => Director.Index == 0 && Director.Now == GuideShowDirector.Phase.Glide && Director.PhaseTime > 0.5f, "arriving at the bar item");
                     yield return Print("1_bar" + tag);
@@ -397,7 +418,7 @@ namespace TileStories.Tests
                     yield return Print("4_lit" + tag);
                     if (style == "premium" && mode == "light")
                     {
-                        Sheet.Takeover.Close();
+                        CloseMedia();
                         yield return OpenAtTheTop();
                         Show("poi:" + Painting + "/b:" + Text);
                         yield return Until(() => Director.Hand != null && Director.Hand.PillShown, "scrolling", 6f);
@@ -413,7 +434,7 @@ namespace TileStories.Tests
                         yield return Print("5_fade" + tag);
                         yield return UntilEnded();
                     }
-                    if (Sheet.Takeover.IsOpen) Sheet.Takeover.Close();
+                    CloseMedia();
                     SelectionEventBus.Clear();
                     yield return Frames(4);
                 }

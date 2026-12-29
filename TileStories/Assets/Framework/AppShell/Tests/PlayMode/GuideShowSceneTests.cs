@@ -1,5 +1,5 @@
 // The guide shows a block: panel, Mini, lit block, Up (U-DC9).
-// DC-77, DC-85: the panel folds into the Mini, the card scrolls to the block and marks it (a point: the camera corners; a block: the gold bar, U-DC15, DC-221);
+// DC-77, DC-85: the panel folds into the Mini, the card scrolls to the block and marks it (a point on a story picture: the corners on the card, DC-245; a block: the gold bar, DC-221);
 // Up brings the chat back, Stay keeps the panel; U-DC10: the bar slides out and back. Print walk: TestEvidence/Guide/udc9_<what>_<format>_<look>.png.
 using System.Collections;
 using System.Collections.Generic;
@@ -14,6 +14,7 @@ using TileStories.Card;
 using TileStories.Data;
 using TileStories.DevTools;
 using TileStories.Guide;
+using TileStories.Media;
 using TileStories.Services;
 using TileStories.Wall;
 
@@ -23,7 +24,7 @@ namespace TileStories.Tests
     public class GuideShowSceneTests : SearchSceneFixture
     {
         private const string Painting = "painting", Poor = "lamp_military";
-        private const string Gallery = "block_5", ThenNow = "block_12", Text = "block_21";
+        private const string Story = "block_19", Text = "block_21";
         private const string Says = "Here, on the left: the King's Tower over the river.";
         private static MainScreenHost Main => MainScreenHost.Current;
         private static AppRouter Router => AppScreens.Router;
@@ -109,7 +110,7 @@ namespace TileStories.Tests
         {
             yield return Open(Painting, SheetStopRule.Stop.Half);
             yield return OpenThePanel();
-            Assert.IsTrue(Run(CardShowActions.ShowMedia, Painting, Gallery, "0", "0.3,0.35", Says), "show_media runs");
+            Assert.IsTrue(Run(CardShowActions.ShowMedia, Painting, Story, "0", "0.3,0.35", Says), "show_media runs on the story's picture");
             yield return UntilShown();
 
             var mini = Panels.Floating;
@@ -122,12 +123,13 @@ namespace TileStories.Tests
             StringAssert.Contains("King's", mini.Line.text, "the words said");
             Assert.Less(mini.worldBound.height, 140f, "the Mini is the head's height: " + mini.worldBound.height);
 
-            Assert.IsTrue(InView(Gallery), "the card scrolled to the block");
+            Assert.IsTrue(InView(Story), "the card scrolled to the block");
             var corners = Card.ShowMark.Frame;
             Assert.IsNotNull(corners, "a point: the camera corners");
             Assert.IsNull(Card.ShowMark.Bar, "no bar on a point");
-            Assert.IsTrue(Sheet.Stack.SlotOfBlock(Gallery).Contains(corners), "the corners stand on the gallery's picture");
-            var frame = Sheet.Stack.SlotOfBlock(Gallery).Q(className: "card-image").worldBound;
+            Assert.IsTrue(Sheet.Stack.SlotOfBlock(Story).Contains(corners), "DC-245: the corners stand on the story's picture, no page opens");
+            Assert.IsFalse(MediaService.Of(Session).IsOpen, "no item page for a point");
+            var frame = CardImage.FramesIn(Sheet.Stack.SlotOfBlock(Story))[0].worldBound;
             var at = corners.Target.Value;
             var seen = new Rect(corners.worldBound.position + at.position, at.size);
             Assert.AreEqual((ShowFrameRule.PointSize, ShowFrameRule.PointSize), (at.width, at.height), "DC-173: a 44 pt frame on a point");
@@ -176,7 +178,7 @@ namespace TileStories.Tests
             Assert.AreEqual(slot.worldBound.xMin - ShowFrameRule.BarGap, bar.worldBound.xMax, 0.5f, "LY2-21: 10 pt from the block's box");
             Assert.GreaterOrEqual(bar.worldBound.xMin, 0f, "on the screen");
             var gold = Color.clear;
-            Assert.IsTrue(ThemeController.TryResolverFor(bar, out var theme) && theme.TryColour("--ts-wall-mark", out gold), "precondition: the CTA gold");
+            Assert.IsTrue(ThemeController.TryResolverFor(bar, out var theme) && theme.TryColour(TsShowFrame.GoldToken, out gold), "precondition: the CTA gold");
             Assert.AreEqual(gold, ((HelperBar)bar).Ink, "in the CTA gold (the helpers' bar, C13)");
             Assert.LessOrEqual(bar.worldBound.yMax, Sheet.Stack.Scroll.worldBound.yMax, "clipped to the card's scroller");
         }
@@ -185,11 +187,12 @@ namespace TileStories.Tests
         public IEnumerator FromTheMini_TheCardRises_AndTheGuidesMiniStandsAtItsFoot()
         {
             yield return Open(Painting, SheetStopRule.Stop.Peek);
-            Assert.IsTrue(Run(CardShowActions.ShowBlock, Painting, ThenNow, "", "0.5,0.5"));
+            Assert.IsTrue(Run(CardShowActions.ShowBlock, Painting, Story, "", "0.5,0.5"), "a point on the story's picture");
             yield return UntilShown();
+            Assert.IsNotNull(Card.ShowMark.Frame, "the corners on the story's picture");
             Assert.That(Card.FlowPlace, Is.EqualTo(CardFlowRule.Place.Half).Or.EqualTo(CardFlowRule.Place.Full), "the card rises from the Mini to show it");
             Assert.IsTrue(Panels.ShowsMini && Panels.Floating != null && Panels.Floating.Collapsed, "the guide's Mini at the card's foot");
-            Assert.IsTrue(InView(ThenNow));
+            Assert.IsTrue(InView(Story));
         }
 
         [UnityTest]
@@ -211,7 +214,7 @@ namespace TileStories.Tests
                 yield return Frames(4);
                 yield return Open(Painting, SheetStopRule.Stop.Full);
                 yield return OpenThePanel();
-                Assert.IsTrue(Run(CardShowActions.ShowMedia, Painting, Gallery, "0", "0.3,0.35", Says));
+                Assert.IsTrue(Run(CardShowActions.ShowMedia, Painting, Story, "0", "0.3,0.35", Says));
                 yield return UntilShown();
                 string tag = (width == 390 ? "phone" : "tablet");
                 yield return Print("bar_after_show_" + tag);
@@ -265,10 +268,10 @@ namespace TileStories.Tests
                     _tour.Threads.For(Painting).Asked("What is the tower on the left?");
                     yield return OpenThePanel();
                     yield return Print("panel" + tag);
-                    Run(CardShowActions.ShowMedia, Painting, Gallery, "0", "0.3,0.35", Says);
+                    Run(CardShowActions.ShowMedia, Painting, Story, "0", "0.3,0.35", Says);
                     yield return UntilShown();
                     yield return Print("mini_lit" + tag);
-                    Run(CardShowActions.ShowMedia, Painting, ThenNow, "0", "0.75,0.55", "And this is the same corner today, after 1755.");
+                    Run(CardShowActions.ShowMedia, Painting, Story, "0", "0.75,0.55", "And this is the palace the story tells.");
                     yield return UntilShown();
                     yield return Print("mini_lit2" + tag);
                     _tour.Voice.Stop();

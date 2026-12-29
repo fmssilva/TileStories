@@ -1,4 +1,5 @@
 // A tour step's cues on the real LivingRoom scene (U-DC16).
+// Each d: cue opens the story picture's record on Média's item page, its gold frame on the detail (DC-245).
 // Its prints are the round's Game view walk (TestEvidence/U-DC16/udc16_cue_<n>_<word>.png).
 using System.Collections;
 using System.Collections.Generic;
@@ -8,6 +9,7 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
+using TileStories.AppShell;
 using TileStories.Card;
 using TileStories.Data;
 using TileStories.DevTools;
@@ -21,7 +23,7 @@ namespace TileStories.Tests
     [Category("AppShell")]
     public class CueFrameSceneTests : SearchSceneFixture
     {
-        private const string Painting = "painting", Picture = "block_10";
+        private const string Painting = "painting", Picture = "block_19";
         private const string Line = "Look: the long palace, its corner tower, and a fountain for the fireworks.";
         private static readonly (string Id, string Word, Rect Rect)[] Details =
         {
@@ -33,7 +35,7 @@ namespace TileStories.Tests
         private PoiCardSheetView Sheet => Card.Sheet;
         private GuideTourHost _tour;
         private POIData _place;
-        private string _tourBefore;
+        private string _tourBefore, _record, _addedItem;
 
         [UnityTearDown]
         public IEnumerator Restore()
@@ -41,7 +43,10 @@ namespace TileStories.Tests
             _tour?.Runner?.Stop();
             _tour?.Voice?.Stop();
             if (_place != null && _tourBefore != null) _place.tour = JsonUtility.FromJson<GuideScript>(_tourBefore);
-            if (Session != null) CardHost.Of(Session).UseMedia(new List<MediaRecord>());
+            for (int i = 0; i < 4 && Session != null && MediaService.Of(Session).IsOpen; i++) MediaService.Of(Session).Close();
+            if (_addedItem != null) _place?.media?.items?.Remove(_addedItem);
+            _addedItem = null;
+            if (Session != null) CardHost.Of(Session).UseMedia(null);
             Card?.ShowMark.Clear();
             SelectionEventBus.Clear();
             yield return null;
@@ -55,14 +60,21 @@ namespace TileStories.Tests
             for (int i = 0; i < 120 && Session.Config == null; i++) yield return null;
             _place = Session.Config.pois.Single(p => p.id == Painting);
             _tourBefore = JsonUtility.ToJson(_place.tour ?? new GuideScript());
-            CardHost.Of(Session).UseMedia(new List<MediaRecord>
+            var records = new List<MediaRecord>();
+            foreach (string json in Directory.GetFiles(Path.Combine(Application.dataPath, "Apps/LivingRoom/Data/media"), "*.json"))
             {
-                new MediaRecord
+                var real = JsonUtility.FromJson<MediaRecord>(File.ReadAllText(json));
+                if (real == null) continue;
+                if (real.file == File0)
                 {
-                    id = "m_painting_1", file = File0,
-                    regions = Details.Select(d => new MediaRegion { id = d.Id, name = new List<ScopeCell> { new("en", "the " + d.Word) }, rect = RegionRectRule.Stored(d.Rect) }).ToList(),
-                },
-            });
+                    _record = real.id;
+                    real.regions = Details.Select(d => new MediaRegion { id = d.Id, name = new List<ScopeCell> { new("en", "the " + d.Word) }, rect = RegionRectRule.Stored(d.Rect) }).ToList();
+                }
+                records.Add(real);
+            }
+            Assert.IsNotNull(_record, "precondition: the story's first picture has a record");
+            if (_place.media?.items != null && !_place.media.items.Contains(_record)) { _place.media.items.Add(_record); _addedItem = _record; }
+            CardHost.Of(Session).UseMedia(records);
             var cues = Details.Select(d => new GuideCue { at = new List<ScopeCell> { new("en", d.Word) }, target = RegionLookupRule.Path(Painting, Picture, 0, d.Id) }).ToList();
             if (gone != null) cues = new List<GuideCue> { new GuideCue { at = new List<ScopeCell> { new("en", gone) }, target = RegionLookupRule.Path(Painting, Picture, 0, "dgone00") } };
             _place.tour = new GuideScript
@@ -86,19 +98,13 @@ namespace TileStories.Tests
             Assert.IsNull(Card.ShowMark.On, "precondition: nothing marked");
         }
 
-        private Vector2 CentreOf(Rect natural)
+        private static string PointShown()
         {
-            var frame = Sheet.Stack.SlotOfBlock(Picture).Q(className: "card-image");
-            var texture = frame.Q(className: "card-image__picture").resolvedStyle.backgroundImage.texture;
-            var at = RegionRectRule.InFrame(natural, (float)texture.width / texture.height, frame.layout.width / frame.layout.height);
-            return frame.worldBound.position + new Vector2(at.center.x * frame.layout.width, at.center.y * frame.layout.height);
-        }
-
-        private Vector2? CornersCentre()
-        {
-            var corners = Card.ShowMark.Frame;
-            if (corners?.Target == null || corners.worldBound.width <= 0f) return null;
-            return corners.worldBound.position + corners.Target.Value.center;
+            var page = MediaPageMount.Current?.Page;
+            if (page == null || !MediaPageMount.Current.View.IsOpen) return null;
+            var frame = page.Picture?.Chosen;
+            bool drawn = frame != null && frame.resolvedStyle.display == DisplayStyle.Flex && frame.worldBound.width > 0f;
+            return drawn ? page.State.Point : null;
         }
 
         private static IEnumerator Print(string name)
@@ -119,22 +125,28 @@ namespace TileStories.Tests
             Assert.IsTrue(_tour.Runner.Playing, "precondition: the tour plays");
 
             var seen = new List<string>();
+            var media = MediaService.Of(Session);
+            var trace = new List<string>();
+            string last = "";
             for (int frame = 0; frame < 1200 && seen.Count < Details.Length && _tour.Runner.Playing; frame++)
             {
                 yield return null;
-                var at = CornersCentre();
-                if (!at.HasValue) continue;
-                var centre = at.Value;
+                string point = PointShown();
+                string now = fired.LastOrDefault() + ">" + (media.IsOpen ? media.State.Page?.Point ?? "-" : "shut") + "/" + (point ?? "-") + " [" + string.Join(" | ", _tour.Shows.Log) + "]";
+                if (now != last) trace.Add(Time.frameCount + ":" + (last = now));
+                if (point == null) continue;
                 foreach (var d in Details)
-                    if (!seen.Contains(d.Word) && fired.LastOrDefault() == d.Word && Vector2.Distance(centre, CentreOf(d.Rect)) < 3f)
+                    if (!seen.Contains(d.Word) && fired.LastOrDefault() == d.Word && point == ShowTarget.Detail + ":" + d.Id)
                     {
                         seen.Add(d.Word);
+                        Assert.AreEqual(_record, media.State.Item, "the story picture's own record");
                         yield return Print("cue_" + seen.Count + "_" + d.Word);
                     }
             }
             CollectionAssert.AreEqual(new[] { "palace", "tower", "fountain" }, fired, "each cue fired once, at its word, in the line's order");
-            CollectionAssert.AreEqual(new[] { "palace", "tower", "fountain" }, seen, "the camera corners stood on each detail in turn (U-DC15)");
-            Assert.IsTrue(Sheet.Stack.SlotOfBlock(Picture).Contains(Card.ShowMark.Frame), "on the picture's block");
+            CollectionAssert.AreEqual(new[] { "palace", "tower", "fountain" }, seen, "the item page's gold frame stood on each detail in turn (DC-245): " + string.Join(" ; ", trace));
+            Assert.IsTrue(media.IsOpen && media.Levels.Last() == MediaDepthRule.Item, "Média's item page, not a zoom in the card");
+            Assert.IsNull(Card.ShowMark.Frame, "no corners left on the card");
         }
 
         [UnityTest]
@@ -149,6 +161,7 @@ namespace TileStories.Tests
             Assert.IsTrue(fired, "precondition: the cue's word was reached");
             for (int i = 0; i < 10; i++) yield return null;
             Assert.IsNull(Card.ShowMark.On, "nothing is marked");
+            Assert.IsFalse(MediaService.Of(Session).IsOpen, "no item page opens for a gone detail");
         }
     }
 }
