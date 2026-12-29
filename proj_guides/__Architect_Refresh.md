@@ -61,6 +61,8 @@ Ler depois de cada compactação e sempre que o developer pedir. §0-§7 = resum
 
 **Vigiar:** nenhum agente fica mais de 30 min sem linha de estado. Ao lançar um agente, marco um lembrete de 30 min; sem linha nova no `.progress.md` → pergunto-lhe logo (SendMessage) o que faz e o que falta.
 
+**Domínio a domínio (29 Dez, ele):** fecha-se um domínio de cada vez (no máximo 2 em paralelo) com um doc de decisão final validado por ele (maqueta | demo | app real por decisão); ver BOARD «MODO NOVO».
+
 **App real primeiro (29 Dez, ele):** uma ronda de kit ou de tab App só fecha com prints da **app real** (cena LivingRoom) de cada ecrã que usa o elemento, ao lado da demo; a demo sozinha nunca prova nada.
 
 **Fechar:** `round_check` verde → revisor novo (M e L) → abro os prints. Apago o ficheiro da ronda só depois de o builder entregar o relatório final (o hook dele precisa do ficheiro): digo-lhe «fecha e entrega» e espero. **Pronto** = prova aberta por mim; palavras de estado não são prova.
