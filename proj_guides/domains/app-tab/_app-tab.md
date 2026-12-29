@@ -360,3 +360,5 @@ Fonte: auditoria U-KIT-SCAN (21 Dez), `TestEvidence/rounds/U-KIT-SCAN/fixes.md` 
 ![looks](screens/pecas-looks.jpg)
 
 ### Notas
+
+**Auditoria 29 Dez (`TestEvidence/review_29dez/audit_real_vs_kit.md`):** (1) vidro de `TsVolume` fora de `VolumeRule.Seen` → no ecrã sai a metade do token → U-KIT-GLASS-SEEN; o remendo do papel Premium opaco da R8 é revisto aí. (2) `--ts-topbar-over-media` escuro nos 4 looks sem decisão dele → U-KIT-TOPBAR-E. (3) Peso do texto sem limite pelo tamanho → U-KIT-TYPE-WEIGHT. (4) Provas: só páginas de demo, 18 caminhos de print → U-TOOLS-REALPRINT.

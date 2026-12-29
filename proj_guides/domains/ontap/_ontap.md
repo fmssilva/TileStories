@@ -29,3 +29,5 @@ Demo: App › 1.2.8 › On tap in the world (▶ `OnTapWorldDemo`: open, Media o
 - Balão Playful mais pequeno que a ot5 e sem subtítulo. Rec.: ronda de aspeto do On tap, pelos tokens `--ts-cmp-place-float-*`. `TestEvidence/review_29dez/img/mundo-01.jpg`
 - Defeito: em Away o mini-mapa tapa o canto do painel (`WallPlanFlow.Seat`). `TestEvidence/review_29dez/img/mundo-02.jpg`
 - Azu em cima do título do balão no Playful: decisão em `../guide/_guide.md`. `TestEvidence/review_29dez/img/mundo-04.jpg`
+
+**Auditoria 29 Dez:** o botão Media caiu na R2 U-CARD-MEDIA-PREVIEW (6456dba): a oferta lê o conjunto de média do cartão (`CardActions.cs:35,58-63`) e `OnTapPlace.Facts` nunca é preenchido (`OnTapRecords.cs:61`). OT-11 continua (Guide · About · Media · Save). Ronda U-ONTAP-MEDIA (S). Prova: `TestEvidence/review_29dez/img/audit-04.jpg`.
