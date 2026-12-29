@@ -364,6 +364,22 @@ class OneGlassUnderAnOptionTests(unittest.TestCase):
         self.assertTrue(kit_lint.glass_bad("var(--ts-glass-sheet)", kit_lint.glass_faces(), kit_lint.look_vars({"ts-buttons-soft"})))
 
 
+class TwoGlassLevelsTests(unittest.TestCase):
+    """Section 7 (U-CL-CARD-3-D): exactly two glass levels -- the one glass, and the Sheet glass on the kit's paper owners only."""
+
+    def test_the_sheet_glass_on_a_paper_owner_is_green_in_every_look(self):
+        self.assertEqual([], kit_lint.glass_bad("var(--ts-glass-sheet)", kit_lint.glass_faces(), kit_lint.look_vars(), paper=True))
+
+    def test_the_sheet_glass_off_the_paper_owners_is_red(self):
+        self.assertTrue(kit_lint.glass_bad("var(--ts-glass-sheet)", kit_lint.glass_faces(), kit_lint.look_vars()))
+
+    def test_a_paper_owner_gets_no_third_glass(self):
+        self.assertEqual(4, len(kit_lint.glass_bad("var(--ts-el-role-guide)", kit_lint.glass_faces(), kit_lint.look_vars(), paper=True)))
+
+    def test_the_paper_owners_are_the_kit_sheet_and_bar(self):
+        self.assertEqual({"Surfaces.uss", "Nav.uss"}, {p.rsplit("/", 1)[1] for p in kit_lint.SHEET_GLASS_OWNERS})
+
+
 class _Out(list):
     def append(self, msg, key=None):
         super().append(msg)

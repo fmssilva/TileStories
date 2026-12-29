@@ -837,7 +837,7 @@
     /* V12d (G-A D9): the track from the first dot to the last (half a stop cell in) */
     --ts-subrow-stop-half: 30px;
     /* U-CL-CARD-3: the ring mark's line, a share of its side (the markers' ring pictures) */
-    --ts-el-ring-mark-stroke: 0.06;
+    --ts-el-ring-mark-stroke: 0.1;
     /* U-CL-CARD-3: the ring's outer edge, a share of its side */
     --ts-el-ring-mark-reach: 0.9;
     --ts-arch-rise: 0.32;
@@ -1604,36 +1604,36 @@
        the sheet's material) */
     --ts-family-about-light: rgba(15, 184, 199, 0.549019635);
     --ts-family-about-light-2: rgba(138, 218, 255, 0.4509804);
-    /* The light that sweeps the rim of the block being read (R11 v3): white at full strength on light metal, the family's
-       second hue at about half strength on dark metal */
-    --ts-family-about-sweep: var(--ts-pal-glass-grey-50);
+    /* The light that sweeps the rim of the block being read (TsReadingLight): the family's hue at 0.7 in both modes
+       (U-CL-CARD-3-D, kit_gaps choice) */
+    --ts-family-about-sweep: rgba(240, 200, 110, 0.7);
     --ts-family-stories-light: rgba(209, 79, 69, 0.549019635);
     --ts-family-stories-light-2: rgba(223, 158, 83, 0.4509804);
-    --ts-family-stories-sweep: var(--ts-pal-glass-grey-50);
+    --ts-family-stories-sweep: rgba(235, 140, 170, 0.7);
     --ts-family-media-light: rgba(66, 126, 220, 0.549019635);
     --ts-family-media-light-2: rgba(109, 200, 229, 0.4509804);
-    --ts-family-media-sweep: var(--ts-pal-glass-grey-50);
+    --ts-family-media-sweep: rgba(110, 200, 230, 0.7);
     --ts-family-guides-light: rgba(66, 126, 220, 0.549019635);
     --ts-family-guides-light-2: rgba(109, 200, 229, 0.4509804);
-    --ts-family-guides-sweep: var(--ts-pal-glass-grey-50);
+    --ts-family-guides-sweep: rgba(190, 210, 110, 0.7);
     --ts-family-play-light: rgba(222, 94, 73, 0.549019635);
     --ts-family-play-light-2: rgba(241, 169, 91, 0.4509804);
-    --ts-family-play-sweep: var(--ts-pal-glass-grey-50);
+    --ts-family-play-sweep: rgba(240, 170, 90, 0.7);
     --ts-family-visit-light: rgba(63, 147, 50, 0.549019635);
     --ts-family-visit-light-2: rgba(104, 191, 128, 0.4509804);
-    --ts-family-visit-sweep: var(--ts-pal-glass-grey-50);
+    --ts-family-visit-sweep: rgba(180, 150, 235, 0.7);
     --ts-family-community-light: rgba(222, 94, 73, 0.549019635);
     --ts-family-community-light-2: rgba(241, 169, 91, 0.4509804);
-    --ts-family-community-sweep: var(--ts-pal-glass-grey-50);
+    --ts-family-community-sweep: rgba(240, 205, 120, 0.7);
     --ts-family-ar-light: rgba(66, 126, 220, 0.549019635);
     --ts-family-ar-light-2: rgba(109, 200, 229, 0.4509804);
-    --ts-family-ar-sweep: var(--ts-pal-glass-grey-50);
+    --ts-family-ar-sweep: rgba(120, 215, 200, 0.7);
     --ts-family-meta-light: rgba(160, 145, 120, 0.549019635);
     --ts-family-meta-light-2: rgba(205, 195, 170, 0.4509804);
-    --ts-family-meta-sweep: var(--ts-pal-glass-grey-50);
+    --ts-family-meta-sweep: rgba(205, 195, 170, 0.7);
     --ts-family-navigation-light: rgba(150, 175, 60, 0.549019635);
     --ts-family-navigation-light-2: rgba(200, 215, 120, 0.4509804);
-    --ts-family-navigation-sweep: var(--ts-pal-glass-grey-50);
+    --ts-family-navigation-sweep: rgba(200, 215, 120, 0.7);
     --ts-app-glass-edge: rgba(20, 17, 13, 0.12);
     --ts-dot-look: rgb(216, 106, 0);
     --ts-dot-lost: rgb(217, 48, 37);
@@ -1765,7 +1765,7 @@
     /* MD-623 + AT-66: the Animate family in its group colour (magenta); its variants by the rule of GroupColours */
     --ts-family-animate-light-2: rgba(250, 152, 159, 0.4509804);
     /* MD-623 + AT-66: the Animate family in its group colour (magenta); its variants by the rule of GroupColours */
-    --ts-family-animate-sweep: rgb(255, 255, 255);
+    --ts-family-animate-sweep: rgba(231, 171, 93, 0.7);
     /* MD-623 + AT-66: the Animate family in its group colour (magenta); its variants by the rule of GroupColours */
     --ts-family-animate-glass: rgba(229, 206, 214, 0.55);
     /* MD-679 the 3D and 360 tiles' stage: light beige in every look, as the mockup (md-01, ly_gal_s_pd/yd) */
@@ -1845,14 +1845,17 @@
     --ts-dot-ring: rgb(255, 255, 255);
     /* AT-255 (U-CL V12): the V12d final mock */
     --ts-chevron-light-edge: rgba(20, 17, 13, 0.3);
-    /* The rim's metal band, the band the moving light rides (_3.3 S4a: wider in light so the light reads) */
-    --ts-rim-band: 3px;
+    /* The rim's metal band, the band the reading light rides (U-CL-CARD-3-D: 6 light, 3 dark, kit_gaps choice wider) */
+    --ts-rim-band: 6px;
     /* AT-261 (U-CL KIT-AUDIT) */
     --ts-live-comet-width: 2px;
     /* AT-221 (U-CL C5 p2): the CTA's one hand line width (TsRoughFrame weight cta); = bold where no style sets it */
     --ts-hand-cta: 3.4px;
-    /* The rim light's width in degrees of its turn (R11 v3: narrower on dark metal) */
-    --ts-rim-sweep-arc: 62;
+    /* U-CL-CARD-3-D (dc-15): the wash tone (level 1): the chosen accent at this alpha; 1st use the Navigation bar's chosen
+       pill */
+    --ts-surf-tone-wash-alpha: 0.22;
+    /* The reading light's width in degrees of its turn (U-CL-CARD-3-D: 120 light, 90 dark, kit_gaps choice wider) */
+    --ts-rim-sweep-arc: 120;
     --ts-app-glass-blur: 28;
     --ts-live-seen: 1.52;
     /* U-CL K9a (AT-186): the light bold chevron's face alpha; was PageTokens.uss' own */
@@ -2316,7 +2319,7 @@
     --ts-statusrow-gap: 12px;
     --ts-subrow-stop-cell: 60px;
     --ts-subrow-stop-half: 30px;
-    --ts-el-ring-mark-stroke: 0.06;
+    --ts-el-ring-mark-stroke: 0.1;
     --ts-el-ring-mark-reach: 0.9;
     --ts-arch-rise: 0.32;
     --ts-scrim-start: 40;
@@ -2736,34 +2739,34 @@
     --ts-clear: rgba(0, 0, 0, 0);
     --ts-family-about-light: rgba(15, 184, 199, 0.419607848);
     --ts-family-about-light-2: rgba(138, 218, 255, 0.298039228);
-    --ts-family-about-sweep: rgba(240, 200, 110, 0.4509804);
+    --ts-family-about-sweep: rgba(240, 200, 110, 0.7);
     --ts-family-stories-light: rgba(209, 79, 69, 0.419607848);
     --ts-family-stories-light-2: rgba(223, 158, 83, 0.298039228);
-    --ts-family-stories-sweep: rgba(235, 140, 170, 0.4509804);
+    --ts-family-stories-sweep: rgba(235, 140, 170, 0.7);
     --ts-family-media-light: rgba(66, 126, 220, 0.419607848);
     --ts-family-media-light-2: rgba(109, 200, 229, 0.298039228);
-    --ts-family-media-sweep: rgba(110, 200, 230, 0.4509804);
+    --ts-family-media-sweep: rgba(110, 200, 230, 0.7);
     --ts-family-guides-light: rgba(66, 126, 220, 0.419607848);
     --ts-family-guides-light-2: rgba(109, 200, 229, 0.298039228);
-    --ts-family-guides-sweep: rgba(190, 210, 110, 0.4509804);
+    --ts-family-guides-sweep: rgba(190, 210, 110, 0.7);
     --ts-family-play-light: rgba(222, 94, 73, 0.419607848);
     --ts-family-play-light-2: rgba(241, 169, 91, 0.298039228);
-    --ts-family-play-sweep: rgba(240, 170, 90, 0.4509804);
+    --ts-family-play-sweep: rgba(240, 170, 90, 0.7);
     --ts-family-visit-light: rgba(63, 147, 50, 0.419607848);
     --ts-family-visit-light-2: rgba(104, 191, 128, 0.298039228);
-    --ts-family-visit-sweep: rgba(180, 150, 235, 0.4509804);
+    --ts-family-visit-sweep: rgba(180, 150, 235, 0.7);
     --ts-family-community-light: rgba(222, 94, 73, 0.419607848);
     --ts-family-community-light-2: rgba(241, 169, 91, 0.298039228);
-    --ts-family-community-sweep: rgba(240, 205, 120, 0.4509804);
+    --ts-family-community-sweep: rgba(240, 205, 120, 0.7);
     --ts-family-ar-light: rgba(66, 126, 220, 0.419607848);
     --ts-family-ar-light-2: rgba(109, 200, 229, 0.298039228);
-    --ts-family-ar-sweep: rgba(120, 215, 200, 0.4509804);
+    --ts-family-ar-sweep: rgba(120, 215, 200, 0.7);
     --ts-family-meta-light: rgba(160, 145, 120, 0.419607848);
     --ts-family-meta-light-2: rgba(205, 195, 170, 0.298039228);
-    --ts-family-meta-sweep: rgba(205, 195, 170, 0.4509804);
+    --ts-family-meta-sweep: rgba(205, 195, 170, 0.7);
     --ts-family-navigation-light: rgba(150, 175, 60, 0.419607848);
     --ts-family-navigation-light-2: rgba(200, 215, 120, 0.298039228);
-    --ts-family-navigation-sweep: rgba(200, 215, 120, 0.4509804);
+    --ts-family-navigation-sweep: rgba(200, 215, 120, 0.7);
     --ts-app-glass-edge: rgba(255, 255, 255, 0.14);
     --ts-dot-look: rgb(216, 106, 0);
     --ts-dot-lost: rgb(217, 48, 37);
@@ -2868,7 +2871,7 @@
     --ts-family-animate-text: rgb(243, 203, 232);
     --ts-family-animate-light: rgba(194, 97, 171, 0.419607848);
     --ts-family-animate-light-2: rgba(250, 152, 159, 0.298039228);
-    --ts-family-animate-sweep: rgba(231, 171, 93, 0.4509804);
+    --ts-family-animate-sweep: rgba(231, 171, 93, 0.7);
     --ts-family-animate-glass: rgba(43, 29, 39, 0.7);
     --ts-media-stage: rgb(206, 198, 185);
     --ts-on-wall-mark: rgb(42, 24, 0);
@@ -2911,10 +2914,11 @@
     --ts-dot-ok: rgb(46, 158, 79);
     --ts-dot-ring: rgb(255, 255, 255);
     --ts-chevron-light-edge: rgba(255, 255, 255, 0.38);
-    --ts-rim-band: 1px;
+    --ts-rim-band: 3px;
     --ts-live-comet-width: 1.5px;
     --ts-hand-cta: 3.4px;
-    --ts-rim-sweep-arc: 40;
+    --ts-surf-tone-wash-alpha: 0.26;
+    --ts-rim-sweep-arc: 90;
     --ts-app-glass-blur: 24;
     --ts-state-strong-lightness: 0.44;
     --ts-state-strong-saturation: 0.72;
@@ -2984,6 +2988,74 @@
     --ts-cmp-card-quote-bar: 48px;
     --ts-cmp-card-preview-fade: 48px;
     --ts-cmp-card-page-room: 48px;
+    /* U-CL-CARD-3-D (was CardTokens.uss): the block frame's 9-slice shadow, how far it reaches outside the slot */
+    --ts-cmp-card-frame-shadow-out: -16px;
+    /* U-CL-CARD-3-D (was CardTokens.uss): a picture's bleed past the frame's side padding (minus --ts-space-4) */
+    --ts-cmp-card-frame-bleed: -16px;
+    /* U-CL-CARD-3-D (was CardTokens.uss): the frame's inner corner (block radius less the outer line) */
+    --ts-cmp-card-frame-inner-radius: 19px;
+    /* U-CL-CARD-3-D (was CardTokens.uss): the frame groove's corner */
+    --ts-cmp-card-frame-groove-radius: 16px;
+    /* U-CL-CARD-3-D (was CardTokens.uss): how far a section sheet lies over the one before */
+    --ts-cmp-card-section-overlap: -16px;
+    /* U-CL-CARD-3-D (was CardTokens.uss): the section opener's full-width line */
+    --ts-cmp-card-section-line: 2px;
+    /* U-CL-CARD-3-D (was CardTokens.uss): how far the guide's panel rises over the hero's foot */
+    --ts-cmp-card-hero-piece-over: -96px;
+    /* U-CL-CARD-3-D (was CardTokens.uss): the hero words' room for that panel */
+    --ts-cmp-card-hero-piece-room: 96px;
+    /* U-CL-CARD-3-D (was CardTokens.uss): the header slot's ends, clear of the head's buttons */
+    --ts-cmp-card-header-end: 64px;
+    /* U-CL-CARD-3-D (was CardTokens.uss): the hero's kicker and its one line */
+    --ts-cmp-card-hero-line-size: 15px;
+    /* U-CL-CARD-3-D (was CardTokens.uss): the gap under the hero's last row */
+    --ts-cmp-card-hero-words-inset: 4px;
+    /* U-CL-CARD-3-D (was CardTokens.uss): an open section's side gutter */
+    --ts-cmp-card-open-gutter: 24px;
+    /* U-CL-CARD-3-D (was CardTokens.uss): minus the gutter: a picture's bleed to the screen's edges */
+    --ts-cmp-card-open-bleed: -24px;
+    /* U-CL-CARD-3-D (was CardTokens.uss): an open section's top over its eyebrow */
+    --ts-cmp-card-open-section-top: 48px;
+    /* U-CL-CARD-3-D (was CardTokens.uss): the first open section's top */
+    --ts-cmp-card-open-section-top-first: 40px;
+    /* U-CL-CARD-3-D (was CardTokens.uss): an open section's foot */
+    --ts-cmp-card-open-section-foot: 56px;
+    /* U-CL-CARD-3-D (was CardTokens.uss): the space over a block after the first */
+    --ts-cmp-card-open-block-gap: 24px;
+    /* U-CL-CARD-3-D (was CardTokens.uss): the start's tiles */
+    --ts-cmp-card-open-tile: 24px;
+    /* U-CL-CARD-3-D (was CardTokens.uss): the start tiles' top corners */
+    --ts-cmp-card-open-tile-radius: 24px;
+    /* U-CL-CARD-3-D (was CardTokens.uss): the start's wave */
+    --ts-cmp-card-open-wave: 30px;
+    /* U-CL-CARD-3-D (was CardTokens.uss): the gap a drawn start keeps under a divider */
+    --ts-cmp-card-open-divider-gap: 40px;
+    /* U-CL-CARD-3-D (was CardTokens.uss): the stack's foot clear of the floating bar (gap + bar + room) */
+    --ts-cmp-card-bar-clearance: 108px;
+    /* U-CL-CARD-3-D (was CardTokens.uss): the spotlight's ring */
+    --ts-cmp-card-spotlight-ring: 56px;
+    /* U-CL-CARD-3-D (was CardTokens.uss): the spotlight ring's line */
+    --ts-cmp-card-spotlight-ring-width: 3px;
+    /* U-CL-CARD-3-D (was CardTokens.uss): the spotlight ring's radius */
+    --ts-cmp-card-spotlight-ring-radius: 28px;
+    /* U-CL-CARD-3-D (was CardTokens.uss): the slider's line */
+    --ts-cmp-card-slider-line: 3px;
+    /* U-CL-CARD-3-D (was CardTokens.uss): today_map: a bridge side's small picture */
+    --ts-cmp-card-today-thumb: 120px;
+    /* U-CL-CARD-3-D (was CardTokens.uss): related: a carousel card's width */
+    --ts-cmp-card-related: 140px;
+    /* U-CL-CARD-3-D (was CardTokens.uss): the card's Mini over the wall, above the AR zoom buttons */
+    --ts-cmp-card-mini-bottom: 88px;
+    /* U-CL-CARD-3-D (was CardTokens.uss): the card's Mini, its widest */
+    --ts-cmp-card-mini-max-width: 480px;
+    /* U-CL-CARD-3-D (was CardTokens.uss): the pages layout: the next page's cue at the right edge */
+    --ts-cmp-card-page-peek: 32px;
+    /* U-CL-CARD-3-D (was CardTokens.uss): the hero words' back label, its fuller outline */
+    --ts-text-halo-wide-width: 1.5px;
+    /* U-CL-CARD-3-D (was CardTokens.uss): the hero words' back label, its wider glow */
+    --ts-text-halo-wide-blur: 18px;
+    /* U-CL-CARD-3-D (was CardTokens.uss): the media grid's cell height */
+    --ts-grid-cell-height: 120px;
     /* AT-267 (U-CL KIT-U4A, fixed in KIT-U5): the bar is 56 pt in every look (valores.md); the Lab still says 64 */
     --ts-navbar-height: 56;
     --ts-navbar-disc-raised: 48;
@@ -2991,6 +3063,22 @@
     --ts-navbar-pill-inset: 3;
     --ts-cmp-card-dropcap-pitch: 1.6;
     --ts-cmp-card-dropcap-lift: 0.16;
+    /* U-CL-CARD-3-D (was CardTokens.uss): where card_block_shadow.png is sliced (16 px margin + 20 px radius) */
+    --ts-cmp-card-frame-shadow-slice: 36;
+    /* U-CL-CARD-3-D (was CardTokens.uss): at Full the hero with the guide's panel is this share of the sheet (DC-324/325) */
+    --ts-cmp-card-hero-piece-full: 0.552;
+    /* U-CL-CARD-3-D (was CardTokens.uss): the camera strip Full leaves above the sheet (Leave A Camera Strip) */
+    --ts-cmp-card-sheet-top-gap: 48;
+    /* U-CL-CARD-3-D (was CardTokens.uss): the hero never shorter than this (HeroRule.Height) */
+    --ts-cmp-card-hero-min-height: 200;
+    /* U-CL-CARD-3-D (was CardTokens.uss): the hero words clear of the floating bar, a plain number */
+    --ts-cmp-card-bar-clear: 108;
+    /* U-CL-CARD-3-D (was CardTokens.uss): how far the hero reaches past the bar for the bar to lie on the picture */
+    --ts-cmp-card-bar-hero-margin: 24;
+    /* U-CL-CARD-3-D (was CardTokens.uss): the floating Guide button's gap above what lies under it */
+    --ts-cmp-card-fab-gap: 12;
+    /* U-CL-CARD-3-D (was CardTokens.uss): the swipe tracks' slice of the next card at rest */
+    --ts-cmp-card-track-peek: 32;
     --ts-font-body: url("/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Regular UITK.asset");
     --ts-font-body-halo: url("/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Regular UITK Halo.asset");
     --ts-font-body-medium: url("/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Medium UITK.asset");
@@ -3024,7 +3112,7 @@
     --ts-gold-ink: rgb(98, 72, 24);
     --ts-field-raised: rgb(253, 252, 250);
     --ts-surf-glass-panel: rgba(251, 250, 247, 0.895);
-    --ts-glass-sheet: rgba(251, 250, 247, 0.84);
+    --ts-glass-sheet: rgb(251, 250, 247);
     --ts-glass-stack: rgba(251, 250, 247, 0.96);
     --ts-navbar-cta-ink: rgb(178, 124, 22);
     --ts-glass-media: rgba(251, 250, 247, 0.4);
@@ -3237,7 +3325,7 @@
     --ts-field-raised: rgb(50, 47, 42);
     --ts-navbar-cta-ink: var(--ts-wall-mark);
     --ts-surf-glass-panel: rgba(26, 27, 30, 0.985);
-    --ts-glass-sheet: rgba(26, 27, 30, 0.9);
+    --ts-glass-sheet: rgb(26, 27, 30);
     --ts-glass-stack: rgb(26, 27, 30);
     --ts-glass-media: rgba(26, 27, 30, 0.48);
     --ts-glass-stage: rgba(26, 27, 30, 0.3);

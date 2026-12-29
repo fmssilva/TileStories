@@ -51,7 +51,6 @@ namespace TileStories.Services
         public const string PanelSettings = UiShared + "/PanelSettings.asset";
         public const string ComponentsUss = UiComponents + "/Components.uss";
         public const string ElementTokensUss = UiComponents + "/ElementTokens.uss";
-        public const string CardTokensUss = Cards + "/CardTokens.uss";
         public const string PoiCardUss = Cards + "/PoiCard.uss";
         public const string MarkerPrefab = Markers + "/POI_Marker.prefab";
         public const string ClusterPrefab = Markers + "/POI_Cluster.prefab";

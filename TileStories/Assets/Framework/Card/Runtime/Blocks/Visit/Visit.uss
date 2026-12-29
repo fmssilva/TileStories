@@ -1,5 +1,5 @@
 /* The visit blocks still laid out here: today_map and related.
-   practical_info and wall_locator are kit parts (U-CL-CARD-3 B3a); only CardTokens.uss --ts-* tokens, no literals (_3.1 section 3, _3.3).
+   practical_info and wall_locator are kit parts (U-CL-CARD-3 B3a); only the theme's --ts-* tokens, no literals (_3.1 section 3, _3.3).
    UI Toolkit USS only: no web-CSS gap / cursor / calc (UI Toolkit drops them with a warning). */
 
 /* ---- today_map: static, bridge. The map (or the wall-to-today pair), the coordinates, the Directions button ---- */
@@ -20,7 +20,7 @@
 }
 
 .card-today__thumb {
-    height: var(--ts-today-thumb);
+    height: var(--ts-cmp-card-today-thumb);
 }
 
 /* from the wall to today: the App tab's Secondary chevron (TsChevron, AT-86), placed only */
@@ -48,8 +48,8 @@
 /* the card token is the NARROWEST a card may be; RelatedBlockView stretches the cards so a whole number of them fills the strip
    (CardTrackRule), and this width is what shows until the strip has a size */
 .card-related__card {
-    width: var(--ts-related-card);
-    min-width: var(--ts-related-card);
+    width: var(--ts-cmp-card-related);
+    min-width: var(--ts-cmp-card-related);
     flex-shrink: 0;
     margin-right: var(--ts-space-3);
 }

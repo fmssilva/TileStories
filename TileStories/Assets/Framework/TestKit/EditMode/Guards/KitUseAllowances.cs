@@ -501,7 +501,6 @@ namespace TileStories.Editor.Tests
                 ["Assets/Framework/Card/Runtime/Navigation/Screen/NavTint.cs"] = (2, "A7"),
                 ["Assets/Framework/Card/Runtime/Sheet/Screen/BlockStackView.cs"] = (1, "A7"),
                 ["Assets/Framework/Card/Runtime/Sheet/Screen/CardImage.cs"] = (2, "A7"),
-                ["Assets/Framework/Card/Runtime/Sheet/Screen/Light/RimLightView.cs"] = (3, "A7"),
                 ["Assets/Framework/Card/Runtime/Sheet/Screen/OpenSectionView.cs"] = (3, "A7"),
                 ["Assets/Framework/Find/Runtime/Screen/Minimap/MinimapView.cs"] = (7, "A14"),
                 ["Assets/Framework/Guide/Runtime/Mascot/Screen/AzuOnCardView.cs"] = (3, "A3"),

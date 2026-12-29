@@ -89,7 +89,7 @@ namespace TileStories.Editor.Tests
                     else differ.Add(look.Name + " " + name + ": Lab " + want + ", Unity " + (got ?? "(missing)"));
                 }
             }
-            Assert.Greater(matched, 6 * 370, "precondition: six looks of 370+ tokens each were compared (AT-261, U-KIT-CLEAN: the retired and dead names gone)");
+            Assert.Greater(matched, 6 * 365, "precondition: six looks of 365+ tokens each were compared (AT-261, U-KIT-CLEAN, U-CL-CARD-3-D: the retired and dead names gone, the rim light Unity's)");
             Assert.Less(labOnly, 6 * 15, "precondition: only the Lab-only values are left out");
             TestContext.WriteLine("[Parity] " + matched + " values match, " + differ.Count + " differ, " + kept + " Unity keeps, " + labOnly + " Lab-only (6 looks)");
             Assert.IsEmpty(differ, differ.Count + " differ (" + matched + " match):\n" + string.Join("\n", differ.Take(40)));
@@ -125,13 +125,10 @@ namespace TileStories.Editor.Tests
         [Test]
         public void TheCardLevelMetrics_LiveOnlyInTheTheme()
         {
-            string uss = File.ReadAllText("Assets/Framework/Card/Runtime/Sheet/Screen/CardTokens.uss");
-            var declared = new HashSet<string>(Regex.Matches(uss, @"(--ts-[a-z0-9-]+)\s*:").Cast<Match>().Select(m => m.Groups[1].Value));
+            Assert.IsFalse(File.Exists("Assets/Framework/Card/Runtime/Sheet/Screen/CardTokens.uss"), "the card has no token sheet of its own (U-CL-CARD-3-D)");
             var card = Theme().ToTable().Card.All;
-            Assert.Greater(card.Count, 20, "precondition: the theme holds the Lab's card metrics");
-            var ownForCSharp = new[] { "--ts-navbar-height", "--ts-navbar-disc-raised" };
-            Assert.IsEmpty(card.Where(t => declared.Contains(t.Name) && !ownForCSharp.Contains(t.Name)).Select(t => t.Name),
-                "declared twice: the theme and CardTokens.uss");
+            Assert.Greater(card.Count, 20, "precondition: the theme holds the card metrics");
+            Assert.IsTrue(card.Any(t => t.Name == "--ts-cmp-card-sheet-top-gap"), "the card's numbers C# reads are the theme's");
         }
 
         private static readonly IReadOnlyCollection<string> UnityAhead = ThemeTableImport.UnityAhead;

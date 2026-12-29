@@ -22,10 +22,7 @@ namespace TileStories.Card
         [SerializeField] private WallSession wallSession;
         private CardTimeChip _timeChip;
 
-        [Tooltip("CardTokens.uss: the card's own --ts-* tokens (its sizes; the colours and scales are the app theme's)")]
-        [SerializeField] private StyleSheet tokens;
-
-        [Tooltip("PoiCard.uss: the card's container, written only with the tokens")]
+        [Tooltip("PoiCard.uss: the card's container, written only with the theme's tokens")]
         [SerializeField] private StyleSheet cardStyle;
 
         [Tooltip("The blocks' looks, added after the container: CardParts.uss, then one Blocks/<Family>/<Family>.uss per family")]
@@ -164,7 +161,7 @@ namespace TileStories.Card
             if (Sheet != null) return;
             var root = GetComponent<UIDocument>().rootVisualElement;
             ThemeController.Apply(root);
-            Sheet = new PoiCardSheetView(root, BlockRegistry.Shared, CardStyleSheets.InOrder(tokens, cardStyle, blockStyles));
+            Sheet = new PoiCardSheetView(root, BlockRegistry.Shared, CardStyleSheets.InOrder(cardStyle, blockStyles));
             Sheet.CloseRequested += SelectionEventBus.Clear;
             Sheet.GroupTapped = OpenGalleryFromBar;
             Sheet.Nav.TargetViewed += block => _blocksSeen.Add(block);

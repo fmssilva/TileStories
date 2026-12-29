@@ -36,13 +36,11 @@ namespace TileStories.Card
             foreach (var part in new[] { stack.HeaderSlot, sheet.Slots.Top, stack.Footer, sheet.Slots.Bottom, stack.Scroll.contentContainer })
                 part.RegisterCallback<GeometryChangedEvent>(_ => Apply());
             stack.Scroll.contentViewport.RegisterCallback<GeometryChangedEvent>(OnViewportResized);
-            stack.Scroll.RegisterCallback<PointerDownEvent>(_ =>
+            Gesture.Watch(stack.Scroll, () =>
             {
                 _fingerOnStack = true;
                 StopGliding();
-            }, TrickleDown.TrickleDown);
-            stack.Scroll.RegisterCallback<PointerUpEvent>(_ => FingerLifted(), TrickleDown.TrickleDown);
-            stack.Scroll.RegisterCallback<PointerCancelEvent>(_ => FingerLifted(), TrickleDown.TrickleDown);
+            }, FingerLifted);
         }
 
         public void Bind(CardNavigationSettings nav)

@@ -1,6 +1,6 @@
-// U-DC24 prints on the real LivingRoom scene: the painting's card body at Full against the LY2 / DC3 mockup -- the About section
-// («— ABOUT», QUICK FACTS rows, Its life, DID YOU KNOW?), the fun fact turned, a life dot's tap (the wall's year + the chip) and the
-// Stories section; 4 looks on the phone, Premium light + Playful dark in the other formats. Prints only (Explicit):
+// Card body prints on the real LivingRoom scene, judged beside the mockups.
+// The painting's About, fun fact, life dot and Stories; the bar; a near-empty card (lamp_economic) at Half and Full.
+// Four looks on the phone, two in the other formats. Prints only (Explicit).
 using System.Collections;
 using System.IO;
 using System.Linq;
@@ -154,6 +154,45 @@ namespace TileStories.Tests
                 }
             }
             finally { if (phase == "pill") CardHost.Of(Session).ApplyCardSettings(shipped); }
+        }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_CardBlocks([Values("before", "after")] string phase)
+        {
+            const string Folder = "rounds/U-CL-CARD-3-D/raw";
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                yield return null;
+                foreach (var (style, mode) in Looks)
+                {
+                    string look = Look(style, mode);
+                    yield return Full();
+                    yield return Print(phase + "_1_full_" + look, Folder);
+                    yield return SectionAtTop("About");
+                    yield return Print(phase + "_2_about_" + look, Folder);
+                    yield return SectionAtTop("Stories");
+                    yield return Print(phase + "_2b_stories_" + look, Folder);
+                    Sheet.SetStop(SheetStopRule.Stop.Half);
+                    yield return CardTestInput.UntilSettled(Sheet, 0.6f);
+                    yield return CardTestInput.EffectsDone();
+                    yield return Frames(6);
+                    yield return Print(phase + "_3_half_" + look, Folder);
+                    SelectionEventBus.Select("lamp_economic");
+                    yield return CardTestInput.UntilSettled(Sheet);
+                    Sheet.SetStop(SheetStopRule.Stop.Half);
+                    yield return CardTestInput.UntilSettled(Sheet, 0.6f);
+                    yield return CardTestInput.EffectsDone();
+                    yield return Frames(6);
+                    yield return Print(phase + "_4_lamp_half_" + look, Folder);
+                    Sheet.SetStop(SheetStopRule.Stop.Full);
+                    yield return CardTestInput.UntilSettled(Sheet, 0.6f);
+                    yield return CardTestInput.EffectsDone();
+                    yield return Frames(6);
+                    yield return Print(phase + "_5_lamp_full_" + look, Folder);
+                    SelectionEventBus.Clear();
+                    yield return CardTestInput.EffectsDone();
+                }
+            }
         }
 
         [UnityTest, Explicit("prints")]

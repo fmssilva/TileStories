@@ -1,3 +1,4 @@
+﻿// The card's floating Guide button: the kit's Avatar button, bottom left.
 using UnityEngine;
 using UnityEngine.UIElements;
 using TileStories.Data;
@@ -5,14 +6,12 @@ using TileStories.Services;
 
 namespace TileStories.Card
 {
-    // The card's floating Guide button: the kit's Avatar button, bottom left.
     public sealed class CardGuideButton
     {
         public const string LayerClass = "poi-card-guide";
         public const string ButtonName = "poi-card-guide-button";
 
-        private static readonly CustomStyleProperty<float> GapToken = new("--ts-fab-gap");
-        private static readonly CustomStyleProperty<float> InsetToken = new("--ts-navbar-inset");
+        public const string GapToken = "--ts-cmp-card-fab-gap", InsetToken = "--ts-navbar-inset";
 
         private string _place;
 
@@ -46,16 +45,9 @@ namespace TileStories.Card
         {
             Button.style.display = shown ? DisplayStyle.Flex : DisplayStyle.None;
             if (!shown) return;
-            float inset = Token(InsetToken), gap = Token(GapToken);
+            float inset = CardTokenColours.Number(Layer, InsetToken), gap = CardTokenColours.Number(Layer, GapToken);
             Button.style.left = inset;
             Button.style.bottom = Mathf.Max(0f, bottom) + gap;
-        }
-
-        private float Token(CustomStyleProperty<float> token)
-        {
-            for (var e = Layer; e != null; e = e.parent)
-                if (e.customStyle.TryGetValue(token, out float value)) return value;
-            return 0f;
         }
     }
 }

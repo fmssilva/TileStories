@@ -155,13 +155,12 @@ namespace TileStories.Tests
             "Ring" + string.Concat(System.Array.ConvertAll(ring.Line.Split('_'), w => char.ToUpperInvariant(w[0]) + w.Substring(1)));
 
         public static string TokenFiles() =>
-            System.IO.File.ReadAllText(FrameworkPaths.CardTokensUss) + "\n" +
             System.IO.File.ReadAllText(FrameworkPaths.ThemeDefaultUss);
 
         public static float TokenPx(string token)
         {
             var match = System.Text.RegularExpressions.Regex.Match(TokenFiles(), token + @":\s*([0-9.]+)(px)?\s*;");
-            Assert.IsTrue(match.Success, token + " is defined in CardTokens.uss or the theme");
+            Assert.IsTrue(match.Success, token + " is defined in the theme");
             float value = float.Parse(match.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture);
             Assert.Greater(value, 0f, token);
             return value;

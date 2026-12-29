@@ -119,7 +119,7 @@ namespace TileStories.Data
         public string position = CardOptions.NavBarBottom;
         public string shape = CardOptions.NavBarFloating;
         public string fill = CardOptions.NavBarSolid;
-        public string indicator = CardOptions.NavBarIndicatorRaised;
+        public string indicator = CardOptions.NavBarIndicatorPill;
         public string chosen_icon = CardOptions.NavBarChosenIconFilled;
         public string labels = CardOptions.NavBarLabelsIconAndText;
         public string icon_color = CardOptions.NavBarIconGroup;

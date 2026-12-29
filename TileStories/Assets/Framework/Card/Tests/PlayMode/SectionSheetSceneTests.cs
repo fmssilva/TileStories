@@ -127,7 +127,7 @@ namespace TileStories.Tests
             var sheets = Shown;
             Assert.Greater(sheets.Count, 4, "precondition: The Painting reads as several chapters");
             float overlap = -sheets[1].Root.resolvedStyle.marginTop, gap = CardTestInput.TokenPx("--ts-block-gap");
-            Assert.Greater(overlap, 0f, "precondition: --ts-section-overlap lays a sheet over the one before");
+            Assert.Greater(overlap, 0f, "precondition: --ts-cmp-card-section-overlap lays a sheet over the one before");
             for (int i = 1; i < sheets.Count; i++)
             {
                 var before = sheets[i - 1].Root.worldBound;

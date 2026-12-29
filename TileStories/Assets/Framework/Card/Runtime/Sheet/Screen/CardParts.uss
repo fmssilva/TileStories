@@ -1,5 +1,5 @@
 /* Parts block families share: CardTextView's long text, CardIconKeys' icon slot.
-   Written ONLY with the --ts-* tokens of CardTokens.uss: no literal colour, size or radius here or in C# (_3.1 section 3,
+   Written ONLY with the theme's --ts-* tokens: no literal colour, size or radius here or in C# (_3.1 section 3,
    _3.3). UI Toolkit USS only: no web-CSS gap / cursor / calc (UI Toolkit drops them with a warning). */
 
 /* ---- long text (CardTextView): paragraphs, glossary definition, lede, drop cap ---- */

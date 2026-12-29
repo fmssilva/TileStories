@@ -260,7 +260,7 @@ Duas células do tema que não vêm da maqueta: escolhidas no tema na KIT-FIX (1
 | --ts-icon-stroke-bold | 2,6 | ícone escolhido ou ligado: o mesmo desenho em negrito (U-ICONS-1; o disco leve volta ao normal) |
 | --ts-disc-s · -m · -l | 36 · 44 · 56 | discos |
 | --ts-disc-point | 16 px | ponto da linha do tempo por escolher (E18; o escolhido é --ts-subrow-dot-chosen; maquetas sub-row e filtros: metade do escolhido) |
-| --ts-el-ring-mark-m · -s · -stroke · -reach | 56 · 28 px; traço 0,06 do lado; borda de fora a 0,9 do lado (as imagens dos anéis dos marcadores) | marca de anel `TsRingMark` (U-CL-CARD-3, C31) |
+| --ts-el-ring-mark-m · -s · -stroke · -reach | 56 · 28 px; traço 0,1 do lado (U-CL-CARD-3-D, escolha kit_gaps); borda de fora a 0,9 do lado (as imagens dos anéis dos marcadores) | marca de anel `TsRingMark` (U-CL-CARD-3, C31) |
 | --ts-el-swatch | 44 px | amostra de cor `TsStatusDot` sample (bloco swatches, U-CL-CARD-3) |
 | --ts-el-step-number | 32 px | disco numerado `TsBadge` count (bloco process_steps, U-CL-CARD-3) |
 | --ts-el-postcard-tilt | -1.5 deg | `TsPanel` Tilted: o postal do fun_fact, todos os looks (U-CL-CARD-3) |

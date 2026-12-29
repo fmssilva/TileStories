@@ -337,8 +337,8 @@
 /* ...and in an OPEN section (no frame: the clip bleeds by the open gutter) the rows take that gutter back, so the words stand on the
    column every open block's words stand on; the cut fades into the open sheet's paper, not a framed block's surface */
 .card-block-slot--open .ts-composed__clip > .ts-composed__rows {
-    padding-left: var(--ts-open-gutter);
-    padding-right: var(--ts-open-gutter);
+    padding-left: var(--ts-cmp-card-open-gutter);
+    padding-right: var(--ts-cmp-card-open-gutter);
 }
 
 .card-block-slot--open .ts-composed__fade {
@@ -348,9 +348,9 @@
 /* A preview that opens with a full-bleed picture (_3.3 S4a): the clip pulls up over the frame's top padding, so the picture sits flush with
    the block's top as well as its sides, its top corners rounded with the frame's inner corner (the clip's overflow masks it) */
 .card-block-slot--framed .ts-composed--picture-first > .ts-composed__preview > .ts-composed__clip {
-    margin-top: var(--ts-frame-bleed);
-    border-top-left-radius: var(--ts-frame-inner-radius);
-    border-top-right-radius: var(--ts-frame-inner-radius);
+    margin-top: var(--ts-cmp-card-frame-bleed);
+    border-top-left-radius: var(--ts-cmp-card-frame-inner-radius);
+    border-top-right-radius: var(--ts-cmp-card-frame-inner-radius);
 }
 
 /* The cut: the surface's colour ramping in over the last lines (hero_scrim.png's 0 -> 1 alpha ramp, tinted) */

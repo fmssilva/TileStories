@@ -21,7 +21,8 @@
 .ts-surface--card { background-color: var(--ts-surf-raised-n1-face); }
 .ts-surface.ts-surface--nested { background-color: var(--ts-surf-raised-n2-face); border-width: 0; }
 .ts-surface--bar { background-color: var(--ts-surf-raised-n1-face); border-color: var(--ts-app-glass-edge); }
-.ts-surface.ts-surface--sheet { background-color: var(--ts-surf-raised-n1-face); border-width: 0; }
+/* paper surfaces wear the Sheet glass, the second of the two glass levels (App tab 1.2 Looks > Sheet glass; U-CL-CARD-3-D) */
+.ts-surface.ts-surface--sheet { background-color: var(--ts-glass-sheet); border-width: 0; }
 .ts-surface--stack { background-color: var(--ts-surf-raised-n1-face); border-color: var(--ts-glass-over-edge); }
 /* Level 1 (AT-263/265, TsSurface.Wear(depth, tone, step)): the face token by depth, step and tone (--surf-face), painted by the volume as a browser blends it; a sunk inside a surface has no face: the glass under it, darkened by its inner shade. */
 .ts-surf { border-width: 0; background-color: var(--ts-clear); border-top-left-radius: var(--ts-radius-l); border-top-right-radius: var(--ts-radius-l); border-bottom-left-radius: var(--ts-radius-l); border-bottom-right-radius: var(--ts-radius-l); color: var(--ts-ink); }
@@ -40,6 +41,7 @@
 .ts-surf.ts-surf--inverse { --surf-face: var(--ts-surf-tone-inverse); }
 .ts-surf--cta > .ts-live-ground > .ts-live-ground__frost { background-color: var(--ts-surf-tone-cta-frost); }
 .ts-surf.ts-surf--chosen { --surf-face: var(--ts-accent); }
+.ts-surf.ts-surf--wash { --surf-face: var(--ts-accent); --surf-face-alpha: var(--ts-surf-tone-wash-alpha); }
 /* Premium: a raised chosen key inside a round well is the n3 key (level 1); a flat fill (slider, progress) keeps the coloured tone. */
 .ts-style-glass .ts-surf--sunk.ts-surf--size-round > .ts-surf--chosen.ts-surf--raised { --surf-face: var(--ts-surf-raised-n3-face); }
 .ts-style-glass .ts-segmented__item--on.ts-surf--raised { --surf-face: var(--ts-surf-glass-solid); }
@@ -106,7 +108,7 @@
 .ts-style-balloons .ts-panel--glass > .ts-frame { --hand-face: var(--ts-clear); }
 .ts-style-balloons .ts-panel--glass.ts-surface--hand.ts-surface--off { background-color: var(--ts-clear); border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
 .ts-style-balloons .ts-surface--bar > .ts-frame { --hand-face: var(--ts-clear); --hand-lip: "0"; --hand-volume: "off"; }
-.ts-style-balloons .ts-surface--sheet > .ts-frame { --hand-face: var(--ts-surf-raised-n1-face); --hand-lip: "0"; --hand-volume: "off"; }
+.ts-style-balloons .ts-surface--sheet > .ts-frame { --hand-face: var(--ts-glass-sheet); --hand-lip: "0"; --hand-volume: "off"; }
 .ts-style-balloons .ts-surface--stack > .ts-frame { --hand-face: var(--ts-surf-raised-n1-face); --hand-lip: "--ts-outline-width"; --hand-lip-x: "--ts-outline-width"; --hand-volume: "off"; }
 .ts-style-balloons .ts-surface--nested > .ts-frame { --hand-r: "--ts-radius-l"; --hand-face: var(--ts-surf-raised-n2-face); --hand-lip: "0"; --hand-volume: "off"; --hand-ink: var(--ts-hand-ink-fine); --hand-weight: "nested"; --hand-ink-swap: "off"; }
 .ts-style-balloons .ts-surface--ink.ts-surface--hand { border-width: 0; background-color: var(--ts-surf-raised-n1-face); }
@@ -252,8 +254,7 @@
 .ts-sheet--no-row > .ts-sheet__body { margin-top: var(--ts-space-1); }
 .ts-sheet__edge { position: absolute; left: 0; top: 0; height: var(--ts-dock-progress); background-color: var(--ts-accent); }
 /* The stops form (U-CL-CARD-SHEET, the card): no padding, clear, radius-l, its own line; springs over --ts-duration (the dock over --ts-duration-slow).
-   Its paper parts (ts-sheet__paper) wear the one glass; Paper off (--clear) clears them. A client with its own paper colour names it under
-   .ts-sheet--paper (Paper on): a client's closer style sheet outranks any kit rule in UI Toolkit, whatever the specificity */
+   Its paper parts (ts-sheet__paper) wear the sheet surface's face (the Sheet glass); Paper off (--clear) clears them. A client never paints them */
 .ts-sheet--stops {
     padding: 0;
     background-color: var(--ts-clear);
@@ -267,7 +268,7 @@
 .ts-sheet--stops.ts-sheet--side { top: auto; border-top-right-radius: 0; border-bottom-left-radius: var(--ts-radius-l); }
 .ts-style-balloons .ts-sheet--stops { border-top-width: var(--ts-line-width); overflow: hidden; }
 .ts-style-balloons .ts-sheet--stops.ts-sheet--side { border-top-width: 0; }
-.ts-sheet__paper { background-color: var(--ts-surf-raised-n1-face); }
+.ts-sheet__paper { background-color: var(--ts-glass-sheet); }
 .ts-sheet--clear .ts-sheet__paper { background-color: var(--ts-clear); }
 
 .ts-fade { position: absolute; left: 0; top: 0; right: 0; bottom: 0; --fade-colour: var(--ts-page-ground); }

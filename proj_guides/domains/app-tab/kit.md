@@ -5,6 +5,8 @@ never copy a part, element or skeleton into a domain page (kit_lint section 9 tu
 added to the kit first, then this file is regenerated. Levels: L5 skeleton, L4 component, L3 element, L2 line/type, L1 surface, - helper;
 the level comes from the guard lists (KitUseGuardSpec) or a «Level N» header; * = read from its folder only.
 Files are under `TileStories/Assets/Framework/Services/Runtime/`. Demo pages: `Services/Dev/ComponentGallery/ComponentGallery<page>.cs`.
+Glass: two levels (kit_lint section 7). The one glass (--ts-surf-glass-a) for every floating part; the Sheet glass (--ts-glass-sheet,
+App tab Looks > Sheet glass) for paper surfaces only: the `TsSheet` paper / `TsSurface` sheet and the solid `TsNavBar` over content.
 
 ## Labels by opt-in
 
@@ -200,13 +202,14 @@ with every laid piece (`WorldLayer.Standing`: the person chevron and the pill); 
 
 Every drag, pinch and carry is one form of the gesture part (`Services/Runtime/Gestures`, door `Gesture`): `Gesture.Swipe` (claims
 past the slop, hands the rest to the scroll), `Gesture.Press` (the finger at once: a sheet, a size key), `Gesture.Pinch` (one finger
-drags or pans, two pinch, taps, Ctrl + wheel), `Gesture.Carry` (hold to lift, a drag before the hold scrolls); a gallery's spread
+drags or pans, two pinch, taps, Ctrl + wheel), `Gesture.Carry` (hold to lift, a drag before the hold scrolls), `Gesture.Watch`
+(a finger down and lifted, never claimed: a pressed look); a gallery's spread
 is `TwoFingerPinch`, a button's hold `LongPress.On`. The client keeps what the gesture does; it never captures a pointer or
 tracks fingers itself (kit_lint section 25). Thresholds: `GestureRule`. Demo page Gestures (App tab 1.2.7).
 
 | entry | file | what | calls |
 |---|---|---|---|
-| Gesture | `Services/Runtime/Gestures/Gesture.cs` | The kit's one gesture door: swipe, press, pinch-pan, hold-carry. | Swipe, Press, Handed, Pinch, Carry |
+| Gesture | `Services/Runtime/Gestures/Gesture.cs` | The kit's one gesture door: swipe, press, pinch-pan, hold-carry, watch. | Swipe, Press, Handed, Pinch, Carry, Watch |
 | SwipeGrab | `Services/Runtime/Gestures/SwipeGrab.cs` | A swipeable part claims a finger once it moved, never at touch-down. | - |
 | PressDrag | `Services/Runtime/Gestures/PressDrag.cs` | A drag that starts at touch-down: the finger is the part's. | Down, Take, Move, Up, Cancel |
 | PinchPan | `Services/Runtime/Gestures/PinchPan.cs` | Fingers on a frame: drag or pan, pinch, taps, Ctrl + wheel. | Clear |
@@ -341,6 +344,7 @@ Pairs: an action pair shows the NEXT action (playing → pause, on the wall → 
 | `Ui/Components/Lists/Lists.uss` | .ts-open-row-plate |
 | `Ui/Components/Media/Media.uss` | .ts-media-letterbox, .ts-thumb |
 | `Ui/Components/Messages/Messages.uss` | .ts-pill |
+| `Ui/Components/Nav/Nav.uss` | .ts-surf |
 | `Ui/Components/Surfaces/Materials.uss` | .ts-mat-balloon, .ts-mat-frame, .ts-mat-tape, .ts-touch-tape |
 | `Ui/Components/Surfaces/Surfaces.uss` | .ts-glass-vol, .ts-hill, .ts-inked, .ts-mat-frame, .ts-over-content, .ts-surf, .ts-surf-top |
 | `Ui/Components/Talk/Talk.uss` | .ts-bubble-thread |

@@ -142,11 +142,9 @@ namespace TileStories.Card
         }
         public float TargetHeight => Motion.TargetHeight;
 
-        private static readonly CustomStyleProperty<float> TopGapProperty = new("--ts-sheet-top-gap");
-        private static readonly CustomStyleProperty<float> HeroMinProperty = new("--ts-hero-min-height");
-        private static readonly CustomStyleProperty<float> HeroPieceFullProperty = new("--ts-hero-piece-full");
-        private static readonly CustomStyleProperty<float> BarClearProperty = new("--ts-navbar-clear");
-        private static readonly CustomStyleProperty<float> BarHeroMarginProperty = new("--ts-navbar-hero-margin");
+        public const string TopGapToken = "--ts-cmp-card-sheet-top-gap", HeroMinToken = "--ts-cmp-card-hero-min-height";
+        public const string HeroPieceFullToken = "--ts-cmp-card-hero-piece-full", BarClearToken = "--ts-cmp-card-bar-clear";
+        public const string BarHeroMarginToken = "--ts-cmp-card-bar-hero-margin";
         private readonly BlockRegistry _registry;
         private IReadOnlyList<BlockStackBuilder.Entry> _entries;
         private float _topGap;
@@ -155,6 +153,7 @@ namespace TileStories.Card
         private SheetStopRule.Stop _heroStop = SheetStopRule.Stop.Dismissed;
         private float _barClear;
         private float _barHeroMargin;
+        private bool _tokensRead;
         private string _fullHeight = CardOptions.FullHeightTop;
 
         private BlockBindContext _context;
@@ -243,6 +242,7 @@ namespace TileStories.Card
             Layer.RegisterCallback<AttachToPanelEvent>(_ => { ThemeController.FormatChanged -= PlaceBox; ThemeController.FormatChanged += PlaceBox; PlaceBox(); });
             Layer.RegisterCallback<DetachFromPanelEvent>(_ => ThemeController.FormatChanged -= PlaceBox);
             Root.RegisterCallback<CustomStyleResolvedEvent>(OnCustomStyle);
+            Root.RegisterCallback<GeometryChangedEvent>(_ => { if (!_tokensRead) ReadTokens(); });
             Layer.RegisterCallback<GeometryChangedEvent>(_ => RecomputeStops());
             Stack.HeaderSlot.RegisterCallback<GeometryChangedEvent>(_ => RecomputeStops());
             Slots.Top.RegisterCallback<GeometryChangedEvent>(_ => RecomputeStops());
@@ -330,7 +330,7 @@ namespace TileStories.Card
         {
             _heroPieceHead = head ?? piece;
             _heroPieceFocus = focus;
-            Root.EnableInClassList(PieceOverHeroClass, piece != null && overHeroFoot);
+            Root.EnableInClassList(PieceOverHeroClass, piece != null && overHeroFoot && Stack.HeaderView is { HasPicture: true });
             if (HeroPiece != piece)
             {
                 bool had = HeroPiece != null;
@@ -701,28 +701,21 @@ namespace TileStories.Card
 
         private void OnCustomStyle(CustomStyleResolvedEvent evt)
         {
-            if (evt.customStyle.TryGetValue(HeroMinProperty, out float heroMin) && !Mathf.Approximately(heroMin, _heroMin))
-            {
-                _heroMin = heroMin;
-                RecomputeStops();
-            }
-            if (evt.customStyle.TryGetValue(HeroPieceFullProperty, out float pieceFull) && !Mathf.Approximately(pieceFull, _heroPieceFull))
-            {
-                _heroPieceFull = pieceFull;
-                RecomputeStops();
-            }
             if (!Drag.IsDragging) Nav.Duration = HeightTransitionSeconds();
-            if (evt.customStyle.TryGetValue(BarHeroMarginProperty, out float margin)) _barHeroMargin = margin;
-            if (evt.customStyle.TryGetValue(BarClearProperty, out float clear) && !Mathf.Approximately(clear, _barClear))
-            {
-                _barClear = clear;
-                RecomputeStops();
-            }
-            if (evt.customStyle.TryGetValue(TopGapProperty, out float gap) && !Mathf.Approximately(gap, _topGap))
-            {
-                _topGap = gap;
-                RecomputeStops();
-            }
+            ReadTokens();
+        }
+
+        private void ReadTokens()
+        {
+            if (!CardTokenColours.TryNumber(Root, TopGapToken, out float gap)) return;
+            _tokensRead = true;
+            float heroMin = CardTokenColours.Number(Root, HeroMinToken), pieceFull = CardTokenColours.Number(Root, HeroPieceFullToken);
+            float clear = CardTokenColours.Number(Root, BarClearToken);
+            _barHeroMargin = CardTokenColours.Number(Root, BarHeroMarginToken);
+            if (Mathf.Approximately(gap, _topGap) && Mathf.Approximately(heroMin, _heroMin) && Mathf.Approximately(pieceFull, _heroPieceFull)
+                && Mathf.Approximately(clear, _barClear)) return;
+            (_topGap, _heroMin, _heroPieceFull, _barClear) = (gap, heroMin, pieceFull, clear);
+            RecomputeStops();
         }
 
         private float HeightTransitionSeconds()

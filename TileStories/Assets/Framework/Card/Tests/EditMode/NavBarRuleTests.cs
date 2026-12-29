@@ -198,7 +198,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(CardOptions.NavBarBottom, NavBarRule.Position(fresh));
             Assert.AreEqual(CardOptions.NavBarFloating, NavBarRule.Shape(fresh));
             Assert.AreEqual(CardOptions.NavBarSolid, NavBarRule.Fill(fresh));
-            Assert.AreEqual(CardOptions.NavBarIndicatorRaised, NavBarRule.Indicator(fresh));
+            Assert.AreEqual(CardOptions.NavBarIndicatorPill, NavBarRule.Indicator(fresh));
             Assert.AreEqual(CardOptions.NavBarChosenIconFilled, NavBarRule.ChosenIcon(fresh));
             Assert.AreEqual(CardOptions.NavBarLabelsIconAndText, NavBarRule.Labels(fresh));
             Assert.AreEqual(CardOptions.NavBarColourGroup, NavBarRule.SelectedColour(fresh));

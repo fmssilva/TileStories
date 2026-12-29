@@ -248,7 +248,7 @@ namespace TileStories.Tests
             Sheet.Stack.Scroll.ScrollTo(Sheet.Stack.SlotOf(carousel));
             yield return CardTestInput.Settle(0.2f);
             Assert.Greater(carousel.Track.horizontalScroller.highValue, 0f, "precondition: more cards than fit whole");
-            float slice = CardTestInput.TokenPx("--ts-track-peek");
+            float slice = CardTestInput.TokenPx("--ts-cmp-card-track-peek");
             float tol = CardGalleryChecks.OnePixel(carousel.Track) * 2f + 0.5f;
             Assert.AreEqual(slice, CutAtTheRightEdge(carousel), tol, "on: the strip shows a token-wide slice of the next card");
 

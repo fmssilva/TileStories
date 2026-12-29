@@ -312,7 +312,7 @@ namespace TileStories.Tests
                     if (value == TsDivider.Symbol) Assert.AreEqual(CardTestInput.TokenPx(TsDivider.SymbolSize), second.Divider.SymbolIcon.layout.width, 0.5f, "one symbol between two arms");
                     if (value == TsDivider.Tiles)
                     {
-                        Assert.AreEqual(second.Edge.layout.width - 2f * CardTestInput.TokenPx("--ts-open-gutter"), second.Divider.layout.width, 1f, "a strip of tiles across");
+                        Assert.AreEqual(second.Edge.layout.width - 2f * CardTestInput.TokenPx("--ts-cmp-card-open-gutter"), second.Divider.layout.width, 1f, "a strip of tiles across");
                         Assert.AreEqual("picture", second.Divider.PatternNow, "Divider Image: the strip's picture repeated");
                     }
                     Assert.AreEqual(DisplayStyle.None, second.StartTiles.resolvedStyle.display, value + ": no tile row under the divider");

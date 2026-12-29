@@ -2,7 +2,7 @@
    The POI Detail Card's CONTAINER (PoiCardSheetView, BlockStackView): the layer, the sheet, its grabber and X, the
    pinned header slot, the scrolling stack, the footer and the rule every block shares. The blocks' own looks are in
    CardParts.uss (parts several families use) and Blocks/<Family>/<Family>.uss; the host adds them after this file.
-   Written ONLY with the --ts-* tokens of CardTokens.uss: no literal colour, size or radius here or in C# (_3.1 section 3,
+   Written ONLY with the theme's --ts-* tokens: no literal colour, size or radius here or in C# (_3.1 section 3,
    _3.3). UI Toolkit USS only: no web-CSS gap / cursor / calc (UI Toolkit drops them with a warning). */
 
 /* The layer and the sheet are the kit's TsSheet, stops form (U-CL-CARD-SHEET): its shape, line, spring and paper (TsSheet.PaperClass) */
@@ -52,8 +52,8 @@
     flex-direction: row;
     justify-content: center;
     height: var(--ts-bar-height);
-    padding-left: var(--ts-header-end);
-    padding-right: var(--ts-header-end);
+    padding-left: var(--ts-cmp-card-header-end);
+    padding-right: var(--ts-cmp-card-header-end);
 }
 
 /* The Mini where no app screen holds it (the card gallery, a card with no AppShell): the kit's Mini (TsMini) floated at the card layer's
@@ -62,8 +62,8 @@
     position: absolute;
     left: var(--ts-space-4);
     right: var(--ts-space-4);
-    bottom: var(--ts-mini-bottom);
-    max-width: var(--ts-mini-max-width);
+    bottom: var(--ts-cmp-card-mini-bottom);
+    max-width: var(--ts-cmp-card-mini-max-width);
 }
 
 /* The top navigation slot (_3.2 step 5a, NavSlots): the card head's filter row (TsTopBar.Filters, under line A); it fades as the chrome
@@ -85,7 +85,7 @@
 }
 
 .poi-card--bar-bottom .poi-card__stack .unity-scroll-view__content-container {
-    padding-bottom: var(--ts-navbar-clearance);
+    padding-bottom: var(--ts-cmp-card-bar-clearance);
 }
 
 .poi-card__nav-top--hidden {
@@ -96,14 +96,7 @@
 /* The pages layout (CardPagerView, step 14): the page is inset by the peek, where the next page's cue shows; while a released page slides
    to its place (or back), the scroll and its cues glide over --ts-duration (CardPagerView turns the page when the slide is over) */
 .poi-card--paged .poi-card__stack .unity-scroll-view__content-container {
-    padding-right: var(--ts-page-peek);
-}
-
-/* The card's paper colour on the kit sheet's paper parts (the stack, the page slot; DC-10): the App tab's Sheet glass paper -- Premium's
-   glass, Playful's solid opaque paper -- while the sheet's Paper is on; off (a page over the wall, MD-226) the kit clears them */
-.ts-sheet--paper .poi-card__stack,
-.ts-sheet--paper .poi-card__page-slot {
-    background-color: var(--ts-glass-sheet);
+    padding-right: var(--ts-cmp-card-page-peek);
 }
 
 .poi-card__stack {
@@ -126,7 +119,7 @@
 
 /* the page's own scroll ends above the card's floating bar (U-CL A5: the card's token, read by the card; Media's gallery) */
 .poi-card__page-slot > * > .ts-scroll > .unity-scroll-view__content-and-vertical-scroll-container > .unity-scroll-view__content-viewport > .unity-scroll-view__content-container {
-    padding-bottom: var(--ts-navbar-clearance);
+    padding-bottom: var(--ts-cmp-card-bar-clearance);
 }
 
 /* ---- every content block ---- */
@@ -165,11 +158,11 @@
 }
 
 /* a picture, carousel, strip or track (BlockFrame.BleedClass) runs edge to edge to the frame's inner edge: words keep the padding,
-   media gets the width back. --ts-frame-bleed is minus the frame's side padding (a USS length cannot be negated: the pair is checked
+   media gets the width back. --ts-cmp-card-frame-bleed is minus the frame's side padding (a USS length cannot be negated: the pair is checked
    by ThemeFrameSceneTests) */
 .card-block-slot--framed .card-block-bleed {
-    margin-left: var(--ts-frame-bleed);
-    margin-right: var(--ts-frame-bleed);
+    margin-left: var(--ts-cmp-card-frame-bleed);
+    margin-right: var(--ts-cmp-card-frame-bleed);
 }
 
 .card-block-frame__shadow,
@@ -204,23 +197,23 @@
     bottom: var(--ts-rim-band);
     border-width: var(--ts-line-width);
     border-color: var(--ts-hair);
-    border-radius: var(--ts-frame-groove-radius);
+    border-radius: var(--ts-cmp-card-frame-groove-radius);
 }
 
 /* the shadow: an outer-only 9-slice (card_block_shadow.png: transparent over the block, so it never greys the surface) laid around
    the slot; its corners are sliced at the texture's margin + the block radius */
 .card-block-slot--framed > .card-block-frame__shadow {
     display: flex;
-    left: var(--ts-frame-shadow-out);
-    top: var(--ts-frame-shadow-out);
-    right: var(--ts-frame-shadow-out);
-    bottom: var(--ts-frame-shadow-out);
+    left: var(--ts-cmp-card-frame-shadow-out);
+    top: var(--ts-cmp-card-frame-shadow-out);
+    right: var(--ts-cmp-card-frame-shadow-out);
+    bottom: var(--ts-cmp-card-frame-shadow-out);
     background-image: url("card_block_shadow.png");
     -unity-background-image-tint-color: var(--ts-elevation-1);
-    -unity-slice-left: var(--ts-frame-shadow-slice);
-    -unity-slice-top: var(--ts-frame-shadow-slice);
-    -unity-slice-right: var(--ts-frame-shadow-slice);
-    -unity-slice-bottom: var(--ts-frame-shadow-slice);
+    -unity-slice-left: var(--ts-cmp-card-frame-shadow-slice);
+    -unity-slice-top: var(--ts-cmp-card-frame-shadow-slice);
+    -unity-slice-right: var(--ts-cmp-card-frame-shadow-slice);
+    -unity-slice-bottom: var(--ts-cmp-card-frame-shadow-slice);
 }
 
 /* featured: a deeper shadow and a larger title (the 1-2 blocks a wall pushes) */
@@ -281,24 +274,9 @@
     display: none;
 }
 
-/* the rim light (RimLightView): ONE layer in the block being read, behind its heading and content, INSIDE the rim's outer line -- that
-   line is the block's measured edge against the glass over a sunny wall (>= 3:1, ThemeFrameSceneTests): a white light over it took the
-   edge to 1.6:1. Its material draws only the band just inside it (the rim's inner band). It fades out of one block and into the next */
-.card-rim-light {
-    position: absolute;
-    left: 0;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    background-color: var(--ts-surface);
-    transition-property: opacity;
-    transition-duration: var(--ts-duration);
-    transition-timing-function: var(--ts-ease-in-out);
-}
-
 /* laid over the sheet before it: it starts above that sheet's foot, and its shadow falls up over it */
 .card-section--over {
-    margin-top: var(--ts-section-overlap);
+    margin-top: var(--ts-cmp-card-section-overlap);
 }
 
 /* the same family again after a set-aside run (tabs / pages): one chapter, no second opener */
@@ -329,16 +307,16 @@
 .card-section__shadow {
     display: none;
     position: absolute;
-    left: var(--ts-frame-shadow-out);
-    top: var(--ts-frame-shadow-out);
-    right: var(--ts-frame-shadow-out);
+    left: var(--ts-cmp-card-frame-shadow-out);
+    top: var(--ts-cmp-card-frame-shadow-out);
+    right: var(--ts-cmp-card-frame-shadow-out);
     bottom: 0;
     background-image: url("card_block_shadow.png");
     -unity-background-image-tint-color: var(--ts-glass-shadow);
-    -unity-slice-left: var(--ts-frame-shadow-slice);
-    -unity-slice-top: var(--ts-frame-shadow-slice);
-    -unity-slice-right: var(--ts-frame-shadow-slice);
-    -unity-slice-bottom: var(--ts-frame-shadow-slice);
+    -unity-slice-left: var(--ts-cmp-card-frame-shadow-slice);
+    -unity-slice-top: var(--ts-cmp-card-frame-shadow-slice);
+    -unity-slice-right: var(--ts-cmp-card-frame-shadow-slice);
+    -unity-slice-bottom: var(--ts-cmp-card-frame-shadow-slice);
 }
 
 .card-section--over > .card-section__shadow {
@@ -380,7 +358,7 @@
 
 .card-section-opener__line {
     flex-grow: 1;
-    height: var(--ts-section-line);
+    height: var(--ts-cmp-card-section-line);
     margin-left: var(--ts-space-3);
 }
 
@@ -490,7 +468,7 @@
 }
 
 .card-section--open {
-    padding: 0 0 var(--ts-open-section-foot) 0;
+    padding: 0 0 var(--ts-cmp-card-open-section-foot) 0;
     margin-top: 0;
     border-radius: 0;
 }
@@ -521,26 +499,26 @@
     display: flex;
     flex-direction: row;
     align-items: center;
-    margin: var(--ts-open-section-top) var(--ts-open-gutter) var(--ts-space-3) var(--ts-open-gutter);
+    margin: var(--ts-cmp-card-open-section-top) var(--ts-cmp-card-open-gutter) var(--ts-space-3) var(--ts-cmp-card-open-gutter);
 }
 
 .card-section--open-first > .card-open-section__eyebrow {
-    margin-top: var(--ts-open-section-top-first);
+    margin-top: var(--ts-cmp-card-open-section-top-first);
 }
 
 .card-open-section__divider {
-    margin: 0 var(--ts-open-gutter);
+    margin: 0 var(--ts-cmp-card-open-gutter);
 }
 
 .card-open-section__gap {
-    height: var(--ts-open-divider-gap);
+    height: var(--ts-cmp-card-open-divider-gap);
 }
 
 .card-open-section__start-tiles {
-    height: var(--ts-open-tile);
+    height: var(--ts-cmp-card-open-tile);
     overflow: hidden;
-    border-top-left-radius: var(--ts-open-tile-radius);
-    border-top-right-radius: var(--ts-open-tile-radius);
+    border-top-left-radius: var(--ts-cmp-card-open-tile-radius);
+    border-top-right-radius: var(--ts-cmp-card-open-tile-radius);
 }
 
 .card-open-section__start-tiles-row {
@@ -548,7 +526,7 @@
 }
 
 .card-open-section__start-wave {
-    height: var(--ts-open-wave);
+    height: var(--ts-cmp-card-open-wave);
 }
 
 .card-open-section__rule {
@@ -575,7 +553,7 @@
 }
 
 .card-section--open > .card-block-slot--open {
-    margin: 0 var(--ts-open-gutter) var(--ts-block-gap) var(--ts-open-gutter);
+    margin: 0 var(--ts-cmp-card-open-gutter) var(--ts-block-gap) var(--ts-cmp-card-open-gutter);
 }
 
 /* an open section's label row and its blocks all start on the section's gutter, under «— ABOUT» (LY2 s02, DC3 f05) */
@@ -587,7 +565,7 @@
 
 /* the blocks after the first: space above, no line (the mockup parts blocks by space and their labels) */
 .card-section--open > .card-block-slot--follows {
-    padding-top: var(--ts-open-block-gap);
+    padding-top: var(--ts-cmp-card-open-block-gap);
 }
 
 /* the body inside an open section: v6's 17 pt prose (the theme's --ts-size-body-open; three classes, so a block sheet's own paragraph rule
@@ -600,8 +578,8 @@
     font-size: var(--ts-size-lede);
 }
 .card-block-slot--open .card-block-bleed {
-    margin-left: var(--ts-open-bleed);
-    margin-right: var(--ts-open-bleed);
+    margin-left: var(--ts-cmp-card-open-bleed);
+    margin-right: var(--ts-cmp-card-open-bleed);
 }
 
 /* DC-327 (mockups dc-13, dc-14, md-01): in an open section a block's one picture, video or stage stands on the text column, rounded on
@@ -613,8 +591,8 @@
 
 /* ...and a strip that slides to the screen's edges starts and ends on that column: its first item never sits on the glass's edge */
 .card-block-slot--open .card-block-bleed .unity-scroll-view__content-container {
-    padding-left: var(--ts-open-gutter);
-    padding-right: var(--ts-open-gutter);
+    padding-left: var(--ts-cmp-card-open-gutter);
+    padding-right: var(--ts-cmp-card-open-gutter);
 }
 
 /* The time chip (WallTime's clock, the Lab's world/time-card.js C3): under the hero while the wall shows another year; its x takes the
@@ -664,8 +642,8 @@
 .poi-card__hero-piece { margin-left: var(--ts-space-2); margin-right: var(--ts-space-2); margin-bottom: var(--ts-space-4); flex-shrink: 0; }
 /* LY-28: the guide's strip stands in the panel's place right under the hero while it shows */
 .poi-card__hero-piece--away { display: none; }
-.poi-card--piece-over-hero .poi-card__hero-piece { margin-top: var(--ts-hero-piece-over); }
-.poi-card--piece-over-hero .card-hero__foot { padding-bottom: var(--ts-hero-piece-room); }
+.poi-card--piece-over-hero .poi-card__hero-piece { margin-top: var(--ts-cmp-card-hero-piece-over); }
+.poi-card--piece-over-hero .card-hero__foot { padding-bottom: var(--ts-cmp-card-hero-piece-room); }
 
 /* The block the guide shows (CardShowMark, DC-156/221, LY2-21): the gold bar at its left (placed and breathed in C#) */
 .card-show__bar { background-color: var(--ts-wall-mark); border-radius: var(--ts-space-1); }
@@ -676,7 +654,7 @@
 }
 /* LY-10: the side sheet's short hero (~55 % of a phone's height, 300 on a tablet): the guide's panel rises only a section's overlap over the
    hero's foot, so the hero's words (Playful's title on two lines too) stay clear of the header row */
-.poi-card--side.poi-card--piece-over-hero .poi-card__hero-piece { margin-top: var(--ts-section-overlap); }
+.poi-card--side.poi-card--piece-over-hero .poi-card__hero-piece { margin-top: var(--ts-cmp-card-section-overlap); }
 .poi-card--side.poi-card--piece-over-hero .card-hero__foot { padding-bottom: var(--ts-space-6); }
 /* A phone held sideways: the hero gives way to the panel (CardBoxRule.HeroBeside), its words closer to the panel to keep them under the
    top row at 360 pt */

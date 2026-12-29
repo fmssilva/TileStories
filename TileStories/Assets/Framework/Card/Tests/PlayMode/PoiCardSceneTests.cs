@@ -70,7 +70,7 @@ namespace TileStories.Tests
             yield return CardTestInput.UntilSettled(Sheet);
             Assert.AreEqual(SheetStopRule.Stop.Full, Sheet.Stop);
             var container = ConfigCopy().card_settings.container;
-            Assert.AreEqual(CardSheetOptions.FullTopGap(container.full_height, CardTestInput.TokenPx("--ts-sheet-top-gap")),
+            Assert.AreEqual(CardSheetOptions.FullTopGap(container.full_height, CardTestInput.TokenPx("--ts-cmp-card-sheet-top-gap")),
                 Sheet.Layer.layout.height - Sheet.Stops.Full, 1f, "full leaves the gap the wall's Full Height asks for");
             Assert.AreEqual("lamp", SelectionEventBus.CurrentPoiId, "dragging never changes the selection");
             yield return Capture("Card_Lamp_Full");
@@ -323,6 +323,20 @@ namespace TileStories.Tests
             yield return Select(poiId);
             Sheet.SetStop(SheetStopRule.Stop.Full);
             yield return CardTestInput.UntilSettled(Sheet);
+        }
+
+        [UnityTest]
+        public IEnumerator TheEconomicLamp_NoRunHoldingNoneOfItsOwnBlocks_HasAnOpener_AndNoPieceSitsOverAMissingPicture()
+        {
+            yield return OpenFull("lamp_economic");
+            var shown = Sheet.Stack.Sheets.All.Where(s => s.Look.Shown).ToList();
+            Assert.IsNotEmpty(shown, "precondition: the economic Lamp shows its sheets");
+            var borrowed = shown.Where(s => s.Own.Count > 0 && !s.Own.Any(o => o)).ToList();
+            Assert.IsNotEmpty(borrowed, "precondition: a run holds only another family's blocks (the media preview)");
+            foreach (var sheet in borrowed)
+                Assert.IsFalse(sheet.Look.Opener, sheet.Run.Family + ": a run holding none of its own blocks opens no chapter");
+            Assert.IsFalse(Sheet.Stack.HeaderView is { HasPicture: true }, "precondition: the economic Lamp's header has no picture");
+            Assert.IsFalse(Sheet.Root.ClassListContains(PoiCardSheetView.PieceOverHeroClass), "no picture: the piece sits under the name, not over a picture");
         }
 
         private System.Collections.Generic.List<string> ShownKinds() =>

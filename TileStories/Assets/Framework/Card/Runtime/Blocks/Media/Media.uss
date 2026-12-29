@@ -1,5 +1,5 @@
 /* The media family's looks and the card's picture parts.
-   CardImage and the header's hero. Written only with var(--ts-*) tokens (CardTokens.uss).
+   CardImage and the header's hero. Written only with the theme's var(--ts-*) tokens.
    Added to the card by its host after CardParts.uss (PoiCardHost / CardGalleryHarness blockStyles). */
 
 /* ---- the header's hero (_3.3 R11 v3-v4, P4.4a): first in what scrolls -- the picture full width with the title, a line and the card's
@@ -55,7 +55,7 @@
    every word against the picture right around its letters, on every hero picture of the wall (PoiCardHeroSceneTests) */
 .card-hero__foot {
     flex-shrink: 0;
-    padding: 0 0 var(--ts-hero-words-inset) 0;
+    padding: 0 0 var(--ts-cmp-card-hero-words-inset) 0;
 }
 
 /* Words On Picture's layer: the whole hero over its picture, under its words (HeroWordsOnPicture paints the tone or the scrim on it) */
@@ -157,8 +157,8 @@
 }
 
 .card-hero__line-symbol {
-    width: var(--ts-hero-line-size);
-    height: var(--ts-hero-line-size);
+    width: var(--ts-cmp-card-hero-line-size);
+    height: var(--ts-cmp-card-hero-line-size);
     flex-shrink: 0;
     margin-right: var(--ts-space-2);
     color: var(--ts-on-scrim);
@@ -172,7 +172,7 @@
 
 .card-hero__subtitle {
     flex-shrink: 1;
-    font-size: var(--ts-hero-line-size);
+    font-size: var(--ts-cmp-card-hero-line-size);
     color: var(--ts-on-scrim);
     text-shadow: 0 var(--ts-text-halo-drop) var(--ts-text-halo-blur) var(--ts-text-halo);
     white-space: normal;
@@ -296,7 +296,7 @@
 /* (USS has no sibling selector: the right half carries its own class) -- a margin, not a border, so both halves keep
    the same width */
 .card-hero--split_then_now .card-hero__picture--now {
-    margin-left: var(--ts-slider-line);
+    margin-left: var(--ts-cmp-card-slider-line);
 }
 
 /* the Then / Now labels sit at the top of each half: the hero's words take the foot */
@@ -320,11 +320,11 @@
 
 .card-hero__ring {
     position: absolute;
-    width: var(--ts-spotlight-ring);
-    height: var(--ts-spotlight-ring);
+    width: var(--ts-cmp-card-spotlight-ring);
+    height: var(--ts-cmp-card-spotlight-ring);
     translate: -50% -50%;
-    border-radius: var(--ts-spotlight-ring-radius);
-    border-width: var(--ts-spotlight-ring-width);
+    border-radius: var(--ts-cmp-card-spotlight-ring-radius);
+    border-width: var(--ts-cmp-card-spotlight-ring-width);
     border-color: var(--ts-accent);
 }
 

@@ -3236,7 +3236,7 @@ MonoBehaviour:
         cell in)'
     numbers:
     - name: --ts-el-ring-mark-stroke
-      value: 0.06
+      value: 0.1
       role: 
       state: 0
       note: 'U-CL-CARD-3: the ring mark''s line, a share of its side (the markers'' ring pictures)'
@@ -5412,6 +5412,244 @@ MonoBehaviour:
       role: 
       state: 0
       note: U-CL-CARD-3 E2b: the story page, room under its last row
+    - name: --ts-cmp-card-frame-shadow-out
+      value:
+        value: -16
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3-D (was CardTokens.uss): the block frame''s 9-slice shadow, how far it reaches outside the slot'
+    - name: --ts-cmp-card-frame-bleed
+      value:
+        value: -16
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3-D (was CardTokens.uss): a picture''s bleed past the frame''s side padding (minus --ts-space-4)'
+    - name: --ts-cmp-card-frame-inner-radius
+      value:
+        value: 19
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3-D (was CardTokens.uss): the frame''s inner corner (block radius less the outer line)'
+    - name: --ts-cmp-card-frame-groove-radius
+      value:
+        value: 16
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3-D (was CardTokens.uss): the frame groove''s corner'
+    - name: --ts-cmp-card-section-overlap
+      value:
+        value: -16
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3-D (was CardTokens.uss): how far a section sheet lies over the one before'
+    - name: --ts-cmp-card-section-line
+      value:
+        value: 2
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3-D (was CardTokens.uss): the section opener''s full-width line'
+    - name: --ts-cmp-card-hero-piece-over
+      value:
+        value: -96
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3-D (was CardTokens.uss): how far the guide''s panel rises over the hero''s foot'
+    - name: --ts-cmp-card-hero-piece-room
+      value:
+        value: 96
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3-D (was CardTokens.uss): the hero words'' room for that panel'
+    - name: --ts-cmp-card-header-end
+      value:
+        value: 64
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3-D (was CardTokens.uss): the header slot''s ends, clear of the head''s buttons'
+    - name: --ts-cmp-card-hero-line-size
+      value:
+        value: 15
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3-D (was CardTokens.uss): the hero''s kicker and its one line'
+    - name: --ts-cmp-card-hero-words-inset
+      value:
+        value: 4
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3-D (was CardTokens.uss): the gap under the hero''s last row'
+    - name: --ts-cmp-card-open-gutter
+      value:
+        value: 24
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3-D (was CardTokens.uss): an open section''s side gutter'
+    - name: --ts-cmp-card-open-bleed
+      value:
+        value: -24
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3-D (was CardTokens.uss): minus the gutter: a picture''s bleed to the screen''s edges'
+    - name: --ts-cmp-card-open-section-top
+      value:
+        value: 48
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3-D (was CardTokens.uss): an open section''s top over its eyebrow'
+    - name: --ts-cmp-card-open-section-top-first
+      value:
+        value: 40
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3-D (was CardTokens.uss): the first open section''s top'
+    - name: --ts-cmp-card-open-section-foot
+      value:
+        value: 56
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3-D (was CardTokens.uss): an open section''s foot'
+    - name: --ts-cmp-card-open-block-gap
+      value:
+        value: 24
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3-D (was CardTokens.uss): the space over a block after the first'
+    - name: --ts-cmp-card-open-tile
+      value:
+        value: 24
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3-D (was CardTokens.uss): the start''s tiles'
+    - name: --ts-cmp-card-open-tile-radius
+      value:
+        value: 24
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3-D (was CardTokens.uss): the start tiles'' top corners'
+    - name: --ts-cmp-card-open-wave
+      value:
+        value: 30
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3-D (was CardTokens.uss): the start''s wave'
+    - name: --ts-cmp-card-open-divider-gap
+      value:
+        value: 40
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3-D (was CardTokens.uss): the gap a drawn start keeps under a divider'
+    - name: --ts-cmp-card-bar-clearance
+      value:
+        value: 108
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3-D (was CardTokens.uss): the stack''s foot clear of the floating bar (gap + bar + room)'
+    - name: --ts-cmp-card-spotlight-ring
+      value:
+        value: 56
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3-D (was CardTokens.uss): the spotlight''s ring'
+    - name: --ts-cmp-card-spotlight-ring-width
+      value:
+        value: 3
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3-D (was CardTokens.uss): the spotlight ring''s line'
+    - name: --ts-cmp-card-spotlight-ring-radius
+      value:
+        value: 28
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3-D (was CardTokens.uss): the spotlight ring''s radius'
+    - name: --ts-cmp-card-slider-line
+      value:
+        value: 3
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3-D (was CardTokens.uss): the slider''s line'
+    - name: --ts-cmp-card-today-thumb
+      value:
+        value: 120
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3-D (was CardTokens.uss): today_map: a bridge side''s small picture'
+    - name: --ts-cmp-card-related
+      value:
+        value: 140
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3-D (was CardTokens.uss): related: a carousel card''s width'
+    - name: --ts-cmp-card-mini-bottom
+      value:
+        value: 88
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3-D (was CardTokens.uss): the card''s Mini over the wall, above the AR zoom buttons'
+    - name: --ts-cmp-card-mini-max-width
+      value:
+        value: 480
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3-D (was CardTokens.uss): the card''s Mini, its widest'
+    - name: --ts-cmp-card-page-peek
+      value:
+        value: 32
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3-D (was CardTokens.uss): the pages layout: the next page''s cue at the right edge'
+    - name: --ts-text-halo-wide-width
+      value:
+        value: 1.5
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3-D (was CardTokens.uss): the hero words'' back label, its fuller outline'
+    - name: --ts-text-halo-wide-blur
+      value:
+        value: 18
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3-D (was CardTokens.uss): the hero words'' back label, its wider glow'
+    - name: --ts-grid-cell-height
+      value:
+        value: 120
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3-D (was CardTokens.uss): the media grid''s cell height'
     numbers:
     - name: --ts-navbar-height
       value: 56
@@ -5440,6 +5678,46 @@ MonoBehaviour:
       role: 
       state: 0
       note: U-CL-CARD-3 E2b: a story drop cap, lift per cap size (to the first line top)
+    - name: --ts-cmp-card-frame-shadow-slice
+      value: 36
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3-D (was CardTokens.uss): where card_block_shadow.png is sliced (16 px margin + 20 px radius)'
+    - name: --ts-cmp-card-hero-piece-full
+      value: 0.552
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3-D (was CardTokens.uss): at Full the hero with the guide''s panel is this share of the sheet (DC-324/325)'
+    - name: --ts-cmp-card-sheet-top-gap
+      value: 48
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3-D (was CardTokens.uss): the camera strip Full leaves above the sheet (Leave A Camera Strip)'
+    - name: --ts-cmp-card-hero-min-height
+      value: 200
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3-D (was CardTokens.uss): the hero never shorter than this (HeroRule.Height)'
+    - name: --ts-cmp-card-bar-clear
+      value: 108
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3-D (was CardTokens.uss): the hero words clear of the floating bar, a plain number'
+    - name: --ts-cmp-card-bar-hero-margin
+      value: 24
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3-D (was CardTokens.uss): how far the hero reaches past the bar for the bar to lie on the picture'
+    - name: --ts-cmp-card-fab-gap
+      value: 12
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3-D (was CardTokens.uss): the floating Guide button''s gap above what lies under it'
+    - name: --ts-cmp-card-track-peek
+      value: 32
+      role: 
+      state: 0
+      note: 'U-CL-CARD-3-D (was CardTokens.uss): the swipe tracks'' slice of the next card at rest'
     durations: []
     easings: []
     fontStyles: []
@@ -6019,12 +6297,11 @@ MonoBehaviour:
         state: 0
         note: 
       - name: --ts-family-about-sweep
-        value: {r: 0, g: 0, b: 0, a: 0}
-        role: --ts-pal-glass-grey-50
+        value: {r: 0.9411765, g: 0.78431374, b: 0.43137255, a: 0.7}
+        role: 
         state: 0
-        note: 'The light that sweeps the rim of the block being read (R11 v3): white
-          at full strength on light metal, the family''s second hue at about half
-          strength on dark metal'
+        note: 'The light that sweeps the rim of the block being read (TsReadingLight):
+          the family''s hue at 0.7 in both modes (U-CL-CARD-3-D, kit_gaps choice)'
       - name: --ts-family-stories-light
         value: {r: 0.81960785, g: 0.30980393, b: 0.27058825, a: 0.54901963}
         role: 
@@ -6036,8 +6313,8 @@ MonoBehaviour:
         state: 0
         note: 
       - name: --ts-family-stories-sweep
-        value: {r: 0, g: 0, b: 0, a: 0}
-        role: --ts-pal-glass-grey-50
+        value: {r: 0.92156863, g: 0.54901963, b: 0.6666667, a: 0.7}
+        role: 
         state: 0
         note: 
       - name: --ts-family-media-light
@@ -6051,8 +6328,8 @@ MonoBehaviour:
         state: 0
         note: 
       - name: --ts-family-media-sweep
-        value: {r: 0, g: 0, b: 0, a: 0}
-        role: --ts-pal-glass-grey-50
+        value: {r: 0.43137255, g: 0.78431374, b: 0.9019608, a: 0.7}
+        role: 
         state: 0
         note: 
       - name: --ts-family-guides-light
@@ -6066,8 +6343,8 @@ MonoBehaviour:
         state: 0
         note: 
       - name: --ts-family-guides-sweep
-        value: {r: 0, g: 0, b: 0, a: 0}
-        role: --ts-pal-glass-grey-50
+        value: {r: 0.74509805, g: 0.8235294, b: 0.43137255, a: 0.7}
+        role: 
         state: 0
         note: 
       - name: --ts-family-play-light
@@ -6081,8 +6358,8 @@ MonoBehaviour:
         state: 0
         note: 
       - name: --ts-family-play-sweep
-        value: {r: 0, g: 0, b: 0, a: 0}
-        role: --ts-pal-glass-grey-50
+        value: {r: 0.9411765, g: 0.6666667, b: 0.3529412, a: 0.7}
+        role: 
         state: 0
         note: 
       - name: --ts-family-visit-light
@@ -6096,8 +6373,8 @@ MonoBehaviour:
         state: 0
         note: 
       - name: --ts-family-visit-sweep
-        value: {r: 0, g: 0, b: 0, a: 0}
-        role: --ts-pal-glass-grey-50
+        value: {r: 0.7058824, g: 0.5882353, b: 0.92156863, a: 0.7}
+        role: 
         state: 0
         note: 
       - name: --ts-family-community-light
@@ -6111,8 +6388,8 @@ MonoBehaviour:
         state: 0
         note: 
       - name: --ts-family-community-sweep
-        value: {r: 0, g: 0, b: 0, a: 0}
-        role: --ts-pal-glass-grey-50
+        value: {r: 0.9411765, g: 0.8039216, b: 0.47058824, a: 0.7}
+        role: 
         state: 0
         note: 
       - name: --ts-family-ar-light
@@ -6126,8 +6403,8 @@ MonoBehaviour:
         state: 0
         note: 
       - name: --ts-family-ar-sweep
-        value: {r: 0, g: 0, b: 0, a: 0}
-        role: --ts-pal-glass-grey-50
+        value: {r: 0.47058824, g: 0.84313726, b: 0.78431374, a: 0.7}
+        role: 
         state: 0
         note: 
       - name: --ts-family-meta-light
@@ -6141,8 +6418,8 @@ MonoBehaviour:
         state: 0
         note: 
       - name: --ts-family-meta-sweep
-        value: {r: 0, g: 0, b: 0, a: 0}
-        role: --ts-pal-glass-grey-50
+        value: {r: 0.8039216, g: 0.7647059, b: 0.6666667, a: 0.7}
+        role: 
         state: 0
         note: 
       - name: --ts-family-navigation-light
@@ -6156,8 +6433,8 @@ MonoBehaviour:
         state: 0
         note: 
       - name: --ts-family-navigation-sweep
-        value: {r: 0, g: 0, b: 0, a: 0}
-        role: --ts-pal-glass-grey-50
+        value: {r: 0.78431374, g: 0.84313726, b: 0.47058824, a: 0.7}
+        role: 
         state: 0
         note: 
       - name: --ts-app-glass-edge
@@ -6707,7 +6984,7 @@ MonoBehaviour:
         note: 'MD-623 + AT-66: the Animate family in its group colour (magenta);
           its variants by the rule of GroupColours'
       - name: --ts-family-animate-sweep
-        value: {r: 1, g: 1, b: 1, a: 1}
+        value: {r: 0.90588236, g: 0.67058825, b: 0.3647059, a: 0.7}
         role: 
         state: 0
         note: 'MD-623 + AT-66: the Animate family in its group colour (magenta);
@@ -6943,12 +7220,12 @@ MonoBehaviour:
       lengths:
       - name: --ts-rim-band
         value:
-          value: 3
+          value: 6
           unit: 0
         role: 
         state: 0
-        note: 'The rim''s metal band, the band the moving light rides (_3.3 S4a:
-          wider in light so the light reads)'
+        note: 'The rim''s metal band, the band the reading light rides (U-CL-CARD-3-D:
+          6 light, 3 dark, kit_gaps choice wider)'
       - name: --ts-live-comet-width
         value:
           value: 2
@@ -6965,12 +7242,17 @@ MonoBehaviour:
         note: 'AT-221 (U-CL C5 p2): the CTA''s one hand line width (TsRoughFrame
           weight cta); = bold where no style sets it'
       numbers:
-      - name: --ts-rim-sweep-arc
-        value: 62
+      - name: --ts-surf-tone-wash-alpha
+        value: 0.22
         role: 
         state: 0
-        note: 'The rim light''s width in degrees of its turn (R11 v3: narrower on
-          dark metal)'
+        note: 'U-CL-CARD-3-D (dc-15): the wash tone (level 1): the chosen accent at this alpha; 1st use the Navigation bar''s chosen pill'
+      - name: --ts-rim-sweep-arc
+        value: 120
+        role: 
+        state: 0
+        note: 'The reading light''s width in degrees of its turn (U-CL-CARD-3-D:
+          120 light, 90 dark, kit_gaps choice wider)'
       - name: --ts-app-glass-blur
         value: 28
         role: 
@@ -7717,12 +7999,11 @@ MonoBehaviour:
         state: 0
         note: 
       - name: --ts-family-about-sweep
-        value: {r: 0.9411765, g: 0.78431374, b: 0.43137255, a: 0.4509804}
+        value: {r: 0.9411765, g: 0.78431374, b: 0.43137255, a: 0.7}
         role: 
         state: 0
-        note: 'The light that sweeps the rim of the block being read (R11 v3): white
-          at full strength on light metal, the family''s second hue at about half
-          strength on dark metal'
+        note: 'The light that sweeps the rim of the block being read (TsReadingLight):
+          the family''s hue at 0.7 in both modes (U-CL-CARD-3-D, kit_gaps choice)'
       - name: --ts-family-stories-light
         value: {r: 0.81960785, g: 0.30980393, b: 0.27058825, a: 0.41960785}
         role: 
@@ -7734,7 +8015,7 @@ MonoBehaviour:
         state: 0
         note: 
       - name: --ts-family-stories-sweep
-        value: {r: 0.92156863, g: 0.54901963, b: 0.6666667, a: 0.4509804}
+        value: {r: 0.92156863, g: 0.54901963, b: 0.6666667, a: 0.7}
         role: 
         state: 0
         note: 
@@ -7749,7 +8030,7 @@ MonoBehaviour:
         state: 0
         note: 
       - name: --ts-family-media-sweep
-        value: {r: 0.43137255, g: 0.78431374, b: 0.9019608, a: 0.4509804}
+        value: {r: 0.43137255, g: 0.78431374, b: 0.9019608, a: 0.7}
         role: 
         state: 0
         note: 
@@ -7764,7 +8045,7 @@ MonoBehaviour:
         state: 0
         note: 
       - name: --ts-family-guides-sweep
-        value: {r: 0.74509805, g: 0.8235294, b: 0.43137255, a: 0.4509804}
+        value: {r: 0.74509805, g: 0.8235294, b: 0.43137255, a: 0.7}
         role: 
         state: 0
         note: 
@@ -7779,7 +8060,7 @@ MonoBehaviour:
         state: 0
         note: 
       - name: --ts-family-play-sweep
-        value: {r: 0.9411765, g: 0.6666667, b: 0.3529412, a: 0.4509804}
+        value: {r: 0.9411765, g: 0.6666667, b: 0.3529412, a: 0.7}
         role: 
         state: 0
         note: 
@@ -7794,7 +8075,7 @@ MonoBehaviour:
         state: 0
         note: 
       - name: --ts-family-visit-sweep
-        value: {r: 0.7058824, g: 0.5882353, b: 0.92156863, a: 0.4509804}
+        value: {r: 0.7058824, g: 0.5882353, b: 0.92156863, a: 0.7}
         role: 
         state: 0
         note: 
@@ -7809,7 +8090,7 @@ MonoBehaviour:
         state: 0
         note: 
       - name: --ts-family-community-sweep
-        value: {r: 0.9411765, g: 0.8039216, b: 0.47058824, a: 0.4509804}
+        value: {r: 0.9411765, g: 0.8039216, b: 0.47058824, a: 0.7}
         role: 
         state: 0
         note: 
@@ -7824,7 +8105,7 @@ MonoBehaviour:
         state: 0
         note: 
       - name: --ts-family-ar-sweep
-        value: {r: 0.47058824, g: 0.84313726, b: 0.78431374, a: 0.4509804}
+        value: {r: 0.47058824, g: 0.84313726, b: 0.78431374, a: 0.7}
         role: 
         state: 0
         note: 
@@ -7839,7 +8120,7 @@ MonoBehaviour:
         state: 0
         note: 
       - name: --ts-family-meta-sweep
-        value: {r: 0.8039216, g: 0.7647059, b: 0.6666667, a: 0.4509804}
+        value: {r: 0.8039216, g: 0.7647059, b: 0.6666667, a: 0.7}
         role: 
         state: 0
         note: 
@@ -7854,7 +8135,7 @@ MonoBehaviour:
         state: 0
         note: 
       - name: --ts-family-navigation-sweep
-        value: {r: 0.78431374, g: 0.84313726, b: 0.47058824, a: 0.4509804}
+        value: {r: 0.78431374, g: 0.84313726, b: 0.47058824, a: 0.7}
         role: 
         state: 0
         note: 
@@ -8405,7 +8686,7 @@ MonoBehaviour:
         note: 'MD-623 + AT-66: the Animate family in its group colour (magenta);
           its variants by the rule of GroupColours'
       - name: --ts-family-animate-sweep
-        value: {r: 0.90588236, g: 0.67058825, b: 0.3647059, a: 0.4509804}
+        value: {r: 0.90588236, g: 0.67058825, b: 0.3647059, a: 0.7}
         role: 
         state: 0
         note: 'MD-623 + AT-66: the Animate family in its group colour (magenta);
@@ -8642,12 +8923,12 @@ MonoBehaviour:
       lengths:
       - name: --ts-rim-band
         value:
-          value: 1
+          value: 3
           unit: 0
         role: 
         state: 0
-        note: 'The rim''s metal band, the band the moving light rides (_3.3 S4a:
-          wider in light so the light reads)'
+        note: 'The rim''s metal band, the band the reading light rides (U-CL-CARD-3-D:
+          6 light, 3 dark, kit_gaps choice wider)'
       - name: --ts-live-comet-width
         value:
           value: 1.5
@@ -8664,12 +8945,17 @@ MonoBehaviour:
         note: 'AT-221 (U-CL C5 p2): the CTA''s one hand line width (TsRoughFrame
           weight cta); = bold where no style sets it'
       numbers:
-      - name: --ts-rim-sweep-arc
-        value: 40
+      - name: --ts-surf-tone-wash-alpha
+        value: 0.26
         role: 
         state: 0
-        note: 'The rim light''s width in degrees of its turn (R11 v3: narrower on
-          dark metal)'
+        note: 'U-CL-CARD-3-D (dc-15): the wash tone (level 1): the chosen accent at this alpha; 1st use the Navigation bar''s chosen pill'
+      - name: --ts-rim-sweep-arc
+        value: 90
+        role: 
+        state: 0
+        note: 'The reading light''s width in degrees of its turn (U-CL-CARD-3-D:
+          120 light, 90 dark, kit_gaps choice wider)'
       - name: --ts-app-glass-blur
         value: 24
         role: 
@@ -12579,11 +12865,10 @@ MonoBehaviour:
           note: ST-82 Premium light panels a touch see-through, shows a little less
             than dark (light glass hides more per alpha)
         - name: --ts-glass-sheet
-          value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.84}
+          value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 1}
           role: 
           state: 3
-          note: ST-82 Premium light sheets a touch see-through, shows a little less
-            than dark
+          note: U-CL-CARD-3-D Premium light sheets opaque (paper and the solid bar: text never reads under text)
         - name: --ts-glass-stack
           value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.96}
           role: 
@@ -14905,10 +15190,10 @@ MonoBehaviour:
           state: 3
           note: U-GL1 Premium dark panels on the same logic as light
         - name: --ts-glass-sheet
-          value: {r: 0.101960786, g: 0.105882354, b: 0.11764706, a: 0.9}
+          value: {r: 0.101960786, g: 0.105882354, b: 0.11764706, a: 1}
           role: 
           state: 3
-          note: U-GL1 Premium dark sheets on the same logic as light
+          note: U-CL-CARD-3-D Premium dark sheets opaque, as light (UI blends in linear light: 0.97 still let a bright wall through dark paper)
         - name: --ts-glass-stack
           value: {r: 0.101960786, g: 0.105882354, b: 0.11764706, a: 1}
           role: 

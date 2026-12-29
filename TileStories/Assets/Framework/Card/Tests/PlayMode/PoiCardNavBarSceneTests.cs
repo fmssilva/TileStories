@@ -39,7 +39,7 @@ namespace TileStories.Tests
         private IEnumerator Push(System.Action<CardNavBarSettings> look, System.Action<WallConfigData> wall = null)
         {
             var copy = ConfigCopy();
-            copy.card_settings.navigation.bar = new CardNavBarSettings { actions = new List<ItemRef>() };
+            copy.card_settings.navigation.bar = new CardNavBarSettings { actions = new List<ItemRef>(), indicator = CardOptions.NavBarIndicatorRaised };
             look?.Invoke(copy.card_settings.navigation.bar);
             wall?.Invoke(copy);
             CardHost.Of(Session).ApplyCardSettings(copy);

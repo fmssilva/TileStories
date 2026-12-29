@@ -66,7 +66,7 @@ namespace TileStories.Tests
             Assert.AreEqual(layer.yMin, Sheet.Root.worldBound.yMin, OnePixel, "...the sheet's top at the safe area's top");
 
             yield return OpenAtFull(CardOptions.FullHeightCameraStrip);
-            float gap = CardTestInput.TokenPx("--ts-sheet-top-gap");
+            float gap = CardTestInput.TokenPx("--ts-cmp-card-sheet-top-gap");
             var strip = Sheet.Stops;
             Assert.AreEqual(layer.height - gap, strip.Full, OnePixel, "Leave A Camera Strip: the Full stop leaves the card's top gap");
             Assert.AreEqual(layer.yMin + gap, Sheet.Root.worldBound.yMin, OnePixel, "...a strip of camera above the sheet, pushed live onto the open card");

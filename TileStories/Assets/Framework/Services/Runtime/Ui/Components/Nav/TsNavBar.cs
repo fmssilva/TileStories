@@ -122,6 +122,7 @@ namespace TileStories.Services
             Add(Row);
             Pill = Part("pill", PickingMode.Ignore);
             Row.Add(Pill);
+            TsSurface.Wear(Pill, SurfaceDepth.Flat, SurfaceTone.Wash, SurfaceStep.Auto, "m", LineMark.Off);
             Underline = Part("underline", PickingMode.Ignore);
             Row.Add(Underline);
             DiscBlur = Part("disc-blur", PickingMode.Ignore);

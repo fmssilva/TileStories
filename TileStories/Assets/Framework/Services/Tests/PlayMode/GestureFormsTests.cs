@@ -235,6 +235,27 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
+        public IEnumerator Watch_TellsAFingerDownAndLifted_ACancelLifts_AndThePartUnderStillGetsTheFinger()
+        {
+            var area = Area(0f, 0f, PageWidthPx, PageHeightPx);
+            var part = new VisualElement { style = { flexGrow = 1 } };
+            area.Add(part);
+            yield return null;
+            int down = 0, lifted = 0, partUp = 0;
+            Gesture.Watch(area, () => down++, () => lifted++);
+            part.RegisterCallback<PointerUpEvent>(_ => partUp++);
+
+            yield return Finger(0, TouchPhase.Began, new Vector2(100f, 150f));
+            Assert.AreEqual((1, 0), (down, lifted), "a finger down is told");
+            yield return Finger(0, TouchPhase.Ended, new Vector2(100f, 150f));
+            Assert.AreEqual((1, 1), (down, lifted), "the lift is told");
+            Assert.AreEqual(1, partUp, "Watch never claims the finger: the part under still gets it");
+            yield return Finger(1, TouchPhase.Began, new Vector2(100f, 150f));
+            yield return Finger(1, TouchPhase.Canceled, new Vector2(100f, 150f));
+            Assert.AreEqual((2, 2), (down, lifted), "a cancel is a lift");
+        }
+
+        [UnityTest]
         public IEnumerator HoldCarry_ACancelOrALostCaptureNeverTaps_AnotherFingersCancelLeavesTheHold()
         {
             var area = Area(0f, 0f, 100f, 100f);

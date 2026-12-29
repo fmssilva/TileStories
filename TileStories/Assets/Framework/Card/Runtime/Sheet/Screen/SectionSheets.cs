@@ -33,6 +33,7 @@ namespace TileStories.Card
             public FamilyDefinition Family;
             public readonly List<VisualElement> Slots = new();
             public readonly List<int> Minutes = new();
+            public readonly List<bool> Own = new();
             public SectionSheetRule.Look Look;
             public OpenSectionView Open;
             public int GroupIndex = -1;
@@ -47,6 +48,7 @@ namespace TileStories.Card
         private readonly List<Sheet> _sheets = new();
         private System.Func<string, string> _words;
         private readonly List<bool> _shown = new();
+        private readonly List<bool> _owned = new();
         private readonly List<SectionSheetRule.Run> _runs = new();
         private BlockBindContext _context;
         private List<NavBarRule.Item> _groups = new();
@@ -98,6 +100,7 @@ namespace TileStories.Card
                 {
                     sheet.Slots.Add(slots[i]);
                     sheet.Minutes.Add(ReadingTimeRule.Minutes(entries[i].Definition, entries[i].Instance, context.At));
+                    sheet.Own.Add(SectionKeyOf(entries[i].Definition?.Family ?? entries[i].Family) == run.Family);
                     sheet.Root.Add(slots[i]);
                 }
                 sheet.Tint.Clear();
@@ -113,8 +116,10 @@ namespace TileStories.Card
         public void Refresh()
         {
             _shown.Clear();
+            _owned.Clear();
             foreach (var sheet in _sheets) _shown.Add(CountShown(sheet) > 0);
-            var looks = SectionSheetRule.Looks(_runs, _shown);
+            foreach (var sheet in _sheets) _owned.Add(HoldsItsOwn(sheet));
+            var looks = SectionSheetRule.Looks(_runs, _shown, _owned);
             int position = 0;
             for (int i = 0; i < _sheets.Count; i++)
             {
@@ -265,6 +270,7 @@ namespace TileStories.Card
                 foreach (var slot in sheet.Slots) slot.RemoveFromClassList(FollowsClass);
                 sheet.Slots.Clear();
                 sheet.Minutes.Clear();
+                sheet.Own.Clear();
                 sheet.Open.Stop();
                 sheet.Root.RemoveFromHierarchy();
                 _pool.Push(sheet);
@@ -277,6 +283,13 @@ namespace TileStories.Card
         }
 
         private static bool IsShown(VisualElement slot) => slot.style.display.value != DisplayStyle.None;
+
+        private static bool HoldsItsOwn(Sheet sheet)
+        {
+            for (int i = 0; i < sheet.Slots.Count; i++)
+                if (sheet.Own[i] && IsShown(sheet.Slots[i])) return true;
+            return false;
+        }
 
         private static int CountShown(Sheet sheet)
         {

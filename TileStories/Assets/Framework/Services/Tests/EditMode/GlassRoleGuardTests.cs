@@ -53,7 +53,7 @@ namespace TileStories.Tests
                 var rule = Regex.Match(css, @"\.ts-style-glass\.ts-mode-" + mode + @" \{([^}]*)\}");
                 Assert.IsTrue(rule.Success, "Premium " + mode);
                 StringAssert.Contains("--ts-surf-glass-panel: rgba(", rule.Groups[1].Value, "Premium " + mode + ": the panel's own glass");
-                StringAssert.Contains("--ts-glass-sheet: rgba(", rule.Groups[1].Value, "Premium " + mode + ": the sheet's own glass");
+                StringAssert.Contains("--ts-glass-sheet: rgb", rule.Groups[1].Value, "Premium " + mode + ": the sheet's own value (opaque paper, U-CL-CARD-3-D)");
                 StringAssert.Contains("--ts-glass-media: rgba(", rule.Groups[1].Value, "Premium " + mode + ": the media glass (MD-02)");
                 StringAssert.Contains("--ts-glass-stage: rgba(", rule.Groups[1].Value, "Premium " + mode + ": the stage glass (MD-252)");
                 var playful = Regex.Match(css, @"\.ts-style-balloons\.ts-mode-" + mode + @" \{([^}]*)\}");

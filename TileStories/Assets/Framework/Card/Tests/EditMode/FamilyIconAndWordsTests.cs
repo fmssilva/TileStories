@@ -82,7 +82,7 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void EveryRegisteredFamily_FindsItsLights_InEveryMode_TheRimLightHalfAndNarrowerOnDark()
+        public void EveryRegisteredFamily_FindsItsLights_InEveryMode_TheRimLightInItsHueAtSevenTenths_NarrowerOnDark()
         {
             var theme = Theme();
             var light = theme.ResolverFor(CardOptions.ModeLight);
@@ -108,8 +108,8 @@ namespace TileStories.Editor.Tests
             {
                 light.TryColour(SectionSheetRule.SweepOf(family.ColorToken), out var onLight);
                 dark.TryColour(SectionSheetRule.SweepOf(family.ColorToken), out var onDark);
-                Assert.AreEqual(1f, onLight.a, family.Key + ": full strength on light metal");
-                Assert.That(onDark.a, Is.InRange(0.35f * onLight.a, 0.55f * onLight.a), family.Key + ": about half strength on dark metal");
+                Assert.AreEqual(0.7f, onLight.a, 0.01f, family.Key + ": the family's hue at 0.7 on light metal (kit_gaps)");
+                Assert.AreEqual(0.7f, onDark.a, 0.01f, family.Key + ": ...and on dark metal");
             }
             light.TryNumber(TsLight.SweepArcToken, out float lightArc);
             dark.TryNumber(TsLight.SweepArcToken, out float darkArc);

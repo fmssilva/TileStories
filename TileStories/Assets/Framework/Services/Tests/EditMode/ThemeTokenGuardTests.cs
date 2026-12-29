@@ -14,7 +14,6 @@ namespace TileStories.Tests
     public class ThemeTokenGuardTests
     {
         private const string ThemeFolder = FrameworkPaths.ThemeGenerated;
-        private const string CardTokens = FrameworkPaths.CardTokensUss;
         private const string Kit = "kit";
 
         private static readonly Regex Comment = new(@"/\*.*?\*/", RegexOptions.Singleline);
@@ -98,7 +97,6 @@ namespace TileStories.Tests
             Assert.IsEmpty(stale, "these exceptions are used no more: drop them:\n" + string.Join("\n", stale));
             var card = Used(domains["Card"].Select(Text));
             Assert.Greater(card.Count(theme.Contains), 30, "the card uses the theme's tokens");
-            Assert.Greater(card.Count(Declared(new[] { Text(CardTokens) }).Contains), 30, "the card uses its own tokens");
             Assert.Greater(Used(domains[Kit].Select(Text)).Count(theme.Contains), 200, "the kit uses the theme's tokens");
         }
 
@@ -218,7 +216,6 @@ namespace TileStories.Tests
             ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss"] = (1, "A1"),
             ["Assets/Framework/Card/Runtime/Elements/Components.uss"] = (7, "A8"),
             ["Assets/Framework/Card/Runtime/Elements/ElementTokens.uss"] = (20, "A8 (D-17)"),
-            ["Assets/Framework/Card/Runtime/Sheet/Screen/CardTokens.uss"] = (67, "A6"),
             ["Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss"] = (7, "A14"),
             ["Assets/Framework/Wall/Runtime/Panel/World/WallPanel.uss"] = (2, "A12"),
         };
@@ -299,13 +296,5 @@ namespace TileStories.Tests
         [TestCase(".x { scale: var(--ts-press-scale) var(--ts-press-scale); rotate: var(--ts-tilt-hill); } /* scale: 0.9 */", 0)]
         public void APlantedKitLookValue_IsCounted(string text, int expected) =>
             Assert.AreEqual(expected, KitLookValues(text).Count, text);
-
-        [Test]
-        public void TheCardsOwnTokens_HoldNoColour()
-        {
-            string text = Text(CardTokens);
-            StringAssert.DoesNotMatch(@"rgba?\(|#[0-9a-fA-F]{3,8}\b", text, "every colour is the theme's (it changes with the mode; C# reads it through ThemeResolver)");
-            Assert.Greater(Declared(new[] { text }).Count, 50, "precondition: the card's own sizes are here");
-        }
     }
 }

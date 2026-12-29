@@ -238,6 +238,38 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
+        public IEnumerator NavBar_ThePill_IsThePaleWashOfTheChosenAccent_BehindTheChosenItem()
+        {
+            foreach (var l in _looks)
+            {
+                yield return Only(l);
+                var bar = l.Bar;
+                var items = Enumerable.Range(0, bar.Items.Count).Select(i => new TsNavBar.ItemLook { Words = "Item" + i, Icon = "info", SelectedIcon = "info",
+                    IconToken = "--ts-ink-2", ChosenToken = "--ts-family-about", DiscInkToken = "--ts-on-accent" }).ToList();
+                bar.Show(new TsNavBar.Look { Indicator = TsNavBar.IndicatorPill }, items);
+                bar.Choose(1);
+                for (int f = 0; f < 4; f++) yield return null;
+                Assert.AreEqual(DisplayStyle.Flex, bar.Pill.resolvedStyle.display, $"{l}: the pill shows");
+                Assert.AreEqual(bar.Items[1].Button.worldBound.center.x, bar.Pill.worldBound.center.x, CentreTolerancePx, $"{l}: behind the chosen item");
+                Assert.IsTrue(ThemeController.TryResolverFor(bar, out var theme), $"{l}: the theme resolves");
+                Assert.IsTrue(theme.TryColour("--ts-accent", out var accent) & theme.TryNumber("--ts-surf-tone-wash-alpha", out float alpha), $"{l}: the accent and the wash alpha");
+                var wash = bar.Pill.hierarchy.Children().OfType<TsVolume>().Single().FaceColour;
+                Assert.AreEqual(accent.a * alpha, wash.a, 0.01f, $"{l}: a pale wash, the same for every section (dc-15)");
+                Assert.AreEqual(accent.r, wash.r, 0.01f, $"{l}: ...of the chosen accent, not the section colour");
+                Assert.AreEqual(accent.b, wash.b, 0.01f, $"{l}: ...of the chosen accent");
+                var face = bar.Disc.DiscFace.worldBound;
+                Assert.AreEqual(face.width, face.height, 0.5f, $"{l}: the chosen disc is round");
+                Assert.IsTrue(face.xMin >= bar.Pill.worldBound.xMin - 0.5f && face.xMax <= bar.Pill.worldBound.xMax + 0.5f, $"{l}: ...and sits inside the pill");
+                var pill = bar.Pill.worldBound;
+                var word = bar.Items[1].Label.worldBound;
+                Assert.IsTrue(pill.yMin <= face.yMin + 0.5f && pill.yMax >= word.yMax - 0.5f && pill.xMin <= word.xMin + 0.5f && pill.xMax >= word.xMax - 0.5f,
+                    $"{l}: the pill wraps the disc and the word (dc-15): pill {pill}, disc {face}, word {word}");
+                bar.Show(new TsNavBar.Look(), items);
+                bar.Choose(-1);
+            }
+        }
+
+        [UnityTest]
         public IEnumerator NavBar_LitIsNotChosen_ARealTapOnTheLitDisc_TheRingShowsOnlyWhenItIsChosen()
         {
             foreach (var l in _looks)

@@ -306,7 +306,7 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator TheRimLight_TurnsWithTheClock_FullWhiteOnLight_HalfAndNarrowerOnDark_StillUnderReduceMotion()
+        public IEnumerator TheRimLight_TurnsWithTheClock_InTheFamilysHue_NarrowerOnDark_StillUnderReduceMotion()
         {
             yield return OpenFull("lamp");
             Stack.Scroll.scrollOffset = new Vector2(0f, 700f);
@@ -319,7 +319,7 @@ namespace TileStories.Tests
             Assert.IsTrue(ThemeController.TryResolverFor(layer, out var light), "precondition: under the theme");
             Assert.IsTrue(light.TryNumber(TsLight.SweepArcToken, out float lightArc), "the theme's arc");
             Assert.AreEqual(Linear(layer, SectionSheetRule.SweepOf(family)), material.GetVector(TsLight.SweepId), "the light's colour is the theme's");
-            Assert.AreEqual(1f, material.GetVector(TsLight.SweepId).w, "full strength on light metal");
+            Assert.AreEqual(0.7f, material.GetVector(TsLight.SweepId).w, 0.01f, "the family's hue at 0.7 on light metal");
             Assert.AreEqual(lightArc, material.GetFloat(TsLight.ArcId), "the light mode's arc");
             Assert.AreEqual(TsLight.SweepPeriod, material.GetFloat(TsLight.PeriodId), "one turn per 5 s");
 
@@ -338,7 +338,7 @@ namespace TileStories.Tests
             Assert.IsTrue(dark.TryNumber(TsLight.SweepArcToken, out float darkArc), "the dark arc");
             var darkSweep = material.GetVector(TsLight.SweepId);
             Assert.AreEqual(Linear(layer, SectionSheetRule.SweepOf(family)), darkSweep, "the family's hue on dark metal");
-            Assert.That(darkSweep.w, Is.InRange(0.35f * lightAlpha, 0.55f * lightAlpha), "about half strength on dark metal");
+            Assert.AreEqual(lightAlpha, darkSweep.w, 0.01f, "the same strength on dark metal");
             Assert.Less(material.GetFloat(TsLight.ArcId), lightArc, "narrower on dark metal");
             Assert.AreEqual(darkArc, material.GetFloat(TsLight.ArcId));
 
@@ -413,7 +413,7 @@ namespace TileStories.Tests
                 var rim = slot.Q(className: BlockFrame.RimClass);
                 float band = rim.resolvedStyle.borderTopWidth, line = slot.resolvedStyle.borderTopWidth;
                 Assert.IsTrue(ThemeController.TryResolverFor(slot, out var theme), "precondition: under the theme");
-                Assert.AreEqual(mode == CardOptions.ModeLight ? 3f : 1f, band, 0.01f, "the metal band the theme gives " + mode + " (--ts-rim-band)");
+                Assert.AreEqual(mode == CardOptions.ModeLight ? 6f : 3f, band, 0.01f, "the metal band the theme gives " + mode + " (--ts-rim-band)");
                 Assert.AreEqual(Mathf.Max(2f * line, band), Stack.Light.SweepBand(Stack.RimLight.Layer), 0.01f, "the light rides that band (never under two lines)");
                 var points = BandPoints(slot, Mathf.Max(2f * line, band));
                 var low = new float[points.Count];

@@ -1,5 +1,5 @@
 // The swipe tracks on the gallery card: timeline and related carousel.
-// Peek Next Card off: the strip ends on a whole card (CardTrackRule) and every title is whole; on: a --ts-track-peek slice of the next,
+// Peek Next Card off: the strip ends on a whole card (CardTrackRule) and every title is whole; on: a --ts-cmp-card-track-peek slice of the next,
 // and the swipe still ends on a whole last card.
 using System.Collections;
 using System.Collections.Generic;
@@ -96,7 +96,7 @@ namespace TileStories.Tests
             float tol = CardGalleryChecks.OnePixel(track) * 2f + 0.5f;
             var cut = cells.Where(c => c.worldBound.xMin < strip.xMax - tol && c.worldBound.xMax > strip.xMax + tol).ToList();
             Assert.AreEqual(1, cut.Count, when + ": exactly one card is cut by the strip's right edge (the next one): " + string.Join(", ", cells.Select(c => c.worldBound.xMin + ".." + c.worldBound.xMax)) + " in " + strip);
-            Assert.AreEqual(CardTestInput.TokenPx("--ts-track-peek"), strip.xMax - cut[0].worldBound.xMin, tol, when + ": the slice shown is the --ts-track-peek token");
+            Assert.AreEqual(CardTestInput.TokenPx("--ts-cmp-card-track-peek"), strip.xMax - cut[0].worldBound.xMin, tol, when + ": the slice shown is the --ts-cmp-card-track-peek token");
             foreach (var c in cells.Where(c => c != cut[0] && c.worldBound.xMax > strip.xMin + tol && c.worldBound.xMin < strip.xMax - tol))
                 Assert.IsTrue(c.worldBound.xMin >= strip.xMin - tol && c.worldBound.xMax <= strip.xMax + tol, when + ": every other card in view is whole: " + c.worldBound);
             Assert.GreaterOrEqual(cells.Count(c => c.worldBound.xMin >= strip.xMin - tol && c.worldBound.xMax <= strip.xMax + tol), 1, when + ": at least one whole card");
@@ -149,7 +149,7 @@ namespace TileStories.Tests
             float gap = boxes[0].resolvedStyle.marginRight;
             Assert.Greater(gap, 0f, "precondition: the cards have a gap");
 
-            float narrowest = CardTestInput.TokenPx("--ts-related-card");
+            float narrowest = CardTestInput.TokenPx("--ts-cmp-card-related");
             Assert.GreaterOrEqual(boxes[0].worldBound.width, narrowest - CardGalleryChecks.OnePixel(track), "a card is never narrower than the card token");
 
             AssertNoneCut(track, boxes, "at rest");
@@ -176,7 +176,7 @@ namespace TileStories.Tests
             yield return ShowWithPeek(name, true, v => view = v);
             var (track, cells, gap) = TrackOf(view);
             Assert.Greater(track.horizontalScroller.highValue, 0f, name + ": precondition: more cards than fit (the track scrolls)");
-            float narrowest = view is TimelineBlockView ? CardTestInput.TokenPx("--ts-timeline-cell") : CardTestInput.TokenPx("--ts-related-card");
+            float narrowest = view is TimelineBlockView ? CardTestInput.TokenPx("--ts-timeline-cell") : CardTestInput.TokenPx("--ts-cmp-card-related");
             float onePixel = CardGalleryChecks.OnePixel(track);
             Assert.GreaterOrEqual(cells[0].worldBound.width, narrowest - onePixel, "a card is never narrower than its token");
             Assert.AreEqual(cells[0].worldBound.width, cells[1].worldBound.width, onePixel + 0.01f, "every card the same width");

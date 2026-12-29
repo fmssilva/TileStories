@@ -16,6 +16,7 @@ namespace TileStories.Services
 
         private static readonly CustomStyleProperty<string> KindProperty = new("--vol");
         private static readonly CustomStyleProperty<Color> FaceProperty = new("--surf-face");
+        private static readonly CustomStyleProperty<float> FaceAlphaProperty = new("--surf-face-alpha");
         private static readonly Color Untinted = ThemeColour.Untinted;
 
         private string _kind = "";
@@ -141,6 +142,7 @@ namespace TileStories.Services
         private void FaceResolved(CustomStyleResolvedEvent e)
         {
             _face = e.customStyle.TryGetValue(FaceProperty, out var c) ? c : ThemeColour.None;
+            if (e.customStyle.TryGetValue(FaceAlphaProperty, out float alpha)) _face.a *= alpha;
             Refresh();
             MarkDirtyRepaint();
         }
@@ -335,7 +337,7 @@ namespace TileStories.Services
             }
             else if (_surface != null && _face.a > 0f && Pick is not { Ring: LineRing.Path })
             {
-                var seen = VolumeRule.Seen(_face, ground);
+                var seen = _surface.Value.Wash ? _face : VolumeRule.Seen(_face, ground);
                 Emit(mgc, VolumeRule.Fill(face, _ => seen), null);
                 faceGround = Composite = Color.Lerp(ground, ThemeColour.Opaque(_face), _face.a);
             }

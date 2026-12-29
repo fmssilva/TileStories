@@ -2,7 +2,7 @@
 Size: M
 Stage: build
 Base: 66e44f3c1
-Paths: TileStories/Assets/Framework/Card/*; TileStories/Assets/Framework/AppShell/Tests/*; TileStories/Assets/Framework/TestKit/*; TileStories/Assets/Framework/Services/Runtime/Ui/*; TileStories/Assets/Framework/Services/Runtime/Gestures/*; TileStories/Assets/Framework/Services/Dev/ComponentGallery/*; TileStories/Assets/Framework/Services/Tests/*; TileStories/Assets/Apps/LivingRoom/*; tools/owner_lint.baseline; tools/kit_lint.baseline; tools/token_lint.baseline; tools/notes/Card.tsv; proj_guides/domains/app-tab/kit.md; TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Themes/Theme.default.asset; proj_guides/domains/app-tab/valores.md; TileStories/Assets/Framework/Services/Runtime/Paths/FrameworkPaths.cs; TileStories/Assets/Framework/Wall/Tests/EditMode/LivingRoomSceneWiringTests.cs
+Paths: TileStories/Assets/Framework/Card/*; TileStories/Assets/Framework/AppShell/Tests/*; TileStories/Assets/Framework/TestKit/*; TileStories/Assets/Framework/Services/Runtime/Ui/*; TileStories/Assets/Framework/Services/Editor/Theme/ThemeTableImport.cs; TileStories/Assets/Framework/Services/Runtime/Gestures/*; TileStories/Assets/Framework/Services/Dev/ComponentGallery/*; TileStories/Assets/Framework/Services/Tests/*; TileStories/Assets/Apps/LivingRoom/*; tools/owner_lint.baseline; tools/kit_lint.baseline; tools/token_lint.baseline; tools/notes/Card.tsv; proj_guides/domains/app-tab/kit.md; TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Themes/Theme.default.asset; proj_guides/domains/app-tab/valores.md; TileStories/Assets/Framework/Services/Runtime/Paths/FrameworkPaths.cs; TileStories/Assets/Framework/Wall/Tests/EditMode/LivingRoomSceneWiringTests.cs
 Model: Opus, high
 
 Goal: the card's paper is the kit surface `sheet`, the rim light is `TsReadingLight`, section styles come from the kit's family colours, and `CardTokens.uss` no longer exists; what stays in the card is out of the kit_lint, token and owner_lint baselines; a near-empty card (lamp_economic: header + «Media · 1») reads well at Half and Full; the chosen section in the card bar matches dc-15.
@@ -19,12 +19,47 @@ Plan go (29 Dez): steps S1, S2, S4, S6, S7, S8, S9 only. S3 (TsWash) and S5 (fil
 - `CardMenuOverlay.cs` and `TimelineBlockView.cs` have uncommitted changes not from these rounds: do not edit them; if the plan needs them, stop and ask.
 - Restrictions: a look defect is fixed at its kit owner, never in the card page; before/after prints on the same state; confirm a fix with its own tests only; commit list includes deletions.
 
+## Baseline
+Baseline: kept TileStories/Assets/Framework/Card/Runtime/Blocks/Media/Media.uss — U-CL-CARD-3-D2 (S5: the card's own USS cleaning, plan go 29 Dez)
+Baseline: kept TileStories/Assets/Framework/Card/Runtime/Blocks/Visit/Visit.uss — U-CL-CARD-3-D2 (S5: the card's own USS cleaning, plan go 29 Dez)
+Baseline: kept TileStories/Assets/Framework/Card/Runtime/Elements/Components.uss — U-CL-CARD-3-D2 (S5: the card's own USS cleaning, plan go 29 Dez)
+Baseline: kept TileStories/Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss — U-CL-CARD-3-D2 (S5: the card's own USS cleaning, plan go 29 Dez)
+Baseline: kept TileStories/Assets/Framework/Card/Runtime/Sheet/Screen/CardParts.uss — U-CL-CARD-3-D2 (S5: the card's own USS cleaning, plan go 29 Dez)
+Baseline: kept TileStories/Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss — U-CL-CARD-3-D2 (S5: the card's own USS cleaning, plan go 29 Dez)
+Baseline: kept TileStories/Assets/Framework/Card/Runtime/Navigation/Screen/CardMenuOverlay.cs — U-CL-CARD-3-D2 (Q5: uncommitted changes not from these rounds)
+Baseline: kept TileStories/Assets/Framework/Card/Runtime/Sheet/Screen/CardGuideButton.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
+Baseline: kept TileStories/Assets/Framework/Card/Tests/EditMode/NavBarRuleTests.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
+Baseline: kept TileStories/Assets/Framework/Card/Tests/PlayMode/CardTrackGalleryTests.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
+Baseline: kept TileStories/Assets/Framework/Card/Tests/PlayMode/PoiCardSceneTests.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
+Baseline: kept TileStories/Assets/Framework/Card/Tests/PlayMode/PoiCardSectionsSceneTests.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
+Baseline: kept TileStories/Assets/Framework/Card/Tests/PlayMode/SectionSheetSceneTests.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
+Baseline: kept TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Themes/Theme.default.asset — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
+Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Components/Buttons/ButtonStateRule.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
+Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Components/Nav/Nav.uss — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
+Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Components/Nav/TsNavBar.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
+Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Components/Surfaces/SurfaceRule.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
+Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Components/Surfaces/Surfaces.uss — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
+Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsSurface.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
+Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Theme/Generated/Theme.default.uss — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
+Baseline: kept TileStories/Assets/Framework/Services/Tests/EditMode/ThemeTokenGuardTests.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
+Baseline: kept TileStories/Assets/Framework/Services/Tests/PlayMode/ThemeFrameSceneTests.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
+Baseline: kept TileStories/Assets/Framework/Services/Tests/PlayMode/ThemePipelineTests.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
+Baseline: kept TileStories/Assets/Framework/TestKit/EditMode/Guards/KitUseAllowances.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
+Baseline: kept TileStories/Assets/Framework/Card/Tests/EditMode/FamilyIconAndWordsTests.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
+Baseline: kept TileStories/Assets/Framework/Card/Tests/PlayMode/CardLightSceneTests.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
+Baseline: kept TileStories/Assets/Framework/Services/Tests/EditMode/GlassRoleGuardTests.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
+Baseline: kept TileStories/Assets/Framework/Services/Tests/PlayMode/TsFieldNavBarTests.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
+Baseline: kept TileStories/Assets/Framework/TestKit/EditMode/Guards/GlobalSkinGuardTests.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
+Baseline: kept TileStories/Assets/Framework/Card/Tests/PlayMode/PoiCardNavBarSceneTests.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
+Baseline: kept TileStories/Assets/Framework/Services/Tests/PlayMode/OneGlassCensusTests.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
+Baseline: kept TileStories/Assets/Framework/Services/Editor/Theme/ThemeTableImport.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
+
 ## Acceptance
 | # | Dimension | Acceptance | Proof | Expected | State |
 |---|---|---|---|---|---|
-| 1 | design | card at Half and Full beside dc-01/02/03/13/14/15, 4 looks; lamp_economic at Half and Full reads (no ghost name, no empty opener); chosen section as dc-15 | img: TestEvidence/rounds/U-CL-CARD-3-D/card_blocks.jpg | as the mockups | open |
-| 2 | navigation | n/a: no navigation change | n/a: look and code round | — | open |
-| 3 | code | CardTokens.uss gone; GlobalSkinGuard green on PoiCard.uss; the card's files out of the kit_lint and token baselines | test: GlobalSkinGuardTests | pass | open |
-| 4 | editor | n/a: no Editor change unless the plan names one | n/a: look and code round | — | open |
-| 5 | data | n/a: no data change | n/a: look and code round | — | open |
-| 6 | settings | n/a: no visitor choice changes | n/a: look and code round | — | open |
+| 1 | design | card at Half and Full beside dc-01/02/03/13/14/15, 4 looks; lamp_economic at Half and Full reads (no ghost name, no empty opener); chosen section as dc-15 | img: TestEvidence/rounds/U-CL-CARD-3-D/card_blocks.jpg | as the mockups | done |
+| 2 | navigation | n/a: no navigation change | n/a: look and code round | — | done |
+| 3 | code | CardTokens.uss gone; GlobalSkinGuard green on PoiCard.uss; the card's files out of the kit_lint and token baselines | test: GlobalSkinGuardTests | pass | done |
+| 4 | editor | n/a: no Editor change unless the plan names one | n/a: look and code round | — | done |
+| 5 | data | n/a: no data change | n/a: look and code round | — | done |
+| 6 | settings | n/a: no visitor choice changes | n/a: look and code round | — | done |

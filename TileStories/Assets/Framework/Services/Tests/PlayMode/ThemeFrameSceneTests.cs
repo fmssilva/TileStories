@@ -20,13 +20,10 @@ namespace TileStories.Tests
     // The block frame and the two modes on the REAL card (_3.3 P4.4b, R13.1, R12.5-6, D2): every block of the scroll sits in an opaque
     // surface inside its rim, the bar and the footer do not; Emphasis quiet / featured; and the RENDER half of the measured palettes -- each
     // block's edge >= 3:1 against the sheet ground over the camera stand-in (P0 S5's sunny azulejo wall), in light and in dark, at the worst
-    // sampled point; the glare render (35 % white, P0 S2c) of the card in both modes.
     [Category("Services")]
     [Ignore("redesign: the block frame, its rim, emphasis shadow and glare on the Cards look; the Cards container look, superseded by Open, M2b")]
     public class ThemeFrameSceneTests : SearchSceneFixture
     {
-        // This fixture's subject is the CARDS look (the family glass sheets, the block frame, the moving light): the framework's default is
-        // Open since _3.3 P3, so the look measured here is pinned to Cards after SearchSceneFixture's own pins
         [UnitySetUp]
         public IEnumerator PinTheCardsLook()
         {
@@ -36,9 +33,7 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle(0.3f);
         }
 
-        // The P0 S5 camera stand-in: the shared gallery backdrop, a sunny azulejo wall
         private const string PhotoPath = FrameworkPaths.GalleryBackdrop;
-        // How far outside / inside a block's edge a sample is taken: past the 1 px outer line and the rim band (two points of the panel)
         private const float SampleOffset = 3f;
 
         private VisualElement _photo;
@@ -51,7 +46,6 @@ namespace TileStories.Tests
             yield return null;
         }
 
-        // Open a card at Full
         private IEnumerator OpenAtFull(string poi)
         {
             SelectionEventBus.Select(poi);
@@ -61,10 +55,8 @@ namespace TileStories.Tests
             Assert.IsTrue(Card.Sheet.IsOpen, "precondition: " + poi + "'s card is open");
         }
 
-        // The hero's height (the scroll's first part): scrolling past it brings the blocks into view
         private float HeroHeight() => Card.Sheet.Stack.HeaderView?.HeroPart.layout.height ?? 0f;
 
-        // The framed slots of the stack (the scroll's blocks), in order
         private List<VisualElement> FramedSlots() =>
             Card.Sheet.Stack.Scroll.contentContainer.Query(className: BlockFrame.FramedClass).ToList();
 
@@ -79,8 +71,6 @@ namespace TileStories.Tests
             Color surface = default;
             Assert.IsTrue(ThemeController.TryResolverFor(stack.Scroll, out var theme) && theme.TryColour("--ts-surface", out surface),
                 "precondition: the card sits under the theme");
-            // - a block that waits for the card to be read is hidden on this test's fresh visitor state (framed, but not laid out): the shown
-            //   ones are measured
             Assert.AreEqual(BlocksWaitingToBeRead("lamp"), scrollSlots.Count(s => s.resolvedStyle.display == DisplayStyle.None),
                 "precondition: only the blocks that wait to be read are hidden");
             foreach (var slot in scrollSlots.Where(s => s.resolvedStyle.display != DisplayStyle.None))
@@ -96,13 +86,10 @@ namespace TileStories.Tests
             }
             foreach (var chrome in new[] { stack.HeaderSlot, stack.Footer })
                 Assert.IsFalse(chrome.Query(className: BlockFrame.FramedClass).ToList().Any(), chrome.name + ": the bar and the footer are chrome, never framed");
-            // - the words of a block read on its frame: the first block's heading's composited background IS the surface
             var heading = scrollSlots.Select(s => s.Q<Label>(className: "card-block-heading")).First(h => h != null && h.resolvedStyle.display == DisplayStyle.Flex);
             Assert.AreEqual(surface, CardTestInput.EffectiveBackground(heading), "a heading's ground is its frame, never the glass behind it");
         }
 
-        // P4.4b part 2 (Architect, reversible): words keep the frame's 16 pt padding; a picture, carousel, strip or track runs edge to edge to
-        // the frame's INNER edge (inside its rim line), App-Store-card style -- so a short timeline and a two-card carousel fit again
         [UnityTest]
         public IEnumerator PicturesAndTracks_RunToTheFramesInnerEdge_WordsKeepThePadding()
         {
@@ -116,7 +103,6 @@ namespace TileStories.Tests
             {
                 float one = CardGalleryChecks.OnePixel(slot);
                 string what = region.name + "." + string.Join(".", region.GetClasses()) + " in " + string.Join(".", region.parent.GetClasses());
-                // - --ts-frame-bleed undoes exactly the frame's side padding (a USS length cannot be negated: the pair is checked here)
                 Assert.AreEqual(-padding, region.resolvedStyle.marginLeft, 0.01f, what + ": the bleed is minus the frame's padding");
                 Assert.AreEqual(-padding, region.resolvedStyle.marginRight, 0.01f, what + ": on both sides");
                 float inner = slot.worldBound.xMin + slot.resolvedStyle.borderLeftWidth;
@@ -124,7 +110,6 @@ namespace TileStories.Tests
                 Assert.AreEqual(inner, region.worldBound.xMin, one, what + ": starts at the frame's inner edge");
                 Assert.AreEqual(innerEnd, region.worldBound.xMax, one, what + ": ends at the frame's inner edge");
             }
-            // - and the words: a heading in the same frames still sits inside the padding
             foreach (var slot in regions.Select(p => p.slot).Distinct())
             {
                 var heading = slot.Q<Label>(className: "card-block-heading");
@@ -161,7 +146,6 @@ namespace TileStories.Tests
                 Assert.AreEqual(deep, featured.Q(className: BlockFrame.ShadowClass).resolvedStyle.unityBackgroundImageTintColor, "featured: the deeper shadow");
                 Assert.Greater(featured.Q<Label>(className: "card-block-heading").resolvedStyle.fontSize,
                     normal.Q<Label>(className: "card-block-heading").resolvedStyle.fontSize, "featured: a larger label");
-                // - an unknown value reads as normal (the first option), never as no frame
                 sources.emphasis = "loud";
                 Card.Rebind();
                 yield return CardTestInput.Settle();
@@ -170,23 +154,18 @@ namespace TileStories.Tests
             finally { sources.emphasis = sourcesBefore; story.emphasis = storyBefore; }
         }
 
-        // D2 on the render: every framed block in view, over the sunny wall, in both modes -- at each sampled point of its four edges the
-        // better of (rim outer line vs the ground just outside, surface just inside vs that ground) clears 3:1; the worst point is reported
         [UnityTest]
         public IEnumerator EveryBlocksEdge_ClearsThreeToOne_AgainstTheGlassOverTheSunnyWall_InBothModes([Values("light", "dark")] string mode)
         {
             yield return OpenAtFull("lamp");
             PutTheWallBehind();
             ThemeController.SetMode(mode);
-            // - past the hero: the blocks are what is measured
             Card.Sheet.Stack.Scroll.scrollOffset = new Vector2(0f, HeroHeight() + 40f);
             yield return CardTestInput.Settle();
             yield return new WaitForEndOfFrame();
             var shot = ScreenCapture.CaptureScreenshotAsTexture();
             try
             {
-                // - "in view" = not under the floating header, strip or bottom area that draw over the stack since _3.3 S4a, nor under the
-                //   chrome band past the hero (_3.3 P2: it dissolves the content under the chrome row on purpose)
                 var viewport = CardTestInput.VisibleStack(Card.Sheet);
                 var slots = FramedSlots().Where(s => viewport.Contains(s.worldBound.min) && viewport.Contains(s.worldBound.max)).ToList();
                 Assert.Greater(slots.Count, 0, "precondition: at least one whole block is in view to measure, clear of the chrome: " + viewport);
@@ -194,7 +173,6 @@ namespace TileStories.Tests
                 foreach (var slot in slots)
                     foreach (var (outside, line, inside) in EdgeSamples(slot.worldBound))
                     {
-                        // - _3.3 P4.4c1: the ground just outside a block is its OWN section sheet (its family's tinted glass) over the wall
                         var sheet = Card.Sheet.Stack.Sheets.SheetOf(slot);
                         Assert.IsNotNull(sheet, slot.name + ": precondition -- a block of the scroll sits on its section sheet");
                         Assert.IsTrue(sheet.Root.worldBound.Contains(outside), slot.name + ": the ground sampled at " + outside + " is its own sheet's glass");
@@ -209,7 +187,6 @@ namespace TileStories.Tests
             finally { Object.Destroy(shot); }
         }
 
-        // The P0 glare layer (35 % white over the whole screen: sun on the glass) over the real card in both modes: a render for the eye
         [UnityTest]
         public IEnumerator TheCardUnderGlare_IsRendered_InBothModes([Values("light", "dark")] string mode)
         {
@@ -236,7 +213,6 @@ namespace TileStories.Tests
             finally { glare.RemoveFromHierarchy(); }
         }
 
-        // The sunny wall behind the card, where the AR camera feed is: a full-screen picture first in the card's own panel
         private void PutTheWallBehind()
         {
 #if UNITY_EDITOR
@@ -254,13 +230,11 @@ namespace TileStories.Tests
             root.Insert(0, _photo);
         }
 
-        // Points along a block's four edges: (in the ground just outside, on the outer line, on the surface just inside), in panel points
         private static IEnumerable<(Vector2 Outside, Vector2 Line, Vector2 Inside)> EdgeSamples(Rect box)
         {
             const int perSide = 6;
             for (int i = 1; i <= perSide; i++)
             {
-                // - kept off the rounded corners: from 25 % to 75 % of each side
                 float tx = Mathf.Lerp(box.xMin + box.width * 0.25f, box.xMax - box.width * 0.25f, (i - 1f) / (perSide - 1f));
                 float ty = Mathf.Lerp(box.yMin + box.height * 0.25f, box.yMax - box.height * 0.25f, (i - 1f) / (perSide - 1f));
                 yield return (new Vector2(tx, box.yMin - SampleOffset), new Vector2(tx, box.yMin + 0.5f), new Vector2(tx, box.yMin + SampleOffset));
@@ -270,7 +244,6 @@ namespace TileStories.Tests
             }
         }
 
-        // The rendered colour at a panel point (the capture is in screen pixels, bottom-up)
         private Color PixelAt(Texture2D shot, Vector2 panelPoint)
         {
             float scale = shot.width / Card.Sheet.Layer.panel.visualTree.layout.width;

@@ -15,7 +15,6 @@ namespace TileStories.Card
     [RequireComponent(typeof(UIDocument))]
     public sealed class CardGalleryHarness : MonoBehaviour
     {
-        [SerializeField] private StyleSheet tokens;
         [SerializeField] private StyleSheet cardStyle;
         [SerializeField] private StyleSheet[] blockStyles;
         [SerializeField] private bool stepsBlockEntries = true;
@@ -74,7 +73,7 @@ namespace TileStories.Card
             Frame.style.left = new Length(50, LengthUnit.Percent);
             Frame.style.translate = new Translate(new Length(-50, LengthUnit.Percent), 0);
             root.Add(Frame);
-            Sheet = new PoiCardSheetView(Frame, BlockRegistry.Shared, CardStyleSheets.InOrder(tokens, cardStyle, blockStyles));
+            Sheet = new PoiCardSheetView(Frame, BlockRegistry.Shared, CardStyleSheets.InOrder(cardStyle, blockStyles));
             Sheet.Root.style.transitionDuration = new StyleList<TimeValue>(new System.Collections.Generic.List<TimeValue> { new TimeValue(0f) });
             VideoService = new MediaVideoService(VideoOutput, () => Media);
             _playback.Play(VideoService);

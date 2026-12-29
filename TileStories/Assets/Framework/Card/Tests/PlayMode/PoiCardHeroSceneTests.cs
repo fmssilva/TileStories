@@ -148,15 +148,15 @@ namespace TileStories.Tests
             Rect view = Scroll.contentViewport.worldBound, hero = Header.HeroPart.worldBound;
             Assert.IsTrue(Header.HasPicture, "precondition: " + poi + "'s header is a picture look");
             bool piece = Sheet.HeroPiece != null;
-            float share = CardTestInput.TokenPx("--ts-hero-piece-full");
-            Assert.AreEqual(HeroRule.Height(Sheet.Stops, CardTestInput.TokenPx("--ts-hero-min-height"), piece, SheetStopRule.Stop.Full, share), hero.height, OnePixel,
+            float share = CardTestInput.TokenPx("--ts-cmp-card-hero-piece-full");
+            Assert.AreEqual(HeroRule.Height(Sheet.Stops, CardTestInput.TokenPx("--ts-cmp-card-hero-min-height"), piece, SheetStopRule.Stop.Full, share), hero.height, OnePixel,
                 "the hero's height is the rule's");
             Assert.AreEqual(piece ? Mathf.Max(Sheet.Stops.Half, share * Sheet.Stops.Full) : Sheet.Stops.Full, hero.height, OnePixel,
                 piece ? "...its share of Full, the guide's panel after it" : "...the whole sheet at Full");
             Assert.AreEqual(Sheet.Root.worldBound.yMin, hero.yMin, OnePixel, "its top at the sheet's top: the bars float over its picture");
             Assert.AreEqual(view.yMin, hero.yMin, OnePixel, "...and the view starts there too");
             Assert.LessOrEqual(Header.Foot.worldBound.yMax, view.yMax + OnePixel, "its words and actions end inside the view: " + Header.Foot.worldBound + " in " + view);
-            float barClear = NavBarRule.ClearsHeroFoot(CardHost.Of(Session).CardSettings.navigation) ? CardTestInput.TokenPx("--ts-navbar-clearance") : 0f;
+            float barClear = NavBarRule.ClearsHeroFoot(CardHost.Of(Session).CardSettings.navigation) ? CardTestInput.TokenPx("--ts-cmp-card-bar-clearance") : 0f;
             Assert.AreEqual(view.yMax - barClear, Header.Foot.worldBound.yMax, OnePixel, "...at its very foot (HeroRule.WordsBottom), clear of a bottom bar");
             Assert.AreEqual(Sheet.Root.worldBound.width, hero.width, OnePixel, "full width");
             foreach (var label in new[] { Header.Eyebrow, Header.HeroTitle, Header.HeroPart.Q<Label>("card-header-subtitle") })
@@ -819,7 +819,7 @@ namespace TileStories.Tests
             Assert.AreEqual(NavBarView.ElementKey, Sheet.Slots.BottomKey, "precondition: the framework's bar floats at the bottom");
             float barTop = Mathf.Min(bar.Drawing.Row.worldBound.yMin, bar.Drawing.Disc.resolvedStyle.display == DisplayStyle.Flex ? bar.Drawing.Disc.worldBound.yMin : float.MaxValue);
             Assert.LessOrEqual(words.yMax, barTop + OnePixel, "the words end above the bar and its disc");
-            float clearance = CardTestInput.TokenPx("--ts-navbar-clearance");
+            float clearance = CardTestInput.TokenPx("--ts-cmp-card-bar-clearance");
             Assert.AreEqual(sheet.yMax - clearance, words.yMax, OnePixel, "the words at the visible foot, the bar's clearance under them");
             var tone = Header.Words.Painter.Options;
             Assert.IsNotNull(tone, "precondition: the tone is drawn");

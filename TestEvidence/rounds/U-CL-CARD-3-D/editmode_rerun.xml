@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="6" result="Passed" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-29 08:49:43Z" end-time="2026-12-29 08:49:46Z" duration="3.4137353">
+  <test-suite type="TestSuite" id="1000" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="5239" result="Passed" start-time="2026-12-29 08:49:43Z" end-time="2026-12-29 08:49:46Z" duration="3.413735" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1002" name="TileStories.Editor.Tests.dll" fullname="EditModeRunSetUp" classname="EditModeRunSetUp" runstate="Runnable" testcasecount="5193" result="Passed" start-time="2026-12-29 08:49:43Z" end-time="2026-12-29 08:49:46Z" duration="3.126149" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="34884" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="7001" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="5193" result="Passed" start-time="2026-12-29 08:49:43Z" end-time="2026-12-29 08:49:46Z" duration="3.089195" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="7003" name="Editor" fullname="TileStories.Editor" runstate="Runnable" testcasecount="4371" result="Passed" start-time="2026-12-29 08:49:43Z" end-time="2026-12-29 08:49:45Z" duration="1.915247" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="7004" name="Tests" fullname="TileStories.Editor.Tests" runstate="Runnable" testcasecount="4371" result="Passed" start-time="2026-12-29 08:49:43Z" end-time="2026-12-29 08:49:45Z" duration="1.811904" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="5510" name="ThemeParityTests" fullname="TileStories.Editor.Tests.ThemeParityTests" classname="TileStories.Editor.Tests.ThemeParityTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-29 08:49:43Z" end-time="2026-12-29 08:49:45Z" duration="1.739282" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="Services" />
+              </properties>
+              <test-case id="5511" name="EveryLook_TheAssetResolvesEveryTokenAsTheLab" fullname="TileStories.Editor.Tests.ThemeParityTests.EveryLook_TheAssetResolvesEveryTokenAsTheLab" methodname="EveryLook_TheAssetResolvesEveryTokenAsTheLab" classname="TileStories.Editor.Tests.ThemeParityTests" runstate="Runnable" seed="2023269224" result="Passed" start-time="2026-12-29 08:49:43Z" end-time="2026-12-29 08:49:45Z" duration="1.350787" asserts="0">
+                <properties>
+                  <property name="Category" value="Core" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Parity] 2212 values match, 0 differ, 833 Unity keeps, 51 Lab-only (6 looks)
+]]></output>
+              </test-case>
+              <test-case id="5513" name="TheCardLevelMetrics_LiveOnlyInTheTheme" fullname="TileStories.Editor.Tests.ThemeParityTests.TheCardLevelMetrics_LiveOnlyInTheTheme" methodname="TheCardLevelMetrics_LiveOnlyInTheTheme" classname="TileStories.Editor.Tests.ThemeParityTests" runstate="Runnable" seed="1459117471" result="Passed" start-time="2026-12-29 08:49:45Z" end-time="2026-12-29 08:49:45Z" duration="0.004199" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="5512" name="TheCatalogue_TheThemes_TheMaterials_AsTheLabHoldsThem" fullname="TileStories.Editor.Tests.ThemeParityTests.TheCatalogue_TheThemes_TheMaterials_AsTheLabHoldsThem" methodname="TheCatalogue_TheThemes_TheMaterials_AsTheLabHoldsThem" classname="TileStories.Editor.Tests.ThemeParityTests" runstate="Runnable" seed="1107398550" result="Passed" start-time="2026-12-29 08:49:45Z" end-time="2026-12-29 08:49:45Z" duration="0.126091" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="5514" name="TheSheet_TheAssetWritesTheLabsRules" fullname="TileStories.Editor.Tests.ThemeParityTests.TheSheet_TheAssetWritesTheLabsRules" methodname="TheSheet_TheAssetWritesTheLabsRules" classname="TileStories.Editor.Tests.ThemeParityTests" runstate="Runnable" seed="18281318" result="Passed" start-time="2026-12-29 08:49:45Z" end-time="2026-12-29 08:49:45Z" duration="0.130504" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+        <test-suite type="TestSuite" id="7002" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="822" result="Passed" start-time="2026-12-29 08:49:45Z" end-time="2026-12-29 08:49:46Z" duration="1.077900" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1399" name="GlassRoleGuardTests" fullname="TileStories.Tests.GlassRoleGuardTests" classname="TileStories.Tests.GlassRoleGuardTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-29 08:49:45Z" end-time="2026-12-29 08:49:46Z" duration="1.076204" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Services" />
+            </properties>
+            <test-case id="1400" name="NoComponentSheet_FillsASurfaceWithRawGlassOrALiteralAlpha" fullname="TileStories.Tests.GlassRoleGuardTests.NoComponentSheet_FillsASurfaceWithRawGlassOrALiteralAlpha" methodname="NoComponentSheet_FillsASurfaceWithRawGlassOrALiteralAlpha" classname="TileStories.Tests.GlassRoleGuardTests" runstate="Runnable" seed="348208405" result="Passed" start-time="2026-12-29 08:49:45Z" end-time="2026-12-29 08:49:45Z" duration="0.181396" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1401" name="TheTheme_DefinesEveryRole_AndPremiumOwnsItsPanelAndSheetGlass" fullname="TileStories.Tests.GlassRoleGuardTests.TheTheme_DefinesEveryRole_AndPremiumOwnsItsPanelAndSheetGlass" methodname="TheTheme_DefinesEveryRole_AndPremiumOwnsItsPanelAndSheetGlass" classname="TileStories.Tests.GlassRoleGuardTests" runstate="Runnable" seed="343331253" result="Passed" start-time="2026-12-29 08:49:45Z" end-time="2026-12-29 08:49:46Z" duration="0.794389" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 2 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

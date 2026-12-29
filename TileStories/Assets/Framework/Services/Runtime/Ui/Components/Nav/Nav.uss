@@ -66,6 +66,8 @@
 .ts-navbar__surface { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .ts-navbar__frame { right: 0; left: 0; }
 .ts-navbar__body { position: absolute; left: 0; right: 0; }
+/* the solid bar sits over content: a paper surface, on the Sheet glass (U-CL-CARD-3-D); the glass and clear bars keep the one glass */
+.ts-navbar--fill-solid > .ts-navbar__body.ts-surf { --surf-face: var(--ts-glass-sheet); }
 .ts-navbar--over-hero > .ts-navbar__body, .ts-navbar__body--off { display: none; }
 .ts-navbar__row { position: absolute; left: 0; right: 0; flex-direction: row; align-items: stretch; padding: 0 var(--ts-navbar-pad); }
 .ts-navbar__item {
@@ -98,7 +100,10 @@
 .ts-navbar .ts-navbar__disc-icon { width: var(--ts-navbar-disc-icon-filled); height: var(--ts-navbar-disc-icon-filled); }
 .ts-navbar__disc-icon.ts-icon, .ts-navbar__disc-icon .ts-icon { --icon-stroke: var(--ts-navbar-disc-stroke); }
 .ts-navbar--indicator-raised .ts-navbar__disc-icon { width: var(--ts-navbar-disc-icon-raised); height: var(--ts-navbar-disc-icon-raised); }
-.ts-navbar__pill { position: absolute; top: var(--ts-space-1); bottom: var(--ts-space-1); border-radius: var(--ts-radius-xl); }
+/* the pill's chosen disc is round at the disc size, inside the pill (dc-15), never the icon button's wider tap face */
+.ts-navbar--indicator-pill .ts-navbar__disc > .ts-ibtn__disc { width: 100%; height: 100%; }
+/* the chosen item's pill (dc-15): a rounded rectangle in the level-1 wash tone (TsNavBar wears it), the same for every section, wrapping the disc and the word */
+.ts-navbar__pill { position: absolute; top: 0; bottom: 0; }
 .ts-navbar__underline {
     position: absolute;
     translate: -50% 0;

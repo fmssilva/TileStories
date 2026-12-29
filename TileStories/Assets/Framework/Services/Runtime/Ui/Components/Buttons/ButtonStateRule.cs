@@ -184,6 +184,7 @@ namespace TileStories.Services
                     case "chosen": tone = SurfaceTone.Chosen; break;
                     case "cta": tone = SurfaceTone.Cta; break;
                     case "inverse": tone = SurfaceTone.Inverse; break;
+                    case "wash": tone = SurfaceTone.Wash; break;
                     case "+cta": mark |= LineMark.Cta; break;
                     case "+chosen": mark |= LineMark.Chosen; break;
                     case "+bare": mark |= LineMark.Bare; break;

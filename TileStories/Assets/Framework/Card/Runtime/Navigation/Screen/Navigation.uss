@@ -65,7 +65,7 @@
 }
 
 /* ---- the pages layout's cues (CardPagerView, step 14): a page-wide panel beside the shown page, its family icon and words; at rest only
-   --ts-page-peek of the NEXT one shows at the viewport's right edge. They lie over the stack's box (CardPagerView sets top, height, left
+   --ts-cmp-card-page-peek of the NEXT one shows at the viewport's right edge. They lie over the stack's box (CardPagerView sets top, height, left
    and width, the sheet clips them); they never take a finger ---- */
 
 .card-pager__peek {

@@ -20,8 +20,6 @@ namespace TileStories.LivingRoom.Tests
     // The extension proof of the POI Detail Card (_3.1 step 11): the living room app adds its own block kind (size_comparison) and its own
     // card service through the Framework's PUBLIC registries, from its own assembly, with no Framework edit. What is proven here, on the
     // real registries, the real POI Editor window and the shipped config: the kind and the service are there in Edit Mode (no Play Mode),
-    // the Editor lists and draws the kind, the builder judges its fields, its view reads the service through the context, and the
-    // Framework assemblies never reference the app.
     [Category("LivingRoom")]
     public class LivingRoomBlocksTests
     {
@@ -40,7 +38,6 @@ namespace TileStories.LivingRoom.Tests
             return list;
         }
 
-        // A size_comparison block with every field written
         private static BlockInstanceData FullBlock(string objectKey = FamiliarObjects.Smartphone, float width = 32f, float height = 58f)
         {
             var block = new BlockInstanceData { key = "block_2", kind = SizeComparisonBlock.Kind, variant = "", display = CardOptions.DisplayInline };
@@ -67,10 +64,7 @@ namespace TileStories.LivingRoom.Tests
             return config;
         }
 
-        // The app's own wall as Play Mode reads it: its Data/ assembled (the developer switches at their defaults)
         private static WallConfigData ShippedConfig() => TileStories.Wall.AuthoringWallDataSource.LoadFolder(AppFolder + "/Data");
-
-        // ---------------- registration ----------------
 
         [Test]
         public void TheKindAndItsService_AreRegisteredByTheAppsOwnStartup_InEditMode_WithNoPlayMode()
@@ -107,12 +101,9 @@ namespace TileStories.LivingRoom.Tests
             Assert.IsTrue(BlockRegistry.Shared.TryGet(SizeComparisonBlock.Kind, out _), "the app's startup put its kind on the card's shared registry, in Edit Mode");
         }
 
-        // ---------------- the Framework never references the app ----------------
-
         [Test]
         public void NoFrameworkAssembly_ReferencesTheApp_NotCompiled_NotInAnAsmdef_NotInItsSource()
         {
-            // - compiled: what each loaded framework assembly (every runtime domain's, the dev tools, the Editor and both test assemblies) was built against
             var loaded = AppDomain.CurrentDomain.GetAssemblies();
             foreach (string name in new[] { "TileStories.Services", "TileStories.Services.Ui", "TileStories.Data", "TileStories.Wall", "TileStories.Find",
                          "TileStories.Card", "TileStories.AppShell", "TileStories.DevTools", "TileStories.Editor", "TileStories.Tests.Runtime", "TileStories.Editor.Tests" })
@@ -126,7 +117,6 @@ namespace TileStories.LivingRoom.Tests
             Assert.IsNotNull(app, "the app's own assembly is loaded");
             Assert.IsTrue(app.GetReferencedAssemblies().Any(r => r.Name == "TileStories.Card"), "the app references the framework (the card it extends): the one direction");
 
-            // - the asmdefs: by name and by GUID
             string meta = File.ReadAllText(AppFolder + "/Scripts/" + AppAssembly + ".asmdef.meta");
             string guid = Regex.Match(meta, @"guid:\s*([0-9a-f]{32})").Groups[1].Value;
             Assert.AreEqual(32, guid.Length, "precondition: the app asmdef's GUID was read");
@@ -139,7 +129,6 @@ namespace TileStories.LivingRoom.Tests
                 StringAssert.DoesNotContain(guid, text, path + " (by GUID)");
             }
 
-            // - the source of the framework's shipped code (runtime + Editor): no name of the app's code
             int scanned = 0;
             foreach (string folder in SourceRoots.Runtime().Concat(SourceRoots.EditorFolders()))
                 foreach (string file in Directory.GetFiles(folder, "*.cs", SearchOption.AllDirectories))
@@ -151,8 +140,6 @@ namespace TileStories.LivingRoom.Tests
                 }
             Assert.Greater(scanned, 200, "not vacuous: the whole shipped framework was scanned");
         }
-
-        // ---------------- the kind's definition, the service and the pure rule ----------------
 
         [Test]
         public void TheObjectChoice_OffersExactlyTheServicesObjects_EachWithARealSize()
@@ -176,7 +163,6 @@ namespace TileStories.LivingRoom.Tests
         [Test]
         public void TheFit_DrawsBothShapesAtOneScale_AsLargeAsTheStageAllows_NeverCropped()
         {
-            // - a tall point next to a small object in a wide stage: the height limits, one scale for both
             Assert.IsTrue(SizeComparisonRule.TryFit(400f, 200f, 16f, new Vector2(32f, 58f), new Vector2(7.2f, 15f), 0f, 0f, out var tall));
             Assert.AreEqual(200f / 58f, tall.PixelsPerCm, 1e-4f, "the taller of the two fills the stage");
             Assert.AreEqual(58f * tall.PixelsPerCm, tall.Poi.y, 1e-3f);
@@ -184,17 +170,14 @@ namespace TileStories.LivingRoom.Tests
             Assert.AreEqual(32f / 58f, tall.Poi.x / tall.Poi.y, 1e-4f, "the point's proportions kept");
             Assert.LessOrEqual(tall.Poi.x + 16f + tall.Object.x, 400f + 1e-3f, "and the pair fits the width");
 
-            // - a wide point in a narrow stage: the width limits, gap included
             Assert.IsTrue(SizeComparisonRule.TryFit(300f, 400f, 20f, new Vector2(100f, 50f), new Vector2(50f, 25f), 0f, 0f, out var wide));
             Assert.AreEqual((300f - 20f) / 150f, wide.PixelsPerCm, 1e-4f, "the pair with its gap fills the stage width");
             Assert.AreEqual(300f, wide.Poi.x + 20f + wide.Object.x, 1e-3f);
 
-            // - the object bigger than the point: it is the larger drawing
             Assert.IsTrue(SizeComparisonRule.TryFit(400f, 200f, 16f, new Vector2(8f, 10f), new Vector2(21f, 29.7f), 0f, 0f, out var bigger));
             Assert.Greater(bigger.Object.y, bigger.Poi.y);
             Assert.AreEqual(200f, bigger.Object.y, 1e-3f, "the taller one is the object now");
 
-            // - no object (the service does not know it): the point alone, no gap taken from the width
             Assert.IsTrue(SizeComparisonRule.TryFit(400f, 200f, 16f, new Vector2(100f, 50f), null, 0f, 0f, out var alone));
             Assert.AreEqual(Vector2.zero, alone.Object);
             Assert.AreEqual(4f, alone.PixelsPerCm, 1e-4f, "100 x 50 cm alone: the width fills 400 px");
@@ -204,13 +187,11 @@ namespace TileStories.LivingRoom.Tests
         [Test]
         public void TheFit_GivesEachShapeASlotAsWideAsItsName_TheSlotsNotTheShapesFitTheStage_AndAnEnormousNameWraps()
         {
-            // - a name narrower than its shape changes nothing: the slots are the shapes
             Assert.IsTrue(SizeComparisonRule.TryFit(400f, 200f, 16f, new Vector2(32f, 58f), new Vector2(7.2f, 15f), 40f, 20f, out var plain));
             Assert.AreEqual(200f / 58f, plain.PixelsPerCm, 1e-4f);
             Assert.AreEqual(plain.Poi.x, plain.PoiSlotWidth, 1e-3f, "the point's slot is its shape");
             Assert.AreEqual(plain.Object.x, plain.ObjectSlotWidth, 1e-3f, "the object's slot is its shape");
 
-            // - a coin a few pixels wide with a name 80 px wide: its slot is the name, and the point gives up width for it
             var coin = new Vector2(2.575f, 2.575f);
             Assert.IsTrue(SizeComparisonRule.TryFit(200f, 200f, 16f, new Vector2(32f, 58f), coin, 0f, 80f, out var named));
             Assert.AreEqual(80f, named.ObjectSlotWidth, 1e-3f, "the coin's slot is as wide as its name");
@@ -219,12 +200,10 @@ namespace TileStories.LivingRoom.Tests
             Assert.AreEqual((200f - 16f - 80f) / 32f, named.PixelsPerCm, 1e-3f, "the point shrank so its slot plus the coin's name fit");
             Assert.AreEqual(58f / 32f, named.Poi.y / named.Poi.x, 1e-3f, "one scale: the point keeps its proportions");
 
-            // - a name that would take more than half of the room wraps: the slot never takes more than its share
             Assert.IsTrue(SizeComparisonRule.TryFit(300f, 200f, 16f, new Vector2(32f, 58f), coin, 0f, 500f, out var wrapped));
             Assert.AreEqual((300f - 16f) / 2f, wrapped.ObjectSlotWidth, 1e-3f, "capped at half of what is left");
             Assert.LessOrEqual(wrapped.PoiSlotWidth + 16f + wrapped.ObjectSlotWidth, 300f + 0.05f);
 
-            // - the point alone with a long name: its slot may take the whole row
             Assert.IsTrue(SizeComparisonRule.TryFit(300f, 200f, 16f, new Vector2(32f, 58f), null, 250f, 0f, out var alone));
             Assert.AreEqual(250f, alone.PoiSlotWidth, 1e-3f);
         }
@@ -240,8 +219,6 @@ namespace TileStories.LivingRoom.Tests
             Assert.IsFalse(SizeComparisonRule.HasSize(0f, 1f));
             Assert.IsTrue(SizeComparisonRule.HasSize(0.1f, 0.1f));
         }
-
-        // ---------------- config and the builder ----------------
 
         [Test]
         public void AFullBlock_SurvivesAJsonRoundTrip_FieldForField_InBothLanguages()
@@ -292,7 +269,6 @@ namespace TileStories.LivingRoom.Tests
             Assert.AreEqual(BlockStackBuilder.SkipReason.MissingRequired, skippedCaption.Reason);
             Assert.AreEqual(SizeComparisonBlock.CaptionField, skippedCaption.FieldKey);
 
-            // - the wall can switch the whole kind off in its Block Library, like any other
             settings.kinds.Add(new BlockKindSetting { kind = SizeComparisonBlock.Kind, enabled = false });
             Assert.AreEqual(BlockStackBuilder.SkipReason.KindDisabled, Build(FullBlock()).Skipped.Single().Reason);
         }
@@ -307,7 +283,6 @@ namespace TileStories.LivingRoom.Tests
             var kinds = built.Entries.Select(e => e.Definition.Key).ToList();
             Assert.AreEqual(1, kinds.Count(k => k == SizeComparisonBlock.Kind), "one on The Lamp");
             Assert.Less(kinds.IndexOf(SizeComparisonBlock.Kind), kinds.IndexOf("sources"), "before the sources, which always close the card");
-            // - where it is AUTHORED (the wall's Block Order, By Family, may group it elsewhere on the card)
             var authored = lamp.card.blocks.Select(b => b.kind).ToList();
             Assert.Greater(authored.IndexOf(SizeComparisonBlock.Kind), authored.LastIndexOf("show_on_wall"), "authored after the group that comes before it");
             var block = lamp.card.blocks.Single(b => b.kind == SizeComparisonBlock.Kind);
@@ -319,8 +294,6 @@ namespace TileStories.LivingRoom.Tests
                 Assert.IsNotEmpty(new BlockFieldReader(block, new WordAt(lang, "expert")).Text(SizeComparisonBlock.CaptionField), "the caption is written in " + lang);
             Assert.AreEqual(1, lamp.card.blocks.Select(b => b.key).Distinct().Count(k => k == block.key), "its key is unique on the card");
         }
-
-        // ---------------- the view reads the service through the context ----------------
 
         [Test]
         public void TheView_AsksTheContextForItsService_WithNoServiceOrAnUnknownObject_ThePointIsDrawnAlone()
@@ -353,22 +326,17 @@ namespace TileStories.LivingRoom.Tests
         [Test]
         public void TheKindsSource_HasNoVisitorWordAndNoLiteralLook_TokensOnly()
         {
-            // - the view and the rule: every string literal is an identifier (a USS class or a name), never a sentence; no colour built in code
             foreach (string file in new[] { "SizeComparisonBlockView.cs", "SizeComparisonRule.cs" })
             {
                 string source = File.ReadAllText(AppFolder + "/Scripts/SizeComparison/" + file);
                 var literals = Regex.Matches(source, @"""((?:[^""\\\n]|\\.)*)""").Cast<Match>().Select(m => m.Groups[1].Value).ToList();
                 foreach (string literal in literals)
-                    // - an empty string is "no words yet", not a visitor word
                     StringAssert.IsMatch("^([a-z][a-z0-9_-]*)?$", literal, file + ": '" + literal + "' is not a class or a name: visitor words come from the block's fields and the app's card texts");
                 StringAssert.DoesNotContain("new Color", source, file);
                 StringAssert.DoesNotContain("Color.", source, file);
                 StringAssert.DoesNotContain("Color32", source, file);
             }
-            // - the style sheet: every value is a framework token -- the card's own (CardTokens.uss) or the app theme's (generated) -- or a
-            //   unitless keyword, no colour or size of its own
-            string tokens = File.ReadAllText(FrameworkPaths.CardTokensUss) + "\n" +
-                            File.ReadAllText(FrameworkPaths.ThemeDefaultUss);
+            string tokens = File.ReadAllText(FrameworkPaths.ThemeDefaultUss);
             string uss = Regex.Replace(File.ReadAllText(AppFolder + "/Scripts/SizeComparison/SizeComparison.uss"), @"/\*.*?\*/", "", RegexOptions.Singleline);
             StringAssert.DoesNotMatch(@"\d+(\.\d+)?(px|%|em|deg|s)\b", uss, "no literal size");
             StringAssert.DoesNotMatch(@"#[0-9a-fA-F]{3,8}\b|rgba?\(", uss, "no literal colour");
@@ -381,8 +349,6 @@ namespace TileStories.LivingRoom.Tests
             }
         }
 
-        // ---------------- the real POI Editor window ----------------
-
         private void OpenTab(string tab)
         {
             _window.SetWindowField("_selectedTab", tab);
@@ -394,11 +360,8 @@ namespace TileStories.LivingRoom.Tests
             _window = new PoiEditorWindowHost(TwoPoiConfig(), "_showCardBlockLibrary");
             OpenTab("card");
             yield return _window.WaitForRepaint();
-            // - the table lists kinds by family (Ordered), so the row index is the kind's place there
             int row = BlockRegistry.Shared.Ordered.ToList().FindIndex(k => k.Key == SizeComparisonBlock.Kind);
             Assert.GreaterOrEqual(row, 0, "the app's kind is in the registry the window reads");
-            // - the app's row is the last of the table: a person scrolls down to it, so the test does (to wherever the row is: every
-            // new framework kind adds a row above it, a fixed scroll distance would fall short again)
             yield return _window.ScrollTo("Block Library enabled#" + row);
             var screen = _window.RectOf("Block Library enabled#" + row);
             Assert.That(screen.yMin, Is.GreaterThan(40f).And.LessThan(940f - screen.height), "precondition: the row is inside the host window (40 .. 940 on screen), where a click can reach it");
@@ -421,7 +384,6 @@ namespace TileStories.LivingRoom.Tests
             _window.SetWindowField("_showPoiCardContent", true);
             var foldouts = (System.Collections.Generic.Dictionary<string, bool>)typeof(POIEditorToolWindow).GetField("_poiFoldouts", Instance).GetValue(_window.Editor);
             foldouts["poi_1"] = true;
-            // - the "+ Add block" picker lists every registered kind, family / name: the app's is one of them
             int index = BlockRegistry.Shared.Ordered.ToList().FindIndex(k => k.Key == SizeComparisonBlock.Kind);
             typeof(POIEditorToolWindow).GetField("_newCardBlockKindIndex", Instance).SetValue(_window.Editor, index);
             yield return _window.WaitForRepaint();
@@ -434,7 +396,6 @@ namespace TileStories.LivingRoom.Tests
             var skipped = BlockStackBuilder.Build(_window.Config.pois[0], _window.Config.card_settings, BlockRegistry.Shared).Skipped.Single();
             Assert.AreEqual(BlockStackBuilder.SkipReason.NotForThisPoint, skipped.Reason, "empty sizes: the row says why it is not shown");
 
-            // - the row drew every field of the definition, through the framework's generic drawer
             foreach (string probe in new[] { "Block field object#0", "Block field width_cm#0", "Block field height_cm#0", "Block field caption en#0", "Block field heading en#0" })
                 _window.RectOf(probe);
             yield return _window.ReplaceText("Block field caption en#0", "As tall as a phone.");
@@ -444,25 +405,19 @@ namespace TileStories.LivingRoom.Tests
             Assert.AreEqual("", new BlockFieldReader(_window.Config.pois[0].card.blocks[0], new WordAt("en", "expert")).Text(SizeComparisonBlock.CaptionField), "Ctrl+Z takes the typed words back");
         }
 
-        // ---------------- the app's own visitor words (step 11-fix) ----------------
-
         [Test]
         public void TheWallsOwnWords_HoldEveryKeyTheAppReads_EnglishAndPortuguese_AndNoKeyClashesWithTheFramework()
         {
-            // - the app's words are the wall's own (Data/words/card.json), read over the framework's word files
             var wall = ShippedConfig().card_settings.strings;
-            // - a wall also rewords framework words (the place's name on Start and Hello): those keys are the framework's, never new ones
             var own = wall.Select(w => w.key).Where(k => !WordKeyChecks.Framework.Has(k)).ToList();
             Assert.Greater(wall.Count, own.Count, "precondition: the wall rewords some framework words");
             CollectionAssert.AreEquivalent(LivingRoomCardTexts.Keys.All, own, "beside its rewordings, the wall's words file holds the app's words, and no other");
             WordKeyChecks.AssertEveryKeyIsAWord(WordKeyChecks.Framework.WithWall(wall), LivingRoomCardTexts.Keys.All, "LivingRoom");
-            // - the same source scan the framework's keys get: every key the app's code reads is listed (a key read but not listed would never be guarded)
             WordKeyChecks.AssertEveryKeyReadInSourceIsListed(AppFolder + "/Scripts", "LivingRoomCardTexts.Keys.", typeof(LivingRoomCardTexts.Keys),
                 LivingRoomCardTexts.Keys.All, "LivingRoom");
             CollectionAssert.IsEmpty(LivingRoomCardTexts.Keys.All.Where(WordKeyChecks.Framework.Has).ToList(), "an app key never repeats a framework key");
             foreach (string key in LivingRoomCardTexts.Keys.All)
                 StringAssert.StartsWith("living_room_", key, "the app's word starts every key, so no other app can clash with it");
-            // - every familiar object names itself with one of the app's keys
             var service = new FamiliarObjects();
             foreach (string objectKey in FamiliarObjects.Keys)
             {
@@ -510,7 +465,6 @@ namespace TileStories.LivingRoom.Tests
             var ordered = BlockRegistry.Shared.Ordered;
             int app = ordered.ToList().FindIndex(k => k.Key == SizeComparisonBlock.Kind);
             Assert.Less(app, ordered.Count - 1, "the app's kind is no longer the last row");
-            // - the rows sit one under another in registry order: each Enabled box is lower on screen than the one above it
             float previous = float.MinValue;
             for (int i = 0; i < ordered.Count; i++)
             {
@@ -521,8 +475,6 @@ namespace TileStories.LivingRoom.Tests
             Assert.Greater(_window.RectOf("Block Library enabled#" + app).y, _window.RectOf("Block Library enabled#" + (app - 1)).y, "the app's row follows the last built-in about kind");
         }
 
-        // 8.3 Texts check on the shipped wall: the app's words are counted with the framework's; a word the wall empties in one language
-        // is listed by its place (the wall's own word), never by its key
         [UnityTest]
         public IEnumerator TheRealWindow_TextsCheck_CountsTheAppsWords_AndListsAWordTheWallLeavesEmpty()
         {
@@ -531,7 +483,6 @@ namespace TileStories.LivingRoom.Tests
             yield return _window.WaitForRepaint();
             var check = _window.Editor.TextsCheck();
             int all = WordKeyChecks.Framework.Keys.Count + LivingRoomCardTexts.Keys.All.Count;
-            // - every word but the one the Lab leaves empty for Expert by design (the show's opening line, a Stories word)
             CollectionAssert.AreEqual(new[] { "EN \u00B7 words " + (all - 1) + " of " + all, "PT \u00B7 words " + (all - 1) + " of " + all }, check.Counts);
             Assert.AreEqual(2, check.Missing.Count);
             Assert.IsFalse(check.Missing.Any(l => l.StartsWith(TextsCheckList.WallOwner)), "none of the wall's own words is missing its text");

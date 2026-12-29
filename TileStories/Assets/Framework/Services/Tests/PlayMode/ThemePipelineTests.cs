@@ -66,14 +66,15 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator TheCardsRoots_DeclareOnlyTheirOwnTokens_AndPaintWithTheThemesByInheritance()
+        public IEnumerator TheCardsRoots_ReadTheirNumbersFromTheTheme_AndPaintWithTheThemesByInheritance()
         {
             Card.PeekIsTheMini = false;
             yield return Select("lamp");
             var sheet = Card.Sheet;
-            Assert.IsTrue(sheet.Root.customStyle.TryGetValue(new CustomStyleProperty<float>("--ts-sheet-top-gap"), out float gap),
-                "the sheet still declares the numbers C# reads on it (CardTokens.uss)");
-            Assert.AreEqual(CardTestInput.TokenPx("--ts-sheet-top-gap"), gap, "...with CardTokens.uss's value");
+            Assert.IsFalse(sheet.Root.customStyle.TryGetValue(new CustomStyleProperty<float>("--ts-cmp-card-sheet-top-gap"), out _),
+                "the sheet declares no number of its own (no CardTokens.uss)");
+            Assert.IsTrue(CardTokenColours.TryNumber(sheet.Root, "--ts-cmp-card-sheet-top-gap", out float gap), "C# reads the card's numbers from the theme");
+            Assert.AreEqual(CardTestInput.TokenPx("--ts-cmp-card-sheet-top-gap"), gap, "...with the theme's value");
             Assert.IsFalse(sheet.Root.customStyle.TryGetValue(new CustomStyleProperty<Color>("--ts-surface"), out _),
                 "the sheet no longer declares a theme colour itself (it would hide the theme's modes)");
 

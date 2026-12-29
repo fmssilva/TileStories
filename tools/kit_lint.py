@@ -16,6 +16,8 @@ Checks (each a section in the output):
   7 one glass           ONE GLASS (21 Dec): a see-through face in any runtime sheet (background-color, a --*face, --ts-surf-panel, --surface)
                         reads a level-1 face whose valores cell is `glass` (--ts-surf-glass-tint at --ts-surf-glass-a) or `solid`, and its alpha
                         in the generated sheet is that look's --ts-surf-glass-a; no own alpha.
+                        Two glass levels (U-CL-CARD-3-D): the one glass for floating parts, and the Sheet glass (--ts-glass-sheet) for
+                        paper surfaces, read only in the kit's paper owners (SHEET_GLASS_OWNERS: the sheet paper, the bar over content).
                         Resolved per look from the generated theme sheet; NOT_FACES are shades, lines and veils, not faces
   8 client pages        CLIENT AUDIT (21 Dec): a domain page (Assets/Framework/<domain> past Services, TestKit, DevTools; Assets/Apps) names no
                         look: in its sheets no colour declaration (only --ts-clear), no --ts-surf-* token, no .ts-surf/.ts-surface-- selector;
@@ -480,6 +482,10 @@ GLASS_LOOKS = {"premium_light": (".ts-style-glass", "light"), "premium_dark": ("
                "playful_light": (".ts-style-balloons", "light"), "playful_dark": (".ts-style-balloons", "dark")}
 # shades, lines, veils and glows: drawn over or between faces, never a face
 NOT_FACES = {"--ts-divider", "--ts-press-shade", "--ts-result-fill", "--ts-scrim", "--ts-veil-glass", "--ts-media-progress-track", "--ts-hero-glow"}
+# the two glass levels: the one glass (every floating face, --ts-surf-glass-a) and the Sheet glass (paper surfaces only: the kit's sheet
+# paper and the bar over content, in their kit owners; U-CL-CARD-3-D, App tab 1.2 Looks > Sheet glass)
+SHEET_GLASS = "--ts-glass-sheet"
+SHEET_GLASS_OWNERS = ("Assets/Framework/Services/Runtime/Ui/Components/Surfaces/Surfaces.uss", "Assets/Framework/Services/Runtime/Ui/Components/Nav/Nav.uss")
 FACE_DECL = re.compile(r"(?:^|[{;])\s*(background-color|--[\w-]*face|--ts-surf-panel|--surface)\s*:\s*([^;}\n]+)", re.M)
 
 
@@ -543,16 +549,16 @@ def check_glass(lint, out):
                 alts = [set(OPTION_CLASS.findall(a)) for a in rule.split(",")] or [set()]
                 bad = []
                 for opts in {frozenset(o) for o in alts}:
-                    bad += [b for b in glass_bad(value, faces, looks if not opts else look_vars(opts)) if b not in bad]
+                    bad += [b for b in glass_bad(value, faces, looks if not opts else look_vars(opts), p in SHEET_GLASS_OWNERS) if b not in bad]
                 if bad:
                     line = text.count("\n", 0, m.start()) + 1
-                    out.append(f"{p}:{line}: {prop}: {value} is see-through ({', '.join(bad)}) but not the one glass: read a face whose valores cell is `glass` or `solid`",
+                    out.append(f"{p}:{line}: {prop}: {value} is see-through ({', '.join(bad)}) but not one of the two glass levels: read a face whose valores cell is `glass` or `solid` (the Sheet glass only in the kit's paper owners)",
                                key=f"{p}: {prop}: {value} (one glass)")
     return n
 
 
-def glass_bad(value, faces, looks):
-    """The looks where a face value resolves see-through but is not the one glass."""
+def glass_bad(value, faces, looks, paper=False):
+    """The looks where a face value resolves see-through but is not a glass level: the one glass, or (paper) the Sheet glass."""
     bad = []
     for look, d in looks.items():
         v, chain = value, []
@@ -564,6 +570,8 @@ def glass_bad(value, faces, looks):
             v = d.get(r.group(1), "")
         a = glass_alpha(v)
         if a is None or not 0 < a < 1 or set(chain) & NOT_FACES:
+            continue
+        if paper and SHEET_GLASS in chain:
             continue
         glass = d.get("--ts-surf-glass-a")
         if not (set(chain) & faces) or glass is None or abs(float(glass) - a) > 0.006:
@@ -818,7 +826,8 @@ OWNER_RULES = (
               # the kit makes the raw controls (MotionGateGuardTests.EveryKitTap owns its taps)
               # (+ one named file whose own pointer read is no tap with a cue: Media's veil close, a scrim with no cue by design like
               # PathListView in MotionGateGuardTests.ClickAllowed; U-KIT-AUDIT2 finding 13; On tap's idle timer left with U-CL-WALL-WORLD)
-              (KIT_UI, "Assets/Framework/Media/Runtime/Page/MediaGalleryPage.cs"),
+              # (+ the gesture door: Gesture.Watch reads a finger down and lifted for a client, U-CL-CARD-3-D)
+              (KIT_UI, GESTURES, "Assets/Framework/Media/Runtime/Page/MediaGalleryPage.cs"),
               "a raw Unity control or own tap: use the kit part (TsButton, TsIconButton, TsChoice, TsTransport, TsScroll, TsTap.Hook)",
               ("Button", "Toggle", "Slider", "TextField", "ScrollView", "Clickable", "ClickEvent", "PointerUpEvent"),
               skip=_lone_pointer_up),

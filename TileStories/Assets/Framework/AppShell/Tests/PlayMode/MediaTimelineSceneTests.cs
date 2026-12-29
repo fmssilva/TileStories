@@ -284,7 +284,7 @@ namespace TileStories.Tests
                         yield return CardTestInput.Settle(0.4f);
                         var last = View.Timeline.LaneList.Last().Box.worldBound;
                         float barTop = Card.Sheet.Slots.Bar.Drawing.Row.worldBound.yMin;
-                        Assert.LessOrEqual(last.yMax, barTop + 0.5f, pair + ": scrolled to its end, the last period ends above the card's bar (--ts-navbar-clearance)");
+                        Assert.LessOrEqual(last.yMax, barTop + 0.5f, pair + ": scrolled to its end, the last period ends above the card's bar (--ts-cmp-card-bar-clearance)");
                         Media.Close();
                         AppScreens.Router?.ClosePath();
                         SelectionEventBus.Clear();

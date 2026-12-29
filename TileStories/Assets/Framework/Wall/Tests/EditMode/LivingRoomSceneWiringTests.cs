@@ -68,7 +68,6 @@ namespace TileStories.Tests
                 var card = Only<PoiCardHost>(scene);
                 Assert.AreEqual("PoiCard", card.gameObject.name);
                 Assert.AreSame(wall, Ref(card, "wallSession"), "the card shows this wall's POIs");
-                Assert.AreEqual(FrameworkPaths.CardTokensUss, AssetDatabase.GetAssetPath(Ref(card, "tokens")));
                 Assert.AreEqual(FrameworkPaths.PoiCardUss, AssetDatabase.GetAssetPath(Ref(card, "cardStyle")));
                 Assert.IsNotNull(WordFileSet.Load(), "the card's UI texts come from the framework's word files, loaded by name (+ the wall's own wording)");
 
@@ -94,7 +93,7 @@ namespace TileStories.Tests
             const string components = FrameworkPaths.UiComponents;
             var onDisk = new[] { cards, FrameworkPaths.CardNavigation, blocks, components }.SelectMany(folder => System.IO.Directory.GetFiles(folder, "*.uss", System.IO.SearchOption.AllDirectories))
                 .Select(p => p.Replace('\\', '/'))
-                .Where(p => p != cards + "/CardTokens.uss" && p != cards + "/PoiCard.uss")
+                .Where(p => p != cards + "/PoiCard.uss")
                 .Where(p => p != FrameworkPaths.ElementTokensUss)
                 .OrderBy(p => p).ToList();
             StringAssert.Contains("@import url(\"ElementTokens.uss\")", System.IO.File.ReadAllText(FrameworkPaths.ComponentsUss),

@@ -20,7 +20,7 @@ namespace TileStories.Services
         public const string Level = "ts-surf";
         public static readonly string[] LevelSizes = { "s", "m", "l", "round" };
         private static readonly string[] DepthNames = { "raised", "flat", "sunk" };
-        private static readonly string[] ToneNames = { "normal", "cta", "inverse", "chosen" };
+        private static readonly string[] ToneNames = { "normal", "cta", "inverse", "chosen", "wash" };
         private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<VisualElement, SurfacePick> Picks = new();
         private static readonly string[] StepNames = { "auto", "n1", "n2", "n3", "light" };
 

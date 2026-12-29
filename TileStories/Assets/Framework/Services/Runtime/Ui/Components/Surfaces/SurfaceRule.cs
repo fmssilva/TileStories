@@ -9,18 +9,18 @@ namespace TileStories.Services
 {
     public enum SurfaceDepth { Raised, Flat, Sunk }
 
-    public enum SurfaceTone { Normal, Cta, Inverse, Chosen }
+    public enum SurfaceTone { Normal, Cta, Inverse, Chosen, Wash }
 
     public enum SurfaceStep { Auto, N1, N2, N3, Light }
 
     public readonly struct SurfaceLook
     {
         public readonly string Face, Shadow, Relief;
-        public readonly bool Sunk, Gradient, Glass, Lit;
+        public readonly bool Sunk, Gradient, Glass, Lit, Wash;
 
-        public SurfaceLook(string face, string shadow, string relief, bool sunk, bool gradient, bool glass, bool lit)
+        public SurfaceLook(string face, string shadow, string relief, bool sunk, bool gradient, bool glass, bool lit, bool wash = false)
         {
-            Face = face; Shadow = shadow; Relief = relief; Sunk = sunk; Gradient = gradient; Glass = glass; Lit = lit;
+            Face = face; Shadow = shadow; Relief = relief; Sunk = sunk; Gradient = gradient; Glass = glass; Lit = lit; Wash = wash;
         }
     }
 
@@ -77,12 +77,12 @@ namespace TileStories.Services
         {
             if (step == SurfaceStep.Auto) throw new ArgumentException("resolve the step first (StepOn)", nameof(step));
             bool raised = depth == SurfaceDepth.Raised, sunk = depth == SurfaceDepth.Sunk;
-            string face = tone switch { SurfaceTone.Cta => CtaFrost, SurfaceTone.Inverse => Inverse, SurfaceTone.Chosen => Accent, _ => FaceOf(depth, step) };
+            string face = tone switch { SurfaceTone.Cta => CtaFrost, SurfaceTone.Inverse => Inverse, SurfaceTone.Chosen or SurfaceTone.Wash => Accent, _ => FaceOf(depth, step) };
             string shadow = raised ? ShadowOf(step) : "";
             string relief = raised && tone == SurfaceTone.Normal ? Relief : "";
             bool gradient = raised && tone == SurfaceTone.Normal;
             bool glass = !sunk && (tone == SurfaceTone.Normal || tone == SurfaceTone.Cta) && step == SurfaceStep.N1;
-            return new SurfaceLook(face, shadow, relief, sunk, gradient, glass, tone == SurfaceTone.Cta);
+            return new SurfaceLook(face, shadow, relief, sunk, gradient, glass, tone == SurfaceTone.Cta, tone == SurfaceTone.Wash);
         }
 
         private static string FaceOf(SurfaceDepth depth, SurfaceStep step) => depth switch

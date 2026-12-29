@@ -2,8 +2,6 @@
 
 ## 7 one glass · domain sheets with their own see-through face; each domain's U-CL round clears its own (_app-tab «Plano por rondas»)
 Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss: background-color: var(--ts-tonal) (one glass)
-Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: background-color: var(--ts-glass-sheet) (one glass)
-Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss: --surface: var(--ts-glass-sheet) (one glass)
 Assets/Framework/Services/Runtime/Ui/Components/Balloon/Balloon.uss: background-color: var(--ts-mat-paper-tape) (one glass)
 Assets/Framework/Services/Runtime/Ui/Components/Surfaces/Materials.uss: background-color: var(--ts-mat-paper-tape) (one glass)
 Assets/Framework/Services/Runtime/Ui/Components/Type/Type.uss: --hand-face: var(--ts-el-role-guide) (one glass)
@@ -89,7 +87,6 @@ Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: -unity-background-image-
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: -unity-background-image-tint-color: var(--ts-glass-shadow) (client look)
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: background-color: var(--ts-bar) (client look)
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: background-color: var(--ts-bg) (client look)
-Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: background-color: var(--ts-glass-sheet) (client look)
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: background-color: var(--ts-surface) (client look)
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: background-color: var(--ts-wall-mark) (client look)
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: border-bottom-color: var(--ts-line) (client look)
@@ -196,7 +193,6 @@ Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: .card-block-slot (domain
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: .card-hero (domain USS block)
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: .card-menu (domain USS block)
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: .card-open-section (domain USS block)
-Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: .card-rim-light (domain USS block)
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: .card-section (domain USS block)
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: .card-section-opener (domain USS block)
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: .card-show (domain USS block)
@@ -252,7 +248,6 @@ Assets/Framework/Wall/Runtime/Session/Screen/ArStatus.uss: .ar-pop (domain USS b
 ## 10 path by hand · the path and Back outside the router (U-KIT-PAGE, U-KIT-GUARD2); a reason a line
 
 ## 11 raw controls · raw Unity controls and own taps outside the kit (U-KIT-GUARD2 snapshot, U-KIT-AUDIT2 findings); a reason a line
-Assets/Framework/Card/Runtime/Navigation/Screen/CardChromeView.cs: RegisterCallback<PointerUpEvent> x1 (raw control) | why: not in U-KIT-AUDIT2: a lone PointerUp as the chrome's tap → TsTap.Hook: U-CL-CARD-3
 Assets/Framework/Card/Runtime/Navigation/Screen/CardMenuOverlay.cs: new Clickable( x1 (raw control) | why: finding 7: own tap → TsTap.Hook: U-CL-CARD-3
 Assets/Framework/Card/Runtime/Rules/Blocks/ActionsRule.cs: new Button( x1 (raw control) | why: finding 6 (ActionsBlockView's builder): plain button → TsButton: U-CL-CARD-3
 Assets/Framework/Find/Runtime/Screen/Filter/FilterTrayView.cs: new Button( x1 (raw control) | why: finding 16: the tray rebuilds TsFilterPanel (own ScrollView, button, toggle): U-CL-FIND

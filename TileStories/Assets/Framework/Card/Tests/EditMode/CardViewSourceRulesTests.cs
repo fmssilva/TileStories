@@ -37,7 +37,7 @@ namespace TileStories.Editor.Tests
                 @"style\.(width|height|min\w*|max\w*|fontSize|margin\w*|padding\w*|border\w*Width|border\w*Radius|left|right|top|bottom)\s*=\s*-?\d");
             foreach (string file in Files())
                 foreach (Match m in literal.Matches(Code(file)))
-                    Assert.Fail(Path.GetFileName(file) + " writes a literal look in C#: '" + m.Value + "' (put it in the card stylesheets / CardTokens.uss)");
+                    Assert.Fail(Path.GetFileName(file) + " writes a literal look in C#: '" + m.Value + "' (put it in the card stylesheets / the theme)");
         }
 
         [Test]

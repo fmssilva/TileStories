@@ -266,7 +266,9 @@ def render():
            "never copy a part, element or skeleton into a domain page (kit_lint section 9 turns a new domain UI class red). A missing part is",
            "added to the kit first, then this file is regenerated. Levels: L5 skeleton, L4 component, L3 element, L2 line/type, L1 surface, - helper;",
            "the level comes from the guard lists (KitUseGuardSpec) or a «Level N» header; * = read from its folder only.",
-           "Files are under `TileStories/Assets/Framework/Services/Runtime/`. Demo pages: `Services/Dev/ComponentGallery/ComponentGallery<page>.cs`.", "",
+           "Files are under `TileStories/Assets/Framework/Services/Runtime/`. Demo pages: `Services/Dev/ComponentGallery/ComponentGallery<page>.cs`.",
+           "Glass: two levels (kit_lint section 7). The one glass (--ts-surf-glass-a) for every floating part; the Sheet glass (--ts-glass-sheet,",
+           "App tab Looks > Sheet glass) for paper surfaces only: the `TsSheet` paper / `TsSurface` sheet and the solid `TsNavBar` over content.", "",
            "## Labels by opt-in", "",
            "Buttons carry no label by default. A page shows a label only for an essential case listed here (the page opts in by name).", "",
            HAND_START, hand_kept().rstrip("\n"), HAND_END, ""]
@@ -301,7 +303,8 @@ def render():
         out += ["## Gestures", "",
                 "Every drag, pinch and carry is one form of the gesture part (`Services/Runtime/Gestures`, door `Gesture`): `Gesture.Swipe` (claims",
                 "past the slop, hands the rest to the scroll), `Gesture.Press` (the finger at once: a sheet, a size key), `Gesture.Pinch` (one finger",
-                "drags or pans, two pinch, taps, Ctrl + wheel), `Gesture.Carry` (hold to lift, a drag before the hold scrolls); a gallery's spread",
+                "drags or pans, two pinch, taps, Ctrl + wheel), `Gesture.Carry` (hold to lift, a drag before the hold scrolls), `Gesture.Watch`",
+                "(a finger down and lifted, never claimed: a pressed look); a gallery's spread",
                 "is `TwoFingerPinch`, a button's hold `LongPress.On`. The client keeps what the gesture does; it never captures a pointer or",
                 "tracks fingers itself (kit_lint section 25). Thresholds: `GestureRule`. Demo page Gestures (App tab 1.2.7).", "",
                 "| entry | file | what | calls |", "|---|---|---|---|"]
