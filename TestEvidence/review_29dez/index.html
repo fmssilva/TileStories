@@ -1,0 +1,919 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Revisão geral 29 Dez</title><style>body{font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;max-width:1100px;margin:0 auto;padding:0 18px 80px;color:#1d1d1f;background:#faf9f6}
+nav{position:sticky;top:0;background:#faf9f6ee;padding:10px 0;border-bottom:1px solid #ddd;z-index:2;display:flex;flex-wrap:wrap;gap:6px 14px}
+nav a{color:#7a5a12;text-decoration:none;font-weight:600;font-size:14px}
+.dom{margin-top:48px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#a07818;font-weight:700}
+h2{font-size:24px;margin:8px 0 10px}h3{font-size:18px;margin:26px 0 8px;border-top:1px solid #e4ded0;padding-top:14px}h4{font-size:16px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;margin:8px 0}td,th{border:1px solid #e1dccf;padding:5px 8px;vertical-align:top;text-align:left}th{background:#f1ece0}
+ul{padding-left:20px;margin:4px 0}li{margin:3px 0}code{background:#efeadd;padding:0 4px;border-radius:3px;font-size:12.5px}
+img{display:block;max-width:100%;margin:8px 0 18px;border:1px solid #ddd;border-radius:6px;background:#fff}
+@media (prefers-color-scheme:dark){body,nav{background:#17161a;color:#e9e6df}nav a,.dom{color:#e0b85a}td,th{border-color:#3a3730}th{background:#24221e}code{background:#2a2823}h3{border-color:#3a3730}}</style></head><body><nav><a href="#00_topo">Resumo</a><a href="#kit">Kit / tab App · navegação · Definições</a><a href="#cartao">Cartão</a><a href="#media">Média</a><a href="#mundo">Contentor no mundo · Parede · On tap</a><a href="#app">Guia · testes · mapa da app</a></nav><section id="00_topo">
+<h2>Revisão geral · 29 Dez</h2>
+<p>O que foi feito de 25 a 29 Dez, com os prints de cada coisa e as decisões que faltam. A página lê-se de cima para baixo: (1) o estado da app, (2) as decisões que só tu podes tomar, (3) a ordem que proponho, (4) um capítulo por domínio, cada um com: feito · prints · decisões · o que falta.</p>
+<p>Etiquetas dos prints: <b>[MAQUETA]</b> = o alvo decidido · <b>[DEMO UNITY]</b> = página de demo da tab App · <b>[APP UNITY]</b> = a página real da app no Unity. Cada print diz «O que avaliar» (o pormenor a olhar) e «Estado» (✓ igual à maqueta · ~ diferente · ✗ defeito).</p>
+<h3>1. Estado da app num relance</h3>
+<table><tr><th>Domínio</th><th>Estado</th><th>O que falta (curto)</th></tr>
+<tr><td>Kit / tab App (esqueletos, barra de topo, ícones, Helpers, gestos)</td><td>quase</td><td>Find, cabeça do Guia, Tempo, entrada e marcadores ainda fora do kit; folha final dos Helpers por escolher</td></tr>
+<tr><td>Cartão</td><td>quase (~75 %)</td><td>R8 (a acabar agora) + R8b; bloco História como dc-14 (Watch, Tell it on the wall, Stories here); R9 herói; R10 «See it as»</td></tr>
+<tr><td>Média</td><td>quase</td><td>Animate (bloco D) por fazer; limpeza (títulos = nome do ficheiro, ids como nomes, capítulos); prints novos de 3D, 360, então e agora</td></tr>
+<tr><td>Contentor no mundo + On tap</td><td>quase</td><td>as tuas 6 escolhas da pele; aspeto do On tap no Playful; sessão no tablet</td></tr>
+<tr><td>Navegação (barra + caminho)</td><td>quase</td><td>3 perguntas antigas (lista de secções, contraste, altura do ✦)</td></tr>
+<tr><td>Guia no ecrã e no mundo</td><td>quase</td><td>4 defeitos de aspeto (ver capítulo Guia)</td></tr>
+<tr><td><b>Guia IA</b> (Ask, painel de contexto, visita guiada)</td><td><b>aberto</b></td><td>o Ask ainda não responde; espera o guião (5 Jan), o modelo (6 Jan) e as vozes (8-10 Jan)</td></tr>
+<tr><td>Definições</td><td>aberto</td><td>só o registo de chaves; Editor (U-SET2) e página (U-SET3) por fazer</td></tr>
+<tr><td><b>Marcadores · regiões · vida da parede</b></td><td><b>aberto</b></td><td>o aspeto dos marcadores é anterior ao kit; regiões não se desenham na app; animações da parede quase só no Lab</td></tr>
+<tr><td>Tempo (Through time, 1755)</td><td>aberto</td><td>controlo feito, fora do kit; lupa, dia/noite, cena 1755 por fazer</td></tr>
+<tr><td>Pesquisa / Explore</td><td>aberto</td><td>funciona, fora do kit; guiar até ao marcador por fazer</td></tr>
+<tr><td>Inquéritos do estudo</td><td>aberto</td><td>motor feito; <b>falta a página de inquérito para o visitante</b></td></tr>
+<tr><td>Percursos · Jogos · Histórias · Tu · Álbum · Partilha</td><td>não começados</td><td>—</td></tr>
+<tr><td>Testes</td><td>quase</td><td>lints verdes; 5 vermelhos com dono; <b>sem FULL desde 27 Dez</b></td></tr>
+</table>
+<h3>2. Decisões que só tu podes tomar (por importância)</h3>
+<ul><li>
+<b>🔔 O que entra no estudo com utilizadores (25-31 Jan)?</b> O plano mede inquéritos na app, conclusão de circuitos e o tour com voz; nada disto está pronto e faltam ~3 semanas. Circuitos (versão mínima) sim ou não? Ask com IA sim ou não? <b>Rec.: sim aos dois, circuitos mínimos</b> (ordem abaixo). Se não couber, o estudo corre sem circuitos.
+</li><li>
+<b>🔔 Ordem dos próximos domínios</b> (secção 3). Rec.: a tua ideia — marcadores + regiões + vida da parede primeiro.
+</li><li>
+<b>Folha final dos Helpers</b> (à espera desde 25 Dez, 6 escolhas) — capítulo Kit, decisão 1.
+</li><li>
+<b>Folha da pele do contentor</b> (6 escolhas, sobretudo o texto ilegível do cartão no Playful claro) — capítulo Mundo.
+</li><li>
+<b>Vidro do papel do cartão e da barra</b> (de hoje): mais opaco, para o texto não se ler através. Rec.: sim (a R8 já o faz).
+</li><li>
+As restantes decisões estão em cada capítulo, cada uma com a recomendação. As «tomadas pela recomendação» só precisam de um olhar.
+</li></ul>
+<h3>3. Ordem proposta</h3>
+<ul><li>
+<b>Já (≤ 1 dia):</b> fechar R8/R8b do Cartão, ronda de limpeza da Média com prints dos 7 tipos, correr o FULL dos testes.
+</li><li>
+<b>Marcadores + regiões + vida da parede (~4-5 dias, com limite):</b> marcador e linha no kit (U-KIT-WORLD-MARK) → marcadores novos (estilos 4.1.8, LOD) → regiões visíveis → animações já decididas + Animate da Média. *Porquê:* é a primeira coisa que o visitante vê e é hoje o aspeto mais antigo da app; Percursos, Jogos, o Guia e a Pesquisa apontam todos para marcadores e regiões.
+</li><li>
+<b>Inquéritos na app + Definições (~4 dias):</b> precisos em cada sessão de teste; provados com 2-3 amigos até 15 Jan.
+</li><li>
+<b>Guia IA (depois de 6 Jan, ~4 dias):</b> quando chegam o guião, o modelo e as vozes.
+</li><li>
+<b>Percursos mínimos (~3-4 dias):</b> um percurso com paragens, sobre os marcadores novos.
+</li><li>
+<b>18-22 Jan:</b> FULL + build + sessão no tablet (afinações do contentor, toque e voz reais).
+</li><li>
+<b>Depois do estudo:</b> Jogos, Tempo completo, Histórias, Pesquisa no kit, Tu, Álbum, Partilha.
+</li></ul>
+<h3>4. Prints novos da app inteira (hoje, 09:30, depois da R8)</h3>
+<p>Todos <b>[APP UNITY]</b>: a app real (cena LivingRoom no Editor), Premium claro e Playful escuro. Nota a vermelho em cada print = dados de teste (pontos, áudio, 360, 3D, peças na parede). A câmara RA é simulada no Editor (por isso o fundo rasgado atrás do cartão e do 3D); o resto é a parede em modo foto.</p>
+<ul><li>
+<code>img/tour_home.jpg</code> · Início, marcadores, On tap, estado RA, Explore, Pesquisa · <b>O que avaliar:</b> os marcadores (aspeto antigo, o próximo domínio) e a Pesquisa. <b>✗</b> Pesquisa no Playful escuro: resultados brancos sobre painel claro, ilegíveis. <b>~</b> Explore é só um título (página por fazer).
+<a href="img/tour_home.jpg" target="_blank"><img loading="lazy" src="img/tour_home.jpg" alt="tour_home"></a>
+</li><li>
+<code>img/tour_card.jpg</code> · Cartão Peek / Half / Full / About / Stories / quase vazio · <b>O que avaliar:</b> o papel opaco e a pílula da secção (R8). <b>✗</b> no Full escuro falta «Media» na barra (às vezes sim, às vezes não: a investigar). <b>✗</b> «today» cortado em «Its life».
+<a href="img/tour_card.jpg" target="_blank"><img loading="lazy" src="img/tour_card.jpg" alt="tour_card"></a>
+</li><li>
+<code>img/tour_media.jpg</code> · Galeria e páginas do item (foto, pontos, então e agora, vídeo, áudio, 360, 3D) · <b>O que avaliar:</b> o esqueleto do item em cada tipo. <b>✗</b> título = nome do ficheiro («castle_then.jpg»); <b>✗</b> título do vídeo cortado; <b>~</b> caminho repete «Ribeira Palace › Ribeira Palace» no 360 e no 3D.
+<a href="img/tour_media.jpg" target="_blank"><img loading="lazy" src="img/tour_media.jpg" alt="tour_media"></a>
+</li><li>
+<code>img/tour_media_2.jpg</code> · 3D por partes, ecrã inteiro com teclas e limpo · <b>O que avaliar:</b> ecrã inteiro. <b>✗</b> no 3D por partes as etiquetas sobrepõem-se ao ponto 2.
+<a href="img/tour_media_2.jpg" target="_blank"><img loading="lazy" src="img/tour_media_2.jpg" alt="tour_media_2"></a>
+</li><li>
+<code>img/tour_world.jpg</code> · Peças na parede: foto encaixada, vídeo a flutuar, ecrã inteiro, See through, RA simulada, 3D, ajudas · <b>O que avaliar:</b> a peça, a cápsula de teclas e o painel. <b>✗</b> no Premium claro a barra da peça bate na pílula «Through time».
+<a href="img/tour_world.jpg" target="_blank"><img loading="lazy" src="img/tour_world.jpg" alt="tour_world"></a>
+</li><li>
+<code>img/tour_guide.jpg</code> · Guia: painel, Azu em casa / a andar / na moldura / junto do On tap / no cartão · <b>O que avaliar:</b> o painel do Guia sobre o cartão. <b>✗</b> o título «Ribeira Palace» lê-se através do painel do Guia.
+<a href="img/tour_guide.jpg" target="_blank"><img loading="lazy" src="img/tour_guide.jpg" alt="tour_guide"></a>
+</li><li>
+<code>img/tour_entry.jpg</code> · Entrada (início, consentimento, escolher look, «Hi! I'm Azu», câmara), Definições, lista do caminho · <b>O que avaliar:</b> a entrada e a lista do caminho. <b>✗</b> consentimento: última linha cortada antes dos botões; <b>✗</b> Definições não abrem (só a parede — a página ainda não existe); <b>~</b> lista do caminho no Playful escuro deixa ver o texto da página por trás.
+<a href="img/tour_entry.jpg" target="_blank"><img loading="lazy" src="img/tour_entry.jpg" alt="tour_entry"></a>
+</li></ul></section><section id="kit"><div class="dom">Kit / tab App · navegação · Definições</div>
+<h2>Kit / tab App + navegação + Definições · revisão 29 Dez</h2>
+<p><b>Resposta curta:</b> as páginas do <b>Cartão, Média, contentor no mundo (On tap, doca, item) e entrada/Explore</b> já usam a barra de topo do kit (<code>PageTopGuardTests.Allowed</code> vazio = nenhuma página pinta o seu próprio topo), os ícones por função (kit_lint §15 vazio, também nas demos) e os Helpers/gestos do kit. <b>Exceções que faltam:</b> Find (barras e filtros próprios, <code>new Button</code>), Guia (cabeça do painel feita à mão, sem <code>TsTopBar</code>), Tempo/TimeControl (botões, vidro e régua próprios), avisos da RA e marcadores da parede (cores e movimento próprios), entrada/Onboarding (.uss com looks próprios). Baseline do kit_lint: <b>532 → 249 linhas</b> desde a auditoria de 27 Dez (Cartão 360 → 95; AppShell 51, Find 40, Guia 18, Tempo 14, Parede 14 sem mexer).</p>
+<h3>1. Feito desde 25 Dez</h3>
+<table><tr><th>Ronda</th><th>O que mudou</th><th>Commit</th></tr>
+<tr><td>U-KIT-TOPBAR-D</td><td>barra de topo = um degradê (93 % claro / 94 % escuro), ponto de opacidade automático no elemento mais baixo, espaço igual à volta da linha; 2 linhas no Editor 1.2.2</td><td>2ad7e8a (25 Dez, 02:31)</td></tr>
+<tr><td>U-KIT-HELPERS-2</td><td>seta 3D, boneco do visitante + chevrons no chão, setas de mover, contorno Playful</td><td>0dd4f36</td></tr>
+<tr><td>U-KIT-HELPERS-3</td><td>festas: encaixe (Rim), re-encaixe, objetivo de jogo (painel + estrelas / medalha / confetti), <code>TsStars</code>, Editor 1.2.7 Celebration</td><td>799b22a</td></tr>
+<tr><td>U-KIT-HELPERS-4</td><td>todo o realce = a mesma moldura dourada (ecrã e parede), nada escurece</td><td>6c4494d</td></tr>
+<tr><td>U-HELPERS-SHOW → HELPERS-5</td><td>folha final dos Helpers; defeitos corrigidos nos donos (corrida dourada, moldura na parede 5 pt, raios suaves) → página de revisão com 6 escolhas</td><td>9b4726a, 9a5a031, c98a60a</td></tr>
+<tr><td>U-KIT-ITEM</td><td>esqueleto da página do item (<code>TsItemPage</code>); Média passa a cliente fino</td><td>999e321</td></tr>
+<tr><td>U-KIT-DOCKHEAD</td><td>cabeça da doca no mundo = barra de topo do kit; filtros abrem lisos (opção C); ‹ fecha filtros primeiro</td><td>8a46b4b</td></tr>
+<tr><td>U-CL-CARD-2</td><td>cabeça do cartão (Peek/Half/Full/‹/menu) = barra de topo do kit; o ✕ e a faixa opaca saem</td><td>2008d05</td></tr>
+<tr><td>U-KIT-USE-AUDIT</td><td>lista de tudo o que ainda é local por domínio (75 linhas) → <code>domains/app-tab/kit_use_audit.md</code></td><td>0ac27d4</td></tr>
+<tr><td>U-KIT-DOCK-ROOM</td><td>a doca acaba no topo da barra de navegação (disco incluído); cantos de baixo redondos</td><td>62263af</td></tr>
+<tr><td>U-ICONS-CARD</td><td>ícones do cartão só por função; 9 funções novas (time, accessibility, tickets, light, jump_to, grid, timeline, chat, chart)</td><td>fc9b46c</td></tr>
+<tr><td>U-KIT-GESTURE (+ -2)</td><td>uma só peça de gestos (deslizar, premir/arrastar, pinça, carregar o Azu); 11 donos locais migrados; cancelar nunca toca; demo Gestures 1.2.7</td><td>01dd9ba, 242cbf1</td></tr>
+<tr><td>U-ICONS-DEMO</td><td>as demos pedem ícones por função; 5 funções novas (film, magic, phone, royal, motion)</td><td>29633a9</td></tr>
+<tr><td>U-TOOLS-OWNER</td><td><code>owner_lint</code>: uma função = um dono; cópia nova fica vermelha</td><td>8b7dd07</td></tr>
+<tr><td>(Cartão) U-CL-CARD-3 A…C′</td><td>o cartão passa para peças do kit (blocos, elementos, <code>TsNavBar</code> + Contents); kit ganhou TsRingMark, TsReadingLight, TsPageLink, TsAxis, <code>TsScrollPage.Over</code>…</td><td>a3d10cd…260c1de</td></tr>
+<tr><td>Navegação / Definições</td><td><b>nada novo</b> desde 25 Dez (último: U-NAV-LIST 22 Dez, U-SET1 22 Dez)</td><td>—</td></tr>
+</table>
+<h3>2. Prints</h3>
+<ul><li>
+<code>img/kit-01.jpg</code> · <b>[MAQUETA] | [DEMO UNITY]</b> · U-KIT-TOPBAR-D, 25 Dez · O que avaliar: o degradê da barra de topo (só título · título+caminho · +2 botões · +filtros) nos 4 looks, sobre câmara · Estado: ✓ igual à maqueta rec.
+<a href="img/kit-01.jpg" target="_blank"><img loading="lazy" src="img/kit-01.jpg" alt="kit-01"></a>
+</li><li>
+<code>img/kit-02.jpg</code> · <b>[DEMO UNITY]</b> · U-KIT-TOPBAR-D · O que avaliar: barra de topo sobre uma lista a rolar · Estado: ~ o texto que rola («1 November 1755») vê-se meio por baixo da linha do caminho (a barra chega a 0 em baixo). Decide se é aceitável.
+<a href="img/kit-02.jpg" target="_blank"><img loading="lazy" src="img/kit-02.jpg" alt="kit-02"></a>
+</li><li>
+<code>img/kit-03.jpg</code> · <b>[MAQUETA C] / [APP UNITY]</b> alternados · U-KIT-DOCKHEAD + DOCK-ROOM, 27 Dez · O que avaliar: a cabeça da doca = barra de topo; filtros abertos presos por baixo; a doca acaba no topo da barra de navegação · Estado: ~ estrutura igual; a grelha não tem o mosaico grande da maqueta (Média); aberta, uma caixa branca do mini-plano aparece debaixo dos botões de topo à direita.
+<a href="img/kit-03.jpg" target="_blank"><img loading="lazy" src="img/kit-03.jpg" alt="kit-03"></a>
+</li><li>
+<code>img/kit-04.jpg</code> · <b>[APP UNITY]</b> (parede Panorama) · U-KIT-HELPERS-5, 25 Dez · O que avaliar: a corrida de chevrons dourados + luz da borda (elipse vs contorno) e a moldura na parede (5 pt) · Estado: ~ a luz da borda ainda é discreta; a moldura na parede lê-se bem.
+<a href="img/kit-04.jpg" target="_blank"><img loading="lazy" src="img/kit-04.jpg" alt="kit-04"></a>
+</li><li>
+<code>img/kit-05.jpg</code> · <b>[MAQUETA] em cima | [DEMO UNITY] em baixo</b> · U-KIT-HELPERS-3 · O que avaliar: painel do objetivo de jogo e o botão «Next» · Estado: ~ «Next» é o CTA do kit (contorno dourado), a maqueta tem pílula dourada cheia (escolha 3).
+<a href="img/kit-05.jpg" target="_blank"><img loading="lazy" src="img/kit-05.jpg" alt="kit-05"></a>
+</li><li>
+<code>img/kit-06.jpg</code> · <b>[APP UNITY]</b> · U-KIT-HELPERS-5 · O que avaliar: setas 3D, boneco (esq. e diagonal) com chevrons no chão, chegada dourada, setas de mover · Estado: ~ seta 3D Premium pálida/achatada; diagonal do boneco lê-se mal (escolha 2); ✗ no Playful claro, o título do painel «St George's Castle» quase invisível (última linha).
+<a href="img/kit-06.jpg" target="_blank"><img loading="lazy" src="img/kit-06.jpg" alt="kit-06"></a>
+</li><li>
+<code>img/kit-07.jpg</code> · <b>[DEMO UNITY]</b> página 1.2.5 Helpers · O que avaliar: as formas da luz da borda (0,25/0,35/0,5) e comprimentos da corrida lado a lado · Estado: ✓ é a folha de opções.
+<a href="img/kit-07.jpg" target="_blank"><img loading="lazy" src="img/kit-07.jpg" alt="kit-07"></a>
+</li><li>
+<code>img/kit-08.jpg</code> · <b>[MAQUETA] | [DEMO UNITY + parede]</b> · U-KIT-HELPERS-4 · O que avaliar: a moldura de realce (cantos dourados, luz que corre uma vez, respirar), sem escurecer · Estado: ✓ forma; na parede o traço foi subido para 5 pt depois (ver kit-04).
+<a href="img/kit-08.jpg" target="_blank"><img loading="lazy" src="img/kit-08.jpg" alt="kit-08"></a>
+</li><li>
+<code>img/kit-09.jpg</code> · <b>[DEMO UNITY]</b> página Icons · U-ICONS-CARD, 28 Dez · O que avaliar: cada palavra do cartão → o seu ícone, 4 looks (Playful em duotom) · Estado: ~ <code>timeline</code> fraco a 20 pt; <code>jump_to</code> quase igual a <code>download</code>.
+<a href="img/kit-09.jpg" target="_blank"><img loading="lazy" src="img/kit-09.jpg" alt="kit-09"></a>
+</li><li>
+<code>img/kit-10.jpg</code> · <b>[DEMO UNITY]</b> antes|depois · U-ICONS-DEMO · O que avaliar: nada deve mudar (só o código) · Estado: ✓ igual.
+<a href="img/kit-10.jpg" target="_blank"><img loading="lazy" src="img/kit-10.jpg" alt="kit-10"></a>
+</li><li>
+<code>img/kit-11.jpg</code> · <b>[APP UNITY]</b> antes|depois · U-KIT-GESTURE-2 · O que avaliar: aspeto igual; a mudança é de comportamento (arrastar comparador, gravador, régua do tempo) → só se avalia no tablet · Estado: ✓ igual.
+<a href="img/kit-11.jpg" target="_blank"><img loading="lazy" src="img/kit-11.jpg" alt="kit-11"></a>
+</li><li>
+<code>img/kit-12.jpg</code> · <b>[MAQUETA] em cima | [APP UNITY] Média</b> · U-KIT-ITEM, 25 Dez · O que avaliar: esqueleto do item (painel ajustável, ecrã inteiro com ⌃, pontos, Animate) · Estado: ~ a avaliar no domínio Média (mesmo esqueleto).
+<a href="img/kit-12.jpg" target="_blank"><img loading="lazy" src="img/kit-12.jpg" alt="kit-12"></a>
+</li></ul>
+<h3>3. Decisões a confirmar</h3>
+<ul><li>
+<b>Folha final dos Helpers</b> (página de revisão <code>domains/rondas/helpers_final.html</code>, à espera desde 25 Dez): (a) luz da borda 0,5 · dourado · elipse (rec.); (b) diagonal do boneco — o teu olho, alternativa seta reta (kit-06); (c) «Next» = CTA do kit, não pílula cheia (rec., kit-05); (d) respirar do frame 0,55/0,14 manter (rec.); (e) traço na parede 5 pt (rec., kit-04); (f) raios do objetivo: manter, provar no tablet.
+</li><li>
+Ícones <code>timeline</code> e <code>jump_to</code>: desenhos novos (rec. sim, numa folha) — kit-09.
+</li><li>
+Barra de topo sobre página a rolar: aceitar o texto meio visível por baixo do caminho, ou subir o ponto de opacidade nas páginas de texto (rec. aceitar; o automático foi decisão tua) — kit-02.
+</li><li>
+Gestos: «carregar o Azu» 0,35 s ≠ menu 0,5 s ficam dois limiares (Arquiteto, Q1-Q5 pela rec.) — só no tablet.
+</li><li>
+Sub-row: badge do tipo escolhido e escolhas poço/período — tirar ou repor (BOARD, U-HEALTH, ainda aberta).
+</li><li>
+Barra principal: ✦ sobe 16 pt com «Guide» visível (decidido pelo Arquiteto 19 Dez, «confirma de manhã» nunca confirmado) — <code>navbar/_navbar.md</code> §2.
+</li><li>
+Barra do cartão: lista das secções (Guide·About·Stories·Media·Games·Visit vs MD-228 com Animate) e contraste 4,5:1 em vez de 7:1 (rec.) — <code>_navbar.md</code> §1. Pílula escolhida dc-15 vs «raised» → no relatório do Cartão.
+</li><li>
+Aviso com duas ações: face neutra nos dois botões (rec.) — <code>_app-tab.md</code> §7.
+</li><li>
+Folhas pendentes do Cartão que são do kit: traço do anel 0,1 (rec.) e luz de leitura mais larga + cor da família (rec.) — <code>TestEvidence/rounds/U-CL-CARD-3/kit_gaps.jpg</code>.
+</li></ul>
+<h3>4. Estado do domínio</h3>
+<ul><li>
+<b>Kit (tab App): quase.</b> Esqueletos (página, item, folha, barra de topo, doca), ícones, Helpers, festas, moldura, gestos, separadores: feitos. Falta, por importância:
+<ul><li>
+Clientes que ainda não usam o kit: <b>Find</b> (F1-F5), <b>Guia</b> (cabeça do painel → <code>TsTopBar</code> com avatar, figura do Azu, sombra de carregar), <b>Tempo</b> (T1-T4: botões/régua/vidro), <b>entrada/Explore</b> (A1-A7, .uss com looks), <b>Parede</b> (marcadores, halo, linhas) → precisa primeiro de <b>U-KIT-WORLD-MARK</b> (peça de marcador + linha + porta de movimento no mundo; ainda não existe).
+</li><li>
+<b>U-THEME-RENAME</b> (~900 nomes de tokens fora dos prefixos) — por planear.
+</li><li>
+Sobras pequenas: U-ICONS-DEMO-2 (Pages/Sheet/Level4/Templates), <code>TsChipRow</code> espaço para sombra, desvanecer do <code>TsItemPanel</code>, etiquetas das teclas do <code>TsCommandRows</code>, telemóvel deitado no item, Playful <code>TsPanel</code> deixa ver através, ícones por língua, U-KIT-TOUCH-TOKEN.
+</li><li>
+Não provado no aparelho: multi-toque, Helpers (custo das setas 26 ms no Editor), raios do objetivo, luz da borda ao sol.
+</li><li>
+Vermelhos antigos com dono U-HEALTH-2 (HelpersOwnerTests ×2, ThemeValuesMatch, ComponentKitView ícone).
+</li></ul>
+</li><li>
+<b>Navegação (barra + caminho): quase.</b> Caminho, lista do caminho, PathPage único escritor: feitos (22 Dez). Barra do cartão passou ao <code>TsNavBar</code> (C′, 29 Dez). Falta: as 2 perguntas do §1, ✦ do §2, <code>_todo.md</code> (Deformação ao vivo na barra do cartão, aro duplo Premium, NB-C2/C3), «results» do Find no caminho (com a Pesquisa).
+</li><li>
+<b>Definições: aberto.</b> Só o registo de chaves (U-SET1, 40 chaves). <b>Sem Editor (U-SET2) e sem página (U-SET3)</b>; ~17 chaves sem leitor (Guia, Parede, voz, música). Prevista no plano global depois do Guia IA.
+</li><li>
+<b>Defeitos vistos nos prints:</b> título do painel quase invisível no Playful claro (kit-06); caixa branca do mini-plano debaixo da cabeça da doca aberta (kit-03); seta 3D Premium pálida (kit-06); texto a rolar visível sob o caminho (kit-02, decisão).
+</li></ul>
+<h3>5. Próximo sugerido</h3>
+<ul><li>
+Tu respondes à folha dos Helpers (5 min) → fecha o domínio Helpers.
+</li><li>
+<b>U-KIT-WORLD-MARK</b> (marcador, linha e movimento no mundo no kit) — é a base natural do domínio «marcadores, regiões e animações no mundo» e desbloqueia U-CL-WALL.
+</li><li>
+Depois, as rondas U-CL-FIND / U-CL-GUIDE (cabeça) / Tempo / U-CL-SHELL para a baseline do kit_lint chegar a 0; U-SET2 → U-SET3 quando o Guia IA fechar.
+</li></ul></section><section id="cartao"><div class="dom">Cartão</div>
+<h2>Cartão (detail card) · revisão 29 Dez</h2>
+<p>Doc: <code>proj_guides/domains/detail-card/_detail-card.md</code> (plano R0–R10). R8 (U-CL-CARD-3-D) <b>a correr agora</b>, sem prints finais: não entra aqui.</p>
+<p><b>Decisão de 28 Dez («o cartão só mostra blocos de pré-visualização da Média; um toque abre a página da Média; as vistas de média/item do cartão saem») — verdadeira no código.</b> Não há nenhum ficheiro nem referência a GalleryBlockView, Zoom/Hotspot/Video/BeforeAfter/ModelTurntable/Panorama/PreviewBlockView, PictureViewer, ZoomPanSurface, VideoPanel, AudioGuideBlockView, CardAudioCoordinator, OpenTakeover. Em <code>Card/Runtime/Blocks/Media/</code> ficam só <code>MediaPreviewView</code> + <code>RetiredMediaBlocks</code> (a lista dos tipos que saltam ao ler e saem ao gravar). Sobras: <code>BlockMediaRule</code> (Parede) ainda lê <code>zoom_image</code> (→ ronda da Parede); o «See it here in 3D» ainda não abre a página 3D da Média (ficou para depois).</p>
+<h3>1. Feito desde 25 Dez</h3>
+<ul><li>
+<b>U-CL-CARD-2</b> (27 Dez, 2008d05): a cabeça do cartão (✕ · título · ⌄ · menu) passa a ser a barra de topo do kit; a faixa opaca e o ✕ solto saem; ícones do cartão por função.
+</li><li>
+<b>U-CL-CARD-SHEET</b> (27 Dez, 657c87e): o cartão é a folha do kit com paragens Peek/Half/Full (arrasto, mola); o rolar é o do kit.
+</li><li>
+<b>U-CL-CARD-MOTION</b> (27 Dez, 7ae1359): ‹ do telemóvel fecha o cartão pelo caminho da app; «Reduzir movimento» só pela definição da app (a do cartão saiu).
+</li><li>
+<b>U-CL-CARD-WORLD</b> (28 Dez, 7a8dc81): o cartão na parede (tablet) abre pelo contentor do mundo; ‹ → Mini; o realce do Guia («show») pelos ajudantes do kit; chips dos vizinhos do kit.
+</li><li>
+<b>U-ICONS-CARD</b> (28 Dez, fc9b46c): 9 ícones novos no registo do kit (time, tickets, timeline, chat…); o cartão só pede funções.
+</li><li>
+<b>U-CL-CARD-3 A→E2b</b> (28 Dez, a3d10cd…6a0a835): todos os blocos próprios (About, Stories, Games, Visit, Meta, elementos, texto das histórias) redesenhados só com peças do kit; peças novas TsRingMark, TsReadingLight, TsPageLink, TsAxis, TsListRow.Value; tamanhos de texto pelo tema.
+</li><li>
+<b>R1 U-CARD-MEDIA-DATA</b> (28 Dez, 4a09609): o que os blocos de média guardavam passou para os registos da Média; 5 lugares com lista <code>media.items</code> explícita (11 registos novos).
+</li><li>
+<b>R2 U-CARD-MEDIA-PREVIEW</b> (29 Dez, 6456dba): o cartão só mostra a Média pelo Best of (md-25); 8 vistas do autor e seus testes apagados; RA → secção Visit.
+</li><li>
+<b>R3 U-CARD-AUDIO-MINI</b> (29 Dez, 813bc55): sem bloco «Guia áudio»; o áudio do lugar é a linha de áudio da Média → página md-04; sair com som → Mini da Média (md-24); minimizado sem som = cara do lugar (dc-06).
+</li><li>
+<b>R4 U-CARD-ELEMENT-TAPS</b> (29 Dez, b5c661b): imagem/par/carrossel de uma história → página do item da Média (sem registo: nada); vídeo da história = mosaico mudo em ciclo que abre o item; visualizador próprio apagado.
+</li><li>
+<b>R6 U-CARD-FULLVIEW-PAGE</b> (29 Dez, e58f5b3): «Read the story ›» abre a página do kit (TsScrollPage.Over) com os chips dos irmãos e deslizar para o lado; o <code>d:</code> do Guia abre a página do item com cantos dourados (já não faz zoom dentro do cartão).
+</li><li>
+<b>U-CARD-TESTS-REPOINT</b> (29 Dez, 50e539e) + <b>U-CARD-SHOW-FIX</b> (29 Dez, be9ef6a): testes do Guia apontam à pré-visualização; <code>d:</code> com o item já aberto vai direto ao pormenor; o Guia pode marcar um mosaico do Best of.
+</li><li>
+<b>R7 U-CL-CARD-3-C</b> (29 Dez, 260c1de): navegação = barra (TsNavBar) + bloco «Contents»; 7 navegações alternativas e o menu apagados; botão Média conta os registos do lugar; chip do tempo e chip do modelo posto do kit; corrigido: o salto da barra abria a página no fim.
+</li></ul>
+<h3>2. Prints</h3>
+<ul><li>
+<code>img/cartao-01.jpg</code> · [MAQUETA] dc-02 | [APP UNITY] Full, 4 looks · R7, 29 Dez · <b>O que avaliar:</b> barra de topo (✕ · disco · ⌄ sobre o herói), herói, painel do Guia, faixa de azulejos. · <b>Estado:</b> ~ a maqueta mostra o cartão já rolado (título na barra); o disco Ecrã‖Parede da maqueta é no Unity um ícone de mapa; o título fica só no herói até rolar (decidido DC-312).
+<a href="img/cartao-01.jpg" target="_blank"><img loading="lazy" src="img/cartao-01.jpg" alt="cartao-01"></a>
+</li><li>
+<code>img/cartao-02.jpg</code> · [MAQUETA] dc-15 | [APP UNITY] About + barra (hoje «raised», opção «pill») · R7, 29 Dez · <b>O que avaliar:</b> a secção escolhida na barra (pergunta dc-15) e os factos. · <b>Estado:</b> ✗ «Its life»: «today» cortado à direita («t…») nos 4 looks; ~ 6 factos vs 2 na maqueta (são dados); ~ o nome do marcador da parede («Ribeira Pa…») vê-se através do papel no Premium claro; ~ texto do bloco seguinte lê-se através da barra; pílula: ✗ escura e cortada (R8 corrige).
+<a href="img/cartao-02.jpg" target="_blank"><img loading="lazy" src="img/cartao-02.jpg" alt="cartao-02"></a>
+</li><li>
+<code>img/cartao-03.jpg</code> · [MAQUETA] dc-01 | [APP UNITY] Half, chip do tempo, chip do modelo posto · R7, 29 Dez · <b>O que avaliar:</b> a folha a meio ecrã, o chip «In 1755 ×» sob o painel do Guia, o chip «Placed by the wall». · <b>Estado:</b> ~ o print Half do Unity está rolado até ao About (não mostra o herói como o dc-01); chips ✓ no sítio.
+<a href="img/cartao-03.jpg" target="_blank"><img loading="lazy" src="img/cartao-03.jpg" alt="cartao-03"></a>
+</li><li>
+<code>img/cartao-04.jpg</code> · [MAQUETA] md-25 | [APP UNITY] Best of → item → ‹ → galeria · R2, 29 Dez · <b>O que avaliar:</b> o bloco «MEDIA · 10» (1 grande + 2, frase, «Explore all 10 ›»), o toque, o regresso ao mesmo scroll, a galeria com ⌄. · <b>Estado:</b> ~ falta o mosaico «Comes alive» (uau) e o 3D·360 em pequeno porque este lugar não os tem; título do item = nome do ficheiro «paco_before_1755.jpg» ✗ (regra do título → Média).
+<a href="img/cartao-04.jpg" target="_blank"><img loading="lazy" src="img/cartao-04.jpg" alt="cartao-04"></a>
+</li><li>
+<code>img/cartao-05.jpg</code> · [APP UNITY] linha de áudio, página do áudio, Mini com som | [MAQUETA] md-24, dc-06 | minimizado sem som 4 looks · R3, 29 Dez · <b>O que avaliar:</b> o Mini (capa, título, ❚❚, Azu, ⌃) e a cara do lugar no Mini. · <b>Estado:</b> ~ capa do Mini em branco (sem poster → Média); linha de áudio sem duração/capítulos do md; Mini sem som ✓ como dc-06.
+<a href="img/cartao-05.jpg" target="_blank"><img loading="lazy" src="img/cartao-05.jpg" alt="cartao-05"></a>
+</li><li>
+<code>img/cartao-06.jpg</code> · [APP UNITY] cartão quase vazio (Feira da Ladra) Half e Full · R3, 29 Dez · <b>O que avaliar:</b> o painel «Ask me about…» sobre o herói. · <b>Estado:</b> ✗ o nome do lugar fica fantasma e cortado por baixo do painel; abridor «About» sem conteúdo (R8 S7 corrige, sem print final ainda).
+<a href="img/cartao-06.jpg" target="_blank"><img loading="lazy" src="img/cartao-06.jpg" alt="cartao-06"></a>
+</li><li>
+<code>img/cartao-07.jpg</code> · [MAQUETA] dc-14 | [APP UNITY] bloco História · R6, 29 Dez · <b>O que avaliar:</b> o bloco História (imagem, sobretítulo, título, 3 linhas, botões, «Read the story ›», «Stories here»). · <b>Estado:</b> ✗ faltam «Watch» e «Tell it on the wall» e a lista «STORIES HERE»; ~ «Read the story · 4 min» com disco em vez de chevron; a barra acende «About» com a História à vista; a marca do mapa da parede vê-se através do papel.
+<a href="img/cartao-07.jpg" target="_blank"><img loading="lazy" src="img/cartao-07.jpg" alt="cartao-07"></a>
+</li><li>
+<code>img/cartao-08.jpg</code> · [APP UNITY] vista cheia de uma história, 4 looks · R6, 29 Dez · <b>O que avaliar:</b> a cabeça da página (✕ ‹ + chips dos irmãos), capitular. · <b>Estado:</b> ~ parada, a barra só tem ✕ e ‹ (sem título nem caminho, ao contrário da demo 10) → kit.
+<a href="img/cartao-08.jpg" target="_blank"><img loading="lazy" src="img/cartao-08.jpg" alt="cartao-08"></a>
+</li><li>
+<code>img/cartao-09.jpg</code> · [APP UNITY] toque numa imagem/vídeo de história → item da Média → ‹ · R4, 29 Dez · <b>O que avaliar:</b> o vídeo da história como mosaico mudo com «0:54», a página do item, ‹ volta à mesma linha. · <b>Estado:</b> ✓.
+<a href="img/cartao-09.jpg" target="_blank"><img loading="lazy" src="img/cartao-09.jpg" alt="cartao-09"></a>
+</li><li>
+<code>img/cartao-10.jpg</code> · [DEMO UNITY] TsScrollPage.Over + Turns (Pages) · R6, 29 Dez · <b>O que avaliar:</b> cabeça com título + caminho, chips fixos, pé «Next/Previous». · <b>Estado:</b> ✓ (no Premium escuro, o 2.º print mostrava o título da 1.ª página → kit).
+<a href="img/cartao-10.jpg" target="_blank"><img loading="lazy" src="img/cartao-10.jpg" alt="cartao-10"></a>
+</li><li>
+<code>img/cartao-11.jpg</code> · [MAQUETA] wp1/ot1 | [APP UNITY] cartão na parede: abrir, trocar, borda, burst, realce, chip · CARD-WORLD, 28 Dez · <b>O que avaliar:</b> o painel na parede e o Mini por baixo. · <b>Estado:</b> ~ a maqueta mostra «Stories here» no painel; Unity mostra os factos; não visto no aparelho.
+<a href="img/cartao-11.jpg" target="_blank"><img loading="lazy" src="img/cartao-11.jpg" alt="cartao-11"></a>
+</li><li>
+<code>img/cartao-12.jpg</code> · [DEMO UNITY] folha de opções: traço do anel (0,06 · 0,035 · 0,1) e luz de leitura (hoje · mais larga · cor) · CARD-3 A, 28 Dez · <b>O que avaliar:</b> qual anel e qual luz. · <b>Estado:</b> decisão (ver §3); a R8 já aplica a recomendação.
+<a href="img/cartao-12.jpg" target="_blank"><img loading="lazy" src="img/cartao-12.jpg" alt="cartao-12"></a>
+</li><li>
+<code>img/cartao-13.jpg</code> · [APP UNITY] Guia <code>d:</code> na página do item (cantos dourados) + marca num mosaico do Best of · SHOW-FIX, 29 Dez · <b>O que avaliar:</b> cantos dourados no pormenor certo; mosaico 3 marcado. · <b>Estado:</b> ✓ (dc-09: o aspeto vive agora na página do item).
+<a href="img/cartao-13.jpg" target="_blank"><img loading="lazy" src="img/cartao-13.jpg" alt="cartao-13"></a>
+</li><li>
+<code>img/cartao-14.jpg</code> · [APP UNITY] texto das histórias antes/depois (lista, nota, citação, capitular) · E2b, 28 Dez · <b>O que avaliar:</b> nota «What was inside» (barra + painel), capitular que segue o tamanho do texto. · <b>Estado:</b> ✓.
+<a href="img/cartao-14.jpg" target="_blank"><img loading="lazy" src="img/cartao-14.jpg" alt="cartao-14"></a>
+</li><li>
+<code>img/cartao-15.jpg</code> · [DEMO UNITY] ícones do cartão por função · ICONS-CARD, 28 Dez · <b>O que avaliar:</b> <code>timeline</code> (fraco a 20 pt) e <code>jump_to</code> (≈ download). · <b>Estado:</b> ~ por decidir.
+<a href="img/cartao-15.jpg" target="_blank"><img loading="lazy" src="img/cartao-15.jpg" alt="cartao-15"></a>
+</li></ul>
+<h3>3. Decisões a confirmar</h3>
+<ul><li>
+Blocos de média do autor saem; só Best of/faixa/uau + ☆ (pergunta 1) — tomada (R2) → <code>cartao-04</code>.
+</li><li>
+As 7 navegações alternativas e o menu apagados; «Next Up» fica linha «later» no Editor (pergunta 2) — tomada (R7) → <code>cartao-02</code>.
+</li><li>
+«Show on the wall» e «See it here in 3D» passam para a secção Visit (pergunta 3) — tomada (R2); o 3D ainda não abre a página 3D da Média.
+</li><li>
+Imagem de história sem registo na Média não abre nada (pergunta 4) — tomada (R4) → <code>cartao-09</code>.
+</li><li>
+Campos sem casa no registo saem (<code>fit</code>, <code>auto_spin</code>, <code>before/after_label</code>) e a legenda do registo ganha à do bloco — tomada (R1).
+</li><li>
+Minimizado com som: o Mini mostra o som da Média (não a cara do lugar) — tomada (R3) → <code>cartao-05</code>.
+</li><li>
+Mostrar: só <code>d:</code> abre a página do item; <code>m:</code>, <code>@area</code> e pontos ficam com cantos na imagem do cartão, sem zoom — tomada (R6) → <code>cartao-13</code>.
+</li><li>
+<b>Pílula escolhida da barra = dc-15</b> (pílula clara no tom do acento, disco na cor da secção) em vez do disco «raised» — rec., a R8 está a fazê-la → <code>cartao-02</code>.
+</li><li>
+<b>Anel 0,1 e luz de leitura mais larga + cor da família</b> — rec., a R8 aplica → <code>cartao-12</code>.
+</li><li>
+Barra: ficam Guide·About·Stories·Media·Games·Visit até existir o Animate (pergunta 5, Nav bar) — aberta, rec. a do print.
+</li><li>
+Ícones <code>timeline</code> e <code>jump_to</code>: desenhos novos? — aberta → <code>cartao-15</code>.
+</li><li>
+DC-332 «See it as» = termos <code>interest</code> da parede (provisória 14 Dez) + maqueta da fila — aberta, antes da R10.
+</li><li>
+«Watch» do bloco História: o que abre (vídeo da Média ou visita do Guia) — aberta → <code>cartao-07</code>.
+</li></ul>
+<h3>4. Estado do domínio — quase (≈ 75 %)</h3>
+<p>Feito: folha, cabeça, motion/Back, parede, ícones, todos os blocos no kit, Média só por pré-visualização, áudio/Mini, toques nas imagens, vista cheia, Guia a mostrar, navegação. Falta, por ordem:</p>
+<ul><li>
+<b>R8 (a correr):</b> papel = superfície do kit, luz de leitura, <code>CardTokens.uss</code> apagado (já apagado no disco, por commitar), pílula dc-15, cartão quase vazio (<code>cartao-06</code>), <code>Gesture.Watch</code>.
+</li><li>
+<b>R8b U-CL-CARD-3-D2:</b> lavagem de secção <code>TsWash</code>, limpeza das baselines do cartão.
+</li><li>
+<b>Bloco História como dc-14:</b> «Watch», «Tell it on the wall», «Stories here» não existem no Unity (sem dono de ronda: a BOARD manda para R9/R10).
+</li><li>
+<b>R9 herói até à faixa</b> (DC-329, dc-03) e <b>R10 «See it as»</b> (sem maqueta, sem código: <code>LensBarView</code> não existe).
+</li><li>
+Defeitos vistos: «today» cortado em «Its life» (<code>cartao-02</code>); marca/nome da parede a ver-se através do papel no Premium claro (<code>cartao-02</code>, <code>07</code>); vista cheia sem título na barra (<code>cartao-08</code>); título do item = nome do ficheiro (<code>cartao-04</code>, Média); capa do Mini em branco (<code>cartao-05</code>, Média); a barra acende a secção errada com a História à vista (<code>cartao-07</code>, a confirmar com a linha de leitura).
+</li><li>
+«See it here in 3D» → página 3D da Média; <code>BlockMediaRule</code> ainda lê <code>zoom_image</code>; «Learn more» e «Suggest a correction» do pé por conferir (dc-13/DC-14).
+</li><li>
+Por ver no aparelho: cartão na parede, multi-toque.
+</li></ul>
+<h3>5. Próximo sugerido</h3>
+<p>Fechar R8 → R8b e tirar a montagem final <code>card_blocks.jpg</code> (dc-02/13/14/15, 4 looks) para ele aprovar de uma vez; depois uma ronda S «bloco História como dc-14» (Watch/Tell/Stories here) antes de R9/R10, que ficam à espera da maqueta «See it as».</p></section><section id="media"><div class="dom">Média</div>
+<h2>Média — revisão 29 Dez</h2>
+<p>Galeria · página do item (todos os tipos) · o item no mundo · Animate. Fontes: git log 25–29 Dez, <code>domains/media/_media.md</code> + <code>_todo.md</code>, auditorias C/D/E (<code>TestEvidence/rounds/U-MD-*-AUDIT/gaps.md</code>), BOARD, <code>_detail-card.md</code> R1–R7, prints das rondas.</p>
+<h3>1. Feito desde 25 Dez</h3>
+<table><tr><th>Ronda</th><th>O que mudou (visitante / developer)</th><th>Commit</th></tr>
+<tr><td>U-WC2-6</td><td>O sítio do item na parede marca-se no Editor (Place it / casar 3 pontos na Scene, «Best seen from», ▶ Stand here, avisos 9.6)</td><td>c47f0da (25)</td></tr>
+<tr><td>U-KIT-ITEM</td><td>A página do item passa a ser uma peça do kit (<code>TsItemPage</code>): ecrã inteiro, divisor contínuo com ímanes, lista de pontos, lista Animate, painel escondido (⌃). A Média só entrega os dados. Demo 1.2.6</td><td>999e324 (25)</td></tr>
+<tr><td>U-WC2-6b</td><td>See through = régua na página; a peça translúcida desenha-se no seu sítio da parede (ao vivo e parede plana); o fundo do Full vem do mundo</td><td>3b7626d (25)</td></tr>
+<tr><td>U-MD10</td><td>A página do item abre <b>na parede</b> (foto, vídeo, então-e-agora, animação): peça nos azulejos, cápsula de teclas por baixo, painel em baixo; convite «On its tiles»</td><td>dee7542 (26)</td></tr>
+<tr><td>U-MD11</td><td>Com «Wall», a galeria <b>imprime as peças na parede</b> ao rolar a fita; tocar numa abre o item, as outras ficam fantasma até ‹; Full estreito larga palavras e depois teclas</td><td>783fe41 (26)</td></tr>
+<tr><td>U-MD-3D-WORLD</td><td>O <b>3D vai para a parede</b> como uma imagem: flutua sobre anel tracejado a rodar devagar, ou encaixa com 3 pontos; vídeo na parede com barra de tempo + placa de legenda (md-13); «See it here in 3D» do cartão usa o mesmo caminho</td><td>fc66c2b (26)</td></tr>
+<tr><td>U-WALL-FLATCAM</td><td>Verificação: câmara ao vivo ↔ foto da parede sem duplicar a página (não reproduz; testes ficam)</td><td>ef4d1bd (26)</td></tr>
+<tr><td>U-ITEM-BACK</td><td>O 1.º toque no ‹ do item volta sempre atrás (o toque já não vira pressão longa)</td><td>8c4bc49 (26)</td></tr>
+<tr><td>Decisão 28 Dez (ele)</td><td>O Cartão só mostra pré-visualizações da Média; todas as vistas de média antigas do cartão apagam-se</td><td>c3867af (28)</td></tr>
+<tr><td>R1 U-CARD-MEDIA-DATA</td><td>Os blocos de média do cartão viram registos da Média (5 lugares, 11 registos novos, <code>media.items</code>)</td><td>4a09609 (28)</td></tr>
+<tr><td>R2 U-CARD-MEDIA-PREVIEW</td><td>No cartão a Média só aparece pela pré-visualização «Best of» (md-25); 8 vistas antigas apagadas; botões AR → Visit</td><td>6456dba (29)</td></tr>
+<tr><td>R3 U-CARD-AUDIO-MINI</td><td>Sem bloco «Guia áudio»: o áudio do lugar é a linha de áudio da Média (md-04); sair com som → Mini da Média, ⌃ volta ao mesmo ponto (md-24)</td><td>813bc55 (29)</td></tr>
+<tr><td>R4 U-CARD-ELEMENT-TAPS</td><td>Imagem/par/carrossel de uma história abre a página do item da Média do seu ficheiro; vídeo da história = mosaico mudo da Média que abre o item</td><td>b5c661b (29)</td></tr>
+<tr><td>R6 U-CARD-FULLVIEW-PAGE + REPOINT + SHOW-FIX</td><td>O <code>d:</code> do Guia abre a página do item da Média com cantos dourados no pormenor (sem zoom no cartão); com a página já aberta vai direto; o Guia aponta mosaicos do Best of</td><td>e58f5b3 · 50e539e · be9ef6a (29)</td></tr>
+<tr><td>R7 U-CL-CARD-3-C</td><td>Botão «Media» da barra do cartão conta os registos do lugar</td><td>260c1de (29)</td></tr>
+</table>
+<h3>2. Prints (img/media-NN.jpg)</h3>
+<ul><li>
+<b>01</b> · [MAQUETA] md-01 | [APP UNITY] 29 Dez R3 · Galeria no cartão. <b>O que avaliar:</b> 1.º mosaico grande, rótulos «Then &amp; now / Video · 0:55», linha de áudio no fim. <b>Estado:</b> ~ linha de áudio sem miniatura nem «3:11 · 3 chapters»; vídeo não fica alto (não começa a fila).
+<a href="img/media-01.jpg" target="_blank"><img loading="lazy" src="img/media-01.jpg" alt="media-01"></a>
+</li><li>
+<b>02</b> · [MAQUETA] md-25 (só a esquerda) | [APP UNITY] 29 Dez R2 + SHOW-FIX · Best of no cartão. <b>O que avaliar:</b> 1 grande + 2, «Explore all N», posição a seguir aos factos; cantos dourados do Guia num mosaico. <b>Estado:</b> ~ escolhe vídeo/then&amp;now/foto (estrela) em vez de animação/3D/360 da maqueta; sem chip «Comes alive · 3».
+<a href="img/media-02.jpg" target="_blank"><img loading="lazy" src="img/media-02.jpg" alt="media-02"></a>
+</li><li>
+<b>03</b> · [MAQUETA] item-aspeto | [APP UNITY] 25 Dez U-KIT-ITEM, 4 looks · Página do item (foto). <b>O que avaliar:</b> um só vidro (palco + teclas), andar do tipo afundado à largura toda, painel com pega e ⌄. <b>Estado:</b> ~ teclas sem etiqueta (a maqueta tem «Animate · 3 / Compose / On the wall / Full»); última linha do painel cortada em baixo.
+<a href="img/media-03.jpg" target="_blank"><img loading="lazy" src="img/media-03.jpg" alt="media-03"></a>
+</li><li>
+<b>04</b> · [MAQUETA] md-16 | [APP UNITY] 25 Dez (toque) · 29 Dez (Guia) · Pontos e ligação. <b>O que avaliar:</b> cor por número, aro + linha azul no escolhido, moldura/cantos dourados, «3D · The palace in 3D». <b>Estado:</b> ✓ pontos e cantos; ✗ «m_anim_1 / m_anim_2» (ids) como nomes de animação; ✗ mosaico em branco na barra de itens (29 Dez); ~ linha «left» cortada no topo do painel.
+<a href="img/media-04.jpg" target="_blank"><img loading="lazy" src="img/media-04.jpg" alt="media-04"></a>
+</li><li>
+<b>05</b> · [MAQUETA] md-08 | [APP UNITY] 25 Dez · Animate dentro da página. <b>O que avaliar:</b> barra de tempo + «Style», lista «Watch it come alive · 3» com a que toca. <b>Estado:</b> ~ lista e controlo ✓, mas a imagem fica parada (sem luzes: bloco D); «the chapel.» cortado no topo do painel.
+<a href="img/media-05.jpg" target="_blank"><img loading="lazy" src="img/media-05.jpg" alt="media-05"></a>
+</li><li>
+<b>06</b> · [MAQUETA] md-23 | [APP UNITY] 25 Dez · Ecrã inteiro e painel escondido. <b>O que avaliar:</b> cápsula de teclas, só ‹ e ⌃ depois de 2 s, pontos sempre à vista. <b>Estado:</b> ✓ (teclas sem etiqueta, como em 03).
+<a href="img/media-06.jpg" target="_blank"><img loading="lazy" src="img/media-06.jpg" alt="media-06"></a>
+</li><li>
+<b>07</b> · [MAQUETA] md-03 | [APP UNITY] 21 Dez (Ribeira) e 29 Dez (vídeo vindo do cartão) · Vídeo. <b>O que avaliar:</b> fila de capítulos sob a imagem, barra de tempo, CC, «CHAPTER n OF N». <b>Estado:</b> ~ 21 Dez ✓ com capítulos; ✗ 29 Dez sem fila de capítulos (dados têm 3) e barra de tempo quase invisível (só o ponto); ✗ mosaico em branco na barra de itens.
+<a href="img/media-07.jpg" target="_blank"><img loading="lazy" src="img/media-07.jpg" alt="media-07"></a>
+</li><li>
+<b>08</b> · [MAQUETA] md-04 | [APP UNITY] 29 Dez R3 · Áudio. <b>O que avaliar:</b> ondas, «Words» ligado, frase lida acesa no painel. <b>Estado:</b> ~ sem capa no centro (registo sem poster), sem «TRANSCRIPT · CHAPTER 2», último mosaico da barra em branco.
+<a href="img/media-08.jpg" target="_blank"><img loading="lazy" src="img/media-08.jpg" alt="media-08"></a>
+</li><li>
+<b>09</b> · [MAQUETA] md-05 | [APP UNITY] 21 Dez · 3D no ecrã. <b>O que avaliar:</b> «Drag to turn», «Parts · 4 / Tour · 4», título e lista fechada. <b>Estado:</b> ~ igual em estrutura; ⚠ sem print desde o esqueleto (25 Dez); miniaturas dos pontos e da barra = discos vazios/glifos.
+<a href="img/media-09.jpg" target="_blank"><img loading="lazy" src="img/media-09.jpg" alt="media-09"></a>
+</li><li>
+<b>10</b> · [MAQUETA] md-06 | [APP UNITY] 21 Dez · 360°. <b>O que avaliar:</b> «Turn with the phone», «Chapel ›», mini-planta. <b>Estado:</b> ~ sem botão «Plan» nem planta do autor (✗ decidido, por fazer); ⚠ sem print desde o esqueleto.
+<a href="img/media-10.jpg" target="_blank"><img loading="lazy" src="img/media-10.jpg" alt="media-10"></a>
+</li><li>
+<b>11</b> · [MAQUETA] md-07 | [APP UNITY] 21 Dez e 28 Dez · Então e agora. <b>O que avaliar:</b> anos de cada lado, Slide‖Fade, texto certo do painel. <b>Estado:</b> ✓ 21 Dez; ✗ 28 Dez <code>castle_then.jpg</code> como título (regra do título).
+<a href="img/media-11.jpg" target="_blank"><img loading="lazy" src="img/media-11.jpg" alt="media-11"></a>
+</li><li>
+<b>12</b> · [MAQUETA] md-31 | [APP UNITY] 26 Dez U-MD10 · Item na parede + See through. <b>O que avaliar:</b> peça com moldura sobre os azulejos, cápsula por baixo, régua See through. <b>Estado:</b> ~ sem pontos numerados na peça nem etiqueta «its spot · 1662»; vídeo a flutuar ✓.
+<a href="img/media-12.jpg" target="_blank"><img loading="lazy" src="img/media-12.jpg" alt="media-12"></a>
+</li><li>
+<b>13</b> · [MAQUETA] md-02 | [APP UNITY] 26 Dez U-MD11 · Galeria impressa na parede. <b>O que avaliar:</b> fita «10 media · ● 5 on the wall», peças a sair ao rolar, as outras fantasma com o item aberto. <b>Estado:</b> ~ a 1.ª peça encaixada fica muito pequena; peças impressas sobem até à barra de topo (BOARD).
+<a href="img/media-13.jpg" target="_blank"><img loading="lazy" src="img/media-13.jpg" alt="media-13"></a>
+</li><li>
+<b>14</b> · [MAQUETA] md-27 | [APP UNITY] 26 Dez · 3D na parede. <b>O que avaliar:</b> anel tracejado ao pé, sem moldura, cantos dourados só ao encaixar. <b>Estado:</b> ✓ (fundo negro/rasgado = scan da sala de testes ao vivo, não defeito).
+<a href="img/media-14.jpg" target="_blank"><img loading="lazy" src="img/media-14.jpg" alt="media-14"></a>
+</li><li>
+<b>15</b> · [MAQUETA] md-13 | [APP UNITY] 26 Dez · Vídeo a tocar na parede. <b>O que avaliar:</b> barra de tempo no bordo de baixo da peça, legenda numa placa logo acima. <b>Estado:</b> ~ peça ~56 % da largura vs ~88 % na maqueta; sem «CHAPTER 2 OF 4».
+<a href="img/media-15.jpg" target="_blank"><img loading="lazy" src="img/media-15.jpg" alt="media-15"></a>
+</li><li>
+<b>16</b> · [MAQUETA] md-24 | [APP UNITY] 29 Dez R3 · Mini da Média ao sair com som. <b>O que avaliar:</b> capa, «10 of 10 · 0:03», ❚❚, ⌃, Azu. <b>Estado:</b> ~ capa vazia (ícone de auscultadores) quando o registo não tem poster.
+<a href="img/media-16.jpg" target="_blank"><img loading="lazy" src="img/media-16.jpg" alt="media-16"></a>
+</li><li>
+<b>17</b> · [DEMO UNITY] tab App 1.2.6 «Item page», 25 Dez · O esqueleto do kit. <b>O que avaliar:</b> repouso, pontos, Animate, painel no mundo. <b>Estado:</b> ~ no estado «pontos» o palco não mostra os números nem a moldura.
+<a href="img/media-17.jpg" target="_blank"><img loading="lazy" src="img/media-17.jpg" alt="media-17"></a>
+</li></ul>
+<h3>3. Decisões a confirmar</h3>
+<p><b>Tomadas pela recomendação (ainda não viste):</b></p>
+<ul><li>
+Best of logo a seguir aos Quick Facts, 3 mosaicos (1 + 2), tocar em qualquer parte abre a galeria (§25) → <b>02</b>.
+</li><li>
+O cartão já não tem blocos de média do autor; «Show on the wall» e «See it here in 3D» passam para Visit (R2, perg. 1 e 3) → <b>02</b>.
+</li><li>
+Áudio do lugar = linha de áudio da Média; minimizado com som mostra a cara do som, sem som a do lugar (R3) → <b>01, 16</b>.
+</li><li>
+Imagem de história sem registo na Média não abre nada (R4, perg. 4) → <b>07</b>.
+</li><li>
+<code>d:</code> do Guia = página do item da Média com cantos dourados, nunca zoom no cartão (R6) → <b>04</b>.
+</li><li>
+360 e áudio ficam no ecrã (não vão à parede); foto, vídeo, então-e-agora, animação e 3D vão (U-MD10/3D-WORLD) → <b>12, 14</b>.
+</li><li>
+Galeria na parede: 1.ª peça ao abrir, mais ao rolar; item aberto põe as outras fantasma; 2.ª peça no mesmo sítio flutua (U-MD11) → <b>13</b>.
+</li><li>
+3D na parede: 20–60 % do lado curto fora do sítio, anel elipse ao pé, sem moldura, volta em 30 s, cantos dourados = sítio (U-MD-3D-WORLD) → <b>14</b>.
+</li></ul>
+<p><b>Abertas (rec. entre parênteses):</b></p>
+<ul><li>
+<b>Etiquetas nas teclas do item:</b> decidido 21 Dez «sem etiqueta», mas as maquetas e o seguimento da U-KIT-ITEM pedem «Animate · 3 / Compose / On the wall / Full» (rec.: com etiqueta quando cabe, regra «When they fit» do kit) → <b>03, 06</b>.
+</li><li>
+Título do item sem nome nem legenda curta (rec.: 1.ª frase da legenda, senão o tipo; nunca o ficheiro) → <b>11</b>.
+</li><li>
+Nome do registo por língua, como <code>panorama.name</code> (rec.: sim; corrigir ajuda 5.1 › Name) → <b>04</b>.
+</li><li>
+Legenda por conjunto quando o mesmo ficheiro serve 2 lugares (Castle Keep vs castelo) (rec.: uma por registo até haver caso real).
+</li><li>
+Luzes da animação e cor da família Animate → bloco D (rec.: manter lá) → <b>05</b>.
+</li><li>
+Token <code>--ts-soon-ink</code> para a pílula «Coming soon» (rec.: sim, tom da maqueta md-17).
+</li><li>
+Verbo vazio no mundo: o Editor diz «Not in the world», o runtime faz «auto» (rec.: alinhar ao Editor).
+</li><li>
+Chaves «Audio Overlap» e <code>audio_android_output_poll</code> saem do cartão para as definições da Média (rec.: no fecho das Definições).
+</li></ul>
+<h3>4. Estado do domínio — <b>aberto</b> (A fechado; B e C quase; D por fazer)</h3>
+<p>Por tipo (ecrã · parede):</p>
+<table><tr><th>Tipo</th><th>Ecrã</th><th>Parede</th><th>Falta</th></tr>
+<tr><td>Foto</td><td>✓</td><td>✓ encaixa/flutua, See through</td><td>pontos na peça e etiqueta do sítio (md-31)</td></tr>
+<tr><td>Vídeo</td><td>~</td><td>~ barra + legenda ✓</td><td>fila de capítulos nos vídeos vindos do cartão; tamanho da peça; Continuar / capa / «começa em»</td></tr>
+<tr><td>Áudio</td><td>✓ (29 Dez)</td><td>fica no ecrã</td><td>capa do Mini e do palco sem poster; <code>MediaService.Holding</code> nunca limpo; duração/capítulos na linha</td></tr>
+<tr><td>3D</td><td>~ (print 21 Dez)</td><td>✓</td><td>modelo leve (&lt; 8 MB) para a lâmpada; moldura de câmara por parte; retomar tour</td></tr>
+<tr><td>360</td><td>~ (print 21 Dez)</td><td>fica no ecrã</td><td>botão «Plan» + planta do autor (<code>media.plans</code>, <code>on_plan</code>); retomar</td></tr>
+<tr><td>Então e agora</td><td>✓ (print 21 Dez)</td><td>? (código aceita, sem print)</td><td>print na parede</td></tr>
+<tr><td>Animação</td><td>~ lista toca, imagem parada</td><td>✗</td><td>luzes (pintor), cor da família, página Animate (md-14), parede a tocar (md-29), dados de rascunho (G-D1..D7)</td></tr>
+</table>
+<p>Por ordem de importância:</p>
+<ul><li>
+<b>Bloco D Animate</b> inteiro por fazer (luzes, página md-14, parede a tocar md-29, cor da família).
+</li><li>
+<b>Sem prints de 3D, 360 e então-e-agora no ecrã desde o esqueleto</b> (25 Dez); nenhum print de então-e-agora/animação na parede.
+</li><li>
+Defeitos vistos: ids como nomes (<code>m_anim_1</code>), título = nome do ficheiro, mosaico em branco na barra de itens, linha cortada no topo do painel (falta o desvanecer), fila de capítulos em falta, barra de tempo quase invisível.
+</li><li>
+<b>B2</b> (espera Definições): lembrar escolhas do visitante, «Continue / From the start», capa e «começa em», planta do 360, pontos no tempo do vídeo.
+</li><li>
+Bloco E: pílula «on the wall» no About (md-15), ler sozinho, ajuda da 1.ª vez (Guidance), §26 parede inteira (sem print).
+</li><li>
+Telemóvel deitado com o painel ao lado; parede perdida/encaixe (§16–17) são do contentor, sem print da Média.
+</li><li>
+Doc: a tabela «Estado por bloco» do <code>_media.md</code> está velha (C diz «espera o contentor», mas MD10/11/3D-WORLD já fizeram o essencial).
+</li></ul>
+<h3>5. Próximo sugerido</h3>
+<ul><li>
+<b>U-MD-TIDY (S/M):</b> regra do título, nome por língua, fila de capítulos, mosaico em branco, desvanecer do painel, decisão das etiquetas → e <b>reprint dos 7 tipos no ecrã e na parede, 4 looks</b> (fecha B e C).
+</li><li>
+Depois <b>bloco D Animate</b> — encaixa com o domínio «marcadores, regiões e animações no mundo» que estás a pensar: o pintor das luzes e a parede a tocar são o mesmo motor.
+</li><li>
+B2 (Continuar/capa/planta) só depois das Definições (U-SET2/3).
+</li></ul></section><section id="mundo"><div class="dom">Contentor no mundo · Parede · On tap</div>
+<h2>Contentor no mundo + Parede + On tap (chave <code>mundo</code>) · revisão 29 Dez</h2>
+<p>Fontes: <code>git log</code> 25-29 Dez, <code>domains/world-container/_world-container.md</code> (§19, §19b, §19c, §20-§20i), <code>domains/ontap/_ontap.md</code> + <code>_todo.md</code>, <code>BOARD.md</code>, <code>domains/rondas/skin_final.html</code>, <code>_4.1.8_Markers_And_Regions_Design.md</code>, <code>_4.1.4_Wall_Life_Spec.md</code>, <code>design_review/decisions/wall-markers.md</code>, <code>kit_use_audit.md</code>, prints em <code>TestEvidence/rounds/</code>.</p>
+<p>Nota: as demos do mundo correm em 2 salas de teste: o <b>Panorama</b> (parede de azulejo plana) e a <b>LivingRoom</b> (uma sala 3D digitalizada, por isso aparecem manchas cinzentas e pretas atrás das peças). Isso é o cenário de teste, não é defeito da app.</p>
+<h3>1. Feito desde 25 Dez (dia 24: camadas do mundo LAYERS-1 06cb5ba = uma só porta para a profundidade e a ordem)</h3>
+<table><tr><th>Ronda</th><th>O que mudou (visitante/developer)</th><th>Commit</th></tr>
+<tr><td>U-WC2-8f2</td><td>várias peças = <b>parede de quadros</b>: a principal fica, as outras a 80/60 %, no mínimo 3 cm, em camadas à frente; Editor 5.1 «Size in the world» · «Frame in the world»</td><td>d2caa67</td></tr>
+<tr><td>U-WORLD-FACES</td><td><b>paredes em U e redondas</b>: cada marcador, peça e painel fica à frente do seu troço de parede, também depois de uma esquina</td><td>7fb55e3</td></tr>
+<tr><td>U-WC2-SELECT-1</td><td><b>o que fica visível</b> quando falta espaço: fixa › recém-chegada › principal › mexidas à mão › pela importância do bloco › a mais antiga volta primeiro</td><td>b020db8</td></tr>
+<tr><td>U-WC2-8i</td><td><b>boneco 3D da posição</b> do visitante: 7 estados (esq., dir., longe, perto, diagonal, chegada dourada ✓, Toward)</td><td>df42aab</td></tr>
+<tr><td>U-WC2-8d</td><td><b>parede perdida v2</b>: esvai ao fim de 1 s, a pergunta ao fim de 2 s (1× por lugar), «Wall found» verde durante 4 s, cantos do scan</td><td>535ee33</td></tr>
+<tr><td>U-WC2-8j</td><td>as pílulas «Move this way» e «A step back from the wall» passam para <b>junto do boneco</b>, já não ficam no topo</td><td>06d9e90</td></tr>
+<tr><td>U-WC2-8e</td><td><b>planta da parede</b> em cima à direita quando se aponta para fora ≥ 1 s (parede à escala, o visitante e o cone de visão)</td><td>12fd961</td></tr>
+<tr><td>U-WC2-6</td><td>Editor: <b>sítio do item na parede</b> com «Place it» (pegas na Scene) ou «Match 3 points», «Best seen from» + «Stand here», avisos 9.6</td><td>c47f0da</td></tr>
+<tr><td>U-WC2-6b</td><td><b>See through</b> (régua de transparência; ao vivo sobre a câmara, offline sobre a foto); fundo do ecrã inteiro (câmara ao vivo, foto desfocada offline)</td><td>3b7626d</td></tr>
+<tr><td>U-WC2-7</td><td><b>pele</b>: todos os valores de aspeto passam a tokens; moldura A (cantos redondos, sombra, dourado na escolhida); Editor 1.2.8 Skin</td><td>7bf8118</td></tr>
+<tr><td>U-WC2-7b</td><td><b>folha de opções da pele</b> (6 escolhas) na página de revisão, com prints como as maquetas</td><td>b1598c1 · bf44a26</td></tr>
+<tr><td>U-CL-WALL-WORLD</td><td><b>On tap pelo contentor</b> (uma chamada só): linha, entrada e saída, painel levantado ≤ 12 cm, encostado à borda (2 m apertado, 4 m pequeno), o Azu sai do caminho, ‹ fecha o On tap primeiro</td><td>a616828</td></tr>
+<tr><td>U-CL-GUIDE-WORLD</td><td><b>Azu filho do lugar</b>: anda com o lugar, moldura do lugar escolhido, rasto num só relógio, sai do caminho quando há pouco espaço</td><td>edacc2d</td></tr>
+<tr><td>U-MD-3D-WORLD</td><td><b>3D no mundo</b>: modelo a flutuar sobre um anel ou encaixado por 3 pontos, vira-se para o visitante, sem moldura (cliente Média, desenho do contentor)</td><td>fc66c2b</td></tr>
+<tr><td>U-WALL-FLATCAM</td><td>parede plana (foto) ↔ câmara: os 2 defeitos não se repetem, ficaram testes</td><td>ef4d1bd</td></tr>
+<tr><td>U-CL-WALL</td><td><b>aspeto do On tap</b> passa para a peça do kit <code>TsPlaceFloat</code> (painel Premium, balão Playful); etiqueta do marcador já não aparece espelhada</td><td>31ce39f</td></tr>
+<tr><td>U-ONTAP-SEAT</td><td>um toque no painel já não se perde: o painel não muda de sítio debaixo do dedo; o Azu deixa de «empurrar» o painel no Playful</td><td>962251f</td></tr>
+<tr><td>U-CL-CARD-WORLD</td><td><b>cartão na parede (tablet)</b> pelo mesmo contentor: «Parede» troca o On tap no mesmo painel, ‹ volta ao Mini, realce do «show» (barra/anel/zoom) pelos Helpers</td><td>7a8dc81</td></tr>
+</table>
+<p>Clientes do mesmo contentor, contados no domínio Média: U-MD10 (página do item no mundo, dee7542) e U-MD11 (galeria impressa na parede, 783fe41).</p>
+<h3>2. Prints (<code>img/mundo-NN.jpg</code>)</h3>
+<ul><li>
+<b>01</b> · [MAQUETA ot5 | APP UNITY] On tap aberto · U-CL-WALL 26 Dez. <b>O que avaliar:</b> o painel Premium (vidro, foto no topo, 4 botões) e o balão Playful contra a ot5. <b>Estado:</b> ~ Premium igual. No Playful o balão é <b>mais pequeno</b>, <b>sem subtítulo</b> e com faixa dourada no título (a ot5 não tem faixa).
+<a href="img/mundo-01.jpg" target="_blank"><img loading="lazy" src="img/mundo-01.jpg" alt="mundo-01"></a>
+</li><li>
+<b>02</b> · [APP UNITY] On tap a 4 m (forma pequena), ao lado de uma peça pousada, apontado para fora · U-CL-WALL. <b>O que avaliar:</b> a forma pequena com chevron e brilho; o painel ao lado da peça sem a tapar. <b>Estado:</b> ~ em Away o <b>mini-mapa tapa o canto do painel</b> (ver os dois Premium); o brilho da borda é uma mancha grande.
+<a href="img/mundo-02.jpg" target="_blank"><img loading="lazy" src="img/mundo-02.jpg" alt="mundo-02"></a>
+</li><li>
+<b>03</b> · [MAQUETA | APP UNITY] Faixa do título no Playful, de perto · U-CL-WALL. <b>O que avaliar:</b> a faixa dourada e o tamanho do balão. <b>Estado:</b> ~ falta a tua decisão (ver §3).
+<a href="img/mundo-03.jpg" target="_blank"><img loading="lazy" src="img/mundo-03.jpg" alt="mundo-03"></a>
+</li><li>
+<b>04</b> · [APP UNITY] Playful antes/depois da U-ONTAP-SEAT · 27 Dez. <b>O que avaliar:</b> onde fica o Azu. <b>Estado:</b> ✗ no «depois» o <b>Azu fica em cima do título do balão</b> (seguimento do Guia).
+<a href="img/mundo-04.jpg" target="_blank"><img loading="lazy" src="img/mundo-04.jpg" alt="mundo-04"></a>
+</li><li>
+<b>05</b> · [MAQUETA wp1 | APP UNITY] Cartão na parede, tablet, Premium claro: aberto · troca · borda · forma pequena · barra de realce · zoom · chip · U-CL-CARD-WORLD 28 Dez. <b>O que avaliar:</b> o cartão preso à linha e o realce dourado (barra/anel). <b>Estado:</b> ~ o cartão do Unity mostra os factos em vez da lista «Stories here» da maqueta (é o conteúdo do Cartão, não o contentor). O burst só foi provado com a célula a 2,5 m.
+<a href="img/mundo-05.jpg" target="_blank"><img loading="lazy" src="img/mundo-05.jpg" alt="mundo-05"></a>
+</li><li>
+<b>06</b> · [APP UNITY | MAQUETA dc-12] Azu no mundo: casa · a andar · moldura · On tap · com pouco espaço, Premium e Playful claros · U-CL-GUIDE-WORLD 26 Dez. <b>O que avaliar:</b> a moldura dourada do lugar escolhido e o Azu que nunca tapa o painel. <b>Estado:</b> ✓ comportamento certo. As etiquetas grandes «The Camera» são o aspeto antigo dos marcadores (domínio seguinte).
+<a href="img/mundo-06.jpg" target="_blank"><img loading="lazy" src="img/mundo-06.jpg" alt="mundo-06"></a>
+</li><li>
+<b>07</b> · [MAQUETA md-23/wc2 s6 | DEMO UNITY] See through e fundo do Full · U-WC2-6b 25 Dez. <b>O que avaliar:</b> a régua «See through» e o fundo desfocado (offline) contra a câmara (ao vivo). <b>Estado:</b> ~ o título da demo aparece como «<b>m_see</b>» (o id em vez do nome: dado da demo); a peça ao vivo fica sobre a sala 3D.
+<a href="img/mundo-07.jpg" target="_blank"><img loading="lazy" src="img/mundo-07.jpg" alt="mundo-07"></a>
+</li><li>
+<b>08</b> · [MAQUETA FINAL | APP UNITY] Moldura A das fotos no mundo · U-WC2-7b 26 Dez. <b>O que avaliar:</b> cantos redondos, sombra, a escolhida a dourado. <b>Estado:</b> ~ o dourado e o brilho estão um pouco <b>mais finos</b> do que na maqueta (rec.: afinar no tablet).
+<a href="img/mundo-08.jpg" target="_blank"><img loading="lazy" src="img/mundo-08.jpg" alt="mundo-08"></a>
+</li><li>
+<b>09</b> · [DEMO UNITY] Folha da pele, escolha 6: texto do cartão no Playful claro (1,0:1 · 1,5:1 · 8,5:1) · U-WC2-7b. <b>O que avaliar:</b> a legibilidade do título. <b>Estado:</b> ✗ hoje 1,0:1 (não se lê); a rec. «vidro mais tingido» ainda não foi aplicada. As outras 5 folhas estão em <code>proj_guides/domains/rondas/skin_final.html</code>.
+<a href="img/mundo-09.jpg" target="_blank"><img loading="lazy" src="img/mundo-09.jpg" alt="mundo-09"></a>
+</li><li>
+<b>10</b> · [MAQUETA | APP UNITY] Parede perdida: pergunta e «Wall found» · U-WC2-8d 25 Dez. <b>O que avaliar:</b> o aviso de sistema (ícone, 2 botões suaves, OK). <b>Estado:</b> ~ o aviso é <b>mais estreito</b> do que a maqueta (que usa a largura toda) e o OK não tem linha própria (passou para a pele, ainda aberto).
+<a href="img/mundo-10.jpg" target="_blank"><img loading="lazy" src="img/mundo-10.jpg" alt="mundo-10"></a>
+</li><li>
+<b>11</b> · [MAQUETA n1 | DEMO UNITY] Planta da parede ao apontar para fora · U-WC2-8e 25 Dez. <b>O que avaliar:</b> a planta no canto, o cone, a parede em U. <b>Estado:</b> ~ a planta bate certo. No Panorama a barra da parede sai <b>em troços</b> e o brilho da borda é uma <b>elipse grande</b> (maqueta: só um chevron na borda).
+<a href="img/mundo-11.jpg" target="_blank"><img loading="lazy" src="img/mundo-11.jpg" alt="mundo-11"></a>
+</li><li>
+<b>12</b> · [DEMO UNITY] Boneco da posição + pílula, telemóvel Premium claro · U-WC2-8j 25 Dez. <b>O que avaliar:</b> a pílula ao lado do boneco, as setas no chão, a chegada. <b>Estado:</b> ✓. A diagonal lê-se mal (vai para a folha dos Helpers).
+<a href="img/mundo-12.jpg" target="_blank"><img loading="lazy" src="img/mundo-12.jpg" alt="mundo-12"></a>
+</li><li>
+<b>13</b> · [DEMO UNITY | MAQUETA STUDY5] Parede de quadros (1-3 peças) · U-WC2-8f2 25 Dez. <b>O que avaliar:</b> a composição principal + menores. <b>Estado:</b> ~ é anterior à moldura A (a moldura nova vê-se no 08). No telemóvel cabem só ~3 peças.
+<a href="img/mundo-13.jpg" target="_blank"><img loading="lazy" src="img/mundo-13.jpg" alt="mundo-13"></a>
+</li><li>
+<b>14</b> · [MAQUETA | APP UNITY] 3D a flutuar sobre o anel e encaixado por 3 pontos · U-MD-3D-WORLD 26 Dez. <b>O que avaliar:</b> o anel tracejado, o modelo no sítio e a barra de comandos. <b>Estado:</b> ✓ (sala 3D atrás).
+<a href="img/mundo-14.jpg" target="_blank"><img loading="lazy" src="img/mundo-14.jpg" alt="mundo-14"></a>
+</li><li>
+<b>15</b> · [EDITOR UNITY] Place it · Match 3 points · 4.º ponto · Stand here · avisos 9.6 · U-WC2-6 25 Dez. <b>O que avaliar:</b> os ≤ 3 cliques e as palavras. <b>Estado:</b> ~ a imagem a 50 % quase não se vê sobre a foto. O verbo vazio diz «Not in the world», mas o código trata-o como «auto».
+<a href="img/mundo-15.jpg" target="_blank"><img loading="lazy" src="img/mundo-15.jpg" alt="mundo-15"></a>
+</li><li>
+<b>16</b> · [DEMO UNITY] Paredes em U e redonda (vista técnica) · U-WORLD-FACES 25 Dez. <b>O que avaliar:</b> cada coisa à frente do seu troço. <b>Estado:</b> ✓ (prova técnica, não é um ecrã da app).
+<a href="img/mundo-16.jpg" target="_blank"><img loading="lazy" src="img/mundo-16.jpg" alt="mundo-16"></a>
+</li><li>
+<b>17</b> · [APP UNITY] Uma só câmara ao vivo e na foto · U-WALL-FLATCAM 26 Dez. <b>O que avaliar:</b> a troca ao vivo ↔ foto. <b>Estado:</b> ✓ a troca está certa. Na foto, a etiqueta «St George's Castle» aparecia <b>espelhada</b>; ficou corrigida na U-CL-WALL (<code>rounds/U-CL-WALL/flat_label.jpg</code>). O Panorama usa uma foto de stock (azulejo padrão).
+<a href="img/mundo-17.jpg" target="_blank"><img loading="lazy" src="img/mundo-17.jpg" alt="mundo-17"></a>
+</li></ul>
+<h3>3. Decisões a confirmar</h3>
+<p><b>🔔 Perguntas abertas, à espera de ti (página de revisão):</b></p>
+<ul><li>
+Folha da pele (<code>domains/rondas/skin_final.html</code>, prints 08/09):
+<ul><li>
+fantasma atrás da parede: <b>0,45</b>;
+</li><li>
+chevron do painel na borda: <b>0,5</b>;
+</li><li>
+quanto encolhe o painel apertado: <b>0,7</b>;
+</li><li>
+transparência inicial do See through: <b>0,5</b>;
+</li><li>
+desfoque do fundo do Full: <b>24</b>;
+</li><li>
+Playful claro: <b>vidro mais tingido</b> (8,5:1).
+</li><li>
+Moldura A: deixar o dourado mais fino e afinar no tablet.
+</li></ul>
+</li><li>
+Faixa dourada do título no Playful (OT-130 vs a maqueta ot5) · rec.: <b>seguir a maqueta, sem faixa</b> · print 03.
+</li><li>
+Balão do Playful mais pequeno do que a ot5 e sem subtítulo · rec.: <b>ronda de aspeto do On tap</b> para o fazer crescer pelos tokens <code>--ts-cmp-place-float-*</code> · prints 01/03.
+</li><li>
+Parede plana: ligar inclinar/profundidade com perspetiva falsa? · rec.: <b>não</b> (§19c Q5).
+</li><li>
+«Um toque na peça fecha a régua» do See through (MD-233): a regra existe, mas ninguém a chama, porque a página fica com os toques · rec.: <b>ronda do kit</b>; até lá fecha com ✓, ‹ ou ao fim de 4 s · print 07.
+</li><li>
+Azu sentado em cima do título no Playful · rec.: <b>o Azu anda à volta do painel</b> e não pousa sobre o título (Guia) · print 04.
+</li></ul>
+<p><b>Decididas pelo Arquiteto pela recomendação, ainda não vistas por ti:</b></p>
+<ul><li>
+§19c, seguidas:
+<ul><li>
+perda a sério = esvai a parede e a página fica;
+</li><li>
+na visita só há Repor + toast «Reset · Undo» de 4 s;
+</li><li>
+rodar só com gestos (sem 4.º botão);
+</li><li>
+pinça do painel 0,6-3× e da peça 0,25-4×;
+</li><li>
+parede plana sem inclinar nem profundidade;
+</li><li>
+<code>CardPreviewStage</code> isento por escrito.
+</li></ul>
+</li><li>
+On tap:
+<ul><li>
+perdido com só o On tap aberto = congela, sem pergunta (Q2);
+</li><li>
+a chave dos chevrons é <code>wall.pointers</code>, não <code>wall.hints</code> (Q3);
+</li><li>
+sem sítio livre na borda → o painel passa à forma pequena;
+</li><li>
+a planta da parede senta-se fora dos painéis abertos (26 Dez) · print 02.
+</li></ul>
+</li><li>
+Cartão na parede: falhas G1-G5 resolvidas primeiro no contentor; o realce do «show» (barra/anel/zoom) passa a ser dos Helpers (opção A) · print 05.
+</li><li>
+U-WC2-6: um só campo <code>match</code> para imagem e 3D; «Place it» também pousa uma peça a flutuar e grava só a largura; um só ▶ · print 15.
+</li><li>
+3D: classe de tamanho 20-60 %; o 3D não leva moldura · print 14.
+</li><li>
+Ficam para o tablet (R12), com o valor da maqueta: sombra, setas de mover, rasto do voo, luz do boneco, luz que corre na moldura.
+</li></ul>
+<h3>4. Estado do domínio</h3>
+<ul><li>
+<b>Contentor no mundo: quase fechado.</b> O motor (§19 R1-R11) e todos os clientes atuais (§19b) estão feitos: On tap, cartão, Azu, Média 2D/3D, galeria. As exceções de dono estão a 0.
+</li><li>
+<b>On tap: quase fechado.</b> Falta a ronda de aspeto do Playful.
+</li></ul>
+<p><b>Falta, por ordem:</b></p>
+<ul><li>
+Aplicar as tuas 6 escolhas da pele e corrigir o contraste do Playful claro (print 09).
+</li><li>
+Ronda de aspeto do On tap Playful: faixa e tamanho do balão. O mini-mapa tapa o painel em Away (<code>WallPlanFlow.Seat</code>).
+</li><li>
+Seguimentos da pele ainda abertos:
+<ul><li>
+aviso do sistema com a largura toda e o OK numa linha própria (print 10);
+</li><li>
+barra da parede contínua na planta;
+</li><li>
+brilho da borda = elipse grande (print 11);
+</li><li>
+boneco meio por baixo da barra no telemóvel deitado;
+</li><li>
+chevron da página por cima do título do cartão na borda.
+</li></ul>
+</li><li>
+<b>R12 sessão no tablet:</b> afinar 1 s/2 s, 15°/cm, ímanes, custo do fantasma e do boneco, falsas perdas, multi-toque real, burst do cartão. Nada disto foi medido num aparelho.
+</li><li>
+<code>domain-review</code> (fecho do domínio): juntar §11-§20i (127 KB, muito histórico) num plano curto e escrever o <code>_todo.md</code> (o atual é de 13 Dez).
+</li><li>
+Pequenos:
+<ul><li>
+ninguém pausa o vídeo ao sair da parede;
+</li><li>
+o painel apertado que vai para a doca não tem teste;
+</li><li>
+o disco do cacho «fixo na parede» ainda roda com a raiz;
+</li><li>
+o Panorama não tem foto própria;
+</li><li>
+<code>WorldPiece.cs</code> tem ~1080 linhas;
+</li><li>
+vermelhos de ordem dos testes → U-HEALTH.
+</li></ul>
+</li></ul>
+<p><b>Para o próximo domínio do mundo (marcadores · regiões · animações na parede), o que já estava planeado e ainda não existe:</b></p>
+<ul><li>
+<b>Marcadores</b> (existem no Unity: <code>MarkerView</code>, LOD, deslocamento, cachos, orientação; o aspeto é anterior ao kit):
+<ul><li>
+<b>U-KIT-WORLD-MARK</b> (M, auditoria do kit, lacunas 3-4) ainda por fazer. Hoje os marcadores têm cores, sprites, pulsos e anéis próprios, sem porta de movimento, e a linha do marcador num <code>LineRenderer</code> próprio (W1-W6).
+</li><li>
+Estilos de ponto da 4.1.8 (Glass chip, Pin dot, Medallion, Tile, Storybook) só no Lab.
+</li><li>
+Etiquetas «The Camera» em Oswald grande nos prints = o aspeto antigo.
+</li><li>
+Tamanho em cm por nível com mínimo de 44 px (WM-03/10) e LOD (WM-06): por afinar no tablet.
+</li><li>
+O resolver e o Tuck mexem os dois na etiqueta.
+</li></ul>
+</li><li>
+<b>Regiões: não são desenhadas no Unity em runtime.</b> Só existem o <code>RegionDrawer</code> do Editor e os realces pelos Helpers.
+<ul><li>
+Os 9 estilos de região da 4.1.8 (Soft glow, Hairline, Focus brackets, Route, Wash, Media window, Quiet, Spotlight, Inner light) só existem no Lab (<code>world.js</code>).
+</li><li>
+A camada «Superfície» está reservada no <code>WorldStackRule</code>.
+</li><li>
+A zona (<code>ZoneWorldGroup</code>) é só dados e endereço <code>w:</code>.
+</li></ul>
+</li><li>
+<b>Vida da parede / animações:</b>
+<ul><li>
+Existem no Unity: <code>EffectDirector</code>, <code>WallLifePlayer</code>, looks, regra de disparos e orçamento.
+</li><li>
+Faltam: os 6/7 tipos como registos e modelos (repintar, animação plana, peça com dobradiça, agente num caminho, partículas, convidado de ecrã: WM-02, 4.1.4), a exportação e importação do «wall canvas», e o orçamento editável (WM-01). (A confirmar no código: até onde os disparos reveal/loop/focus/every estão ligados.)
+</li><li>
+Média bloco D «Animate»: só as regras e o Editor estão feitos. Faltam a página, a parede a animar e os dados (<code>U-MD-D-AUDIT/gaps.md</code> G-D1-D7).
+</li><li>
+O estado «Parede a animar» já existe na tabela de estados do lugar (§12).
+</li></ul>
+</li></ul>
+<h3>5. Próximo sugerido</h3>
+<ul><li>
+Já: as tuas 6 escolhas da pele + a ronda de aspeto do On tap Playful (S/M). Depois o <code>domain-review</code> do contentor, para o fechar.
+</li><li>
+A seguir, o domínio <b>Marcadores + Regiões + Vida da parede</b>, por esta ordem: U-KIT-WORLD-MARK (marcador e linha no kit) → regiões no runtime → tipos da Vida da parede + Animate da Média. É a base que os Percursos, os Jogos e o Guia IA vão chamar, por isso faz sentido vir antes deles.
+</li><li>
+R12 (tablet) quando houver sessão marcada. Pode ir junto com a sessão dos marcadores (tamanho e LOD também precisam do aparelho).
+</li></ul></section><section id="app"><div class="dom">Guia · testes · mapa da app</div>
+<h2>Revisão 29 Dez · chave <code>app</code> — Guia IA (Azu) + ferramentas e testes + mapa da app inteira</h2>
+<p>Fontes: git desde 25 Dez, <code>domains/guide/_guide.md</code>, BOARD, <code>_todo_geral.md</code>, <code>decisions/detail-card.md</code> (DC-333..365 do Guia), <code>_6.0</code> §4.2-4.3, <code>kit_use_audit.md</code>, os lints corridos agora (08:20), o Lab (inventário <code>lab_src/src</code>). Sem Unity.</p>
+<hr>
+<h3>PARTE 1 · Guia IA (Azu)</h3>
+<h4>1. Feito desde 25 Dez</h4>
+<ul><li>
+<b>U-CL-GUIDE-WORLD</b> (26 Dez, edacc2d): o Azu passou a «pertencer» ao lugar: em casa, ao lado do On tap, ao lado da peça pousada, ou a olhar para o sítio onde se pousa. Quando não há espaço, sai em vez de tapar um painel. A moldura dourada do lugar escolhido segue a marca do lugar. O rasto passou a ter um só relógio, e com isso explicou-se a falha intermitente antiga. O volume da voz muda mesmo a meio da fala. Nova demo: App › 1.2.8 «Azu in the world».
+</li><li>
+<b>U-GUIDE-SCREEN-KIT</b> (26 Dez, eecc49b): o salto do Azu entre a parede e o painel passou a usar o kit (rasto pelos Helpers, pó do Playful por tokens). Saíram 3 linhas da baseline do kit.
+</li><li>
+<b>U-ONTAP-SEAT</b> (27 Dez, 962251f): o Azu ao lado do On tap já não persegue o painel a cada fotograma, e o painel não muda de sítio debaixo do dedo. Um toque já não se perde.
+</li><li>
+<b>U-CARD-AUDIO-MINI</b> (29 Dez, 813bc55; ronda do Cartão que toca o Guia): saiu o bloco «Audio guide» do cartão e a família Guides. O áudio do lugar passou a ser a linha de áudio da Média.
+</li><li>
+<b>U-CARD-TESTS-REPOINT</b> (29 Dez, 50e539e): os testes de «o Guia mostra» passaram a apontar para a imagem da história e para a página do item da Média: 19 de 20 ficaram verdes.
+</li><li>
+<b>U-CARD-SHOW-FIX</b> (29 Dez, be9ef6a): uma pista <code>d:</code> com a página do item da Média aberta enquadra logo o pormenor. O Guia já aponta os mosaicos da pré-visualização da Média no cartão.
+</li></ul>
+<h4>2. Prints</h4>
+<ul><li>
+<code>img/app-01.jpg</code> · [MAQUETA] dc-12 / [APP UNITY] U-CL-GUIDE-WORLD, 26 Dez · <b>O que avaliar:</b> o Azu em casa (canto de baixo à esquerda, acima de «Through time»), a moldura dourada à volta do lugar escolhido e o Azu a andar com o rasto (3.ª coluna). · <b>Estado:</b> ~ — casa e moldura como na maqueta. No Playful o Azu vai para junto do lugar (4.ª coluna, por baixo da moldura); na maqueta fica por cima dela. Os marcadores e etiquetas («The Camera» em letra grande) são o aspeto antigo da parede, não do Guia.
+<a href="img/app-01.jpg" target="_blank"><img loading="lazy" src="img/app-01.jpg" alt="app-01"></a>
+</li><li>
+<code>img/app-08.jpg</code> · [APP UNITY] U-CL-GUIDE-WORLD, 26 Dez · <b>O que avaliar:</b> com o controlo do tempo aberto, o Azu desaparece (não tapa o controlo); ao lado do On tap fica à esquerda do painel. · <b>Estado:</b> ✓ igual à regra decidida (não há maqueta).
+<a href="img/app-08.jpg" target="_blank"><img loading="lazy" src="img/app-08.jpg" alt="app-08"></a>
+</li><li>
+<code>img/app-06.jpg</code> · [APP UNITY] U-ONTAP-SEAT, 27 Dez · <b>O que avaliar:</b> onde o Azu pousa junto ao balão do On tap no Playful (3.ª e 4.ª colunas). · <b>Estado:</b> ✗ no Playful <b>pousa em cima da foto e do título do balão</b> (no Playful escuro tapa «LISBON…»). No Premium está bem.
+<a href="img/app-06.jpg" target="_blank"><img loading="lazy" src="img/app-06.jpg" alt="app-06"></a>
+</li><li>
+<code>img/app-07.jpg</code> · [APP UNITY] (cena de teste OneAzu) U-GUIDE-SCREEN-KIT, 26 Dez · <b>O que avaliar:</b> o rasto dourado curto do salto e o pó com 3 linhas só no Playful. · <b>Estado:</b> ~ — o rasto está certo. O print está cortado à direita (só ⅓ do painel se vê), portanto o painel não se avalia aqui.
+<a href="img/app-07.jpg" target="_blank"><img loading="lazy" src="img/app-07.jpg" alt="app-07"></a>
+</li><li>
+<code>img/app-02.jpg</code> · [MAQUETA] dc-03 / [APP UNITY] U-CL-CARD-3-C, 29 Dez · <b>O que avaliar:</b> o painel do Guia depois do herói (cara do Azu com ▶, «TRY ASKING», campo «ask me anything»). · <b>Estado:</b> ~ — estrutura e cores certas. Diferenças: no Playful o contorno é fino, sem o traço à mão grosso da maqueta; falta «See it as» por baixo (é do Cartão, R10); as perguntas sugeridas são outras (dados).
+<a href="img/app-02.jpg" target="_blank"><img loading="lazy" src="img/app-02.jpg" alt="app-02"></a>
+</li><li>
+<code>img/app-03.jpg</code> · [MAQUETA] dc-04 / [APP UNITY] U-CARD-TESTS-REPOINT, 29 Dez (barra do cartão antiga) · <b>O que avaliar:</b> a conversa no painel. · <b>Estado:</b> ✗ três defeitos:
+<a href="img/app-03.jpg" target="_blank"><img loading="lazy" src="img/app-03.jpg" alt="app-03"></a>
+<ul><li>
+(a) o painel deixa ver o texto da história por trás das bolhas nos 4 looks;
+</li><li>
+(b) o painel sobe até ~15 % do topo, quando o teto é 40 % (DC-342/362);
+</li><li>
+(c) a cabeça diz «Tap and I'll show you…» e não «Answering you… / About · Quick facts» (DC-365).
+</li></ul>
+</li><li>
+<code>img/app-04.jpg</code> · [MAQUETA] dc-08 / [APP UNITY] U-CARD-SHOW-FIX, 29 Dez · <b>O que avaliar:</b> o Mini «SHOWING YOU» com a palavra a dourado, os cantos dourados no pormenor e o Azu. · <b>Estado:</b> ~ — Mini e cantos como na maqueta.
+<a href="img/app-04.jpg" target="_blank"><img loading="lazy" src="img/app-04.jpg" alt="app-04"></a>
+<ul><li>
+No Playful escuro o Azu fica colado à borda esquerda e a bolha «Drag me home» fica por cima do texto. Na maqueta está sentado em cima da imagem.
+</li><li>
+Faltam «Watch» e «Tell it on the wall» (dono: Cartão/Guia, R9-R10).
+</li><li>
+Na página do item da Média, a pista <code>d:</code> com moldura e número ✓.
+</li></ul>
+</li><li>
+<code>img/app-05.jpg</code> · [APP UNITY] U-CARD-SHOW-FIX, 29 Dez · <b>O que avaliar:</b> a moldura muda de pormenor a cada pista (palácio, torre, fonte) e marca o 3.º mosaico do «Best of» do cartão. · <b>Estado:</b> ✓. Na 1.ª pista a moldura do palácio fica meio tapada pelo ponto 1.
+<a href="img/app-05.jpg" target="_blank"><img loading="lazy" src="img/app-05.jpg" alt="app-05"></a>
+</li></ul>
+<h4>3. Decisões a confirmar (Guia)</h4>
+<ul><li>
+<b>Azu depois do «show» no cartão: sentado (o cartão deixa espaço) ou de pé.</b> Hoje fica de pé e o teste está vermelho (exceção 4 da U-HEALTH). Rec.: de pé, porque não mexe no cartão. Print: app-04.
+</li><li>
+<b>Azu no balão do On tap no Playful:</b> rec.: contornar o painel e pousar ao lado, nunca sobre a foto ou o título. Print: app-06.
+</li><li>
+<b>Painel do Guia com conversa:</b> rec.: superfície opaca (o dono é o kit, como o vidro do <code>TsPanel</code> no Playful), teto de 40 % com rolagem por baixo da cabeça e cabeça «Answering you…» (DC-342/362/365). Print: app-03.
+</li><li>
+<b>Bolha «Drag me home»:</b> rec.: só aparece fora do conteúdo (nunca sobre o texto ou o crédito). Print: app-04 (Playful escuro).
+</li><li>
+<b>Tomadas pela recomendação na U-CL-GUIDE-WORLD, nunca vistas por ti:</b>
+<ul><li>
+o Azu é sempre UI do ecrã, sem balão no mundo;
+</li><li>
+sem espaço, sai em vez de tapar;
+</li><li>
+o rasto dura 0,25 s;
+</li><li>
+no Premium fica em casa e olha (DC-197).
+</li></ul>
+</li></ul>
+<p>   Print: app-01/08.</p>
+<ul><li>
+<b>Sem bloco «Audio guide» no cartão:</b> o áudio do lugar é a linha de áudio da Média (R3). Rec.: manter.
+</li><li>
+<b>Aviso no Editor quando duas pistas <code>d:</code> ficam a menos de ~4 palavras</b> (a mão não chega a andar). Rec.: sim, na ronda do Guia/Editor.
+</li></ul>
+<h4>4. Estado do domínio Guia — <b>ecrã e mundo: quase · IA: aberto</b></h4>
+<p>Por ordem de importância:</p>
+<ul><li>
+<b>O Ask não responde.</b> <code>GuideThread</code> só guarda a pergunta e não há chamada ao agente. Existem apenas o modelo em <code>guide.json</code> e a chave Anthropic no painel dev. Falta todo o M5c: agente Claude, ferramentas (<code>set_time</code>…), voz a falar a resposta, pergunta por voz, permissão do micro, guidance/ofertas.
+</li><li>
+<b>Painel de contexto GU1 (DC-333..365, aceite a 14 Dez) não existe no Unity:</b>
+<ul><li>
+lista «In view» de lugares e zonas com capa;
+</li><li>
+folha ⚙ «Your guide» (profundidade, interesses, <code>include[]</code>);
+</li><li>
+perguntas aos poucos;
+</li><li>
+histórico do que foi contado;
+</li><li>
+teto de 40 %.
+</li></ul>
+</li><li>
+<b>Visita guiada, 2.º nível (M5b), por fazer:</b> «Tell me more», passos que pedem algo ao visitante, mão demo, gestos, o Azu a espreitar, música. Só existe o <code>TourRunner</code> do M5a.
+</li><li>
+<b>Chegadas marcadas:</b> guião do tour (5 Jan), modelo 3D do Azu (6 Jan: poses <code>sit_on</code>/<code>point</code> em falta), vozes (8-10 Jan).
+</li><li>
+<b>Dívida do kit no Guia:</b> 18 linhas na baseline (G1-G8): cabeça do painel → <code>TsTopBar</code> com avatar, figura do Azu, sombra de carregar, <code>GuideStrip</code>/<code>TourCaption</code> como subclasses.
+</li><li>
+Defeitos 2-4 do §3. Nada provado no aparelho (voz real, micro, frame rate).
+</li></ul>
+<h4>5. Próximo sugerido</h4>
+<p>Ronda U-GUIDE-AI depois de 6 Jan, quando chegam o modelo e o guião. Uma só ronda junta Ask com Claude, o painel GU1 com teto, a conversa opaca e a cabeça da conversa, a limpeza G1-G8 e o Azu sentado. Antes disso, só os defeitos 2-4 de aspeto.</p>
+<hr>
+<h3>PARTE 2 · Ferramentas e testes (sem prints)</h3>
+<p><b>Mudou:</b></p>
+<ul><li>
+<b>U-TOOLS-SPEED</b> (25 Dez, 7a8f218): <code>round_check</code> corre as verificações em paralelo (54 → 24 s) e exige as 6 dimensões.
+</li><li>
+<b>U-HEALTH</b> (27 Dez, 7aa9cba):
+<ul><li>
+FULL corrido: EditMode 5257 testes em 25 min, PlayMode 2203 em 105 min, em 8 partes;
+</li><li>
+134 vermelhos → 6 com dono;
+</li><li>
+5 erros da app corrigidos;
+</li><li>
+guarda de estado que passa de um teste para o seguinte (<code>FixtureLeakGuard</code>);
+</li><li>
+<b>CORE novo</b> = categoria <code>Core</code>, 247 testes, ~5 min.
+</li></ul>
+</li><li>
+<b>U-TOOLS-OWNER</b> (28 Dez, 8b7dd07): <code>owner_lint</code> dá vermelho a qualquer cópia nova de uma função que já tem dono (<code>owners.json</code>, <code>--who</code>), dentro do <code>round_check</code>.
+</li><li>
+<b>Regras do processo:</b> um agente reporta pelo menos a cada 30 min; uma correção confirma-se só com as suas fixtures; o ficheiro da ronda só se apaga depois do relatório.
+</li></ul>
+<p><b>Lints agora (29 Dez, 08:20):</b> kit_lint 0 problemas (249 conhecidos: Cartão 95 · AppShell 51 · Find 40 · Wall 18 · Guia 18 · Tempo 14) · token_lint 0 · owner_lint verde, baseline vazia · settings_lint 0 · test_lint 0.</p>
+<p><b>Ainda vermelho ou instável no Unity:</b></p>
+<ul><li>
+<b>Com dono</b> (<code>U-HEALTH/exceptions.md</code>):
+<ul><li>
+(1) <code>NoProfileLiterals</code> (IconColourDefault);
+</li><li>
+(2) <code>SubRowLooks</code> ×2 — <b>decisão tua:</b> o badge e as escolhas poço/período, tirar ou repor;
+</li><li>
+(3) chip vizinho da história, <code>CardTokens</code> (a R8 deve fechá-lo);
+</li><li>
+(4) <code>AzuOnCard</code> Sit — <b>decisão tua</b>;
+</li><li>
+(5) <code>WorldPlacing</code> haptic ×6, só no 8.º bloco do FULL → U-HEALTH-2.
+</li></ul>
+</li><li>
+<b>Instáveis ou só pela ordem dos testes:</b>
+<ul><li>
+<code>PoiCardPlaceInArSceneTests.TheLamp_ARealTap</code>;
+</li><li>
+<code>PoiCardNavSceneTests.AJumpToABlock…</code>;
+</li><li>
+<code>WorldArrangeSceneTests.TheCardPanel…</code>;
+</li><li>
+<code>HelpersOwnerTests</code> ×2 e <code>ThemeValuesMatch</code> Level2 (antigos);
+</li><li>
+a linha do <code>CueFrame</code> ganhou folga para a mão da 1.ª pista.
+</li></ul>
+</li><li>
+<b>Abertos:</b>
+<ul><li>
+<b>FULL PlayMode a 130 min, acima do teto de 60</b> (U-TEST-SPEED; <code>CardGalleryTests</code> sozinho leva 13,8 min);
+</li><li>
+o hook <code>test_job_guard</code> lê um <code>TestRun</code> antigo no Editor.log (U-HEALTH-2);
+</li><li>
+falta <code>.gitattributes</code> para o CRLF dos JSON;
+</li><li>
+<b>sem FULL desde 27 Dez</b>, com ~25 rondas pelo meio (cadência 12-15): já devia ter corrido;
+</li><li>
+Lab: último CORE a 9 Dez, 12 vermelhos antigos.
+</li></ul>
+</li></ul>
+<hr>
+<h3>PARTE 3 · Mapa da app inteira</h3>
+<p>Estados: <b>fechado</b> · <b>quase</b> (feito, faltam acertos/decisões) · <b>aberto</b> (parte feita, falta muito) · <b>não começado</b> (sem código Unity).</p>
+<table><tr><th>Domínio</th><th>Estado</th><th>O que falta (curto)</th><th>Depende de</th></tr>
+<tr><td>Tab App · kit (Helpers, gestos, ícones, esqueletos)</td><td>quase</td><td>clientes fora do kit (Find, Guia, Tempo, entrada, Parede); U-KIT-WORLD-MARK; U-THEME-RENAME (~900 tokens); folha final dos Helpers por escolher</td><td>escolhas tuas (Helpers, anel, luz de leitura)</td></tr>
+<tr><td>Cartão de detalhe</td><td>quase (~75 %)</td><td>R8/R8b a correr; bloco História dc-14 (Watch / Tell it on the wall); R9 herói até à faixa; R10 «See it as»</td><td>Guia (Watch), Média</td></tr>
+<tr><td>Média</td><td>quase</td><td>bloco B (17 ✗: escolhas, capa, planta 360); D Animate ✗; E entradas ~; título do item = nome do ficheiro; capa do Mini em branco; capítulos md-03</td><td>Definições (escolhas); Vida da parede (Animate)</td></tr>
+<tr><td>Contentor no mundo</td><td>quase</td><td>aplicar as tuas 6 escolhas da pele; sessão no tablet (R12); fecho do domínio (doc de 127 KB)</td><td>aparelho</td></tr>
+<tr><td>On tap</td><td>quase</td><td>ronda de aspeto Playful (faixa 🔔, tamanho do balão); toque real no tablet</td><td>decisão da faixa</td></tr>
+<tr><td>Nav bar + caminho</td><td>quase</td><td>pílula dc-15 (R8); perguntas §1 (lista de secções, contraste 4,5:1) e §2 (altura do ✦)</td><td>decisões tuas</td></tr>
+<tr><td>Formatos (tablet/deitado)</td><td>fechado no cartão</td><td>telemóvel deitado no item da Média; folha lateral em paisagem</td><td>—</td></tr>
+<tr><td>Guia: ecrã + mundo</td><td>quase</td><td>§3 acima</td><td>modelo 3D (6 Jan)</td></tr>
+<tr><td><b>Guia IA</b> (Ask, contexto GU1, M5b/M5c)</td><td><b>aberto</b></td><td>§4 acima: o Ask não responde</td><td>guião (5 Jan), vozes (8-10 Jan), chave no tablet</td></tr>
+<tr><td>Definições</td><td>aberto</td><td>registo ✓ (40 chaves); Editor 1.3.3 (U-SET2) ✗; página + «New visitor» (U-SET3) ✗; ~17 chaves sem leitor</td><td>maqueta <code>st1_settings</code></td></tr>
+<tr><td><b>Marcadores</b> (aspeto, LOD, deslocamento, hierarquia, efeitos)</td><td>aberto</td><td>código antigo funciona mas é anterior ao kit (etiquetas Oswald, cores e anéis próprios); <code>wall-markers.md</code> 2/13 ✅; estilos 4.1.8 só no Lab; cm por nível a afinar</td><td><b>U-KIT-WORLD-MARK</b> primeiro</td></tr>
+<tr><td><b>Regiões / zonas</b></td><td>aberto</td><td>dados e regras (<code>ZoneData</code>, <code>WallZoneRule</code>) sem camada visível nem aspeto; malha da região (4.1.8) por fazer</td><td>U-KIT-WORLD-MARK</td></tr>
+<tr><td><b>Vida da parede / animações</b> (MD-68)</td><td>aberto</td><td><code>WallLifePlayer</code> / <code>EffectDirector</code> antigos; atos, momentos e «wall show» do Lab ✗; Animate da Média</td><td>marcadores + regiões</td></tr>
+<tr><td>Tempo (Through time, eras, 1755)</td><td>aberto</td><td>controlo ✓ (fora do kit, T1-T4); lupa do tempo, dia/noite, cena 1755, jogos do tempo ✗; <code>time.md</code> 0/12 ✅</td><td>kit; Vida da parede (cena 1755)</td></tr>
+<tr><td>Ecrã RA: parede encontrada/perdida, avisos</td><td>quase</td><td>8d ✓; AR-C1/C2 por fazer; afinar no aparelho</td><td>aparelho</td></tr>
+<tr><td>Entrada / onboarding</td><td>quase</td><td>ecrãs ✓ (Start, Hello, consent, privacy, camera, Choose); <code>entry.md</code> quase nada confirmado; .uss fora do kit (A1-A7)</td><td>—</td></tr>
+<tr><td>Pesquisa / Find + Explore</td><td>aberto</td><td>pesquisa, voz, filtros e minimapa ✓ (40 linhas fora do kit); guiar ao marcador (5 estilos em <code>search-games/</code>); 51 linhas SE por confirmar</td><td>U-KIT-WORLD-MARK (seta ao marcador)</td></tr>
+<tr><td>Tu (You) / My list</td><td>não começado</td><td>só existe a palavra no router; o motor do perfil existe</td><td>Percursos (My list)</td></tr>
+<tr><td><b>Percursos / circuitos</b> (M10)</td><td>não começado</td><td>tudo (planeador, executor, linha, My list); o Lab tem ~12 ficheiros</td><td>marcadores + regiões (linha na parede)</td></tr>
+<tr><td><b>Jogos</b> (M7)</td><td>não começado</td><td>tudo (caça, quiz, Guess the year…); sai do cartão (DC-98)</td><td>marcadores, regiões, Guia</td></tr>
+<tr><td>Histórias / momentos (M6)</td><td>não começado</td><td>tudo</td><td>Vida da parede, Tempo</td></tr>
+<tr><td>Inquéritos / estudo (M13)</td><td>aberto</td><td>motor + ficheiro de sessão + consentimento ✓; <b>sem página de inquérito para o visitante</b> (SUS, UEQ-S, saída, conhecimento)</td><td>conteúdo dos inquéritos (semana antes)</td></tr>
+<tr><td>Cidade hoje (M9)</td><td>aberto (mínimo)</td><td>TodayMap no cartão ✓; ecrã da cidade e camadas ✗</td><td>após os testes</td></tr>
+<tr><td>Álbum (M11) · Jogar em grupo (M8) · Partilha (MD-67)</td><td>não começado</td><td>tudo</td><td>após os testes</td></tr>
+<tr><td>Editor (Places, Marker, Publish)</td><td>quase</td><td>aba Experiences ✗ (depende dos Percursos/Jogos); aba Guia sem tab própria; M2c velocidade + New wall (depois dos testes)</td><td>—</td></tr>
+<tr><td>Ferramentas / testes</td><td>quase</td><td>FULL, U-HEALTH-2, U-TEST-SPEED (Parte 2)</td><td>—</td></tr>
+</table>
+<h4>Ordem proposta (com o calendário em cima da mesa)</h4>
+<p>⚠ O plano <code>_6.0</code> §4.3 marca os <b>testes com utilizadores para 25-31 Jan</b>, com a semana de prontidão de 18 a 22 Jan. Faltam ~3 semanas. O estudo mede três coisas: <b>inquéritos na app</b>, <b>conclusão de circuitos</b> (RQ3) e <b>o tour com voz</b>. Nenhuma das três está pronta. O plano «acabar bem a app atual antes de domínios novos» (27 Dez) consumiu os dias desde 25 Dez em kit e cartão.</p>
+<ul><li>
+<b>Já (≤ 1 dia):</b> fechar a R8/R8b do Cartão, correr o FULL + U-HEALTH-2 e decidir as exceções 2 e 4. *Porquê:* chão estável antes de domínios novos; o FULL está atrasado.
+</li><li>
+<b>Marcadores + regiões + vida da parede (~4-5 dias, com limite):</b> U-KIT-WORLD-MARK → marcadores no kit (aspeto 4.1.8, LOD) → regiões visíveis → animações MD-68 só as já decididas. *Porquê:* é a primeira coisa que cada visitante vê, e hoje é o aspeto mais antigo da app (app-01). Circuitos, jogos, «show» do Guia e a seta da Pesquisa apontam todos para marcadores e regiões: feitos primeiro, ninguém refaz depois. <b>Concordo com a tua ideia.</b>
+</li><li>
+<b>Inquéritos na app + modo estudo (M13, 1.ª parte, ~2 dias) + Definições U-SET2/3 (~2 dias):</b> *Porquê:* os instrumentos têm de estar provados até 15 Jan com 2-3 amigos; o motor já existe. As Definições dão «New visitor», língua, texto e som, precisos em cada sessão de teste.
+</li><li>
+<b>Guia IA (depois de 6 Jan, ~4 dias):</b> Ask com Claude + voz ao vivo, painel GU1, visita guiada com o guião final e o modelo 3D. *Porquê:* as entradas (guião, modelo, vozes) só chegam a 5-10 Jan; antes disso seria trabalho refeito.
+</li><li>
+<b>Circuitos, versão mínima (M10, ~3-4 dias):</b> um percurso com paragens na parede, o executor e a linha sobre os marcadores novos. Fica sem planeador completo nem My list. *Porquê:* é o RQ3. Se não couber, <b>decide já</b> que o estudo corre sem circuitos (alavanca 3 do <code>_6.0</code>).
+</li><li>
+<b>18-22 Jan:</b> FULL + DeviceBuild + sessão no tablet (R12 do contentor, toque real, voz real).
+</li><li>
+<b>Depois dos testes:</b> Jogos (M7), Tempo completo (M4: lupa, dia, cena 1755), Histórias (M6), Pesquisa no kit, Tu/My list, Cidade, Álbum, Partilha.
+</li></ul>
+<p><b>Decisão que só tu podes tomar hoje:</b> o que entra no estudo de 25 Jan (circuitos sim/não; Ask com IA sim/não). A ordem acima parte de «sim» aos dois, com circuitos mínimos.</p></section></body></html>
