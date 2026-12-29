@@ -1,5 +1,5 @@
 # Marcadores · plano do domínio (v3, 29 Dez)
-Estado: inventário feito; 9 decisões abertas (§8). Este doc é a casa única do domínio: diz o que é agora e o que falta. Fontes antigas ligadas, nunca copiadas. Página de decisão (prints): `markers_v3/index.html` no scratch desta sessão, a publicar pelo Arquiteto.
+Estado: inventário a fundo feito (v4); decisões abertas em §8 (D1-D3 decididas, §10). Este doc é a casa única do domínio: diz o que é agora e o que falta. Fontes antigas ligadas, nunca copiadas. Página de decisão (prints): `markers_v4/index.html` no scratch desta sessão (v3 substituída), a publicar pelo Arquiteto.
 
 **Limites.** Marcadores = o ponto de cada lugar na parede (disco, símbolo, aro da condição, selo, nome do nível), o seu tamanho, os seus estados, a legenda («Map key») e as regiões no que tocam ao lugar. **Não é deste domínio:** quantos se veem, nomes/etiquetas, clusters, «Places here», linhas guia → **LOD** (`domains/lod/study/`); filtros e pesquisa → `search-games`; o ano do relógio → **Tempo**; o painel aberto → **On tap**; pôr/ordenar no mundo → **World container**.
 
@@ -31,7 +31,7 @@ Estado: inventário feito; 9 decisões abertas (§8). Este doc é a casa única 
 | Marcadores ficam uGUI | DECIDIDO (WC dec. 10); v1 D1 propunha UI Toolkit → §8 D4 | `WC_world_container_plano.md:175` |
 | Toque → On tap; marcador fica visível e «Selected» na cor da categoria; 2.º toque fecha; vazio fecha | CONSTRUÍDO | OT-128, OT-98, WP-54; `MarkerSelectable`, `OnTapHost` |
 | Estados do lugar (repouso, On tap, Dentro, a pousar, a animar, perdido, a mexer) com a região por estado | CONSTRUÍDO (regra) / região sem desenho | `PlaceGroupRule`, `_world-container.md` §12 |
-| Regiões: `POIData.regions` (`WallShape`), toque «ponto mais perto senão região menor» | CONSTRUÍDO (dados + regra); **nada desenha, toque não ligado**; 0/26 lugares com região | `WallShape.cs`, `OnTapRule.cs` (`TapCandidate` só em testes) |
+| Regiões: `POIData.regions` (`WallShape`), toque «ponto mais perto senão região menor» | CONSTRUÍDO (dados + regra); **nada desenha, toque não ligado**; LivingRoom 0/26 com região, Panorama 36/36 | `WallShape.cs`, `OnTapRule.cs` (`TapCandidate` só em testes) |
 | Presença por nível: ponto / região / ambos; receita On tap por nível | CONSTRUÍDO só no Lab | `lab_src/src/world/world.js` `placePresence`, `lv:looks` |
 | Guia: endereço `w:<id>`, moldura Show, fora do ecrã | CONSTRUÍDO | DC-272, DC-275, `WallShowTargets`, `ChosenPlaceGuide` |
 | Guia: endereço de região `w:<id>/d:<região>`; «em destaque» | ABERTO | DC-275 (à espera); v1 §2.6 |
@@ -39,7 +39,21 @@ Estado: inventário feito; 9 decisões abertas (§8). Este doc é a casa única 
 | Legenda | **nada** (4 legendas parciais: `StatusBlockView`, `WallLocatorBlockView`, Lab `csLegend`, `conditionHtml`) → §8 D8 | — |
 | Kit: `TsRingMark` + `RingMarkRule` (5 traços) duplicam `MarkerRingView` + `StatusRamp` | CONFLITO (duplicação) → §7 ronda 2 | `Services/Runtime/Ui/Components/Messages/` |
 | Aspeto por parede em `markers.json` (forma, cor/tam. do ícone, ratio do aro/selo, fonte, efeitos) | DECIDIDO DH-07, **CONFLITO com a regra do aspeto de 29 Dez** (sem linhas de aspeto por parede) → §8 D3 | 2.1 Marker, 2.3, 2.4 |
-| Interesse da visita ×1.3/×0.8 | marcado decidido no índice, não construído; v1 D12 propunha esbater | 2.4 `mk:rank` → fica no domínio Pesquisa |
+| Interesse da visita ×1.3/×0.8 | CONSTRUÍDO só no Lab (`lab_src/src/world/place-numbers.js:8,22`); não no Unity; v1 D12 propunha esbater | 2.4 `mk:rank` → fica no domínio Pesquisa |
+| **Cores das categorias: 3 conjuntos** (dados #FFC786…, sementes do Editor #D97706…, kit `--ts-surf-category-1..8`) + cor por hash se faltar | CONFLITO → §8 D14 | `Apps/LivingRoom/Data/markers.json:73-158`; `PoiEditor/Editor/Kit/DefaultCategoryStyles.cs:33-73`; `app-tab/valores.md` (cores de categoria); `Wall/Runtime/Rules/CategoryPalette.cs:98-101` |
+| Símbolos: **dois conjuntos** — marcador = PNG «fotorrealistas» por `icon_key` (`Markers/World/Icons/`, biblioteca por parede); cartão = vetor por `symbol`. Lab só vetor. Nenhum muda por look | CONFLITO → §8 D13 | `MarkerView.cs:200-275`; `HeroLineRule.cs:36`; `lab_src/src/world/world.js:218` |
+| Chaves `crown/shield/columns/bridge/leaf` das bibliotecas de ícones apontam para PNG inexistentes; o Panorama usa `anchor` em 2 categorias (7.ª `squares_landscape`) | ERRO | `Markers/World/IconLibrary.asset:18-29`; `Apps/LivingRoom/Content/Symbols/living_room_IconLibrary.asset`; `Apps/Panorama/Data/markers.json:173-189` |
+| Duas escalas de condição: Unity intact/partial_damage/destroyed/lost/unknown (selo sem `lost`); Lab intact/altered/damaged/ruin/lost; `unknown` = dano não avaliado (23 lugares LivingRoom) ≠ «sem data» do Tempo, mesmo aro | CONFLITO → P14, §8 D11 | `markers.json:4-69,246-327`; `lab_src/src/world/places.js:48-50`; `domains/time/_time.md:46,62` |
+| Estados do tempo: «em obra», «depois do painel», «planeado», «ainda não existe»; «a construir no futuro» só aqui (§10) + `references/state_future_build_clock.png`, sem campo nem código | ABERTO → §8 D12 | `_time.md:45-54`; `study/v2/_src/mk2.js:264-265` |
+| `_time.md` pede `TsPlaceMark` (7 estados) e tira o Ghost; aqui `TsPlaceMark` sai e o Ghost está construído | CONFLITO entre domínios (resolve-se na U-MARK-STATES) | `_time.md:45,47,53,78`; `TimeMarkersSettings.cs` |
+| `markers.json` é **v4** (não v5); nenhuma parede tem `time_markers` (omissão Hide/Hollow/Short); `default_label_look` do índice 2.4 não existe nos dados | CORRIGIR | `markers.json:3`; `WallDataFileMap.cs:55`; `EDITOR_INDEX.md:1364` |
+| Escolhido com 3 aspetos: Unity face na cor; Lab `--ts-ontap-halo/line`; kit `TsPointMarker` linha azul `--ts-surf-category-chosen` | CONFLITO (kit decide, D3) | `MarkerVisualResolver.cs:117-129`; `world.js:228`; `Ui/Components/Page/TsPointMarker.cs` |
+| `TsPointMarker` (kit: disco numerado na cor de categoria) = 2.ª peça «marcador» no kit | CONSTRUÍDO | `kit.md:91` |
+| Predefinições de ponto do Lab (Glass chip 32, Pin dot 16, Medallion 44, Tile 36, Tile disc 40); Hub = Medallion+halo, Landmark = só região, Detail = Pin dot; `_4.1.8` diz tamanho fixo em pt + toque 48 e «Storybook» | CONSTRUÍDO só no Lab; `_4.1.8` velho (CONFLITO com D1) | `lab_src/src/core/effects.js:198-206`; `places.js:85-87`; `_4.1.8:33-49` |
+| Efeitos: por nível (pulso ligado nos 5 níveis da LivingRoom); nenhum por estado/filtro/CTA; **não leem Reduce Motion/Calm** (o Lab para-os) | CONSTRUÍDO; ERRO (motion) → §8 D6 | `MarkerView.cs:339-381`; `Markers/World/Marker*Effect.cs`; `effects.js:221-224` |
+| Toque: alvo = o símbolo (`SizeCm/100`), sem chão; Min 44 px da classe não lido; **44 vs 48** (`UIAccessibility.MinTapTarget` 44, token `--ts-touch-target` 48; Lab 44 e 48); sem limiar ícone→ponto; sem lupa; cluster Unity 40 px ≥ 5 vizinhos | CONFLITO → §8 D15, D16 | `MarkerView.cs:181`; `WorldRecords.cs:83-84`; `UIAccessibility.cs:59`; `Theme.default.asset:365`; `world.js:403,424,452`; `lod/study/study.md:30-46` |
+| **Valores de aspeto escritos mais de uma vez** (regra «uma vez, no token»): tinta do aro #E3BD72, tinta dos efeitos #F2CA71, rácios 0.36/1.18/0.56, giro 60°/s, cor do ícone #F2ECD3, pulso/ripple/halo, cinza #71717A (4×), alfas do tempo 0.3/0.45, cm de omissão 12 | ERRO (bug) → U-MARK-LOOK | `WallConfigData.cs:27-49`; `MarkerVisualSettings.cs:48-60`; `StatusRamp.cs:32,41`; `MarkerRingView.cs:66`; `MarkerCircleGlyphView.cs:14`; `WallRuntimeSettings.cs:58-108`; `Marker{Pulse,Ripple,Halo}Effect.cs`; `PlacePresenceRule.cs:51-52`; `MarkerHierarchyResolver.cs:56`; Lab `world.js:18-19`, `time-wall.js:28` |
+| `soon: true` em 35/36 lugares do Panorama: só o Editor lê | CONSTRUÍDO (dados), sem leitor | `LiveSyncFieldMatrixTests.cs:351`; `places.js:162` |
 
 ## 3. As 6 dimensões (alvo)
 - **Design/kit:** o aspeto do marcador vive só nos defaults do kit (tokens + página demo «Marcador da parede» na tab App, sem argumentos de aspeto); o domínio dá só significado (categoria, condição, nível). Um só desenho do traço: `RingMarkRule` (o `StatusRamp` passa a usá-lo).
@@ -77,16 +91,22 @@ Estado: inventário feito; 9 decisões abertas (§8). Este doc é a casa única 
 | 8 | U-MARK-CLOSE | S | skill `domain-review` | todas |
 Tamanhos e números finais afinam-se na sessão de tablet (20 Jan); até lá as rondas usam a recomendação.
 
-## 8. Decisões abertas (rec. tomada até ele responder)
-- **D1 Regra do tamanho:** cm por nível (2.2) com chão e teto no ecrã, toque ≥ 44 pt. Opções: hoje (só cm) · decidido em papel (cm + 44 px) · ideia dele C (20/15/10 + teto) · D (C + chão por nível). → **Rec.: D**, com casas que já existem (cm na 2.2; teto/chão nas células da classe Marker; `WorldSizeRule`).
-- **D2 Níveis:** 5 → 3 (Hub/Landmark/Detail) + `importance` do LOD. → **Rec.: 3.**
-- **D3 Aspeto por parede vs regra do aspeto:** → **Rec.: aspeto no kit; a parede guarda só significado.**
-- **D4 Casa do código:** uGUI `MarkerView` (WC dec. 10) vs peça UI Toolkit nova. → **Rec.: fica uGUI até ao tablet.**
-- **D5 Valores da Condição:** «intacto» sem aro; selo desligado (já é a omissão). → **Rec.: sim.**
-- **D6 Efeitos por nível vs por estado:** → **Rec.: por estado; só o destaque do Guia respira.**
+## 8. Decisões abertas (rec. tomada até ele responder; prints em `markers_v4/index.html`)
+- **D1, D2, D3:** decididas (§10).
+- **D4 Casa do código:** uGUI `MarkerView` dentro do `PlaceWorldGroup` (camada pelo `WorldStackRule`; o LOD fala com o grupo, nunca com o Canvas) vs peça UI Toolkit nova. → **Rec.: fica uGUI até ao tablet.**
+- **D5:** substituída pela D10 + D11.
+- **D6 Efeitos:** por estado, não por nível: repouso quieto; escolhido = face cheia + 1 ondulação; destaque do Guia = o único ciclo; resultado/alvo = aro dourado; filtro = esbatido; CTA só nos botões; Reduce Motion/Calm param o ciclo. → **Rec.: sim; colunas de efeito saem da 2.2.**
 - **D7 Regiões:** Quiet em repouso · Soft glow no escolhido · Spotlight no destaque. → **Rec.: sim.**
-- **D8 Legenda:** um painel «Map key». → **Rec.: sim, aberto pelo Tempo e pelos Filtros.**
-- **D9 Pesquisa/período = aro dourado por fora** (Tempo D9 pedia halo). → **Rec.: aro por fora; halo só do Guia.**
+- **D8 Legenda global (Marcadores + Tempo):** um painel «Map key» (tipos · tamanho · no tempo · marcas · fora do ecrã), página do kit, aberto pelo Tempo e pelos Filtros; substitui as 4 parciais. → **Rec.: sim.**
+- **D9 Pesquisa/período = aro dourado por fora.** → **Rec.: aro por fora; halo só do Guia.**
+- **D10 Linha do estado:** contorno cheio = de pé (proposta dele) vs sem aro (v3). Uma linha na cor da categoria; o padrão = quanto está de pé (cheio · longo · médio · curto · nenhum). → **Rec.: contorno cheio.**
+- **D11 «Sem data» + «dano não avaliado»:** um estado «Não se sabe» = linha fina ondulada + «?». → **Rec.: sim.**
+- **D12 Planeado / a construir no futuro / ainda não existe:** planeado = a construir no futuro (sem linha, meio transparente, selo relógio, ano); «ainda não existe» = valor Hide da linha «Before built» (Ghost = desenho do futuro). → **Rec.: juntar; Hide por omissão.**
+- **D13 Símbolos:** PNG (`icon_key`, não muda por look/estado, a âncora some nos looks claros) vs vetor do registo (`TsIcons`; Premium traço, Playful carimbo cheio do kit). → **Rec.: vetor em todos os looks; PNG saem; um só conjunto de símbolos (o `symbol` do cartão).**
+- **D14 Cores das categorias:** dados vs sementes vs kit. → **Rec.: paleta global do kit `--ts-surf-category-1..8`; a categoria guarda só o número da cor.**
+- **D15 Ícone ou ponto:** limiar 24 pt; N1/N2 sempre com ícone (chão 28/24 pt), N3 sempre ponto (teto 20 pt); selo = 0,36 × marca e só com ícone. → **Rec.: sim (valores nas células do Editor da D1).**
+- **D16 Pontos < 44 pt:** A toque largo 44 pt, centro mais perto · B «Places here» quando 2+ no toque · C lupa. Um só número no token `--ts-touch-target` (hoje 44 no código, 48 no token). → **Rec.: A + B; sem lupa; o número é dele (fica o token 48 até decidir).**
+- **D17 Níveis acrescentáveis pelo developer:** → **Rec.: não; 3 fixos e globais (nome, prioridade, cm, teto/chão editáveis).**
 
 ## 9. Do estudo v2 (MK-1..10): o que fica, o que sai
 - Fica (como opção a decidir): MK-1/2 (→ D1), MK-7 (→ D9), MK-8 (fora do ecrã: estende o `EdgeIndicatorView`, não um chip novo), MK-9 (→ D8), MK-10 (→ D7).
