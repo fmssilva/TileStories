@@ -1,8 +1,8 @@
 # U-CARD-AUDIO-MINI · detail-card · the place's audio is Média's; the card's Mini shows Média's sound
 Size: M
-Stage: plan
+Stage: build
 Base: 6456dba0a
-Paths: TileStories/Assets/Framework/Card/*; TileStories/Assets/Framework/Media/*; TileStories/Assets/Framework/PoiEditor/*; TileStories/Assets/Framework/AppShell/*; TileStories/Assets/Apps/*/Data/places/*; TileStories/Assets/Apps/*/Tests/*; TileStories/Assets/Framework/TestKit/EditMode/*; tools/owner_lint.baseline; tools/kit_lint.baseline; tools/token_lint.baseline; proj_guides/domains/app-tab/kit.md
+Paths: TileStories/Assets/Framework/Card/*; TileStories/Assets/Framework/Media/*; TileStories/Assets/Framework/PoiEditor/*; TileStories/Assets/Framework/AppShell/*; TileStories/Assets/Apps/*/Data/places/*; TileStories/Assets/Apps/*/Tests/*; TileStories/Assets/Framework/TestKit/EditMode/*; tools/owner_lint.baseline; tools/kit_lint.baseline; tools/token_lint.baseline; proj_guides/domains/app-tab/kit.md; TileStories/Assets/Framework/Services/Runtime/Words/CardStrings.cs; TileStories/Assets/Framework/Services/Tests/EditMode/Data/card_strings_before.json; TileStories/Assets/Framework/Services/Tests/PlayMode/ThemePixelSetTests.cs; TileStories/Assets/Framework/Services/Tests/PlayMode/TypefaceMeasureTests.cs; TileStories/Assets/Framework/Services/Tests/EditMode/AudioRulesTests.cs; TileStories/Assets/Framework/Services/Runtime/Audio/*; TileStories/Assets/Framework/Services/Runtime/Media/MediaPathRule.cs; TileStories/Assets/Framework/TestKit/PlayMode/*; TileStories/Assets/Framework/DevTools/Device/MediaSpikeSection.cs; TileStories/Assets/Framework/Wall/Tests/EditMode/WorldOwnerGuardTests.cs; tools/kit_lint.py; tools/tests/test_kit_lint.py; tools/owners.json; tools/notes/Card.tsv; tools/notes/Media.tsv; proj_guides/domains/media/_todo.md
 Model: Opus, high
 
 Goal: there is no audio guide block; the place's audio is Média's audio row and its item page (md-04); leaving with sound, the card's Mini shows Média's held sound (md-24) and ⌃/tap returns to the item at the same point; with the card minimised and no sound, the Mini shows the place's face (dc-06); the player types lose «Card» in their names.

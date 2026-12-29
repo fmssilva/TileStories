@@ -24,3 +24,4 @@ Só o que não é dos §1–13 (esses estão em `_media.md`). Cada uma com dono 
 
 ## U-CARD-MEDIA-PREVIEW (28 Dez)
 - lamp has no shippable 3D model (room scan is Editor-only, 15 MB) — the Média 3D round needs a light model under the 8 MB budget before m_lamp_11 returns to media.items.
+- (29 Dez, R3) `card_settings.container.audio_when_another_starts` (Audio Overlap) e `audio_android_output_poll` ainda vivem no cartão mas são lidos pelo áudio da Média → passam para as definições da Média no fecho das Definições.

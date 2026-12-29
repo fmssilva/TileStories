@@ -264,6 +264,8 @@ Estados vazios: secção sem blocos não aparece; a barra só com ≥ 2 secçõe
 **Passos do agente:** §2.3; Editor 4.1/4.3; prints md-24, md-04, dc-06 nos 4 looks.
 - **Prova:** `screens/dc-06-mini.jpg` e `domains/media/screens/md-24-media-mini.jpg` ao lado do Unity, 4 looks; `MiniSceneTests`, `OneAzuSceneTests`.
 
+**Plano aceite (29 Dez):** passos 0–8 do plano do agente. Perguntas pela recomendação: (1) Paths alargados aos ficheiros nomeados; (2) cartão minimizado com som guardado → ganha a cara do som da Média (md-24), ⌃ abre o item e o ‹ do item volta ao cartão; (3) a família Guides fica sem tipos → apaga-se nesta ronda (AT-261). Também: `CardAudioState`/`CardVideoState` → `Media*`; código morto (`ClipLengthField`, `ClipLengthReader`, ramo do clip em `ReadingTimeRule`) sai; 3.3.6 «A media block's media» sai. Ficam para o fecho das Definições da Média: `audio_when_another_starts` e `audio_android_output_poll` (ainda em card_settings).
+
 ### R4 · U-CARD-ELEMENT-TAPS · S
 **Objetivo (estado final):** tocar numa imagem de uma história abre a página do item desse registo (sem registo, nada); o vídeo de uma história é um cartaz em ciclo mudo que abre o item; o visualizador de imagens do cartão já não existe.
 **Decisões tuas:**
