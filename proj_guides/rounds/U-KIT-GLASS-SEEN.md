@@ -1,6 +1,6 @@
 # U-KIT-GLASS-SEEN · app-tab (kit) · glass shows on screen at its token, one print path at 1x
 Size: M
-Stage: plan
+Stage: build
 Base: 3bc8340b3
 Paths: TileStories/Assets/Framework/Services/Runtime/Ui/*; TileStories/Assets/Framework/Services/LookKit/*; TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Themes/Theme.default.asset; TileStories/Assets/Framework/Services/Editor/*; TileStories/Assets/Framework/Services/Dev/ComponentGallery/*; TileStories/Assets/Framework/Services/Tests/*; TileStories/Assets/Framework/TestKit/*; TileStories/Assets/Framework/AppShell/Tests/*; TileStories/Assets/Framework/Card/Tests/*; TileStories/Assets/Framework/Wall/Tests/*; TileStories/Assets/Framework/Media/Tests/*; TileStories/Assets/Apps/LivingRoom/Tests/*; proj_guides/domains/app-tab/kit.md; proj_guides/domains/app-tab/valores.md; tools/kit_lint.py; tools/kit_lint.baseline; tools/tests/test_kit_lint.py; tools/token_lint.baseline
 Model: Opus, high
@@ -22,8 +22,10 @@ Look: `TestEvidence/review_29dez/audit_real_vs_kit.md` §1 and `img/audit-01.jpg
 ## Acceptance
 | # | Dimension | Acceptance | Proof | Expected | State |
 |---|---|---|---|---|---|
-| 1 | design | real-app glass at its token, 4 looks, before/after, beside the demo; sheet of the paper options (opaque vs 0.97 vs dc-13) | img: TestEvidence/rounds/U-KIT-GLASS-SEEN/glass_seen.jpg | glass reads as the token; options side by side | open |
-| 2 | code | glass faces go through `VolumeRule.Seen`; seen opacity within 0.05 of the token on real-app prints | test: VolumeRuleTests | pass | open |
+| 1 | design | real-app glass at its token, 4 looks, before/after, beside the demo; sheet of the paper options (opaque vs 0.97 vs dc-13) | img: TestEvidence/rounds/U-KIT-GLASS-SEEN/glass_seen.jpg; img: TestEvidence/rounds/U-KIT-GLASS-SEEN/paper_options.jpg | glass reads as the token; options side by side | open |
+| 2a | code | blend rule: seen value equals the token, by math | test: VolumeRuleTests | pass | open |
+| 2b | code | real-app seen alpha within 0.05 of the token, 4 looks, 1x = 2x ±3 | test: GlassSeenSceneTests | pass | open |
+| 2c | code | one print path: no `ScreenCapture.` outside `ScreenPrint` beyond the baseline | script: kit_lint | pass | open |
 | 3 | navigation | n/a: no path change | n/a: look round | — | open |
 | 4 | editor | App tab glass rows show the seen value beside the token | test: EditorIndexTests | pass | open |
 | 5 | data | n/a: no data change | n/a: look round | — | open |
