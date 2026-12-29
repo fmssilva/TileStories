@@ -1,0 +1,431 @@
+[
+ {
+  "id": "01_barra_principal",
+  "title": "1 · Barra principal (TsNavBar, casa)",
+  "maq": "proj_guides/domains/app-tab/validation/img/n1_barra_principal.jpg",
+  "maq_text": "navbar §2 barra-principal-looks · casa, nada escolhido",
+  "demo": [
+   {
+    "file": "TestEvidence/rounds/U-KIT-DEMO-SHEET/bars/wall_main_tiles_{look}.png",
+    "box": [
+     0,
+     724,
+     390,
+     844
+    ],
+    "text": "situação «sobre a parede» (azulejos) · U-KIT-DEMO-SHEET"
+   }
+  ],
+  "app": [
+   {
+    "file": "TestEvidence/rounds/U-KIT-GLASS-SEEN/raw/after/home_rest_{look}.png",
+    "box": [
+     0,
+     724,
+     390,
+     844
+    ],
+    "text": "casa real, parede plana"
+   }
+  ],
+  "verdict": "DEMO MELHOR (só no ícone). Forma, vidro e ✦ iguais. O Explore na app é binóculos (TsIcons.Explore, AppShellActions.cs:25, ícone por função); a demo pede o desenho «list» pelo nome (ComponentGalleryPages.cs:399, ComponentGalleryLevel4.cs:39), que é o que a maqueta mostra (≡). Rec.: fica o ícone por função; se quiseres o ≡, muda-se o desenho de TsIcons.Explore no registo (uma linha, vale em todo o lado)."
+ },
+ {
+  "id": "02_pesquisa",
+  "title": "2 · Pesquisa e botões de topo (TsField search, TsIconButton)",
+  "maq": "proj_guides/domains/app-tab/validation/img/s1_vidro_pesquisa.jpg",
+  "maq_text": "s1 · vidro da pesquisa",
+  "demo": [
+   {
+    "file": "TestEvidence/rounds/U-KIT-DEMO-SHEET/bars/wall_main_tiles_{look}.png",
+    "box": [
+     0,
+     0,
+     390,
+     120
+    ],
+    "text": "situação «sobre a parede»: barra de topo + pesquisa"
+   }
+  ],
+  "app": [
+   {
+    "file": "TestEvidence/rounds/U-KIT-GLASS-SEEN/raw/after/home_rest_{look}.png",
+    "box": [
+     0,
+     0,
+     390,
+     120
+    ],
+    "text": "casa real"
+   }
+  ],
+  "verdict": "APP ≠ DEMO, AMBAS PERTO DA MAQUETA. A app põe microfone e filtros como discos dentro do campo e um ponto verde de estado no botão RA; a demo só tem o glifo de filtros. Material e tom iguais. Rec.: fica a app (é a pesquisa real com voz, kit TsField tools); a demo passa a mostrar o mesmo campo."
+ },
+ {
+  "id": "03_resultados",
+  "title": "3 · Resultados da pesquisa (TsSegmented, lista)",
+  "maq": "proj_guides/domains/app-tab/validation/img/f1_segmentado_pesquisa.jpg",
+  "maq_text": "f1 · segmentado e pesquisa",
+  "demo": [
+   {
+    "file": "TestEvidence/rounds/U-KIT-DEMO-SHEET/pages/TplList_{look}_0.png",
+    "box": [
+     0,
+     0,
+     390,
+     420
+    ],
+    "text": "esqueleto Lista (TplList): a lista do kit"
+   }
+  ],
+  "app": [
+   {
+    "file": "TestEvidence/rounds/U-KIT-REAL-VS-DEMO/app/search_results_{look}.png",
+    "box": [
+     0,
+     0,
+     390,
+     420
+    ],
+    "text": "pesquisa «pal» na casa"
+   }
+  ],
+  "verdict": "AMBAS FORA DA MAQUETA. Não há demo do painel de resultados da pesquisa (Find desenha a lista e o painel à mão, kit_use_audit F1-F5). Na app o painel é vidro sobre a parede: no Playful claro e escuro o texto não se lê. O segmentado List/Map/Highlight é igual ao do kit. Rec.: painel e lista passam para o kit (TsList + papel) na U-CL-FIND."
+ },
+ {
+  "id": "04_barra_cartao",
+  "title": "4 · Barra do cartão (TsNavBar, cartão)",
+  "maq": "proj_guides/domains/app-tab/validation/img/n2_barra_cartao.jpg",
+  "maq_text": "navbar §1 (NB-101) + dc-15 pílula (R8, «a confirmar»)",
+  "demo": [
+   {
+    "file": "TestEvidence/rounds/U-KIT-DEMO-SHEET/bars/wall_card_tiles_{look}.png",
+    "box": [
+     0,
+     744,
+     390,
+     844
+    ],
+    "text": "situação «sobre a parede», About escolhida"
+   }
+  ],
+  "app": [
+   {
+    "file": "TestEvidence/rounds/U-KIT-GLASS-SEEN/raw/after/card_full_about_{look}.png",
+    "box": [
+     0,
+     744,
+     390,
+     844
+    ],
+    "text": "cartão Full real, About"
+   }
+  ],
+  "verdict": "APP ≠ DEMO. App: pílula no lugar (indicador «pill»), Guia com ▶, sem afundar a barra = dc-15 (R8, rec. do Arquiteto «a confirmar»). Demo: a escolhida sobe num disco e a barra afunda = NB-101 (decidido). Origem: NavBarRule.cs:176 (indicador por omissão «pill» nos dados do cartão) + NavBarView.cs:127-138 (o cartão monta o TsNavBar.Look a partir dos seus dados). Rec.: fica a DEMO (NB-101 é a decisão; a pílula nunca foi confirmada); no PlL a linha à mão corta o topo da barra na app."
+ },
+ {
+  "id": "05_barra_topo",
+  "title": "5 · Barra de topo (TsTopBar)",
+  "maq": "proj_guides/domains/app-tab/validation/img/tb1_barra_topo.jpg",
+  "maq_text": "TOPBAR-D rec · claro 93 % · escuro 94 % · ponto automático",
+  "demo": [
+   {
+    "file": "TestEvidence/rounds/U-KIT-DEMO-SHEET/pages/DemoTopBarsMore_{look}_0.png",
+    "box": [
+     0,
+     0,
+     390,
+     330
+    ],
+    "text": "DemoTopBarsMore: filtros · cartão sobre a imagem"
+   }
+  ],
+  "app": [
+   {
+    "file": "TestEvidence/rounds/U-KIT-GLASS-SEEN/raw/after/card_full_about_{look}.png",
+    "box": [
+     0,
+     0,
+     390,
+     150
+    ],
+    "text": "cartão Full real, sobre a imagem"
+   },
+   {
+    "file": "TestEvidence/rounds/U-KIT-REAL-VS-DEMO/app/media_item_{look}.png",
+    "box": [
+     0,
+     0,
+     390,
+     150
+    ],
+    "text": "página do item da Média"
+   },
+   {
+    "file": "TestEvidence/rounds/U-KIT-GLASS-SEEN/raw/after/media_gallery_{look}.png",
+    "box": [
+     0,
+     0,
+     390,
+     150
+    ],
+    "text": "galeria da Média"
+   }
+  ],
+  "verdict": "APP MELHOR na página do item: a barra sobre a imagem segue o modo (creme nos claros, escura nos escuros), como a maqueta TOPBAR-D. A demo (DemoTopBarsMore, linha «cartão sobre a imagem») pinta faixa escura nos 4 looks (--ts-topbar-over-media), e o cartão real faz o mesmo quando está sobre a imagem (PoiCardSheetView.cs:315, Flow.Bar.OverMedia = onPicture; ver folha 9, Half). Rec.: o default passa a ser o da página do item (sem faixa escura nos claros); sai o OverMedia escuro. Defeito app: título comprido passa por baixo do ‹ no PD/PlD (item)."
+ },
+ {
+  "id": "06_doca",
+  "title": "6 · Doca / painel do Guia (TsSheet dock)",
+  "maq": "proj_guides/domains/app-tab/validation/img/tb3_doca.jpg",
+  "maq_text": "tb3 · doca (papel quase opaco)",
+  "demo": [
+   {
+    "file": "TestEvidence/rounds/U-KIT-DEMO-SHEET/bars/wall_dock_tiles_{look}.png",
+    "box": [
+     0,
+     380,
+     390,
+     844
+    ],
+    "text": "situação «sobre a parede», doca da Média"
+   }
+  ],
+  "app": [
+   {
+    "file": "TestEvidence/rounds/U-KIT-GLASS-SEEN/raw/after/dock_{look}.png",
+    "box": [
+     0,
+     380,
+     390,
+     844
+    ],
+    "text": "painel do Guia na casa"
+   },
+   {
+    "file": "TestEvidence/rounds/U-KIT-REAL-VS-DEMO/app/guide_over_card_{look}.png",
+    "box": [
+     0,
+     0,
+     390,
+     844
+    ],
+    "text": "painel do Guia sobre o cartão Full"
+   }
+  ],
+  "verdict": "NÃO É A MESMA PEÇA. A «doca» da app na casa é o painel do Guia (domínio Guia, cabeça feita à mão G1-G8), vidro fino: no PL e PlL o título lê-se mal sobre a parede; a maqueta tb3 e a demo são a doca da Média (TsSheet dock), que a app real só mostra no mundo (sem print 1x aqui). Rec.: o painel do Guia usa a doca do kit (papel da tb3); manter a demo como default."
+ },
+ {
+  "id": "07_avisos",
+  "title": "7 · Avisos (TsNotice)",
+  "maq": "proj_guides/domains/app-tab/validation/img/b4_avisos.jpg",
+  "maq_text": "b4 · alertas-looks: escuro nos claros, creme nos escuros",
+  "demo": [
+   {
+    "file": "TestEvidence/rounds/U-KIT-DEMO-SHEET/pages/DemoMessages_{look}_0.png",
+    "box": [
+     0,
+     0,
+     390,
+     200
+    ],
+    "text": "DemoMessages"
+   }
+  ],
+  "app": [
+   {
+    "file": "TestEvidence/rounds/U-KIT-REAL-VS-DEMO/app/notice_offline_{look}.png",
+    "box": [
+     0,
+     0,
+     390,
+     200
+    ],
+    "text": "casa real, sem rede (StandIn Offline)"
+   }
+  ],
+  "verdict": "IGUAIS, AMBAS FORA DA MAQUETA. Demo e app saem no tom do próprio look (claro nos claros); a maqueta b4 é inversa (escuro nos claros, creme nos escuros). Regressão já registada na U-KIT-DEMO-SHEET. Rec.: corrigir no TsNotice/tema (tom inverso), vale para as duas."
+ },
+ {
+  "id": "08_ontap",
+  "title": "8 · On tap (TsPlaceFloat)",
+  "maq": "proj_guides/domains/app-tab/validation/img/b3_ontap_cor_papel.jpg",
+  "maq_text": "b3 · balão do On tap, cor por papel",
+  "demo": [
+   {
+    "file": "TestEvidence/rounds/U-KIT-DEMO-SHEET/pages/DemoV12OnTap_{look}_0.png",
+    "box": [
+     0,
+     60,
+     390,
+     560
+    ],
+    "text": "DemoV12OnTap"
+   }
+  ],
+  "app": [
+   {
+    "file": "TestEvidence/rounds/U-KIT-GLASS-SEEN/raw/after/ontap_{look}.png",
+    "box": [
+     0,
+     60,
+     390,
+     560
+    ],
+    "text": "toque real na pintura"
+   }
+  ],
+  "verdict": "APP ≠ DEMO no Premium. App: Premium = cartão com a fotografia e 4 discos (Guide · About · Media · Save), Playful = balão; vem da receita de estilo do tema (OnTapHost.cs:160-164, OnTapComposeRule.StyleRecipeOf). Demo: balão nos 4 looks. A maqueta b3 só decide o Playful (balão, igual nas duas). Rec.: fica a APP (Premium sóbrio com a imagem; a receita do tema é o default) e a demo passa a ler a mesma receita. A Média voltou à fila do On tap (OT-11 cumprido)."
+ },
+ {
+  "id": "09_papel_cartao",
+  "title": "9 · Papel do cartão (TsSheet stops)",
+  "maq": "proj_guides/domains/app-tab/validation/img/s2_papel_cartao.jpg",
+  "maq_text": "s2 · dc-13/dc-15: papel com vestígio da parede",
+  "demo": [
+   {
+    "file": "TestEvidence/rounds/U-KIT-DEMO-SHEET/pages/Sheet_{look}_0.png",
+    "box": null,
+    "text": "página Sheet"
+   }
+  ],
+  "app": [
+   {
+    "file": "TestEvidence/rounds/U-KIT-GLASS-SEEN/raw/after/card_half_about_{look}.png",
+    "box": null,
+    "text": "cartão Half real"
+   },
+   {
+    "file": "TestEvidence/rounds/U-KIT-REAL-VS-DEMO/app/card_full_scrolled_{look}.png",
+    "box": null,
+    "text": "cartão Full real, About rolado 300"
+   }
+  ],
+  "verdict": "APP ≠ DEMO, AMBAS FORA DA MAQUETA. App: papel do cartão opaco (--ts-glass-sheet do cartão, remendo R8); demo: papel da doca em vidro fino. A maqueta s2 (dc-13/15) é papel quase opaco com vestígio da parede. No Half, a barra sobre a imagem é escura nos 4 looks (ver folha 5). Rec.: esperar a folha de papéis da U-KIT-GLASS-SEEN (Vidro/Véu) e escolher lá; até lá nenhum dos dois vira default."
+ },
+ {
+  "id": "10_item",
+  "title": "10 · Página do item (TsItemPage, TsStage, TsPanel)",
+  "maq": "proj_guides/domains/media/screens/item-aspeto-looks.jpg",
+  "maq_text": "media · item-aspeto-looks",
+  "demo": [
+   {
+    "file": "TestEvidence/rounds/U-KIT-DEMO-SHEET/pages/DemoItem_{look}_0.png",
+    "box": null,
+    "text": "DemoItem"
+   }
+  ],
+  "app": [
+   {
+    "file": "TestEvidence/rounds/U-KIT-REAL-VS-DEMO/app/media_item_{look}.png",
+    "box": null,
+    "text": "item real (1.º da pintura), aberto do cartão"
+   }
+  ],
+  "verdict": "MISTO. App melhor: barra do item com miniaturas e «1 of 10», como a maqueta (a demo mostra a barra vazia). Demo melhor: painel do texto mais opaco e legível; a app tem painel de vidro fino (no PL o texto fica sobre a parede) e o título passa por baixo do ‹ no PD/PlD. Rec.: default = barra do item da app + papel do painel da demo."
+ },
+ {
+  "id": "11_galeria",
+  "title": "11 · Galeria da Média (TsMediaTile, TsSegmented, filtros)",
+  "maq": "proj_guides/domains/media/screens/filtros-looks.jpg",
+  "maq_text": "media · filtros-looks",
+  "demo": [
+   {
+    "file": "TestEvidence/rounds/U-KIT-DEMO-SHEET/pages/DemoLevel4_{look}_0.png",
+    "box": [
+     0,
+     130,
+     390,
+     590
+    ],
+    "text": "DemoLevel4: painel de filtros aberto"
+   }
+  ],
+  "app": [
+   {
+    "file": "TestEvidence/rounds/U-KIT-GLASS-SEEN/raw/after/media_gallery_{look}.png",
+    "box": [
+     0,
+     90,
+     390,
+     560
+    ],
+    "text": "Média do cartão (barra)"
+   }
+  ],
+  "verdict": "IGUAIS no que ambas mostram: segmentado Grid/Timeline e «All · N» com o mesmo material. A app junta a linha de azulejos do cartão e a etiqueta «MEDIA». O painel de filtros aberto (maqueta filtros-looks) só existe na demo (DemoLevel4); a app real não foi aberta nesse estado. Rec.: mantém-se o default da demo."
+ },
+ {
+  "id": "12_mini",
+  "title": "12 · Mini do cartão (TsMini)",
+  "maq": "proj_guides/domains/app-tab/screens/mini-looks.jpg",
+  "maq_text": "app-tab · mini-looks",
+  "demo": [
+   {
+    "file": "TestEvidence/rounds/U-KIT-DEMO-SHEET/pages/DemoLevel4_{look}_0.png",
+    "box": [
+     0,
+     640,
+     390,
+     740
+    ],
+    "text": "DemoLevel4: o Mini do Guia («Showing you»)"
+   }
+  ],
+  "app": [
+   {
+    "file": "TestEvidence/rounds/U-KIT-REAL-VS-DEMO/app/card_peek_{look}.png",
+    "box": [
+     0,
+     744,
+     390,
+     844
+    ],
+    "text": "cartão em Peek = o Mini"
+   }
+  ],
+  "verdict": "MESMO MATERIAL, CONTEÚDO DIFERENTE. App: o Mini do lugar (cartão em Peek: ✕, miniatura, título, Azu, ^); demo e maqueta: o Mini do Guia («Showing you»). Pílula de vidro com aro dourado igual nas duas. Rec.: sem escolha a fazer; a demo podia mostrar também o Mini do lugar."
+ },
+ {
+  "id": "13_explore",
+  "title": "13 · Explore (página)",
+  "maq": null,
+  "maq_text": "sem maqueta decidida da página",
+  "demo": [
+   {
+    "file": "TestEvidence/rounds/U-KIT-DEMO-SHEET/pages/TplList_{look}_0.png",
+    "box": null,
+    "text": "TplList: «Explore» como lista do kit"
+   }
+  ],
+  "app": [
+   {
+    "file": "TestEvidence/rounds/U-KIT-REAL-VS-DEMO/app/explore_{look}.png",
+    "box": null,
+    "text": "Explore real (RouterRule.Explore)"
+   }
+  ],
+  "verdict": "DEMO MELHOR. A página Explore real é só título e fundo liso (ExploreView.cs, classe UI do domínio, kit_lint §9); a demo TplList mostra a lista do kit com miniaturas e ›. Rec.: a Explore real passa a ser o esqueleto Lista do kit (U-CL-SHELL)."
+ },
+ {
+  "id": "14_painel_ra",
+  "title": "14 · Painel do estado da RA (local, AppShell)",
+  "maq": null,
+  "maq_text": "sem maqueta decidida",
+  "demo": [],
+  "demo_none": "não é peça do kit (painel feito à mão no AppShell)",
+  "app": [
+   {
+    "file": "TestEvidence/rounds/U-KIT-REAL-VS-DEMO/app/arpanel_{look}.png",
+    "box": [
+     0,
+     0,
+     390,
+     560
+    ],
+    "text": "botão RA da casa"
+   }
+  ],
+  "verdict": "SÓ APP (local). Painel do estado da RA feito à mão no AppShell, vidro fino: os marcadores da parede veem-se através das linhas; no PD/PlD um «Back online» antigo aparece por trás do título. Sem demo nem maqueta. Rec.: passa para TsPanel + TsListRow do kit (U-CL-WALL/U-CL-SHELL)."
+ }
+]

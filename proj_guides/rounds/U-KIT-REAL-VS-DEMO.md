@@ -32,9 +32,9 @@ Goal: U-KIT-DEMO-SHEET printed every App tab demo page (`TestEvidence/rounds/U-K
 ## Acceptance
 | # | Dimension | Acceptance | Proof | Expected | State |
 |---|---|---|---|---|---|
-| 1 | design | per part: mockup / demo / app, 4 looks, labelled, one verdict line | img: TestEvidence/rounds/U-KIT-REAL-VS-DEMO/index.jpg | every part the app shows | open |
-| 2 | code | list of local looks in clients (file:line) | TestEvidence/rounds/U-KIT-REAL-VS-DEMO/local_looks.md | listed | open |
-| 3 | navigation | n/a: prints only | n/a | — | open |
-| 4 | editor | n/a | n/a | — | open |
-| 5 | data | n/a | n/a | — | open |
-| 6 | settings | n/a | n/a | — | open |
+| 1 | design | per part: mockup / demo / app, 4 looks, labelled, one verdict line | img: TestEvidence/rounds/U-KIT-REAL-VS-DEMO/index.jpg | every part the app shows | done |
+| 2 | code | list of local looks in clients (file:line) | file: TestEvidence/rounds/U-KIT-REAL-VS-DEMO/local_looks.md | listed | done |
+| 3 | navigation | n/a: prints only | n/a: prints only, no navigation changed | — | done |
+| 4 | editor | n/a | n/a: prints only, no Editor row | — | done |
+| 5 | data | n/a | n/a: prints only, no data key | — | done |
+| 6 | settings | n/a | n/a: prints only, no visitor choice | — | done |
