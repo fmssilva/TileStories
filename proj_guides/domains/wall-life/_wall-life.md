@@ -168,3 +168,10 @@ Ordem do BOARD (tu, 29 Dez): marcadores + regiões → **vida da parede + Animat
 - **D7 · Clips de IA como «foto viva».** Rec.: **permitidos como média offline, com o rótulo «Reconstrução · IA» e revisão histórica item a item.**
 
 ### Notas
+
+## Pedido dele, 29 Dez 15:10 (comentários na página v3)
+- Quer um pacote «wow» a sério já antes de 20 Jan: alguns lugares e itens em destaque, um Compose fixe, uma simulação sobre um lugar, zona ou parede. Nada de regiões transparentes e linhas («paint dos anos 2000»); a fasquia são jogos de topo e cinema (Pixar, Disney, Avatar).
+- Exemplos dele: vento, árvores, cortinas nas janelas, candeeiros a acender, o sismo, pintar o edifício (cor viva, imagem real, estilo artístico), a construção do prédio.
+- Um KIT de efeitos (tokens, materiais, superfícies, componentes) com maquetas, igual para parede, lugar, item e Compose; onde vive no Editor e como se aplica.
+- Referências visuais: `references/` (20 imagens). Pesquisa online (lista de sites dele) em `research/`.
+- A correr: plano profundo, que atualiza este doc (não abre doc novo).
