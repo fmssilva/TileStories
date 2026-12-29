@@ -74,6 +74,7 @@ Ler depois de cada compactação e sempre que o developer pedir. §0-§7 = resum
 - Unity aberto há mais de 12 h → o dono do Unity reinicia-o antes de uma ronda ou de testes pesados (receita: skill `unity-test-run` §7); nunca pedir ao developer.
 
 ## 4. Git e segurança
+- Lista do commit = `git status --porcelain` com **D e R** incluídos (as duas pontas de cada R), não só a lista do agente; depois do commit `git diff --cached` e `git status` sem nada da ronda (29 Dez: 813bc55 deixou 63 apagamentos de fora).
 - `git add -- <caminhos>` + `git commit -m "…" -- <caminhos>`, nunca `add -A`; nunca push; com o Unity aberto nunca mudar de branch: `git update-ref refs/heads/master HEAD`, nunca `git push .`.
 - Chaves: nunca imprimir, commitar ou publicar; procurar chaves antes de cada commit e publicação. Nunca publicar ficheiros que não li.
 - Nunca stage/commit os ficheiros dele (lista: `__AI_Architect.md` §3); `___todo.md`: só os [DONE] que o brief nomeia.
