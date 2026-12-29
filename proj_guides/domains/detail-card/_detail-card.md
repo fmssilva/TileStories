@@ -310,6 +310,8 @@ Estados vazios: secção sem blocos não aparece; a barra só com ≥ 2 secçõe
 
 **Acrescento (29 Dez, da R3):** cartão quase vazio (lamp_economic: só cabeça + Média · 1) — a Half, o painel Ask Azu tapa o herói e o nome «Feira da Ladra» fica fantasma e cortado sob os botões; o abridor «About» aparece sem conteúdo. Corrigir no dono (folha/herói/abridor), com print a Half e Full nos 4 looks.
 
+**Pergunta ao developer (29 Dez, da R7):** secção escolhida na barra do cartão — hoje disco saliente («raised»); a opção «pill» do Unity é uma cápsula escura cortada que não bate com a maqueta; o dc-15 mostra uma pílula clara (tom da secção) com o disco e a palavra dentro. Rec.: seguir o dc-15 — corrigir a opção «pill» no dono (`TsNavBar`, kit) e fazê-la a escolhida do cartão, nesta R8. Print: `scratchpad/barra_escolhida.jpg` (raw em `TileStories/TestEvidence/rounds/U-CL-CARD-3-C/raw/after_2_about_*` e `pill_2_about_*`).
+
 ### R9 · U-DC29 parte 1 · M
 **Objetivo (estado final):** em repouso a imagem do herói continua por trás do painel do Guia até ao topo da faixa de azulejos e esvai-se no papel; palavras e painel no sítio (cabeça a ~387 pt).
 **Decisões tuas:** já tomadas: DC-324/325, DC-329, DC-330. Por tomar: nenhuma.
