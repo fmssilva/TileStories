@@ -66,3 +66,10 @@ The kit default per part; demo AND app use it with no look arguments:
 | 7 | settings | n/a: no visitor choice changes | n/a | — | open |
 
 - **Defaults page (29 Dez):** https://claude.ai/artifact/BwtcqRDwPs7iCQ6LDJM7ks — proposed default per component; build list in `U-KIT-ONE-LOOK.kit_changes.md`. Waits for his OK on the red list.
+
+## Developer decisions 29 Dec, afternoon (override the proposals on the defaults page)
+- **ONE surface, no overrides (his comments on every strip):** every bar, panel, dock, card paper, item text panel, notice, search and AR panel uses THE one glass (`--ts-surf-glass-tint` / `--ts-surf-glass-a` per look, ONE GLASS 21 Dec, the value fixed by U-KIT-GLASS-SEEN). No part, look or page sets its own opacity, tint or «solid»: the Premium-dark main bar without transparency is a defect. Drop my proposals «card paper near-opaque», «bar paper», «dark looks charcoal/indigo», «dock near-opaque paper». `--ts-surf-glass-solid` stays only in the uses `_app-tab.md` already lists (photo plates).
+- **Top bar = one surface:** the bar is the one glass as a gradient across the WHOLE bar (full width of its parent, up to its top edge, fading at the bottom as TOPBAR-D); buttons, path and filters sit ON it. The buttons get no surface of their own different from the bar's (today the discs over an image show another surface: defect).
+- **The other proposals on the red list are OK** (top bar over image follows the look; On tap recipe; item page = demo text panel + app item bar; Explore list; AR panel kit parts; notices inverse TONE within the one glass; celebration; the 3 defects; gallery and the rest stay).
+- **The paused U-KIT-GLASS-SEEN working-tree changes** (TsVolume, TsGlassSource, VolumeRule.Seen, ScreenPrint, the glass Editor row) are taken into this round and committed with it; its open item (search light looks 0.76 vs 0.70) is fixed here.
+- **Proof the developer wants:** prints of the App tab demo pages with every part created WITH NO LOOK ARGUMENTS, 4 looks, one strip per part, plus the demo = app test.
