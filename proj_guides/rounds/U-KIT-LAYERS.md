@@ -81,3 +81,4 @@ Rule: `__AI_worker.md` §3 THE look rule. Kit map: `proj_guides/domains/app-tab/
 - **Duplicated tokens with the same value** (e.g. `--ts-demo-ring` / `--ts-demo-hand-ring-opacity`): K1 keeps one, the other points at it.
 - **Weight/size by argument** → type roles own them (K1).
 - **For the developer, with prints, only:** a solid face drawn on the one glass where a decision once asked for it (surface plan row 11), and per-look exceptions (Playful notice system button face). Everything else is fixed in W3.
+- **W4 (from K1):** take `ts-veil` and `ts-illustration` off the exempt list in `GlassSeenSceneTests.cs:288`; `python tools/token_lint.py --baseline` for the removed `--ts-chiprow-fade`; Playful bubble tail face (TsVolume hand-frame tail); TsHalo `if (Dark)` rim → per-look token; GlassGround / `--hand-face-alpha` Linear correction (item 21).
