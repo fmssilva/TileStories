@@ -135,7 +135,7 @@ Estados vazios: secção sem blocos não aparece; a barra só com ≥ 2 secçõe
 
 ### 2.6 Barra e navegação
 - **Design/kit:** `TsNavBar` (já em `NavBarView`); `screens/dc-15-card-navbar.jpg` (**ver aqui:** Guia 1.º com o Azu, secção escolhida em disco cheio, palavras na cor da secção) e `domains/navbar/screens/barra-cartao.jpg`.
-- **Código:** ficam `NavBarView`, `NavController`, `CardLayoutView`, `CardNavModel`, `NavBarRule`, `NavContentsBlockView`. **Mudar:** `NavBarRule.Entries` dá o botão Média quando o conjunto do lugar tem ≥ 1 registo, mesmo sem blocos da família (hoje só há botão para famílias com blocos: sem isto a R2 apagava o botão Média). **Apagar (pergunta 2):** `BarSheetNavView`, `DrawerTreeNavView`, `NextUpNavView`, `ProgressMapNavView`, `FamilyPagerNavView`, `IconTabsChipsNavView`, `KindChipsNavView`, `BuiltInNavElements`, e as suas bases `BottomBarNavView`, `TabsNavView`, `IconTabsNavView` (só servem estes); o `CardMenuOverlay` só se o glossário e a folha de conteúdos não o usarem (o plano verifica; se usarem, passam a `TsSheet` + `TsVeil`).
+- **Código:** ficam `NavBarView`, `NavController`, `CardLayoutView`, `CardNavModel`, `NavBarRule`, `NavContentsBlockView`. **Mudar:** `NavBarRule.Entries` dá o botão Média quando o conjunto do lugar tem ≥ 1 registo, mesmo sem blocos da família (hoje só há botão para famílias com blocos: sem isto a R2 apagava o botão Média). **Apagar (pergunta 2):** BarSheetNavView, DrawerTreeNavView, NextUpNavView, ProgressMapNavView, FamilyPagerNavView, IconTabsChipsNavView, KindChipsNavView, BuiltInNavElements, e as suas bases BottomBarNavView, TabsNavView, IconTabsNavView (só servem estes); o `CardMenuOverlay` só se o glossário e a folha de conteúdos não o usarem (o plano verifica; se usarem, passam a `TsSheet` + `TsVeil`).
 - **Editor:** 4.2 Sections e 4.6 «Navigation bar · Section pager · Open Row · Expand Row» ficam; 4.2 «Next Up» = DC-06 (pergunta 2).
 - **Dados:** `card.json › card_settings.navigation` (uma chave de elemento apagado cai na barra).
 - **Settings:** nenhuma.
@@ -172,7 +172,7 @@ Estados vazios: secção sem blocos não aparece; a barra só com ≥ 2 secçõe
 - **R3:** AudioGuideBlockView, BuiltInBlocks.Guides.cs, CardAudioCoordinator, ramo de áudio do `CardMiniFace`; CardAudioGalleryTests e PoiCardAudioSceneTests passam ao Mini da Média.
 - **R4:** `PictureViewer`, o leitor no sítio do `VideoElement`, `CardPath.ViewerKind/ViewerAddress`.
 - **R6:** `OpenTakeover` (interface e 4 anfitriões); `PageView`/`TsScroll`/`SwipeGrab` próprios do `TakeoverView`; `Mark.Picture` do `CardShowMark`.
-- **R7:** os 7 elementos de navegação, as 3 bases, `BuiltInNavElements`, talvez `CardMenuOverlay`.
+- **R7:** os 7 elementos de navegação, as 3 bases, BuiltInNavElements, talvez `CardMenuOverlay`.
 - **R8:** `CardTokens.uss` (+ o campo serializado do `PoiCardHost` e a linha de `LivingRoomBlocksTests`), restos de px.
 
 ### 3.2 U-CL-CARD-3: o que fica e o que se deita fora
@@ -295,10 +295,10 @@ Estados vazios: secção sem blocos não aparece; a barra só com ≥ 2 secçõe
 **Decisões tuas:**
 - Já tomadas: DC-59/97/118, DC-318/319, DC-06.
 - Por tomar: pergunta 2 (rec. apagar), pergunta 5 (lista da barra, da Nav bar).
-**Passos do agente:** plano U-CL-CARD-3 §2 C menos os elementos apagados e menos os chips do Takeover (R6); `CardTimeChip` → `TsChip`; follow-up 1 (`FloatingSlot` lê o topo visto).
-- **Prova:** `screens/dc-15-card-navbar.jpg`, `dc-02-full-card-top.jpg` ao lado do Unity, 4 looks; `PoiCardNavBarSceneTests`, `NavFacetRuleTests`.
+**Passos do agente:** plano U-CL-CARD-3 §2 C menos os elementos apagados e menos os chips do Takeover (R6); CardTimeChip → `TsChip`; follow-up 1 (`FloatingSlot` lê o topo visto).
+- **Prova:** `screens/dc-15-card-navbar.jpg`, `dc-02-full-card-top.jpg` ao lado do Unity, 4 looks; `PoiCardNavBarSceneTests`, NavFacetRuleTests.
 
-**Plano aceite (29 Dez):** plano do agente (`TestEvidence/rounds/U-CL-CARD-3-C/plan.md`); o botão Média já existia desde a R2, passa só para `NavBarRule.Entries` (contagem dos registos do lugar). Apaga também o que só servia os 7 elementos (`NavChipRow`, `NavFacetBar`, `NavElementRegistry`, `NavSlotRule`, `NextUpRule`, `ProgressMapRule`, `BarSheetRule`, `NavFacetRule`, `NavLabelRule`, botão de menu da cabeça). Perguntas pela recomendação: (A) Tabs/Pages com a barra desligada leem como Scroll; (B) só se tiram os campos (ficheiro antigo com elemento apagado → barra; barra desligada de propósito fica desligada); (C) e (F) Paths alargados (TimeControlSceneTests, `Services/Runtime/Words` para as palavras mortas `nav_next_up*`); (E) a linha PointerUp crua do `CardChromeView` vai para a R8/kit (forma nova de `Gesture`). Corrige também os testes já partidos que procuram `Nav_text_tabs_big` e o `CardNavGalleryDefinitions` com tipos apagados na R2. Prova `NavFacetRuleTests` sai (a regra apaga-se).
+**Plano aceite (29 Dez):** plano do agente (`TestEvidence/rounds/U-CL-CARD-3-C/plan.md`); o botão Média já existia desde a R2, passa só para `NavBarRule.Entries` (contagem dos registos do lugar). Apaga também o que só servia os 7 elementos (NavChipRow, NavFacetBar, NavElementRegistry, NavSlotRule, NextUpRule, ProgressMapRule, BarSheetRule, NavFacetRule, NavLabelRule, botão de menu da cabeça). Perguntas pela recomendação: (A) Tabs/Pages com a barra desligada leem como Scroll; (B) só se tiram os campos (ficheiro antigo com elemento apagado → barra; barra desligada de propósito fica desligada); (C) e (F) Paths alargados (TimeControlSceneTests, `Services/Runtime/Words` para as palavras mortas `nav_next_up*`); (E) a linha PointerUp crua do `CardChromeView` vai para a R8/kit (forma nova de `Gesture`). Corrige também os testes já partidos que procuram `Nav_text_tabs_big` e o `CardNavGalleryDefinitions` com tipos apagados na R2. Prova NavFacetRuleTests sai (a regra apaga-se).
 
 ### R8 · U-CL-CARD-3 D′ (folha e fecho) · M
 **Objetivo (estado final):** o papel do cartão é a superfície `sheet` do kit, a luz do aro é a `TsReadingLight`, os estilos de secção vêm das cores de família do kit, e não há `CardTokens.uss`; o que fica no cartão está fora das baselines do kit_lint, dos tokens e do owner_lint.
