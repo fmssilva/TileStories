@@ -1,13 +1,15 @@
 # U-CL-CARD-3-D2 · detail-card · section wash in the kit, card files out of the baselines, R8 follow-ups
 Size: M
-Stage: plan
+Stage: build
 Base: ac5c0bf73
-Paths: TileStories/Assets/Framework/Card/*; TileStories/Assets/Framework/Services/Runtime/Ui/*; TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Themes/Theme.default.asset; TileStories/Assets/Framework/Services/Dev/ComponentGallery/*; TileStories/Assets/Framework/Services/Tests/*; TileStories/Assets/Framework/Services/Editor/*; TileStories/Assets/Framework/TestKit/*; TileStories/Assets/Framework/AppShell/Tests/*; TileStories/Assets/Framework/Wall/Tests/*; TileStories/Assets/Apps/LivingRoom/*; TileStories/Assets/Framework/PoiEditor/Editor/EditorIndex.json; TileStories/Assets/Scenes/*; proj_guides/domains/app-tab/kit.md; proj_guides/domains/app-tab/valores.md; tools/kit_lint.baseline; tools/token_lint.baseline; tools/kit_catalog.py
+Paths: TileStories/Assets/Framework/Card/*; TileStories/Assets/Framework/Services/Runtime/Ui/*; TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Themes/Theme.default.asset; TileStories/Assets/Framework/Services/Dev/ComponentGallery/*; TileStories/Assets/Framework/Services/Tests/*; TileStories/Assets/Framework/Services/Editor/*; TileStories/Assets/Framework/TestKit/*; TileStories/Assets/Framework/AppShell/Tests/*; TileStories/Assets/Framework/Wall/Tests/*; TileStories/Assets/Apps/LivingRoom/*; TileStories/Assets/Framework/PoiEditor/Editor/EditorIndex.json; TileStories/Assets/Scenes/*; proj_guides/domains/app-tab/kit.md; proj_guides/domains/app-tab/valores.md; tools/kit_lint.baseline; tools/token_lint.baseline; tools/kit_catalog.py; TileStories/Assets/Framework/Media/*; TileStories/Assets/Framework/Services/LookKit/*; tools/kit_lint.py; tools/tests/test_kit_lint.py
 Model: Opus, high
 
 Goal: the section styles of the card are a kit part (`TsWash`, with the wave as one of its starts) and the card only passes a family and an amount; the card's style files (`CardParts`, `PoiCard`, `Media`, `Visit`, `Components`, `Navigation.uss`) and `SectionStyleRule`/`OpenSectionView` are out of the kit_lint and token baselines; the R8 follow-ups are closed: the 4 reds, test prints no longer rewrite closed rounds' evidence, no `CardTokens.uss` reference left, «today» not clipped in «Its life», «Media» always in the card bar when the place has media.
 Out: «See it as», «Watch», «Tell it on the wall» (R9/R10); the theme family colour of About (asked to the developer: keep today's unless he answers).
 Look: `proj_guides/domains/detail-card/_detail-card.md` §4: the R8 section («### R8» to «### R9») including «Plano aceite» S3/S5 and «R8 fechada (29 Dez…)» with its list for the R8b; plan `TestEvidence/rounds/U-CL-CARD-3-D/plan.md` steps S3 and S5 if present, else the R8 plan message lines S3/S5 copied in the doc.
+
+Plan go (29 Dez): option B. Q2 Paths added (Media incl. MediaService and its tests, LookKit, kit_lint.py; Card/Tests and the scenes were already in). Q3 yes: the full view stays on paper, fix the test. Q4 yes: diagnose ThemeParity, GlassRoleGuard, OneGlassCensus, PoiCardLiveUpdate; fix at the kit owner if R8 caused them, else one report line each. Q5 yes: TsWash level 1, Editor 1.2.2. PoiCard.uss and Media.uss: Baseline: kept — U-CL-CARD-3-D3.
 
 ## Pack
 - Decisions in force: DC-10; R8 «Plano aceite» (Q3: the wave is a TsWash start); kit_lint §7 two glass levels (one glass for floating parts, Sheet glass for paper; Premium Sheet glass opaque); wash alpha 0.22/0.26 until the App tab row picks one.
