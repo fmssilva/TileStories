@@ -16,7 +16,7 @@ namespace TileStories.Editor.Tests
         {
             ["Assets/Framework/Card/Runtime/Navigation/Screen/CardPagerView.cs"] = 1,
             ["Assets/Framework/Card/Runtime/Navigation/Screen/NavStrip.cs"] = 1,
-            ["Assets/Framework/Card/Runtime/Sheet/Screen/BlockFullView.cs"] = 1,
+            ["Assets/Framework/Services/Runtime/Ui/Components/Page/TsScrollPage.cs"] = 1,
             ["Assets/Framework/Card/Runtime/Sheet/Screen/CardTokens.uss"] = 52,
             ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss"] = 1,
             ["Assets/Framework/Card/Runtime/Sheet/Screen/Light/RimLightView.cs"] = 3,
@@ -30,7 +30,6 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Services/Runtime/Ui/Effects/UiEffects.cs"] = 1,
             ["Assets/Framework/Services/Runtime/Ui/Components/Buttons/TsAvatarButton.cs"] = 1,
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/Light/TsLiveGround.cs"] = 1,
-            ["Assets/Framework/Card/Runtime/Sheet/Screen/CardShowMark.cs"] = 2,
             ["Assets/Framework/Guide/Runtime/Mascot/Screen/AzuOnCardView.cs"] = 2,
             ["Assets/Framework/Services/Runtime/Ui/Theme/ThemeAsset.cs"] = 1,
             ["Assets/Framework/Services/Runtime/Ui/Theme/ThemeColour.cs"] = 5,

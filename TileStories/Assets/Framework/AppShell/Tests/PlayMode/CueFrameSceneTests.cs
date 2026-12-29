@@ -1,4 +1,4 @@
-// A tour step's cues on the real LivingRoom scene (U-DC16; DC-182, DC-212): each word of the line puts the show mark on its named detail.
+// A tour step's cues on the real LivingRoom scene (U-DC16).
 // Its prints are the round's Game view walk (TestEvidence/U-DC16/udc16_cue_<n>_<word>.png).
 using System.Collections;
 using System.Collections.Generic;
@@ -18,10 +18,6 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // - a fixture place (the Ribeira Palace's Zoom Image picture) with 3 named details (palace, tower, fountain: the Lab's g3 regions) and
-    //   one written step whose line names them, a cue each: as the voice reaches each word the mark stands on that detail's centre
-    //   (where the frame shows it), in the line's order
-    // - a cue whose detail was deleted: nothing is marked and a warning names it by its word, "tower (missing)"
     [Category("AppShell")]
     public class CueFrameSceneTests : SearchSceneFixture
     {
@@ -54,8 +50,6 @@ namespace TileStories.Tests
 
         private string File0 => BlockMediaRule.Images(_place.card.blocks.Single(b => b.key == Picture))[0];
 
-        // The painting's card at Half, its picture's details given, its tour one written step with a cue per detail (`gone`: a cue whose
-        // detail is not in the record)
         private IEnumerator Open(string gone = null)
         {
             for (int i = 0; i < 120 && Session.Config == null; i++) yield return null;
@@ -86,26 +80,20 @@ namespace TileStories.Tests
             yield return CardTestInput.UntilSettled(Sheet, 0.6f);
             yield return CardTestInput.EffectsDone();
             Assert.IsTrue(Sheet.IsOpen && Card.ShownPoiId == Painting, "precondition: the painting's card is open");
-            // - the picture already in view: a cue's way to it is nothing to walk (U-DC17's hand would take ~1 s, longer than the gap
-            //   between two cue words), so each cue shows at its word
             Sheet.ScrollToBlock(Picture, "");
             yield return CardTestInput.UntilStill(Sheet);
             yield return CardTestInput.EffectsDone();
             Assert.IsNull(Card.ShowMark.On, "precondition: nothing marked");
         }
 
-        // Where a detail's centre is on the screen now: its picture's frame, scale-and-crop, and the guide's zoom (U-DC15) as it stands
         private Vector2 CentreOf(Rect natural)
         {
             var frame = Sheet.Stack.SlotOfBlock(Picture).Q(className: "card-image");
             var texture = frame.Q(className: "card-image__picture").resolvedStyle.backgroundImage.texture;
             var at = RegionRectRule.InFrame(natural, (float)texture.width / texture.height, frame.layout.width / frame.layout.height);
-            var zoom = Card.ShowMark.ZoomState;
-            var local = zoom.Offset + new Vector2(at.center.x * frame.layout.width, at.center.y * frame.layout.height) * zoom.Scale;
-            return frame.worldBound.position + local;
+            return frame.worldBound.position + new Vector2(at.center.x * frame.layout.width, at.center.y * frame.layout.height);
         }
 
-        // The centre of the camera corners on the screen (null: none drawn)
         private Vector2? CornersCentre()
         {
             var corners = Card.ShowMark.Frame;

@@ -55,8 +55,8 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("block_22", sheet.FullView.BlockKey);
             Assert.IsTrue(sheet.FullView.TurnsBetweenBlocks, "a swipe turns between them");
             Assert.AreEqual(sheet.Nav.RowOf("block_22").Words, takeover.TitleText, "the head's title: the block");
-            Assert.AreEqual(DisplayStyle.Flex, takeover.ChipStrip.style.display.value, "chips drawn");
-            Assert.AreEqual(siblings.Count, takeover.Chips.childCount, "a chip per sibling");
+            Assert.AreSame(takeover.ChipRow, takeover.Bar.FiltersRow, "chips drawn in the head's filter row");
+            Assert.AreEqual(siblings.Count, takeover.ChipRow.childCount, "a chip per sibling");
             for (int i = 0; i < siblings.Count; i++)
             {
                 Assert.AreEqual(sheet.Nav.RowOf(siblings[i]).Words, takeover.Chips[i].tooltip, "chip " + i + " is named by its block's words");
@@ -68,9 +68,9 @@ namespace TileStories.Editor.Tests
             string next = siblings[at + 1];
             Assert.AreEqual(next, sheet.FullView.BlockKey, "the next sibling");
             Assert.AreEqual(first.GetType(), sheet.FullView.View.GetType(), "precondition: two blocks of one kind (the two timelines)");
-            Assert.AreEqual(1, sheet.FullView.Scroll.contentContainer.Children().Count(c => c.ClassListContains(BlockFullView.BlockClass)),
+            Assert.AreEqual(1, takeover.Page.Children().Count(c => c.ClassListContains(BlockFullView.BlockClass)),
                 "ONE view on the page: the previous binding left it");
-            Assert.AreEqual(1, sheet.FullView.Scroll.contentContainer.Children().Count(c => c == sheet.FullView.Foot.Root), "and ONE Page Chrome foot at its end");
+            Assert.AreEqual(1, takeover.Page.Children().Count(c => c == sheet.FullView.Foot.Root), "and ONE Page Chrome foot at its end");
             Assert.AreNotSame(sheet.Stack.ViewOfBlock(next), sheet.FullView.View, "a second view, never the card's own");
             Assert.AreEqual(sheet.Nav.RowOf(next).Words, takeover.TitleText, "the title follows");
             Assert.IsTrue(takeover.Chips[at + 1].ClassListContains(TakeoverView.CurrentChipClass), "and the chip");
@@ -106,7 +106,7 @@ namespace TileStories.Editor.Tests
             var alone = model.Sections.Single(s => s.Key == BuiltInFamilies.Ar);
             sheet.OpenFullView(alone.Targets[0]);
             Assert.AreEqual(1, sheet.Takeover.PageCount, "AR: one page");
-            Assert.AreEqual(DisplayStyle.None, sheet.Takeover.ChipStrip.style.display.value, "no chips");
+            Assert.IsNull(sheet.Takeover.Bar.FiltersRow, "no chips");
             Assert.IsFalse(sheet.FullView.TurnsBetweenBlocks, "nothing to swipe to");
             Assert.AreEqual(sheet.Nav.RowOf(alone.Targets[0]).Words, sheet.Takeover.TitleText, "its head names the block once, never the section too");
 
@@ -153,11 +153,10 @@ namespace TileStories.Editor.Tests
                 var block = poi.card.blocks.Single(b => b.key == siblings[i]);
                 BlockRegistry.Shared.TryGet(block.kind, out var kind);
                 string when = language + " chip " + i + " (" + block.kind + ")";
-                Assert.AreEqual(kind.IconKey, CardIconKeys.KeyOf(takeover.ChipIcon(i)), when + ": its block's KIND icon");
+                Assert.AreEqual(kind.IconKey, takeover.ChipIconKey(i), when + ": its block's KIND icon");
                 icons.Add(kind.IconKey);
-                Assert.AreEqual(DisplayStyle.Flex, takeover.ChipIcon(i).style.display.value, when + ": the icon is drawn");
+                Assert.AreEqual(CardIconKeys.KitKeyOf(kind.IconKey), ((TsChip)takeover.Chips[i]).Icon, when + ": the icon is drawn by its function");
                 Assert.IsTrue(takeover.Chips[i].ClassListContains(TakeoverView.IconChipClass), when + ": an icon chip");
-                Assert.AreEqual(takeover.Chips[i].tooltip, ((TsChip)takeover.Chips[i]).Words, when + ": no number on it any more, its name (shown when current)");
                 string heading = AuthoredHeading(block, language);
                 if (heading.Length > 0)
                 {
@@ -166,15 +165,15 @@ namespace TileStories.Editor.Tests
                 }
                 Assert.AreEqual(sheet.Nav.RowOf(siblings[i]).Words, takeover.Chips[i].tooltip, when + ": and always by the words its row shows");
                 bool current = i == at;
-                Assert.AreEqual(current ? DisplayStyle.Flex : DisplayStyle.None, takeover.ChipWords(i).style.display.value, when + ": words only on the current chip");
+                Assert.AreEqual(current ? takeover.Chips[i].tooltip : "", takeover.Chips[i].Words, when + ": words only on the current chip, never a number");
                 if (current) Assert.AreEqual(takeover.Chips[i].tooltip, takeover.ChipWords(i).text, when + ": the current chip reads its block's words");
             }
             Assert.Greater(withHeading, 3, "precondition: several Stories blocks of The Lamp author a heading in " + language);
             Assert.Greater(icons.Distinct().Count(), 3, "the 7 Stories blocks show several different icons, not one");
 
             takeover.Turn(+1);
-            Assert.AreEqual(DisplayStyle.None, takeover.ChipWords(at).style.display.value, "the chip left shows an icon again");
-            Assert.AreEqual(DisplayStyle.Flex, takeover.ChipWords(at + 1).style.display.value, "the chip arrived at says its words");
+            Assert.AreEqual("", takeover.Chips[at].Words, "the chip left shows an icon again");
+            Assert.AreEqual(takeover.Chips[at + 1].tooltip, takeover.Chips[at + 1].Words, "the chip arrived at says its words");
             Assert.AreEqual(sheet.Nav.RowOf(siblings[at + 1]).Words, takeover.ChipWords(at + 1).text);
             sheet.Hide();
         }

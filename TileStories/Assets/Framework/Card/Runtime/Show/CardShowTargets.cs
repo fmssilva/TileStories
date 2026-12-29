@@ -1,6 +1,6 @@
 // The card's show targets: places, sections, blocks, pictures, areas.
 // poi:, s:, b:, @area and a block's m:<n> (Media's prefix, MD-411/425/537); live rect, reach and show come from the card host; each reach does the visitor's own tap (the guide's hand walks them, DC-179).
-// A media-look block names its tiles by record; m:<n> is the block's picture n (BlockMediaRule order): its tile by file; with Media's page over the card, its record's item there (U-MD11).
+// A media-look block names its tiles by record; m:<n> is the block's picture n (BlockMediaRule order), its record by file; a d: detail opens that record's item page at it (DC-245).
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -198,87 +198,50 @@ namespace TileStories.Card
         {
             string id = place.id, blockKey = block.Id;
             var tile = tiles != null && index < tiles.Count ? tiles[index] : null;
-            bool link = tile != null;
+            string asset = RegionLookupRule.Key(tile != null ? tile.file : PicturePath(place, blockKey, index));
+            var own = tile ?? RecordOf(place, asset);
             string nodeId = !string.IsNullOrEmpty(tile?.id) ? tile.id : index.ToString(System.Globalization.CultureInfo.InvariantCulture);
-            MediaRecord Own() => tile;
-            bool Go()
-            {
-                var own = tile == null && PageOver(id) ? Own() : null;
-                if (own == null) return TsDemoHand.Press(Picture(id, blockKey, index));
-                return _host()?.OpenMedia(SetOf(place), CarouselRule.KeyOf(own), Picture(id, blockKey, index)) ?? false;
-            }
+            bool Go() => own != null && (_host()?.OpenMedia(SetOf(place), CarouselRule.KeyOf(own), Picture(id, blockKey, index)) ?? false);
             var node = new ShowNode
             {
                 Path = ShowTarget.Child(block.Path, ShowTarget.Media, nodeId),
                 Prefix = ShowTarget.Media, Id = nodeId, Kind = MediaKind,
                 Name = block.Name + " · picture " + (index + 1),
-                Reach = new Reach(link ? ReachKind.Link : ReachKind.None, () => Picture(id, blockKey, index),
-                    link ? Go : (Func<bool>)(() => true)),
+                Reach = new Reach(own != null ? ReachKind.Link : ReachKind.None, () => Picture(id, blockKey, index), own != null ? Go : (Func<bool>)(() => true)),
                 Rect = () => Picture(id, blockKey, index)?.worldBound,
                 InView = block.InView,
-                Show = says => _host()?.ShowBlock(id, blockKey, CardShowMark.Mark.Picture(index), says) ?? false,
+                Show = says => _host()?.ShowBlock(id, blockKey, CardShowMark.Mark.Whole(index), says) ?? false,
                 Clear = Clear,
-                Asset = RegionLookupRule.Key(tile != null ? tile.file : PicturePath(place, blockKey, index)),
+                Asset = asset,
             };
             node.Within = (prefix, sub, name, rect) =>
-                prefix == ShowTarget.Detail && tile != null ? TileDetailNode(place, node, tile, sub, name)
-                : prefix == ShowTarget.Detail ? PageDetail(place, node, Own(), DetailNode(place, node, blockKey, index, sub, name, rect), sub, name)
+                prefix == ShowTarget.Detail ? DetailNode(place, node, own, sub, name)
                 : prefix == ShowTarget.Area ? Area(node, place, ShowTarget.Parse(node.Path), rect)
                 : null;
             return node;
         }
 
-        private bool PageOver(string placeId) => Live(placeId)?.Sheet?.PageShown == true;
+        private MediaRecord RecordOf(POIData place, string asset) =>
+            string.IsNullOrEmpty(asset) ? null : SetOf(place)?.Items?.FirstOrDefault(r => r != null && !string.IsNullOrEmpty(r.id) && RegionLookupRule.Key(r.file) == asset);
 
-        private ShowNode PageDetail(POIData place, ShowNode picture, MediaRecord own, ShowNode onCard, string detail, string name)
+        private ShowNode DetailNode(POIData place, ShowNode picture, MediaRecord record, string detail, string name)
         {
-            if (string.IsNullOrEmpty(own?.id)) return onCard;
-            var onPage = TileDetailNode(place, picture, own, detail, name);
-            var card = onCard.Show;
-            onCard.Show = says => PageOver(place.id) ? onPage.Show(says) : card(says);
-            return onCard;
-        }
-
-        private ShowNode TileDetailNode(POIData place, ShowNode tile, MediaRecord record, string detail, string name)
-        {
+            if (string.IsNullOrEmpty(record?.id)) return null;
             string at = ShowTarget.Child(ShowTarget.Child(ShowTarget.Child("", ShowTarget.Place, place.id), ShowTarget.Media, record.id), ShowTarget.Detail, detail);
+            bool OpenAt()
+            {
+                var host = _host();
+                if (host == null) return false;
+                if (host.FollowMedia(at)) return true;
+                return host.OpenMedia(SetOf(place), CarouselRule.KeyOf(record), null, MediaOrigin.Kind.GuideShow) && host.FollowMedia(at);
+            }
             return new ShowNode
             {
-                Path = ShowTarget.Child(tile.Path, ShowTarget.Detail, detail), Prefix = ShowTarget.Detail, Id = detail, Kind = DetailKind, Name = name,
-                Reach = Reach.None, InView = tile.InView,
-                Show = says => _host()?.FollowMedia(at) ?? false,
+                Path = ShowTarget.Child(picture.Path, ShowTarget.Detail, detail), Prefix = ShowTarget.Detail, Id = detail, Kind = DetailKind, Name = name,
+                Reach = Reach.None, InView = picture.InView, Rect = picture.Rect,
+                Show = _ => OpenAt(),
                 Clear = Clear,
             };
-        }
-
-        private ShowNode DetailNode(POIData place, ShowNode picture, string blockKey, int item, string detail, string name, Rect natural)
-        {
-            string id = place.id;
-            return new ShowNode
-            {
-                Path = ShowTarget.Child(picture.Path, ShowTarget.Detail, detail), Prefix = ShowTarget.Detail, Id = detail, Kind = DetailKind,
-                Name = name,
-                Reach = Reach.None,
-                Rect = () =>
-                {
-                    var frame = Picture(id, blockKey, item);
-                    if (frame == null) return null;
-                    var r = frame.worldBound;
-                    var at = InFrame(frame, natural);
-                    return new Rect(r.x + at.x * r.width, r.y + at.y * r.height, at.width * r.width, at.height * r.height);
-                },
-                InView = picture.InView,
-                Show = says => _host()?.ShowBlock(id, blockKey, CardShowMark.Mark.Detail(item, natural), says) ?? false,
-                Clear = Clear,
-            };
-        }
-
-        private static Rect InFrame(VisualElement frame, Rect natural)
-        {
-            var texture = frame.Q(className: "card-image__picture")?.resolvedStyle.backgroundImage.texture;
-            var size = frame.layout.size;
-            if (texture == null || texture.height <= 0 || size.y <= 0f || float.IsNaN(size.y)) return natural;
-            return RegionRectRule.InFrame(natural, (float)texture.width / texture.height, size.x / size.y);
         }
 
         private string PicturePath(POIData place, string blockKey, int item)

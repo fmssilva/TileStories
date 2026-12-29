@@ -1,6 +1,6 @@
 // The scroll page: a page body that scrolls inside its host.
-// Level 5 (U-KIT-SCAN C5): the eyebrow over the content, the scroller, the veil an Over panel closes on, the pinned top bar a page's top line
-// rides when it scrolls away (Pin: into the host's Head as its filter row, else the own pinned bar), a pinch's dots, and its PathPage (‹ closes an open Panel first); PagePlace.World (U-MD11): seated in a kit dock (TsSheet.Seat: its Line held in the dock's head, its Panel under line A, U-KIT-DOCKHEAD) over the wall its slots print past the scroller's edge (the page's, or the one it names: a strip prints past its left) by the world door (WorldStage.Print), a printed piece's tap is PrintTapped.
+// Level 5 (U-KIT-SCAN C5): eyebrow, scroller, the veil an Over panel closes on, the pinned top bar (into the host's Head as its filter row, else its own), a pinch's dots, its PathPage (‹ closes an open Panel first); Over: a full page over a layer on a kit PageView (its head is the Head, its path the page's, Body what a page draws), Turns: a sideways swipe turns to a neighbour page.
+// PagePlace.World (U-MD11): seated in a kit dock (TsSheet.Seat) over the wall, its slots printed past the scroller's edge by the world door (WorldStage.Print), a printed piece's tap is PrintTapped.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -19,8 +19,15 @@ namespace TileStories.Services
         public TsTopBar Pinned { get; }
         public TsDots Dots { get; }
         public PathPage Path { get; }
+        public PageView View { get; }
+        public VisualElement Body { get; }
 
-        public TsScrollPage(string name, string overline, int dots, string owner = null)
+        public TsScrollPage(string name, string overline, int dots, string owner = null) : this(name, overline, dots, owner, null) { }
+
+        public static TsScrollPage Over(VisualElement layer, string name, string overline = "", int dots = 0, string owner = null) =>
+            new(name, overline, dots, owner, new PageView(layer, name + "-screen", name + "-page", owner: owner ?? name));
+
+        private TsScrollPage(string name, string overline, int dots, string owner, PageView view)
         {
             Root = new VisualElement { name = name };
             Root.AddToClassList(Block);
@@ -44,10 +51,43 @@ namespace TileStories.Services
             Dots.AddToClassList(Block + "__dots");
             Dots.style.display = DisplayStyle.None;
             Root.Add(Dots);
-            Path = new PathPage(owner ?? name, Root);
-            Path.Hide = Path.Leave;
+            if (view == null)
+            {
+                Path = new PathPage(owner ?? name, Root);
+                Path.Hide = Path.Leave;
+            }
+            else
+            {
+                View = view;
+                Path = view.Path;
+                view.Root.ScreenForm = TsScreen.PaperForm;
+                view.Page.AddToClassList(Block + "__over");
+                view.Page.Add(Root);
+                Body = new VisualElement { name = "body" };
+                Body.AddToClassList(Block + "__body");
+                Scroll.Add(Body);
+                view.Content = Body;
+                Head = view.Bar;
+                Root.RegisterCallback<GeometryChangedEvent>(Room);
+            }
             Path.Add(new ScrollPart(Scroll));
             Path.BackInside = ClosePanel;
+        }
+
+        private SwipeGrab _turn;
+
+        public void Turns(Func<int, bool> can, Action<int> turn)
+        {
+            if (_turn != null || can == null || turn == null) return;
+            _turn = Gesture.Swipe(Scroll.contentViewport, travel => (can(-1) || can(1)) && SwipeGrabRule.ClaimsPointer(travel), leavesToParts: true);
+            _turn.Moved += travel => Scroll.style.translate = new Translate(SwipePageRule.DragOffset(travel.x, can(-1), can(1)), 0f);
+            _turn.Released += travel =>
+            {
+                Scroll.style.translate = StyleKeyword.Null;
+                int direction = SwipePageRule.Direction(travel, Scroll.contentViewport.layout.width);
+                if (direction != 0 && can(direction)) turn(direction);
+            };
+            _turn.Cancelled += () => Scroll.style.translate = StyleKeyword.Null;
         }
 
         private TsSheet _sheet;
@@ -121,6 +161,10 @@ namespace TileStories.Services
                 Pinned.PinnedIn = false;
                 Pinned.style.display = DisplayStyle.None;
                 _head.Filters(row);
+                if (Body == null) return;
+                was?.UnregisterCallback<GeometryChangedEvent>(Room);
+                row?.RegisterCallback<GeometryChangedEvent>(Room);
+                Room(null);
                 return;
             }
             Pinned.Hold(row);
@@ -132,6 +176,13 @@ namespace TileStories.Services
             }
             Pinned.style.display = DisplayStyle.Flex;
             if (was == null) Pinned.schedule.Execute(() => Pinned.PinnedIn = _pinned != null);
+        }
+
+        private void Room(GeometryChangedEvent _)
+        {
+            float room = _pinned != null && _head != null ? PinnedRoom : 0f;
+            if (float.IsNaN(room) || room <= 0f) Body.style.paddingTop = StyleKeyword.Null;
+            else Body.style.paddingTop = room;
         }
 
         public float PinnedRoom
@@ -204,6 +255,12 @@ namespace TileStories.Services
         }
 
         public void Open(string address, string kind, VisualElement origin = null, string baseAddress = "") => Path.Enter(address, kind, origin, baseAddress);
+
+        public void Open(IMediaSource hostMedia, string address, string kind, VisualElement origin = null, string baseAddress = "")
+        {
+            if (View == null) Open(address, kind, origin, baseAddress);
+            else View.Open(hostMedia, address, kind, origin, "", baseAddress);
+        }
 
         public void Close()
         {

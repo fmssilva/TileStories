@@ -107,7 +107,7 @@ No tag means every depth and every audience.
 
 ## 4 · The tree
 
-Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 105 nodes, 1161 rows (1060 decided, 37 Unity-only, 64 later; 17 item lists). Nodes shown: 37 built, 27 built (part), 32 planned, 6 later, 3 LAB.
+Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 105 nodes, 1149 rows (1049 decided, 37 Unity-only, 63 later; 17 item lists). Nodes shown: 37 built, 27 built (part), 32 planned, 6 later, 3 LAB.
 Status: **decided** = settled in the Lab (data shape, rows, flow, look, Unity path): build it as written; **Unity-only** = Unity holds it already or builds it its own way (no Lab design: drawn locked or absent in the Lab); **later** = Unity backlog: not designed in the Lab; its block says when. A row's **Part** is the id of the hand-written part that draws it (§5.8).
 Shown: **built** = every part is drawn in Unity (a drawer, or a live row of the index); built (part): some are; **planned** = decided, waits for its milestone; **later** = designed in the Lab round before its milestone; **LAB** = only the Lab draws it; **generated** = a node's and a tab's `shown` is written by render_index.py from the C# sources (the [EditorPart] and [EditorRow] ids, the rows with a `field`), never typed; --check fails on a stale value; EditorShownRule is its twin in C#. The Editor dims every part without a registered drawer and shows its milestone as a chip; EditorPartRegistry fails a part whose block is in BuiltBlocks without a drawer.
 Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2's step 0, the design system; M2a · M2b · M2c = M2's three rounds); LAB = never built; none = no Unity part. A node or tab over several milestones lists them ("M1 · M12"); its parts and rows carry their own.
@@ -500,6 +500,7 @@ Each surface wears its lines by its depth, tone and step: Premium an outline fro
 | Brush | decided |  | `ap:lines` | The width of the hand-drawn brush line around a Playful face, in points (fine and CTA lines follow it). Premium has no brush. *cell theme-mode; range 0.5-3.* |
 | Control edges | decided | `D.app.theme.edges` | `ap:lines` | Clear · Quiet: the controls' outline. A design cell (Theme · Mode). *source ThemeTable.Knob; cell theme-mode.* |
 | Demo screen | decided |  | `ap:lines` | Opens the App tab's demo screen for lines and light (every outline, the light lines, the halos, the divider and the brush) in the Game view, in the four looks, over the wall picked: normal or a dark interior. Every row above restyles it at once. *options Normal wall · Dark interior; default "normal".* |
+| Reading light | decided |  | `ap:lines` | Opens the Marks demo page: the light on the inner rim of the block being read, in its family's colour, fading from one block to the next. Its band and width are the theme's rim band and sweep arc; the options are on its option sheet. *options Normal wall; default "normal".* |
 | Base line | decided |  | `ap:separators` | Level 1 of the separators: the plain line between rows and parts (lists, the time line, a ruler, a card section). Its opacity over the page. *cell theme-mode; range 0-1.* |
 | Light line | decided |  | `ap:separators` | Level 2: a hair with a soft glow, strongest at the centre and gone at the ends; the default line between bars. The hair's opacity over the page; its glow follows in proportion. *cell theme-mode; range 0-1.* |
 | Light line, fine | decided |  | `ap:separators` | Level 2, fine: the thinner light line, the seam between a top bar and its filters. The hair's opacity over the page; its glow follows in proportion. *cell theme-mode; range 0-1.* |
@@ -570,6 +571,7 @@ An element only picks a surface (depth, step, tone) and its lines; it never pain
 | Disc size, large | decided |  | `ap:elements` | The large disc's size, in points. *cell theme-mode; range 44-72.* |
 | Disc label gap | decided |  | `ap:elements` | The gap between a disc and its label, in points. *cell theme-mode; range 0-8.* |
 | Timeline point | decided |  | `ap:elements` | The size of a timeline's unchosen point, in points. *cell theme-mode; range 8-24.* |
+| Ring mark | decided |  | `ap:elements` | Opens the Marks demo page: the status ring, solid, dashed or dotted, large or small, in a status colour or the wall's own (a place's condition on its card). Its line is a share of its side; the options are on its option sheet. *options Normal wall; default "normal".* |
 | Demo screen | decided |  | `ap:elements` | Opens the App tab's demo screen for elements (discs, chevrons, buttons, fields, segmented, time points, period keys, the bar) in the Game view, in the four looks, over the wall picked: normal or a dark interior. Every row above restyles it at once. *options Normal wall · Dark interior; default "normal".* |
 | Element sheets | decided |  | `ap:elements` | Opens a sheet of elements in the Game view, in the four looks: the disc's states (light, normal, coloured, chosen, call to action, both, disabled), its sizes and the two chevrons; or the controls page (segmented, switches, slider, buttons, chips). *options Disc states · Controls; default "disc-states".* |
 
@@ -697,7 +699,7 @@ A tab shared by every style, beside Materials and Effects: the structure is the 
 *the shared library: motion, sound and haptic presets with their Reduce Motion forms, each role's default effect, and the moving kit parts (Azu, the show frame, the demo hand)*
 
 - **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2.0 · **Shown:** built
-- **Parts, in order:** `ap:motion` Motion · `ap:celebrate` Celebration (new; U-KIT-HELPERS-3) · `ap:fxdef` Effect defaults (M2.0)
+- **Parts, in order:** `ap:motion` Motion · `ap:celebrate` Celebration (new; U-KIT-HELPERS-3) · `ap:gestures` Gestures (new; U-KIT-GESTURE) · `ap:fxdef` Effect defaults (M2.0)
 - **Unity:** UiMotion.Enter/Exit(el, preset); MotionService; UiCueService + IHaptics over app/design.json cues (UiCueSettings)
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 
@@ -708,6 +710,7 @@ A tab shared by every style, beside Materials and Effects: the structure is the 
 | Game goal | decided | `D.app.helpers.celebrate.goal` | `ap:celebrate` | What a game shows when a level or a game is done. Stars: a panel on the kit's plate, "Well done!", the stars the game gives (0 to 3) popping one after the other with sparks and slow gold rays behind. Medal: a gold medal spinning in with a short shower, rays behind and "Route complete!"; it is always the form for a route or a tour done, which has no score. Confetti: confetti over the screen and "Well done!". Every form carries the game's action in the CTA (Next) and stays until it is pressed or Back is; a tap on it never reaches the wall behind. Under Reduce motion: the still panel, stars and medal. *field app.helpers:celebrate.goal; options Stars · Medal · Confetti; default "stars".* |
 | Celebration page | decided |  | `ap:celebrate` | Opens the Celebration page in the Game view, in the four looks: every form held at a key moment (Rim at 0.3, 0.6 and 0.9 s, the soft re-snap, Seal, Burst, the stars 3 and 1 of 3, the Medal, Confetti) and the Reduce motion still forms, with the Stars part from 0 to 3. *options Normal wall · Interior wall; default "normal".* |
 | Play a form | decided |  | `ap:celebrate` | Plays one form on the running wall: a snap form lays a piece on a place and celebrates it when it snaps; a goal form shows its panel over the screen until Next. Beside it: the form's particles against the phone budget (at most 4 draw calls and 40 particles a celebration, no full-screen flash). Needs Play mode. *options Rim · Re-snap · Seal · Burst · Stars 3 · Stars 1 · Medal · Confetti.* |
+| Gestures page | decided |  | `ap:gestures` | Opens the Gestures page in the Game view, in the four looks: a strip that a sideways drag moves (an up or down drag still scrolls the page), a size key that follows the finger at once, a picture that two fingers or Ctrl + wheel enlarge and one finger then moves (a double tap puts it back), and a token that a hold lifts and carries (a drag before the hold scrolls). Its first line says the thresholds every gesture shares: read only. |
 | Sound (list) | decided | `D.app.effects.sound` | `ap:motion` | The named UI sounds: the file, its own volume (under the app's), where it is used; ▸; + New sound. |
 | Haptic (list) | decided | `D.app.effects.haptic` | `ap:motion` | The named haptic patterns in ms; ▸; + New haptic. |
 | Comet (read only) | decided |  | `ap:motion` | Read only: the App tab's one comet -- a sharp gold head and a tail that fades -- and who uses it: the Live edge of the guide's panels, Azu's trail when he jumps, the read-along's tail. |
@@ -1841,11 +1844,8 @@ One foldout per block, its content in place. Each block's and row's words are ce
 | A block's importance | decided | `D.poi.card.tags` | `mcard` | On each block's collapsed row: 1-10 in the three groups' colours, Never after them; a block's Tell me more importance in its foldout. It decides what each Depth tells, and which pictures stay in the world when there is no room (the lower group goes back first; 1.2.8 › At once › Which stay). |
 | A block's audiences · Interests · Facts | decided | `D.wall.tags, D.wall.facts` | `mcard` | Its audiences; the wall's interests it is about; the people and styles its words name (a draft accepted in place). *Note: Split in L12: one key per row.* |
 | A block's and a story row's When | decided | `D.poi.card` | `mcard` | Beside Shown and Interests; proposed from the years in its words. |
-| Media here cells | later · M3 | `D.poi.card` | `mcard` | Each media cell and its links (Show it on the wall, On by default). |
 | Header | decided | `D.poi.hero` | `mcard` | Its own title (default: the POI's name); Then picture (Split then and now's Then side); Hero Motion (the picture's drift), then Scroll Depth: Words Lift Away (the words rise faster than the picture and fade over the hero's first 60 %) or Off. |
-| Before and After › Two stops | decided | `D.poi.card` | `mcard` | Then stop and Now stop. |
 | Compare Points › Compares | decided | `D.poi.card` | `mcard` | The place this block compares with (the places still to come left out). |
-| A media block's media | decided | `D.poi.card` | `mcard` | In its foldout: the Gallery's pictures and focus points, Before and After's pictures, the 3D model, the 360 picture, the Audio Guide's cover and chapters. |
 | A picture's Details (list) | decided | `media/<id>.json regions[]` | `mcard` | Draw the parts of this picture the guide can show: drag a box on it, name it in each language. A tour step and the live guide pick them by name; the guide frames them and zooms in when they are small. |
 | Story block › Its story | decided | `D.poi.story` | `mcard` | Kind, How sure, Hook, Teller, The end, Look up, the passive lines and Try ▶; each page row's beat (When, Frame, On the wall, Disputed, Find, Length); the block's picture its own. *until exp.stories.each-story.* *Note: One record (pair 7): a place's story is a story of the wall's list (D.wall.stories, 6.4) with one place, edited in place from here. Its fields: id, name (words), kind, sure, sources, hook, teller, places [this place], beats [{place, order, words, media}], end. The place's v1 reserves the reference (story:<id>); merged at L6.* |
 | Its Stories section → exp.stories | decided |  | `pl:stories` | Reference: every story touching the place is 6.4 Stories' (one record), each edited there. |
@@ -1909,6 +1909,7 @@ The card's default-look picks (the sheet) are design cells (Style · Mode).
 | Sheet | decided | `D.card.cardCfg` | `s1` | Enable, opens at, half max, full, tap outside, the phone's Back. |
 | Card layout | decided | `D.card.cardCfg` | `s1` | Scroll · Accordion, Open one at a time, swipe strips. |
 | Next card peek | decided | `D.card.cardCfg` | `s1` | At Peek a chip names the next place in the wall's order; a tap opens its card at Half. |
+| Reduce Motion → app.policy | decided |  | `s1` | Reference: the card moves as the whole app does. Set for the whole wall in 1.5 Policy, Motion level; each visitor changes it in Settings. |
 | Mini player → app.design-system.ui-components | decided |  | `s1` | Reference: the Mini player is one shared component (1.2.5 › Mini body): its look, resume and keeping the audio; its place on the main screen is 1.3.4's. |
 | Mini player › Controls while the guide talks | decided | `D.guide.miniCtl` | `s1` | Row 1 of the Mini while the guide talks, minimised or on the wall: the capsule and -10 s (the default) · the capsule, -10 s and Stop · Tap on the line (no buttons). Row 2 is the live caption. The guide strip at the foot of the card (half and full screen) takes the same choice; its Up to the guide options is always there. *field guide:tour.mini_ctl; options The capsule and -10 s · The capsule, -10 s and Stop · Tap on the line; default "pause".* |
 | Mini player › The guide's button with no tour | decided | `D.guide.ask.mini_cta` | `s1` | While the card stands minimised (the Mini only, or the tablet and the Mini) and no tour plays: the guide's lit Avatar button in the Mini (the default), its tap opening the guide's panel over the Mini with the place's questions; Hidden leaves the Mini to the place. While the guide talks its capsule stands there instead. *field guide:ask.mini_cta; options The lit button · Hidden; default true.* |
@@ -1956,11 +1957,8 @@ A kind's option may be a design cell (Style · Mode) or a content cell (Audience
 | Element looks (list) | decided | `D.blocks.styles` | `s3` | Title, eyebrow, heading, lede, paragraph, callout, pull quote, list, map, timeline, swatch row, divider, spacer: with Aa and demo content; a picture element's own Frame and Width. |
 | Block layouts (list) | decided | `D.blocks.patterns` | `s3` | Linked: a layout owns its rows' styles; a place only fills its content. |
 | Each block kind (list) | decided | `D.card.blockDefs` | `s3` | Offered, default variant, its options and declared properties, default words (Aa), its preview, its full page, its demo; every option a row with its ▶. |
-| Video › Captions on at start | decided | `pois[].card.blocks[].fields.captions_start` | `s3` | Whether the caption line shows as soon as the video is shown; the visitor can still switch it. Empty: as the media kit (1.2.9 Item page > Captions at start), named in the row. Needs a Captions file. *options As the media kit · On · Off; default "".* *Note: Decided MD-674 (key captions_start; the old captions_on toggle moved here, the shipped blocks written Off so no card changed). Resolver: MediaKitRule.Captions.* |
-| Audio guide › Captions on at start | decided | `pois[].card.blocks[].fields.captions_start` | `s3` | Whether the caption line shows as soon as the card opens; the visitor can still switch it. Empty: as the media kit (1.2.9 Item page > Captions at start), named in the row. Needs a Captions file. *options As the media kit · On · Off; default "".* *Note: Decided MD-674. Resolver: MediaKitRule.Captions.* |
 | Animate › Filter | decided | `pois[].card.blocks[].fields.filter` | `s3` | How the visitor narrows the place's animations: by group, with chips, or a list beside a map. Empty: as the media kit (1.2.9 Animate > Filter), named in the row. *options As the media kit · By group · Chips · List / Map; default "".* *Note: Decided MD-575 (the card's Animate section = one block of kind animate, look List). Inherits 1.2.9 (MediaKitRule.ItemValue); the block draws nothing and no card shows it until the Animate page (part 2).* |
 | Animate › View | decided | `pois[].card.blocks[].fields.view` | `s3` | The place's animations as a list or a grid. Empty: as the media kit (1.2.9 Animate > View), named in the row. *options As the media kit · List · Grid; default "".* *Note: Decided MD-575 (the card's Animate section = one block of kind animate, look List). Inherits 1.2.9 (MediaKitRule.ItemValue); the block draws nothing and no card shows it until the Animate page (part 2).* |
-| Audio guide › Speeds | decided | `pois[].card.blocks[].fields.speeds` | `s3` | The speed button's steps on this player. Empty: as the media kit (1.2.9 Item page > Speeds), named in the row. *options As the media kit · Narration · Wide · Off; default "".* *Note: Decided MD-674. Resolver: MediaKitRule.Speeds; the stored values kept as they were.* |
 | In the world | decided | `D.card.blockDefs` | `s3` | Each kind's default stage and the allowed ones (Inline: Out of the wall, the default · In the balloon), with its ▶ on the wall. *effect: unproven in the Lab.* |
 | Dock height by family | decided | `D.card.dock.height_cm` | `s3` | How high the dock opens for each kind of block, in centimetres (2-10); empty = the framework's (About 4.5, Media 3, Stories 3.5, Animate 5.5, Games 2, Guide 2). A block can change its own in its card. |
 | Quick Facts › Its life line | decided | `D.card.blockDefs` | `s3` | Shown · Hidden. |
@@ -2036,7 +2034,6 @@ Each card-only part as one foldout: options, declared properties, Aa, demo.
 | Placed model chip · jump motion · Page foot · section opener · block frame | decided | `D.card.ctl` | `s5` | One part each. |
 | Loading and states | decided | `D.card.states` | `s5` | The soon state and its page text, the mascot and AR scan states (the skeleton, tiles and spinner are 1.2's). |
 | Hints [V] | decided | `D.card.hints` | `s5` | The guidance as the card shows it (a view). |
-| Picture viewer · Video player | decided | `D.card.ctl` | `s5` | Their words and Shown (their look values are 5.2's). |
 | Top bar buttons → app.design-system.ui-components.panel-bar | decided |  | `s5` | Reference: the top bar's buttons (left slot ✕ or ‹, 1-2 right buttons) are the App tab's Top bar's, AT-65: 1.2.6 › Panel bar. |
 | Sticky action | later · M12 | `D.card.ctl` | `s5` | The one action that stays at the card's foot (a pick from the actions). *Note: Designed in L12.* |
 
@@ -2170,7 +2167,7 @@ Values inside a look never vary by any option; a style changes the default-look 
 
 - **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2 · **Shown:** planned
 - **Data:** `D.effects.looks`, `D.effects.picks`, `D.blocks.styles`
-- **Parts, in order:** `lk:looks` Looks by kind · `eg:Media` Media elements · `eg:Interactive` Interactive elements · `s5viewer` Picture viewer
+- **Parts, in order:** `lk:looks` Looks by kind · `eg:Media` Media elements · `eg:Interactive` Interactive elements
 - **Unity:** EffectDefinition, EffectLibrary; MapLayerView; CarouselElement
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 
@@ -2195,24 +2192,15 @@ Values inside a look never vary by any option; a style changes the default-look 
 | › Leaders to the spot | decided | `D.effects.looks.*.o.leaders` | `lk:looks` | A dashed line from each spot to its place. *options On · Off; default false.* |
 | **Chalk lines** | decided |  | `lk:looks` | Off · On inside a look; Playful's map uses pick the chalk looks (a Style option), never an audience value. *Note: Was Off · For Fun · Always (P22, editor.md §8 #9: a look value never varies by audience).* |
 | › Chalk lines | decided | `D.effects.looks.*.o.chalk` | `lk:looks` | Whether the look draws chalk lines. *options Off · Fun · Always; default "fun".* *Note: Default 'fun' in ml_streets and ml_shore; other map looks have no chalk key. LOOKS_CHOICE offers off/fun/always; the row text says Off or On, so uncertain.* |
-| **The presentation** | decided |  | `eg:Media` | Shown controls, defaults, gallery layouts, the viewer's and player's options, captions on, the counter (Progress dots with "2 of 4"). |
-| › Position marks | decided | `D.blocks.styles.carousel.*.o.marks` | `eg:Media` | Under the strip: dots, a counter, or nothing. *options Dots · Counter · None; default "dots".* *Note: Grid style: none; Filmstrip: count.* |
-| › Gallery layout | decided | `D.blocks.styles.carousel.*.o.layout` | `eg:Media` | The gallery's layout. *options Peek Strip · One at a time; default "peek".* *Note: Styles Grid ('grid') and Filmstrip ('film') use values outside this list (card/elements.js:80).* |
-| › Picture tap | decided | `D.blocks.styles.picture.*.o.pictap` | `eg:Media` | What a tap on a picture does. *options Open the viewer · None; default "viewer".* |
-| › Pair tap | decided | `D.blocks.styles.picture_pair.*.o.pptap` | `eg:Media` | What a tap on a pair picture does. *options Open the viewer · None; default "viewer".* |
-| › Video tap | decided | `D.blocks.styles.video.*.o.vtap` | `eg:Media` | How a video plays when tapped. *options Play here · Open the player; default "here".* |
+| **The presentation** | decided |  | `eg:Media` | Shown controls, defaults, the viewer's and player's options, captions on, the counter (Progress dots with "2 of 4"). |
+| › Picture tap | decided | `D.blocks.styles.picture.*.o.pictap` | `eg:Media` | What a tap on a picture does: Opens the item shows its item page in Media when the picture has a record there; with no record a tap does nothing. *options Opens the item · None; default "open_item".* |
+| › Pair tap | decided | `D.blocks.styles.picture_pair.*.o.pptap` | `eg:Media` | What a tap on a pair's picture does: Opens the item shows its item page in Media when the picture has a record there; with no record a tap does nothing. *options Opens the item · None; default "open_item".* |
+| › Video tap | decided | `D.blocks.styles.video.*.o.vtap` | `eg:Media` | What a tap on a video does: Opens the item shows its item page in Media; on the card the video plays as a muted loop. *options Opens the item · None; default "open_item".* |
 | › Speed button | decided | `D.blocks.styles.audio.*.o.speed` | `eg:Media` | The speeds the visitor steps through. *options Narration · Wide · Off; default "narration".* |
 | › Captions | decided | `D.blocks.styles.audio.*.o.acap` | `eg:Media` | Whether captions start on. *options On at start · Off at start; default "on".* |
-| **Carousel › Order** | decided |  | `eg:Media` | As listed (the default) · By date (the order of what each depicts, a band of years under them). |
-| › Order | decided | `D.blocks.styles.carousel.*.o.gorder` | `eg:Media` | The pictures as listed, or by the year each depicts. *options As listed · By date; default "author".* |
 | **Interactive elements** | decided |  | `eg:Interactive` | Their looks. |
 | › Player look | decided | `D.blocks.styles.audio.*.o.alook` | `eg:Interactive` | A full player bar or a small chip. *options Player Bar · Chip; default "bar".* |
-| › Pins | decided | `D.blocks.styles.hotspot.*.o.pulse` | `eg:Interactive` | Pulsing pins invite a tap. *options Pulse · Still; default "pulse".* |
-| › Pin look | decided | `D.blocks.styles.hotspot.*.o.pinlook` | `eg:Interactive` | How a pin is drawn. *options Plate · Section colour; default "plate".* |
 | › Callout tap | decided | `D.blocks.styles.callout.*.o.calltap` | `eg:Interactive` | Whether a tap flips the callout. *options None · Tap to Flip; default "none".* |
-| › Visitor may turn it | decided | `D.blocks.styles.model_3d.*.o.rotate` | `eg:Interactive` | Whether a drag turns the model. *options On · Off; default "on".* |
-| › Visitor may zoom | decided | `D.blocks.styles.model_3d.*.o.zoom` | `eg:Interactive` | Whether a pinch zooms the model. *options On · Off; default "on".* |
-| Picture viewer → card.card-controls | decided |  | `s5viewer` | Reference: the picture viewer's words and Shown are 4.6's; its look values sit with it. |
 | The video player's options | later · M6 |  | `eg:Media` | Its look values. *Note: Designed in L6.* |
 | The wall reveal's looks · the sound of the place's look | later · M3 |  | `lk:looks` | Two look families. *Note: Designed in L3.* |
 | Each media kind's default look pick | later · M3 |  | `lk:looks` | In a card and On the wall: design cells (Style · Mode). *Note: Designed in L3.* |
@@ -3327,7 +3315,7 @@ Each TODO line of the Lab's `tree.js` with the round it named (rounds that will 
 | 3.3.6 | Automatic or By hand | P4 | retired: 3.3.6 Buttons on tap |
 | 3.3.6 | Shown or hidden on this POI | P4 | retired: 3.3.6 Buttons on tap |
 | 3.3.6 | Each button cell's look | P4 | retired: 3.3.6 Buttons on tap |
-| 3.3.7 | Media here cells and their links | P4.0 | 3.3.6 › Media here cells (later · M3) |
+| 3.3.7 | Media here cells and their links | P4.0 | retired: media-preview |
 | 3.3.7 | The Sources block | P6 | 3.3.6 › The Sources block (later · M12) |
 | 3.3.7 | A Knowledge Check's picks from the question banks | P6 | 3.3.6 › A Knowledge Check's picks (later · M12) |
 | 3.3.8 | The tour's end's own questions for this place | P4 | 3.3.7 › The tour's end's own questions (later · M5) |

@@ -60,9 +60,8 @@ namespace TileStories.Editor.Tests
             Assert.IsInstanceOf<TodayMapBlockView>(full, "a view of the same kind");
             Assert.AreNotSame(cards, full, "a SECOND view: the card's own is not moved");
             Assert.AreSame(cards, sheet.Stack.ViewOfBlock("block_40"), "the card's view is still bound in its slot");
-            Assert.AreSame(sheet.FullView.Scroll, full.Root.parent, "drawn in the full view's own scroll...");
-            Assert.AreSame(sheet.FullView.Scroll.contentContainer, full.Root.hierarchy.parent);
-            Assert.AreSame(sheet.Takeover.Page, sheet.FullView.Scroll.parent, "...on the takeover's page");
+            Assert.AreSame(sheet.Takeover.Page, full.Root.parent, "drawn in the scroll page's body...");
+            Assert.IsTrue(sheet.Takeover.Scroll.Contains(full.Root), "...which the kit's scroll page scrolls");
             Assert.IsTrue(full.Root.ClassListContains(BlockFullView.BlockClass), "growing to the page's height");
             Assert.AreEqual(cardFiles, sheet.Stack.HeldMediaOf("block_40"), "the card's files are untouched");
             Assert.Greater(sheet.Takeover.HeldMedia, 0, "the full view loads its own through its own scope");

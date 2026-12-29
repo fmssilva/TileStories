@@ -1,0 +1,4 @@
+- 03:56 · after print walk done and looked at (fixed: d: picked a picture with no Média record; chip row reveal on open; page paper opaque; content clear of pinned chips); sheet fullview_before_after.jpg + demo_over_turns.jpg built; nothing running · next: re-check lints, ask for review · before+after sheet
+- 03:16 · code complete: TsScrollPage.Over + Turns (kit), TakeoverView/BlockFullView on it, CardShowMark zoom gone, d: → Média item page, App-tab demo (Page bars), taps/EditorIndex tidy; all asms compile, lints green · next: after print walk + demo prints in Unity · before sheet only
+- 02:57 · go received; before print walk ShowPathSceneTests.Prints_FullViewPage("before") running (4 looks: card, full view, Guide d:) · next: kit TsScrollPage.Over + Turns · no sheet yet
+- plan · plan sheet sent to the Architect (kit: TsScrollPage over a PageView + sibling swipe option; d: opens Média's item page at the point; 3 questions) · next: wait for the go · no sheet yet

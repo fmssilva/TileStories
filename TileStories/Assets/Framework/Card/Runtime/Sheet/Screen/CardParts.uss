@@ -1,4 +1,4 @@
-/* The parts several block families share: the long text (CardTextView) and the icon slot (CardIconKeys).
+/* Parts block families share: CardTextView's long text, CardIconKeys' icon slot.
    Written ONLY with the --ts-* tokens of CardTokens.uss: no literal colour, size or radius here or in C# (_3.1 section 3,
    _3.3). UI Toolkit USS only: no web-CSS gap / cursor / calc (UI Toolkit drops them with a warning). */
 
@@ -196,21 +196,7 @@
     color: var(--ts-accent-text);
 }
 
-/* The full view of ANY block (_3.2 step 12, BlockFullView): the takeover's page scrolls, and the block's view grows to the page's height,
-   so a video or a 3D / 360 stage (their --full classes) fills it and a long text reads to its end */
-.card-full-view {
-    flex-grow: 1;
-    margin-left: var(--ts-page-bleed);
-    margin-right: var(--ts-page-bleed);
-}
-
-/* the scroll reaches the phone's edges (the page's own gutter taken back above), and the text keeps the gutter here -- a full-bleed
-   element takes it back again. (The content is at least the viewport's height through BlockFullView's measured min-height, not here.) */
-.card-full-view > .unity-scroll-view__content-and-vertical-scroll-container > .unity-scroll-view__content-viewport > .unity-scroll-view__content-container {
-    padding-left: var(--ts-space-4);
-    padding-right: var(--ts-space-4);
-}
-
+/* a block in full view (BlockFullView) grows to the scroll page's height, so a stage fills it and a long text reads to its end */
 .card-full-view__block {
     flex-grow: 1;
 }

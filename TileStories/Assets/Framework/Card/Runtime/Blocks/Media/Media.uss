@@ -1,5 +1,5 @@
 /* The media family's looks and the card's picture parts.
-   CardImage, the header's hero, the full-screen view (TakeoverView). Written only with var(--ts-*) tokens (CardTokens.uss).
+   CardImage and the header's hero. Written only with var(--ts-*) tokens (CardTokens.uss).
    Added to the card by its host after CardParts.uss (PoiCardHost / CardGalleryHarness blockStyles). */
 
 /* ---- the header's hero (_3.3 R11 v3-v4, P4.4a): first in what scrolls -- the picture full width with the title, a line and the card's
@@ -326,54 +326,6 @@
     border-radius: var(--ts-spotlight-ring-radius);
     border-width: var(--ts-spotlight-ring-width);
     border-color: var(--ts-accent);
-}
-
-/* ---- the full-screen view over the card (TakeoverView); the gallery's lightbox page ---- */
-
-.card-takeover {
-    position: absolute;
-    left: 0;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    background-color: var(--ts-bg);
-}
-
-/* The view has no side padding of its own: the top bar and a block page's scroll reach the phone's edges (a full-bleed picture meets them),
-   and every other page keeps the 16 pt gutter here, on the page */
-.card-takeover__page {
-    flex-grow: 1;
-    margin: var(--ts-space-4) var(--ts-space-4);
-}
-
-/* the chips: ONE line clipped at the screen's width (TakeoverView's NavStrip moves the row, the current chip always in view). The row starts at
-   the strip's left edge, as the tab strips do: centring it would push an overflowing row off the left (Yoga gives auto margins the NEGATIVE
-   room too -- measured: x -381 for 20 chips) where NavStrip's offset cannot bring it back */
-.card-takeover__chips-strip {
-    flex-direction: row;
-    flex-shrink: 0;
-    overflow: hidden;
-    margin: 0 var(--ts-space-4) var(--ts-space-4) var(--ts-space-4);
-}
-
-.card-takeover__chips {
-    flex-direction: row;
-    flex-wrap: nowrap;
-    flex-shrink: 0;
-}
-
-/* the page chips: the App tab's Chip (TsChip filter, on = the page shown; AT-46); here only their place. A chip with its block's KIND
-   icon (_3.2 step 17a) shows the page's name after it only while that page is read, one line, cut past --ts-chip-words-max */
-.card-takeover__chip {
-    margin: var(--ts-space-1);
-}
-
-.card-takeover__chip--icon > .ts-chip__words {
-    margin: 0 0 0 var(--ts-space-2);
-    max-width: var(--ts-chip-words-max);
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
 }
 
 /* ---- the header's video_loop: the loop's frames over the poster (cropped to fill the hero like a picture) ---- */

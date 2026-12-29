@@ -22,7 +22,6 @@ namespace TileStories.Card
             _registry = registry;
             sheet.Nav.Jumped += sheet.Takeover.Close;
             sheet.Takeover.Path.Restore = Restore;
-            sheet.Takeover.View.Scroll(sheet.FullView.Scroll);
         }
 
         public void KeepAcrossRebind(BlockBindContext next)

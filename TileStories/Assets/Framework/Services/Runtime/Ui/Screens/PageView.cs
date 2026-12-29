@@ -1,5 +1,5 @@
 // A page over its host: head, page area, path list.
-// The card's full view, the Media item page, on the app's path (PathPage: opens from its button, closes back to it). Sheet form: the head
+// The card's full view (on TsScrollPage.Over), the Media item page, on the app's path (PathPage: opens from its button, closes back to it); Content is what Clear empties (the page, or a skeleton's body). Sheet form: the head
 // Opaque with the Screen || Wall disc (MD-226/482), in the world its row and page seated in the kit dock (TsSheet.Seat, U-KIT-DOCKHEAD); else the head floats over the page, drawn after it (U-KIT-TOPBAR-D).
 using System;
 using System.Collections.Generic;
@@ -12,6 +12,7 @@ namespace TileStories.Services
         public TsScreen Root { get; }
         public TsTopBar Bar { get; }
         public VisualElement Page { get; }
+        public VisualElement Content { get; set; }
         public PathListView List { get; private set; }
         public bool IsOpen { get; private set; }
         public ScopedMediaSource Media { get; private set; }
@@ -48,6 +49,7 @@ namespace TileStories.Services
             Path.ToScreen = () => { if (!IsOpen || Place != PagePlace.World) return false; SetPlace(PagePlaceRule.Toggle(Place, MayGoOnWall(), true)); return true; };
             Bar = new TsTopBar(EndPath, GoBack, OpenList, sheetPage ? TogglePlace : null);
             Page = new VisualElement { name = pageName };
+            Content = Page;
             if (sheetPage)
             {
                 Root.AddToClassList(SheetClass);
@@ -88,7 +90,7 @@ namespace TileStories.Services
             Path.Show(now);
             LeavePage();
             Media.ReleaseAll();
-            Page.Clear();
+            Content.Clear();
         }
 
         public void WhenPageLeaves(Action release)
@@ -187,7 +189,7 @@ namespace TileStories.Services
                 foreach (var e in taps) e.pickingMode = PickingMode.Position;
                 LeavePage();
                 media.ReleaseAll();
-                Page.Clear();
+                Content.Clear();
                 if (!IsOpen) Root.style.display = DisplayStyle.None;
             };
             _gone = gone;

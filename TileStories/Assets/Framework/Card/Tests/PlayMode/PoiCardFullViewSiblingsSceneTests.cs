@@ -1,5 +1,5 @@
-// Full view breadcrumb and sibling swipe on the real LivingRoomScene.
-// Real touches and Escape; asked of each owner (video, preview).
+// The full view on the real scene: chips, swipe, ‹, phone back.
+// Real touches and Escape; the card comes back as it was left (stop and scroll).
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -130,15 +130,15 @@ namespace TileStories.Tests
         private IEnumerator TapChip(int page)
         {
             var chip = Takeover.Chips[page];
-            for (int frame = 0; frame < 60 && !Takeover.ChipStrip.worldBound.Contains(chip.worldBound.center); frame++)
+            for (int frame = 0; frame < 60 && !Takeover.ChipRow.worldBound.Contains(chip.worldBound.center); frame++)
             {
                 int step = page > Takeover.PageIndex ? 1 : -1;
-                var visible = Takeover.Chips.Children().Where(c => Takeover.ChipStrip.worldBound.Contains(c.worldBound.center)).ToList();
+                var visible = Takeover.Chips.Where(c => Takeover.ChipRow.worldBound.Contains(c.worldBound.center)).ToList();
                 var towards = step > 0 ? visible.Last() : visible.First();
                 yield return CardTestInput.Tap(towards.panel, towards.worldBound.center);
                 yield return CardTestInput.Settle(0.2f);
             }
-            Assert.IsTrue(Takeover.ChipStrip.worldBound.Contains(chip.worldBound.center), "precondition: chip " + page + " is in the strip's view");
+            Assert.IsTrue(Takeover.ChipRow.worldBound.Contains(chip.worldBound.center), "precondition: chip " + page + " is in the row's view");
             yield return CardTestInput.Tap(chip.panel, chip.worldBound.center);
             yield return CardTestInput.Settle(0.3f);
         }
@@ -158,53 +158,41 @@ namespace TileStories.Tests
 
         private List<string> Siblings(string key) => FullViewSiblingRule.Siblings(Nav.Model, BlockRegistry.Shared, key).ToList();
 
-        [Ignore("redesign: a contact sheet of the card's icons, no behaviour asserted; the card onto the global tokens G1-G43, M2b")]
         [UnityTest]
-        public IEnumerator TheCardsIcons_RenderAsOneSheet_OnAnUnreadChipAndOnTheChipBeingRead()
+        public IEnumerator AChipAndASwipe_TurnToASibling_Back_TheCardAsYouLeftIt_AndThePhonesBack_ThenTheCardsStops()
         {
-            var sheet = new VisualElement { name = "icon-contact-sheet" };
-            sheet.AddToClassList("ts-card");
-            sheet.AddToClassList("ts-theme-default");
-            sheet.AddToClassList("card-takeover");
-            sheet.style.position = Position.Absolute;
-            sheet.style.left = sheet.style.top = sheet.style.right = sheet.style.bottom = 0f;
-            sheet.style.flexDirection = FlexDirection.Row;
-            sheet.style.flexWrap = Wrap.Wrap;
-            sheet.style.alignContent = Align.FlexStart;
-            sheet.style.paddingTop = 40f;
-            Sheet.Layer.Add(sheet);
-            try
-            {
-                foreach (bool current in new[] { false, true })
-                    foreach (string key in CardIconKeys.All)
-                    {
-                        var cell = new VisualElement();
-                        cell.style.width = 54f;
-                        cell.style.alignItems = Align.Center;
-                        cell.style.marginBottom = 8f;
-                        var chip = new VisualElement();
-                        chip.AddToClassList("card-takeover__chip");
-                        chip.AddToClassList(TakeoverView.IconChipClass);
-                        if (current) chip.AddToClassList(TakeoverView.CurrentChipClass);
-                        chip.style.width = chip.style.height = 46f;
-                        var icon = CardIconKeys.Slot();
-                        CardIconKeys.Set(icon, key);
-                        icon.style.scale = new Scale(new Vector3(1.6f, 1.6f, 1f));
-                        chip.Add(icon);
-                        var label = new Label(key) { pickingMode = PickingMode.Ignore };
-                        label.style.fontSize = 9f;
-                        label.style.color = Color.white;
-                        cell.Add(chip);
-                        cell.Add(label);
-                        sheet.Add(cell);
-                    }
-                yield return CardTestInput.Settle(0.3f);
-                yield return CardGalleryChecks.Render("Card_icons_sheet_390");
-            }
-            finally
-            {
-                sheet.RemoveFromHierarchy();
-            }
+            yield return UseLanguage("en");
+            yield return OpenFull(Lamp);
+            yield return InViewAndStill(Stack.SlotOfBlock("block_22"));
+            float scroll = Scroll.scrollOffset.y;
+            var stop = Sheet.Stop;
+            Assert.Greater(scroll, 10f, "precondition: the card scrolled down to the block");
+            yield return OpenFullViewOf("block_22");
+            var siblings = Siblings("block_22");
+            int at = Takeover.PageIndex, to = at + 1 < Takeover.PageCount ? at + 1 : at - 1;
+            Assert.AreSame(Takeover.ChipRow, Takeover.Bar.FiltersRow, "the siblings' chips in the head's filter row");
+            yield return TapChip(to);
+            Assert.AreEqual(siblings[to], Sheet.FullView.BlockKey, "a chip turns to its sibling");
+            Assert.IsTrue(Takeover.Chips[to].On && !Takeover.Chips[at].On, "and is the one on");
+            yield return SwipeThePage(to > at ? -1 : +1);
+            Assert.AreEqual(siblings[at], Sheet.FullView.BlockKey, "a real sideways swipe turns back to it");
+            Assert.AreEqual(at, Takeover.PageIndex);
+            Assert.IsTrue(Takeover.Back.worldBound.width > 0f, "precondition: ‹ is drawn");
+            yield return CardTestInput.Tap(Takeover.Back.panel, Takeover.Back.worldBound.center);
+            yield return CardTestInput.Settle(0.6f);
+            Assert.IsFalse(Takeover.IsOpen, "‹ closes the full view");
+            Assert.AreEqual(stop, Sheet.Stop, "the card at the stop it was left at");
+            Assert.AreEqual(scroll, Scroll.scrollOffset.y, 2f, "and at its scroll");
+
+            yield return OpenFullViewOf("block_22");
+            yield return PressEscape();
+            Assert.IsFalse(Takeover.IsOpen, "the phone's back closes the full view first");
+            Assert.IsTrue(Sheet.IsOpen, "the card stays open");
+            Assert.AreEqual(stop, Sheet.Stop, "at its stop");
+            Assert.AreEqual(scroll, Scroll.scrollOffset.y, 2f, "and its scroll");
+            yield return PressEscape();
+            yield return CardTestInput.UntilSettled(Card.Sheet);
+            Assert.AreNotEqual(stop, Sheet.Stop, "the next back is the card's own (its stops through PathPage.BackLast)");
         }
 
         [UnityTest]
@@ -216,7 +204,7 @@ namespace TileStories.Tests
                 yield return OpenFull(Lamp);
                 yield return OpenFullViewOf("block_22");
                 Assert.Greater(Takeover.PageCount, 1, "precondition: the timeline has siblings");
-                var strip = Takeover.ChipStrip.worldBound;
+                var strip = Takeover.ChipRow.worldBound;
                 int at = Takeover.PageIndex;
                 foreach (int i in new[] { at - 1, at, at + 1 }.Where(i => i >= 0 && i < Takeover.PageCount))
                     Assert.IsTrue(strip.Contains(Takeover.Chips[i].worldBound.center), language + ": chip " + i + " in view around the current " + at
@@ -227,9 +215,9 @@ namespace TileStories.Tests
                     var chip = Takeover.Chips[i];
                     Assert.IsTrue(Sheet.Stack.TryGetEntryOfBlock(siblingKeys[i], out var entry), "precondition: the sibling is on the card");
                     BlockRegistry.Shared.TryGet(entry.Instance.kind, out var kind);
-                    Assert.AreEqual(kind.IconKey, CardIconKeys.KeyOf(Takeover.ChipIcon(i)), language + ": chip " + i + " wears its kind's icon");
+                    Assert.AreEqual(kind.IconKey, Takeover.ChipIconKey(i), language + ": chip " + i + " wears its kind's icon");
                     Assert.AreEqual(Nav.RowOf(siblingKeys[i]).Words, chip.tooltip, language + ": chip " + i + " is named by its block's words");
-                    Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(chip.worldBound.width, chip.worldBound.height + 2f * ((TsChip)chip).Slop),
+                    Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(chip.worldBound.width + 2f * chip.SlopX, chip.worldBound.height + 2f * chip.Slop),
                         language + ": chip " + i + " is a whole touch target (" + chip.worldBound.size + ")");
                 }
                 var words = Takeover.ChipWords(at);
@@ -253,7 +241,7 @@ namespace TileStories.Tests
             Assert.AreEqual(1, alone.Count, "precondition: AR holds one block");
             yield return OpenFullViewOf(alone.Targets[0]);
             Assert.AreEqual(1, Takeover.PageCount, "one page");
-            Assert.AreEqual(DisplayStyle.None, Takeover.ChipStrip.resolvedStyle.display, "no chips for a family of one");
+            Assert.IsNull(Takeover.Bar.FiltersRow, "no chips for a family of one");
             yield return SwipeThePage(+1, atHeight: 0.9f);
             Assert.IsTrue(Takeover.IsOpen, "a swipe there turns nothing and closes nothing");
             Assert.AreEqual(alone.Targets[0], Sheet.FullView.BlockKey);

@@ -1,0 +1,1685 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="57" result="Failed(Child)" total="57" passed="22" failed="34" inconclusive="0" skipped="1" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-29 04:03:18Z" end-time="2026-12-29 04:12:48Z" duration="570.3017289">
+  <test-suite type="TestSuite" id="9642" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2127" result="Failed" site="Child" start-time="2026-12-29 04:03:18Z" end-time="2026-12-29 04:12:48Z" duration="570.301729" total="57" passed="22" failed="34" inconclusive="0" skipped="1" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="SetUpFixture" id="1052" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="2093" result="Failed" site="Child" start-time="2026-12-29 04:03:18Z" end-time="2026-12-29 04:12:48Z" duration="570.286840" total="57" passed="22" failed="34" inconclusive="0" skipped="1" asserts="0">
+      <properties>
+        <property name="_PID" value="34884" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="3525" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2093" result="Failed" site="Child" start-time="2026-12-29 04:03:18Z" end-time="2026-12-29 04:12:48Z" duration="570.255605" total="57" passed="22" failed="34" inconclusive="0" skipped="1" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="3526" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="2093" result="Failed" site="Child" start-time="2026-12-29 04:03:18Z" end-time="2026-12-29 04:12:48Z" duration="570.241937" total="57" passed="22" failed="34" inconclusive="0" skipped="1" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1096" name="AzuOnCardSceneTests" fullname="TileStories.Tests.AzuOnCardSceneTests" classname="TileStories.Tests.AzuOnCardSceneTests" runstate="Runnable" testcasecount="15" result="Failed" site="Child" start-time="2026-12-29 04:03:18Z" end-time="2026-12-29 04:06:32Z" duration="193.373969" total="15" passed="0" failed="15" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="AppShell" />
+            </properties>
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 887ms.
+]]></output>
+            <test-case id="1100" name="FirstTimeOut_TheHandShowsDragMeHomeOnce" fullname="TileStories.Tests.AzuOnCardSceneTests.FirstTimeOut_TheHandShowsDragMeHomeOnce" methodname="FirstTimeOut_TheHandShowsDragMeHomeOnce" classname="TileStories.Tests.AzuOnCardSceneTests" runstate="Runnable" seed="1999242445" result="Failed" start-time="2026-12-29 04:03:23Z" end-time="2026-12-29 04:03:34Z" duration="11.403931" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  the corners on the tower (Scroll block_19)
+  Expected: True
+  But was:  False
+]]></message>
+                <stack-trace><![CDATA[at TileStories.Tests.AzuOnCardSceneTests+<Until>d__15.MoveNext () [0x0005c] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\AppShell\Tests\PlayMode\AzuOnCardSceneTests.cs:73
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1099" name="LongPress_PicksHimUp_TheCardDoesNotScroll_DropNear_Home_DropFar_HeStays_ADragWithoutIt_Scrolls" fullname="TileStories.Tests.AzuOnCardSceneTests.LongPress_PicksHimUp_TheCardDoesNotScroll_DropNear_Home_DropFar_HeStays_ADragWithoutIt_Scrolls" methodname="LongPress_PicksHimUp_TheCardDoesNotScroll_DropNear_Home_DropFar_HeStays_ADragWithoutIt_Scrolls" classname="TileStories.Tests.AzuOnCardSceneTests" runstate="Runnable" seed="490639474" result="Failed" start-time="2026-12-29 04:03:34Z" end-time="2026-12-29 04:03:46Z" duration="12.129814" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  the corners on the tower (Scroll block_19)
+  Expected: True
+  But was:  False
+]]></message>
+                <stack-trace><![CDATA[at TileStories.Tests.AzuOnCardSceneTests+<Until>d__15.MoveNext () [0x0005c] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\AppShell\Tests\PlayMode\AzuOnCardSceneTests.cs:73
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 34ms.
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1097" name="Playful_AShow_AzuWalksOutAndSitsOnThePicturesEdge_NeverOverTheCorners_TheButtonsShowTheStar" fullname="TileStories.Tests.AzuOnCardSceneTests.Playful_AShow_AzuWalksOutAndSitsOnThePicturesEdge_NeverOverTheCorners_TheButtonsShowTheStar" methodname="Playful_AShow_AzuWalksOutAndSitsOnThePicturesEdge_NeverOverTheCorners_TheButtonsShowTheStar" classname="TileStories.Tests.AzuOnCardSceneTests" runstate="Runnable" seed="691005157" result="Failed" start-time="2026-12-29 04:03:46Z" end-time="2026-12-29 04:03:58Z" duration="12.092563" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  the corners on the tower (Scroll block_19)
+  Expected: True
+  But was:  False
+]]></message>
+                <stack-trace><![CDATA[at TileStories.Tests.AzuOnCardSceneTests+<Until>d__15.MoveNext () [0x0005c] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\AppShell\Tests\PlayMode\AzuOnCardSceneTests.cs:73
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 35ms.
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1098" name="Playful_NoSitOnPose_HeStandsAtTheScreenEdgeOnTheThingsSide_Pointing" fullname="TileStories.Tests.AzuOnCardSceneTests.Playful_NoSitOnPose_HeStandsAtTheScreenEdgeOnTheThingsSide_Pointing" methodname="Playful_NoSitOnPose_HeStandsAtTheScreenEdgeOnTheThingsSide_Pointing" classname="TileStories.Tests.AzuOnCardSceneTests" runstate="Runnable" seed="532405163" result="Failed" start-time="2026-12-29 04:03:58Z" end-time="2026-12-29 04:04:11Z" duration="12.103887" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  the corners on the tower (Scroll block_19)
+  Expected: True
+  But was:  False
+]]></message>
+                <stack-trace><![CDATA[at TileStories.Tests.AzuOnCardSceneTests+<Until>d__15.MoveNext () [0x0005c] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\AppShell\Tests\PlayMode\AzuOnCardSceneTests.cs:73
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 45ms.
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1101" name="Premium_AndReduceMotion_HeStays_TheButtonLooksTowardTheThing" fullname="TileStories.Tests.AzuOnCardSceneTests.Premium_AndReduceMotion_HeStays_TheButtonLooksTowardTheThing" methodname="Premium_AndReduceMotion_HeStays_TheButtonLooksTowardTheThing" classname="TileStories.Tests.AzuOnCardSceneTests" runstate="Runnable" seed="878921032" result="Failed" start-time="2026-12-29 04:04:11Z" end-time="2026-12-29 04:04:23Z" duration="12.077713" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  the corners on the tower (Scroll block_19)
+  Expected: True
+  But was:  False
+]]></message>
+                <stack-trace><![CDATA[at TileStories.Tests.AzuOnCardSceneTests+<Until>d__15.MoveNext () [0x0005c] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\AppShell\Tests\PlayMode\AzuOnCardSceneTests.cs:73
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 38ms.
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1106" name="Prints_AzuOnTheCard" fullname="TileStories.Tests.AzuOnCardSceneTests.Prints_AzuOnTheCard" classname="TileStories.Tests.AzuOnCardSceneTests" runstate="Explicit" testcasecount="4" result="Failed" site="Child" start-time="2026-12-29 04:04:23Z" end-time="2026-12-29 04:05:12Z" duration="49.428598" total="4" passed="0" failed="4" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="the visual walk: prints only" />
+              </properties>
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1102" name="Prints_AzuOnTheCard(&quot;premium&quot;,&quot;light&quot;)" fullname="TileStories.Tests.AzuOnCardSceneTests.Prints_AzuOnTheCard(&quot;premium&quot;,&quot;light&quot;)" methodname="Prints_AzuOnTheCard" classname="TileStories.Tests.AzuOnCardSceneTests" runstate="Runnable" seed="414649140" result="Failed" start-time="2026-12-29 04:04:23Z" end-time="2026-12-29 04:04:35Z" duration="12.137596" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  the corners on the tower (Scroll block_19)
+  Expected: True
+  But was:  False
+]]></message>
+                  <stack-trace><![CDATA[at TileStories.Tests.AzuOnCardSceneTests+<Until>d__15.MoveNext () [0x0005c] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\AppShell\Tests\PlayMode\AzuOnCardSceneTests.cs:73
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 35ms.
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1103" name="Prints_AzuOnTheCard(&quot;premium&quot;,&quot;dark&quot;)" fullname="TileStories.Tests.AzuOnCardSceneTests.Prints_AzuOnTheCard(&quot;premium&quot;,&quot;dark&quot;)" methodname="Prints_AzuOnTheCard" classname="TileStories.Tests.AzuOnCardSceneTests" runstate="Runnable" seed="2033277168" result="Failed" start-time="2026-12-29 04:04:35Z" end-time="2026-12-29 04:04:47Z" duration="12.442422" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  the corners on the tower (Scroll block_19)
+  Expected: True
+  But was:  False
+]]></message>
+                  <stack-trace><![CDATA[at TileStories.Tests.AzuOnCardSceneTests+<Until>d__15.MoveNext () [0x0005c] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\AppShell\Tests\PlayMode\AzuOnCardSceneTests.cs:73
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 35ms.
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1104" name="Prints_AzuOnTheCard(&quot;playful&quot;,&quot;light&quot;)" fullname="TileStories.Tests.AzuOnCardSceneTests.Prints_AzuOnTheCard(&quot;playful&quot;,&quot;light&quot;)" methodname="Prints_AzuOnTheCard" classname="TileStories.Tests.AzuOnCardSceneTests" runstate="Runnable" seed="1155171232" result="Failed" start-time="2026-12-29 04:04:47Z" end-time="2026-12-29 04:05:00Z" duration="12.239489" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  the corners on the tower (Scroll block_19)
+  Expected: True
+  But was:  False
+]]></message>
+                  <stack-trace><![CDATA[at TileStories.Tests.AzuOnCardSceneTests+<Until>d__15.MoveNext () [0x0005c] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\AppShell\Tests\PlayMode\AzuOnCardSceneTests.cs:73
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 35ms.
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1105" name="Prints_AzuOnTheCard(&quot;playful&quot;,&quot;dark&quot;)" fullname="TileStories.Tests.AzuOnCardSceneTests.Prints_AzuOnTheCard(&quot;playful&quot;,&quot;dark&quot;)" methodname="Prints_AzuOnTheCard" classname="TileStories.Tests.AzuOnCardSceneTests" runstate="Runnable" seed="1931617770" result="Failed" start-time="2026-12-29 04:05:00Z" end-time="2026-12-29 04:05:12Z" duration="12.590955" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  the corners on the tower (Scroll block_19)
+  Expected: True
+  But was:  False
+]]></message>
+                  <stack-trace><![CDATA[at TileStories.Tests.AzuOnCardSceneTests+<Until>d__15.MoveNext () [0x0005c] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\AppShell\Tests\PlayMode\AzuOnCardSceneTests.cs:73
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 34ms.
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="1111" name="Prints_Formats" fullname="TileStories.Tests.AzuOnCardSceneTests.Prints_Formats" classname="TileStories.Tests.AzuOnCardSceneTests" runstate="Explicit" testcasecount="4" result="Failed" site="Child" start-time="2026-12-29 04:05:12Z" end-time="2026-12-29 04:06:03Z" duration="51.332926" total="4" passed="0" failed="4" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="the visual walk: the formats, sitting" />
+              </properties>
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1107" name="Prints_Formats(&quot;phone_portrait&quot;)" fullname="TileStories.Tests.AzuOnCardSceneTests.Prints_Formats(&quot;phone_portrait&quot;)" methodname="Prints_Formats" classname="TileStories.Tests.AzuOnCardSceneTests" runstate="Runnable" seed="797635010" result="Failed" start-time="2026-12-29 04:05:12Z" end-time="2026-12-29 04:05:25Z" duration="12.404328" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  the corners on the tower (Scroll block_19)
+  Expected: True
+  But was:  False
+]]></message>
+                  <stack-trace><![CDATA[at TileStories.Tests.AzuOnCardSceneTests+<Until>d__15.MoveNext () [0x0005c] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\AppShell\Tests\PlayMode\AzuOnCardSceneTests.cs:73
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 35ms.
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1108" name="Prints_Formats(&quot;phone_landscape&quot;)" fullname="TileStories.Tests.AzuOnCardSceneTests.Prints_Formats(&quot;phone_landscape&quot;)" methodname="Prints_Formats" classname="TileStories.Tests.AzuOnCardSceneTests" runstate="Runnable" seed="530926914" result="Failed" start-time="2026-12-29 04:05:25Z" end-time="2026-12-29 04:05:37Z" duration="12.597206" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  the corners on the tower (Scroll block_19)
+  Expected: True
+  But was:  False
+]]></message>
+                  <stack-trace><![CDATA[at TileStories.Tests.AzuOnCardSceneTests+<Until>d__15.MoveNext () [0x0005c] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\AppShell\Tests\PlayMode\AzuOnCardSceneTests.cs:73
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 38ms.
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1109" name="Prints_Formats(&quot;tablet_portrait&quot;)" fullname="TileStories.Tests.AzuOnCardSceneTests.Prints_Formats(&quot;tablet_portrait&quot;)" methodname="Prints_Formats" classname="TileStories.Tests.AzuOnCardSceneTests" runstate="Runnable" seed="1768909858" result="Failed" start-time="2026-12-29 04:05:37Z" end-time="2026-12-29 04:05:51Z" duration="13.561435" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  the corners on the tower (Scroll block_19)
+  Expected: True
+  But was:  False
+]]></message>
+                  <stack-trace><![CDATA[at TileStories.Tests.AzuOnCardSceneTests+<Until>d__15.MoveNext () [0x0005c] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\AppShell\Tests\PlayMode\AzuOnCardSceneTests.cs:73
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 35ms.
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1110" name="Prints_Formats(&quot;tablet_landscape&quot;)" fullname="TileStories.Tests.AzuOnCardSceneTests.Prints_Formats(&quot;tablet_landscape&quot;)" methodname="Prints_Formats" classname="TileStories.Tests.AzuOnCardSceneTests" runstate="Runnable" seed="1306476293" result="Failed" start-time="2026-12-29 04:05:51Z" end-time="2026-12-29 04:06:03Z" duration="12.751884" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  the corners on the tower (Scroll block_19)
+  Expected: True
+  But was:  False
+]]></message>
+                  <stack-trace><![CDATA[at TileStories.Tests.AzuOnCardSceneTests+<Until>d__15.MoveNext () [0x0005c] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\AppShell\Tests\PlayMode\AzuOnCardSceneTests.cs:73
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 35ms.
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="1114" name="Prints_GestureMid" fullname="TileStories.Tests.AzuOnCardSceneTests.Prints_GestureMid" classname="TileStories.Tests.AzuOnCardSceneTests" runstate="Explicit" testcasecount="2" result="Failed" site="Child" start-time="2026-12-29 04:06:03Z" end-time="2026-12-29 04:06:29Z" duration="25.758487" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1112" name="Prints_GestureMid(&quot;before&quot;)" fullname="TileStories.Tests.AzuOnCardSceneTests.Prints_GestureMid(&quot;before&quot;)" methodname="Prints_GestureMid" classname="TileStories.Tests.AzuOnCardSceneTests" runstate="Runnable" seed="855664528" result="Failed" start-time="2026-12-29 04:06:03Z" end-time="2026-12-29 04:06:16Z" duration="12.593159" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  the corners on the tower (Scroll block_19)
+  Expected: True
+  But was:  False
+]]></message>
+                  <stack-trace><![CDATA[at TileStories.Tests.AzuOnCardSceneTests+<Until>d__15.MoveNext () [0x0005c] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\AppShell\Tests\PlayMode\AzuOnCardSceneTests.cs:73
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 35ms.
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1113" name="Prints_GestureMid(&quot;after&quot;)" fullname="TileStories.Tests.AzuOnCardSceneTests.Prints_GestureMid(&quot;after&quot;)" methodname="Prints_GestureMid" classname="TileStories.Tests.AzuOnCardSceneTests" runstate="Runnable" seed="2103054339" result="Failed" start-time="2026-12-29 04:06:16Z" end-time="2026-12-29 04:06:29Z" duration="13.149354" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  the corners on the tower (Scroll block_19)
+  Expected: True
+  But was:  False
+]]></message>
+                  <stack-trace><![CDATA[at TileStories.Tests.AzuOnCardSceneTests+<Until>d__15.MoveNext () [0x0005c] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\AppShell\Tests\PlayMode\AzuOnCardSceneTests.cs:73
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 38ms.
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 38ms.
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestFixture" id="1173" name="CueFrameSceneTests" fullname="TileStories.Tests.CueFrameSceneTests" classname="TileStories.Tests.CueFrameSceneTests" runstate="Runnable" testcasecount="2" result="Failed" site="Child" start-time="2026-12-29 04:06:32Z" end-time="2026-12-29 04:06:37Z" duration="5.357283" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="AppShell" />
+            </properties>
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 36ms.
+]]></output>
+            <test-case id="1175" name="ACueWhoseDetailIsGone_MarksNothing_AndAWarningNamesItByItsWord" fullname="TileStories.Tests.CueFrameSceneTests.ACueWhoseDetailIsGone_MarksNothing_AndAWarningNamesItByItsWord" methodname="ACueWhoseDetailIsGone_MarksNothing_AndAWarningNamesItByItsWord" classname="TileStories.Tests.CueFrameSceneTests" runstate="Runnable" seed="461843799" result="Failed" label="Error" start-time="2026-12-29 04:06:34Z" end-time="2026-12-29 04:06:34Z" duration="0.250507" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[System.InvalidOperationException : Sequence contains no matching element]]></message>
+                <stack-trace><![CDATA[  at System.Linq.Enumerable.Single[TSource] (System.Collections.Generic.IEnumerable`1[T] source, System.Func`2[T,TResult] predicate) [0x00070] in <80564d689e48448fa2a7101993ee7201>:0 
+  at TileStories.Tests.CueFrameSceneTests.get_File0 () [0x00000] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\AppShell\Tests\PlayMode\CueFrameSceneTests.cs:51 
+  at TileStories.Tests.CueFrameSceneTests+<Open>d__12.MoveNext () [0x000d9] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\AppShell\Tests\PlayMode\CueFrameSceneTests.cs:58 
+  at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44 ]]></stack-trace>
+              </failure>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1174" name="EachWord_PutsTheMarkOnItsDetail_InTheLinesOrder" fullname="TileStories.Tests.CueFrameSceneTests.EachWord_PutsTheMarkOnItsDetail_InTheLinesOrder" methodname="EachWord_PutsTheMarkOnItsDetail_InTheLinesOrder" classname="TileStories.Tests.CueFrameSceneTests" runstate="Runnable" seed="1220629397" result="Failed" label="Error" start-time="2026-12-29 04:06:34Z" end-time="2026-12-29 04:06:37Z" duration="2.630377" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[System.InvalidOperationException : Sequence contains no matching element]]></message>
+                <stack-trace><![CDATA[  at System.Linq.Enumerable.Single[TSource] (System.Collections.Generic.IEnumerable`1[T] source, System.Func`2[T,TResult] predicate) [0x00070] in <80564d689e48448fa2a7101993ee7201>:0 
+  at TileStories.Tests.CueFrameSceneTests.get_File0 () [0x00000] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\AppShell\Tests\PlayMode\CueFrameSceneTests.cs:51 
+  at TileStories.Tests.CueFrameSceneTests+<Open>d__12.MoveNext () [0x000d9] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\AppShell\Tests\PlayMode\CueFrameSceneTests.cs:58 
+  at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44 ]]></stack-trace>
+              </failure>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 36ms.
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1256" name="GuideShowSceneTests" fullname="TileStories.Tests.GuideShowSceneTests" classname="TileStories.Tests.GuideShowSceneTests" runstate="Runnable" testcasecount="10" result="Failed" site="Child" start-time="2026-12-29 04:06:37Z" end-time="2026-12-29 04:07:58Z" duration="80.791459" total="10" passed="1" failed="9" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="AppShell" />
+            </properties>
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 35ms.
+]]></output>
+            <test-suite type="ParameterizedMethod" id="1263" name="AfterAShow_TheBarsLitGuideItem_GoesWithTheBar_OnPhoneAndTablet" fullname="TileStories.Tests.GuideShowSceneTests.AfterAShow_TheBarsLitGuideItem_GoesWithTheBar_OnPhoneAndTablet" classname="TileStories.Tests.GuideShowSceneTests" runstate="Runnable" testcasecount="2" result="Failed" site="Child" start-time="2026-12-29 04:06:39Z" end-time="2026-12-29 04:06:47Z" duration="7.170289" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1261" name="AfterAShow_TheBarsLitGuideItem_GoesWithTheBar_OnPhoneAndTablet(390)" fullname="TileStories.Tests.GuideShowSceneTests.AfterAShow_TheBarsLitGuideItem_GoesWithTheBar_OnPhoneAndTablet(390)" methodname="AfterAShow_TheBarsLitGuideItem_GoesWithTheBar_OnPhoneAndTablet" classname="TileStories.Tests.GuideShowSceneTests" runstate="Runnable" seed="52289865" result="Failed" start-time="2026-12-29 04:06:39Z" end-time="2026-12-29 04:06:42Z" duration="2.357589" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected: True
+  But was:  False
+]]></message>
+                  <stack-trace><![CDATA[at TileStories.Tests.GuideShowSceneTests+<AfterAShow_TheBarsLitGuideItem_GoesWithTheBar_OnPhoneAndTablet>d__26.MoveNext () [0x000e0] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\AppShell\Tests\PlayMode\GuideShowSceneTests.cs:214
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1262" name="AfterAShow_TheBarsLitGuideItem_GoesWithTheBar_OnPhoneAndTablet(820)" fullname="TileStories.Tests.GuideShowSceneTests.AfterAShow_TheBarsLitGuideItem_GoesWithTheBar_OnPhoneAndTablet(820)" methodname="AfterAShow_TheBarsLitGuideItem_GoesWithTheBar_OnPhoneAndTablet" classname="TileStories.Tests.GuideShowSceneTests" runstate="Runnable" seed="2145128152" result="Failed" start-time="2026-12-29 04:06:42Z" end-time="2026-12-29 04:06:47Z" duration="4.796337" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected: True
+  But was:  False
+]]></message>
+                  <stack-trace><![CDATA[at TileStories.Tests.GuideShowSceneTests+<AfterAShow_TheBarsLitGuideItem_GoesWithTheBar_OnPhoneAndTablet>d__26.MoveNext () [0x000e0] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\AppShell\Tests\PlayMode\GuideShowSceneTests.cs:214
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 34ms.
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-case id="1260" name="AnUnknownBlock_ShowsNothing_AndNoBlockIsNotOffered" fullname="TileStories.Tests.GuideShowSceneTests.AnUnknownBlock_ShowsNothing_AndNoBlockIsNotOffered" methodname="AnUnknownBlock_ShowsNothing_AndNoBlockIsNotOffered" classname="TileStories.Tests.GuideShowSceneTests" runstate="Runnable" seed="304352935" result="Failed" start-time="2026-12-29 04:06:47Z" end-time="2026-12-29 04:06:50Z" duration="3.893466" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  precondition: painting's card at Half
+  Expected: True
+  But was:  False
+]]></message>
+                <stack-trace><![CDATA[at TileStories.Tests.GuideShowSceneTests+<Open>d__17.MoveNext () [0x001ba] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\AppShell\Tests\PlayMode\GuideShowSceneTests.cs:70
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 36ms.
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1257" name="AShow_FoldsThePanelIntoTheMini_LightsThePoint_TheEndKeepsIt_UpBringsTheChatBack" fullname="TileStories.Tests.GuideShowSceneTests.AShow_FoldsThePanelIntoTheMini_LightsThePoint_TheEndKeepsIt_UpBringsTheChatBack" methodname="AShow_FoldsThePanelIntoTheMini_LightsThePoint_TheEndKeepsIt_UpBringsTheChatBack" classname="TileStories.Tests.GuideShowSceneTests" runstate="Runnable" seed="1327727090" result="Failed" start-time="2026-12-29 04:06:50Z" end-time="2026-12-29 04:06:54Z" duration="3.926833" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  precondition: painting's card at Half
+  Expected: True
+  But was:  False
+]]></message>
+                <stack-trace><![CDATA[at TileStories.Tests.GuideShowSceneTests+<Open>d__17.MoveNext () [0x001ba] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\AppShell\Tests\PlayMode\GuideShowSceneTests.cs:70
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 35ms.
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1259" name="FromTheMini_TheCardRises_AndTheGuidesMiniStandsAtItsFoot" fullname="TileStories.Tests.GuideShowSceneTests.FromTheMini_TheCardRises_AndTheGuidesMiniStandsAtItsFoot" methodname="FromTheMini_TheCardRises_AndTheGuidesMiniStandsAtItsFoot" classname="TileStories.Tests.GuideShowSceneTests" runstate="Runnable" seed="467796134" result="Failed" start-time="2026-12-29 04:06:54Z" end-time="2026-12-29 04:06:58Z" duration="3.640763" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  Expected: True
+  But was:  False
+]]></message>
+                <stack-trace><![CDATA[at TileStories.Tests.GuideShowSceneTests+<FromTheMini_TheCardRises_AndTheGuidesMiniStandsAtItsFoot>d__24.MoveNext () [0x0004b] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\AppShell\Tests\PlayMode\GuideShowSceneTests.cs:188
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 36ms.
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1268" name="Prints_PanelMiniLitChat_APoorPlace_PhoneAndTablet" fullname="TileStories.Tests.GuideShowSceneTests.Prints_PanelMiniLitChat_APoorPlace_PhoneAndTablet" classname="TileStories.Tests.GuideShowSceneTests" runstate="Explicit" testcasecount="4" result="Failed" site="Child" start-time="2026-12-29 04:06:58Z" end-time="2026-12-29 04:07:49Z" duration="50.831747" total="4" passed="0" failed="4" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="print walk" />
+              </properties>
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1264" name="Prints_PanelMiniLitChat_APoorPlace_PhoneAndTablet(&quot;premium&quot;,&quot;light&quot;)" fullname="TileStories.Tests.GuideShowSceneTests.Prints_PanelMiniLitChat_APoorPlace_PhoneAndTablet(&quot;premium&quot;,&quot;light&quot;)" methodname="Prints_PanelMiniLitChat_APoorPlace_PhoneAndTablet" classname="TileStories.Tests.GuideShowSceneTests" runstate="Runnable" seed="1596259402" result="Failed" start-time="2026-12-29 04:06:58Z" end-time="2026-12-29 04:07:10Z" duration="12.002570" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  the block is lit
+  Expected: not null
+  But was:  null
+]]></message>
+                  <stack-trace><![CDATA[at TileStories.Tests.GuideShowSceneTests+<UntilShown>d__20.MoveNext () [0x00080] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\AppShell\Tests\PlayMode\GuideShowSceneTests.cs:94
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 35ms.
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1265" name="Prints_PanelMiniLitChat_APoorPlace_PhoneAndTablet(&quot;premium&quot;,&quot;dark&quot;)" fullname="TileStories.Tests.GuideShowSceneTests.Prints_PanelMiniLitChat_APoorPlace_PhoneAndTablet(&quot;premium&quot;,&quot;dark&quot;)" methodname="Prints_PanelMiniLitChat_APoorPlace_PhoneAndTablet" classname="TileStories.Tests.GuideShowSceneTests" runstate="Runnable" seed="167652230" result="Failed" start-time="2026-12-29 04:07:10Z" end-time="2026-12-29 04:07:22Z" duration="12.034171" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  the block is lit
+  Expected: not null
+  But was:  null
+]]></message>
+                  <stack-trace><![CDATA[at TileStories.Tests.GuideShowSceneTests+<UntilShown>d__20.MoveNext () [0x00080] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\AppShell\Tests\PlayMode\GuideShowSceneTests.cs:94
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 35ms.
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1266" name="Prints_PanelMiniLitChat_APoorPlace_PhoneAndTablet(&quot;playful&quot;,&quot;light&quot;)" fullname="TileStories.Tests.GuideShowSceneTests.Prints_PanelMiniLitChat_APoorPlace_PhoneAndTablet(&quot;playful&quot;,&quot;light&quot;)" methodname="Prints_PanelMiniLitChat_APoorPlace_PhoneAndTablet" classname="TileStories.Tests.GuideShowSceneTests" runstate="Runnable" seed="658975260" result="Failed" start-time="2026-12-29 04:07:22Z" end-time="2026-12-29 04:07:36Z" duration="13.444904" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  the block is lit
+  Expected: not null
+  But was:  null
+]]></message>
+                  <stack-trace><![CDATA[at TileStories.Tests.GuideShowSceneTests+<UntilShown>d__20.MoveNext () [0x00080] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\AppShell\Tests\PlayMode\GuideShowSceneTests.cs:94
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 35ms.
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1267" name="Prints_PanelMiniLitChat_APoorPlace_PhoneAndTablet(&quot;playful&quot;,&quot;dark&quot;)" fullname="TileStories.Tests.GuideShowSceneTests.Prints_PanelMiniLitChat_APoorPlace_PhoneAndTablet(&quot;playful&quot;,&quot;dark&quot;)" methodname="Prints_PanelMiniLitChat_APoorPlace_PhoneAndTablet" classname="TileStories.Tests.GuideShowSceneTests" runstate="Runnable" seed="2098853872" result="Failed" start-time="2026-12-29 04:07:36Z" end-time="2026-12-29 04:07:49Z" duration="13.331661" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  the block is lit
+  Expected: not null
+  But was:  null
+]]></message>
+                  <stack-trace><![CDATA[at TileStories.Tests.GuideShowSceneTests+<UntilShown>d__20.MoveNext () [0x00080] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\AppShell\Tests\PlayMode\GuideShowSceneTests.cs:94
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 34ms.
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-case id="1258" name="Stay_LeavesThePanelOpen_ABlockGetsTheGoldBar_NoRingNoRim" fullname="TileStories.Tests.GuideShowSceneTests.Stay_LeavesThePanelOpen_ABlockGetsTheGoldBar_NoRingNoRim" methodname="Stay_LeavesThePanelOpen_ABlockGetsTheGoldBar_NoRingNoRim" classname="TileStories.Tests.GuideShowSceneTests" runstate="Runnable" seed="1933224558" result="Passed" start-time="2026-12-29 04:07:49Z" end-time="2026-12-29 04:07:55Z" duration="6.434306" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 35ms.
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_21 variant= value=about
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_21 variant= value=about
+
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 35ms.
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2190" name="PoiCardFullViewSiblingsSceneTests" fullname="TileStories.Tests.PoiCardFullViewSiblingsSceneTests" classname="TileStories.Tests.PoiCardFullViewSiblingsSceneTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-29 04:07:58Z" end-time="2026-12-29 04:08:16Z" duration="18.163705" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Card" />
+            </properties>
+            <test-case id="2191" name="AChipAndASwipe_TurnToASibling_Back_TheCardAsYouLeftIt_AndThePhonesBack_ThenTheCardsStops" fullname="TileStories.Tests.PoiCardFullViewSiblingsSceneTests.AChipAndASwipe_TurnToASibling_Back_TheCardAsYouLeftIt_AndThePhonesBack_ThenTheCardsStops" methodname="AChipAndASwipe_TurnToASibling_Back_TheCardAsYouLeftIt_AndThePhonesBack_ThenTheCardsStops" classname="TileStories.Tests.PoiCardFullViewSiblingsSceneTests" runstate="Runnable" seed="1856042189" result="Passed" start-time="2026-12-29 04:07:58Z" end-time="2026-12-29 04:08:07Z" duration="8.815783" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 36ms.
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="2192" name="AFamilyOfOne_DrawsNoChips_AndARealSwipeThereTurnsNothing_AndAFullViewWithSiblingsRendersInBothLanguages" fullname="TileStories.Tests.PoiCardFullViewSiblingsSceneTests.AFamilyOfOne_DrawsNoChips_AndARealSwipeThereTurnsNothing_AndAFullViewWithSiblingsRendersInBothLanguages" methodname="AFamilyOfOne_DrawsNoChips_AndARealSwipeThereTurnsNothing_AndAFullViewWithSiblingsRendersInBothLanguages" classname="TileStories.Tests.PoiCardFullViewSiblingsSceneTests" runstate="Runnable" seed="545259939" result="Passed" start-time="2026-12-29 04:08:07Z" end-time="2026-12-29 04:08:16Z" duration="9.326618" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 36ms.
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2493" name="PoiCardTapZoomTests" fullname="TileStories.Tests.PoiCardTapZoomTests" classname="TileStories.Tests.PoiCardTapZoomTests" runstate="Runnable" testcasecount="7" result="Skipped" label="Ignored" start-time="2026-12-29 04:08:16Z" end-time="2026-12-29 04:08:36Z" duration="19.923609" total="7" passed="6" failed="0" inconclusive="0" skipped="1" asserts="0">
+            <properties>
+              <property name="Category" value="Card" />
+            </properties>
+            <reason>
+              <message><![CDATA[One or more child tests were ignored]]></message>
+            </reason>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 35ms.
+]]></output>
+            <test-case id="2495" name="ARealPinch_OnEmptyCameraSpace_NeverZoomsTheCamera" fullname="TileStories.Tests.PoiCardTapZoomTests.ARealPinch_OnEmptyCameraSpace_NeverZoomsTheCamera" methodname="ARealPinch_OnEmptyCameraSpace_NeverZoomsTheCamera" classname="TileStories.Tests.PoiCardTapZoomTests" runstate="Runnable" seed="2060787694" result="Passed" start-time="2026-12-29 04:08:18Z" end-time="2026-12-29 04:08:20Z" duration="1.179522" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="2497" name="ARealPinch_OnTheCard_IsTheCardsGesture_TheCameraNeverZooms" fullname="TileStories.Tests.PoiCardTapZoomTests.ARealPinch_OnTheCard_IsTheCardsGesture_TheCameraNeverZooms" methodname="ARealPinch_OnTheCard_IsTheCardsGesture_TheCameraNeverZooms" classname="TileStories.Tests.PoiCardTapZoomTests" runstate="Runnable" seed="570364015" result="Passed" start-time="2026-12-29 04:08:20Z" end-time="2026-12-29 04:08:22Z" duration="2.148883" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="2496" name="ARealPinch_OnTheFlatWall_ZoomsThePhoto_ButNotWhenItStartsOnTheCard" fullname="TileStories.Tests.PoiCardTapZoomTests.ARealPinch_OnTheFlatWall_ZoomsThePhoto_ButNotWhenItStartsOnTheCard" methodname="ARealPinch_OnTheFlatWall_ZoomsThePhoto_ButNotWhenItStartsOnTheCard" classname="TileStories.Tests.PoiCardTapZoomTests" runstate="Runnable" seed="244632764" result="Passed" start-time="2026-12-29 04:08:22Z" end-time="2026-12-29 04:08:25Z" duration="2.894387" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+
+IgnoreFailingMessages:true
+TileStories: [FlatWall] left
+]]></output>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="2501" name="ARealTapOnAStoryPagesBack_ReturnsToTheCard_AtItsScroll_AndNeverClosesIt" fullname="TileStories.Tests.PoiCardTapZoomTests.ARealTapOnAStoryPagesBack_ReturnsToTheCard_AtItsScroll_AndNeverClosesIt" classname="TileStories.Tests.PoiCardTapZoomTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-29 04:08:25Z" end-time="2026-12-29 04:08:32Z" duration="7.541356" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <test-case id="2499" name="ARealTapOnAStoryPagesBack_ReturnsToTheCard_AtItsScroll_AndNeverClosesIt(&quot;camera_strip&quot;)" fullname="TileStories.Tests.PoiCardTapZoomTests.ARealTapOnAStoryPagesBack_ReturnsToTheCard_AtItsScroll_AndNeverClosesIt(&quot;camera_strip&quot;)" methodname="ARealTapOnAStoryPagesBack_ReturnsToTheCard_AtItsScroll_AndNeverClosesIt" classname="TileStories.Tests.PoiCardTapZoomTests" runstate="Runnable" seed="1359768788" result="Passed" start-time="2026-12-29 04:08:25Z" end-time="2026-12-29 04:08:28Z" duration="3.430361" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="2500" name="ARealTapOnAStoryPagesBack_ReturnsToTheCard_AtItsScroll_AndNeverClosesIt(&quot;top&quot;)" fullname="TileStories.Tests.PoiCardTapZoomTests.ARealTapOnAStoryPagesBack_ReturnsToTheCard_AtItsScroll_AndNeverClosesIt(&quot;top&quot;)" methodname="ARealTapOnAStoryPagesBack_ReturnsToTheCard_AtItsScroll_AndNeverClosesIt" classname="TileStories.Tests.PoiCardTapZoomTests" runstate="Runnable" seed="1580492456" result="Passed" start-time="2026-12-29 04:08:28Z" end-time="2026-12-29 04:08:32Z" duration="4.094176" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-case id="2494" name="OneRealTap_OnEmptySpace_ClosesTheCardAtOnce_AndNeverTouchesTheCamera" fullname="TileStories.Tests.PoiCardTapZoomTests.OneRealTap_OnEmptySpace_ClosesTheCardAtOnce_AndNeverTouchesTheCamera" methodname="OneRealTap_OnEmptySpace_ClosesTheCardAtOnce_AndNeverTouchesTheCamera" classname="TileStories.Tests.PoiCardTapZoomTests" runstate="Runnable" seed="1335864998" result="Passed" start-time="2026-12-29 04:08:32Z" end-time="2026-12-29 04:08:33Z" duration="0.973571" asserts="0">
+              <properties>
+                <property name="Category" value="Core" />
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="2498" name="TheLampsTrueFalseStatement_ARealVerticalFingerScrollsTheStack_AndAnswersNothing_ARealSidewaysSwipeAnswers" fullname="TileStories.Tests.PoiCardTapZoomTests.TheLampsTrueFalseStatement_ARealVerticalFingerScrollsTheStack_AndAnswersNothing_ARealSidewaysSwipeAnswers" methodname="TheLampsTrueFalseStatement_ARealVerticalFingerScrollsTheStack_AndAnswersNothing_ARealSidewaysSwipeAnswers" classname="TileStories.Tests.PoiCardTapZoomTests" runstate="Ignored" seed="827686840" result="Skipped" label="Ignored" start-time="2026-12-29 04:08:33Z" end-time="2026-12-29 04:08:33Z" duration="0.000377" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="S4a finding -- _Test_Suite_1.md F4: since S4a the vertical and the sideways halves never pass in one run under real Input System fingers; owner: the next card block, M2b" />
+              </properties>
+              <reason>
+                <message><![CDATA[S4a finding -- _Test_Suite_1.md F4: since S4a the vertical and the sideways halves never pass in one run under real Input System fingers; owner: the next card block, M2b]]></message>
+              </reason>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 35ms.
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1633" name="ShowFrameSceneTests" fullname="TileStories.Tests.ShowFrameSceneTests" classname="TileStories.Tests.ShowFrameSceneTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-29 04:08:36Z" end-time="2026-12-29 04:10:21Z" duration="105.017229" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="AppShell" />
+            </properties>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 35ms.
+]]></output>
+            <test-case id="1634" name="ABigDetail_GetsTheCornersOnly_EachCorner28PercentOfTheShorterSide" fullname="TileStories.Tests.ShowFrameSceneTests.ABigDetail_GetsTheCornersOnly_EachCorner28PercentOfTheShorterSide" methodname="ABigDetail_GetsTheCornersOnly_EachCorner28PercentOfTheShorterSide" classname="TileStories.Tests.ShowFrameSceneTests" runstate="Runnable" seed="1028937768" result="Passed" start-time="2026-12-29 04:08:38Z" end-time="2026-12-29 04:08:41Z" duration="2.933564" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1635" name="ANewFrame_FliesIn_RunsItsLightOnce_ThenOnlyTheCornersBreathe_NothingDimmed" fullname="TileStories.Tests.ShowFrameSceneTests.ANewFrame_FliesIn_RunsItsLightOnce_ThenOnlyTheCornersBreathe_NothingDimmed" methodname="ANewFrame_FliesIn_RunsItsLightOnce_ThenOnlyTheCornersBreathe_NothingDimmed" classname="TileStories.Tests.ShowFrameSceneTests" runstate="Runnable" seed="1000617893" result="Passed" start-time="2026-12-29 04:08:41Z" end-time="2026-12-29 04:08:47Z" duration="5.781547" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1637" name="OnTheWall_TheSameRule_DrivesOneLineMesh_FlushOnTheSurface_StillUnderReduce" fullname="TileStories.Tests.ShowFrameSceneTests.OnTheWall_TheSameRule_DrivesOneLineMesh_FlushOnTheSurface_StillUnderReduce" methodname="OnTheWall_TheSameRule_DrivesOneLineMesh_FlushOnTheSurface_StillUnderReduce" classname="TileStories.Tests.ShowFrameSceneTests" runstate="Runnable" seed="1951591946" result="Passed" start-time="2026-12-29 04:08:47Z" end-time="2026-12-29 04:08:52Z" duration="4.847968" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1642" name="Prints_Bar_Corners_FourLooks_ThreeFormats" fullname="TileStories.Tests.ShowFrameSceneTests.Prints_Bar_Corners_FourLooks_ThreeFormats" classname="TileStories.Tests.ShowFrameSceneTests" runstate="Explicit" testcasecount="4" result="Passed" start-time="2026-12-29 04:08:52Z" end-time="2026-12-29 04:10:13Z" duration="80.591804" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <test-case id="1638" name="Prints_Bar_Corners_FourLooks_ThreeFormats(&quot;premium&quot;,&quot;light&quot;)" fullname="TileStories.Tests.ShowFrameSceneTests.Prints_Bar_Corners_FourLooks_ThreeFormats(&quot;premium&quot;,&quot;light&quot;)" methodname="Prints_Bar_Corners_FourLooks_ThreeFormats" classname="TileStories.Tests.ShowFrameSceneTests" runstate="Runnable" seed="1574590831" result="Passed" start-time="2026-12-29 04:08:52Z" end-time="2026-12-29 04:09:09Z" duration="17.234528" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_21 variant= value=about
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_21 variant= value=about
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_21 variant= value=about
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1639" name="Prints_Bar_Corners_FourLooks_ThreeFormats(&quot;premium&quot;,&quot;dark&quot;)" fullname="TileStories.Tests.ShowFrameSceneTests.Prints_Bar_Corners_FourLooks_ThreeFormats(&quot;premium&quot;,&quot;dark&quot;)" methodname="Prints_Bar_Corners_FourLooks_ThreeFormats" classname="TileStories.Tests.ShowFrameSceneTests" runstate="Runnable" seed="847944944" result="Passed" start-time="2026-12-29 04:09:09Z" end-time="2026-12-29 04:09:27Z" duration="18.076021" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_21 variant= value=about
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_21 variant= value=about
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_21 variant= value=about
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1640" name="Prints_Bar_Corners_FourLooks_ThreeFormats(&quot;playful&quot;,&quot;light&quot;)" fullname="TileStories.Tests.ShowFrameSceneTests.Prints_Bar_Corners_FourLooks_ThreeFormats(&quot;playful&quot;,&quot;light&quot;)" methodname="Prints_Bar_Corners_FourLooks_ThreeFormats" classname="TileStories.Tests.ShowFrameSceneTests" runstate="Runnable" seed="1549666598" result="Passed" start-time="2026-12-29 04:09:27Z" end-time="2026-12-29 04:09:51Z" duration="23.122689" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_21 variant= value=about
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_21 variant= value=about
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_21 variant= value=about
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1641" name="Prints_Bar_Corners_FourLooks_ThreeFormats(&quot;playful&quot;,&quot;dark&quot;)" fullname="TileStories.Tests.ShowFrameSceneTests.Prints_Bar_Corners_FourLooks_ThreeFormats(&quot;playful&quot;,&quot;dark&quot;)" methodname="Prints_Bar_Corners_FourLooks_ThreeFormats" classname="TileStories.Tests.ShowFrameSceneTests" runstate="Runnable" seed="1021539276" result="Passed" start-time="2026-12-29 04:09:51Z" end-time="2026-12-29 04:10:13Z" duration="22.138798" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_21 variant= value=about
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_21 variant= value=about
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_21 variant= value=about
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-case id="1636" name="UnderReduceMotion_TheCornersStandStill_NoRun" fullname="TileStories.Tests.ShowFrameSceneTests.UnderReduceMotion_TheCornersStandStill_NoRun" methodname="UnderReduceMotion_TheCornersStandStill_NoRun" classname="TileStories.Tests.ShowFrameSceneTests" runstate="Runnable" seed="808797709" result="Passed" start-time="2026-12-29 04:10:13Z" end-time="2026-12-29 04:10:18Z" duration="5.506169" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 36ms.
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1643" name="ShowPathSceneTests" fullname="TileStories.Tests.ShowPathSceneTests" classname="TileStories.Tests.ShowPathSceneTests" runstate="Runnable" testcasecount="13" result="Failed" site="Child" start-time="2026-12-29 04:10:21Z" end-time="2026-12-29 04:12:48Z" duration="147.573637" total="13" passed="5" failed="8" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="AppShell" />
+            </properties>
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 35ms.
+]]></output>
+            <test-case id="1650" name="ALongWay_TheFirst_AFadeWithThePath_TheLast_InAbout3s" fullname="TileStories.Tests.ShowPathSceneTests.ALongWay_TheFirst_AFadeWithThePath_TheLast_InAbout3s" methodname="ALongWay_TheFirst_AFadeWithThePath_TheLast_InAbout3s" classname="TileStories.Tests.ShowPathSceneTests" runstate="Runnable" seed="1132805946" result="Passed" start-time="2026-12-29 04:10:24Z" end-time="2026-12-29 04:10:30Z" duration="6.590217" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_2 variant= value=about
+[Card] media not found: Resources/LivingRoom/CardMedia/audio/guide_paco_en
+[U-DC17] long way took 4.78 s: SheetStop painting | fade About › Two hundred and fifty years by the river | tap Link 0 | show
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1647" name="AVisitorsRealTap_MidWay_JumpsToTheEnd" fullname="TileStories.Tests.ShowPathSceneTests.AVisitorsRealTap_MidWay_JumpsToTheEnd" methodname="AVisitorsRealTap_MidWay_JumpsToTheEnd" classname="TileStories.Tests.ShowPathSceneTests" runstate="Runnable" seed="1708878421" result="Failed" start-time="2026-12-29 04:10:30Z" end-time="2026-12-29 04:10:36Z" duration="5.818395" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  the hand on its way (Scroll block_19 | show)
+  Expected: True
+  But was:  False
+]]></message>
+                <stack-trace><![CDATA[at TileStories.Tests.ShowPathSceneTests+<Until>d__21.MoveNext () [0x0013e] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\AppShell\Tests\PlayMode\ShowPathSceneTests.cs:137
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+[U-DC17] trace the hand on its way: 0:Land@0.00 0:Land@0.12 0:Land@0.18 0:Land@0.32 0:Land@0.34 0:Land@0.37 0:Land@0.39 0:Land@0.42 0:Land@0.45 0:Land@0.47 0:Land@0.50 0:Land@0.52 0:Land@0.55 0:Land@0.58 0:Land@0.61 0:Land@0.63 0:Land@0.66 0:Land@0.69 0:Land@0.71 0:Land@0.74 0:Land@0.77 0:Land@0.79 0:Land@0.82 0:Land@0.85 0:Land@0.88 0:Land@0.90 0:Land@0.93 0:Land@0.96 0:Land@0.98 0:Land@1.01 0:Land@1.04 0:Land@1.06 0:Land@1.09 0:Land@1.12 0:Land@1.14 0:Land@1.17 0:Land@1.20 0:Land@1.23 0:Land@1.25 0:Land@1.28 -1:Idle@1.31 -1:Idle@1.36 -1:Idle@1.48 -1:Idle@1.51 -1:Idle@1.54 -1:Idle@1.57 -1:Idle@1.60 -1:Idle@1.62 -1:Idle@1.65 -1:Idle@1.68 -1:Idle@1.70 -1:Idle@1.73 -1:Idle@1.76 -1:Idle@1.78 -1:Idle@1.81 -1:Idle@1.84 -1:Idle@1.86 -1:Idle@1.89 -1:Idle@1.91 -1:Idle@1.94 -1:Idle@1.97 -1:Idle@1.99 -1:Idle@2.02 -1:Idle@2.05 -1:Idle@2.07 -1:Idle@2.10 -1:Idle@2.12 -1:Idle@2.15 -1:Idle@2.18 -1:Idle@2.20 -1:Idle@2.23 -1:Idle@2.26 -1:Idle@2.28 -1:Idle@2.31 -1:Idle@2.33 -1:Idle@2.36 -1:Idle@2.38 -1:Idle@2.41 -1:Idle@2.43 -1:Idle@2.46 -1:Idle@2.48 -1:Idle@2.51 -1:Idle@2.53 -1:Idle@2.56 -1:Idle@2.59 -1:Idle@2.61 -1:Idle@2.64 -1:Idle@2.67 -1:Idle@2.69 -1:Idle@2.72 -1:Idle@2.74 -1:Idle@2.77 -1:Idle@2.80 -1:Idle@2.82 -1:Idle@2.85 -1:Idle@2.87 -1:Idle@2.90 -1:Idle@2.92 -1:Idle@2.95 -1:Idle@2.98 -1:Idle@3.00 -1:Idle@3.03 -1:Idle@3.05 -1:Idle@3.08 -1:Idle@3.10 -1:Idle@3.13 -1:Idle@3.15 -1:Idle@3.18 -1:Idle@3.21 -1:Idle@3.23 -1:Idle@3.26 -1:Idle@3.28 -1:Idle@3.31 -1:Idle@3.33 -1:Idle@3.36 -1:Idle@3.38 -1:Idle@3.41 -1:Idle@3.43 -1:Idle@3.46 -1:Idle@3.49 -1:Idle@3.51 -1:Idle@3.54 -1:Idle@3.56 -1:Idle@3.59 -1:Idle@3.62 -1:Idle@3.64 -1:Idle@3.67 -1:Idle@3.69 -1:Idle@3.72 -1:Idle@3.75 -1:Idle@3.77 -1:Idle@3.80 -1:Idle@3.82 -1:Idle@3.85 -1:Idle@3.87 -1:Idle@3.90 -1:Idle@3.92 -1:Idle@3.95 -1:Idle@3.97 -1:Idle@4.00 -1:Idle@4.03 -1:Idle@4.05 
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1653" name="Prints_FullViewPage" fullname="TileStories.Tests.ShowPathSceneTests.Prints_FullViewPage" classname="TileStories.Tests.ShowPathSceneTests" runstate="Explicit" testcasecount="2" result="Passed" start-time="2026-12-29 04:10:36Z" end-time="2026-12-29 04:11:43Z" duration="67.362378" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints: U-CARD-FULLVIEW-PAGE before/after" />
+              </properties>
+              <test-case id="1651" name="Prints_FullViewPage(&quot;before&quot;)" fullname="TileStories.Tests.ShowPathSceneTests.Prints_FullViewPage(&quot;before&quot;)" methodname="Prints_FullViewPage" classname="TileStories.Tests.ShowPathSceneTests" runstate="Runnable" seed="30221715" result="Passed" start-time="2026-12-29 04:10:36Z" end-time="2026-12-29 04:11:12Z" duration="35.612551" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 35ms.
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+[Card] media not found: Resources/LivingRoom/CardMedia/audio/guide_paco_en
+[FullViewPage] premium_light media True levels 1: tap Link 0 | show
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+[FullViewPage] premium_dark media True levels 1: tap Link 0 | show
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+[FullViewPage] playful_light media True levels 1: tap Link 0 | show
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+[FullViewPage] playful_dark media True levels 1: tap Link 0 | show
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1652" name="Prints_FullViewPage(&quot;after&quot;)" fullname="TileStories.Tests.ShowPathSceneTests.Prints_FullViewPage(&quot;after&quot;)" methodname="Prints_FullViewPage" classname="TileStories.Tests.ShowPathSceneTests" runstate="Runnable" seed="473309365" result="Passed" start-time="2026-12-29 04:11:12Z" end-time="2026-12-29 04:11:43Z" duration="31.730948" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+[FullViewPage] premium_light media True levels 1: tap Link 0 | show
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+[FullViewPage] premium_dark media True levels 1: tap Link 0 | show
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+[FullViewPage] playful_light media True levels 1: tap Link 0 | show
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+[FullViewPage] playful_dark media True levels 1: tap Link 0 | show
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="1658" name="Prints_TheWay_FourFrames_FourLooks_TheFade" fullname="TileStories.Tests.ShowPathSceneTests.Prints_TheWay_FourFrames_FourLooks_TheFade" classname="TileStories.Tests.ShowPathSceneTests" runstate="Explicit" testcasecount="4" result="Failed" site="Child" start-time="2026-12-29 04:11:43Z" end-time="2026-12-29 04:12:17Z" duration="33.869254" total="4" passed="0" failed="4" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1654" name="Prints_TheWay_FourFrames_FourLooks_TheFade(&quot;premium&quot;,&quot;light&quot;)" fullname="TileStories.Tests.ShowPathSceneTests.Prints_TheWay_FourFrames_FourLooks_TheFade(&quot;premium&quot;,&quot;light&quot;)" methodname="Prints_TheWay_FourFrames_FourLooks_TheFade" classname="TileStories.Tests.ShowPathSceneTests" runstate="Runnable" seed="1094788577" result="Failed" start-time="2026-12-29 04:11:43Z" end-time="2026-12-29 04:11:50Z" duration="6.311161" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  arriving at the bar item (Scroll block_19 | tap Link 0 | show)
+  Expected: True
+  But was:  False
+]]></message>
+                  <stack-trace><![CDATA[at TileStories.Tests.ShowPathSceneTests+<Until>d__21.MoveNext () [0x0013e] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\AppShell\Tests\PlayMode\ShowPathSceneTests.cs:137
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+[U-DC17] trace arriving at the bar item: 0:Land@0.00 0:Land@0.14 0:Land@0.19 0:Land@0.33 0:Land@0.36 0:Land@0.38 0:Land@0.41 0:Land@0.44 0:Land@0.46 0:Land@0.48 0:Land@0.51 0:Land@0.53 0:Land@0.55 0:Land@0.58 0:Land@0.60 0:Land@0.62 0:Land@0.65 0:Land@0.67 0:Land@0.69 0:Land@0.72 0:Land@0.74 0:Land@0.76 0:Land@0.79 0:Land@0.81 0:Land@0.83 0:Land@0.86 0:Land@0.88 0:Land@0.91 0:Land@0.93 0:Land@0.96 0:Land@0.98 0:Land@1.00 0:Land@1.03 0:Land@1.05 0:Land@1.07 0:Land@1.10 0:Land@1.12 0:Land@1.14 0:Land@1.17 0:Land@1.19 0:Land@1.21 0:Land@1.23 0:Land@1.26 0:Land@1.28 0:Between@0.00 0:Between@0.02 0:Between@0.04 0:Between@0.06 0:Between@0.09 0:Between@0.12 0:Between@0.14 0:Between@0.16 0:Between@0.18 0:Between@0.20 0:Between@0.22 0:Between@0.24 1:Glide@0.00 1:Glide@0.02h 1:Glide@0.04h 1:Glide@0.06h 1:Glide@0.08h 1:Glide@0.10h 1:Glide@0.12h 1:Glide@0.15h 1:Glide@0.17h 1:Glide@0.19h 1:Glide@0.21h 1:Glide@0.23h 1:Glide@0.25h 1:Glide@0.27h 1:Glide@0.29h 1:Glide@0.31h 1:Glide@0.33h 1:Glide@0.35h 1:Glide@0.37h 1:Glide@0.39h 1:Glide@0.41h 1:Glide@0.43h 1:Glide@0.45h 1:Glide@0.47h 1:Glide@0.49h 1:Glide@0.51h 1:Glide@0.53h 1:Glide@0.55h 1:Glide@0.57h 1:Glide@0.59h 1:Glide@0.61h 1:Press@0.00h 1:Press@0.02h 1:Press@0.04h 1:Press@0.06h 1:Press@0.08h 1:Press@0.10h 1:Up@0.00h 1:Up@0.02h 1:Up@0.04h 1:Up@0.06h 1:Up@0.08h 1:Up@0.10h 1:Up@0.12h 1:Lift@0.00h 1:Lift@0.23h 1:Lift@0.25h 1:Lift@0.27h 1:Lift@0.29h 1:Lift@0.31h 1:Land@0.00 1:Land@0.02 1:Land@0.04 1:Land@0.06 1:Land@0.08 1:Land@0.10 1:Land@0.12 1:Land@0.21 1:Land@0.22 1:Land@0.24 1:Land@0.26 1:Land@0.27 1:Land@0.29 1:Land@0.31 1:Land@0.32 1:Land@0.34 1:Land@0.36 1:Land@0.37 1:Land@0.39 1:Land@0.41 1:Land@0.42 1:Land@0.44 -1:Idle@0.46 -1:Idle@0.63 -1:Idle@0.67 -1:Idle@0.69 -1:Idle@0.71 -1:Idle@0.73 -1:Idle@0.75 -1:Idle@0.77 -1:Idle@0.79 -1:Idle@0.81 -1:Idle@0.83 -1:Idle@0.85 -1:Idle@0.87 -1:Idle@0.88 -1:Idle@0.90 -1:Idle@0.92 -1:Idle@0.94 -1:Idle@0.95 -1:Idle@0.97 -1:Idle@0.99 -1:Idle@1.00 -1:Idle@1.03 -1:Idle@1.04 -1:Idle@1.06 -1:Idle@1.08 -1:Idle@1.09 -1:Idle@1.11 -1:Idle@1.13 -1:Idle@1.15 -1:Idle@1.16 -1:Idle@1.18 -1:Idle@1.20 -1:Idle@1.22 -1:Idle@1.23 -1:Idle@1.25 -1:Idle@1.27 -1:Idle@1.28 
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1655" name="Prints_TheWay_FourFrames_FourLooks_TheFade(&quot;premium&quot;,&quot;dark&quot;)" fullname="TileStories.Tests.ShowPathSceneTests.Prints_TheWay_FourFrames_FourLooks_TheFade(&quot;premium&quot;,&quot;dark&quot;)" methodname="Prints_TheWay_FourFrames_FourLooks_TheFade" classname="TileStories.Tests.ShowPathSceneTests" runstate="Runnable" seed="236557631" result="Failed" start-time="2026-12-29 04:11:50Z" end-time="2026-12-29 04:11:58Z" duration="8.579045" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  arriving at the bar item (Scroll block_19 | tap Link 0 | show)
+  Expected: True
+  But was:  False
+]]></message>
+                  <stack-trace><![CDATA[at TileStories.Tests.ShowPathSceneTests+<Until>d__21.MoveNext () [0x0013e] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\AppShell\Tests\PlayMode\ShowPathSceneTests.cs:137
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 36ms.
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+[Card] media not found: Resources/LivingRoom/CardMedia/audio/guide_paco_en
+[U-DC17] trace arriving at the bar item: 0:Land@0.00 0:Land@0.14 0:Land@0.30 0:Land@0.33 0:Land@0.36 0:Land@0.38 0:Land@0.41 0:Land@0.43 0:Land@0.45 0:Land@0.47 0:Land@0.50 0:Land@0.52 0:Land@0.54 0:Land@0.57 0:Land@0.59 0:Land@0.61 0:Land@0.63 0:Land@0.65 0:Land@0.68 0:Land@0.70 0:Land@0.72 0:Land@0.75 0:Land@0.77 0:Land@0.79 0:Land@0.81 0:Land@0.84 0:Land@0.86 0:Land@0.89 0:Land@0.91 0:Land@0.93 0:Land@0.96 0:Land@0.98 0:Land@1.00 0:Land@1.03 0:Land@1.05 0:Land@1.07 0:Land@1.09 0:Land@1.12 0:Land@1.14 0:Land@1.16 0:Land@1.19 0:Land@1.21 0:Land@1.23 0:Land@1.25 0:Land@1.28 0:Between@0.00 0:Between@0.02 0:Between@0.04 0:Between@0.06 0:Between@0.08 0:Between@0.10 0:Between@0.12 0:Between@0.14 0:Between@0.16 0:Between@0.19 0:Between@0.21 0:Between@0.24 1:Glide@0.00 1:Glide@0.02h 1:Glide@0.04h 1:Glide@0.06h 1:Glide@0.08h 1:Glide@0.10h 1:Glide@0.13h 1:Glide@0.15h 1:Glide@0.17h 1:Glide@0.19h 1:Glide@0.21h 1:Glide@0.23h 1:Glide@0.25h 1:Glide@0.27h 1:Glide@0.29h 1:Glide@0.31h 1:Glide@0.34h 1:Glide@0.36h 1:Glide@0.38h 1:Glide@0.40h 1:Glide@0.42h 1:Glide@0.44h 1:Glide@0.46h 1:Glide@0.48h 1:Glide@0.50h 1:Glide@0.52h 1:Glide@0.54h 1:Glide@0.56h 1:Glide@0.58h 1:Glide@0.59h 1:Glide@0.61h 1:Press@0.00h 1:Press@0.02h 1:Press@0.04h 1:Press@0.06h 1:Press@0.08h 1:Press@0.10h 1:Up@0.00h 1:Up@0.02h 1:Up@0.04h 1:Up@0.06h 1:Up@0.08h 1:Up@0.10h 1:Up@0.12h 1:Lift@0.00h 1:Lift@0.23h 1:Lift@0.25h 1:Lift@0.27h 1:Lift@0.29h 1:Lift@0.31h 1:Land@0.00 1:Land@0.02 1:Land@0.04 1:Land@0.06 1:Land@0.08 1:Land@0.10 1:Land@0.12 1:Land@0.21 1:Land@0.23 1:Land@0.26 1:Land@0.28 1:Land@0.30 1:Land@0.31 1:Land@0.33 1:Land@0.35 1:Land@0.37 1:Land@0.38 1:Land@0.40 1:Land@0.42 1:Land@0.44 -1:Idle@0.45 -1:Idle@0.63 -1:Idle@0.66 -1:Idle@0.68 -1:Idle@0.70 -1:Idle@0.72 -1:Idle@0.74 -1:Idle@0.76 -1:Idle@0.78 -1:Idle@0.80 -1:Idle@0.82 -1:Idle@0.84 -1:Idle@0.86 -1:Idle@0.88 -1:Idle@0.89 -1:Idle@0.91 -1:Idle@0.93 -1:Idle@0.95 -1:Idle@0.96 -1:Idle@0.98 -1:Idle@1.00 -1:Idle@1.01 -1:Idle@1.03 -1:Idle@1.05 -1:Idle@1.07 -1:Idle@1.09 -1:Idle@1.10 -1:Idle@1.13 -1:Idle@1.14 -1:Idle@1.16 -1:Idle@1.18 -1:Idle@1.19 -1:Idle@1.21 -1:Idle@1.23 -1:Idle@1.25 -1:Idle@1.26 -1:Idle@1.28 
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1656" name="Prints_TheWay_FourFrames_FourLooks_TheFade(&quot;playful&quot;,&quot;light&quot;)" fullname="TileStories.Tests.ShowPathSceneTests.Prints_TheWay_FourFrames_FourLooks_TheFade(&quot;playful&quot;,&quot;light&quot;)" methodname="Prints_TheWay_FourFrames_FourLooks_TheFade" classname="TileStories.Tests.ShowPathSceneTests" runstate="Runnable" seed="1055304657" result="Failed" start-time="2026-12-29 04:11:58Z" end-time="2026-12-29 04:12:08Z" duration="9.346559" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  arriving at the bar item (Scroll block_19 | tap Link 0 | show)
+  Expected: True
+  But was:  False
+]]></message>
+                  <stack-trace><![CDATA[at TileStories.Tests.ShowPathSceneTests+<Until>d__21.MoveNext () [0x0013e] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\AppShell\Tests\PlayMode\ShowPathSceneTests.cs:137
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 35ms.
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+[Card] media not found: Resources/LivingRoom/CardMedia/audio/guide_paco_en
+[U-DC17] trace arriving at the bar item: 0:Land@0.00 0:Land@0.16 0:Land@0.56 0:Land@0.59 0:Land@0.61 0:Land@0.64 0:Land@0.68 0:Land@0.70 0:Land@0.73 0:Land@0.76 0:Land@0.78 0:Land@0.81 0:Land@0.83 0:Land@0.86 0:Land@0.88 0:Land@0.91 0:Land@0.93 0:Land@0.96 0:Land@0.98 0:Land@1.01 0:Land@1.03 0:Land@1.06 0:Land@1.08 0:Land@1.11 0:Land@1.13 0:Land@1.16 0:Land@1.18 0:Land@1.20 0:Land@1.23 0:Land@1.26 0:Land@1.28 0:Between@0.00 0:Between@0.02 0:Between@0.05 0:Between@0.07 0:Between@0.09 0:Between@0.11 0:Between@0.13 0:Between@0.15 0:Between@0.17 0:Between@0.19 0:Between@0.22 0:Between@0.24 1:Glide@0.00 1:Glide@0.02h 1:Glide@0.05h 1:Glide@0.07h 1:Glide@0.09h 1:Glide@0.11h 1:Glide@0.14h 1:Glide@0.16h 1:Glide@0.19h 1:Glide@0.21h 1:Glide@0.23h 1:Glide@0.25h 1:Glide@0.27h 1:Glide@0.29h 1:Glide@0.32h 1:Glide@0.34h 1:Glide@0.36h 1:Glide@0.38h 1:Glide@0.41h 1:Glide@0.43h 1:Glide@0.45h 1:Glide@0.47h 1:Glide@0.49h 1:Glide@0.51h 1:Glide@0.53h 1:Glide@0.56h 1:Glide@0.58h 1:Glide@0.60h 1:Press@0.00h 1:Press@0.02h 1:Press@0.04h 1:Press@0.06h 1:Press@0.09h 1:Press@0.11h 1:Up@0.00h 1:Up@0.02h 1:Up@0.04h 1:Up@0.06h 1:Up@0.08h 1:Up@0.11h 1:Up@0.13h 1:Lift@0.00h 1:Land@0.00 1:Land@0.20 1:Land@0.22 1:Land@0.24 1:Land@0.26 1:Land@0.28 1:Land@0.30 1:Land@0.31 1:Land@0.33 1:Land@0.35 1:Land@0.36 1:Land@0.38 1:Land@0.40 1:Land@0.42 1:Land@0.45 
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1657" name="Prints_TheWay_FourFrames_FourLooks_TheFade(&quot;playful&quot;,&quot;dark&quot;)" fullname="TileStories.Tests.ShowPathSceneTests.Prints_TheWay_FourFrames_FourLooks_TheFade(&quot;playful&quot;,&quot;dark&quot;)" methodname="Prints_TheWay_FourFrames_FourLooks_TheFade" classname="TileStories.Tests.ShowPathSceneTests" runstate="Runnable" seed="184722898" result="Failed" start-time="2026-12-29 04:12:08Z" end-time="2026-12-29 04:12:17Z" duration="9.613973" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  arriving at the bar item (Scroll block_19 | tap Link 0 | show)
+  Expected: True
+  But was:  False
+]]></message>
+                  <stack-trace><![CDATA[at TileStories.Tests.ShowPathSceneTests+<Until>d__21.MoveNext () [0x0013e] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\AppShell\Tests\PlayMode\ShowPathSceneTests.cs:137
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 34ms.
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+[Card] media not found: Resources/LivingRoom/CardMedia/audio/guide_paco_en
+[U-DC17] trace arriving at the bar item: 0:Land@0.00 0:Land@0.16 0:Land@0.51 0:Land@0.54 0:Land@0.56 0:Land@0.58 0:Land@0.62 0:Land@0.65 0:Land@0.67 0:Land@0.70 0:Land@0.72 0:Land@0.75 0:Land@0.77 0:Land@0.80 0:Land@0.82 0:Land@0.84 0:Land@0.87 0:Land@0.90 0:Land@0.92 0:Land@0.94 0:Land@0.97 0:Land@0.99 0:Land@1.02 0:Land@1.05 0:Land@1.07 0:Land@1.10 0:Land@1.13 0:Land@1.15 0:Land@1.18 0:Land@1.21 0:Land@1.23 0:Land@1.26 0:Land@1.28 0:Between@0.00 0:Between@0.03 0:Between@0.05 0:Between@0.07 0:Between@0.09 0:Between@0.11 0:Between@0.14 0:Between@0.16 0:Between@0.18 0:Between@0.20 0:Between@0.22 0:Between@0.24 1:Glide@0.00 1:Glide@0.02h 1:Glide@0.04h 1:Glide@0.06h 1:Glide@0.08h 1:Glide@0.10h 1:Glide@0.12h 1:Glide@0.14h 1:Glide@0.17h 1:Glide@0.19h 1:Glide@0.21h 1:Glide@0.23h 1:Glide@0.25h 1:Glide@0.27h 1:Glide@0.29h 1:Glide@0.31h 1:Glide@0.33h 1:Glide@0.35h 1:Glide@0.37h 1:Glide@0.39h 1:Glide@0.41h 1:Glide@0.43h 1:Glide@0.46h 1:Glide@0.48h 1:Glide@0.50h 1:Glide@0.52h 1:Glide@0.54h 1:Glide@0.56h 1:Glide@0.59h 1:Glide@0.61h 1:Press@0.00h 1:Press@0.02h 1:Press@0.04h 1:Press@0.06h 1:Press@0.09h 1:Press@0.11h 1:Up@0.00h 1:Up@0.02h 1:Up@0.05h 1:Up@0.07h 1:Up@0.09h 1:Up@0.11h 1:Up@0.14h 1:Lift@0.00h 1:Land@0.00 1:Land@0.19 1:Land@0.21 1:Land@0.23 1:Land@0.25 1:Land@0.27 1:Land@0.29 1:Land@0.30 1:Land@0.32 1:Land@0.34 1:Land@0.36 1:Land@0.37 1:Land@0.39 1:Land@0.41 1:Land@0.43 1:Land@0.44 -1:Idle@0.46 
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-case id="1649" name="ReduceMotion_NoGlideNoTrail_TheRingAndTheTap" fullname="TileStories.Tests.ShowPathSceneTests.ReduceMotion_NoGlideNoTrail_TheRingAndTheTap" methodname="ReduceMotion_NoGlideNoTrail_TheRingAndTheTap" classname="TileStories.Tests.ShowPathSceneTests" runstate="Runnable" seed="1464408530" result="Failed" start-time="2026-12-29 04:12:17Z" end-time="2026-12-29 04:12:22Z" duration="4.998704" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  the ring on the tap
+  Expected: True
+  But was:  False
+]]></message>
+                <stack-trace><![CDATA[at TileStories.Tests.ShowPathSceneTests+<ReduceMotion_NoGlideNoTrail_TheRingAndTheTap>d__30.MoveNext () [0x000fe] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\AppShell\Tests\PlayMode\ShowPathSceneTests.cs:278
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 34ms.
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1645" name="TheGuidesLink_ToAPictureWithAWorldCell_OpensItsItemPage_OnTheWall_ByTheVisitorsChoice" fullname="TileStories.Tests.ShowPathSceneTests.TheGuidesLink_ToAPictureWithAWorldCell_OpensItsItemPage_OnTheWall_ByTheVisitorsChoice" methodname="TheGuidesLink_ToAPictureWithAWorldCell_OpensItsItemPage_OnTheWall_ByTheVisitorsChoice" classname="TileStories.Tests.ShowPathSceneTests" runstate="Runnable" seed="382696350" result="Passed" start-time="2026-12-29 04:12:22Z" end-time="2026-12-29 04:12:31Z" duration="9.055886" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 34ms.
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+[Card] media not found: Resources/LivingRoom/CardMedia/audio/guide_paco_en
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1644" name="TheHand_TapsTheBarItem_TheStackScrolls_ThePageOpens_ThenTheDetailIsLitOnIt" fullname="TileStories.Tests.ShowPathSceneTests.TheHand_TapsTheBarItem_TheStackScrolls_ThePageOpens_ThenTheDetailIsLitOnIt" methodname="TheHand_TapsTheBarItem_TheStackScrolls_ThePageOpens_ThenTheDetailIsLitOnIt" classname="TileStories.Tests.ShowPathSceneTests" runstate="Runnable" seed="805698413" result="Failed" start-time="2026-12-29 04:12:31Z" end-time="2026-12-29 04:12:33Z" duration="1.942173" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  precondition: the story is in another section
+  Expected: not equal to "about"
+  But was:  "about"
+]]></message>
+                <stack-trace><![CDATA[at TileStories.Tests.ShowPathSceneTests+<TheHand_TapsTheBarItem_TheStackScrolls_ThePageOpens_ThenTheDetailIsLitOnIt>d__24.MoveNext () [0x0007f] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\AppShell\Tests\PlayMode\ShowPathSceneTests.cs:154
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1648" name="TheHandOff_TakesTheSameSteps_WithNoHand" fullname="TileStories.Tests.ShowPathSceneTests.TheHandOff_TakesTheSameSteps_WithNoHand" methodname="TheHandOff_TakesTheSameSteps_WithNoHand" classname="TileStories.Tests.ShowPathSceneTests" runstate="Runnable" seed="2133795534" result="Failed" start-time="2026-12-29 04:12:33Z" end-time="2026-12-29 04:12:39Z" duration="5.528406" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  the same steps
+  Expected is <System.String[3]>, actual is <System.Collections.Generic.List`1[System.String]> with 2 elements
+  Values differ at index [0]
+  Expected string length 17 but was 15. Strings differ at index 0.
+  Expected: "tap BarItem about"
+  But was:  "Scroll block_19"
+  -----------^
+]]></message>
+                <stack-trace><![CDATA[at NUnit.Framework.CollectionAssert.AreEqual (System.Collections.IEnumerable expected, System.Collections.IEnumerable actual, System.String message, System.Object[] args) [0x00007] in <f577cd9686154d6ab10efd7e65e64366>:0
+at TileStories.Tests.ShowPathSceneTests+<TheHandOff_TakesTheSameSteps_WithNoHand>d__29.MoveNext () [0x000f7] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\AppShell\Tests\PlayMode\ShowPathSceneTests.cs:264
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 35ms.
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1646" name="TheScroll_TakesItsTimeByDistance_WithThePill_ThatTakesNoTap" fullname="TileStories.Tests.ShowPathSceneTests.TheScroll_TakesItsTimeByDistance_WithThePill_ThatTakesNoTap" methodname="TheScroll_TakesItsTimeByDistance_WithThePill_ThatTakesNoTap" classname="TileStories.Tests.ShowPathSceneTests" runstate="Runnable" seed="360178921" result="Passed" start-time="2026-12-29 04:12:39Z" end-time="2026-12-29 04:12:46Z" duration="6.742108" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 34ms.
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_2 variant= value=about
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_21 variant= value=about
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_21 variant= value=about
+[U-DC17] scroll 1616 pt took 1.14 s (rule 1.20 s)
+
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 45ms.
+[Waits] UntilSettled hit its cap 106 times: SearchSceneFixture's ready wait: 9 markers revealing || TileStories.Tests.AzuOnCardSceneTests.FirstTimeOut_TheHandShowsDragMeHomeOnce (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,4210.0,1.00;0.0,5865.0,390.0,2081.0,1.00;0.0,7946.0,390.0,1548.0,1.00;0.0,9494.0,390.0,1514.0,1.00;0.0,11008.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.AzuOnCardSceneTests.FirstTimeOut_TheHandShowsDragMeHomeOnce (cap 0.60 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,225.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,628.0,390.0,4210.0,1.00;0.0,4838.0,390.0,2081.0,1.00;0.0,6919.0,390.0,1548.0,1.00;0.0,8467.0,390.0,1514.0,1.00;0.0,9981.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 12 markers revealing || TileStories.Tests.AzuOnCardSceneTests.LongPress_PicksHimUp_TheCardDoesNotScroll_DropNear_Home_DropFar_HeStays_ADragWithoutIt_Scrolls (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,4210.0,1.00;0.0,5865.0,390.0,2081.0,1.00;0.0,7946.0,390.0,1548.0,1.00;0.0,9494.0,390.0,1514.0,1.00;0.0,11008.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 12 markers revealing || TileStories.Tests.AzuOnCardSceneTests.Playful_AShow_AzuWalksOutAndSitsOnThePicturesEdge_NeverOverTheCorners_TheButtonsShowTheStar (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,4210.0,1.00;0.0,5865.0,390.0,2081.0,1.00;0.0,7946.0,390.0,1548.0,1.00;0.0,9494.0,390.0,1514.0,1.00;0.0,11008.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 12 markers revealing || TileStories.Tests.AzuOnCardSceneTests.Playful_NoSitOnPose_HeStandsAtTheScreenEdgeOnTheThingsSide_Pointing (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,4210.0,1.00;0.0,5865.0,390.0,2081.0,1.00;0.0,7946.0,390.0,1548.0,1.00;0.0,9494.0,390.0,1514.0,1.00;0.0,11008.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing || TileStories.Tests.AzuOnCardSceneTests.Prints_AzuOnTheCard("playful","light") (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,4210.0,1.00;0.0,5865.0,390.0,2081.0,1.00;0.0,7946.0,390.0,1548.0,1.00;0.0,9494.0,390.0,1514.0,1.00;0.0,11008.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.AzuOnCardSceneTests.Prints_AzuOnTheCard("playful","light") (cap 0.60 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,225.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,628.0,390.0,4210.0,1.00;0.0,4838.0,390.0,2081.0,1.00;0.0,6919.0,390.0,1548.0,1.00;0.0,8467.0,390.0,1514.0,1.00;0.0,9981.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 12 markers revealing || TileStories.Tests.AzuOnCardSceneTests.Prints_AzuOnTheCard("playful","dark") (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,4210.0,1.00;0.0,5865.0,390.0,2081.0,1.00;0.0,7946.0,390.0,1548.0,1.00;0.0,9494.0,390.0,1514.0,1.00;0.0,11008.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.AzuOnCardSceneTests.Prints_AzuOnTheCard("playful","dark") (cap 0.60 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,225.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,628.0,390.0,4210.0,1.00;0.0,4838.0,390.0,2081.0,1.00;0.0,6919.0,390.0,1548.0,1.00;0.0,8467.0,390.0,1514.0,1.00;0.0,9981.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 12 markers revealing || TileStories.Tests.AzuOnCardSceneTests.Prints_Formats("phone_portrait") (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,4210.0,1.00;0.0,5865.0,390.0,2081.0,1.00;0.0,7946.0,390.0,1548.0,1.00;0.0,9494.0,390.0,1514.0,1.00;0.0,11008.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 12 markers revealing || TileStories.Tests.AzuOnCardSceneTests.Prints_Formats("phone_landscape") (cap 0.45 s): 484.0,342.0,360.0,48.0,1.00;0.0|485.0,342.0,359.0,215.0,1.00;485.0,342.0,0.0,0.0,1.00;485.0,573.0,359.0,4146.0,1.00;485.0,4719.0,359.0,2126.0,1.00;485.0,6845.0,359.0,1602.0,1.00;485.0,8447.0,359.0,1501.0,1.00;485.0,9948.0,359.0,798.0,1.00;0.0,0.0,NaN,NaN,1.00;485.0,390.0,359.0,0.0,1.00;485.0,390.0,359.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 12 markers revealing || TileStories.Tests.AzuOnCardSceneTests.Prints_Formats("tablet_portrait") (cap 0.45 s): 80.0,1230.0,640.0,50.0,1.00;0.0|80.0,1231.0,640.0,512.0,1.00;80.0,1231.0,0.0,0.0,1.00;80.0,1759.0,640.0,4193.0,1.00;80.0,5952.0,640.0,2068.0,1.00;80.0,8020.0,640.0,1556.0,1.00;80.0,9576.0,640.0,1514.0,1.00;80.0,11090.0,640.0,741.0,1.00;0.0,0.0,NaN,NaN,1.00;80.0,1280.0,640.0,0.0,1.00;80.0,1280.0,640.0,0.0,1.00;1.00| || TileStories.Tests.AzuOnCardSceneTests.Prints_Formats("tablet_portrait") (cap 0.60 s): 80.0,0.0,640.0,1280.0,1.00;0.0|80.0,1.0,640.0,512.0,1.00;88.0,433.0,624.0,221.0,1.00;80.0,1.0,0.0,0.0,1.00;80.0,670.0,640.0,4214.0,1.00;80.0,4884.0,640.0,2068.0,1.00;80.0,6952.0,640.0,1556.0,1.00;80.0,8508.0,640.0,1514.0,1.00;80.0,10022.0,640.0,741.0,1.00;0.0,0.0,NaN,NaN,1.00;80.0,1172.0,640.0,108.0,1.00;80.0,1280.0,640.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 12 markers revealing || TileStories.Tests.AzuOnCardSceneTests.Prints_Formats("tablet_landscape") (cap 0.45 s): 840.0,752.0,440.0,48.0,1.00;0.0|841.0,752.0,439.0,300.0,1.00;841.0,752.0,0.0,0.0,1.00;841.0,1068.0,439.0,4705.0,1.00;841.0,5773.0,439.0,2342.0,1.00;841.0,8115.0,439.0,1692.0,1.00;841.0,9807.0,439.0,1590.0,1.00;841.0,11397.0,439.0,819.0,1.00;0.0,0.0,NaN,NaN,1.00;841.0,800.0,439.0,0.0,1.00;841.0,800.0,439.0,0.0,1.00;1.00| || TileStories.Tests.AzuOnCardSceneTests.Prints_Formats("tablet_landscape") (cap 0.60 s): 840.0,0.0,440.0,800.0,1.00;0.0|841.0,0.0,439.0,300.0,1.00;849.0,300.0,423.0,241.0,1.00;841.0,0.0,0.0,0.0,1.00;841.0,557.0,439.0,4705.0,1.00;841.0,5262.0,439.0,2342.0,1.00;841.0,7604.0,439.0,1692.0,1.00;841.0,9296.0,439.0,1590.0,1.00;841.0,10886.0,439.0,819.0,1.00;0.0,0.0,NaN,NaN,1.00;841.0,692.0,439.0,108.0,1.00;841.0,800.0,439.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 12 markers revealing || TileStories.Tests.AzuOnCardSceneTests.Prints_GestureMid("before") (cap 0.45 s): 840.0,752.0,440.0,48.0,1.00;0.0|841.0,752.0,439.0,300.0,1.00;841.0,752.0,0.0,0.0,1.00;841.0,1068.0,439.0,4705.0,1.00;841.0,5773.0,439.0,2342.0,1.00;841.0,8115.0,439.0,1692.0,1.00;841.0,9807.0,439.0,1590.0,1.00;841.0,11397.0,439.0,819.0,1.00;0.0,0.0,NaN,NaN,1.00;841.0,800.0,439.0,0.0,1.00;841.0,800.0,439.0,0.0,1.00;1.00| || TileStories.Tests.AzuOnCardSceneTests.Prints_GestureMid("before") (cap 0.60 s): 840.0,0.0,440.0,800.0,1.00;0.0|841.0,0.0,439.0,300.0,1.00;849.0,300.0,423.0,241.0,1.00;841.0,0.0,0.0,0.0,1.00;841.0,557.0,439.0,4705.0,1.00;841.0,5262.0,439.0,2342.0,1.00;841.0,7604.0,439.0,1692.0,1.00;841.0,9296.0,439.0,1590.0,1.00;841.0,10886.0,439.0,819.0,1.00;0.0,0.0,NaN,NaN,1.00;841.0,692.0,439.0,108.0,1.00;841.0,800.0,439.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 12 markers revealing || TileStories.Tests.AzuOnCardSceneTests.Prints_GestureMid("after") (cap 0.45 s): 840.0,752.0,440.0,48.0,1.00;0.0|841.0,752.0,439.0,300.0,1.00;841.0,752.0,0.0,0.0,1.00;841.0,1068.0,439.0,4705.0,1.00;841.0,5773.0,439.0,2342.0,1.00;841.0,8115.0,439.0,1692.0,1.00;841.0,9807.0,439.0,1590.0,1.00;841.0,11397.0,439.0,819.0,1.00;0.0,0.0,NaN,NaN,1.00;841.0,800.0,439.0,0.0,1.00;841.0,800.0,439.0,0.0,1.00;1.00| || TileStories.Tests.AzuOnCardSceneTests.Prints_GestureMid("after") (cap 0.60 s): 840.0,0.0,440.0,800.0,1.00;0.0|841.0,0.0,439.0,300.0,1.00;849.0,300.0,423.0,241.0,1.00;841.0,0.0,0.0,0.0,1.00;841.0,557.0,439.0,4705.0,1.00;841.0,5262.0,439.0,2342.0,1.00;841.0,7604.0,439.0,1692.0,1.00;841.0,9296.0,439.0,1590.0,1.00;841.0,10886.0,439.0,819.0,1.00;0.0,0.0,NaN,NaN,1.00;841.0,692.0,439.0,108.0,1.00;841.0,800.0,439.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing || TileStories.Tests.GuideShowSceneTests.Prints_PanelMiniLitChat_APoorPlace_PhoneAndTablet("playful","light") (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,4210.0,1.00;0.0,5865.0,390.0,2081.0,1.00;0.0,7946.0,390.0,1548.0,1.00;0.0,9494.0,390.0,1514.0,1.00;0.0,11008.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.GuideShowSceneTests.Prints_PanelMiniLitChat_APoorPlace_PhoneAndTablet("playful","light") (cap 0.60 s): 0.0,506.0,390.0,338.0,1.00;0.0|0.0,507.0,390.0,338.0,1.00;8.0,765.0,374.0,225.0,1.00;0.0,507.0,0.0,0.0,1.00;0.0,1006.0,390.0,4210.0,1.00;0.0,5216.0,390.0,2081.0,1.00;0.0,7297.0,390.0,1548.0,1.00;0.0,8845.0,390.0,1514.0,1.00;0.0,10359.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 12 markers revealing || TileStories.Tests.GuideShowSceneTests.Prints_PanelMiniLitChat_APoorPlace_PhoneAndTablet("playful","dark") (cap 0.45 s): 0.0,794.0,0.0,0.0,1.00;0.0|0.0,795.0,0.0,0.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,0.0,0.0,1.00;0.0,5865.0,0.0,0.0,1.00;0.0,7946.0,0.0,0.0,1.00;0.0,9494.0,0.0,0.0,1.00;0.0,11008.0,0.0,0.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,0.0,0.0,1.00;1.00| || TileStories.Tests.GuideShowSceneTests.Prints_PanelMiniLitChat_APoorPlace_PhoneAndTablet("playful","dark") (cap 0.60 s): 0.0,506.0,390.0,338.0,1.00;0.0|0.0,507.0,390.0,338.0,1.00;8.0,765.0,374.0,225.0,1.00;0.0,507.0,0.0,0.0,1.00;0.0,1006.0,390.0,4210.0,1.00;0.0,5216.0,390.0,2081.0,1.00;0.0,7297.0,390.0,1548.0,1.00;0.0,8845.0,390.0,1514.0,1.00;0.0,10359.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing || TileStories.Tests.PoiCardFullViewSiblingsSceneTests.AChipAndASwipe_TurnToASibling_Back_TheCardAsYouLeftIt_AndThePhonesBack_ThenTheCardsStops (cap 0.45 s): 0.0,794.0,0.0,0.0,1.00;0.0|0.0,795.0,0.0,0.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,0.0,0.0,1.00;0.0,6616.0,0.0,0.0,1.00;0.0,8899.0,0.0,0.0,1.00;0.0,10443.0,0.0,0.0,1.00;0.0,12884.0,0.0,0.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,0.0,0.0,1.00;1.00| || TileStories.Tests.PoiCardFullViewSiblingsSceneTests.AChipAndASwipe_TurnToASibling_Back_TheCardAsYouLeftIt_AndThePhonesBack_ThenTheCardsStops (cap 0.45 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,215.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,618.0,390.0,4961.0,1.00;0.0,5579.0,390.0,2283.0,1.00;0.0,7862.0,390.0,1544.0,1.00;0.0,9406.0,390.0,2441.0,1.00;0.0,11847.0,390.0,1146.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 12 markers revealing || TileStories.Tests.PoiCardFullViewSiblingsSceneTests.AFamilyOfOne_DrawsNoChips_AndARealSwipeThereTurnsNothing_AndAFullViewWithSiblingsRendersInBothLanguages (cap 0.45 s): 0.0,794.0,0.0,0.0,1.00;0.0|0.0,795.0,0.0,0.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,0.0,0.0,1.00;0.0,6616.0,0.0,0.0,1.00;0.0,8899.0,0.0,0.0,1.00;0.0,10443.0,0.0,0.0,1.00;0.0,12884.0,0.0,0.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,0.0,0.0,1.00;1.00| || TileStories.Tests.PoiCardFullViewSiblingsSceneTests.AFamilyOfOne_DrawsNoChips_AndARealSwipeThereTurnsNothing_AndAFullViewWithSiblingsRendersInBothLanguages (cap 0.45 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,215.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,618.0,390.0,4961.0,1.00;0.0,5579.0,390.0,2283.0,1.00;0.0,7862.0,390.0,1544.0,1.00;0.0,9406.0,390.0,2441.0,1.00;0.0,11847.0,390.0,1146.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 12 markers revealing || TileStories.Tests.PoiCardTapZoomTests.ARealPinch_OnEmptyCameraSpace_NeverZoomsTheCamera (cap 0.45 s): 0.0,794.0,0.0,0.0,1.00;0.0|0.0,795.0,0.0,0.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,0.0,0.0,1.00;0.0,6616.0,0.0,0.0,1.00;0.0,8899.0,0.0,0.0,1.00;0.0,10443.0,0.0,0.0,1.00;0.0,12884.0,0.0,0.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,0.0,0.0,1.00;1.00| || TileStories.Tests.PoiCardTapZoomTests.ARealPinch_OnTheFlatWall_ZoomsThePhoto_ButNotWhenItStartsOnTheCard (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,4961.0,1.00;0.0,6616.0,390.0,2283.0,1.00;0.0,8899.0,390.0,1544.0,1.00;0.0,10443.0,390.0,2468.0,1.00;0.0,12911.0,390.0,1146.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.PoiCardTapZoomTests.OneRealTap_OnEmptySpace_ClosesTheCardAtOnce_AndNeverTouchesTheCamera (cap 0.45 s): 0.0,794.0,0.0,0.0,1.00;0.0|0.0,795.0,0.0,0.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,0.0,0.0,1.00;0.0,6616.0,0.0,0.0,1.00;0.0,8899.0,0.0,0.0,1.00;0.0,10443.0,0.0,0.0,1.00;0.0,12884.0,0.0,0.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,0.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing || TileStories.Tests.ShowFrameSceneTests.ANewFrame_FliesIn_RunsItsLightOnce_ThenOnlyTheCornersBreathe_NothingDimmed (cap 0.60 s): 0.0,506.0,390.0,338.0,1.00;0.0|0.0,507.0,390.0,338.0,1.00;8.0,765.0,374.0,307.0,1.00;0.0,507.0,0.0,0.0,1.00;0.0,1088.0,390.0,3978.0,1.00;0.0,5066.0,390.0,1970.0,1.00;0.0,7036.0,390.0,1487.0,1.00;0.0,8523.0,390.0,1469.0,1.00;0.0,9992.0,390.0,728.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.ShowFrameSceneTests.OnTheWall_TheSameRule_DrivesOneLineMesh_FlushOnTheSurface_StillUnderReduce (cap 0.45 s): 0.0,793.0,0.0,0.0,1.00;0.0|0.0,794.0,0.0,0.0,1.00;0.0,794.0,0.0,0.0,1.00;0.0,1654.0,0.0,0.0,1.00;0.0,5632.0,0.0,0.0,1.00;0.0,7602.0,0.0,0.0,1.00;0.0,9089.0,0.0,0.0,1.00;0.0,10558.0,0.0,0.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,0.0,0.0,1.00;1.00| || TileStories.Tests.ShowFrameSceneTests.Prints_Bar_Corners_FourLooks_ThreeFormats("premium","light") (cap 0.45 s): 484.0,342.0,360.0,48.0,1.00;0.0|485.0,342.0,359.0,215.0,1.00;485.0,342.0,0.0,0.0,1.00;485.0,573.0,359.0,3919.0,1.00;485.0,4492.0,359.0,2035.0,1.00;485.0,6527.0,359.0,1521.0,1.00;485.0,8048.0,359.0,1476.0,1.00;485.0,9524.0,359.0,738.0,1.00;0.0,0.0,NaN,NaN,1.00;485.0,390.0,359.0,0.0,1.00;485.0,390.0,359.0,0.0,1.00;1.00| || TileStories.Tests.ShowFrameSceneTests.Prints_Bar_Corners_FourLooks_ThreeFormats("premium","dark") (cap 0.45 s): 484.0,342.0,0.0,0.0,1.00;0.0|485.0,342.0,0.0,0.0,1.00;485.0,342.0,0.0,0.0,1.00;485.0,573.0,0.0,0.0,1.00;485.0,4492.0,0.0,0.0,1.00;485.0,6527.0,0.0,0.0,1.00;485.0,8048.0,0.0,0.0,1.00;485.0,9524.0,0.0,0.0,1.00;0.0,0.0,NaN,NaN,1.00;485.0,390.0,0.0,0.0,1.00;485.0,390.0,0.0,0.0,1.00;1.00| || TileStories.Tests.ShowFrameSceneTests.Prints_Bar_Corners_FourLooks_ThreeFormats("premium","dark") (cap 0.45 s): 90.0,1130.0,0.0,0.0,1.00;0.0|90.0,1131.0,0.0,0.0,1.00;90.0,1131.0,0.0,0.0,1.00;90.0,1619.0,0.0,0.0,1.00;90.0,5609.0,0.0,0.0,1.00;90.0,7557.0,0.0,0.0,1.00;90.0,9069.0,0.0,0.0,1.00;90.0,10552.0,0.0,0.0,1.00;0.0,0.0,NaN,NaN,1.00;90.0,1180.0,0.0,0.0,1.00;90.0,1180.0,0.0,0.0,1.00;1.00| || TileStories.Tests.ShowFrameSceneTests.Prints_Bar_Corners_FourLooks_ThreeFormats("playful","light") (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,4210.0,1.00;0.0,5865.0,390.0,2081.0,1.00;0.0,7946.0,390.0,1548.0,1.00;0.0,9494.0,390.0,1514.0,1.00;0.0,11008.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.ShowFrameSceneTests.Prints_Bar_Corners_FourLooks_ThreeFormats("playful","light") (cap 0.60 s): 0.0,506.0,390.0,338.0,1.00;0.0|0.0,507.0,390.0,338.0,1.00;8.0,765.0,374.0,740.0,1.00;0.0,507.0,0.0,0.0,1.00;0.0,1521.0,390.0,4210.0,1.00;0.0,5731.0,390.0,2081.0,1.00;0.0,7812.0,390.0,1548.0,1.00;0.0,9360.0,390.0,1514.0,1.00;0.0,10874.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.ShowFrameSceneTests.Prints_Bar_Corners_FourLooks_ThreeFormats("playful","light") (cap 0.45 s): 484.0,342.0,360.0,48.0,1.00;0.0|485.0,342.0,359.0,215.0,1.00;485.0,342.0,0.0,0.0,1.00;485.0,573.0,359.0,4146.0,1.00;485.0,4719.0,359.0,2126.0,1.00;485.0,6845.0,359.0,1602.0,1.00;485.0,8447.0,359.0,1501.0,1.00;485.0,9948.0,359.0,798.0,1.00;0.0,0.0,NaN,NaN,1.00;485.0,390.0,359.0,0.0,1.00;485.0,390.0,359.0,0.0,1.00;1.00| || TileStories.Tests.ShowFrameSceneTests.Prints_Bar_Corners_FourLooks_ThreeFormats("playful","light") (cap 0.60 s): 484.0,0.0,360.0,390.0,1.00;0.0|485.0,0.0,359.0,140.0,1.00;493.0,140.0,343.0,586.0,1.00;485.0,0.0,0.0,0.0,1.00;485.0,742.0,359.0,4146.0,1.00;485.0,4888.0,359.0,2126.0,1.00;485.0,7014.0,359.0,1602.0,1.00;485.0,8616.0,359.0,1501.0,1.00;485.0,10117.0,359.0,798.0,1.00;0.0,0.0,NaN,NaN,1.00;485.0,282.0,359.0,108.0,1.00;485.0,390.0,359.0,0.0,1.00;1.00| || TileStories.Tests.ShowFrameSceneTests.Prints_Bar_Corners_FourLooks_ThreeFormats("playful","light") (cap 0.45 s): 90.0,1130.0,640.0,50.0,1.00;0.0|90.0,1131.0,640.0,472.0,1.00;90.0,1131.0,0.0,0.0,1.00;90.0,1619.0,640.0,4143.0,1.00;90.0,5762.0,640.0,2068.0,1.00;90.0,7830.0,640.0,1556.0,1.00;90.0,9386.0,640.0,1514.0,1.00;90.0,10900.0,640.0,741.0,1.00;0.0,0.0,NaN,NaN,1.00;90.0,1180.0,640.0,0.0,1.00;90.0,1180.0,640.0,0.0,1.00;1.00| || TileStories.Tests.ShowFrameSceneTests.Prints_Bar_Corners_FourLooks_ThreeFormats("playful","light") (cap 0.60 s): 90.0,708.0,640.0,472.0,1.00;0.0|90.0,709.0,640.0,472.0,1.00;98.0,1101.0,624.0,739.0,1.00;90.0,709.0,0.0,0.0,1.00;90.0,1856.0,640.0,4143.0,1.00;90.0,5999.0,640.0,2068.0,1.00;90.0,8067.0,640.0,1556.0,1.00;90.0,9623.0,640.0,1514.0,1.00;90.0,11137.0,640.0,741.0,1.00;0.0,0.0,NaN,NaN,1.00;90.0,1180.0,640.0,0.0,1.00;90.0,1180.0,640.0,0.0,1.00;1.00| || TileStories.Tests.ShowFrameSceneTests.Prints_Bar_Corners_FourLooks_ThreeFormats("playful","dark") (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,4210.0,1.00;0.0,5865.0,390.0,2081.0,1.00;0.0,7946.0,390.0,1548.0,1.00;0.0,9494.0,390.0,1514.0,1.00;0.0,11008.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.ShowFrameSceneTests.Prints_Bar_Corners_FourLooks_ThreeFormats("playful","dark") (cap 0.60 s): 0.0,506.0,390.0,338.0,1.00;0.0|0.0,507.0,390.0,338.0,1.00;8.0,765.0,374.0,740.0,1.00;0.0,507.0,0.0,0.0,1.00;0.0,1521.0,390.0,4210.0,1.00;0.0,5731.0,390.0,2081.0,1.00;0.0,7812.0,390.0,1548.0,1.00;0.0,9360.0,390.0,1514.0,1.00;0.0,10874.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.ShowFrameSceneTests.Prints_Bar_Corners_FourLooks_ThreeFormats("playful","dark") (cap 0.45 s): 484.0,342.0,360.0,48.0,1.00;0.0|485.0,342.0,359.0,215.0,1.00;485.0,342.0,0.0,0.0,1.00;485.0,573.0,359.0,4146.0,1.00;485.0,4719.0,359.0,2126.0,1.00;485.0,6845.0,359.0,1602.0,1.00;485.0,8447.0,359.0,1501.0,1.00;485.0,9948.0,359.0,798.0,1.00;0.0,0.0,NaN,NaN,1.00;485.0,390.0,359.0,0.0,1.00;485.0,390.0,359.0,0.0,1.00;1.00| || TileStories.Tests.ShowFrameSceneTests.Prints_Bar_Corners_FourLooks_ThreeFormats("playful","dark") (cap 0.60 s): 484.0,0.0,360.0,390.0,1.00;0.0|485.0,0.0,359.0,140.0,1.00;493.0,140.0,343.0,586.0,1.00;485.0,0.0,0.0,0.0,1.00;485.0,742.0,359.0,4146.0,1.00;485.0,4888.0,359.0,2126.0,1.00;485.0,7014.0,359.0,1602.0,1.00;485.0,8616.0,359.0,1501.0,1.00;485.0,10117.0,359.0,798.0,1.00;0.0,0.0,NaN,NaN,1.00;485.0,282.0,359.0,108.0,1.00;485.0,390.0,359.0,0.0,1.00;1.00| || TileStories.Tests.ShowFrameSceneTests.Prints_Bar_Corners_FourLooks_ThreeFormats("playful","dark") (cap 0.45 s): 90.0,1130.0,640.0,50.0,1.00;0.0|90.0,1131.0,640.0,472.0,1.00;90.0,1131.0,0.0,0.0,1.00;90.0,1619.0,640.0,4143.0,1.00;90.0,5762.0,640.0,2068.0,1.00;90.0,7830.0,640.0,1556.0,1.00;90.0,9386.0,640.0,1514.0,1.00;90.0,10900.0,640.0,741.0,1.00;0.0,0.0,NaN,NaN,1.00;90.0,1180.0,640.0,0.0,1.00;90.0,1180.0,640.0,0.0,1.00;1.00| || TileStories.Tests.ShowFrameSceneTests.Prints_Bar_Corners_FourLooks_ThreeFormats("playful","dark") (cap 0.60 s): 90.0,708.0,640.0,472.0,1.00;0.0|90.0,709.0,640.0,472.0,1.00;98.0,1101.0,624.0,739.0,1.00;90.0,709.0,0.0,0.0,1.00;90.0,1856.0,640.0,4143.0,1.00;90.0,5999.0,640.0,2068.0,1.00;90.0,8067.0,640.0,1556.0,1.00;90.0,9623.0,640.0,1514.0,1.00;90.0,11137.0,640.0,741.0,1.00;0.0,0.0,NaN,NaN,1.00;90.0,1180.0,640.0,0.0,1.00;90.0,1180.0,640.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing || TileStories.Tests.ShowPathSceneTests.Prints_FullViewPage("before") (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,3789.0,1.00;0.0,5444.0,390.0,2081.0,1.00;0.0,7525.0,390.0,1548.0,1.00;0.0,9073.0,390.0,1514.0,1.00;0.0,10587.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.ShowPathSceneTests.Prints_FullViewPage("before") (cap 0.60 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,225.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,628.0,390.0,3789.0,1.00;0.0,4417.0,390.0,2081.0,1.00;0.0,6498.0,390.0,1548.0,1.00;0.0,8046.0,390.0,1514.0,1.00;0.0,9560.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.ShowPathSceneTests.Prints_FullViewPage("before") (cap 0.45 s): 0.0,794.0,0.0,0.0,1.00;0.0|0.0,795.0,0.0,0.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,0.0,0.0,1.00;0.0,5444.0,0.0,0.0,1.00;0.0,7525.0,0.0,0.0,1.00;0.0,9073.0,0.0,0.0,1.00;0.0,10587.0,0.0,0.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,0.0,0.0,1.00;1.00| || TileStories.Tests.ShowPathSceneTests.Prints_FullViewPage("before") (cap 0.60 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,225.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,628.0,390.0,3789.0,1.00;0.0,4417.0,390.0,2081.0,1.00;0.0,6498.0,390.0,1548.0,1.00;0.0,8046.0,390.0,1514.0,1.00;0.0,9560.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.ShowPathSceneTests.Prints_FullViewPage("after") (cap 0.60 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,222.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,625.0,390.0,3591.0,1.00;0.0,4216.0,390.0,1970.0,1.00;0.0,6186.0,390.0,1487.0,1.00;0.0,7673.0,390.0,1469.0,1.00;0.0,9142.0,390.0,728.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.ShowPathSceneTests.Prints_FullViewPage("after") (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,3789.0,1.00;0.0,5444.0,390.0,2081.0,1.00;0.0,7525.0,390.0,1548.0,1.00;0.0,9073.0,390.0,1514.0,1.00;0.0,10587.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.ShowPathSceneTests.Prints_FullViewPage("after") (cap 0.60 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,225.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,628.0,390.0,3789.0,1.00;0.0,4417.0,390.0,2081.0,1.00;0.0,6498.0,390.0,1548.0,1.00;0.0,8046.0,390.0,1514.0,1.00;0.0,9560.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.ShowPathSceneTests.Prints_FullViewPage("after") (cap 0.45 s): 0.0,794.0,0.0,0.0,1.00;0.0|0.0,795.0,0.0,0.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,0.0,0.0,1.00;0.0,5444.0,0.0,0.0,1.00;0.0,7525.0,0.0,0.0,1.00;0.0,9073.0,0.0,0.0,1.00;0.0,10587.0,0.0,0.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,0.0,0.0,1.00;1.00| || TileStories.Tests.ShowPathSceneTests.Prints_TheWay_FourFrames_FourLooks_TheFade("premium","light") (cap 0.60 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,222.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,625.0,390.0,3591.0,1.00;0.0,4216.0,390.0,1970.0,1.00;0.0,6186.0,390.0,1487.0,1.00;0.0,7673.0,390.0,1469.0,1.00;0.0,9142.0,390.0,728.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing || TileStories.Tests.ShowPathSceneTests.Prints_TheWay_FourFrames_FourLooks_TheFade("playful","light") (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,4210.0,1.00;0.0,5865.0,390.0,2081.0,1.00;0.0,7946.0,390.0,1548.0,1.00;0.0,9494.0,390.0,1514.0,1.00;0.0,11008.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.ShowPathSceneTests.Prints_TheWay_FourFrames_FourLooks_TheFade("playful","light") (cap 0.60 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,225.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,628.0,390.0,4210.0,1.00;0.0,4838.0,390.0,2081.0,1.00;0.0,6919.0,390.0,1548.0,1.00;0.0,8467.0,390.0,1514.0,1.00;0.0,9981.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 12 markers revealing || TileStories.Tests.ShowPathSceneTests.Prints_TheWay_FourFrames_FourLooks_TheFade("playful","dark") (cap 0.45 s): 0.0,794.0,0.0,0.0,1.00;0.0|0.0,795.0,0.0,0.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,0.0,0.0,1.00;0.0,5865.0,0.0,0.0,1.00;0.0,7946.0,0.0,0.0,1.00;0.0,9494.0,0.0,0.0,1.00;0.0,11008.0,0.0,0.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,0.0,0.0,1.00;1.00| || TileStories.Tests.ShowPathSceneTests.Prints_TheWay_FourFrames_FourLooks_TheFade("playful","dark") (cap 0.60 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,225.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,628.0,390.0,4210.0,1.00;0.0,4838.0,390.0,2081.0,1.00;0.0,6919.0,390.0,1548.0,1.00;0.0,8467.0,390.0,1514.0,1.00;0.0,9981.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing || TileStories.Tests.ShowPathSceneTests.TheHand_TapsTheBarItem_TheStackScrolls_ThePageOpens_ThenTheDetailIsLitOnIt (cap 0.45 s): 0.0,796.0,390.0,48.0,1.00;0.0|0.0,797.0,390.0,844.0,1.00;0.0,797.0,0.0,0.0,1.00;0.0,1657.0,390.0,3591.0,1.00;0.0,5248.0,390.0,1970.0,1.00;0.0,7218.0,390.0,1487.0,1.00;0.0,8705.0,390.0,1469.0,1.00;0.0,10174.0,390.0,728.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 7 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -115,21 +115,7 @@ namespace TileStories.Tests
             Assert.IsTrue(Sheet.IsOpen && Card.ShownPoiId == Painting, "precondition: the painting's card");
         }
 
-        private string TowerPath()
-        {
-            var block = Session.Config.pois.Single(p => p.id == Painting).card.blocks.Single(b => b.key == Story);
-            string file = BlockMediaRule.Images(block)[0];
-            CardHost.Of(Session).UseMedia(new List<MediaRecord>
-            {
-                new MediaRecord
-                {
-                    id = "m_painting_story", file = file,
-                    regions = new List<MediaRegion> { new MediaRegion { id = "tower", rect = new[] { 0.19f, 0.33f, 0.13f, 0.40f },
-                        name = new List<ScopeCell> { new ScopeCell("en", "the tower") } } },
-                },
-            });
-            return "poi:" + Painting + "/b:" + Story + "/m:0/d:tower";
-        }
+        private string TowerPath() => "poi:" + Painting + "/b:" + Story + "/m:0/@0.19,0.33,0.13,0.4";
 
         private IEnumerator ShowTheTower()
         {

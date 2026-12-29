@@ -638,7 +638,7 @@
                   },
                   {
                     "key": "tap",
-                    "value": "open_viewer"
+                    "value": "open_item"
                   },
                   {
                     "key": "validated"
@@ -924,7 +924,7 @@
                   },
                   {
                     "key": "tap",
-                    "value": "open_viewer"
+                    "value": "open_item"
                   },
                   {
                     "key": "validated"
@@ -1171,7 +1171,7 @@
                   },
                   {
                     "key": "tap",
-                    "value": "open_viewer"
+                    "value": "open_item"
                   },
                   {
                     "key": "validated"
@@ -1401,7 +1401,7 @@
                   },
                   {
                     "key": "tap",
-                    "value": "open_viewer"
+                    "value": "open_item"
                   },
                   {
                     "key": "validated"
@@ -1607,7 +1607,7 @@
                   },
                   {
                     "key": "tap",
-                    "value": "play_in_place"
+                    "value": "open_item"
                   },
                   {
                     "key": "validated"
@@ -3380,79 +3380,6 @@
         "key": "block_34",
         "kind": "place_in_ar",
         "variant": "button"
-      },
-      {
-        "fields": [
-          {
-            "key": "heading",
-            "text": [
-              {
-                "key": "en|expert",
-                "value": "Listen"
-              },
-              {
-                "key": "en|fun",
-                "value": "Listen"
-              },
-              {
-                "key": "pt|expert",
-                "value": "Ouvir"
-              },
-              {
-                "key": "pt|fun",
-                "value": "Ouvir"
-              }
-            ]
-          },
-          {
-            "asset": "audio/guide_paco_en.mp3",
-            "asset_by_language": [
-              {
-                "key": "pt",
-                "value": "audio/guide_paco_pt.mp3"
-              }
-            ],
-            "key": "clip"
-          },
-          {
-            "asset": "audio/guide_paco_en.vtt",
-            "asset_by_language": [
-              {
-                "key": "pt",
-                "value": "audio/guide_paco_pt.vtt"
-              }
-            ],
-            "key": "captions"
-          },
-          {
-            "key": "title",
-            "text": [
-              {
-                "key": "en|expert",
-                "value": "Guided tour of the Ribeira Palace"
-              },
-              {
-                "key": "en|fun",
-                "value": "Guided tour of the Ribeira Palace"
-              },
-              {
-                "key": "pt|expert",
-                "value": "Visita guiada ao Paço da Ribeira"
-              },
-              {
-                "key": "pt|fun",
-                "value": "Visita guiada ao Paço da Ribeira"
-              }
-            ]
-          },
-          {
-            "key": "captions_start",
-            "value": "off"
-          }
-        ],
-        "key": "block_7",
-        "kind": "audio_guide",
-        "variant": "player"
       },
       {
         "fields": [

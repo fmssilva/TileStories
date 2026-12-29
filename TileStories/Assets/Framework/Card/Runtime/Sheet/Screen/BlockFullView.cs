@@ -1,7 +1,6 @@
-﻿// A block in full view: its second view in the takeover.
-// Bound through the takeover's media scope (BlockBindContext.FullView) while the card's own view stays bound under it; the page scrolls,
-// a view that fills the screen takes its height; among its siblings a swipe or a chip turns to the next. Its PathPage keeps the scroll.
-using System;
+﻿// A block in full view, on the takeover's scroll page.
+// Bound through the takeover's media scope (BlockBindContext.FullView) while the card's own view stays bound under it; the page's scroll
+// starts at the top, a view that fills the screen takes its height; the foot's page links turn to a sibling.
 using System.Collections.Generic;
 using UnityEngine.UIElements;
 using TileStories.Services;
@@ -18,25 +17,12 @@ namespace TileStories.Card
 
         public PageFootView Foot => _foot;
 
-        public ScrollView Scroll { get; }
+        public ScrollView Scroll => _takeover.Scroll;
 
         public BlockFullView(TakeoverView takeover, BlockViewPool views)
         {
             _takeover = takeover;
             _views = views;
-            Scroll = new TsScroll { name = "card-full-view", FillPage = true };
-            Scroll.AddToClassList("card-full-view");
-
-            var swipe = new SwipeGrab(Scroll.contentViewport, travel => TurnsBetweenBlocks && SwipeGrabRule.ClaimsPointer(travel), leavesToParts: true);
-            swipe.Moved += travel => Scroll.style.translate = new Translate(
-                SwipePageRule.DragOffset(travel.x, _takeover.PageIndex > 0, _takeover.PageIndex < _takeover.PageCount - 1), 0f);
-            swipe.Released += travel =>
-            {
-                Scroll.style.translate = StyleKeyword.Null;
-                int direction = SwipePageRule.Direction(travel, Scroll.contentViewport.layout.width);
-                if (direction != 0) _takeover.Turn(direction);
-            };
-            swipe.Cancelled += () => Scroll.style.translate = StyleKeyword.Null;
         }
 
         public bool TurnsBetweenBlocks => View != null && _takeover.IsOpen && _takeover.PageCount > 1;
@@ -62,14 +48,13 @@ namespace TileStories.Card
                 view.Bind(entry.Instance, full);
                 view.Root.AddToClassList(BlockClass);
                 TsScroll.Place(Scroll, 0f);
-                Scroll.Add(view.Root);
-                container.Add(Scroll);
+                container.Add(view.Root);
                 View = view;
                 BlockKey = entry.Instance.key;
                 var chrome = PageChromeRule.Of(context.Settings?.components, entry.Instance);
                 _takeover.ApplyChrome(chrome);
                 _takeover.ShowTitle(!ShowsItsOwnTitle(entry, full));
-                ShowFoot(chrome, context.Strings);
+                ShowFoot(container, chrome, context.Strings);
                 takeover.WhenPageLeaves(() => Release(kind, view));
             };
         }
@@ -79,7 +64,7 @@ namespace TileStories.Card
             && ElementRules.HasOwnTitle(new ElementScope(entry.Instance, entry.Definition, bound.Poi?.card?.blocks, null, null), ElementRegistry.Shared,
                 bound.At);
 
-        private void ShowFoot(PageChromeChoice chrome, CardStrings strings)
+        private void ShowFoot(VisualElement container, PageChromeChoice chrome, CardStrings strings)
         {
             int page = _takeover.PageIndex, last = _takeover.PageCount - 1;
             if (!chrome.PrevNext || last < 1) return;
@@ -87,7 +72,7 @@ namespace TileStories.Card
             string next = page < last ? _takeover.NameOf(page + 1) : null;
             _foot.Show(strings?.Get(CardStrings.Keys.PagePrevious), previous, () => _takeover.Turn(-1),
                 strings?.Get(CardStrings.Keys.PageNext), next, () => _takeover.Turn(1));
-            Scroll.Add(_foot.Root);
+            container.Add(_foot.Root);
         }
 
         private void Release(string kind, IBlockView view)

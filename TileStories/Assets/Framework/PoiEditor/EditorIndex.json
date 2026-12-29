@@ -19013,16 +19013,6 @@
        "block": "M1"
       },
       {
-       "id": "card.card-controls.picture-viewer-video-player",
-       "name": "Picture viewer · Video player",
-       "kind": "row",
-       "status": "decided",
-       "data": "D.card.ctl",
-       "part": "s5",
-       "help": "Their words and Shown (their look values are 5.2's).",
-       "block": "M1"
-      },
-      {
        "id": "card.card-controls.top-bar-buttons",
        "name": "Top bar buttons",
        "kind": "ref",
@@ -20032,14 +20022,6 @@
        "lab": [
         "eg:Interactive"
        ]
-      },
-      {
-       "id": "s5viewer",
-       "name": "Picture viewer",
-       "status": "decided",
-       "lab": [
-        "s5viewer"
-       ]
       }
      ],
      "rows": [
@@ -20410,12 +20392,12 @@
          "status": "decided",
          "part": "eg:Media",
          "block": "M2",
-         "help": "What a tap on a picture does.",
+         "help": "What a tap on a picture does: Opens the item shows its item page in Media when the picture has a record there; with no record a tap does nothing.",
          "data": "D.blocks.styles.picture.*.o.pictap",
          "options": [
           {
-           "key": "viewer",
-           "name": "Open the viewer"
+           "key": "open_item",
+           "name": "Opens the item"
           },
           {
            "key": "none",
@@ -20423,7 +20405,7 @@
           }
          ],
          "cell": "none",
-         "default": "viewer"
+         "default": "open_item"
         },
         {
          "id": "library.media-looks.the-presentation.picture_pair-pptap",
@@ -20432,12 +20414,12 @@
          "status": "decided",
          "part": "eg:Media",
          "block": "M2",
-         "help": "What a tap on a pair picture does.",
+         "help": "What a tap on a pair's picture does: Opens the item shows its item page in Media when the picture has a record there; with no record a tap does nothing.",
          "data": "D.blocks.styles.picture_pair.*.o.pptap",
          "options": [
           {
-           "key": "viewer",
-           "name": "Open the viewer"
+           "key": "open_item",
+           "name": "Opens the item"
           },
           {
            "key": "none",
@@ -20445,7 +20427,7 @@
           }
          ],
          "cell": "none",
-         "default": "viewer"
+         "default": "open_item"
         },
         {
          "id": "library.media-looks.the-presentation.video-vtap",
@@ -20454,20 +20436,20 @@
          "status": "decided",
          "part": "eg:Media",
          "block": "M2",
-         "help": "How a video plays when tapped.",
+         "help": "What a tap on a video does: Opens the item shows its item page in Media; on the card the video plays as a muted loop.",
          "data": "D.blocks.styles.video.*.o.vtap",
          "options": [
           {
-           "key": "here",
-           "name": "Play here"
+           "key": "open_item",
+           "name": "Opens the item"
           },
           {
-           "key": "player",
-           "name": "Open the player"
+           "key": "none",
+           "name": "None"
           }
          ],
          "cell": "none",
-         "default": "here"
+         "default": "open_item"
         },
         {
          "id": "library.media-looks.the-presentation.audio-speed",
@@ -20572,16 +20554,6 @@
          "default": "none"
         }
        ]
-      },
-      {
-       "id": "library.media-looks.picture-viewer",
-       "name": "Picture viewer",
-       "kind": "ref",
-       "status": "decided",
-       "part": "s5viewer",
-       "help": "Reference: the picture viewer's words and Shown are 4.6's; its look values sit with it.",
-       "to": "card.card-controls",
-       "shows": "D.card.ctl"
       },
       {
        "id": "library.media-looks.the-video-player-s-options",
@@ -27312,11 +27284,11 @@
  "counts": {
   "tabs": 10,
   "nodes": 105,
-  "rows": 1161,
+  "rows": 1149,
   "rowsAddedFromLog": 96,
-  "decided": 1060,
+  "decided": 1049,
   "unityOnly": 37,
-  "later": 64,
+  "later": 63,
   "itemLists": 17,
   "shown": {
    "built": 37,

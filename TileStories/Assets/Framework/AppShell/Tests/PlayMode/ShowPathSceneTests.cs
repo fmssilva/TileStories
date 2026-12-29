@@ -21,7 +21,7 @@ namespace TileStories.Tests
     [Category("AppShell")]
     public class ShowPathSceneTests : SearchSceneFixture
     {
-        private const string Painting = "painting", Gallery = "block_5", Text = "block_21";
+        private const string Painting = "painting", Story = "block_19", Text = "block_21";
         private const string Says = "Here: the tower by the river.";
         private static AppRouter Router => AppScreens.Router;
         private PoiCardSheetView Sheet => Card.Sheet;
@@ -36,6 +36,8 @@ namespace TileStories.Tests
             _tour?.Threads.Clear();
             if (Session?.Config?.guide != null) Session.Config.guide.focus = new FocusSettings();
             MediaSettings.PlaceChoice = PagePlace.Screen;
+            if (_addedItem != null) Session?.Config?.pois?.FirstOrDefault(p => p.id == Painting)?.media?.items?.Remove(_addedItem);
+            _addedItem = null;
             CardHost.Of(Session)?.UseMedia(null);
             ThemeController.SetMotion(MotionLevel.Follow, false);
             if (Router != null)
@@ -71,34 +73,39 @@ namespace TileStories.Tests
             Assert.IsTrue(Sheet.IsOpen && Card.ShownPoiId == Painting, "precondition: the painting's card");
         }
 
-        private string TowerPath(bool world = false)
+        private string TowerPath(bool world = false, int picture = 0)
         {
-            var block = Session.Config.pois.Single(p => p.id == Painting).card.blocks.Single(b => b.key == Gallery);
-            string file = _towerFile = BlockMediaRule.Images(block)[1];
-            CardHost.Of(Session).UseMedia(new List<MediaRecord>
+            var place = Session.Config.pois.Single(p => p.id == Painting);
+            var block = place.card.blocks.Single(b => b.key == Story);
+            string file = _towerFile = BlockMediaRule.Images(block)[picture];
+            var records = new List<MediaRecord>();
+            foreach (string json in Directory.GetFiles(Path.Combine(Application.dataPath, "Apps/LivingRoom/Data/media"), "*.json"))
             {
-                new MediaRecord
+                var real = JsonUtility.FromJson<MediaRecord>(File.ReadAllText(json));
+                if (real == null) continue;
+                if (real.file == file)
                 {
-                    id = "m_painting_tower", file = file,
-                    world = world ? new MediaWorld { verb = MediaWorldVerbs.Fit, w = WorldMediaRule.SpotPrefix + Painting } : new MediaWorld(),
-                    regions = new List<MediaRegion> { new MediaRegion { id = "tower", rect = new[] { 0.1f, 0.2f, 0.25f, 0.4f },
-                        name = new List<ScopeCell> { new ScopeCell("en", "the tower") } } },
-                },
-            });
-            return "poi:" + Painting + "/b:" + Gallery + "/m:1/d:tower";
+                    _towerRecord = real.id;
+                    real.regions = new List<MediaRegion> { new MediaRegion { id = "tower", rect = new[] { 0.1f, 0.2f, 0.25f, 0.4f },
+                        name = new List<ScopeCell> { new ScopeCell("en", "the tower") } } };
+                    real.world = world ? new MediaWorld { verb = MediaWorldVerbs.Fit, w = WorldMediaRule.SpotPrefix + Painting } : new MediaWorld();
+                }
+                records.Add(real);
+            }
+            if (place.media?.items != null && !place.media.items.Contains(_towerRecord)) { place.media.items.Add(_towerRecord); _addedItem = _towerRecord; }
+            CardHost.Of(Session).UseMedia(records);
+            return "poi:" + Painting + "/b:" + Story + "/m:" + picture + "/d:tower";
         }
 
+        private string _towerRecord, _addedItem;
         private string _towerFile;
 
         private string PicturesSeen()
         {
-            var slot = Sheet.Stack.SlotOfBlock(Gallery);
+            var slot = Sheet.Stack.SlotOfBlock(Story);
             return slot == null ? "no slot" : string.Join(" | ", CardImage.FramesIn(slot).Select(f => string.Join(".", f.GetClasses().Take(3)) + ":" + (f.Q(className: "card-image__picture") ?? f).resolvedStyle.backgroundImage.texture?.name))
-                + " images " + string.Join(",", BlockMediaRule.Images(Session.Config.pois.Single(p => p.id == Painting).card.blocks.Single(b => b.key == Gallery)));
+                + " images " + string.Join(",", BlockMediaRule.Images(Session.Config.pois.Single(p => p.id == Painting).card.blocks.Single(b => b.key == Story)));
         }
-
-        private Texture TakeoverPicture() =>
-            Sheet.Takeover.Page?.Q(className: "card-image__picture")?.resolvedStyle.backgroundImage.texture;
 
         private static bool Show(string target) =>
             AppActions.Current.Run(GuideActions.Show, new ActionContext
@@ -144,20 +151,20 @@ namespace TileStories.Tests
         {
             yield return OpenAtTheTop();
             string about = Sheet.Nav.CurrentSection.Key;
-            Assert.AreNotEqual(SectionOf(Gallery), about, "precondition: the gallery is in another section");
+            Assert.AreNotEqual(SectionOf(Story), about, "precondition: the story is in another section");
             Assert.IsTrue(Show(TowerPath()), "the show runs");
             Assert.IsTrue(Director.Playing, "the hand plays the way");
             CollectionAssert.AreEqual(new[] { ReachKind.BarItem, ReachKind.Scroll, ReachKind.Link }, Director.Steps.Select(s => s.Reach).ToArray(),
                 "bar -> scroll -> link: 3 steps, all shown");
             yield return Until(() => Director.Hand != null && Director.Hand.HandShown, "the hand comes in");
             Assert.AreEqual(GuideShowDirector.Phase.Glide, Director.Now, "it glides to the bar item first");
-            yield return Until(() => Sheet.Nav.CurrentSection?.Key == SectionOf(Gallery), "the bar's tap changed the section");
+            yield return Until(() => Sheet.Nav.CurrentSection?.Key == SectionOf(Story), "the bar's tap changed the section");
             yield return UntilEnded();
-            CollectionAssert.AreEqual(new[] { "tap BarItem " + SectionOf(Gallery), "Scroll " + Gallery, "tap Link 1", "show" }, Director.Log);
+            CollectionAssert.AreEqual(new[] { "tap BarItem " + SectionOf(Story), "Scroll " + Story, "tap Link 1", "show" }, Director.Log);
             var media = MediaService.Of(Session);
             Assert.IsTrue(media.IsOpen && media.Levels.Last() == MediaDepthRule.Item, "Media's item page opened from the picture's preview");
             Assert.IsTrue(media.Set.Items.Any(r => r.id == media.State.Item || r.file == media.State.Item), "the item is a record of the painting's media set: " + media.State.Item);
-            Assert.AreEqual("m_painting_tower", media.State.Item, "m:1 opens the block's second picture, the target's record, not the place's hero (U-MD11): " + PicturesSeen());
+            Assert.AreEqual(_towerRecord, media.State.Item, "the story's cover opens its own record, not the place's hero (U-MD11): " + PicturesSeen());
             Assert.IsTrue(MediaPageMount.Current.View.IsOpen, "the item page is up");
             Assert.AreEqual(PagePlace.Screen, MediaPageMount.Current.View.Place, "in the visitor's chosen place: Screen");
             Assert.IsFalse(Sheet.Takeover.IsOpen, "not the Card's own page");
@@ -181,7 +188,7 @@ namespace TileStories.Tests
             Assert.IsTrue(media.IsOpen && media.Levels.Last() == MediaDepthRule.Item, "Media's item page opened from the picture's preview: open " + media.IsOpen + " levels " + string.Join(",", media.Levels) + " log " + string.Join(" / ", Director.Log) + " " + PicturesSeen());
             var page = MediaPageMount.Current.Page.Item;
             Assert.AreEqual(Path.GetFileNameWithoutExtension(_towerFile), Path.GetFileNameWithoutExtension(media.Set.Items.FirstOrDefault(r => r.id == media.State.Item)?.file ?? media.State.Item),
-                "m:1 opens the block's second picture on the wall too (U-MD11), not the place's hero");
+                "the story's cover opens its own record on the wall too (U-MD11), not the place's hero");
             Assert.AreEqual(PagePlace.World, MediaPageMount.Current.View.Place, "in the visitor's chosen place: the wall (U-MD10); item " + page.ItemId);
             Assert.AreEqual(PagePlace.World, page.Place, "the skeleton put it in the world");
             Assert.IsNotNull(WorldLayer.Of(Session).PieceOf(page.ItemId), "its item laid by the container");
@@ -231,7 +238,7 @@ namespace TileStories.Tests
         public IEnumerator AVisitorsRealTap_MidWay_JumpsToTheEnd()
         {
             yield return OpenAtTheTop();
-            Assert.IsTrue(Show("poi:" + Painting + "/b:" + Gallery + "/m:0/@0.3,0.3,0.06,0.06"));
+            Assert.IsTrue(Show("poi:" + Painting + "/b:" + Story + "/m:0/@0.3,0.3,0.06,0.06"));
             yield return Until(() => Director.Now == GuideShowDirector.Phase.Glide, "the hand on its way");
             var title = Sheet.Stack.HeaderSlot;
             yield return CardTestInput.Tap(title.panel, new Vector2(title.worldBound.center.x, title.worldBound.yMin + 12f));
@@ -242,7 +249,7 @@ namespace TileStories.Tests
             for (int i = 0; i < 240 && Card.ShowMark.On == null; i++) yield return null;
             Assert.IsNotNull(Card.ShowMark.Frame, "the target shown at once");
             yield return CardTestInput.UntilStill(Sheet);
-            Assert.IsTrue(InView(Gallery), "the card at the target");
+            Assert.IsTrue(InView(Story), "the card at the target");
         }
 
         [UnityTest]
@@ -250,13 +257,13 @@ namespace TileStories.Tests
         {
             yield return OpenAtTheTop();
             Session.Config.guide.focus.hand = false;
-            Assert.IsTrue(Show("poi:" + Painting + "/b:" + Gallery));
+            Assert.IsTrue(Show("poi:" + Painting + "/b:" + Story));
             bool seen = false;
             while (Director.Playing) { seen |= Director.Hand != null && (Director.Hand.HandShown || Director.Hand.RippleShown); yield return null; }
             Assert.IsFalse(seen, "7.2 The hand shows the way Off: no hand, no ring");
-            CollectionAssert.AreEqual(new[] { "tap BarItem " + SectionOf(Gallery), "Scroll " + Gallery, "show" }, Director.Log, "the same steps");
+            CollectionAssert.AreEqual(new[] { "tap BarItem " + SectionOf(Story), "Scroll " + Story, "show" }, Director.Log, "the same steps");
             yield return CardTestInput.UntilStill(Sheet);
-            Assert.IsTrue(InView(Gallery));
+            Assert.IsTrue(InView(Story));
         }
 
         [UnityTest]
@@ -264,7 +271,7 @@ namespace TileStories.Tests
         {
             yield return OpenAtTheTop();
             ThemeController.SetMotion(MotionLevel.Reduced, false);
-            Assert.IsTrue(Show("poi:" + Painting + "/b:" + Gallery));
+            Assert.IsTrue(Show("poi:" + Painting + "/b:" + Story));
             bool hand = false, ring = false;
             while (Director.Playing) { hand |= Director.Hand != null && Director.Hand.HandShown; ring |= Director.Hand != null && Director.Hand.RippleShown; yield return null; }
             Assert.IsFalse(hand, "no hand gliding");
@@ -290,8 +297,12 @@ namespace TileStories.Tests
             float took = Time.realtimeSinceStartup - t0;
             Debug.Log("[U-DC17] long way took " + took.ToString("0.00") + " s: " + string.Join(" | ", Director.Log));
             Assert.LessOrEqual(took, ShowPathRule.LongWayMaxS + 1.2f, "about 3 s (+ the card's own rise)");
-            Assert.IsTrue(Sheet.Takeover.IsOpen && Card.ShowMark.Frame != null, "the page open, the detail's corners");
-            Assert.AreEqual(Path.GetFileNameWithoutExtension(_towerFile), TakeoverPicture()?.name, "m:1 opens the set's second picture, the target's, not its first");
+            var media = MediaService.Of(Session);
+            Assert.IsTrue(media.IsOpen && media.Levels.Last() == MediaDepthRule.Item, "the detail opens Media's item page (DC-245), not the card's full view");
+            Assert.IsFalse(Sheet.Takeover.IsOpen);
+            Assert.AreEqual(_towerRecord, media.State.Item, "the story's cover opens its own record's item page");
+            Assert.AreEqual("d:tower", media.State.Page.Point, "the item page's gold frame on the detail");
+            for (int i = 0; i < 4 && media.IsOpen; i++) media.Close();
         }
 
 
@@ -313,6 +324,51 @@ namespace TileStories.Tests
             yield return new WaitForEndOfFrame();
             var tex = ScreenCapture.CaptureScreenshotAsTexture();
             try { File.WriteAllBytes(TestEvidence.PathFor("Guide", "udc17_" + name + ".png"), tex.EncodeToPNG()); }
+            finally { Object.Destroy(tex); }
+        }
+
+        [UnityTest, Explicit("prints: U-CARD-FULLVIEW-PAGE before/after")]
+        public IEnumerator Prints_FullViewPage([Values("before", "after")] string phase)
+        {
+            foreach (var (style, mode) in new[] { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") })
+            {
+                string look = Look(style, mode);
+                using (new CardTestInput.FixedGameViewSize(390, 844))
+                {
+                    yield return Frames(4);
+                    yield return OpenAtTheTop();
+                    Sheet.Nav.JumpToBlock(Story, "", _ => 0f);
+                    yield return CardTestInput.UntilStill(Sheet);
+                    yield return CardTestInput.EffectsDone();
+                    yield return Frames(6);
+                    yield return Shot(phase, "1_card", look);
+                    Sheet.OpenFullView(Story);
+                    yield return CardTestInput.EffectsDone();
+                    yield return new WaitForSecondsRealtime(0.6f);
+                    yield return Shot(phase, "2_fullview", look);
+                    if (Sheet.Takeover.IsOpen) Sheet.Takeover.Close();
+                    yield return CardTestInput.EffectsDone();
+                    yield return Frames(6);
+                    Assert.IsTrue(Show(TowerPath()), "the show runs");
+                    yield return UntilEnded();
+                    yield return new WaitForSecondsRealtime(0.8f);
+                    var media = MediaService.Of(Session);
+                    Debug.Log("[FullViewPage] " + look + " media " + media.IsOpen + " levels " + media.Levels.Count() + ": " + string.Join(" | ", Director.Log));
+                    yield return Shot(phase, "3_detail", look);
+                    for (int i = 0; i < 4 && media.IsOpen; i++) media.Close();
+                    if (Sheet.Takeover.IsOpen) Sheet.Takeover.Close();
+                    CardHost.Of(Session).UseMedia(null);
+                    SelectionEventBus.Clear();
+                    yield return Frames(6);
+                }
+            }
+        }
+
+        private static IEnumerator Shot(string phase, string what, string look)
+        {
+            yield return new WaitForEndOfFrame();
+            var tex = ScreenCapture.CaptureScreenshotAsTexture();
+            try { File.WriteAllBytes(TestEvidence.PathFor("rounds/U-CARD-FULLVIEW-PAGE/raw", phase + "_" + what + "_" + look + ".png"), tex.EncodeToPNG()); }
             finally { Object.Destroy(tex); }
         }
 

@@ -341,6 +341,7 @@ namespace TileStories.DevTools
             pinnedShot.Add(pinned);
             page.Add(Section("Top bar in a panel (the avatar, the heading over its line) and pinned over a scroll (the gallery's line)", inPanel, pinnedShot));
             page.Add(Section("Scroll page (L5): the eyebrow over the content and a pinch's dots; scrolled, the pinned bar", ScrollPageShot(false), ScrollPageShot(true)));
+            page.Add(Section("Scroll page Over a layer (a block's full view): the head's title, its siblings' chips pinned in the head, the story, the foot's links; Turns: a sideways swipe or a chip turns to the next", ScrollPageOverShot(0), ScrollPageOverShot(1)));
             page.Add(Section("Scroll page in the world (U-MD11): in a dock over a stand-in wall, its first row printed through the world door", ScrollPageWorldShot(backdrop)));
             page.Add(Section("Item bar: 1 of 12", ItemBarShot(backdrop, 12, 0)));
             page.Add(Section("Item bar: the filtered list, 2 of 5", ItemBarShot(backdrop, 5, 1)));
@@ -458,6 +459,52 @@ namespace TileStories.DevTools
                 page.Dots.style.display = DisplayStyle.Flex;
             }
             return El("cg-frame cg-shot cg-shot--top", page.Root);
+        }
+
+        private static readonly (string Name, string Icon, string Words)[] OverPages =
+        {
+            ("The royal procession", TsIcons.Story, "For about 250 years the kings of Portugal lived by the river, in a palace that opened onto the square."),
+            ("The great earthquake", TsIcons.Story, "On 1 November 1755 the ground shook, the river rose, and the palace with its library was gone by evening."),
+            ("The new square", TsIcons.Story, "Pombal's engineers drew a square open to the water, its arcades on a grid the city still walks."),
+        };
+
+        private static VisualElement ScrollPageOverShot(int at)
+        {
+            var layer = El("cg-frame cg-shot cg-shot--tall cg-shot--top");
+            var page = TsScrollPage.Over(layer, "cg-scroll-over-" + at);
+            page.Head.Path.Use(() => new DemoPathRouter("Ribeira Palace", "Stories"));
+            page.Head.SetEnd(true, false);
+            page.View.Root.style.display = DisplayStyle.Flex;
+            var chips = new TsChipRow();
+            var foot = new TileStories.Card.PageFootView();
+            var story = new TsText("", "body");
+            int current = -1;
+            void Show(int index)
+            {
+                current = index;
+                page.Head.SetTitle(OverPages[index].Name);
+                for (int i = 0; i < chips.contentContainer.childCount; i++)
+                {
+                    var chip = (TsChip)chips.contentContainer[i];
+                    chip.On = i == index;
+                    chip.Words = i == index ? OverPages[i].Name : "";
+                }
+                chips.Reveal(chips.contentContainer[index]);
+                story.Words = OverPages[index].Words;
+                foot.Show("Previous", index > 0 ? OverPages[index - 1].Name : null, () => Show(index - 1),
+                    "Next", index < OverPages.Length - 1 ? OverPages[index + 1].Name : null, () => Show(index + 1));
+            }
+            for (int i = 0; i < OverPages.Length; i++)
+            {
+                int index = i;
+                chips.Add(new TsChip("", clicked: () => Show(index)) { Icon = OverPages[i].Icon, tooltip = OverPages[i].Name });
+            }
+            page.Pin(chips);
+            page.Body.Add(story);
+            page.Body.Add(foot.Root);
+            page.Turns(direction => current + direction >= 0 && current + direction < OverPages.Length, direction => Show(current + direction));
+            Show(at);
+            return layer;
         }
 
         private static VisualElement ScrollPageWorldShot(Texture2D backdrop)

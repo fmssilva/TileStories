@@ -221,20 +221,6 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator TheZoomsClose_IsA32PtDisc()
-        {
-            yield return Open();
-            Assert.IsTrue(Card.ShowBlock(Painting, "block_10", CardShowMark.Mark.Detail(0, new Rect(0.46f, 0.4f, 0.08f, 0.14f))));
-            yield return CardTestInput.UntilStill(Sheet);
-            yield return new WaitForSecondsRealtime(ShowFrameRule.CloseAfterS + 0.4f);
-            var frame = Card.ShowMark.Frame;
-            Assert.IsTrue(frame.CloseShown, "precondition: the soft close");
-            Assert.AreEqual(ShowFrameRule.CloseDrawn, frame.CloseDisc.worldBound.width, 0.5f, "32 pt wide");
-            Assert.AreEqual(ShowFrameRule.CloseDrawn, frame.CloseDisc.worldBound.height, 0.5f, "32 pt tall");
-            Assert.GreaterOrEqual(frame.CloseButton.worldBound.width, ShowFrameRule.CloseTarget, "a whole target");
-        }
-
-        [UnityTest]
         public IEnumerator PhoneLandscape_TheMainPanel_FitsBetweenTheTopRowAndTheBar_ItsAskBarWhole()
         {
             using (new CardTestInput.FixedGameViewSize(844, 390))
@@ -503,23 +489,6 @@ namespace TileStories.Tests
                 yield return Frames(2);
             }
             yield return Frames(3);
-        }
-
-        [UnityTest, Explicit("prints")]
-        public IEnumerator Prints_ZoomClose()
-        {
-            using (new CardTestInput.FixedGameViewSize(390, 844))
-            {
-                yield return null;
-                yield return Open();
-                Assert.IsTrue(Card.ShowBlock(Painting, "block_10", CardShowMark.Mark.Detail(0, new Rect(0.46f, 0.4f, 0.08f, 0.14f))));
-                yield return CardTestInput.UntilStill(Sheet);
-                yield return new WaitForSecondsRealtime(2f);
-                var disc = Card.ShowMark.Frame.CloseButton.Q(className: "ts-show-frame__close-disc");
-                Debug.Log("[U-DC22] zoom close: target " + Card.ShowMark.Frame.CloseButton.worldBound + " disc " + disc.worldBound
-                    + " layout " + disc.layout + " scale " + Card.ShowMark.Frame.worldTransform.lossyScale);
-                yield return Print("8_zoom_phone_premium_light");
-            }
         }
     }
 }

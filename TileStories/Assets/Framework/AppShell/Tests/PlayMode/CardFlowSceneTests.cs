@@ -368,9 +368,9 @@ namespace TileStories.Tests
                     Assert.IsTrue(Card.ShowBlock(anchor.PoiId, "block_21", CardShowMark.Mark.Block(), "For about 250 years the kings of Portugal lived by the river."));
                     yield return new WaitForSecondsRealtime(1.2f);
                     yield return RoundPrint("highlight_bar" + look);
-                    Assert.IsTrue(Card.ShowBlock(anchor.PoiId, "block_10", CardShowMark.Mark.Detail(0, new Rect(0.46f, 0.4f, 0.08f, 0.14f))));
+                    Assert.IsTrue(Card.ShowBlock(anchor.PoiId, "block_10", CardShowMark.Mark.AreaOf(0, new Rect(0.46f, 0.4f, 0.08f, 0.14f))));
                     yield return new WaitForSecondsRealtime(1.6f);
-                    yield return RoundPrint("highlight_zoom" + look);
+                    yield return RoundPrint("highlight_corners" + look);
                     Card.ShowMark.Clear();
                     Card.GoTo(CardFlowRule.Place.Closed);
                     yield return Frames(6);

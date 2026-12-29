@@ -572,7 +572,7 @@ namespace TileStories.Card
             if (slot == null) yield break;
             ShowMark.Focus = () => wallSession?.Config?.guide?.focus;
             var page = Sheet.Takeover.IsOpen ? Sheet.Takeover.Page : null;
-            if (page != null) ShowMark.Show(page, mark.Kind == CardShowMark.Kind.Block ? CardShowMark.Mark.Picture(0) : mark);
+            if (page != null) ShowMark.Show(page, mark.Kind == CardShowMark.Kind.Block ? CardShowMark.Mark.Whole(0) : mark);
             else
             {
                 Sheet.ScrollToBlock(blockKey, "");
