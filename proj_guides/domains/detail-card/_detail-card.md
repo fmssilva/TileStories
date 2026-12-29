@@ -112,9 +112,9 @@ Estados vazios: secção sem blocos não aparece; a barra só com ≥ 2 secçõe
 
 ### 2.3 Guia áudio e Mini
 - **Design/kit:** nenhum bloco. O áudio é um registo `audio`: linha larga na galeria e no Best of (capa, «AUDIO · 3:11 · 3 CHAPTERS», ▶ só desenhado: o toque abre o item), página md-04, Mini md-24. O «Listen» já saiu do herói e não é secção (DC-02, DC-15, DC-16): o dc-01 não o mostra. Maquetas: `domains/media/screens/md-04-item-audio.jpg` (**ver aqui:** «Words», a frase acesa), `md-24-media-mini.jpg` (**ver aqui:** capa, capítulo, progresso, ❚❚), `screens/dc-06-mini.jpg` (**ver aqui:** a 2.ª linha do Mini = sobretítulo do herói, DC-315).
-- **Código:** apagar `Blocks/Guides/AudioGuideBlockView.cs`, `BuiltInBlocks.Guides.cs` e a junção Guides → Media em `NavBarRule.DefaultJoins`. `CardMiniFace` fica com a cara do lugar (foto, nome, toque abre o cartão, ✕) e o ↺10 do Guia (DC-364); o ramo de áudio do cartão sai (o som é sempre o `MediaService.Held`). `CardAudioCoordinator` sai («Keep Audio Playing» = 1.2.9 › Leaving while playing). **Mover/renomear:** `Card/Runtime/Video/Screen/CardVideoPlayer.cs` → Média; `CardAudioService`, `CardVideoService`, `ICardAudio`, `ICardVideo`, `CardAudioPlayer`, CardPreviewService/Stage → `Media*` (já vivem em `Media/Runtime/`, só o nome é do cartão).
+- **Código:** apagar Blocks/Guides/AudioGuideBlockView.cs, BuiltInBlocks.Guides.cs e a junção Guides → Media em `NavBarRule.DefaultJoins`. `CardMiniFace` fica com a cara do lugar (foto, nome, toque abre o cartão, ✕) e o ↺10 do Guia (DC-364); o ramo de áudio do cartão sai (o som é sempre o `MediaService.Held`). CardAudioCoordinator sai («Keep Audio Playing» = 1.2.9 › Leaving while playing). **Mover/renomear:** Card/Runtime/Video/Screen/CardVideoPlayer.cs → Média; CardAudioService, CardVideoService, ICardAudio, ICardVideo, CardAudioPlayer, CardPreviewService/Stage → `Media*` (já vivem em `Media/Runtime/`, só o nome é do cartão).
 - **Editor:** saem 4.3 «Audio guide · Captions on at start» e «Audio guide · Speeds» (ficam 1.2.9 › Item page › Captions, Speeds); 4.1 «Mini player» perde «Keep Audio Playing».
-- **Dados:** já movidos na U-MD7b (`MediaRecordsMove` AudioGuide: m_lamp_3, m_lamp_economic_1, m_lamp_military_1 com `transcript`); falta tirar os blocos e `card_settings.container.keep_audio_on_close`.
+- **Dados:** já movidos na U-MD7b (`MediaRecordsMove` AudioGuide: m_lamp_3, m_lamp_economic_1, m_lamp_military_1 com `transcript`); falta tirar os blocos e card_settings.container.keep_audio_on_close.
 - **Settings:** `media.speed`, `sound.captions` (Média).
 - **Navegação:** linha de áudio → página do áudio; sair com som → Mini; ⌃/toque no Mini → item no mesmo ponto (Média §22).
 
@@ -169,7 +169,7 @@ Estados vazios: secção sem blocos não aparece; a barra só com ≥ 2 secçõe
 
 ### 3.1 Código apagado, por ronda
 - **R2:** GalleryBlockView (formas do autor, caixa de luz), ZoomImageBlockView, ZoomPanSurface, HotspotImageBlockView, HotspotPinRule, VideoBlockView, `VideoPanel`, BeforeAfterBlockView, ModelTurntableBlockView, PanoramaBlockView, `PreviewBlockView`, definições em `BuiltInBlocks.Media.cs`, partes de `Media.uss`; testes que só provam estas vistas (`CardVideoGalleryTests`, `PoiCardVideoSceneTests`, `PoiCardModel3DSceneTests`, `PoiCardPanoramaSceneTests`, `PanoramaBlockViewTests`, `ModelTurntableGalleryTests`, os casos Media de `CardGalleryTests`, `PoiCardNavSceneTests.Hotspot`, a parte de zoom de `PoiCardTapZoomTests`).
-- **R3:** `AudioGuideBlockView`, `BuiltInBlocks.Guides.cs`, `CardAudioCoordinator`, ramo de áudio do `CardMiniFace`; `CardAudioGalleryTests` e `PoiCardAudioSceneTests` passam ao Mini da Média.
+- **R3:** AudioGuideBlockView, BuiltInBlocks.Guides.cs, CardAudioCoordinator, ramo de áudio do `CardMiniFace`; CardAudioGalleryTests e PoiCardAudioSceneTests passam ao Mini da Média.
 - **R4:** `PictureViewer`, o leitor no sítio do `VideoElement`, `CardPath.ViewerKind/ViewerAddress`.
 - **R6:** `OpenTakeover` (interface e 4 anfitriões); `PageView`/`TsScroll`/`SwipeGrab` próprios do `TakeoverView`; `Mark.Picture` do `CardShowMark`.
 - **R7:** os 7 elementos de navegação, as 3 bases, `BuiltInNavElements`, talvez `CardMenuOverlay`.
@@ -204,7 +204,7 @@ Estados vazios: secção sem blocos não aparece; a barra só com ≥ 2 secçõe
 |---|---|---|
 | `Blocks/Media/*` (BeforeAfter, Gallery, Hotspot, ModelTurntable, Panorama, Preview, Video, ZoomImage) | M1 | R2 |
 | `Blocks/Media/VideoPanel.cs`, `Sheet/Screen/ZoomPanSurface.cs` | M3 | R2 (saem com os blocos) |
-| `Audio/Screen/CardAudioCoordinator.cs`, `Blocks/Guides/AudioGuideBlockView.cs` | M2 | R3 |
+| `Audio/Screen/CardAudioCoordinator.cs`, Blocks/Guides/AudioGuideBlockView.cs | M2 | R3 |
 | `Elements/PictureElement.cs`, `PicturePairElement.cs`, `PictureViewer.cs`, `VideoElement.cs` | M3 | R4 |
 | `OnWall/World/CardOnWallView.cs`, `Sheet/Screen/CardFullViewOpener.cs`, `IBlockView.cs`, `PoiCardSheetView.cs` (`OpenTakeover`) | M3 | R6 |
 | `Sheet/Screen/TakeoverView.cs` | M4 | R6 |
@@ -264,7 +264,7 @@ Estados vazios: secção sem blocos não aparece; a barra só com ≥ 2 secçõe
 **Passos do agente:** §2.3; Editor 4.1/4.3; prints md-24, md-04, dc-06 nos 4 looks.
 - **Prova:** `screens/dc-06-mini.jpg` e `domains/media/screens/md-24-media-mini.jpg` ao lado do Unity, 4 looks; `MiniSceneTests`, `OneAzuSceneTests`.
 
-**Plano aceite (29 Dez):** passos 0–8 do plano do agente. Perguntas pela recomendação: (1) Paths alargados aos ficheiros nomeados; (2) cartão minimizado com som guardado → ganha a cara do som da Média (md-24), ⌃ abre o item e o ‹ do item volta ao cartão; (3) a família Guides fica sem tipos → apaga-se nesta ronda (AT-261). Também: `CardAudioState`/`CardVideoState` → `Media*`; código morto (`ClipLengthField`, `ClipLengthReader`, ramo do clip em `ReadingTimeRule`) sai; 3.3.6 «A media block's media» sai. Ficam para o fecho das Definições da Média: `audio_when_another_starts` e `audio_android_output_poll` (ainda em card_settings).
+**Plano aceite (29 Dez):** passos 0–8 do plano do agente. Perguntas pela recomendação: (1) Paths alargados aos ficheiros nomeados; (2) cartão minimizado com som guardado → ganha a cara do som da Média (md-24), ⌃ abre o item e o ‹ do item volta ao cartão; (3) a família Guides fica sem tipos → apaga-se nesta ronda (AT-261). Também: CardAudioState/CardVideoState → `Media*`; código morto (ClipLengthField, ClipLengthReader, ramo do clip em `ReadingTimeRule`) sai; 3.3.6 «A media block's media» sai. Ficam para o fecho das Definições da Média: `audio_when_another_starts` e `audio_android_output_poll` (ainda em card_settings).
 
 ### R4 · U-CARD-ELEMENT-TAPS · S
 **Objetivo (estado final):** tocar numa imagem de uma história abre a página do item desse registo (sem registo, nada); o vídeo de uma história é um cartaz em ciclo mudo que abre o item; o visualizador de imagens do cartão já não existe.
