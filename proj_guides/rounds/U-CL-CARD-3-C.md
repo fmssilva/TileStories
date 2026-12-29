@@ -3,7 +3,7 @@ Size: M
 Stage: build
 Base: be9ef6a9e
 Paths: TileStories/Assets/Framework/Card/*; TileStories/Assets/Framework/AppShell/Tests/*; TileStories/Assets/Framework/PoiEditor/*; TileStories/Assets/Framework/TestKit/*; TileStories/Assets/Framework/Services/Runtime/Ui/Components/*; TileStories/Assets/Framework/Services/Dev/ComponentGallery/*; TileStories/Assets/Apps/*/Data/places/*; tools/owner_lint.baseline; tools/kit_lint.baseline; tools/token_lint.baseline; tools/notes/Card.tsv; proj_guides/domains/app-tab/kit.md; TileStories/Assets/Framework/WallTime/Tests/PlayMode/TimeControlSceneTests.cs; TileStories/Assets/Framework/Services/Runtime/Words/*; TileStories/Assets/Framework/Services/Tests/PlayMode/ThemePixelSetTests.cs; TileStories/Assets/Framework/Services/Tests/PlayMode/TypefaceMeasureTests.cs
-Baseline: kept TileStories/Assets/Framework/Card/Runtime/Navigation/Navigation.uss — .card-menu is CardMenuOverlay's (uncommitted edits not from these rounds); .card-pager, .nav-contents, .poi-card-nav__guide and --ts-tonal go with U-CL-CARD-3-D (R8 D′, _detail-card.md §4)
+Baseline: kept TileStories/Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss — .card-menu is CardMenuOverlay's (uncommitted edits not from these rounds); .card-pager, .nav-contents, .poi-card-nav__guide and --ts-tonal go with U-CL-CARD-3-D (R8 D′, _detail-card.md §4)
 Model: Opus, high
 
 Goal: the card's bar, chrome, time chip and floating slot are kit parts; the card's navigation is the bar (`TsNavBar` in `NavBarView`) plus the «Contents» block; the bar gives Média its button whenever the place's media set has ≥ 1 record, even with no block of that family; the placed model's chip settles by the top seen at mid-screen (`FloatingSlot` reads the seen top).
