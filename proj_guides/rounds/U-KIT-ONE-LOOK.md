@@ -1,0 +1,47 @@
+# U-KIT-ONE-LOOK · app-tab (kit) + all clients · the app looks exactly like the kit demo; clients cannot choose a look
+Size: L
+Stage: plan
+Base: (set at launch)
+Paths: TileStories/Assets/Framework/*; TileStories/Assets/Apps/LivingRoom/*; proj_guides/domains/app-tab/kit.md; proj_guides/domains/app-tab/valores.md; tools/kit_lint.py; tools/kit_lint.baseline; tools/tests/test_kit_lint.py; tools/token_lint.baseline; tools/owners.json
+Model: Opus, high
+
+Goal: a kit part looks the same in the App tab demo and in every real page, by construction. Today it doesn't, because kit parts expose **look options** that client domains set, or default, on their own:
+- `Card/Runtime/Rules/Navigation/NavBarRule.cs:176` — the card has its own `CardNavBarSettings.indicator` with default `pill` (changed in R8 `1fcac25d5`), while the kit demo uses `raised` (the decided cradle, AT-250/NB-06/NB-101).
+- `PoiCardSheetView.cs:315` sets `Bar.OverMedia`, which paints a dark token in all 4 looks that the developer never decided.
+- The demo pages build their own instances with their own options, so a green demo proves nothing about the app.
+
+Do:
+1. **Inventory:** every public look option, variant or flag on kit parts (`Ts*`) — indicator, over-media, size, tone, surface, emphasis… — and every client call site outside `Services/Runtime/Ui` and `Services/LookKit` that sets one. Each is classified:
+   - **role/data** (what it is: title text, section list, «this bar sits over a picture»), which stays a client input;
+   - **look** (how it looks), which leaves the client.
+2. **One look owner:** a look value lives only in the kit, either as a theme token or as an App tab Editor default (one value for the whole app). A client passes role and data only.
+   - The card bar uses the decided cradle, the same as the demo. The pill stays only as a kit option in the App tab option sheet.
+   - `CardNavBarSettings.indicator` and similar client look settings are deleted, with a data migration if they are stored.
+3. **Demo = app:** each App tab demo row builds its part through the same factory or skeleton a client uses, with the app defaults. Options are shown only on the option sheets, never in the «as the app» row.
+4. **Guards:**
+   - `kit_lint`: a new rule makes it red when a file outside the kit sets a look member (the list comes from the inventory). The baseline only shrinks.
+   - A PlayMode test compares the resolved style of each part in its demo row and in its real page: card bar, main bar, top bar (page, over picture, over text), dock head, path list, search, On tap, card paper. The key fields are size, colour, opacity, radius, indicator shape and the gradient stops. They must be equal.
+5. **Guide button rule (developer, 29 Dez):** exactly one picture of the guide mascot on screen.
+   - If the mascot is on screen (panel, walking Azu), the Guide button shows the AI symbol ✦.
+   - If it is not, the button shows the mascot's face.
+   - Applies to both bars. Check it against today's DC-192/353 and prove it with prints.
+
+Out: glass strength (U-KIT-GLASS-SEEN), top bar over-picture colour value (U-KIT-TOPBAR-E: the **value**; this round only moves the choice into the kit), text weight (U-KIT-TYPE-WEIGHT).
+Look: `proj_guides/domains/navbar/validation/validation.md` §0-§3 and img 01, 04, 05; `proj_guides/domains/app-tab/validation/validation.md` (N, TB rows) and img n2, tb1; `TestEvidence/review_29dez/audit_real_vs_kit.md`.
+
+## Pack
+- Decisions in force: AT-250 (cradle: the chosen disc rises, the bar sinks −1), NB-06 (both bars), NB-18 (the lit ✦ does not deform), NB-101, DC-192/353 (one Azu face), the guide button rule above.
+- Mockups: navbar `screens/barra-cartao*.jpg`, `barra-principal-looks.jpg`; the App tab demo rows of TsNavBar and TsTopBar (they are the reference: «mete a app igual à demo»).
+- Real app first: before/after prints of the real LivingRoom screens beside each demo row, 4 looks, 1x via `ScreenPrint`.
+- Restrictions: fix at the kit owner; clients pass data and role only; a file touched is cleaned whole; confirm each fix with its own tests; commit list includes deletions.
+
+## Acceptance
+| # | Dimension | Acceptance | Proof | Expected | State |
+|---|---|---|---|---|---|
+| 1 | design | each part: demo row and real page side by side, identical, 4 looks; card bar = cradle | img: TestEvidence/rounds/U-KIT-ONE-LOOK/demo_vs_app.jpg | identical | open |
+| 2 | code | no client sets a look member | script: kit_lint | pass | open |
+| 3 | code | demo vs real resolved style equal for every listed part | test: DemoEqualsAppSceneTests | pass | open |
+| 4 | navigation | card bar cradle on section choice; guide button follows the one-mascot rule | test: PoiCardNavBarSceneTests | pass | open |
+| 5 | editor | the moved look choices are App tab rows with ▶ demo; the card's look rows are gone | test: EditorIndexTests | pass | open |
+| 6 | data | stored client look settings migrated or dropped | test: CardDataMigrationTests | pass | open |
+| 7 | settings | n/a: no visitor choice changes | n/a | — | open |

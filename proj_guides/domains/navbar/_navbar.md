@@ -96,3 +96,8 @@ As duas barras de baixo (principal e do cartão) e o caminho no topo das página
 
 **Validação final (29 Dez, `validation/validation.md`, página https://claude.ai/artifact/1ZTcQBtKjebAD9BEpRzHmf):** a barra do cartão na app real é uma pílula plana: a R8 (`1fcac25d5`, `NavBarRule.cs:176`) mudou a omissão de `raised` para `pill` antes da resposta dele, contra a AT-250. Correção: a NB-101 e a NB-06 valem para as **duas** barras (a escolhida afunda em berço); só o ✦ aceso não deforma (NB-18). A nota de cima («a barra principal sem deformação cumpre…») está errada. Rondas novas propostas: U-NAV-CRADLE (S), U-NAV-PATH (S). Perguntas P1-P7 para ele.
 
+**Decisões dele (29 Dez, comentários na página de validação):**
+- **Barra do cartão = a da demo** («mete a app igual à demo»): berço (AT-250/NB-101); a pílula fica só como opção do kit. Ronda U-KIT-ONE-LOOK.
+- **Botão do Guia, regra de uma mascote:** há sempre uma só imagem da mascote no ecrã. Mascote no ecrã (painel, Azu a andar) → o botão mostra o símbolo IA ✦; sem mascote no ecrã → o botão mostra a cara da mascote. Vale para as duas barras.
+- **Barra principal:** «aqui o Unity já parece bem».
+
