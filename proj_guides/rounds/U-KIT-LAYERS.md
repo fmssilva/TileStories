@@ -73,3 +73,11 @@ Rule: `__AI_worker.md` §3 THE look rule. Kit map: `proj_guides/domains/app-tab/
 45. **Look in data:** a content record, JSON or data field carrying a look value for a kit part. Ex.: card `top_band` field (removed in 2008d0513); `CardNavBarSettings.indicator` default `pill` (`NavBarRule.cs:176`). kit_lint: §27 settings fields only; records no.
 46. **Second print path:** a print taken outside `ScreenPrint` or at supersize, so prints disagree with the phone. Ex.: `St1PrintsSceneTests.cs:81` `CaptureScreenshotAsTexture(2)` hid the glass fault (audit §1). kit_lint: yes (§26).
 47. **Stale generated theme:** `Theme.default.uss` not regenerated after a theme-asset change, or hand-edited. Ex.: ThemeUssStaleTests (U-ONE-SURFACE.plan §0). kit_lint: no (Unity test).
+
+## W3 (after W2 audit) — what «done» means for the open items
+- **A look argument or option with no developer decision on record** (decision ID in `valores.md`, `kit.md` or a domain doc) is removed; the kit default wins (THE look rule 3). «Needs a decision» is only for a look the developer decided per place.
+- **A look number in code** (alpha, size, timing, ratio, contrast floor) moves to one token: K1 adds the token, the owner part reads it; the number then exists once.
+- **A missing kit part** is added to the kit by the kit slice that owns its level (K2 L3, K3/K4 L4, K5 L5), with a demo row; the client slice then uses it with no arguments. Kit first, client second, both in W3.
+- **Duplicated tokens with the same value** (e.g. `--ts-demo-ring` / `--ts-demo-hand-ring-opacity`): K1 keeps one, the other points at it.
+- **Weight/size by argument** → type roles own them (K1).
+- **For the developer, with prints, only:** a solid face drawn on the one glass where a decision once asked for it (surface plan row 11), and per-look exceptions (Playful notice system button face). Everything else is fixed in W3.
