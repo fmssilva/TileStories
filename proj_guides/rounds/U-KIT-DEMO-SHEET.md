@@ -1,8 +1,8 @@
 # U-KIT-DEMO-SHEET · app-tab (kit) · prints of every App tab demo page: the reference the developer confirms
 Size: S
-Stage: build
+Stage: build (prints only, no plan stage)
 Base: (set at launch)
-Paths: TileStories/Assets/Framework/Services/Tests/*; TileStories/Assets/Framework/TestKit/*; TestEvidence/rounds/U-KIT-DEMO-SHEET/*
+Paths: TileStories/Assets/Framework/Services/Tests/*; TileStories/Assets/Framework/TestKit/*; TileStories/Assets/Framework/Services/Dev/ComponentGallery/*; TestEvidence/rounds/U-KIT-DEMO-SHEET/*
 Model: Opus, medium
 
 Goal: the developer confirms the kit's defaults by looking at the App tab demo pages. They are the reference for U-KIT-ONE-LOOK, where every client uses the part plainly with its defaults. This is a prints-only round: no code or look changes.
@@ -11,6 +11,10 @@ Goal: the developer confirms the kit's defaults by looking at the App tab demo p
   - skeletons: page, scroll page, item page, sheet, place float, panel.
 - Each sheet is labelled DEMO UNITY, with the part name, the look and the state, plus the Editor node of its default (1.x).
 - Make **one contact sheet per kit area**: surfaces, buttons, icons, chips/fields, bars, path, helpers, page skeletons, media parts, motion snapshots. Make an index listing every part and whether it has a demo row. A part with **no demo row** is listed as a gap; never invent a look for it.
+- **Situations the developer asked for (29 Dez):** the top bar and the nav bars (main and card) each shown **over a content page while scrolling** (text and components passing under, 3 scroll positions) and **over the camera/wall** (wall photo behind, 3 positions: tiles, sky, busy area), in 4 looks. The same for the dock head and the search bar over the camera.
+  - If the demo page has no row for a situation, add a **demo-only** row in `ComponentGallery` that hosts the part with **no look arguments** (defaults), over a scrolling text page or over the wall photo. No change to any kit part or client.
+- **Critical look:** for every print, say in one line what looks wrong against the decided mockups (the mockup paths are in each domain doc). Mark ✅ / ❌ (what) / ❓ (never decided). **Fix nothing** in the kit in this round; the ❌ list is the output.
+- Note: U-KIT-GLASS-SEEN is paused with its glass fix in the working tree (not committed). The prints include it; say so on each sheet.
 - Do not use option sheets: only the default row («as the app»). If a demo page shows no default row, mark it as a gap.
 
 ## Pack
