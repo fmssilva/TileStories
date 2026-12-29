@@ -41,3 +41,8 @@ Rule: `__AI_worker.md` §3 THE look rule. Kit map: `proj_guides/domains/app-tab/
 18. **Layer hacks:** absolute positions, z/sort order or picking set by hand that put a part over another kit part.
 19. **Local states:** chosen/pressed/disabled/focus looks styled by the page instead of the kit part's state.
 20. **Look rows outside the App tab:** per-page, per-domain or per-wall look settings or option values applied at runtime.
+
+## Carried into this round from U-KIT-ONE-LOOK (builder report 20:30)
+- **C1:** card hero words unreadable in light looks (white on light fade). S1 left dangling selectors in `Card/Runtime/Blocks/Media/Media.uss` ~90-96 that now merge into `.card-hero__text`; hero words lost their on-picture ink and size. Acceptance: hero title/subtitle read on the picture in 4 looks through kit type roles, no local look. Also S1 losses: lede, drop cap, pull-quote sizes, spotlight ring, story chip, fade → kit roles.
+- **W4:** 26 touched-test reds (`TestEvidence/rounds/U-KIT-ONE-LOOK/playmode_8.xml`); GlassSeen 29 parts off the glass (transfer plate pick, demo hand, celebration chip/Next, sheet-page head band, TplAr, v12 map); ThemePipeline scrim; search view-mode button 38 px < 44; top band .165 > .16; PageChrome scroll 8 px; DcScreens print precondition «the section Media»; round_check rows of U-KIT-ONE-LOOK (baseline lines, comments, headers, Paths: Panorama card.json); CLIENTS round needs a `Base:` line.
+- Note for W4: `tools/compile.py` does not build LivingRoom (asmdef fix needed once already).
