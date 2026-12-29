@@ -71,7 +71,7 @@
    "words": "3d model 360 panorama turntable viewer rotate spin",
    "signatures": [
     "PreviewBlockView",
-    "ICardPreview\\.(Render|Turn)",
+    "IMediaPreview\\.(Render|Turn)",
     "TurntableRule",
     "PanoramaViewRule"
    ],

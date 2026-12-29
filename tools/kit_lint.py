@@ -38,7 +38,7 @@ Checks (each a section in the output):
   14 world by hand     AddComponent<UIDocument>, worldSpaceSizeMode; in screen UI code or outside the wall's own 3D engine (Wall/Runtime)
                         also transform.(local)position =, WorldShowFrameRule.Project(, .WorldToScreenPoint( outside the world container
                         (WallPanelView, WorldLayer, WallPanelFrame, UiDocumentContent) and the app's screen document (AppScreensHost)
-                        and the offscreen preview stage (CardPreviewStage, a render texture: §19c.6); U-MD10: a world call (.Lay(,
+                        and the offscreen preview stage (MediaPreviewStage, a render texture: §19c.6); U-MD10: a world call (.Lay(,
                         PlacingAids., WorldLayer, WorldPiece, PlaceWorldGroup, WorldItem, WorldStage.) in Media's runtime (WorldOwnerGuardTests)
                         U-CL-WALL-WORLD: a world line (WallPanelView.Make, .Lift/.IdlePt/.IdleDeg =, .Line., Destroy(panel, UiEffects.Leave,
                         LoopsTaken, OnTapDepthRule.Of, .LineKind =, .HoldGuide(, .SetSelected() in On tap's runtime: it asks one panel, Place(id).Open (WorldOwnerGuardTests.OnTapWorldLines)
@@ -850,7 +850,7 @@ OWNER_RULES = (
                "Assets/Framework/Wall/Runtime/Panel/World/WallPanelFrame.cs", "Assets/Framework/Wall/Runtime/Panel/World/UiDocumentContent.cs",
                "Assets/Framework/AppShell/Runtime/Router/AppScreensHost.cs",
                # an offscreen preview stage drawn to a render texture, not the wall (_world-container.md §19c.6, U-MD10)
-               "Assets/Framework/Media/Runtime/Preview/CardPreviewStage.cs"),
+               "Assets/Framework/Media/Runtime/Preview/MediaPreviewStage.cs"),
               "what goes on the wall or in the world goes through the world container (PlaceWorldGroup, group.Lay, PagePlace.World)",
               ("UIDocument", "worldSpaceSizeMode", "osition", "Project", "WorldTo"),
               scope=lambda p, code: _world_scope(p, code) or WORLD_ALWAYS.search(code) is not None),

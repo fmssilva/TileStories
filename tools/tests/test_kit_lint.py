@@ -138,7 +138,7 @@ class OwnerRuleTests(unittest.TestCase):
         self.assertEqual([], hit("world call in a client", "Assets/Framework/Media/Runtime/Page/MediaGalleryPage.cs",
                                  "class P { void A() { Skeleton.Print(Block, id, slots, s); Skeleton.StopPrint(); } }"))
         stage = "class S { void A() { transform.position = p; transform.localPosition = q; } }"
-        self.assertEqual([], hit("world by hand", "Assets/Framework/Media/Runtime/Preview/CardPreviewStage.cs", stage))
+        self.assertEqual([], hit("world by hand", "Assets/Framework/Media/Runtime/Preview/MediaPreviewStage.cs", stage))
 
     def test_14_a_planted_world_line_in_on_tap_is_red_the_container_not(self):
         code = "class H { void A() { Panel.Lift = cm; Panel.IdlePt = a; Panel.Line.SetKind(k); Destroy(Panel.gameObject); UiEffects.Leave(e, r, p, v, d); Panel.LineKind = k; Panel.HoldGuide(p, n); m.SetSelected(true); bool b = x.Lift == y; } }"
