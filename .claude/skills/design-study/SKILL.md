@@ -17,10 +17,6 @@ It comes before every Lab build of a new feature or redesign. Small fixes skip i
 
 ## 2. The page (PT-PT, `design_review/<round>_<name>.html`), exactly this shape
 - **The decision doc is `domains/<d>/_<d>.md`** (`00` §6). This HTML page only generates the mockups; the chosen print goes into the doc, the rest is not kept as a source.
-- **The developer reads this HTML page, not the md (29 Dec):** he cannot open .md files on his device. The page is the study he decides on; the md doc holds only what he decided.
-- **Never a bare list of decisions (dev 29 Dec, strong):** every decision sits UNDER its own prints (recommended + alternatives side by side, labelled). A decision with no print is not asked. The top of the page is: title, then «Como funciona o domínio» (5-8 plain bullets: what the visitor sees, what the developer does, the pages and components that exist after the build), then a short red index of the decision codes linking to their blocks; the decision text lives only in its block.
-- **Every UI detail of the domain gets a mockup:** each page, panel, component and state the domain adds or changes (closed and open, empty, long text, phone + tablet where layout differs), in the 4 looks for the recommended version.
-- **Units and rules must be readable from the print:** when a print shows a rule (sizes, distances, timing), the caption states the rule with numbers («20 cm on the wall, never above 1.5 cm on screen»), and a small diagram or ruler shows it when the rule is not obvious.
 - **The developer's comments are applied in place (dev 18 Dec):** page and doc are rewritten to stay the final plan; a correction is never a new section or a new round.
 ```
 # <Título do estudo>   (one line: what is decided, ~N min to read)
@@ -48,7 +44,7 @@ It comes before every Lab build of a new feature or redesign. Small fixes skip i
 - one tree from the root (`TileStories/Assets/Framework/`) down to the level the feature touches: sibling domains/folders on one collapsed line, the touched path opened to file level; same colour marks; then the Lab tree (`lab_src/src/<domain>/`) the same way
 - folder names from the disk (`ls`), never invented
 
-**Six dimensions on every decision page:** design (the screens, with the kit parts and skeletons used) · Editor · code structure · data · settings (visitor keys and developer defaults; or «none» with the reason) · navigation (how each page is reached and left, path, back; or «none»). Add `# Nas definições` and `# Na navegação` blocks after `# Nos dados`, same shape. **One mention per idea:** each fact appears once on the page (no repeating the decisions in the Editor or code sections, no "what it is" twice). Sections say only what is new to them.
+**Four dimensions on every decision page:** design (the screens) · Editor · code structure · data. **One mention per idea:** each fact appears once on the page (no repeating the decisions in the Editor or code sections, no "what it is" twice). Sections say only what is new to them.
 # Nos dados
 ## O que muda e detalhes importantes
 - where each config and content lives, by layer: **framework default** (`Framework/<Domain>/Runtime/…`, shipped, read-only to the developer) → **app** (`Apps/<App>/Data/app/<owner>.json`) → **wall** (`Data/<owner>.json`, `places/<id>.json`, …) → **visitor** (profile slice); media = record in `Data/media/<home>.json` + file in `Content/Media/<home>/`
