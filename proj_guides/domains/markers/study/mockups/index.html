@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>U-MARK-STUDY · Marcadores na parede · maquetas</title>
+<style>
+/* página de estudo (não é aspeto do kit) */
+:root{--pg:#F4F1EC;--ink:#1d1a16;--mut:#6b645a;--line:#e0d9cd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pg);color:var(--ink);font:15px/1.5 "Segoe UI",Roboto,sans-serif}
+main{max-width:1500px;margin:0 auto;padding:12px 24px 90px}
+h1{font-size:26px;margin:16px 0 2px}
+h2{font-size:21px;margin:40px 0 6px;padding-top:10px;border-top:3px solid var(--line)}
+h3{font-size:16px;margin:18px 0 6px}
+p.sub{color:var(--mut);margin:0 0 12px}
+ul{margin:4px 0 10px 20px;padding:0}li{margin:2px 0}
+.decide{border:3px solid #B3261E;background:#FFF4F2;border-radius:10px;padding:12px 18px;margin:16px 0 22px}
+.decide h2{border:0;margin:0 0 8px;padding:0;color:#B3261E;font-size:22px}
+.d{margin:10px 0;padding:0 0 8px;border-bottom:1px solid #f0d4cf}
+.d:last-child{border-bottom:0}
+.q{color:#B3261E;font-weight:800;font-size:16.5px;margin:0}
+.r{color:#1F7A3A;font-weight:700;margin:2px 0 0}
+.r i{color:var(--mut);font-weight:400;font-style:normal}
+.lod{border:2px dashed #6b645a;border-radius:10px;padding:8px 16px;background:#fff;margin:10px 0}
+.tag{display:inline-block;background:#1F7A3A;color:#fff;font-size:11px;font-weight:800;letter-spacing:.05em;border-radius:5px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+.tag.opt{background:#6b645a}
+figure{margin:10px 0 18px}
+figure img{width:100%;border-radius:8px;border:1px solid var(--line);display:block;cursor:zoom-in}
+figcaption{font-size:13px;color:var(--mut);margin-top:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;margin:6px 0 12px;background:#fff}
+th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}th{background:#f7f3ec}
+.tree{font:12.5px/1.5 Consolas,monospace;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;white-space:pre;overflow:auto}
+.n{color:#2F7A4B;font-weight:700}.c{color:#C2701B;font-weight:700}.x{text-decoration:line-through;color:#a33}
+nav.toc a{margin-right:14px}
+</style>
+</head>
+<body><main>
+<h1>Marcadores na parede · maquetas (U-MARK-STUDY)</h1>
+<p class="sub">O que se decide: o marcador em si (hierarquia, tamanho por nível e pela distância, mínimo e máximo no ecrã, estados, regiões). ~10 min. Fonte: <code>../study.md</code>. Parede: a foto real do Panorama, zona Castelo e Sé (12 lugares dos dados). Linguagem: a maqueta decidida dc-12. Todos os prints dizem MAQUETA, o look e o estado; telemóvel 390×844 e tablet 1180×820; 4 looks.</p>
+<nav class="toc"><a href="#decidir">Decidir</a><a href="#m1">M1 Tamanho</a><a href="#m2">M2 Nomes</a><a href="#m3">M3 Estados</a><a href="#m4">M4 Regiões</a><a href="#m5">M5 Folha de opções</a><a href="#m6">M6 Contas</a><a href="#final">Final</a><a href="#lod">LOD</a><a href="#editor">Editor · código · dados</a></nav>
+
+<section class="decide" id="decidir">
+<h2>O que tens de decidir (só esta caixa)</h2>
+<div class="d"><p class="q">D3 · Tamanho: pt constante por nível, ou tamanho real em cm (25/15/8) com teto e mínimo?</p><p class="r">Recomendado: A · pt constante por nível: medalhão 44, chip 32 de altura, ponto 20; toque sempre ≥ 44. <i>Ver M1 (A vs B vs C).</i></p></div>
+<div class="d"><p class="q">D3b · Crescer um pouco ao aproximar (± 15 %)?</p><p class="r">Recomendado: desligado até ao tablet (20 Jan); fica uma linha «Depth» na folha de opções. <i>M1 opção C.</i></p></div>
+<div class="d"><p class="q">D4 · 3 níveis (Hub, Marco, Detalhe) + prioridade por lugar, em vez dos 5 níveis de hoje?</p><p class="r">Recomendado: sim; a migração guarda a ordem de hoje (níveis 3-5 → nível 3 com prioridade).</p></div>
+<div class="d"><p class="q">D1 · Onde vive o marcador no Unity?</p><p class="r">Recomendado: B · UI Toolkit no mundo (a porta do On tap): usa as peças do kit e guarda a profundidade de 24 Dez. <i>Sem print: não muda o aspeto.</i></p></div>
+<div class="d"><p class="q">D2 · WM-10 diz «sem desenho novo antes do tablet». Anular em parte?</p><p class="r">Recomendado: sim: kit + tamanho em pt antes de 20 Jan, para o tablet ter o que afinar; regiões depois.</p></div>
+<div class="d"><p class="q">D9 · Nomes em MAIÚSCULAS no Premium (ST-21) ou como na dc-12?</p><p class="r">Recomendado: como a dc-12 (frase/título); a ST-21 deixa de valer para os nomes na parede. <i>M2.</i></p></div>
+<div class="d"><p class="q">D10 · Linha guia entre o ponto e o nome?</p><p class="r">Recomendado: sai; o nome fica sempre colado ao seu ponto. <i>M2.</i></p></div>
+<div class="d"><p class="q">D11 · Efeitos por estado (um só loop: o destaque do Guia), não por nível?</p><p class="r">Recomendado: sim; em repouso nada mexe. <i>M3.</i></p></div>
+<div class="d"><p class="q">D12 · Filtro de interesse: o que fica fora esbate, ou muda de tamanho (×1,3 / ×0,8)?</p><p class="r">Recomendado: esbate (38 %); o tamanho fica só para a hierarquia. <i>M3 filtro.</i></p></div>
+<div class="d"><p class="q">D-T · Tempo: um lugar que não existia, ou já se perdeu, no ano escolhido?</p><p class="r">Recomendado: perdido = contorno tracejado + nome riscado + «−1755»; ainda não existia = esbatido 55 % + pontilhado + o ano em que surge. Nunca desaparece. <i>M3 tempo.</i></p></div>
+<div class="d"><p class="q">D8 · Regiões: o que se vê em repouso e quando escolhido?</p><p class="r">Recomendado: Quiet (nada) em repouso; 4 estilos v1 (Quiet, Hairline, Soft glow, Spotlight); escolhido com região = Soft glow e sem moldura; sem região = moldura. <i>M4.</i></p></div>
+<div class="d"><p class="q">D13 · (novo, das maquetas) Medalhão do Hub: face opaca, como na dc-12, ou o vidro único a 0,70?</p><p class="r">Recomendado: opaca (o vidro sólido do kit): a 0,70 o ícone perde-se nos azulejos. Precisa de entrar na lista de usos do vidro sólido.</p></div>
+<div class="d"><p class="q">D14 · (novo) Chip Playful: cor de fundo por categoria (pastel no claro, forte no escuro), como a dc-12 mostra chips coloridos?</p><p class="r">Recomendado: sim, um token por categoria (<code>--ts-cmp-chip-wall-face-*</code>); no Premium fica o vidro.</p></div>
+<div class="d"><p class="q">D15 · (novo) Os nomes dos dados são longos («Castelo de S. Jorge e Paço da Alcáçova»). Nome curto para a parede?</p><p class="r">Recomendado: sim, um campo «nome curto» no lugar (vazio = o nome); o chip nunca corta palavras.</p></div>
+</section>
+
+<div class="lod" id="lod"><b>Passa para o domínio LOD</b> (<code>proj_guides/domains/lod/</code>, decisão do developer a 29 Dez): quantos marcadores aparecem de uma vez, a presença pela largura vista (D7), cachos e «+N» (D5), a lista «Lugares aqui», quem nunca se esconde (D6). Estas maquetas usam só um passe simples «o menos importante esconde-se» para os prints ficarem limpos; não é o desenho do LOD. O motor das maquetas (<code>_src/engine.js</code>, função <code>place</code>, com a ordem e as caixas de 44 pt) fica para esse estudo.</div>
+
+<h2 id="m1">M1 · Os 3 níveis e o tamanho · Versão recomendada</h2>
+<ul>
+<li>Nível 1 Hub = medalhão 44 pt com ícone de linha + placa do nome por baixo (Playful: tabuleta com pezinho). Nível 2 = o chip é o marcador (bolinha da categoria + nome + ›), 32 pt. Nível 3 = ponto 20 pt na cor da categoria, aro branco.</li>
+<li>O mesmo tamanho em pt a qualquer distância: o que muda com a distância é quem aparece (LOD), não o tamanho.</li>
+<li>O toque é sempre ≥ 44 pt, invisível e separado do desenho (print «área de toque»).</li>
+<li>Repara no telemóvel ao longe: a faixa do Panorama tem 114 cm, por isso a 8 m é uma tira fina e só cabe 1 Hub.</li>
+</ul>
+<figure><img src="assets/dc12.jpg" loading="lazy"><figcaption>Referência: a maqueta decidida dc-12 (4 looks). As peças abaixo seguem esta linguagem.</figcaption></figure>
+<div class="two">
+<figure><img src="prints/m1_far_phone.jpg" loading="lazy"><figcaption>RECOMENDADO · Longe, S = 8 m · telemóvel</figcaption></figure>
+<figure><img src="prints/m1_far_tablet.jpg" loading="lazy"><figcaption>RECOMENDADO · Longe, S = 8 m · tablet</figcaption></figure>
+<figure><img src="prints/m1_mid_phone.jpg" loading="lazy"><figcaption>RECOMENDADO · Meio, S = 3 m · telemóvel</figcaption></figure>
+<figure><img src="prints/m1_mid_tablet.jpg" loading="lazy"><figcaption>RECOMENDADO · Meio, S = 3 m · tablet</figcaption></figure>
+<figure><img src="prints/m1_close_phone.jpg" loading="lazy"><figcaption>RECOMENDADO · Perto, S = 1 m · telemóvel</figcaption></figure>
+<figure><img src="prints/m1_close_tablet.jpg" loading="lazy"><figcaption>RECOMENDADO · Perto, S = 1 m · tablet</figcaption></figure>
+<figure><img src="prints/m1_touch_phone.jpg" loading="lazy"><figcaption>Área de toque desenhada (vermelho, ≥ 44 pt) · telemóvel</figcaption></figure>
+<figure><img src="prints/m1_touch_tablet.jpg" loading="lazy"><figcaption>Área de toque desenhada · tablet</figcaption></figure>
+</div>
+<h3>M1 · Opções também analisadas (Premium claro, telemóvel, longe · meio · perto)</h3>
+<figure><img src="prints/m1_rec3_phone.jpg" loading="lazy"><figcaption>Opção A · pt constante por nível <span class="tag">RECOMENDADO</span></figcaption></figure>
+<figure><img src="prints/m1_optB_phone.jpg" loading="lazy"><figcaption>Opção B · tamanho real 25/15/8 cm + teto 1,3/1,0/0,8 cm + mínimo 44 <span class="tag opt">não</span> — ao longe os 3 níveis colam nos 44 e a hierarquia some; ao perto o Hub chega a 83 pt e tapa a parede.</figcaption></figure>
+<figure><img src="prints/m1_optC_phone.jpg" loading="lazy"><figcaption>Opção C · A ± 15 % com a distância <span class="tag opt">depois do tablet</span> — quase não se nota, e o tremor do tracking faz as caixas mexerem.</figcaption></figure>
+
+<h2 id="m2">M2 · Nomes · Versão recomendada</h2>
+<ul><li>Nome em frase/título, colado ao seu ponto, sem linha. Hub: por baixo; chip: dentro; ponto: ao lado, só escolhido ou perto (S ≤ 1,5 m).</li><li>A «Parede cheia» do estudo (M2 antigo) passou para o domínio LOD.</li></ul>
+<div class="three">
+<figure><img src="prints/m2_rec_phone.jpg" loading="lazy"><figcaption>Recomendado · frase/título, sem linha <span class="tag">RECOMENDADO</span></figcaption></figure>
+<figure><img src="prints/m2_caps_phone.jpg" loading="lazy"><figcaption>Opção · MAIÚSCULAS (ST-21) — mais largas, cabem menos; a dc-12 não as usa.</figcaption></figure>
+<figure><img src="prints/m2_leader_phone.jpg" loading="lazy"><figcaption>Opção · nome afastado + linha guia (hoje no Unity) — mais ruído, e o nome deixa de estar no sítio.</figcaption></figure>
+</div>
+
+<h2 id="m3">M3 · Estados · Versão recomendada</h2>
+<ul>
+<li>Em repouso nada mexe. Um só loop por vista: o halo do destaque do Guia. Toque: sobe 14 % + 1 ripple.</li>
+<li>Escolhido = a cor da categoria (OT-128) + moldura (ou Soft glow, M4). Pesquisa = aro dourado. Jogo = anel tracejado. Estes nunca se escondem.</li>
+<li>Debaixo de um painel, o escolhido encosta-se à borda do painel com a luz de borda e a seta (EdgeIndicatorView).</li>
+<li>Filtro: o que fica fora esbate. «Dentro» (página no mundo): os outros a 40 %. A pousar uma peça: inertes.</li>
+<li>Tempo (dados de exemplo: o Panorama ainda não tem <code>time.json</code>): ano 1760 → a Conceição Velha perdeu-se em 1755; ano 1600 → São Vicente de Fora ainda não existia (1629).</li>
+</ul>
+<div class="two">
+<figure><img src="prints/m3_spec_phone.jpg" loading="lazy"><figcaption>Os 11 estados peça a peça · telemóvel</figcaption></figure>
+<figure><img src="prints/m3_spec_tablet.jpg" loading="lazy"><figcaption>Os 11 estados peça a peça · tablet</figcaption></figure>
+<figure><img src="prints/m3_sel_phone.jpg" loading="lazy"><figcaption>Escolhido · telemóvel</figcaption></figure>
+<figure><img src="prints/m3_sel_tablet.jpg" loading="lazy"><figcaption>Escolhido · tablet</figcaption></figure>
+<figure><img src="prints/m3_guide_phone.jpg" loading="lazy"><figcaption>Em destaque pelo Guia · telemóvel</figcaption></figure>
+<figure><img src="prints/m3_guide_tablet.jpg" loading="lazy"><figcaption>Em destaque pelo Guia · tablet</figcaption></figure>
+<figure><img src="prints/m3_search_phone.jpg" loading="lazy"><figcaption>Resultado da pesquisa · telemóvel</figcaption></figure>
+<figure><img src="prints/m3_search_tablet.jpg" loading="lazy"><figcaption>Resultado da pesquisa · tablet</figcaption></figure>
+<figure><img src="prints/m3_game_phone.jpg" loading="lazy"><figcaption>Alvo de um jogo · telemóvel</figcaption></figure>
+<figure><img src="prints/m3_game_tablet.jpg" loading="lazy"><figcaption>Alvo de um jogo · tablet</figcaption></figure>
+<figure><img src="prints/m3_under_phone.jpg" loading="lazy"><figcaption>Escolhido debaixo do painel, encostado à borda · telemóvel</figcaption></figure>
+<figure><img src="prints/m3_under_tablet.jpg" loading="lazy"><figcaption>Escolhido debaixo do painel · tablet</figcaption></figure>
+<figure><img src="prints/m3_filter_phone.jpg" loading="lazy"><figcaption>Filtro de interesse «Churches» · telemóvel</figcaption></figure>
+<figure><img src="prints/m3_filter_tablet.jpg" loading="lazy"><figcaption>Filtro de interesse · tablet</figcaption></figure>
+<figure><img src="prints/m3_time_lost_phone.jpg" loading="lazy"><figcaption>Tempo 1760 · lugar perdido · telemóvel</figcaption></figure>
+<figure><img src="prints/m3_time_lost_tablet.jpg" loading="lazy"><figcaption>Tempo 1760 · tablet</figcaption></figure>
+<figure><img src="prints/m3_time_notyet_phone.jpg" loading="lazy"><figcaption>Tempo 1600 · ainda não existia · telemóvel</figcaption></figure>
+<figure><img src="prints/m3_time_notyet_tablet.jpg" loading="lazy"><figcaption>Tempo 1600 · tablet</figcaption></figure>
+</div>
+
+<h2 id="m4">M4 · Regiões · Versão recomendada</h2>
+<ul><li>Em repouso: Quiet (nada). Hairline só onde o autor escolhe (aqui: Casa das Carnes). Escolhido com região: Soft glow, sem moldura. Spotlight: 1 herói por vista, do Guia.</li><li>As formas dos dados são caixas de 4 nós; o contorno incha 2 cm contra o tremor.</li></ul>
+<div class="two">
+<figure><img src="prints/m4_rest_phone.jpg" loading="lazy"><figcaption>Em repouso · telemóvel</figcaption></figure>
+<figure><img src="prints/m4_rest_tablet.jpg" loading="lazy"><figcaption>Em repouso · tablet</figcaption></figure>
+<figure><img src="prints/m4_sel_phone.jpg" loading="lazy"><figcaption>Escolhido · Soft glow · telemóvel <span class="tag">RECOMENDADO</span></figcaption></figure>
+<figure><img src="prints/m4_sel_tablet.jpg" loading="lazy"><figcaption>Escolhido · Soft glow · tablet</figcaption></figure>
+<figure><img src="prints/m4_spot_phone.jpg" loading="lazy"><figcaption>Spotlight do Guia · telemóvel</figcaption></figure>
+<figure><img src="prints/m4_spot_tablet.jpg" loading="lazy"><figcaption>Spotlight do Guia · tablet</figcaption></figure>
+</div>
+<figure style="max-width:420px"><img src="prints/m4_frame_phone.jpg" loading="lazy"><figcaption>Opção · escolhido com moldura — é o realce de um lugar <b>sem</b> região; com região seriam dois realces.</figcaption></figure>
+
+<h2 id="m5">M5 · Folha de opções «Place mark» na tab App</h2>
+<ul><li>Aqui escolhes os defaults; os clientes (Panorama, LivingRoom) criam o marcador sem argumentos de aspeto.</li><li>Pré-visualização na parede real com S escolhido; ▶ para níveis × distância, telemóvel/tablet, estados, regiões.</li></ul>
+<div class="two">
+<figure><img src="prints/m5_sheet_phone.jpg" loading="lazy"><figcaption>Folha de opções · telemóvel</figcaption></figure>
+<figure><img src="prints/m5_sheet_tablet.jpg" loading="lazy"><figcaption>Folha de opções · tablet</figcaption></figure>
+</div>
+
+<h2 id="m6">M6 · Contas (opcional)</h2>
+<table><tr><th>Nível</th><th>No ecrã</th><th>Na parede, telemóvel (S = 1 / 3 / 8 m)</th><th>Na parede, tablet (S = 1 / 3 / 8 m)</th></tr>
+<tr><td>1 Hub</td><td>44 pt</td><td>11 / 34 / 90 cm</td><td>3,7 / 11 / 30 cm</td></tr>
+<tr><td>2 chip (altura)</td><td>32 pt</td><td>8 / 25 / 66 cm</td><td>2,7 / 8 / 22 cm</td></tr>
+<tr><td>3 ponto</td><td>20 pt (toque 44)</td><td>5 / 15 / 41 cm</td><td>1,7 / 5 / 14 cm</td></tr></table>
+<figure style="max-width:900px"><img src="assets/size_models.png" loading="lazy"><figcaption>A figura do estudo: os 3 modelos de tamanho (A = constante, B = cm com teto, C = ± 15 %).</figcaption></figure>
+
+<h2 id="final">Maqueta final integrada</h2>
+<div class="two">
+<figure><img src="prints/final_phone.jpg" loading="lazy"><figcaption>Escolhido (Soft glow) + destaque do Guia · telemóvel</figcaption></figure>
+<figure><img src="prints/final_tablet.jpg" loading="lazy"><figcaption>Escolhido + destaque · tablet</figcaption></figure>
+</div>
+
+<h2 id="editor">No Editor · Na estrutura do código · Nos dados</h2>
+<ul>
+<li><b>Kit novo:</b> <code>TsPlaceMark</code> (medalhão / ponto, estados, <code>TsRingMark</code>) e <code>TsChip</code> variante «na parede» (bolinha, ›, pezinho Playful); a placa do Hub = <code>TsBadge</code> forma <code>wall</code>; a moldura = <code>TsShowFrame</code>; a borda = <code>EdgeIndicatorView</code>. Tokens <code>--ts-cmp-place-mark-*</code>, <code>--ts-cmp-chip-wall-*</code>, <code>--ts-cmp-region-*</code>.</li>
+<li><b>Editor:</b> 1.2.8 In the world › Classes › Marker: Size com at least = at most em pt, por nível · 2.2 Hierarchy Levels (3) · 2.4 Region style (4). A folha M5 é a demo destas linhas.</li>
+<li><b>Dados:</b> <code>markers.json</code> levels: <code>size_pt</code>; <code>place.priority</code> (novo, migrado dos 5 níveis); <code>region.style</code>; nome curto (D15). Nenhuma chave nova do visitante.</li>
+<li><b>Código:</b> o pormenor (dono, ficheiros que saem, rondas U-KIT-WORLD-MARK → U-MARK-1 → U-REGION-1 → U-MARK-STATES) está em <code>../study.md</code> §3 e §6; não se repete aqui.</li>
+</ul>
+<p class="sub">Como se fizeram: <code>_src/render.html</code> + <code>engine.js</code> + <code>scenes.js</code> (HTML com os valores de <code>valores.md</code> e as formas da dc-12), <code>node _src/capture.js</code> (Edge sem janela) → <code>prints/</code>. Foto: <code>_src/crop_wall.py</code> a partir dos painéis do Panorama.</p>
+<script>document.querySelectorAll('figure img').forEach(i=>i.onclick=()=>window.open(i.src))</script>
+</main></body></html>

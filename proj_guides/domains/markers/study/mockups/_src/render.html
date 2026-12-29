@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="pt-PT"><head><meta charset="utf-8"><title>U-MARK-STUDY render</title>
+<link rel="stylesheet" href="kit.css"><script src="places.js"></script><script src="engine.js"></script><script src="scenes.js"></script></head>
+<body><div id="stage"></div>
+<script>
+// Builds one print sheet: a scene in the 4 looks (or one look for an option), each screen labelled MAQUETA · look · state.
+window.renderSheet = async function (id, fmt) {
+  await document.fonts.load('15px Fraunces'); await document.fonts.load('15px Fredoka'); await document.fonts.load('500 15px Atk'); await document.fonts.load('700 15px Atk'); await document.fonts.load('400 15px Atk');
+  const S = SCENES[id], st = document.getElementById('stage'); st.innerHTML = '';
+  const f = MK.FMT[fmt];
+  st.insertAdjacentHTML('beforeend', `<div class="sheet-title">MAQUETA · ${S.t}</div><div class="sheet-sub">${f.name} · parede: Panorama, zona Castelo e Sé (foto real do painel) · U-MARK-STUDY, 29 Dez</div>`);
+  const row = document.createElement('div'); row.className = 'row'; st.appendChild(row);
+  if (fmt === 'tablet' && !S.only) row.style.cssText = `display:grid;grid-template-columns:repeat(2,${f.W}px);gap:12px`;
+  const jobs = [];
+  const looks = S.only ? [['pl', 'Premium claro']] : MK.LOOKS;
+  const variants = S.variants || [[null, S.sc]];
+  for (const [lk, lkName] of looks) for (const [vName, sc] of variants) {
+    const shot = document.createElement('div'); shot.className = 'shot';
+    shot.innerHTML = `<div class="shot-label"><b>MAQUETA</b>${lkName} · ${vName || S.s}</div>`;
+    shot.style.width = f.W + 'px';
+    let scr;
+    if (S.spec) scr = MK.specimen(lk, fmt);
+    else if (S.page) { scr = MK.optionsPage(lk, fmt); jobs.push(() => { const p = scr._prev; MK.place(p.scr, p.sc, p.f, lk, p.k, p.x0, p.bandTop); }); }
+    else { const o = MK.screen(sc, lk, fmt); scr = o.scr; jobs.push(() => MK.place(o.scr, o.sc, o.f, lk, o.k, o.x0, o.bandTop)); }
+    shot.appendChild(scr); row.appendChild(shot);
+  }
+  jobs.forEach(j => j());
+  await new Promise(r => setTimeout(r, 150));
+  return true;
+};
+const q = new URLSearchParams(location.search); if (q.get('id')) renderSheet(q.get('id'), q.get('fmt') || 'phone');
+</script></body></html>
