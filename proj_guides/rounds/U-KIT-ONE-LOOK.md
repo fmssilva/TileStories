@@ -64,3 +64,5 @@ The kit default per part; demo AND app use it with no look arguments:
 | 5 | editor | the moved look choices are App tab rows with ▶ demo; the card's look rows are gone | test: EditorIndexTests | pass | open |
 | 6 | data | stored client look settings migrated or dropped | test: CardDataMigrationTests | pass | open |
 | 7 | settings | n/a: no visitor choice changes | n/a | — | open |
+
+- **Defaults page (29 Dez):** https://claude.ai/artifact/BwtcqRDwPs7iCQ6LDJM7ks — proposed default per component; build list in `U-KIT-ONE-LOOK.kit_changes.md`. Waits for his OK on the red list.
