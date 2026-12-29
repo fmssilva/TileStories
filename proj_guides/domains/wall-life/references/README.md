@@ -1,0 +1,3 @@
+# Wall life · visual references (developer, 29 Dec)
+20 images he sent as the bar for «wow» animations: pop-up books, characters stepping out of paper (drawing → 3D), particles and sparkle trails around a character, AR murals/graffiti with 3D gold objects, heritage reconstruction (Forum, Parthenon coloured, Colosseum info panel), real-estate cutaway models with zoom/rotate, IKEA/Snapchat/Maps AR UI, clay/3D illustration style (koi easel).
+Third-party images: reference only, never shipped or published. The bar they set: cinema/top-tier-game quality (Pixar, Disney, Avatar), never flat paint-on-regions.
