@@ -101,3 +101,17 @@ Rule: `__AI_worker.md` §3 THE look rule. Kit map: `proj_guides/domains/app-tab/
 - From C1 W3: tests `SectionSheetSceneTests:184` (no family glass behind sections now), `PoiCardHeroSceneTests:124,457,492`, `PoiCardBrightPageSceneTests:238` (mirrored halo gone); `CompactRowView` → `TsListRow` swap with its `Toggle`/`FullView` names kept; prints: former tonal buttons now the secondary glass act, card sections with no face, hero title + preview fade after K1's follow-up; developer decision with prints: menu popover scrim (decided clear, now default veil).
 - From K1 W3b: print the default fade ramp `--ts-surf-fade-cut` (straight 0→1 stand-in for the old 48 px ramp; developer confirms with prints); hero title on `display-xl-label`.
 - From K5 W3: shrink the GlobalSkin and DemoPageStyle guard lists; run AppPath, ItemSkeleton, CardMarks, TimelineGallery, GestureForms, GuideV11, DemoEqualsApp, OneSurfaceSweep; print Playful capsule-off (hand outline may stay); `HeroWordsRule` header comment quotes old gradient numbers (drop if a guard counts them).
+
+## W4b — print walk before any test selection (developer order 29 Dec 21:40)
+- Unity owner (the W4 builder) shoots, in ONE batch, no tests: every real-app screen of the V8 sweep + every App tab demo page, 4 looks, phone; same stand-in data on demo and app. Folder `TestEvidence/rounds/U-KIT-LAYERS/walk/<screen>_<look>.jpg` + `walk/index.json` (screen, look, demo|app, parts on it).
+- Then read-only critics (no Unity), in parallel, one per slice, judge every print against the criteria below and write `U-KIT-LAYERS.walk-<slice>.md` (print, criterion, what is wrong, owner: token / kit part / page, recommendation). Design changes are never made by them: each goes to the developer as a decision with the print.
+- Criteria:
+  1. Demo = app: same part, same look, same seen glass in every look.
+  2. One glass: every face reads the same glass; nothing opaque; no glass on glass; a bar or panel over busy content still reads (if not: propose, don't invent an exception).
+  3. Text reads: contrast on glass over the wall photo, camera and pictures, in all 4 looks; no text under other text.
+  4. Effects by role: raised / sunk present where the role says; glint follows the curve; no doubled shadows or halos.
+  5. Layout: nothing cut, clipped, overlapping or off-screen; safe areas; buttons ≥ 44 pt; even gaps; alignment.
+  6. States: chosen, pressed, off, CTA, CTA chosen read apart in every look.
+  7. Type and icons: kit type roles only, kit icons only (Premium 1.5 stroke, Playful mood), no missing or wrong icon.
+  8. Look language: matches the decided mockup prints (material, hierarchy, colour, light); Playful hand line on every element; Premium calm.
+  9. Wow: where a part is correct but flat or dated, one concrete improvement (glow, light edge, depth, motion) as a proposal with a mockup.
