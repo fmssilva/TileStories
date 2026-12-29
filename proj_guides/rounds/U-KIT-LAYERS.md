@@ -24,3 +24,20 @@ Rule: `__AI_worker.md` §3 THE look rule. Kit map: `proj_guides/domains/app-tab/
 - **W2 audit** (fresh read-only auditors: kit L1-L3 · kit L4-L5 + demo · clients): re-check acceptance 1-3 on every file, list misses file:line.
 - **W3 fix** the audit lists (same fixers).
 - **W4 close (Unity owner, one job):** shared files (guards, allowances, baseline), `python tools/kit_catalog.py`, ONE compile, fix errors, the touched test selection + the U-KIT-ONE-LOOK reds, prints of the real app beside the demo in 4 looks, round_check.
+
+## Checklist of design breaks you can see in code (acceptance 6-20; every fixer and auditor checks every file against all of them)
+6. **Extra layer:** a wrapper, panel, background or shadow added around a kit part (panel in panel, double glass, own card behind a kit card).
+7. **Demo ≠ app:** a demo page creates a part differently from the app screen that uses it (other constructor, extra wrapper, other host, missing glass source/ground). The demo must build it exactly as the app does.
+8. **Missing host:** a part whose look needs its context (glass source, screen skeleton, safe area) placed where that context is absent.
+9. **Skin override:** domain USS that targets kit classes (`.ts-…`) or any USS look rule outside the kit.
+10. **Inline look:** `element.style.<look> =` in C# (colour, opacity, size, radius, border, font, shadow, transform for looks).
+11. **Raw control:** `Button`, `Label`, `Toggle`, `ScrollView`, `ListView`, `Image`… where a kit part exists.
+12. **Second version:** a local class re-making a kit part (own chip, bar, sheet, header, button row), or an old view still built beside the new one.
+13. **Look by code branch:** `if (dark)` / per-look colours or sizes in code instead of tokens; colours cached and not updated on a look change.
+14. **Fixed numbers for layout** that fight the kit: px sizes/heights/margins replacing kit spacing/size tokens, fixed heights that clip content.
+15. **Local motion/sound/haptic:** own animations, timings or curves instead of kit motion; Reduce Motion / Calm ignored.
+16. **Local type:** font, size, weight, letter spacing outside the kit type roles.
+17. **Local icon:** PNG/sprite or hand-drawn icon instead of `TsIcons`.
+18. **Layer hacks:** absolute positions, z/sort order or picking set by hand that put a part over another kit part.
+19. **Local states:** chosen/pressed/disabled/focus looks styled by the page instead of the kit part's state.
+20. **Look rows outside the App tab:** per-page, per-domain or per-wall look settings or option values applied at runtime.
