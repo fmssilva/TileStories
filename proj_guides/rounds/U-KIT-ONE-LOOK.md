@@ -30,6 +30,24 @@ Do:
 Out: glass strength (U-KIT-GLASS-SEEN), top bar over-picture colour value (U-KIT-TOPBAR-E: the **value**; this round only moves the choice into the kit), text weight (U-KIT-TYPE-WEIGHT).
 Look: `proj_guides/domains/navbar/validation/validation.md` §0-§3 and img 01, 04, 05; `proj_guides/domains/app-tab/validation/validation.md` (N, TB rows) and img n2, tb1; `TestEvidence/review_29dez/audit_real_vs_kit.md`.
 
+## Defaults decided 29 Dec (U-KIT-REAL-VS-DEMO, page BwtcqRDwPs7iCQ6LDJM7ks)
+The kit default per part; demo AND app use it with no look arguments:
+| Part | Default |
+|---|---|
+| Main bar | APP (Explore = binoculars); the demo copies it |
+| Search bar | APP field (mic + filters inside); exists ONLY on the wall/home screen, never in a place page. Remove the demo situation that shows search together with the top bar |
+| Search results | later (Search domain) |
+| Card bar | DEMO: raised disc + sinking bar (NB-101); the pill goes |
+| Top bar | DEMO; open: over an image (rec. follow the look) |
+| Dock | DEMO (tb3 paper); the Guide panel at home uses the kit dock |
+| Notices | fix to the inverse tone (b4) in the kit |
+| On tap | APP recipe (Premium card with photo, Playful balloon), pending his OK |
+| Card paper | from the GLASS-SEEN paper sheet |
+| Item page | APP item bar + DEMO text panel, pending his OK |
+| Gallery | DEMO |
+| Explore page | DEMO (List skeleton) |
+| AR panel | kit TsPanel + TsListRow |
+
 ## Pack
 - Decisions in force: AT-250 (cradle: the chosen disc rises, the bar sinks −1), NB-06 (both bars), NB-18 (the lit ✦ does not deform), NB-101, DC-192/353 (one Azu face), the guide button rule above.
 - Mockups: navbar `screens/barra-cartao*.jpg`, `barra-principal-looks.jpg`; the App tab demo rows of TsNavBar and TsTopBar (they are the reference: «mete a app igual à demo»).
