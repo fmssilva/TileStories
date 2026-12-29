@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tempo · plano, interfaces e decisões (v4)</title>
+<meta name="claude:search" content="Página de decisão do domínio Tempo de uma app de realidade aumentada sobre um painel de azulejos. Mostra o plano, as rondas, maquetas de telemóvel do ano e do período na parede, a comparação com os filtros da galeria e as decisões abertas com a recomendação. Parecido com um documento de revisão de design.">
+<style>
+:root{--ink:#1d2433;--mut:#5b6475;--line:#e3e6ec;--red:#b3261e;--grn:#1a7f37;--bg:#fafbfc}
+*{box-sizing:border-box;min-width:0}body{margin:0;font:15px/1.5 system-ui,Segoe UI,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:1180px;margin:0 auto;padding:24px 20px 60px}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:21px;margin:34px 0 10px;padding-top:12px;border-top:2px solid var(--ink)}
+h3{font-size:16px;margin:20px 0 8px}.sub{color:var(--mut);margin:0 0 14px}
+ul{margin:6px 0 10px 20px;padding:0}li{margin:3px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:#f0f2f6}
+code{font:12.5px Consolas,monospace;background:#eef0f4;padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}
+.box{border:1px solid var(--line);background:#fff;border-radius:10px;padding:12px 16px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:10px 0}
+figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+figure img{width:100%;display:block;background:#ddd}
+figcaption{padding:7px 9px;font-size:13px}
+.tag{display:inline-block;font:700 11px system-ui;padding:2px 6px;border-radius:4px;color:#fff;margin-right:5px;vertical-align:1px}
+.app{background:#0b6e4f}.demo{background:#6b3fa0}.maq{background:#c0392b}
+.rec{display:inline-block;font:700 11px system-ui;padding:2px 6px;border-radius:4px;background:var(--grn);color:#fff;margin-left:4px}
+.r{color:var(--grn);font-weight:700}
+.dec{border:2px solid var(--red);border-radius:10px;padding:12px 16px;margin:16px 0;background:#fff}
+.dec h3{margin-top:0;color:var(--red)}
+.s{font-weight:700}.S{color:#0b6e4f}.M{color:#a76b00}.L{color:var(--red)}
+.same{color:var(--grn);font-weight:700}.diff{color:var(--red);font-weight:700}
+.new{background:#e8f5ec}
+</style></head><body><main>
+
+<h1>Tempo · plano geral, interfaces e decisões</h1>
+<p class="sub">Estudo v4 (29 Dez, 23h) · ~6 min · com os teus comentários ao v3 aplicados · prints de telemóvel, Premium claro, sem blur · casa do domínio: <code>proj_guides/domains/time/_time.md</code></p>
+
+<h2>A · Plano geral</h2>
+<div class="box"><ul>
+<li><b>Um só tempo por parede</b> (<code>TimeState</code>, já construído). Passa a guardar uma <b>leitura</b>: um ano, ou um período (de–até). Um ano é um período de largura zero, por isso continua a ser um só valor. A parede, a galeria, a Pesquisa, o cartão e o Guia leem todos o mesmo.</li>
+<li><b>Em baixo, uma linha mínima</b> com o ano ou o período («1755–1807 · Pombaline») e um ⌃. Arrastar muda o ano. No painel do Tempo, tocar numa faixa de época escolhe esse período. O ⌂ volta a c. 1700.</li>
+<li><b>Com um período escolhido</b> entram os lugares cuja vida interseta o período. Cada um mostra o estado do seu 1.º ano lá dentro, e o painel lista tudo o que aconteceu no período (D1).</li>
+<li><b>Uma só regra de «quem entra»</b> serve a parede, a galeria e, mais tarde, a Pesquisa (D2). O estado só existe na parede; a ordem por data só na galeria.</li>
+<li><b>O Tempo diz QUANDO, os Marcadores dizem COMO.</b> O aspeto dos estados, das categorias e da legenda é dos Marcadores: a v5 está a refazer a legenda (categoria do lugar + estado do lugar). Aqui fica só o contrato.</li>
+<li><b>Sem zoom nem dia no painel do Tempo</b> (tu, 29 Dez). A simulação de um dia é da Vida da parede, que usa as regras <code>Day</code>/<code>DayShow</code> já construídas.</li>
+<li><b>Tu, no Editor:</b> nada novo antes de 20 Jan. Paragens em 3.1.4, épocas em 8.2, datas do lugar em 3.3.1, data da média em 5.1.</li>
+</ul></div>
+
+<h3>Já decidido ou construído: não se volta a perguntar</h3>
+<table><tr><th>O quê</th><th>Onde</th></tr>
+<tr><td>Régua por paragens em passos iguais, com as datas escritas; Expert vê o espaço real</td><td><code>_4.8</code> Q2 · <code>TimeControlRule</code></td></tr>
+<tr><td>O painel é uma folha que empurra o Azu</td><td>TI-01</td></tr>
+<tr><td>Lugar ainda não construído = <b>escondido</b>; lugar sem data = estado próprio e visível</td><td><code>_4.8</code> Q3 · o teu veredito · D12 da integração</td></tr>
+<tr><td>Uma só data <code>When</code>; épocas em <code>eras.json</code> com <code>EraRule</code>; Editor 8.2 › Eras</td><td>TI-06..12</td></tr>
+<tr><td>A Timeline da galeria rola para o ano da parede e move o relógio</td><td>MD-07, MD-348, MD-349</td></tr>
+<tr><td>Cartão: «Its life» move o relógio; o chip «In 1755 ×» volta a casa</td><td>DC-12, DC-307</td></tr>
+<tr><td>A linha fica sempre visível</td><td>tu, BOARD, 29 Dez</td></tr>
+<tr class="new"><td>O período existe (deixa de ser «sempre um ano»)</td><td>tu, 29 Dez 23h</td></tr>
+<tr class="new"><td>Sai o chip «This era»: a Pesquisa é do seu domínio e a galeria já rola para o ano</td><td>tu, 29 Dez 23h (era a D2 do v3)</td></tr>
+<tr class="new"><td>Sem zoom de 1755 nem linha do dia no painel; o dia é da Vida da parede</td><td>tu, 29 Dez 23h (era a D4 do v3) · <code>_wall-life.md</code></td></tr>
+<tr class="new"><td>Sem blur nos painéis; painéis sobre conteúdo usam a superfície mais opaca do kit</td><td>tu, 29 Dez (decisão do kit em curso)</td></tr>
+</table>
+
+<h3>As 6 dimensões, em curto</h3>
+<table>
+<tr><td><b>Design / kit</b></td><td><code>TsTimeBar</code> novo (L4) com as formas linha e régua, para ano e período. O painel é a doca <code>TsSheet</code>. Tem página de demo; os clientes não passam argumentos de aspeto. Sai o <code>TimeControlView</code>.</td></tr>
+<tr><td><b>Código</b></td><td><code>TimeState.SetPeriod</code> (novo) · <code>TimeSpanRule.Overlaps</code> (novo, WT) · <code>CoverYearRule.Of</code> (novo) · <code>PlaceTimeRule</code> com 7 estados · a galeria passa a cliente: saem <code>GalleryFilterRule.InEra</code> e o teste de paragem.</td></tr>
+<tr><td><b>Editor</b></td><td>Nada novo antes de 20 Jan. Depois: a tabela «Life» em 3.3.1 e, só se pedires a opção B, a coluna «Cover year by era».</td></tr>
+<tr><td><b>Dados</b></td><td><code>time.json</code>, <code>eras.json</code>, <code>places/&lt;id&gt;.json</code> (mais tarde <code>lifecycle[]</code>). O «Depicts» da média já é um intervalo.</td></tr>
+<tr><td><b>Definições</b></td><td>Nenhuma (a leitura não é uma preferência). Respeita Reduzir movimento, Calm e texto grande.</td></tr>
+<tr><td><b>Navegação</b></td><td>Faixa de época → período. Pega amarela → ano. ⌂ → c. 1700. «In this period» → On tap do lugar, e o Back volta ao painel. A tecla de período da galeria escreve a leitura da parede.</td></tr>
+</table>
+
+<h3>Rondas, por ordem</h3>
+<p class="sub">As rondas de dados (U-TL-SOURCE, U-TL-CONVERT, U-TIME-DATA) estão em <code>panorama_strategy.md</code>. ★ = antes de 20 Jan.</p>
+<div class="scroll"><table><tr><th>#</th><th>Ronda</th><th>Tam.</th><th>Faz</th><th>Depende</th></tr>
+<tr><td>1★</td><td>U-TIME-PERIOD</td><td class="s M">M</td><td>Leitura ano/período no <code>TimeState</code>; <code>Overlaps</code> + <code>CoverYearRule</code>; regras de época e de ordem na WT; a galeria passa a cliente (nada muda à vista); 7 estados</td><td>D1, D2</td></tr>
+<tr><td>2★</td><td>U-TIME-GUIDE</td><td class="s S">S</td><td>Leitura, época, contagens e «What changed» no contexto do Ask</td><td>1</td></tr>
+<tr><td>3★</td><td>U-KIT-TIMEBAR</td><td class="s L">L</td><td><code>TsTimeBar</code> (linha + régua, ano e período) + página de demo; sai o <code>TimeControlView</code></td><td>1, U-KIT-ONE-LOOK</td></tr>
+<tr><td>4★</td><td>U-MARK-STATES (Marcadores)</td><td class="s S">S</td><td>Os estados no marcador</td><td>U-KIT-WORLD-MARK</td></tr>
+<tr><td>5★</td><td>U-TIME-BAR</td><td class="s M">M</td><td>Linha no AR; o ⌃ abre a doca; faixas de época = período; «In this period»; Legend ›. <b>Sem zoom nem dia.</b></td><td>3, Contentor</td></tr>
+<tr><td>6★</td><td>U-TIME-WALL</td><td class="s M">M</td><td>Quando a leitura muda, cada marcador recebe «entra?», o ano capa e o estado; fade de 250 ms; o LOD recebe o estado</td><td>1, 4</td></tr>
+<tr><td>7★</td><td>U-TIME-CARD</td><td class="s S">S</td><td>Estados nos pontos de «Its life», com os do período acesos</td><td>1</td></tr>
+<tr><td>8</td><td>U-FIND-2 (Pesquisa)</td><td class="s M">M</td><td>Grupo WHEN com <code>Overlaps</code></td><td>1</td></tr>
+<tr><td>9</td><td>U-TIME-TODAY</td><td class="s S">S</td><td>«On this day»</td><td>1, dados</td></tr>
+<tr><td>10</td><td>U-TIME-LIFE</td><td class="s L">L</td><td><code>lifecycle[]</code>, a tabela «Life», o estado «planeado» e a coluna do ano capa se D1 = B</td><td>depois dos testes</td></tr>
+<tr><td>11</td><td>U-CITY-BANDS</td><td class="s M">M</td><td>Faixas céu/rio/ponta leste</td><td>10</td></tr>
+<tr><td>—</td><td>Dia, zoom de 1755, «Um dia em 1700»</td><td></td><td>Passam para a <b>Vida da parede</b></td><td><code>_wall-life.md</code></td></tr>
+</table></div>
+
+<h2>B · As interfaces do domínio</h2>
+<p class="sub"><span class="tag app">APP UNITY</span>print da app real hoje · <span class="tag demo">DEMO UNITY</span>página de demo do kit · <span class="tag maq">MAQUETA</span>só para o que ainda não existe</p>
+
+<h3>Na parede: a linha e o painel</h3>
+<div class="grid">
+<figure><img src="img/u_time_closed.jpg" alt=""><figcaption><span class="tag app">APP UNITY</span>Hoje: o chip «Through time» (sai)</figcaption></figure>
+<figure><img src="img/u_time_open_1755.jpg" alt=""><figcaption><span class="tag app">APP UNITY</span>Hoje: a régua aberta em 1755 (sai)</figcaption></figure>
+<figure><img src="img/m_t2_A_pl.jpg" alt=""><figcaption><span class="tag maq">MAQUETA</span>A linha num ano (1756) <span class="rec">RECOMENDADO</span></figcaption></figure>
+<figure><img src="img/p_strip.jpg" alt=""><figcaption><span class="tag maq">MAQUETA</span>A linha num período: «1755–1807 · Pombaline», com a barra azul entre as pontas <span class="rec">RECOMENDADO</span></figcaption></figure>
+<figure><img src="img/p_A_pomb.jpg" alt=""><figcaption><span class="tag maq">MAQUETA</span>Painel com um período: faixa Pombaline acesa, duas pegas, «neste período» com Legend › <span class="rec">RECOMENDADO</span></figcaption></figure>
+<figure><img src="img/p_A_list.jpg" alt=""><figcaption><span class="tag maq">MAQUETA</span>Painel puxado para cima: «In this period · 1755–1807». Tocar num lugar abre o On tap. <span class="rec">RECOMENDADO</span></figcaption></figure>
+</div>
+
+<h3>Estados dos lugares e a Legenda: aspeto dos Marcadores (v5 em curso)</h3>
+<div class="grid">
+<figure style="grid-column:1/-1"><img src="img/mk_states_sheet_pl.jpg" alt=""><figcaption><span class="tag maq">MAQUETA</span>Marcadores v2: a folha dos estados. Só referência; a v5 dos Marcadores refaz a legenda.</figcaption></figure>
+</div>
+
+<h3>Cartão e galeria</h3>
+<div class="grid">
+<figure><img src="img/u_card_chip.jpg" alt=""><figcaption><span class="tag app">APP UNITY</span>Cartão com o chip «In 1755 ×», que volta a casa</figcaption></figure>
+<figure><img src="img/m_o_card_about.jpg" alt=""><figcaption><span class="tag maq">MAQUETA</span>«Its life» com os estados nos pontos (U-TIME-CARD)</figcaption></figure>
+<figure><img src="img/u_gal_timeline.jpg" alt=""><figcaption><span class="tag app">APP UNITY</span>Galeria · Timeline por períodos. Rolar move o relógio.</figcaption></figure>
+<figure><img src="img/g_gallery.jpg" alt=""><figcaption><span class="tag maq">MAQUETA</span>Galeria da Torre com o período da parede (Liberal): entram as 4 imagens cujo «Depicts» interseta o período <span class="rec">RECOMENDADO</span></figcaption></figure>
+<figure><img src="img/d_kit_timeline.jpg" alt=""><figcaption><span class="tag demo">DEMO UNITY</span>Kit · <code>TsTimeline</code>, a base da futura <code>TsTimeBar</code></figcaption></figure>
+</div>
+
+<h3>No Editor (já construído)</h3>
+<div class="grid">
+<figure><img src="img/e_time_axes.jpg" alt=""><figcaption><span class="tag app">APP UNITY</span>3.1.4 The wall's time: eixos, paragens, destaque 1755</figcaption></figure>
+<figure><img src="img/e_place_331.jpg" alt=""><figcaption><span class="tag app">APP UNITY</span>3.3.1 Identity: Built, Lost in, Today</figcaption></figure>
+<figure><img src="img/e_eras.jpg" alt=""><figcaption><span class="tag app">APP UNITY</span>8.2 Terms › Eras (os 5 estilos de hoje)</figcaption></figure>
+</div>
+
+<h3>Parede vs galeria: uma regra ou duas?</h3>
+<div class="scroll"><table><tr><th></th><th>Parede (lugares)</th><th>Galeria (média)</th><th></th></tr>
+<tr><td><b>O que lê</b></td><td>a leitura da parede</td><td>a mesma leitura</td><td class="same">igual</td></tr>
+<tr><td><b>O que a coisa tem</b></td><td>vida (1.º facto → perda/hoje) + eventos</td><td>«Depicts» (uma data ou de–até)</td><td class="diff">difere</td></tr>
+<tr><td><b>Quem entra</b></td><td>vida ∩ leitura</td><td>«Depicts» ∩ leitura</td><td class="same">igual → <code>TimeSpanRule.Overlaps</code></td></tr>
+<tr><td><b>Código de hoje</b></td><td><code>PlaceTimeRule</code>: só um ano</td><td>época: o 1.º ano do «Depicts» dentro da época · paragem: a leitura cai no intervalo do registo</td><td class="diff">duas regras, nenhuma é interseção</td></tr>
+<tr><td><b>O que mostra</b></td><td>um estado (7) no ano capa</td><td>dentro ou fora, sem estado</td><td class="diff">fica diferente</td></tr>
+<tr><td><b>Ordem</b></td><td>—</td><td>pelo 1.º ano do «Depicts»</td><td>só da galeria</td></tr>
+<tr><td><b>Teclas de período</b></td><td>paragens + faixas de época</td><td>as mesmas (<code>time.json</code>, <code>eras.json</code>)</td><td class="same">igual</td></tr>
+</table></div>
+<p class="sub">Exemplo: uma gravura de 1740–1760 entra hoje só em Barroco. Com <code>Overlaps</code> entra em Barroco e em Pombalino, como um lugar que viveu nas duas épocas.</p>
+
+<h2>C · Decisões abertas (só estas)</h2>
+
+<div class="dec"><h3>D1 · Com um período escolhido, quem entra e que estado mostra?</h3>
+<p>Cada lugar tem a sua fita de vida. Num ano mostra o estado desse ano. Num período entram os lugares cuja vida interseta o período, e a pergunta é em que ano cada um se desenha. Os períodos são semiabertos: 1755 pertence ao Pombalino, não ao Barroco.</p>
+<p class="r">Recomendado: A · cada lugar no seu 1.º ano dentro do período: o início do período, ou o seu 1.º facto se nasce lá dentro. O painel lista tudo o que aconteceu no período, e no cartão os pontos desse período ficam acesos. Não tens nada a preencher. A opção B entra só depois de 20 Jan, como exceção (célula vazia = A).</p>
+<div class="grid">
+<figure><img src="img/p_A_pomb.jpg" alt=""><figcaption><span class="tag maq">MAQUETA</span>A · Pombaline 1755–1807: cada lugar em 1755 (a Conceição Velha perdida) <span class="rec">RECOMENDADO</span></figcaption></figure>
+<figure><img src="img/p_A_list.jpg" alt=""><figcaption><span class="tag maq">MAQUETA</span>A · e o painel diz o resto: «lost 1755 · rebuilt 1770» <span class="rec">RECOMENDADO</span></figcaption></figure>
+<figure><img src="img/p_A_med.jpg" alt=""><figcaption><span class="tag maq">MAQUETA</span>A · Medieval 1147–1415: o Limoeiro (1367) aparece, desenhado em 1367 <span class="rec">RECOMENDADO</span></figcaption></figure>
+<figure><img src="img/p_B_cover.jpg" alt=""><figcaption><span class="tag maq">MAQUETA</span>B · o ano capa escolhido por ti: Conceição Velha = 1770 (reconstruída). É mais fiel, mas são até 213 lugares × 9 épocas.</figcaption></figure>
+<figure><img src="img/p_B_editor.jpg" alt=""><figcaption><span class="tag maq">MAQUETA</span>B · no Editor: «Cover year by era» em 3.3.1, só com as épocas em que o lugar vive (vazio = A)</figcaption></figure>
+<figure><img src="img/p_C_med.jpg" alt=""><figcaption><span class="tag maq">MAQUETA</span>C · um só ano por período (1147): o Limoeiro vive no período mas fica escondido</figcaption></figure>
+</div></div>
+
+<div class="dec"><h3>D2 · Uma regra de tempo para a galeria e a parede?</h3>
+<p>Hoje a galeria tem dois testes de tempo diferentes, e a parede só sabe ler um ano (tabela acima).</p>
+<p class="r">Recomendado: sim para «quem entra»: <code>TimeSpanRule.Overlaps</code> na WT, também para a Pesquisa. O estado fica só na parede e a ordem só na galeria. A tecla de período da galeria escreve a leitura da parede, por isso galeria e parede nunca discordam.</p>
+<div class="grid">
+<figure><img src="img/g_gallery.jpg" alt=""><figcaption><span class="tag maq">MAQUETA</span>Galeria com o período da parede <span class="rec">RECOMENDADO</span></figcaption></figure>
+<figure><img src="img/u_gal_timeline.jpg" alt=""><figcaption><span class="tag app">APP UNITY</span>Hoje: a Timeline (fica; só o teste de quem entra muda)</figcaption></figure>
+</div></div>
+
+<div class="dec"><h3>D3 · Que épocas tem a régua?</h3>
+<p>A LivingRoom tem hoje 5 estilos (Medieval, Manuelino, Filipino, Barroco, Pombalino). A tua camada de tempo tem 14 épocas, de −3000 a hoje. Com os períodos, as épocas passam a ser também as teclas de período.</p>
+<p class="r">Recomendado: A · as tuas épocas a partir de 1147 (são 9) em <code>eras.json</code>. Os estilos ficam para uma lente mais tarde (<code>kind: style</code>).</p>
+<div class="grid">
+<figure><img src="img/m_t3_half_pl.jpg" alt=""><figcaption><span class="tag maq">MAQUETA</span>A · as tuas épocas a partir de 1147 <span class="rec">RECOMENDADO</span></figcaption></figure>
+<figure><img src="img/d3_B_styles.jpg" alt=""><figcaption><span class="tag maq">MAQUETA</span>B · os 5 estilos de hoje: de 1755 até hoje é tudo «Pombaline»</figcaption></figure>
+</div></div>
+
+</main></body></html>
