@@ -209,3 +209,4 @@ Ordem do BOARD (tu, 29 Dez): marcadores + regiões → **vida da parede + Animat
 - **Pacote wow:** realce de alguns lugares e itens, um Compose fixe e simulações sobre lugar, zona ou parede; nada de linhas e regiões transparentes tipo «paint».
 - **Simulação de um dia** (vinda do Tempo, D4): é daqui.
 - Ronda seguinte: U-LIFE-KIT-1 (plano agora, construção depois da U-KIT-LAYERS).
+- **Ronda escrita:** `proj_guides/rounds/U-LIFE-KIT-1.md` (= a U-WL-KIT-1 da §5, linha 4; L, `Stage: plan`): página demo «Wall life kit» na 1.2.7, 8 fatias material a material (Luz → Relevo → Superfície → Partículas → Fissura → Balanço), um só estilo, custos no Editor, ms do tablet na sessão de 20 Jan.
