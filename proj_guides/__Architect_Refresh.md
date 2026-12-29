@@ -104,3 +104,4 @@ Ler depois de cada compactação e sempre que o developer pedir. §0-§7 = resum
 
 ## 10. Quadro
 `BOARD.md` (mesma numeração, §10.0-§10.9).
+- **Every domain plan or study starts with an inventory** of what is already DECIDED and BUILT (old plan docs, decision docs, Unity code and Editor, Lab, git log), each item tagged DECIDED/BUILT/CONFLICT/OPEN; only OPEN items become decisions. The result lives in the domain's `_<domain>.md` (developer, 29 Dez).
