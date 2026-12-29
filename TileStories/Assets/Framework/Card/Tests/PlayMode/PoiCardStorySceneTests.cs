@@ -112,7 +112,7 @@ namespace TileStories.Tests
             var picture = (PictureElement)preview.Shown[0].Component;
             Assert.AreEqual(rows[0].Media[0].Asset, picture.Frame.Image.Path, "the hero picture");
             Assert.IsNotNull(picture.Frame.Image.Texture, "...loaded from the wall's media folder");
-            Assert.IsFalse(picture.OpensViewer, "on the preview the picture takes no finger: the whole block opens the page");
+            Assert.AreEqual("", picture.OpensItem, "on the preview the picture takes no finger: the whole block opens the page");
             Assert.AreEqual(DisplayStyle.None, picture.Words.Root.resolvedStyle.display, "a summary: the picture without its caption (the page has it)");
             float margin = preview.Rows.resolvedStyle.paddingLeft;
             Assert.Greater(margin, 0f, "precondition: the rows keep the text's margin");

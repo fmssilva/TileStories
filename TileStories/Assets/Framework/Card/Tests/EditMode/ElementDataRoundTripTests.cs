@@ -90,7 +90,7 @@ namespace TileStories.Editor.Tests
             s.Carousel.SetValidated(true);
             var video = s.AddPage(BuiltInElements.Video);
             video.AddMedia("video/lisbon_square_castle_55s.mp4", Entries(("en", "The square today"), ("pt", "A praça hoje")), "CC BY-SA");
-            video.SetValue(ElementRow.TapKey, ElementOptions.TapOpenPlayer);
+            video.SetValue(ElementRow.TapKey, ElementOptions.TapNone);
 
             string saved = JsonUtility.ToJson(s.Config, prettyPrint: true);
             var loaded = JsonUtility.FromJson<WallConfigData>(saved);

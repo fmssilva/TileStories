@@ -1,6 +1,6 @@
 // What opens in the full view over the card.
-// A block among its siblings (_3.2 steps 12, 16) grows from its slot on the card and goes back into it; a block's pages (a gallery's
-// lightbox) are viewer lines over it. The takeover's PathPage keeps and restores them; a rebind of the same point reopens the open block.
+// A block among its siblings (_3.2 steps 12, 16) grows from its slot on the card and goes back into it.
+// The takeover's PathPage keeps and restores it; a rebind of the same point reopens the open block.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -37,14 +37,6 @@ namespace TileStories.Card
             string block = _reopenBlock;
             _reopenBlock = null;
             if (block != null) OpenFullView(block);
-        }
-
-        public void OpenTakeover(string name, int pageCount, int startPage, TakeoverPageDrawer drawPage)
-        {
-            string poi = _sheet.Context?.Poi?.id;
-            string under = _sheet.FullView.IsOpen ? CardPath.BlockAddress(poi, _sheet.FullView.BlockKey) : CardPath.AddressOf(poi);
-            OpenPages(_ => name, pageCount, startPage, drawPage, kind: CardPath.ViewerKind,
-                addressOfPage: page => CardPath.ViewerAddress(under, page));
         }
 
         private void OpenPages(Func<int, string> nameOfPage, int pageCount, int startPage, TakeoverPageDrawer drawPage, Func<int, string> iconOfPage = null,

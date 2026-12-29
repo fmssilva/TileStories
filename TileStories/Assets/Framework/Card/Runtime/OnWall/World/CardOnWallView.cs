@@ -112,7 +112,6 @@ namespace TileStories.Card
             public bool TryGetViewer(out Vector3 wallPosition) => ((IBlockHost)_sheet).TryGetViewer(out wallPosition);
             public event System.Action ViewerMoved { add => _sheet.ViewerMoved += value; remove => _sheet.ViewerMoved -= value; }
             public void OpenUrl(string url) => ((IBlockHost)_sheet).OpenUrl(url);
-            public void OpenTakeover(string name, int pageCount, int startPage, TakeoverPageDrawer drawPage) => _sheet.OpenTakeover(name, pageCount, startPage, drawPage);
             public void ScrollToBlock(string blockKey, string elementKey) { }
             public void OpenFullView(string blockKey) => _sheet.OpenFullView(blockKey);
         }

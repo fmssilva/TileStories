@@ -178,24 +178,5 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(sheet.Nav.RowOf(siblings[at + 1]).Words, takeover.ChipWords(at + 1).text);
             sheet.Hide();
         }
-
-        [Test]
-        public void ALightboxOfPictures_KeepsItsPageNumbers_NoIconsNoNames()
-        {
-            var wall = Shipped();
-            var sheet = Sheet();
-            ShowCard(sheet, wall, new ResourcesMediaSource(wall.card_settings.media_resources_path));
-            sheet.OpenTakeover("Pictures", 3, 1, (view, container, media, page) => { });
-            var takeover = sheet.Takeover;
-            Assert.AreEqual(3, takeover.Chips.childCount);
-            for (int i = 0; i < 3; i++)
-            {
-                Assert.AreEqual((i + 1).ToString(), ((TsChip)takeover.Chips[i]).Words, "chip " + i + " is its number");
-                Assert.IsFalse(takeover.Chips[i].ClassListContains(TakeoverView.IconChipClass));
-                Assert.AreEqual(DisplayStyle.None, takeover.ChipIcon(i).style.display.value, "no icon");
-                Assert.AreEqual(DisplayStyle.Flex, takeover.ChipWords(i).style.display.value, "its words are its number, no name");
-            }
-            sheet.Hide();
-        }
     }
 }

@@ -137,21 +137,21 @@ namespace TileStories.Card
                 PreviewRole = ElementPreviewRole.None, SearchFields = new[] { TextField },
             },
             Media(Picture, "Picture", CardIconKeys.Picture, MediaKind.Image, 1, 1, PictureSeconds, PictureMotions, ElementOptions.MotionParallax,
-                new[] { ElementOptions.TapOpenViewer, ElementOptions.TapNone }, WidthInset,
+                ItemTaps, WidthInset,
                 "One picture across the page." + CaptionHelp),
             Media(PicturePair, "Picture Pair", CardIconKeys.Split, MediaKind.Image, 2, 2, PictureSeconds, PairMotions, ElementOptions.MotionReveal,
-                new[] { ElementOptions.TapOpenViewer, ElementOptions.TapNone }, WidthInset,
+                ItemTaps, WidthInset,
                 "Two pictures side by side, for a comparison or two views of one thing." + CaptionHelp),
             Media(Carousel, "Carousel", CardIconKeys.Grid, MediaKind.Image, 2, CarouselMaxPictures, CarouselPictureSeconds, StripMotions, ElementOptions.MotionReveal,
-                null, WidthFullBleed,
+                ItemTaps, WidthFullBleed,
                 "A strip of pictures the reader swipes through (2 to " + CarouselMaxPictures + ")." + CaptionHelp),
             WithFields(Media(Video, "Video", CardIconKeys.Video, MediaKind.Video, 1, 1, VideoSeconds, StripMotions, ElementOptions.MotionReveal,
-                new[] { ElementOptions.TapPlayInPlace, ElementOptions.TapOpenPlayer }, WidthInset,
-                "A video clip shown by its poster until it plays, with a caption and a credit."),
+                ItemTaps, WidthInset,
+                "A video clip that loops muted on the page, with a caption and a credit; a tap opens its item."),
                 new BlockFieldDefinition
                 {
                     Key = PosterField, Type = BlockFieldType.Asset, Media = MediaKind.Image, Label = "Poster",
-                    Help = "The picture shown before the video plays (optional: without one, the first frame).",
+                    Help = "The picture shown while the video is still (optional: without one, the first frame).",
                 }),
             new ElementKindDefinition
             {
@@ -176,6 +176,7 @@ namespace TileStories.Card
         private static readonly string[] PictureMotions = ElementOptions.Motions;
         private static readonly string[] PairMotions = { ElementOptions.MotionAuto, ElementOptions.MotionNone, ElementOptions.MotionReveal, ElementOptions.MotionSlideIn, ElementOptions.MotionParallax };
         private static readonly string[] StripMotions = TextMotions;
+        private static readonly string[] ItemTaps = { ElementOptions.TapOpenItem, ElementOptions.TapNone };
 
         private static ElementKindDefinition Text(string key, string name, string icon, ElementPreviewRole role, BlockFieldType type, string help,
             string tone, string size) => new()

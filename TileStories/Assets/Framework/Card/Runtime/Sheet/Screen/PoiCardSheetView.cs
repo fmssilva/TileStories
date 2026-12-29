@@ -603,9 +603,6 @@ namespace TileStories.Card
             PathList = PathListView.Open(Flow.Root, Root, router, Context?.Media) ?? PathList;
         }
 
-        public void OpenTakeover(string name, int pageCount, int startPage, TakeoverPageDrawer drawPage) =>
-            FullViewOpener.OpenTakeover(name, pageCount, startPage, drawPage);
-
         public void OpenFullView(string blockKey) => FullViewOpener.OpenFullView(blockKey);
 
         public void SetStop(SheetStopRule.Stop stop)

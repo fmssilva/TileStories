@@ -15,7 +15,7 @@ namespace TileStories.Card
 
     public sealed class CardPath
     {
-        public const string Kind = "card", BlockKind = "block", ViewerKind = "viewer";
+        public const string Kind = "card", BlockKind = "block";
 
         private static readonly List<CardPath> _attached = new();
 
@@ -43,9 +43,6 @@ namespace TileStories.Card
         public static string AddressOf(string poiId) => string.IsNullOrEmpty(poiId) ? "" : ShowTarget.Child("", ShowTarget.Place, poiId);
 
         public static string BlockAddress(string poiId, string blockKey) => ShowTarget.Child(AddressOf(poiId), ShowTarget.Block, blockKey ?? "");
-
-        public static string ViewerAddress(string under, int page) =>
-            string.IsNullOrEmpty(under) ? "" : ShowTarget.Child(under, ShowTarget.Media, page.ToString(System.Globalization.CultureInfo.InvariantCulture));
 
         public static string CardOf(string address)
         {

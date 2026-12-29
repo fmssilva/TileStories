@@ -1,6 +1,6 @@
-// The video element: a teaser for the card's one video owner.
-// The poster in the kit's frame with the kit's play key and a badge (caption + length); it never plays a clip itself.
-// The row's Tap: Play In Place (the shared VideoPanel where the poster was) or Open The Player over the same playback.
+// The video element: a muted looping poster that opens its item.
+// The poster in the kit's frame with a badge (caption + length); on the page, with a Média record, Média's tile loops the clip muted
+// over it (MediaTileMotion: off screen paused, Reduce motion still) and a tap opens the item (ItemTap). No record: a still poster.
 using UnityEngine;
 using UnityEngine.UIElements;
 using UnityEngine.Video;
@@ -15,19 +15,15 @@ namespace TileStories.Card
         public VisualElement Root { get; } = new();
         public VisualElement Teaser { get; }
         public MediaFrame Poster { get; }
-        public TsIconButton PlayDisc { get; }
         public TsBadge Badge { get; }
         public MediaCaption Words { get; }
-        public VideoPanel Panel { get; }
+        public MediaTileView Tile { get; private set; }
+        public MediaTileMotion Motion { get; private set; }
 
-        public VideoTrack Track { get; private set; }
         public float ClipLength { get; private set; }
-        public string Tap { get; private set; } = ElementOptions.TapNone;
-        public bool PlaysInPlace { get; private set; }
+        public string OpensItem { get; private set; } = "";
 
-        private TsTap _tap;
         private ElementBindContext _context;
-        private string _posterPath = "";
 
         public VideoElement()
         {
@@ -37,19 +33,12 @@ namespace TileStories.Card
             Teaser.AddToClassList("ts-el-video__teaser");
             Poster = new MediaFrame();
             Poster.Root.name = "ts-el-video-poster";
-            PlayDisc = TsTransport.Key(TsIcons.Play, OnTap, name: "ts-el-video-play");
-            PlayDisc.pickingMode = PickingMode.Ignore;
-            PlayDisc.AddToClassList("ts-el-video__play");
             Badge = new TsBadge("", "tag") { name = "ts-el-video-badge", pickingMode = PickingMode.Ignore };
             Badge.AddToClassList("ts-el-video__badge");
-            Poster.Root.Add(PlayDisc);
             Poster.Root.Add(Badge);
             Teaser.Add(Poster.Root);
-            Panel = new VideoPanel("ts-el-video__panel");
-            Panel.FullScreenRequested += OnFullScreen;
             Words = new MediaCaption();
             Root.Add(Teaser);
-            Root.Add(Panel.Root);
             Root.Add(Words.Root);
         }
 
@@ -65,13 +54,11 @@ namespace TileStories.Card
             var clip = clipPath.Length > 0 ? block?.Media?.Load<VideoClip>(clipPath) : null;
             ClipLength = clip != null ? (float)clip.length : 0f;
             string poster = row.Field(BuiltInElements.PosterField)?.asset ?? "";
-            _posterPath = MediaPathRule.IsValid(poster, MediaKind.Image) ? poster : "";
+            string posterPath = MediaPathRule.IsValid(poster, MediaKind.Image) ? poster : "";
             var (caption, credit) = media.Count > 0 ? MediaFrame.WordsOf(item, context) : ("", "");
-            string title = caption.Length > 0 ? caption : BlockStackBuilder.CardTitleOf(block?.Poi, context.At);
-            Track = new VideoTrack(block?.Poi?.id, clipPath, title);
 
             float clipAspect = clip != null && clip.height > 0 ? (float)clip.width / clip.height : float.NaN;
-            if (_posterPath.Length > 0) Poster.Show(block?.Media, _posterPath, block?.Strings, ElementStyle.IsArch(row, context), ElementMediaRule.FrameAspect(clipAspect));
+            if (posterPath.Length > 0) Poster.Show(block?.Media, posterPath, block?.Strings, ElementStyle.IsArch(row, context), ElementMediaRule.FrameAspect(clipAspect));
             else
             {
                 Poster.Clear();
@@ -83,82 +70,45 @@ namespace TileStories.Card
                 : caption.Length > 0 ? caption : length;
             Words.Show("", context.Compact ? "" : credit);
 
-            Tap = context.Surface == ElementSurface.Page && ClipLength > 0f && block?.Video != null ? ElementRules.TapOf(row, context.Element) : ElementOptions.TapNone;
-            if (Tap == ElementOptions.TapOpenPlayer && block.Host == null) Tap = ElementOptions.TapNone;
-            _tap?.Unhook();
-            _tap = Tap != ElementOptions.TapNone ? TsTap.Hook(Teaser, OnTap, look: TsTap.Looks.None) : null;
-            Teaser.EnableInClassList("card-tap", Tap != ElementOptions.TapNone);
-            ShowInPlace(false);
+            OpensItem = ClipLength > 0f ? ItemTap.KeyOf(row, context, clipPath) : "";
+            if (OpensItem.Length > 0) Loop(context, row, posterPath);
         }
 
         public void Unbind()
         {
-            if (PlaysInPlace) PauseMine();
-            _tap?.Unhook();
-            _tap = null;
-            Panel.Unbind();
-            ShowInPlace(false);
+            Motion?.Stop();
+            Motion = null;
+            if (Tile != null)
+            {
+                Tile.Unbind();
+                Tile.Root.RemoveFromHierarchy();
+            }
             Poster.Clear();
             Words.Show("", "");
             Badge.Words = "";
-            Tap = ElementOptions.TapNone;
-            Track = null;
+            OpensItem = "";
             ClipLength = 0f;
             _context = null;
         }
 
-        private void OnTap()
+        private void Loop(ElementBindContext context, ElementRow row, string posterPath)
         {
-            var video = _context?.Block?.Video;
-            if (video == null || Track == null) return;
-            if (Tap == ElementOptions.TapPlayInPlace)
+            var block = context.Block;
+            var record = RegionLookupRule.RecordOf(block.MediaRecords, row.Media[0].Asset);
+            if (Tile == null)
             {
-                Panel.Bind(Track, video, _context.Block.Media, _posterPath, ClipLength, null, false, null, _context.Block.Strings,
-                    offerFullScreen: _context.Block.Host != null);
-                ShowInPlace(true);
-                if (!video.IsCurrent(Track) || video.PlayingLoop || video.State != MediaVideoState.Playing) video.Toggle(Track);
+                Tile = new MediaTileView();
+                Tile.Root.Flush = true;
+                Tile.Root.name = "ts-el-video-tile";
+                Tile.Root.style.position = Position.Absolute;
+                Tile.Tapped += t => { if (OpensItem.Length > 0) _context?.Block?.OpenMedia?.Invoke(OpensItem, t.Root); };
             }
-            else if (Tap == ElementOptions.TapOpenPlayer) OpenPlayer();
-        }
-
-        private void OnFullScreen()
-        {
-            if (PlaysInPlace && Track != null && _context?.Block?.Host != null && _context.Block.Video != null) OpenPlayer();
-        }
-
-        private void OpenPlayer()
-        {
-            var block = _context.Block;
-            var video = block.Video;
-            var track = Track;
-            string posterPath = _posterPath;
-            float length = ClipLength;
-            var strings = block.Strings;
-            block.Host.OpenTakeover(track.Title, 1, 0, (view, container, media, page) =>
-            {
-                var panel = new VideoPanel("card-video--full");
-                container.Add(panel.Root);
-                panel.Bind(track, video, media, posterPath, length, null, false, null, strings, false);
-                if (!video.IsCurrent(track) || video.PlayingLoop || video.State != MediaVideoState.Playing) video.Toggle(track);
-                view.WhenPageLeaves(() =>
-                {
-                    if (video.IsCurrent(track) && !video.PlayingLoop && video.State == MediaVideoState.Playing) video.Pause();
-                    panel.Unbind();
-                });
-            });
-        }
-
-        private void ShowInPlace(bool inPlace)
-        {
-            PlaysInPlace = inPlace;
-            Teaser.style.display = inPlace ? DisplayStyle.None : DisplayStyle.Flex;
-            Panel.Root.style.display = inPlace ? DisplayStyle.Flex : DisplayStyle.None;
-        }
-
-        private void PauseMine()
-        {
-            var video = _context?.Block?.Video;
-            if (video != null && Track != null && video.IsCurrent(Track) && !video.PlayingLoop && video.State == MediaVideoState.Playing) video.Pause();
+            string path = MediaTileView.PictureOf(record);
+            if (string.IsNullOrEmpty(path)) path = posterPath;
+            Tile.Bind(record, string.IsNullOrEmpty(path) ? null : block.Media?.Load<Texture2D>(path), "");
+            Poster.Root.Insert(Poster.Root.IndexOf(Badge), Tile.Root);
+            Motion = new MediaTileMotion(Tile, "story:" + (block.Poi?.id ?? "") + ":" + OpensItem, block.Poi?.id ?? "", block.Preview, block.Video,
+                block.MediaKit, "", null);
         }
     }
 }

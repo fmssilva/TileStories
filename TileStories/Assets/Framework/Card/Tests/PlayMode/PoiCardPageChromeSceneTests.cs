@@ -8,6 +8,7 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
+using TileStories.AppShell;
 using TileStories.Card;
 using TileStories.Data;
 using TileStories.Media;
@@ -76,6 +77,7 @@ namespace TileStories.Tests
         [UnityTearDown]
         public IEnumerator BackToLight()
         {
+            if (MediaService.Of(Session).IsOpen) MediaService.Of(Session).Close();
             ThemeController.SetMode(CardOptions.ModeLight);
             yield return null;
         }
@@ -307,67 +309,43 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator TheStoryVideo_ARealTapOnThePoster_PlaysInPlace_NoPlayerOpens()
+        public IEnumerator TheStoryVideo_LoopsMutedOnThePage_ARealTapOpensItsItem_BackReturnsToThePageAtItsScroll()
         {
             yield return Open("en", CardOptions.ModeLight);
             ComposedBlockView page = null;
             yield return OpenStoryPage((_, g) => page = g);
             var blockKey = Sheet.FullView.BlockKey;
             var video = page.Shown.Select(s => s.Component).OfType<VideoElement>().Single();
-            Assert.AreEqual(ElementOptions.TapPlayInPlace, video.Tap, "the shipped row plays in place");
+            Assert.AreEqual("m_painting_8", video.OpensItem, "the story's clip opens its Média record");
             var owner = Sheet.Context.Video;
             Assert.IsNotNull(owner, "precondition: the card has its video owner");
             PageScroll.ScrollTo(video.Teaser);
-            yield return CardTestInput.Settle(0.2f);
+            for (int still = 0, frame = 0; still < 10 && frame < 300; frame++)
+            {
+                float was = PageScroll.scrollOffset.y;
+                yield return null;
+                still = Mathf.Abs(PageScroll.scrollOffset.y - was) < 0.01f ? still + 1 : 0;
+            }
             Assert.IsTrue(PageScroll.contentViewport.worldBound.Contains(video.Teaser.worldBound.center), "precondition: the poster is in view");
+            Assert.IsTrue(owner.IsCurrent(video.Motion.Loop) && owner.PlayingLoop, "the one video owner loops the clip, muted");
+            float y = PageScroll.scrollOffset.y;
+            string under = AppScreens.Router.Here;
+            yield return Grab("story_video_loop");
+
             yield return CardTestInput.Tap(video.Teaser.panel, video.Teaser.worldBound.center);
-            yield return CardTestInput.Settle(0.3f);
+            yield return CardTestInput.Settle(0.5f);
+            var media = MediaService.Of(Session);
+            Assert.AreEqual(MediaDepthRule.Item, media.Levels.LastOrDefault(), "a real tap opens Média's item page");
+            Assert.AreEqual("m_painting_8", media.State.Item, "...of the clip's record");
+            yield return Grab("story_video_item");
 
-            Assert.IsTrue(video.PlaysInPlace, "the clip plays where the poster was");
-            Assert.IsTrue(owner.IsCurrent(video.Track), "the card's ONE video owner holds the story's clip");
-            Assert.AreEqual(MediaVideoState.Playing, owner.State, "...and plays it");
-            Assert.IsTrue(Sheet.FullView.IsOpen && Sheet.FullView.BlockKey == blockKey, "the page stays open");
-            Assert.IsNull(Sheet.Takeover.Page.Q(className: "card-video--full"), "no full-screen player opened");
-            yield return Grab("story_video_in_place");
-            yield return CardTestInput.Tap(Sheet.Takeover.Back.panel, Sheet.Takeover.Back.worldBound.center);
-            yield return CardTestInput.Settle(0.3f);
-            Assert.IsFalse(Sheet.Takeover.IsOpen, "Back closed the page");
-            Assert.AreNotEqual(MediaVideoState.Playing, owner.State, "leaving the page paused the clip");
-        }
-
-        [UnityTest]
-        public IEnumerator TheStoryVideo_PlayingInPlace_ARealTapOnFullScreen_OpensTheCardsPlayer_OnTheSamePlayback_BackReturnsToThePage()
-        {
-            yield return Open("en", CardOptions.ModeLight);
-            ComposedBlockView page = null;
-            yield return OpenStoryPage((_, g) => page = g);
-            var blockKey = Sheet.FullView.BlockKey;
-            var video = page.Shown.Select(s => s.Component).OfType<VideoElement>().Single();
-            var owner = Sheet.Context.Video;
-            PageScroll.ScrollTo(video.Teaser);
-            yield return CardTestInput.Settle(0.2f);
-            yield return CardTestInput.Tap(video.Teaser.panel, video.Teaser.worldBound.center);
-            yield return CardTestInput.Settle(0.3f);
-            Assert.IsTrue(video.PlaysInPlace, "precondition: the clip plays in place");
-            var track = video.Track;
-            var button = video.Panel.FullScreenButton;
-            Assert.AreEqual(DisplayStyle.Flex, button.resolvedStyle.display, "the in-place player shows its full-screen button");
-            PageScroll.ScrollTo(button);
-            yield return CardTestInput.Settle(0.2f);
-            Assert.IsTrue(PageScroll.contentViewport.worldBound.Contains(button.worldBound.center), "precondition: the button is in view (" +
-                button.worldBound + " in " + PageScroll.contentViewport.worldBound + ")");
-
-            yield return CardTestInput.Tap(button.panel, button.worldBound.center);
-            yield return CardTestInput.Settle(0.3f);
-            Assert.IsNotNull(Sheet.Takeover.Page.Q(className: "card-video--full"), "the card's full-screen player opened");
-            Assert.IsTrue(owner.IsCurrent(track), "on the same clip");
-            Assert.AreEqual(MediaVideoState.Playing, owner.State, "still playing: the same playback, not a new start");
-            yield return Grab("story_video_full_screen");
-
-            yield return CardTestInput.Tap(Sheet.Takeover.Back.panel, Sheet.Takeover.Back.worldBound.center);
-            yield return CardTestInput.Settle(0.3f);
-            Assert.IsTrue(Sheet.FullView.IsOpen && Sheet.FullView.BlockKey == blockKey, "Back returns to the story's page");
-            Assert.AreNotEqual(MediaVideoState.Playing, owner.State, "leaving the player paused the clip");
+            var back = MediaPageMount.Current.View.Bar.Back;
+            yield return CardTestInput.Tap(back.panel, back.worldBound.center);
+            yield return CardTestInput.Settle(0.5f);
+            Assert.IsFalse(media.IsOpen, "‹ closed the item page");
+            Assert.AreEqual(under, AppScreens.Router.Here, "the story's page is the path's page again");
+            Assert.IsTrue(Sheet.FullView.IsOpen && Sheet.FullView.BlockKey == blockKey, "...shown");
+            Assert.AreEqual(y, PageScroll.scrollOffset.y, 1f, "at the scroll it was left");
         }
     }
 }

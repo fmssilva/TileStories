@@ -122,12 +122,13 @@ namespace TileStories.Editor.Tests
         public void TapOf_IsTheStoredTapWhenOffered_ElseTheElementsDefault_ElseNone()
         {
             var video = _s.AddPage(BuiltInElements.Video);
-            Assert.AreEqual(ElementOptions.TapPlayInPlace, ElementRules.TapOf(video, Element(BuiltInElements.Video)), "born with the element's first tap");
-            video.SetValue(ElementRow.TapKey, ElementOptions.TapOpenPlayer);
-            Assert.AreEqual(ElementOptions.TapOpenPlayer, ElementRules.TapOf(video, Element(BuiltInElements.Video)));
-            video.SetValue(ElementRow.TapKey, ElementOptions.TapOpenViewer);
-            Assert.AreEqual(ElementOptions.TapPlayInPlace, ElementRules.TapOf(video, Element(BuiltInElements.Video)), "a tap the video does not offer");
-            Assert.AreEqual(ElementOptions.TapNone, ElementRules.TapOf(_s.Carousel, Element(BuiltInElements.Carousel)), "a carousel only swipes");
+            Assert.AreEqual(ElementOptions.TapOpenItem, ElementRules.TapOf(video, Element(BuiltInElements.Video)), "born with the element's first tap");
+            video.SetValue(ElementRow.TapKey, ElementOptions.TapNone);
+            Assert.AreEqual(ElementOptions.TapNone, ElementRules.TapOf(video, Element(BuiltInElements.Video)));
+            video.SetValue(ElementRow.TapKey, "play_in_place");
+            Assert.AreEqual(ElementOptions.TapOpenItem, ElementRules.TapOf(video, Element(BuiltInElements.Video)), "a tap the video no longer offers: its default");
+            Assert.AreEqual(ElementOptions.TapOpenItem, ElementRules.TapOf(_s.Carousel, Element(BuiltInElements.Carousel)), "a carousel's picture opens its item too");
+            Assert.AreEqual(ElementOptions.TapNone, ElementRules.TapOf(_s.Title, Element(BuiltInElements.Title)), "a text has no tap");
         }
 
         [Test]

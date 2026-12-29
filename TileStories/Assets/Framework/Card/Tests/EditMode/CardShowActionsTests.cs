@@ -32,16 +32,6 @@ namespace TileStories.Editor.Tests
             Assert.IsNotNull(ShowTarget.Parse(CardShowActions.MediaPath("paco", "b_gal", 0, new Vector2(1f, 0f))), "a path the registry reads");
         }
 
-        // The viewer's line on the app's path and the show target of the same picture are one address (0-based m:, CardPath.ViewerAddress)
-        [Test]
-        public void TheViewersPathLine_IsTheSameAddressAsThePicturesShowTarget()
-        {
-            string page = CardPath.BlockAddress("paco", "b_gal");
-            for (int item = 0; item < 3; item++)
-                Assert.AreEqual(CardShowActions.MediaPath("paco", "b_gal", item, null), CardPath.ViewerAddress(page, item), "picture " + item);
-            Assert.AreEqual("", CardPath.ViewerAddress("", 0), "under nothing: no line");
-        }
-
         [Test]
         public void TheShortcuts_RunTheOneShowAction_WithTheirPath()
         {

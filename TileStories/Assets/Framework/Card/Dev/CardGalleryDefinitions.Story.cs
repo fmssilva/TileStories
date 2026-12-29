@@ -1,6 +1,6 @@
 // The card gallery's story entries: previews, pages, a sheet per element.
 // A magazine and a short story, every style option of each element (the Divider in its five TsDivider forms), the Open Row's
-// emphases, a Custom preview, the media rows together and one story per recorded motion (_3.3 S2a, S2b); English only.
+// emphases, a Custom preview, the media rows with their Média records (now.png has none), one story per motion (_3.3 S2a, S2b); English only.
 using System.Collections.Generic;
 using TileStories.Data;
 using TileStories.Services;
@@ -14,7 +14,6 @@ namespace TileStories.Card
         public const string StoryTall = "tall";
         public const string StoryCustom = "custom";
         public const string StoryMedia = "media";
-        public const string StoryPlayer = "player";
         public const string StoryMotionPrefix = "motion_";
         public static readonly string[] StoryMotions = { ElementOptions.MotionReveal, ElementOptions.MotionParallax, ElementOptions.MotionSlowZoom };
         public const string StorySheetPrefix = "sheet_";
@@ -34,6 +33,14 @@ namespace TileStories.Card
         public const string StoryVideoClip = "short.mp4";
         public const string StoryVideoPoster = "wide.png";
         public static readonly string[] StoryCarouselPictures = { "one.png", "two.png", "three.png", "four.png" };
+
+        public static List<MediaRecord> StoryRecords() => new()
+        {
+            new MediaRecord { id = "g_wide", kind = MediaRecordKinds.Picture, file = "wide.png" },
+            new MediaRecord { id = "g_then", kind = MediaRecordKinds.Picture, file = "then.png" },
+            new MediaRecord { id = "g_one", kind = MediaRecordKinds.Picture, file = "one.png" },
+            new MediaRecord { id = "g_clip", kind = MediaRecordKinds.Video, file = StoryVideoClip },
+        };
 
         public readonly struct SheetRow
         {
@@ -69,8 +76,7 @@ namespace TileStories.Card
             foreach (string emphasis in ElementOptions.OpenRowEmphases)
                 list.Add(new Entry(BuiltInBlocks.StoryKind, BuiltInBlocks.StoryMagazine, StoryEmphasisPrefix + emphasis, ShortStory(emphasis)));
             list.Add(new Entry(BuiltInBlocks.StoryKind, BuiltInBlocks.StoryMagazine, StoryCustom, CustomPreview()));
-            list.Add(new Entry(BuiltInBlocks.StoryKind, BuiltInBlocks.StoryMagazine, StoryMedia, MediaRows(ElementOptions.TapPlayInPlace)));
-            list.Add(new Entry(BuiltInBlocks.StoryKind, BuiltInBlocks.StoryMagazine, StoryPlayer, MediaRows(ElementOptions.TapOpenPlayer)));
+            list.Add(new Entry(BuiltInBlocks.StoryKind, BuiltInBlocks.StoryMagazine, StoryMedia, MediaRows()));
             foreach (string motion in StoryMotions)
                 list.Add(new Entry(BuiltInBlocks.StoryKind, BuiltInBlocks.StoryMagazine, StoryMotionPrefix + motion, MotionStory(motion)));
         }
@@ -167,7 +173,7 @@ namespace TileStories.Card
             return block;
         }
 
-        private static BlockInstanceData MediaRows(string videoTap)
+        private static BlockInstanceData MediaRows()
         {
             var block = StoryBlock();
             Words(block, BuiltInElements.Title, "The square by the river");
@@ -176,7 +182,7 @@ namespace TileStories.Card
             FillMedia(Row(block, BuiltInElements.PicturePair), BuiltInElements.PicturePair, "");
             FillMedia(Row(block, BuiltInElements.Carousel), BuiltInElements.Carousel, "");
             Words(block, BuiltInElements.Paragraph, "Many still call the square by its old name: the palace yard.");
-            FillMedia(Row(block, BuiltInElements.Video), BuiltInElements.Video, "").SetValue(ElementRow.TapKey, videoTap);
+            FillMedia(Row(block, BuiltInElements.Video), BuiltInElements.Video, "");
             Words(block, BuiltInElements.Paragraph, "The rows above are the story's media, and the page goes on under them so it scrolls.");
             Words(block, BuiltInElements.Paragraph, "Where the palace had stood, an open square was laid out, facing the river like a grand front door.");
             return block;

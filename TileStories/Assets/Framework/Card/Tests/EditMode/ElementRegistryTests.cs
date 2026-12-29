@@ -47,9 +47,8 @@ namespace TileStories.Editor.Tests
             CollectionAssert.AreEqual(TsDivider.Forms, Element(BuiltInElements.Divider).Field(BuiltInElements.SeparatorStyle).Options);
             Assert.IsTrue(Element(BuiltInElements.Picture).OffersMotion(ElementOptions.MotionPan));
             Assert.IsFalse(Element(BuiltInElements.Paragraph).OffersMotion(ElementOptions.MotionParallax));
-            CollectionAssert.AreEqual(new[] { "open_viewer", "none" }, Element(BuiltInElements.Picture).TapChoices);
-            CollectionAssert.AreEqual(new[] { "play_in_place", "open_player" }, Element(BuiltInElements.Video).TapChoices);
-            Assert.IsNull(Element(BuiltInElements.Carousel).TapChoices);
+            foreach (string media in new[] { BuiltInElements.Picture, BuiltInElements.PicturePair, BuiltInElements.Carousel, BuiltInElements.Video })
+                CollectionAssert.AreEqual(new[] { "open_item", "none" }, Element(media).TapChoices, media);
         }
 
         [TestCaseSource(nameof(V1Keys))]

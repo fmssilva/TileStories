@@ -74,8 +74,6 @@ namespace TileStories.Card
 
         void OpenUrl(string url);
 
-        void OpenTakeover(string name, int pageCount, int startPage, TakeoverPageDrawer drawPage);
-
         void ScrollToBlock(string blockKey, string elementKey);
 
         void OpenFullView(string blockKey);

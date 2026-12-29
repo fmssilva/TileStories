@@ -120,7 +120,7 @@ Estados vazios: secção sem blocos não aparece; a barra só com ≥ 2 secçõe
 
 ### 2.4 Histórias e os seus elementos de média
 - **Design/kit:** o bloco História é a pré-visualização da história (imagem, sobretítulo, título, 3 linhas, «Watch», «Tell it on the wall», «Read the story ›»); `screens/dc-14-stories-block.jpg` (**ver aqui:** a imagem na coluna, os dois botões tonais, «Read the story ›», «STORIES HERE» em lista). Texto em `TsText`/`TsList`/`TsNotice` (E2a ✓, E2b R5); imagens em `TsMediaFrame` Plain (B3b2 ✓); pé `TsPageLink` (E1 ✓).
-- **Código:** ficam Elements/* (adaptadores da E1). `PictureElement`, `PicturePairElement`, `CarouselElement`: o toque passa a OpenMedia(key) do registo do ficheiro. `VideoElement` perde o leitor no sítio e passa a cartaz em ciclo mudo que abre o item. **Apagar:** `Elements/PictureViewer.cs`; o tipo «visualizador» de `CardPath` (ViewerKind/ViewerAddress).
+- **Código:** ficam Elements/* (adaptadores da E1). `PictureElement`, `PicturePairElement`, `CarouselElement`: o toque passa a OpenMedia(key) do registo do ficheiro. `VideoElement` perde o leitor no sítio e passa a cartaz em ciclo mudo que abre o item. **Apagar:** Elements/PictureViewer.cs; o tipo «visualizador» de CardPath (ViewerKind/ViewerAddress).
 - **Editor:** a opção «Tap» dos elementos de imagem fica «Opens the item» · «None»; ajuda: «abre a página do item quando a imagem tem ficha na Média».
 - **Dados:** nada novo. Uma imagem de história só abre o item se o seu ficheiro tiver registo (nasce também com o 1.º pormenor desenhado, DC-241); sem registo o toque não faz nada (pergunta 4, só confirmar).
 - **Settings:** nenhuma.

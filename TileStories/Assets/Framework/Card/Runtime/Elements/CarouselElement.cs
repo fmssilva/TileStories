@@ -1,5 +1,5 @@
 // The carousel element: a swiped strip of captioned pictures.
-// A NavStrip, not a horizontal ScrollView: sideways moves the strip, up or down scrolls the page.
+// A NavStrip, not a horizontal ScrollView: sideways moves the strip, up or down scrolls the page; on the page a tap opens the item (ItemTap).
 using System.Collections.Generic;
 using UnityEngine.UIElements;
 using TileStories.Services;
@@ -13,6 +13,8 @@ namespace TileStories.Card
             public VisualElement Figure;
             public MediaFrame Frame;
             public MediaCaption Words;
+            public TsTap Tap;
+            public string OpensItem = "";
         }
 
         public const string GlidesClass = "ts-el-carousel__row--glides";
@@ -45,6 +47,8 @@ namespace TileStories.Card
                 var (caption, credit) = MediaFrame.WordsOf(media, context);
                 item.Frame.Show(context.Block?.Media, media.Asset, context.Block?.Strings, arch, ElementMediaRule.CarouselAspect);
                 item.Words.Show(context.Compact ? "" : caption, context.Compact ? "" : credit);
+                item.OpensItem = ItemTap.KeyOf(row, context, media.Asset);
+                item.Tap = ItemTap.Hook(item.Figure, context, item.OpensItem);
                 item.Figure.RemoveFromClassList(LastClass);
                 Strip.Row.Add(item.Figure);
                 _shown.Add(item);
@@ -58,6 +62,8 @@ namespace TileStories.Card
             foreach (var item in _shown)
             {
                 item.Figure.RemoveFromHierarchy();
+                ItemTap.Unhook(item.Figure, ref item.Tap);
+                item.OpensItem = "";
                 item.Frame.Clear();
                 item.Words.Show("", "");
                 _pool.Add(item);

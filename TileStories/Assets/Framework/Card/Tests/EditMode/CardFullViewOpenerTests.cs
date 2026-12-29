@@ -62,18 +62,11 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void ASamePointRebind_ClosesAPictureLightbox_ButReopensABlocksFullView()
+        public void ASamePointRebind_ReopensABlocksFullView()
         {
             var wall = Shipped();
             var sheet = Sheet();
             ShowCard(sheet, wall);
-            sheet.FullViewOpener.OpenTakeover("Pictures", 3, 1, (view, container, media, page) => { });
-            Assert.IsTrue(sheet.Takeover.IsOpen, "precondition: the lightbox is open");
-            Assert.IsFalse(sheet.FullView.IsOpen, "precondition: a lightbox is not a block's full view");
-
-            ShowCard(sheet, wall, "pt");
-            Assert.IsFalse(sheet.Takeover.IsOpen, "the lightbox closes over the rebind and is not reopened (its element draws its own pages again)");
-
             sheet.FullViewOpener.OpenFullView(OpenBlock);
             ShowCard(sheet, wall, "en");
             Assert.IsTrue(sheet.FullView.IsOpen, "a block's full view is reopened");
@@ -93,8 +86,6 @@ namespace TileStories.Editor.Tests
             sheet.Hide();
             sheet.FullViewOpener.OpenFullView(OpenBlock);
             Assert.IsFalse(sheet.Takeover.IsOpen, "a closed card opens no block");
-            sheet.FullViewOpener.OpenTakeover("Pictures", 3, 0, (view, container, media, page) => { });
-            Assert.IsFalse(sheet.Takeover.IsOpen, "nor a lightbox");
         }
     }
 }

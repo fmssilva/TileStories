@@ -1,5 +1,4 @@
-// POIEditorToolWindow.ComposedBlockHelp.cs
-//
+// POIEditorToolWindow.ComposedBlockHelp.cs: the composed block's Editor help texts.
 // Partial: every (i) text and tooltip of a composed block's Editor (the Page's element table, an open row's parts, the Preview). ASCII,
 // app-agnostic, naming Editor controls only (_5.1 "Domain Manual Tests": point at the Editor Tab, never at a doc or a code file).
 
@@ -30,7 +29,6 @@ namespace TileStories.Editor
             "steps to the next effect the element offers (Auto plays the element's own, shown in brackets), the second chip its strength. " +
             "Reduce Motion is not a choice: every row is simply still for a visitor who asks for less motion, shown here so you can see it.";
 
-        // ---------------- block templates (Detail Card > Block Library > Templates; a block's Template line) ----------------
 
         private const string BlockTemplatesHelp =
             "Ready-made blocks to start from: each template is a list of element rows with their looks, motion and tap, and NO words or files. " +
@@ -84,8 +82,8 @@ namespace TileStories.Editor
         private const string StoryStrengthHelp = "Subtle (the default) or Strong: how far the effect travels. Nothing to set while the row does not move.";
 
         private const string StoryTapHelp =
-            "What a visitor's tap on this row does on the page: a picture opens the full-screen viewer (or nothing); a video plays where it is " +
-            "(with a full-screen button) or opens the card's player.";
+            "Opens the item: opens the item page when the picture has a record in Media (a video too; its clip loops muted on the page). " +
+            "None: a tap does nothing.";
 
         private const string StoryUseLinkedTooltip = "Show this row in the preview as a link: the same words, its own look. The preview becomes Custom.";
         private const string StoryCopyTooltip = "Put a copy of this row in the preview, to change on its own. The preview becomes Custom.";

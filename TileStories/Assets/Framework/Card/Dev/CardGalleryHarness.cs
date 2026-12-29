@@ -1,5 +1,5 @@
 // The POI Detail Card's Phase A harness: one gallery entry at once.
-// Assets/Dev/CardGallery (not in Build Settings): one CardGalleryDefinitions entry on the real PoiCardSheetView in a phone-width frame; Left / Right step the entries in Play Mode, X or a drag below peek closes, Space reopens; CardGalleryTests drive Show(index). PlaceMedia: the media set ShowPoi gives (a tile's tap lands in OpenedMedia: no Media service here).
+// Assets/Dev/CardGallery (not in Build Settings): one CardGalleryDefinitions entry on the real PoiCardSheetView in a phone-width frame; Left / Right step the entries in Play Mode, X or a drag below peek closes, Space reopens; CardGalleryTests drive Show(index). PlaceMedia: the media set ShowPoi gives; a tile's or a story picture's tap lands in OpenedMedia (no Media service here).
 // Pictures, words and the card's memory are made in memory (no wall folder); the AR placement has no world container here, so it places nothing (U-MD-3D-WORLD).
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -128,7 +128,7 @@ namespace TileStories.Card
             {
                 MarkerLook = MarkerVisualSettings.Resolve(wall, null), Media = Media, State = State, Events = Events, Services = Services,
                 Video = VideoService, Preview = PreviewService, ArPlacement = ArPlacementService,
-                PlaceMedia = PlaceMedia, OpenMedia = (record, tile) => OpenedMedia = record,
+                PlaceMedia = PlaceMedia, MediaRecords = CardGalleryDefinitions.StoryRecords(), OpenMedia = (record, tile) => OpenedMedia = record,
             };
             var context = CardContextBuilder.Build(hostParts, poi, wall, settings, Language, Words, Audience);
             Sheet.Hide();

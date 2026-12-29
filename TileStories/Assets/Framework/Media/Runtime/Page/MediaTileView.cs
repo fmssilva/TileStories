@@ -75,6 +75,14 @@ namespace TileStories.Media
             Root.RemoveFromHierarchy();
         }
 
+        public static string AudioLine(MediaRecord record)
+        {
+            if (record.length <= 0f) return AppWords.Get("md_rail_" + MediaRecordKinds.Audio);
+            string length = AudioTimeRule.Format(record.length);
+            int chapters = record.chapters?.Count ?? 0;
+            return chapters > 0 ? string.Format(AppWords.Get("md_audio_line"), length, chapters) : string.Format(AppWords.Get("md_audio_line_short"), length);
+        }
+
         public static string PictureOf(MediaRecord r) =>
             r == null ? "" : !string.IsNullOrEmpty(r.preview?.image) ? r.preview.image : r.picture != null && r.picture.Count > 0 ? r.picture[0] : IsPicture(r.file) ? r.file : "";
 

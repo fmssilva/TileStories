@@ -151,8 +151,7 @@ namespace TileStories.Tests
         public IEnumerator RealEscapePresses_CloseTheFullView_ThenStepFullHalfPeek_ThenCloseTheCardLikeTheX()
         {
             yield return Open(Lamp, SheetStopRule.Stop.Full);
-            IBlockHost host = Sheet;
-            host.OpenTakeover("Back test", 1, 0, (takeover, container, media, page) => container.Add(new Label("page")));
+            Sheet.OpenFullView(Nav.Model.Sections[0].Targets[0]);
             yield return null;
             Assert.IsTrue(Sheet.Takeover.IsOpen, "precondition: the full view is open over the full card");
 

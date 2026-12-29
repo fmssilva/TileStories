@@ -17750,16 +17750,6 @@
          "block": "M3"
         },
         {
-         "id": "places.a-poi.card.a-media-block-s-media",
-         "name": "A media block's media",
-         "kind": "row",
-         "status": "decided",
-         "data": "D.poi.card",
-         "part": "mcard",
-         "help": "In its foldout: the Audio Guide's cover and chapters (the place's pictures, 3D and 360 are its media, in Média).",
-         "block": "M3"
-        },
-        {
          "id": "places.a-poi.card.picture-details",
          "name": "A picture's Details",
          "kind": "list",
@@ -18473,34 +18463,6 @@
        "block": "M1"
       },
       {
-       "id": "card.blocks.audio-guide-captions-on-at-start",
-       "name": "Audio guide › Captions on at start",
-       "kind": "row",
-       "status": "decided",
-       "owner": "card",
-       "data": "pois[].card.blocks[].fields.captions_start",
-       "part": "s3",
-       "block": "U-MD12c",
-       "mark": "new (U-MD12c)",
-       "options": [
-        {
-         "key": "",
-         "name": "As the media kit"
-        },
-        {
-         "key": "on",
-         "name": "On"
-        },
-        {
-         "key": "off",
-         "name": "Off"
-        }
-       ],
-       "default": "",
-       "help": "Whether the caption line shows as soon as the card opens; the visitor can still switch it. Empty: as the media kit (1.2.9 Item page > Captions at start), named in the row. Needs a Captions file.",
-       "note": "Decided MD-674. Resolver: MediaKitRule.Captions."
-      },
-      {
        "id": "card.blocks.animate-filter",
        "name": "Animate › Filter",
        "kind": "row",
@@ -18559,38 +18521,6 @@
        "default": "",
        "help": "The place's animations as a list or a grid. Empty: as the media kit (1.2.9 Animate > View), named in the row.",
        "note": "Decided MD-575 (the card's Animate section = one block of kind animate, look List). Inherits 1.2.9 (MediaKitRule.ItemValue); the block draws nothing and no card shows it until the Animate page (part 2)."
-      },
-      {
-       "id": "card.blocks.audio-guide-speeds",
-       "name": "Audio guide › Speeds",
-       "kind": "row",
-       "status": "decided",
-       "owner": "card",
-       "data": "pois[].card.blocks[].fields.speeds",
-       "part": "s3",
-       "block": "U-MD12c",
-       "mark": "new (U-MD12c)",
-       "options": [
-        {
-         "key": "",
-         "name": "As the media kit"
-        },
-        {
-         "key": "narration",
-         "name": "Narration"
-        },
-        {
-         "key": "wide",
-         "name": "Wide"
-        },
-        {
-         "key": "off",
-         "name": "Off"
-        }
-       ],
-       "default": "",
-       "help": "The speed button's steps on this player. Empty: as the media kit (1.2.9 Item page > Speeds), named in the row.",
-       "note": "Decided MD-674. Resolver: MediaKitRule.Speeds; the stored values kept as they were."
       },
       {
        "id": "card.blocks.in-the-world",

@@ -276,29 +276,31 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator BlockPage_BackFromViewer_ShowsItAtItsScroll()
+        public IEnumerator BlockPage_APictureOpensItsItem_BackShowsThePageAtItsScroll()
         {
             yield return OpenCard(Painting);
             string key = BlockOf(Painting, BuiltInBlocks.StoryKind);
             yield return OpenPage(BuiltInBlocks.StoryKind);
             Assert.AreSame(Sheet.Stack.SlotOfBlock(key), Takeover.Path.Origin, "the page grew from its block's slot");
             var scroll = Sheet.FullView.Scroll;
-            float room = scroll.verticalScroller.highValue;
-            Assert.Greater(room, 60f, "precondition: the story's page scrolls");
-            float y = Mathf.Round(room * 0.6f);
-            scroll.scrollOffset = new Vector2(0f, y);
+            var story = (ComposedBlockView)Sheet.FullView.View;
+            var picture = story.Shown.Select(s => s.Component).OfType<PictureElement>().Last(p => p.OpensItem != "");
+            scroll.ScrollTo(picture.Frame.Root);
             yield return CardTestInput.Settle(0.3f);
-            Assert.AreEqual(y, scroll.scrollOffset.y, 1f, "precondition: scrolled");
+            float y = scroll.scrollOffset.y;
+            Assert.Greater(y, 60f, "precondition: the story's page scrolled down to its picture");
             string page = Router.Here;
 
-            Sheet.OpenTakeover("picture", 1, 0, (view, container, media, n) => container.Add(new Label("picture")));
+            yield return Tap(picture.Frame.Root);
             yield return CardTestInput.Settle(0.4f);
-            yield return CardTestInput.EffectsDone();
-            Assert.AreEqual(CardPath.ViewerAddress(page, 0), Router.Here, "the viewer is the line over the page");
-            Assert.IsFalse(Sheet.FullView.IsOpen);
+            Assert.AreEqual(MediaDepthRule.Item, Media.Levels.LastOrDefault(), "a real tap on the story's picture opens Média's item page");
+            Assert.AreEqual(picture.OpensItem, Media.State.Item, "...of that picture's record");
+            Assert.AreEqual(Media.Address, Router.Here, "the item is the line over the page");
+            Assert.IsTrue(Takeover.IsOpen && Sheet.FullView.BlockKey == key, "the story's page stays under it");
 
-            yield return Tap(Takeover.Back);
+            yield return Tap(Item.View.Bar.Back);
             yield return CardTestInput.Settle(0.4f);
+            Assert.IsFalse(Media.IsOpen, "‹ on the item: closed");
             Assert.AreEqual(page, Router.Here, "‹: the block page's line again");
             Assert.IsTrue(Takeover.IsOpen && Sheet.FullView.BlockKey == key, "the block page shows again");
             Assert.AreEqual(y, scroll.scrollOffset.y, 1f, "at the scroll it was left");
@@ -559,12 +561,12 @@ namespace TileStories.Tests
                     scroll.scrollOffset = new Vector2(0f, Mathf.Round(scroll.verticalScroller.highValue * 0.6f));
                     yield return CardTestInput.Settle(0.3f);
                     yield return Shot("return-as-left_" + look + "_0");
-                    Sheet.OpenTakeover("picture", 1, 0, (view, container, media, n) => container.Add(new Label("picture")));
+                    Card.OpenMedia(Card.MediaSetOf(MediaSet.PlacePrefix + Painting), "m_painting_4", null);
                     t = 20;
                     yield return Frames(3);
                     t = 30;
                     yield return CardTestInput.Settle(0.3f);
-                    Takeover.View.Path.Back();
+                    Item.View.Path.Back();
                     yield return Frames(3);
                     t = 40;
                     yield return Frames(2);

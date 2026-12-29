@@ -3,9 +3,8 @@ using TileStories.Services;
 
 namespace TileStories.Card
 {
-    // The about family: what the point is -- its header, condition, facts, texts, quotes, how it was made, its colours, and the buttons that act on it.
-    // Part of BuiltInBlocks (BuiltInBlocks.cs registers every kind, in catalog order): each kind's key, variant and
-    // field constants first, then the definitions.
+    // The about family's kinds: header, condition, facts, texts, quotes, actions.
+    // Part of BuiltInBlocks (BuiltInBlocks.cs registers every kind, in catalog order): constants first, then the definitions.
     public static partial class BuiltInBlocks
     {
         public const string HeaderKind = "header";
@@ -118,8 +117,7 @@ namespace TileStories.Card
             Help = "The top of the card. The bar at the very top always holds the card's title on one line beside the round buttons; " +
                    "it shows it at the peek stop and once the visitor has scrolled past the hero. Under the bar, first in what scrolls, " +
                    "the HERO: the Eyebrow (a short line such as a place and a period), the title in the display face, the Subtitle, and " +
-                   "at its foot the card's actions -- the card's sticky call to action (an Actions block in the Sticky look) and " +
-                   "'Listen' with the length of the card's first Audio Guide. The picture looks draw the hero over the picture, full " +
+                   "at its foot the card's actions -- the card's sticky call to action (an Actions block in the Sticky look). The picture looks draw the hero over the picture, full " +
                    "width, as tall as the stop shows (the whole Full view; with the guide's panel right after it, what the Half stop " +
                    "shows at Half and the upper half of Full at Full, the panel's head under it), on a graded dark scrim: Image Parallax (the picture moves as Hero Motion " +
                    "says and slower than the scroll), Split Then Now (Picture as it was beside Second Picture as it is), Spotlight " +
@@ -501,7 +499,7 @@ namespace TileStories.Card
             DisplayName = "Actions",
             Help = "Buttons that do something for the visitor, each with your own words and one action. Show On The Wall: " +
                    "lowers the card so the point's marker shows on the wall. Open Block: moves the card to another of its blocks (a " +
-                   "shortcut to the audio guide, the sources). Circles: round buttons with the words under them. " +
+                   "shortcut to the sources). Circles: round buttons with the words under them. " +
                    "Pill Row: small pills side by side. Sticky: the FIRST button only, full width and pinned to the bottom of the card, " +
                    "always in reach at Half and Full (one call to action). More actions arrive with the blocks that need them.",
             Variants = new[] { ActionsCircles, ActionsPillRow, ActionsStickyCta },

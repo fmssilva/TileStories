@@ -14,8 +14,7 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // The story's Editor (_3.3 S3a: R14.5, R14.8, R17.1, R17.3, R17.4, R17.5, R17.7) on the REAL POI Editor window with REAL clicks, typing
-    // and a drag, each a one-tick gesture (40-testing 4.2.3): Specific Marker > The Painting > Card Content > its shipped story (17 rows).
+    // The story's Editor (_3.3 S3a) on the REAL POI Editor window with REAL clicks, typing and a drag: The Painting's shipped story (17 rows).
     // Every action is read back from the config AND through the card's own rules (ElementPreviewRule, BlockSurfaces, PageChromeRule), is one
     // undo step taken back by a real Ctrl+Z, and lights the unsaved flag; drawing alone writes nothing.
     [Category("PoiEditor")]
@@ -29,7 +28,6 @@ namespace TileStories.Editor.Tests
         [TearDown]
         public void TearDown() => _window?.Close();
 
-        // The window on the shipped wall, The Painting's Card Content open with its story block open (and what else a test asks open)
         private IEnumerator OpenTheStory(params string[] openParts)
         {
             _window = new PoiEditorWindowHost(ShippedWall.WithFrameworkNavigation(), "_showPoiCardContent");
@@ -44,7 +42,6 @@ namespace TileStories.Editor.Tests
         private T Field<T>(string name) => (T)typeof(POIEditorToolWindow).GetField(name, Instance).GetValue(_window.Editor);
         private Dictionary<string, bool> Composed => Field<Dictionary<string, bool>>("_composedOpen");
 
-        // Undo replaces the config: always the live story
         private BlockInstanceData Story => _window.Config.pois.Single(p => p.id == Poi).card.blocks.Single(b => b.key == StoryKey);
         private static BlockKindDefinition Kind => BlockRegistry.Shared.TryGet(BuiltInBlocks.StoryKind, out var k) ? k : null;
         private IReadOnlyList<BlockItemData> Page => BlockSurfaces.PageRows(Story, Kind);
@@ -54,7 +51,6 @@ namespace TileStories.Editor.Tests
             ElementPreviewRule.Of(ElementScope.Of(_window.Config.pois.Single(p => p.id == Poi), Story, BlockRegistry.Shared), ElementRegistry.Shared);
         private string ShowsLine => POIEditorToolWindow.StoryShowsLine(Preview, Page, ElementRegistry.Shared);
 
-        // A real click on a probed control, scrolled into view first (the host is clamped to the screen)
         private IEnumerator Click(string probeKey)
         {
             yield return _window.ScrollTo(probeKey);
@@ -62,7 +58,6 @@ namespace TileStories.Editor.Tests
             yield return _window.WaitForRepaint();
         }
 
-        // The rows of the Page table that wear the P mark now, as the window drew them
         private List<int> RowsMarkedP()
         {
             var marked = new List<int>();
@@ -77,7 +72,6 @@ namespace TileStories.Editor.Tests
             yield return _window.WaitForRepaint();
         }
 
-        // One undo step taken back by a real Ctrl+Z
         private IEnumerator UndoesInOneStep(int stepsBefore, string what)
         {
             Assert.AreEqual(stepsBefore + 1, _window.UndoStepsLeft, what + ": one undo step");
@@ -95,7 +89,6 @@ namespace TileStories.Editor.Tests
             CollectionAssert.AreEqual(new[] { 0, 1, 2, 3 }, RowsMarkedP(), "P on the picture, eyebrow, title and lede the Automatic preview takes");
             Assert.AreEqual("Picture #1, Eyebrow #2, Title #3, Lede #4", ShowsLine, "the Preview's live line");
             _window.RectOf("Story preview shows#0");
-            // - the block row's validation words, probed by the story's own row in The Painting's list (never a typed index)
             _window.RectOf("Card block validation#" + _window.Config.pois.Single(p => p.id == Poi).card.blocks.FindIndex(b => b.key == StoryKey));
             Assert.AreEqual(17, BlockSurfaces.RowsToValidate(Story, Kind));
             Assert.AreEqual("17 to validate", POIEditorToolWindow.StoryValidationWords(17));
@@ -129,13 +122,11 @@ namespace TileStories.Editor.Tests
             yield return Click("Story page down#0");
             CollectionAssert.AreEqual(new[] { "el_1", "el_12" }, PageIds.Take(2), "the picture went one down");
             yield return FreshProbes();
-            // - the eyebrow no longer touches the title (the picture is between them): it leads nothing, the preview drops it
             Assert.AreEqual("Picture #2, Title #3, Lede #4", ShowsLine, "the preview follows the Page");
             CollectionAssert.AreEqual(new[] { 1, 2, 3 }, RowsMarkedP(), "and the P marks with it");
             yield return UndoesInOneStep(steps, "Move down");
             Assert.AreEqual("el_12", PageIds[0]);
 
-            // - a real drag of the video's grip (row 17) above the first row, press / drag / release in ONE editor tick
             yield return _window.ScrollTo("Story page handle#0");
             var from = _window.RectOf("Story page handle#16");
             var to = _window.RectOf("Story page handle#0");
@@ -181,7 +172,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(17, Page.Count);
             Assert.AreEqual("el_12", PageIds[0], "Ctrl+Z: the deleted picture is back first");
 
-            // - a row that existed and was deleted keeps its id taken: a link may still name it
             yield return Click("Story page duplicate#0");
             Assert.AreEqual("el_18", new ElementRow(Page[1]).Id);
             yield return Click("Story page delete#1");
@@ -221,7 +211,6 @@ namespace TileStories.Editor.Tests
             yield return _window.PressUndo();
             Assert.AreEqual("", new WordAt("en", "expert").Of(new ElementRow(Page[17]).Field(BuiltInElements.TextField)?.text), "Ctrl+Z took the typing back");
 
-            // - a media element: no picture yet, then a real "+ Add picture" gives it its first item
             yield return Click("Story page add#0");
             yield return Click("Story page add " + BuiltInElements.Picture + "#0");
             var picture = new ElementRow(Page[18]);
@@ -244,7 +233,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(BuiltInElements.FrameArch, Row("el_12").Value(BuiltInElements.FrameStyle));
             Assert.AreEqual(steps + 2, _window.UndoStepsLeft, "frame: its own step");
             int slowZoom = Array.IndexOf(ElementOptions.Motions, ElementOptions.MotionSlowZoom);
-            // - a picture's 7 effects are one dropdown (S3b): a real click opens its list, a real click on an option picks it
             yield return Click("Story page motion effect#0");
             Assert.AreEqual(steps + 2, _window.UndoStepsLeft, "opening the list writes nothing");
             yield return Click("Story page motion effect " + slowZoom + "#0");
@@ -255,11 +243,17 @@ namespace TileStories.Editor.Tests
             yield return Click("Story page motion strength 1#0");
             Assert.AreEqual(ElementOptions.StrengthStrong, Row("el_12").Strength);
             Assert.AreEqual(steps + 4, _window.UndoStepsLeft, "strength: its own step");
+            CollectionAssert.AreEqual(new[] { ElementOptions.TapOpenItem, ElementOptions.TapNone }, picture.TapChoices, "the Tap part: Opens the item, None");
+            CollectionAssert.AreEqual(new[] { "Opens the item", "None" },
+                picture.TapChoices.Select(t => ElementOptions.TapLabels[Array.IndexOf(ElementOptions.Taps, t)]), "...in those words");
+            string help = (string)typeof(POIEditorToolWindow).GetField("StoryTapHelp", BindingFlags.NonPublic | BindingFlags.Static).GetValue(null);
+            StringAssert.Contains("opens the item page when the picture has a record in Media", help, "its help");
+            Assert.AreEqual(ElementOptions.TapOpenItem, ElementRules.TapOf(Row("el_12"), picture), "precondition: the shipped picture opens its item");
             yield return Click("Story page tap 1#0");
-            Assert.AreEqual(ElementOptions.TapNone, ElementRules.TapOf(Row("el_12"), picture), "a tap on the picture does nothing now");
+            Assert.AreEqual(ElementOptions.TapNone, ElementRules.TapOf(Row("el_12"), picture), "a real click on None: a tap on the picture does nothing now");
             Assert.AreEqual(steps + 5, _window.UndoStepsLeft, "five clicks, five undo steps");
             for (int i = 0; i < 5; i++) yield return _window.PressUndo();
-            Assert.AreEqual(ElementOptions.TapOpenViewer, ElementRules.TapOf(Row("el_12"), picture), "Ctrl+Z x5: the tap...");
+            Assert.AreEqual(ElementOptions.TapOpenItem, ElementRules.TapOf(Row("el_12"), picture), "Ctrl+Z x5: the tap...");
             Assert.AreEqual(ElementOptions.MotionAuto, Row("el_12").Motion, "...the motion...");
             Assert.AreEqual(BuiltInElements.WidthInset, Row("el_12").Value(BuiltInElements.WidthStyle), "...and the look are back");
         }
@@ -273,7 +267,6 @@ namespace TileStories.Editor.Tests
             yield return Click("Story motion effect#2");
             Assert.AreEqual(ElementOptions.MotionNone, Row("el_2").Motion, "Auto -> None: the next motion the title offers");
             yield return FreshProbes();
-            // - the row's own Motion part reads the same value: its segment for None is the selected one (index 1 of the title's choices)
             Assert.IsTrue(ElementRegistry.Shared.TryGet(BuiltInElements.Title, out var title));
             Assert.AreEqual(1, title.MotionChoices.ToList().IndexOf(Row("el_2").Motion));
             yield return Click("Story motion effect#2");
@@ -299,7 +292,6 @@ namespace TileStories.Editor.Tests
             yield return UndoesInOneStep(steps, "Custom");
             Assert.AreEqual(ElementOptions.PreviewAutomatic, BlockSurfaces.PreviewMode(Story));
 
-            // - from an open Page row: Use in the preview (linked), then Copy to the preview
             yield return Click("Story page use linked#7");
             Assert.AreEqual(ElementOptions.PreviewCustom, BlockSurfaces.PreviewMode(Story), "the preview turned Custom");
             Assert.AreEqual(5, BlockSurfaces.PreviewRows(Story).Count, "the four picks, then the link");
@@ -311,7 +303,6 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(copy.IsRef, "a copy is the preview's own row");
             Assert.AreEqual(BuiltInElements.Paragraph, copy.Kind);
 
-            // - delete the title on the Page: its link becomes a warning row; Unlink makes an empty title, Remove takes a row away
             yield return Click("Story page delete#2");
             var broken = Preview.Entries.Single(e => e.Source == ElementPreviewRule.Source.Broken);
             int brokenAt = BlockSurfaces.PreviewRows(Story).ToList().IndexOf(broken.Row);
@@ -332,7 +323,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(count - 1, BlockSurfaces.PreviewRows(Story).Count, "Remove took it away");
             Assert.IsFalse(Preview.Entries.Any(e => e.Source == ElementPreviewRule.Source.Broken));
 
-            // - a link of the Page row the preview does not show yet, from the + Link list
             yield return Click("Story preview link#0");
             Assert.AreEqual("el_8", PageIds[11], "precondition: the pull quote is Page row 12 once the title is gone");
             yield return Click("Story preview link page#11");
@@ -387,8 +377,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(9, BlockSurfaces.MinutesSetByHand(Story), "Ctrl+Z");
         }
 
-        // Every text the story's Editor shows a developer -- (i) helps, tooltips, notes -- and every element's help, labels and option labels:
-        // ASCII, app-agnostic (no wall's point, no doc or code file), never empty
         [Test]
         public void EveryStoryEditorText_IsAsciiAndAppAgnostic_AndEveryElementHasHelpOnEveryOption()
         {

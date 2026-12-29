@@ -1,5 +1,5 @@
 /* The media family's looks and the card's picture parts.
-   CardImage, the header's hero, the full-screen view (TakeoverView), the lightbox page, the video panel. Written only with var(--ts-*) tokens (CardTokens.uss).
+   CardImage, the header's hero, the full-screen view (TakeoverView). Written only with var(--ts-*) tokens (CardTokens.uss).
    Added to the card by its host after CardParts.uss (PoiCardHost / CardGalleryHarness blockStyles). */
 
 /* ---- the header's hero (_3.3 R11 v3-v4, P4.4a): first in what scrolls -- the picture full width with the title, a line and the card's
@@ -374,113 +374,6 @@
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
-}
-
-/* the lightbox page's picture: a ZoomPanSurface filling the page (swipe to turn, pinch to look closer) */
-.card-gallery__full {
-    flex-grow: 1;
-    background-color: var(--ts-bg);
-}
-
-.card-gallery__full-caption {
-    margin-top: var(--ts-space-3);
-    font-size: var(--ts-size-body);
-    color: var(--ts-ink);
-    white-space: normal;
-}
-
-.card-gallery__full-credit {
-    margin-top: var(--ts-space-1);
-    font-size: var(--ts-size-caption);
-    color: var(--ts-ink-2);
-    white-space: normal;
-}
-
-/* ZoomPanSurface (the lightbox page): the picture is placed and sized by ZoomPanRule inside a frame
-   that cuts it off at its edges */
-.card-zoompan {
-    overflow: hidden;
-}
-
-.card-zoompan__image {
-    position: absolute;
-    border-radius: 0;
-    background-color: var(--ts-clear);
-}
-
-/* ---- video (step 9B): the surface (poster, the video's frames over it, a round play button in the middle), then the controls row,
-   the shared scrubber and caption line (Guides.uss) and the chapter buttons; the takeover display's teaser is the same surface ---- */
-
-.card-video__surface {
-    height: var(--ts-media-height);
-    overflow: hidden;
-    border-radius: var(--ts-radius-m);
-    background-color: var(--ts-surface-2);
-    align-items: center;
-    justify-content: center;
-}
-
-/* the poster and the frames fill the surface; the frames keep the video's own shape (letterboxed), the poster is cropped to fill */
-.card-video__surface .card-video__poster {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    border-radius: 0;
-}
-
-.card-video__frames {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    -unity-background-scale-mode: scale-to-fit;
-}
-
-/* no poster written: a plain frame (the surface's own colour) with the play button */
-.card-video--no-poster .card-video__poster {
-    display: none;
-}
-
-/* while the video's frames show: the poster steps back and the bars around a video of another shape are one plain colour */
-.card-video--frames .card-video__poster {
-    display: none;
-}
-
-.card-video--frames .card-video__frames {
-    background-color: var(--ts-video-letterbox);
-}
-
-/* the teaser's length, bottom right on the poster */
-.card-video__length {
-    position: absolute;
-    right: var(--ts-space-2);
-    bottom: var(--ts-space-2);
-}
-
-.card-video__controls {
-    flex-direction: row;
-    align-items: center;
-    margin-top: var(--ts-space-2);
-}
-
-.card-video__words {
-    flex-grow: 1;
-    flex-shrink: 1;
-    min-width: 0;
-    margin-left: var(--ts-space-3);
-}
-
-/* full screen: the surface takes the page's height, the rest stays under it */
-.card-video--full {
-    flex-grow: 1;
-}
-
-.card-video--full .card-video__surface {
-    height: auto;
-    flex-grow: 1;
 }
 
 /* ---- the header's video_loop: the loop's frames over the poster (cropped to fill the hero like a picture) ---- */

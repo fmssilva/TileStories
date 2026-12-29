@@ -1,19 +1,6 @@
 # Copies of an owned function at the round that added owner_lint (tools/owners.json); shrink only, a line goes with its copy.
 # <file>: <function> = <hits> | <round that removes it> (proj_guides/domains/detail-card/_detail-card.md S3.4: R2 U-CARD-MEDIA-PREVIEW, R3 U-CARD-AUDIO-MINI, R4 U-CARD-ELEMENT-TAPS, R6 U-CARD-FULLVIEW-PAGE, R7 U-CL-CARD-3-C)
-Assets/Framework/Card/Runtime/Audio/Screen/CardAudioCoordinator.cs: Mini / audio held = 1 | U-CARD-AUDIO-MINI
-Assets/Framework/Card/Runtime/Blocks/Guides/AudioGuideBlockView.cs: video / audio player and controls = 3 | U-CARD-AUDIO-MINI
-Assets/Framework/Card/Runtime/Blocks/Media/VideoPanel.cs: video / audio player and controls = 6 | U-CARD-ELEMENT-TAPS
-Assets/Framework/Card/Runtime/Elements/PictureElement.cs: picture full screen / zoom-pan = 3 | U-CARD-ELEMENT-TAPS
-Assets/Framework/Card/Runtime/Elements/PicturePairElement.cs: picture full screen / zoom-pan = 3 | U-CARD-ELEMENT-TAPS
-Assets/Framework/Card/Runtime/Elements/PictureViewer.cs: picture full screen / zoom-pan = 3 | U-CARD-ELEMENT-TAPS
-Assets/Framework/Card/Runtime/Elements/VideoElement.cs: picture full screen / zoom-pan = 1 | U-CARD-ELEMENT-TAPS
-Assets/Framework/Card/Runtime/Elements/VideoElement.cs: video / audio player and controls = 4 | U-CARD-ELEMENT-TAPS
 Assets/Framework/Card/Runtime/Navigation/Screen/BottomBarNavView.cs: nav bar / top bar = 1 | U-CL-CARD-3-C
 Assets/Framework/Card/Runtime/Navigation/Screen/IconTabsNavView.cs: nav bar / top bar = 1 | U-CL-CARD-3-C
 Assets/Framework/Card/Runtime/Navigation/Screen/TabsNavView.cs: nav bar / top bar = 1 | U-CL-CARD-3-C
-Assets/Framework/Card/Runtime/OnWall/World/CardOnWallView.cs: picture full screen / zoom-pan = 1 | U-CARD-FULLVIEW-PAGE
-Assets/Framework/Card/Runtime/Sheet/Screen/CardFullViewOpener.cs: picture full screen / zoom-pan = 1 | U-CARD-FULLVIEW-PAGE
-Assets/Framework/Card/Runtime/Sheet/Screen/IBlockView.cs: picture full screen / zoom-pan = 1 | U-CARD-FULLVIEW-PAGE
-Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardSheetView.cs: picture full screen / zoom-pan = 2 | U-CARD-FULLVIEW-PAGE
 Assets/Framework/Card/Runtime/Sheet/Screen/TakeoverView.cs: page skeleton = 1 | U-CARD-FULLVIEW-PAGE
-Assets/Framework/Card/Runtime/Sheet/Screen/ZoomPanSurface.cs: picture full screen / zoom-pan = 3 | U-CARD-ELEMENT-TAPS

@@ -232,50 +232,42 @@ namespace TileStories.Tests
         };
 
         [UnityTest]
-        public IEnumerator ARealTapOnAPicture_OpensTheViewer_AndBackReturnsToThePageAtItsScroll()
+        public IEnumerator ARealTapOnAPicture_OpensItsMediaItem_ThePageStaysAtItsScroll_APictureWithoutARecordOpensNothing()
         {
             ComposedBlockView preview = null, page = null;
             yield return ShowStory(CardGalleryDefinitions.StoryMedia, CardOptions.ModeLight, false, v => preview = v);
-            Assert.IsTrue(preview.Shown.Select(s => s.Component).OfType<PictureElement>().All(p => !p.OpensViewer), "on the preview a picture takes no finger");
+            Assert.IsTrue(preview.Shown.Select(s => s.Component).OfType<PictureElement>().All(p => p.OpensItem == ""), "on the preview a picture takes no finger");
             yield return OpenPage(preview, false, v => page = v);
-            var takeover = _harness.Sheet.Takeover;
             var blockKey = _harness.Sheet.FullView.BlockKey;
             var picture = page.Shown.Select(s => s.Component).OfType<PictureElement>().Single();
-            Assert.IsTrue(picture.OpensViewer, "on the page the picture opens the viewer (its Tap's default)");
+            Assert.AreEqual("g_wide", picture.OpensItem, "on the page the picture opens its file's record (its Tap's default)");
             PageScroll.ScrollTo(picture.Frame.Root);
             yield return CardTestInput.Settle(0.15f);
             float offset = PageScroll.scrollOffset.y;
             Assert.IsTrue(PageScroll.contentViewport.worldBound.Contains(picture.Frame.Root.worldBound.center), "precondition: the picture is in view");
             yield return CardTestInput.Tap(picture.Root.panel, picture.Frame.Root.worldBound.center);
             yield return CardTestInput.Settle(0.3f);
-            Assert.IsTrue(takeover.IsOpen && !_harness.Sheet.FullView.IsOpen, "the viewer replaced the page in the full-screen view");
-            var router = ScreenRouter.Current;
-            Assert.AreEqual(takeover.Address, router.Here, "the viewer is the path's page shown (U-AP1a)");
-            Assert.AreEqual(CardPath.BlockAddress(_harness.Sheet.Context.Poi.id, blockKey), router.List()[1].Address, "...and the page under it: Back returns to it");
-            Assert.IsNotNull(takeover.Page.Q("card-gallery-full"), "the shared viewer's picture surface");
-            var caption = takeover.Page.Q<Label>(className: "card-gallery__full-caption");
-            StringAssert.Contains("the palace front", caption.text, "its caption under it");
-            yield return Capture("Taps", "viewer_light", null);
-
-            yield return CardTestInput.Tap(takeover.Back.panel, takeover.Back.worldBound.center);
-            yield return CardTestInput.Settle(0.4f);
-            Assert.IsTrue(_harness.Sheet.FullView.IsOpen, "Back returned to the story's page, not the card");
-            Assert.AreEqual(blockKey, _harness.Sheet.FullView.BlockKey);
+            Assert.AreEqual("g_wide", _harness.OpenedMedia, "a real tap asks Média for the picture's item page");
+            Assert.IsTrue(_harness.Sheet.FullView.IsOpen && _harness.Sheet.FullView.BlockKey == blockKey, "the story's page stays open under it");
             Assert.AreEqual(offset, PageScroll.scrollOffset.y, 1f, "...at the scroll the visitor left it");
 
-            page = (ComposedBlockView)_harness.Sheet.FullView.View;
-            page.Motion.Finish();
             var pair = page.Shown.Select(s => s.Component).OfType<PicturePairElement>().Single();
+            Assert.AreEqual("g_then", pair.Sides[0].OpensItem, "the pair's first side has a record");
+            Assert.AreEqual("", pair.Sides[1].OpensItem, "its second side's file has none");
             yield return CardTestInput.TapInView(PageScroll, pair.Sides[1].Frame.Root);
             yield return CardTestInput.Settle(0.3f);
-            Assert.AreEqual(2, takeover.PageCount, "the pair's two pictures");
-            Assert.AreEqual(1, takeover.PageIndex, "...at the one tapped");
-            yield return CardTestInput.Tap(takeover.Back.panel, takeover.Back.worldBound.center);
+            Assert.AreEqual("g_wide", _harness.OpenedMedia, "a tap on a picture without a record opens nothing");
+            yield return CardTestInput.TapInView(PageScroll, pair.Sides[0].Frame.Root);
             yield return CardTestInput.Settle(0.3f);
-            Assert.IsTrue(_harness.Sheet.FullView.IsOpen, "and back to the page");
-            yield return CardTestInput.Tap(takeover.Back.panel, takeover.Back.worldBound.center);
+            Assert.AreEqual("g_then", _harness.OpenedMedia, "a tap on the side with a record opens its item");
+
+            var carousel = page.Shown.Select(s => s.Component).OfType<CarouselElement>().Single();
+            Assert.AreEqual("g_one", carousel.Items[0].OpensItem, "the strip's first picture has a record");
+            Assert.IsTrue(carousel.Items.Skip(1).All(i => i.OpensItem == ""), "the others none");
+            yield return CardTestInput.TapInView(PageScroll, carousel.Items[0].Frame.Root);
             yield return CardTestInput.Settle(0.3f);
-            Assert.IsFalse(takeover.IsOpen, "Back from the page: the card");
+            Assert.AreEqual("g_one", _harness.OpenedMedia, "a tap on the strip's picture opens its item");
+            yield return Capture("Taps", "picture_opens_item_light", null);
         }
 
         [UnityTest]
@@ -313,57 +305,28 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator ARealTapOnTheVideoPoster_PlaysItInPlace_ThroughTheCardsOneVideoOwner()
+        public IEnumerator TheStoryVideo_LoopsMutedOnItsPage_AndARealTapOpensItsItem()
         {
             ComposedBlockView preview = null, page = null;
-            _harness.AutoAdvanceVideo = false;
             yield return ShowStory(CardGalleryDefinitions.StoryMedia, CardOptions.ModeLight, false, v => preview = v);
+            Assert.IsTrue(preview.Shown.Select(s => s.Component).OfType<VideoElement>().All(v => v.Tile == null && v.OpensItem == ""),
+                "on the preview the video is a still poster that takes no finger");
             yield return OpenPage(preview, false, v => page = v);
             var video = page.Shown.Select(s => s.Component).OfType<VideoElement>().Single();
-            Assert.AreEqual(ElementOptions.TapPlayInPlace, video.Tap, "the row's tap");
+            Assert.AreEqual("g_clip", video.OpensItem, "the clip's record");
             Assert.Greater(video.ClipLength, 0f, "precondition: the clip's length was read");
             StringAssert.EndsWith(AudioTimeRule.Format(video.ClipLength), video.Badge.Words, "the badge ends with the length");
             StringAssert.StartsWith("The square today", video.Badge.Words, "...after the caption");
-            yield return CardTestInput.TapInView(PageScroll, video.Teaser);
-            yield return CardTestInput.Settle(0.2f);
-            var owner = _harness.VideoService;
-            Assert.IsTrue(owner.IsCurrent(video.Track) && owner.State == MediaVideoState.Playing, "the card's video owner plays the story's clip");
-            Assert.IsTrue(video.PlaysInPlace && video.Panel.Root.resolvedStyle.display == DisplayStyle.Flex, "the player shows where the poster was");
-            Assert.AreEqual(DisplayStyle.None, video.Teaser.resolvedStyle.display, "the teaser gave way");
-            Assert.AreSame(video.Track, video.Panel.Track, "the panel draws THAT playback");
-            yield return Capture("Taps", "video_in_place_light", null);
-            var takeover = _harness.Sheet.Takeover;
-            yield return CardTestInput.Tap(takeover.Back.panel, takeover.Back.worldBound.center);
-            yield return CardTestInput.Settle(0.3f);
-            Assert.IsFalse(takeover.IsOpen, "Back closed the page");
-            Assert.AreEqual(MediaVideoState.Paused, owner.State, "leaving the page paused the video it played in place");
-        }
-
-        [UnityTest]
-        public IEnumerator ARealTapOnTheVideoPoster_OpensThePlayer_AndBackReturnsToThePage([Values("light", "dark")] string mode)
-        {
-            ComposedBlockView preview = null, page = null;
-            _harness.AutoAdvanceVideo = false;
-            yield return ShowStory(CardGalleryDefinitions.StoryPlayer, mode, false, v => preview = v);
-            yield return OpenPage(preview, false, v => page = v);
-            var blockKey = _harness.Sheet.FullView.BlockKey;
-            var video = page.Shown.Select(s => s.Component).OfType<VideoElement>().Single();
-            Assert.AreEqual(ElementOptions.TapOpenPlayer, video.Tap);
-            var track = video.Track;
-            yield return CardTestInput.TapInView(PageScroll, video.Teaser);
-            yield return CardTestInput.Settle(0.3f);
-            var takeover = _harness.Sheet.Takeover;
-            var owner = _harness.VideoService;
-            Assert.IsTrue(takeover.IsOpen && !_harness.Sheet.FullView.IsOpen, "the player opened in the full-screen view");
-            Assert.IsNotNull(takeover.Page.Q(className: "card-video--full"), "a full-screen player (the video block's own panel)");
-            Assert.IsTrue(owner.IsCurrent(track) && owner.State == MediaVideoState.Playing, "the one owner plays the story's video");
-            StringAssert.Contains("The square today", takeover.TitleText, "the head names the video");
-            yield return Capture("Taps", "video_player_" + mode, null);
-            yield return CardTestInput.Tap(takeover.Back.panel, takeover.Back.worldBound.center);
+            PageScroll.ScrollTo(video.Teaser);
             yield return CardTestInput.Settle(0.4f);
-            Assert.IsTrue(_harness.Sheet.FullView.IsOpen && _harness.Sheet.FullView.BlockKey == blockKey, "Back returned to the story's page");
-            Assert.IsNull(takeover.Page.Q(className: "card-video--full"), "the player let go");
-            Assert.IsTrue(owner.IsCurrent(track) && owner.State == MediaVideoState.Paused, "...and the story's video paused");
+            var owner = _harness.VideoService;
+            Assert.IsNotNull(video.Motion?.Loop, "Média's tile motion loops the clip");
+            Assert.IsTrue(owner.IsCurrent(video.Motion.Loop) && owner.PlayingLoop, "the one video owner plays it as a muted loop");
+            yield return Capture("Taps", "video_loop_light", null);
+            yield return CardTestInput.TapInView(PageScroll, video.Teaser);
+            yield return CardTestInput.Settle(0.3f);
+            Assert.AreEqual("g_clip", _harness.OpenedMedia, "a real tap on the poster asks Média for the video's item page");
+            Assert.IsTrue(_harness.Sheet.FullView.IsOpen, "the story's page stays open under it");
         }
 
         [UnityTest]

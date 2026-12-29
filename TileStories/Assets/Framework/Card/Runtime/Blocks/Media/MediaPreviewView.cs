@@ -1,5 +1,6 @@
-// The card's one media block: Média's preview of the place's set (best_of, strip, wow; MD-141, 142, 156, 669, 676).
-// Kit parts only: eyebrow, title, TsMediaGrid by height, Média's tiles, TsOpenRow; a tile opens its item, the rest the gallery.
+// The card's one media block: Média's preview of the place's set.
+// best_of, strip, wow (MD-141, 142, 156, 669, 676); kit parts only: eyebrow, title, TsMediaGrid, Média's tiles, TsOpenRow.
+// A tile opens its item, an audio record is the gallery's audio row, the rest opens the gallery.
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -104,11 +105,12 @@ namespace TileStories.Card
             _motions.Clear();
             foreach (var tile in _shown)
             {
+                bool row = tile.TileShape == TileShape.Wide;
                 tile.Root.Shape = "square";
                 tile.Root.Corner = "";
                 TsMediaGrid.Release(tile.Root);
                 tile.Unbind();
-                _pool.Add(tile);
+                if (!row) _pool.Add(tile);
             }
             _shown.Clear();
             _picks.Clear();
@@ -178,7 +180,8 @@ namespace TileStories.Card
         private MediaTileView TakeTile(MediaRecord record, bool big)
         {
             MediaTileView tile;
-            if (_pool.Count > 0)
+            bool audio = MediaKindsRule.KindOf(record) == MediaRecordKinds.Audio;
+            if (_pool.Count > 0 && !audio)
             {
                 tile = _pool[_pool.Count - 1];
                 _pool.RemoveAt(_pool.Count - 1);
@@ -193,6 +196,7 @@ namespace TileStories.Card
             string path = MediaTileView.PictureOf(record);
             var picture = string.IsNullOrEmpty(path) ? null : _context.Media?.Load<Texture2D>(path);
             tile.Bind(record, picture, ChipOf(record, big));
+            if (audio) tile.Shape(TileShape.Wide, false, false, MediaTileView.AudioLine(record), MediaItemPage.Name(record));
             _shown.Add(tile);
             return tile;
         }
