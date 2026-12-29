@@ -84,3 +84,8 @@ The kit default per part; demo AND app use it with no look arguments:
 - **Sunk bar (sub-row):** the one glass + the sunk shading and glow for depth (never 100 % transparent where there is no shading); over a panel it reads nearly opaque by stacking, not by its own value.
 - **Glint line on buttons/chips:** today a straight white line on top; it must follow the button's curve as a real glint (all 4 looks).
 - **Proof:** a test measures the SEEN opacity of every surface part on the demo prints and fails if any part differs from the token (extend GlassSeenSceneTests to all surface parts).
+
+## Developer, 29 Dec 16:xx — the rule in plain words (overrides any plan line)
+- Use the biggest kit component AS IT IS. Never pass a configuration argument, in clients, demo pages, or inside the kit (a kit part built from smaller kit parts uses them with no arguments).
+- Each look value exists ONCE in the code base, in its token. The glass opacity appears in exactly one place; no part, page or kit file repeats it or passes it.
+- Acceptance: `kit_lint` red if a surface token's value (tint/alpha per look) is written as a literal anywhere outside the theme token file, or if any call passes a surface/opacity/colour argument to a kit part. Baseline 0. Print the grep count of the glass alpha literals in the report: must be 1 per look.
