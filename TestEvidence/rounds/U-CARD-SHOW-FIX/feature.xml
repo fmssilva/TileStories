@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="13" result="Passed" total="13" passed="9" failed="0" inconclusive="0" skipped="4" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-29 04:55:28Z" end-time="2026-12-29 04:56:26Z" duration="57.3122701">
+  <test-suite type="TestSuite" id="3531" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2128" result="Passed" start-time="2026-12-29 04:55:28Z" end-time="2026-12-29 04:56:26Z" duration="57.312270" total="13" passed="9" failed="0" inconclusive="0" skipped="4" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1052" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="2094" result="Passed" start-time="2026-12-29 04:55:29Z" end-time="2026-12-29 04:56:26Z" duration="57.126329" total="13" passed="9" failed="0" inconclusive="0" skipped="4" asserts="0">
+      <properties>
+        <property name="_PID" value="34884" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="3526" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2094" result="Passed" start-time="2026-12-29 04:55:29Z" end-time="2026-12-29 04:56:26Z" duration="56.999545" total="13" passed="9" failed="0" inconclusive="0" skipped="4" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="3527" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="2094" result="Passed" start-time="2026-12-29 04:55:29Z" end-time="2026-12-29 04:56:26Z" duration="56.984311" total="13" passed="9" failed="0" inconclusive="0" skipped="4" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1173" name="CueFrameSceneTests" fullname="TileStories.Tests.CueFrameSceneTests" classname="TileStories.Tests.CueFrameSceneTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-29 04:55:29Z" end-time="2026-12-29 04:55:52Z" duration="22.763245" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="AppShell" />
+            </properties>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 970ms.
+]]></output>
+            <test-case id="1175" name="ACueWhoseDetailIsGone_MarksNothing_AndAWarningNamesItByItsWord" fullname="TileStories.Tests.CueFrameSceneTests.ACueWhoseDetailIsGone_MarksNothing_AndAWarningNamesItByItsWord" methodname="ACueWhoseDetailIsGone_MarksNothing_AndAWarningNamesItByItsWord" classname="TileStories.Tests.CueFrameSceneTests" runstate="Runnable" seed="1126048164" result="Passed" start-time="2026-12-29 04:55:34Z" end-time="2026-12-29 04:55:42Z" duration="8.400766" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+[Guide] painting step u16: the tour's cue shows nothing: tower (missing) - no d:dgone00 in Two hundred and fifty years by the river · picture 1; there is: the palace (d:dpalace), the tower (d:dtower0), the fountain (d:dfount0) (poi:painting/b:block_19/m:0/d:dgone00)
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1174" name="EachWord_PutsTheMarkOnItsDetail_InTheLinesOrder" fullname="TileStories.Tests.CueFrameSceneTests.EachWord_PutsTheMarkOnItsDetail_InTheLinesOrder" methodname="EachWord_PutsTheMarkOnItsDetail_InTheLinesOrder" classname="TileStories.Tests.CueFrameSceneTests" runstate="Runnable" seed="856694975" result="Passed" start-time="2026-12-29 04:55:42Z" end-time="2026-12-29 04:55:51Z" duration="9.044043" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+[Card] media not found: Resources/LivingRoom/CardMedia/audio/guide_paco_en
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1256" name="GuideShowSceneTests" fullname="TileStories.Tests.GuideShowSceneTests" classname="TileStories.Tests.GuideShowSceneTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-29 04:55:52Z" end-time="2026-12-29 04:56:26Z" duration="34.216622" total="11" passed="7" failed="0" inconclusive="0" skipped="4" asserts="0">
+            <properties>
+              <property name="Category" value="AppShell" />
+            </properties>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 37ms.
+]]></output>
+            <test-suite type="ParameterizedMethod" id="1264" name="AfterAShow_TheBarsLitGuideItem_GoesWithTheBar_OnPhoneAndTablet" fullname="TileStories.Tests.GuideShowSceneTests.AfterAShow_TheBarsLitGuideItem_GoesWithTheBar_OnPhoneAndTablet" classname="TileStories.Tests.GuideShowSceneTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-29 04:55:53Z" end-time="2026-12-29 04:56:04Z" duration="10.484338" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <test-case id="1262" name="AfterAShow_TheBarsLitGuideItem_GoesWithTheBar_OnPhoneAndTablet(390)" fullname="TileStories.Tests.GuideShowSceneTests.AfterAShow_TheBarsLitGuideItem_GoesWithTheBar_OnPhoneAndTablet(390)" methodname="AfterAShow_TheBarsLitGuideItem_GoesWithTheBar_OnPhoneAndTablet" classname="TileStories.Tests.GuideShowSceneTests" runstate="Runnable" seed="1225062692" result="Passed" start-time="2026-12-29 04:55:53Z" end-time="2026-12-29 04:55:59Z" duration="5.328637" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1263" name="AfterAShow_TheBarsLitGuideItem_GoesWithTheBar_OnPhoneAndTablet(820)" fullname="TileStories.Tests.GuideShowSceneTests.AfterAShow_TheBarsLitGuideItem_GoesWithTheBar_OnPhoneAndTablet(820)" methodname="AfterAShow_TheBarsLitGuideItem_GoesWithTheBar_OnPhoneAndTablet" classname="TileStories.Tests.GuideShowSceneTests" runstate="Runnable" seed="1061150659" result="Passed" start-time="2026-12-29 04:55:59Z" end-time="2026-12-29 04:56:04Z" duration="5.137178" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-case id="1261" name="AnUnknownBlock_ShowsNothing_AndNoBlockIsNotOffered" fullname="TileStories.Tests.GuideShowSceneTests.AnUnknownBlock_ShowsNothing_AndNoBlockIsNotOffered" methodname="AnUnknownBlock_ShowsNothing_AndNoBlockIsNotOffered" classname="TileStories.Tests.GuideShowSceneTests" runstate="Runnable" seed="666396123" result="Passed" start-time="2026-12-29 04:56:04Z" end-time="2026-12-29 04:56:06Z" duration="2.119453" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1260" name="APointOnABestOfTile_PutsTheCornersOnThatRecordsTile_NoPageOpens" fullname="TileStories.Tests.GuideShowSceneTests.APointOnABestOfTile_PutsTheCornersOnThatRecordsTile_NoPageOpens" methodname="APointOnABestOfTile_PutsTheCornersOnThatRecordsTile_NoPageOpens" classname="TileStories.Tests.GuideShowSceneTests" runstate="Runnable" seed="1341070987" result="Passed" start-time="2026-12-29 04:56:06Z" end-time="2026-12-29 04:56:10Z" duration="4.583050" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=media_best_of variant= value=about
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=media_best_of variant= value=about
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1257" name="AShow_FoldsThePanelIntoTheMini_LightsThePoint_TheEndKeepsIt_UpBringsTheChatBack" fullname="TileStories.Tests.GuideShowSceneTests.AShow_FoldsThePanelIntoTheMini_LightsThePoint_TheEndKeepsIt_UpBringsTheChatBack" methodname="AShow_FoldsThePanelIntoTheMini_LightsThePoint_TheEndKeepsIt_UpBringsTheChatBack" classname="TileStories.Tests.GuideShowSceneTests" runstate="Runnable" seed="764169957" result="Passed" start-time="2026-12-29 04:56:10Z" end-time="2026-12-29 04:56:15Z" duration="4.676577" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1259" name="FromTheMini_TheCardRises_AndTheGuidesMiniStandsAtItsFoot" fullname="TileStories.Tests.GuideShowSceneTests.FromTheMini_TheCardRises_AndTheGuidesMiniStandsAtItsFoot" methodname="FromTheMini_TheCardRises_AndTheGuidesMiniStandsAtItsFoot" classname="TileStories.Tests.GuideShowSceneTests" runstate="Runnable" seed="1128380743" result="Passed" start-time="2026-12-29 04:56:15Z" end-time="2026-12-29 04:56:20Z" duration="4.792414" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_2 variant= value=about
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_19 variant= value=about
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1269" name="Prints_PanelMiniLitChat_APoorPlace_PhoneAndTablet" fullname="TileStories.Tests.GuideShowSceneTests.Prints_PanelMiniLitChat_APoorPlace_PhoneAndTablet" classname="TileStories.Tests.GuideShowSceneTests" runstate="Explicit" testcasecount="4" result="Skipped" label="Explicit" site="SetUp" start-time="2026-12-29 04:56:20Z" end-time="2026-12-29 04:56:20Z" duration="0.002474" total="4" passed="0" failed="0" inconclusive="0" skipped="4" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="print walk" />
+              </properties>
+              <reason>
+                <message><![CDATA[print walk]]></message>
+              </reason>
+              <test-case id="1265" name="Prints_PanelMiniLitChat_APoorPlace_PhoneAndTablet(&quot;premium&quot;,&quot;light&quot;)" fullname="TileStories.Tests.GuideShowSceneTests.Prints_PanelMiniLitChat_APoorPlace_PhoneAndTablet(&quot;premium&quot;,&quot;light&quot;)" methodname="Prints_PanelMiniLitChat_APoorPlace_PhoneAndTablet" classname="TileStories.Tests.GuideShowSceneTests" runstate="Runnable" seed="356510253" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[print walk]]></message>
+                </reason>
+              </test-case>
+              <test-case id="1266" name="Prints_PanelMiniLitChat_APoorPlace_PhoneAndTablet(&quot;premium&quot;,&quot;dark&quot;)" fullname="TileStories.Tests.GuideShowSceneTests.Prints_PanelMiniLitChat_APoorPlace_PhoneAndTablet(&quot;premium&quot;,&quot;dark&quot;)" methodname="Prints_PanelMiniLitChat_APoorPlace_PhoneAndTablet" classname="TileStories.Tests.GuideShowSceneTests" runstate="Runnable" seed="195519177" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[print walk]]></message>
+                </reason>
+              </test-case>
+              <test-case id="1267" name="Prints_PanelMiniLitChat_APoorPlace_PhoneAndTablet(&quot;playful&quot;,&quot;light&quot;)" fullname="TileStories.Tests.GuideShowSceneTests.Prints_PanelMiniLitChat_APoorPlace_PhoneAndTablet(&quot;playful&quot;,&quot;light&quot;)" methodname="Prints_PanelMiniLitChat_APoorPlace_PhoneAndTablet" classname="TileStories.Tests.GuideShowSceneTests" runstate="Runnable" seed="1007931782" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[print walk]]></message>
+                </reason>
+              </test-case>
+              <test-case id="1268" name="Prints_PanelMiniLitChat_APoorPlace_PhoneAndTablet(&quot;playful&quot;,&quot;dark&quot;)" fullname="TileStories.Tests.GuideShowSceneTests.Prints_PanelMiniLitChat_APoorPlace_PhoneAndTablet(&quot;playful&quot;,&quot;dark&quot;)" methodname="Prints_PanelMiniLitChat_APoorPlace_PhoneAndTablet" classname="TileStories.Tests.GuideShowSceneTests" runstate="Runnable" seed="117378443" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[print walk]]></message>
+                </reason>
+              </test-case>
+            </test-suite>
+            <test-case id="1258" name="Stay_LeavesThePanelOpen_ABlockGetsTheGoldBar_NoRingNoRim" fullname="TileStories.Tests.GuideShowSceneTests.Stay_LeavesThePanelOpen_ABlockGetsTheGoldBar_NoRingNoRim" methodname="Stay_LeavesThePanelOpen_ABlockGetsTheGoldBar_NoRingNoRim" classname="TileStories.Tests.GuideShowSceneTests" runstate="Runnable" seed="1633190645" result="Passed" start-time="2026-12-29 04:56:20Z" end-time="2026-12-29 04:56:24Z" duration="4.047778" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_21 variant= value=about
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_21 variant= value=about
+
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 36ms.
+[Waits] UntilSettled hit its cap 6 times: SearchSceneFixture's ready wait: 9 markers revealing || TileStories.Tests.CueFrameSceneTests.ACueWhoseDetailIsGone_MarksNothing_AndAWarningNamesItByItsWord (cap 0.45 s): 0.0,794.0,0.0,0.0,1.00;0.0|0.0,795.0,0.0,0.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,0.0,0.0,1.00;0.0,5633.0,0.0,0.0,1.00;0.0,7603.0,0.0,0.0,1.00;0.0,9090.0,0.0,0.0,1.00;0.0,10559.0,0.0,0.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,0.0,0.0,1.00;1.00| || TileStories.Tests.CueFrameSceneTests.EachWord_PutsTheMarkOnItsDetail_InTheLinesOrder (cap 0.45 s): 0.0,795.0,390.0,49.0,1.00;0.0|0.0,796.0,390.0,844.0,1.00;0.0,796.0,0.0,0.0,1.00;0.0,1656.0,390.0,3978.0,1.00;0.0,5634.0,390.0,1970.0,1.00;0.0,7604.0,390.0,1487.0,1.00;0.0,9091.0,390.0,1469.0,1.00;0.0,10560.0,390.0,728.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 12 markers revealing || TileStories.Tests.GuideShowSceneTests.AnUnknownBlock_ShowsNothing_AndNoBlockIsNotOffered (cap 0.60 s): 0.0,506.0,390.0,338.0,1.00;0.0|0.0,507.0,390.0,338.0,1.00;8.0,765.0,374.0,222.0,1.00;0.0,507.0,0.0,0.0,1.00;0.0,1003.0,390.0,3978.0,1.00;0.0,4981.0,390.0,1970.0,1.00;0.0,6951.0,390.0,1487.0,1.00;0.0,8438.0,390.0,1469.0,1.00;0.0,9907.0,390.0,728.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 12 markers revealing
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 2 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

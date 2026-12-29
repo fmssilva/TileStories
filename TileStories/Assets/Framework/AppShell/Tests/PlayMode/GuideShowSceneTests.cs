@@ -1,5 +1,5 @@
 // The guide shows a block: panel, Mini, lit block, Up (U-DC9).
-// DC-77, DC-85: the panel folds into the Mini, the card scrolls to the block and marks it (a point on a story picture: the corners on the card, DC-245; a block: the gold bar, DC-221);
+// DC-77, DC-85: the panel folds into the Mini, the card scrolls to the block and marks it (a point on a story picture or on a Best of tile: the corners on the card, DC-245; a block: the gold bar, DC-221);
 // Up brings the chat back, Stay keeps the panel; U-DC10: the bar slides out and back. Print walk: TestEvidence/Guide/udc9_<what>_<format>_<look>.png.
 using System.Collections;
 using System.Collections.Generic;
@@ -31,6 +31,8 @@ namespace TileStories.Tests
         private GuidePanelHost Panels => Main.GuidePanels;
         private PoiCardSheetView Sheet => Card.Sheet;
         private GuideTourHost _tour;
+        private POIData _mediaPlace;
+        private PlaceMediaSet _mediaBefore;
 
         [UnityTearDown]
         public IEnumerator BackOnTheWall()
@@ -44,6 +46,7 @@ namespace TileStories.Tests
                 foreach (var o in Router.State.Overlays.ToList()) Router.Close(o);
                 if (Router.View != RouterRule.Main) Router.Go(RouterRule.Main, RouterRule.Closed, true);
             }
+            if (_mediaPlace != null) { _mediaPlace.media = _mediaBefore; _mediaPlace = null; CardHost.Of(Session).UseMedia(null); }
             SelectionEventBus.Clear();
             Look("premium", "light");
             yield return Frames(3);
@@ -193,6 +196,46 @@ namespace TileStories.Tests
             Assert.That(Card.FlowPlace, Is.EqualTo(CardFlowRule.Place.Half).Or.EqualTo(CardFlowRule.Place.Full), "the card rises from the Mini to show it");
             Assert.IsTrue(Panels.ShowsMini && Panels.Floating != null && Panels.Floating.Collapsed, "the guide's Mini at the card's foot");
             Assert.IsTrue(InView(Story));
+        }
+
+        [UnityTest]
+        public IEnumerator APointOnABestOfTile_PutsTheCornersOnThatRecordsTile_NoPageOpens()
+        {
+            for (int i = 0; i < 120 && Session.Config == null; i++) yield return null;
+            var records = new List<MediaRecord>
+            {
+                new MediaRecord { id = "m_g_procession", file = "images/paco_hotspots.jpg" },
+                new MediaRecord { id = "m_g_tower", file = "images/castle_photo_1.jpg" },
+                new MediaRecord { id = "m_g_then", file = "images/paco_before_1755.jpg" },
+            };
+            CardHost.Of(Session).UseMedia(records);
+            _mediaPlace = Session.Config.pois.Single(p => p.id == Painting);
+            _mediaBefore = _mediaPlace.media;
+            _mediaPlace.media = new PlaceMediaSet { items = records.Select(r => r.id).ToList() };
+            SelectionEventBus.Clear();
+            yield return Open(Painting, SheetStopRule.Stop.Half);
+            var targets = AppShowTargets.Current;
+            var block = targets.Resolve(ShowTarget.Child(ShowTarget.Child("", ShowTarget.Place, Painting), ShowTarget.Block, BlockStackBuilder.MediaMainKey), "", out string error);
+            Assert.IsNotNull(block, "precondition: the painting's card has its Best of: " + error);
+            var tiles = targets.Children(block.Last());
+            Assert.GreaterOrEqual(tiles.Count, 3, "precondition: three tiles");
+            var tile = tiles[2];
+            Assert.AreEqual(ShowTarget.Media, tile.Prefix);
+            Assert.IsFalse(int.TryParse(tile.Id, out _), "the tile is named by its record: " + tile.Id);
+
+            Assert.IsTrue(GuideActions.ShowPath(ShowTarget.ChildArea(tile.Path, CardShowActions.AreaRound(new Vector2(0.5f, 0.5f))), Says, out error), error);
+            yield return UntilShown();
+            var slot = Sheet.Stack.SlotOfBlock(BlockStackBuilder.MediaMainKey);
+            var corners = Card.ShowMark.Frame;
+            Assert.IsNotNull(corners, "a point on a tile: the camera corners");
+            Assert.IsTrue(slot.Contains(corners), "DC-245: the corners stand on the card's Best of");
+            var frame = CardImage.FramesIn(slot)[2].worldBound;
+            var at = corners.Target.Value;
+            var seen = new Rect(corners.worldBound.position + at.position, at.size);
+            Assert.AreEqual(frame.center.x, seen.center.x, 2f, "on the third tile (its record " + tile.Id + "), not the first");
+            Assert.AreEqual(frame.center.y, seen.center.y, 2f, "...at its middle");
+            Assert.IsFalse(MediaService.Of(Session).IsOpen, "no page opens for a point");
+            yield return Print("preview_tile_point");
         }
 
         [UnityTest]

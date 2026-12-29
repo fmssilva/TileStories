@@ -148,6 +148,8 @@ namespace TileStories.Card
         public static string WowKindOf(BlockInstanceData instance) =>
             instance?.key != null && instance.key.StartsWith(MediaWowKey + "_") ? instance.key.Substring(MediaWowKey.Length + 1) : "";
 
+        public static bool IsMediaKey(string key) => key == MediaMainKey || key != null && key.StartsWith(MediaWowKey + "_");
+
         private static List<Entry> InBlockOrder(List<Entry> body, CardSettings settings, BlockRegistry registry)
         {
             string order = settings?.navigation?.block_order ?? CardOptions.BlockOrderByFamily;

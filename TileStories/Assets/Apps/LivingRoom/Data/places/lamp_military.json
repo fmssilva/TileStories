@@ -172,46 +172,6 @@
         "key": "block_3",
         "kind": "quick_facts",
         "variant": "grid_hairline"
-      },
-      {
-        "fields": [
-          {
-            "asset": "audio/lamp_tone.wav",
-            "key": "clip"
-          },
-          {
-            "asset": "audio/lamp_tone.vtt",
-            "key": "captions"
-          },
-          {
-            "key": "title",
-            "text": [
-              {
-                "key": "en|expert",
-                "value": "A short test tone"
-              },
-              {
-                "key": "en|fun",
-                "value": "A short test tone"
-              },
-              {
-                "key": "pt|expert",
-                "value": "Um som de teste"
-              },
-              {
-                "key": "pt|fun",
-                "value": "Um som de teste"
-              }
-            ]
-          },
-          {
-            "key": "captions_start",
-            "value": "off"
-          }
-        ],
-        "key": "block_5",
-        "kind": "audio_guide",
-        "variant": "player"
       }
     ],
     "last_block_number": 6

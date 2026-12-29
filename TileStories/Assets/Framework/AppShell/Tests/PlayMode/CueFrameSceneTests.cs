@@ -1,5 +1,5 @@
 // A tour step's cues on the real LivingRoom scene (U-DC16).
-// Each d: cue opens the story picture's record on Média's item page, its gold frame on the detail (DC-245).
+// Each d: cue opens the story picture's record on Média's item page, its gold frame on the detail (DC-245); the page open, the next cues frame at once (the line leaves the first cue's hand walk its time).
 // Its prints are the round's Game view walk (TestEvidence/U-DC16/udc16_cue_<n>_<word>.png).
 using System.Collections;
 using System.Collections.Generic;
@@ -24,7 +24,7 @@ namespace TileStories.Tests
     public class CueFrameSceneTests : SearchSceneFixture
     {
         private const string Painting = "painting", Picture = "block_19";
-        private const string Line = "Look: the long palace, its corner tower, and a fountain for the fireworks.";
+        private const string Line = "Look: the long palace along the river front, and on its far end the corner tower, and a fountain for the fireworks.";
         private static readonly (string Id, string Word, Rect Rect)[] Details =
         {
             ("dpalace", "palace", new Rect(0.2f, 0.42f, 0.8f, 0.2f)),

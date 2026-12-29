@@ -1,6 +1,6 @@
 // The card's show targets: places, sections, blocks, pictures, areas.
 // poi:, s:, b:, @area and a block's m:<n> (Media's prefix, MD-411/425/537); live rect, reach and show come from the card host; each reach does the visitor's own tap (the guide's hand walks them, DC-179).
-// A media-look block names its tiles by record; m:<n> is the block's picture n (BlockMediaRule order), its record by file; a d: detail opens that record's item page at it (DC-245).
+// A media-look block names its tiles by record; m:<n> is the block's picture n (BlockMediaRule order), its record by file; a d: detail opens that record's item page at it, or moves it there when open (no link walked, DC-245); a tile's m:<record>/@area marks that tile.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -202,12 +202,13 @@ namespace TileStories.Card
             var own = tile ?? RecordOf(place, asset);
             string nodeId = !string.IsNullOrEmpty(tile?.id) ? tile.id : index.ToString(System.Globalization.CultureInfo.InvariantCulture);
             bool Go() => own != null && (_host()?.OpenMedia(SetOf(place), CarouselRule.KeyOf(own), Picture(id, blockKey, index)) ?? false);
+            bool linked = own != null && !(_host()?.MediaOpenOn(CarouselRule.KeyOf(own)) ?? false);
             var node = new ShowNode
             {
                 Path = ShowTarget.Child(block.Path, ShowTarget.Media, nodeId),
                 Prefix = ShowTarget.Media, Id = nodeId, Kind = MediaKind,
                 Name = block.Name + " · picture " + (index + 1),
-                Reach = new Reach(own != null ? ReachKind.Link : ReachKind.None, () => Picture(id, blockKey, index), own != null ? Go : (Func<bool>)(() => true)),
+                Reach = new Reach(linked ? ReachKind.Link : ReachKind.None, () => Picture(id, blockKey, index), linked ? Go : (Func<bool>)(() => true)),
                 Rect = () => Picture(id, blockKey, index)?.worldBound,
                 InView = block.InView,
                 Show = says => _host()?.ShowBlock(id, blockKey, CardShowMark.Mark.Whole(index), says) ?? false,
@@ -262,7 +263,7 @@ namespace TileStories.Card
             if (place == null) return null;
             string id = place.id;
             string blockKey = at.LastOrDefault(s => s.Prefix == ShowTarget.Block).Id ?? "";
-            int item = parent.Kind == MediaKind && int.TryParse(parent.Id, out int n) ? n : 0;
+            int item = parent.Kind == MediaKind ? ItemOf(place, blockKey, parent.Id) : 0;
             return new ShowNode
             {
                 Path = ShowTarget.ChildArea(parent.Path, area), Prefix = parent.Prefix, Id = ShowTarget.AreaText(area), Kind = AreaKind, Name = parent.Name,
@@ -276,6 +277,12 @@ namespace TileStories.Card
                 Show = says => _host()?.ShowBlock(id, blockKey, IsPoint(area) ? CardShowMark.Mark.Point(item, area.center) : CardShowMark.Mark.AreaOf(item, area), says) ?? false,
                 Clear = Clear,
             };
+        }
+
+        private int ItemOf(POIData place, string blockKey, string id)
+        {
+            if (int.TryParse(id, out int n)) return n;
+            return Mathf.Max(0, TileRecords(place, blockKey).FindIndex(r => r.id == id));
         }
 
         private POIData Find(string id) => _places()?.FirstOrDefault(p => p != null && p.id == id);

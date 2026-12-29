@@ -508,6 +508,12 @@ namespace TileStories.Card
             }
         }
 
+        public bool MediaOpenOn(string record)
+        {
+            var media = wallSession != null ? MediaService.Of(wallSession) : null;
+            return media != null && media.IsOpen && media.Levels.LastOrDefault() == MediaDepthRule.Item && media.State.Item == record;
+        }
+
         public bool FollowMedia(string path)
         {
             var media = wallSession != null ? MediaService.Of(wallSession) : null;
@@ -544,7 +550,7 @@ namespace TileStories.Card
         public bool ShowBlock(string poiId, string blockKey, CardShowMark.Mark mark, string says = "")
         {
             var poi = FindPoi(poiId);
-            if (poi?.card?.blocks == null || poi.card.blocks.All(b => b == null || b.key != blockKey)) return false;
+            if (poi == null || !BlockStackBuilder.IsMediaKey(blockKey) && (poi.card?.blocks == null || poi.card.blocks.All(b => b == null || b.key != blockKey))) return false;
             bool up = Sheet != null && Sheet.IsOpen && ShownPoiId == poiId
                 && (FlowPlace == CardFlowRule.Place.Half || FlowPlace == CardFlowRule.Place.Full || !FlowOn);
             if (!up)

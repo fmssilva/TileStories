@@ -4,65 +4,7 @@
   "id": "lamp_economic",
   "badge_category": "destroyed",
   "card": {
-    "blocks": [
-      {
-        "fields": [
-          {
-            "key": "heading",
-            "text": [
-              {
-                "key": "en|expert",
-                "value": "Listen"
-              },
-              {
-                "key": "en|fun",
-                "value": "Listen"
-              },
-              {
-                "key": "pt|expert",
-                "value": "Ouça"
-              },
-              {
-                "key": "pt|fun",
-                "value": "Ouça"
-              }
-            ]
-          },
-          {
-            "asset": "audio/guide_paco_en.mp3",
-            "key": "clip"
-          },
-          {
-            "key": "title",
-            "text": [
-              {
-                "key": "en|expert",
-                "value": "Portugal, promotional audio"
-              },
-              {
-                "key": "en|fun",
-                "value": "Portugal, promotional audio"
-              },
-              {
-                "key": "pt|expert",
-                "value": "Portugal, áudio promocional (em inglês)"
-              },
-              {
-                "key": "pt|fun",
-                "value": "Portugal, áudio promocional (em inglês)"
-              }
-            ]
-          },
-          {
-            "key": "speeds",
-            "value": "wide"
-          }
-        ],
-        "key": "block_1",
-        "kind": "audio_guide",
-        "variant": "player"
-      }
-    ],
+    "blocks": [],
     "last_block_number": 1
   },
   "category": "economic",
