@@ -14,14 +14,15 @@ Do:
 1. **Inventory:** every public look option, variant or flag on kit parts (`Ts*`) — indicator, over-media, size, tone, surface, emphasis… — and every client call site outside `Services/Runtime/Ui` and `Services/LookKit` that sets one. Each is classified:
    - **role/data** (what it is: title text, section list, «this bar sits over a picture»), which stays a client input;
    - **look** (how it looks), which leaves the client.
-2. **One look owner:** a look value lives only in the kit, either as a theme token or as an App tab Editor default (one value for the whole app). A client passes role and data only.
+2. **Clients create kit parts with no look arguments** (developer, 29 Dez: «clientes importam o componente simples, sem args, usando os valores default»). The App tab demo page decides the default; a client passes only content (text, items, actions). Every non-default a client needs today is listed with prints (default vs client) for the developer to decide; until then it falls back to the default.
+3. **One look owner:** a look value lives only in the kit, either as a theme token or as an App tab Editor default (one value for the whole app). A client passes role and data only.
    - The card bar uses the decided cradle, the same as the demo. The pill stays only as a kit option in the App tab option sheet.
    - `CardNavBarSettings.indicator` and similar client look settings are deleted, with a data migration if they are stored.
-3. **Demo = app:** each App tab demo row builds its part through the same factory or skeleton a client uses, with the app defaults. Options are shown only on the option sheets, never in the «as the app» row.
-4. **Guards:**
+4. **Demo = app:** each App tab demo row builds its part through the same factory or skeleton a client uses, with the app defaults. Options are shown only on the option sheets, never in the «as the app» row.
+5. **Guards:**
    - `kit_lint`: a new rule makes it red when a file outside the kit sets a look member (the list comes from the inventory). The baseline only shrinks.
    - A PlayMode test compares the resolved style of each part in its demo row and in its real page: card bar, main bar, top bar (page, over picture, over text), dock head, path list, search, On tap, card paper. The key fields are size, colour, opacity, radius, indicator shape and the gradient stops. They must be equal.
-5. **Guide button rule (developer, 29 Dez):** exactly one picture of the guide mascot on screen.
+6. **Guide button rule (developer, 29 Dez):** exactly one picture of the guide mascot on screen.
    - If the mascot is on screen (panel, walking Azu), the Guide button shows the AI symbol ✦.
    - If it is not, the button shows the mascot's face.
    - Applies to both bars. Check it against today's DC-192/353 and prove it with prints.
