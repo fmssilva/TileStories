@@ -1,5 +1,7 @@
 # Marcadores e regiões na parede · estudo (29 Dez, v2: rascunho + crítico)
 
+> **29 Dez, âmbito reduzido:** o LOD é um domínio próprio (`domains/lod/study/study.md`). Deste estudo deixam de valer aqui, por estarem lá (e revistos com prints): D4 (prioridade → campo de importância em 3 passos), D5, D6, D7, D10 e §2.3-2.4. Este estudo fica só com o marcador: tamanho, nível, estados, nome, região.
+
 **Âmbito:** o que está desenhado na parede para identificar um lugar: o marcador (tamanho, nível, LOD, cachos, nome, desvio, orientação, anel/selo, efeitos), a região, e a linha. A Vida da parede, o Animate e o Compose ficam para o estudo de animações (BOARD linha 10), mas este estudo deixa a porta de movimento no mundo pronta para eles.
 
 **Fontes lidas:**

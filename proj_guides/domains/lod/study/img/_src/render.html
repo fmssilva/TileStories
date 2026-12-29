@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="pt-PT"><head><meta charset="utf-8"><title>LOD study render</title>
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="lod.css"><script src="places.js"></script><script src="scenes.js"></script></head>
+<body><div id="stage"></div>
+<script>
+// One print sheet per scene x format: the 4 looks (or the option variants in Premium light). The engine is reloaded per sheet (full names flag).
+window.renderSheet = async function (id, fmt) {
+  const S = SCENES[id];
+  window.FULLNAMES = 0;
+  const load = (full) => new Promise(r => { window.FULLNAMES = full; const s = document.createElement('script'); s.src = 'engine.js?' + Math.random(); s.onload = r; document.body.appendChild(s); });
+  for (const w of ['400', '500', '700']) await document.fonts.load(w + ' 15px Atk'); await document.fonts.load('600 15px Fraunces'); await document.fonts.load('500 15px Fredoka'); await document.fonts.load('600 15px Fredoka');
+  const st = document.getElementById('stage'); st.innerHTML = '';
+  await load(0);
+  const f = LOD.FMT[fmt];
+  st.insertAdjacentHTML('beforeend', `<div class="sheet-title">MAQUETA · LOD · ${S.t}</div><div class="sheet-sub">${f.name} · parede real: Panorama (foto dos painéis), 36 lugares dos dados · regra LodPlaceRule recomendada (study.md §3) · 29 Dez</div>`);
+  const row = document.createElement('div'); row.className = 'row'; st.appendChild(row);
+  if (fmt === 'tablet' && !S.only) row.style.cssText = `display:grid;grid-template-columns:repeat(2,${f.W}px);gap:12px`;
+  const jobs = S.only ? S.variants.map(([n, sc]) => ['pl', n, sc]) : LOD.LOOKS.map(([lk, n]) => [lk, n + ' · ' + S.s + (id === 'far' || id === 'mid' || id === 'near' ? ' · RECOMENDADO' : ''), S.sc]);
+  for (const [lk, name, sc] of jobs) {
+    if (sc.full) await load(1); else if (window.FULLNAMES) await load(0);
+    const shot = document.createElement('div'); shot.className = 'shot'; shot.style.width = f.W + 'px';
+    shot.innerHTML = `<div class="shot-label"><b>MAQUETA</b>${name}</div>`;
+    const o = LOD.screen(sc, lk, fmt); shot.appendChild(o.scr); row.appendChild(shot);
+    LOD.place(o, lk);
+    if (sc.sheet) LOD.fillSheet(o);
+    o.scr.insertAdjacentHTML('beforeend', `<div class="cap">${o.inView.length} no ecrã · ${o.shown.length} mostrados · +${o.hidden.length}</div>`);
+  }
+  await new Promise(r => setTimeout(r, 200));
+  return true;
+};
+</script></body></html>

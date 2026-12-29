@@ -1,0 +1,16 @@
+/* LOD study additions, all from kit parts: the «+N» pill = TsChip (suggestion, value + chevron); the On tap panel = its glass panel (simplified) */
+.lodpill{gap:7px;font:500 15px Atk;color:var(--ink)}
+.lodpill b{font-weight:700}
+.lodpill .chev2{width:26px;height:26px;border-radius:50%;background:#1d1a16;color:#F2B544;display:flex;align-items:center;justify-content:center;margin-left:4px}
+.lk-pd .lodpill .chev2{background:#2c2c30}.lk-qd .lodpill .chev2{background:rgb(255,248,236);color:#1d1a16}
+.lodpill .chev2 .ico{width:16px;height:16px;stroke-width:2.6}
+.lk-ql .lodpill,.lk-qd .lodpill{font:500 15px Fredoka;border-radius:20px 18px 21px 17px}
+.otp{position:absolute;border-radius:20px;padding:14px 16px;color:var(--ink)}
+.lk-ql .otp,.lk-qd .otp{border-radius:22px 18px 21px 19px}
+.otp-t{font:600 20px Fraunces}.lk-ql .otp-t,.lk-qd .otp-t{font:600 20px Fredoka}
+.otp-s{font:400 13px Atk;opacity:.8;margin:2px 0 12px}
+.otp-b{display:flex;gap:8px;flex-wrap:wrap}
+.otp-b span{display:flex;flex-direction:column;align-items:center;gap:3px;font:500 12px Atk;width:58px}
+.otp-b .ico{width:40px;height:40px;padding:9px;border-radius:50%;background:rgba(127,127,127,.18)}
+.lrow .ico{width:18px;height:18px;opacity:.5}
+.cap{position:absolute;left:8px;bottom:8px;font:700 11px Atk;background:rgba(0,0,0,.72);color:#fff;padding:3px 7px;border-radius:6px}
