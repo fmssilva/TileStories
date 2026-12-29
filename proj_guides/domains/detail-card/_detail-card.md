@@ -298,6 +298,8 @@ Estados vazios: secção sem blocos não aparece; a barra só com ≥ 2 secçõe
 **Passos do agente:** plano U-CL-CARD-3 §2 C menos os elementos apagados e menos os chips do Takeover (R6); `CardTimeChip` → `TsChip`; follow-up 1 (`FloatingSlot` lê o topo visto).
 - **Prova:** `screens/dc-15-card-navbar.jpg`, `dc-02-full-card-top.jpg` ao lado do Unity, 4 looks; `PoiCardNavBarSceneTests`, `NavFacetRuleTests`.
 
+**Plano aceite (29 Dez):** plano do agente (`TestEvidence/rounds/U-CL-CARD-3-C/plan.md`); o botão Média já existia desde a R2, passa só para `NavBarRule.Entries` (contagem dos registos do lugar). Apaga também o que só servia os 7 elementos (`NavChipRow`, `NavFacetBar`, `NavElementRegistry`, `NavSlotRule`, `NextUpRule`, `ProgressMapRule`, `BarSheetRule`, `NavFacetRule`, `NavLabelRule`, botão de menu da cabeça). Perguntas pela recomendação: (A) Tabs/Pages com a barra desligada leem como Scroll; (B) só se tiram os campos (ficheiro antigo com elemento apagado → barra; barra desligada de propósito fica desligada); (C) e (F) Paths alargados (TimeControlSceneTests, `Services/Runtime/Words` para as palavras mortas `nav_next_up*`); (E) a linha PointerUp crua do `CardChromeView` vai para a R8/kit (forma nova de `Gesture`). Corrige também os testes já partidos que procuram `Nav_text_tabs_big` e o `CardNavGalleryDefinitions` com tipos apagados na R2. Prova `NavFacetRuleTests` sai (a regra apaga-se).
+
 ### R8 · U-CL-CARD-3 D′ (folha e fecho) · M
 **Objetivo (estado final):** o papel do cartão é a superfície `sheet` do kit, a luz do aro é a `TsReadingLight`, os estilos de secção vêm das cores de família do kit, e não há `CardTokens.uss`; o que fica no cartão está fora das baselines do kit_lint, dos tokens e do owner_lint.
 **Decisões tuas:**
