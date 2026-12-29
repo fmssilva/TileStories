@@ -10,11 +10,9 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // The words importer, run (Tools > TileStories > Import Lab words): the Lab's ui_words.csv into one word file per domain.
-    //   - a run into an empty folder writes the files; a second run changes no byte; JsonUtility reads each file back as written;
-    //   - the project's own files: one per domain at its home, a key in one file only, the words Unity keeps that the Lab retired;
-    //   - the owner table agrees with the CSV's own Domain column, row by row;
-    //   - the list asset the app loads the files by holds exactly them (a planted missing file is reported).
+    // The words importer, run: the Lab's ui_words.csv into one file per domain.
+    // A second run changes no byte; each domain's file is at its home and a key lives in one file only;
+    // the owner table agrees with the CSV's Domain column and the app's list asset holds exactly the files.
     [Category("Services")]
     public class WordImportRunTests
     {
@@ -86,8 +84,7 @@ namespace TileStories.Editor.Tests
                     owner[word.key] = domain;
                 }
             }
-            // - the words the Lab retired that the card still reads, and WallTime's five the Lab never had
-            foreach (string key in new[] { "visitor_settings", "settings_appearance", "family_about", "format_read", "kind_rich_text", "nav_more" })
+            foreach (string key in new[] { "visitor_settings", "settings_appearance", "family_about", "format_read", "kind_rich_text" })
                 Assert.AreEqual("Card", owner.TryGetValue(key, out var d) ? d : "(none)", key);
             foreach (string key in new[] { "time_open", "time_home", "time_done", "time_chip", "time_chip_back" })
                 Assert.AreEqual("WallTime", owner.TryGetValue(key, out var d) ? d : "(none)", key);
@@ -95,7 +92,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("Guide", owner["mascot_called"]);
         }
 
-        // The CSV's own Domain column (the Lab's module of each part), read here by its header: the owner table gives the same
         [Test]
         public void EveryRowsDomain_IsTheCsvsDomainColumn()
         {
@@ -116,7 +112,6 @@ namespace TileStories.Editor.Tests
             CollectionAssert.IsEmpty(differ, "key: the owner table's domain / the CSV's");
         }
 
-        // The CSV's records, read here (quoted fields, doubled quotes, a line break inside quotes): the test's own reader
         private static List<List<string>> Csv(string text)
         {
             var rows = new List<List<string>>();

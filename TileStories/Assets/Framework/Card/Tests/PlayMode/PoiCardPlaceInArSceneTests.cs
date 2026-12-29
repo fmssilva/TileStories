@@ -291,6 +291,31 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle();
         }
 
+[UnityTest, Explicit("prints")]
+        public IEnumerator Prints_ChipAtHalf_AndMidRise([Values("before", "after")] string phase)
+        {
+            yield return OpenFull("lamp");
+            yield return ScrollAndTap(View().Button);
+            Assert.IsNotNull(Placement.Placed, "precondition: a real tap placed the arch");
+            foreach (var (style, mode) in new[] { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") })
+            {
+                ThemeController.SetTheme(style);
+                ThemeController.SetMode(mode);
+                Sheet.SetStop(SheetStopRule.Stop.Half);
+                yield return CardTestInput.Settle();
+                Debug.Log("[U-CL-CARD-3-C] chip " + Sheet.Floating.Chip.IsShown + " slot " + Sheet.Floating.Root.worldBound + " sheet " + Sheet.Root.worldBound);
+                yield return RoundPrint("U-CL-CARD-3-C/raw", phase + "_chip_half_" + style + "_" + mode);
+            }
+            Sheet.SetStop(SheetStopRule.Stop.Full);
+            for (int i = 0; i < 6; i++) yield return null;
+            Debug.Log("[U-CL-CARD-3-C] mid-rise slot " + Sheet.Floating.Root.worldBound + " sheet " + Sheet.Root.worldBound);
+            yield return RoundPrint("U-CL-CARD-3-C/raw", phase + "_chip_midrise_playful_dark");
+            yield return CardTestInput.Settle();
+            ThemeController.SetTheme("premium");
+            ThemeController.SetMode("light");
+            Placement.Remove();
+            yield return CardTestInput.Settle();
+        }
 
         private const string Scan = "models/146267-LivingRoom2-tex.glb";
         private const string ScanBlockKey = "block_62c";

@@ -1,5 +1,2 @@
 # Copies of an owned function at the round that added owner_lint (tools/owners.json); shrink only, a line goes with its copy.
 # <file>: <function> = <hits> | <round that removes it> (proj_guides/domains/detail-card/_detail-card.md S3.4: R2 U-CARD-MEDIA-PREVIEW, R3 U-CARD-AUDIO-MINI, R4 U-CARD-ELEMENT-TAPS, R6 U-CARD-FULLVIEW-PAGE, R7 U-CL-CARD-3-C)
-Assets/Framework/Card/Runtime/Navigation/Screen/BottomBarNavView.cs: nav bar / top bar = 1 | U-CL-CARD-3-C
-Assets/Framework/Card/Runtime/Navigation/Screen/IconTabsNavView.cs: nav bar / top bar = 1 | U-CL-CARD-3-C
-Assets/Framework/Card/Runtime/Navigation/Screen/TabsNavView.cs: nav bar / top bar = 1 | U-CL-CARD-3-C

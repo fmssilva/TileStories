@@ -9,10 +9,9 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // The card's UI texts: CardStrings is the card's bound reader over the word table (the wall's wording over the framework's word
-    // files), in one language and for one audience. No other language ever stands in (the old chain's fallback cases are inverted
-    // here on purpose). The framework's word files against every key the card's code reads, and against the answers the string
-    // tables gave before they retired (card_strings_before.json) -- so a view never shows a raw key or loses its words.
+    // The card's UI texts through CardStrings, one language and one audience.
+    // No other language ever stands in; the framework's word files hold every key the card reads,
+    // and the frozen keys (card_strings_before.json) read their former words, the retired ones excepted.
     [Category("Services")]
     public class CardStringsTests
     {
@@ -44,7 +43,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("Dismiss", Strings("en", wall).Get("close"), "wall [en] for an English visitor");
         }
 
-        // Inverted on purpose (M2a3): the old chain read the fallback language's wording; a visitor is now shown nothing
         [Test]
         public void AMissingLanguage_ShowsNothing_NeverTheFallbackLanguage_AndAnUnknownKeyIsTheKey()
         {
@@ -60,7 +58,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("Close", Strings("en", Word("close", ("en", "  "))).Get("close"), "an emptied wording is no wording");
         }
 
-        // Inverted on purpose (M2a3): no layer's other language answers, whatever the layer
         [Test]
         public void TheVisitorsLanguage_IsTheOnlyOneRead_AtEveryLayer()
         {
@@ -79,9 +76,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("close", new CardStrings(null, "pt").Get("close"), "no table: every key as itself");
         }
 
-        // ---- the framework's word files ----
-
-        [Test]
+[Test]
         public void TheWordFiles_HoldEveryKeyTheCardReads_InEnglishAndPortuguese_WithAWhereNote()
         {
             WordKeyChecks.AssertEveryKeyIsAWord(WordKeyChecks.Framework, CardStrings.Keys.All, "framework");
@@ -90,13 +85,10 @@ namespace TileStories.Editor.Tests
         [Test]
         public void EveryKeyTheCardCodeReads_IsInKeysAll()
         {
-            // - a view that reads CardStrings.Keys.X for an X missing from All would never be guarded above
             WordKeyChecks.AssertEveryKeyReadInSourceIsListed(SourceRoots.Runtime(), "CardStrings.Keys.", typeof(CardStrings.Keys), CardStrings.Keys.All, "framework");
         }
 
-        // ---- the answers before the string tables retired ----
-
-        [Serializable]
+[Serializable]
         private class Before
         {
             public List<Row> words = new List<Row>();
@@ -111,13 +103,11 @@ namespace TileStories.Editor.Tests
 
         private static Before ReadBefore() => JsonUtility.FromJson<Before>(File.ReadAllText(BeforePath));
 
-        // Keys retired since the freeze, each by a decision: page_back (the page's ‹ is named by the app's path words, NB-90);
-        // keys added since, each by a decision: family_animate, kind_animate (MD-623, the Animate family and block); best_of_* (MD-142/676, the card's Best of and wow blocks, md-25)
-        private static readonly string[] Retired = { "page_back" };
+        private static readonly string[] Retired = { "page_back", "nav_more", "nav_next_up", "nav_next_up_position", "nav_next_button", "nav_next_up_done",
+            "nav_menu", "nav_pager_position", "nav_pager_previous", "nav_pager_next", "nav_facet_up_to", "nav_facet_no_headphones", "nav_facet_no_camera",
+            "nav_facet_no_network", "nav_facet_clear" };
         private static readonly string[] Added = { "family_animate", "kind_animate", "best_of_overline", "best_of_line", "best_of_explore", "best_of_playing", "best_of_comes_alive", "best_of_and_more" };
 
-        // Every key CardStrings.asset held reads the same English and Portuguese text through the word files, for both audiences (a retired
-        // key is gone from the card's keys)
         [Test]
         public void EveryFrozenKey_ReadsItsFormerEnglishAndPortugueseText()
         {
@@ -134,7 +124,6 @@ namespace TileStories.Editor.Tests
                 }
         }
 
-        // The app's five words (LivingRoomCardStrings.asset) are the test wall's own words now: the same text
         [Test]
         public void TheAppsFrozenWords_AreTheWallsOwnWords_WithTheSameText()
         {
@@ -150,14 +139,12 @@ namespace TileStories.Editor.Tests
         }
     }
 
-    // No fallback: a word with no text in the visitor's language shows nothing, at every layer; and the shipped app has no such word.
     [Category("Services")]
     public class NoFallbackWordsTests
     {
         private static readonly string[] Languages = { "en", "pt" };
         private static readonly string[] Audiences = { "expert", "fun" };
 
-        // A real word file's word with its Portuguese cell taken away, read in Portuguese: nothing
         [Test]
         public void AFrameworkWordWithOnlyEnglish_ReadInPortuguese_IsNothing()
         {
@@ -185,9 +172,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("", table.Get("wall_only_word", "pt", "expert"), "no layer has Portuguese: nothing");
         }
 
-        // The interface's words that go empty on the test wall, in each of its languages and for each audience: one, by the Lab's own
-        // design (the show's opening line is Fun's: "Expert has none", an empty Expert row in the Lab's CSV). The list is pinned: a
-        // new empty word is a missing translation
         [Test]
         public void OnTheTestWall_TheOnlyInterfaceWordThatGoesEmpty_IsTheOneTheLabLeavesEmptyForExpert()
         {
@@ -202,7 +186,6 @@ namespace TileStories.Editor.Tests
         }
     }
 
-    // The app's words: one table, read in the profile's language and for its audience; one Changed per change.
     [Category("Services")]
     public class AppWordsTests
     {

@@ -1,5 +1,5 @@
 // The card's head is the kit top bar (U-CL-CARD-2).
-// One TsTopBar on the card: ✕, ‹, Where, ⌄ and the menu are its parts, asked by function, each with its label field;
+// One TsTopBar on the card: ✕, ‹, Where and ⌄ are its parts, asked by function, each with its label field;
 // no ✕, ‹ or ⌄ of the card's own anywhere else on the sheet.
 using System;
 using System.Collections.Generic;
@@ -52,8 +52,6 @@ namespace TileStories.Editor.Tests
             Assert.AreSame(head.Where, sheet.Flow.Where, "Where is the bar's");
             Assert.AreSame(head.Down, sheet.Flow.Down, "⌄ is the bar's");
             Assert.AreSame(head.Back, sheet.Flow.Back, "‹ is the bar's");
-            CollectionAssert.Contains(head.TrailParts.ToList(), sheet.MenuButton, "the menu is a trail part of the bar");
-            Assert.IsTrue(head.Bar.Contains(sheet.MenuButton), "...inside its row");
             Assert.AreEqual(TsTopBar.Row, head.Form, "the card's head is the Row form");
         }
 
@@ -77,14 +75,13 @@ namespace TileStories.Editor.Tests
             var sheet = Open(out var context);
             var parts = new (string What, TsIconButton Button)[]
             {
-                ("✕", sheet.CloseButton), ("menu", sheet.MenuButton), ("Where", sheet.Flow.Where), ("⌄", sheet.Flow.Down), ("‹", sheet.Flow.Back),
+                ("✕", sheet.CloseButton), ("Where", sheet.Flow.Where), ("⌄", sheet.Flow.Down), ("‹", sheet.Flow.Back),
             };
             foreach (var (what, button) in parts)
             {
                 Assert.IsTrue(TsIcons.IsFunction(button.Icon), what + ": its icon is a function id, not a drawing (" + button.Icon + ")");
                 Assert.IsNotEmpty(button.Label, what + ": its label field holds its name");
             }
-            Assert.AreEqual(context.Strings.Get(CardStrings.Keys.NavMenu), sheet.MenuButton.Label, "the menu's label is the card's word");
             Assert.AreEqual(context.Strings.Get(CardStrings.Keys.FlowDown), sheet.Flow.Down.Label, "⌄'s label is the card's word");
         }
     }

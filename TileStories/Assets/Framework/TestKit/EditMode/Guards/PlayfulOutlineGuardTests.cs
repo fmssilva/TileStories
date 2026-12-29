@@ -58,7 +58,7 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Camera.uss"] = (7, A1),
             ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Choose.uss"] = (2, A1),
             ["Assets/Framework/Card/Runtime/Blocks/Media/Media.uss"] = (1, A10),
-            ["Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss"] = (12, A7),
+            ["Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss"] = (2, A7),
             ["Assets/Framework/Card/Runtime/Sheet/Screen/CardParts.uss"] = (2, A6),
             ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss"] = (2, A6),
             ["Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss"] = (1, A14),

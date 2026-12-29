@@ -15,15 +15,6 @@ namespace TileStories.Editor.Tests
 
         private static readonly Dictionary<string, string> Allowed = new()
         {
-            ["state Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss :: .nav-tabs__tab--current .nav-tabs__label"] = "A7 (AT-58): the card's alternate nav looks wear TsChip/TsSegmented states",
-            ["state Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss :: .nav-tabs__tab--current .nav-tabs__underline"] = "A7 (AT-58): the card's alternate nav looks wear TsChip/TsSegmented states",
-            ["state Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss :: .nav-tabs__tab--icon.nav-tabs__tab--current"] = "A7 (AT-58): the card's alternate nav looks wear TsChip/TsSegmented states",
-            ["state Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss :: .nav-tabs__tab--icon.nav-tabs__tab--current:hover"] = "A7 (AT-58): the card's alternate nav looks wear TsChip/TsSegmented states",
-            ["state Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss :: .nav-tabs__tab--icon.nav-tabs__tab--current:active"] = "A7 (AT-58): the card's alternate nav looks wear TsChip/TsSegmented states",
-            ["state Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss :: .nav-chip--current .nav-chip__pill"] = "A7 (AT-58): the card's alternate nav looks wear TsChip/TsSegmented states",
-            ["state Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss :: .nav-chip--current .nav-chip__label"] = "A7 (AT-58): the card's alternate nav looks wear TsChip/TsSegmented states",
-            ["state Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss :: .nav-progress__segment--current .nav-progress__bar"] = "A7 (AT-58): the card's alternate nav looks wear TsChip/TsSegmented states",
-            ["state Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss :: .nav-progress__segment--current .nav-progress__label"] = "A7 (AT-58): the card's alternate nav looks wear TsChip/TsSegmented states",
             ["paint Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss :: .guide-panel .ts-field__input > .unity-text-field__input"] = "A3: the ask field's size comes from TsField's own size",
             ["paint Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss :: .guide-panel .ts-field__input .unity-base-text-field__input"] = "A3: the ask field's size comes from TsField's own size",
             ["paint Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss :: .ts-bubble.ask-offer .ts-bubble__sign > .ts-icon"] = "A3: the offer bubble's signature ink becomes a TsBubble kind",
@@ -43,7 +34,6 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Choose.uss"] = (6, "A1 (O1)"),
             ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss"] = (16, "A1 (O1)"),
             ["Assets/Framework/Card/Runtime/Blocks/Media/Media.uss"] = (1, "A10"),
-            ["Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss"] = (4, "A7 (AT-58)"),
             ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss"] = (7, "A6"),
             ["Assets/Framework/Wall/Runtime/Session/Screen/ArStatus.uss"] = (1, "A2"),
         };
@@ -177,9 +167,9 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Choose.uss"] = (34, "U-CL PROPAGATE: swapped for kit parts"),
             ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss"] = (59, "U-CL PROPAGATE: swapped for kit parts"),
             ["Assets/Framework/AppShell/Runtime/Router/AppScreens.uss"] = (1, "U-CL PROPAGATE: swapped for kit parts"),
-            ["Assets/Framework/Card/Runtime/Blocks/Media/Media.uss"] = (64, "U-CL PROPAGATE: swapped for kit parts"),
+            ["Assets/Framework/Card/Runtime/Blocks/Media/Media.uss"] = (52, "U-CL PROPAGATE: swapped for kit parts"),
             ["Assets/Framework/Card/Runtime/Elements/Components.uss"] = (28, "U-CL PROPAGATE: swapped for kit parts"),
-            ["Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss"] = (103, "U-CL PROPAGATE: swapped for kit parts"),
+            ["Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss"] = (15, "U-CL PROPAGATE: swapped for kit parts"),
             ["Assets/Framework/Card/Runtime/Sheet/Screen/CardParts.uss"] = (33, "U-CL PROPAGATE: swapped for kit parts"),
             ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss"] = (61, "U-CL PROPAGATE: swapped for kit parts"),
             ["Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss"] = (21, "U-CL PROPAGATE: swapped for kit parts"),
@@ -454,7 +444,6 @@ namespace TileStories.Editor.Tests
             ["pill Assets/Framework/AppShell/Runtime/Onboarding/Screen/Camera.uss :: .cam-view__tag"] = "A1: the camera's tag becomes a TsBadge",
             ["pill Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss :: .entry-page__dots"] = "A1: the entry's dots become TsDots (Pill)",
             ["dot Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss :: .entry-page__dot"] = "A1: the entry's dots become TsDots",
-            ["line Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss :: .nav-progress__bar"] = "A7: the navigation's progress becomes a TsProgress (its tinted pieces need the Fill's family tint, with the card navigation)",
             ["line Assets/Framework/WallTime/Runtime/Control/Screen/TimeControl.uss :: .ts-time__track"] = "A13: the time control's track becomes a TsProgress",
         };
         private static readonly string[] MarkOwners = { "/Components/Messages/Messages.uss" };
@@ -542,7 +531,6 @@ namespace TileStories.Editor.Tests
         private static readonly Dictionary<string, string> Grounds = new()
         {
             ["Assets/Framework/AppShell/Runtime/Router/AppScreens.uss :: .app-screens__ground"] = "A2: the screens' ground under a page in passage becomes a TsScreen page form",
-            ["Assets/Framework/Card/Runtime/Blocks/Media/Media.uss :: .card-takeover"] = "A7: the card's full page (TakeoverView on PageView's over form) takes the page form's ground",
         };
         private static readonly Regex GroundPaint = new(@"^var\(--ts-(?:bg|sheet-open)\)$");
 

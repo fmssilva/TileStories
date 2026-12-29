@@ -8,6 +8,7 @@ using UnityEngine.TestTools;
 using UnityEngine.UIElements;
 using TileStories.Card;
 using TileStories.Data;
+using TileStories.Media;
 using TileStories.Services;
 using TileStories.Wall;
 
@@ -834,6 +835,27 @@ namespace TileStories.Tests
             Assert.GreaterOrEqual(report.Count(r => r.Contains("disc icon")), 3, "precondition: discs of at least three groups read\n" + string.Join("\n", report));
             System.IO.File.AppendAllText(TestEvidence.PathFor("Premium/P3c/icons", "ratios.txt"), string.Join("\n", report) + "\n");
             Assert.GreaterOrEqual(worst, 4.5f, "every icon reads at 4.5:1 -- worst: " + worstWhat + "\n" + string.Join("\n", report));
+        }
+
+        [UnityTest]
+        public IEnumerator TheMediaItem_ShowsForAPlaceWithMediaRecords_WithNoMediaBlock_AndARealTapOpensTheGallery()
+        {
+            yield return Open();
+            var media = MediaService.Of(Session);
+            int item = Bar.Entries.ToList().FindIndex(e => e.Item.Families?.Count > 0 && e.Item.Families[0] == BuiltInFamilies.Media);
+            Assert.GreaterOrEqual(item, 0, "the place has media records: the bar shows Média");
+            Assert.IsEmpty(Bar.Entries[item].Targets, "precondition: no Média block on the card");
+            Assert.IsFalse(media.IsOpen, "precondition: nothing of Média open");
+            var button = Bar.Drawing.Items[item + Bar.Actions.Count].Button;
+            try
+            {
+                yield return CardTestInput.Tap(button.panel, button.worldBound.center);
+                yield return CardTestInput.UntilSettled(Sheet, 0.4f);
+                Assert.IsTrue(media.IsOpen, "a real tap on Média opens it");
+                Assert.AreEqual(MediaDepthRule.Gallery, media.Levels.LastOrDefault(), "...at the place's gallery");
+            }
+            finally { if (media.IsOpen) media.Close(); }
+            yield return CardTestInput.UntilSettled(Sheet, 0.4f);
         }
 
         [UnityTest]

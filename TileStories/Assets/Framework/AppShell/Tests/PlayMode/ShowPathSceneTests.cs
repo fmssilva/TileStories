@@ -79,8 +79,8 @@ namespace TileStories.Tests
         private IEnumerator OpenInAnotherSection()
         {
             yield return OpenAtTheTop();
-            var other = Sheet.Nav.Model.BarSections.LastOrDefault(s => s.Key != SectionOf(Story) && s.Targets.Count > 0);
-            Assert.IsNotNull(other, "precondition: a bar section besides the story's");
+            var other = Sheet.Nav.Model.Sections.LastOrDefault(s => s.Key != SectionOf(Story) && s.Targets.Count > 0);
+            Assert.IsNotNull(other, "precondition: a section besides the story's");
             _from = other.Targets[0];
             Sheet.Nav.JumpToBlock(_from, "", _ => 0f);
             yield return CardTestInput.UntilStill(Sheet);
@@ -320,8 +320,7 @@ namespace TileStories.Tests
             for (int i = 0; i < 4 && media.IsOpen; i++) media.Close();
         }
 
-
-        private static string Look(string style, string mode)
+private static string Look(string style, string mode)
         {
             var service = AppProfileHost.Service;
             if (service != null)

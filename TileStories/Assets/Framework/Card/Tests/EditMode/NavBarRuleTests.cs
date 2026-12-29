@@ -145,7 +145,7 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void AnItemWithNoBlock_IsInTheBar_WhenItsFamilyIsPresent_TheMediaOfThePlace()
+        public void TheMediaItemWithNoBlock_IsInTheBar_WhenThePlaceHasAMediaRecord()
         {
             var items = new List<NavBarRule.Item>
             {
@@ -154,8 +154,8 @@ namespace TileStories.Editor.Tests
                 new("v", null, null, null, null, null, new[] { "visit" }),
             };
             var family = new Dictionary<string, string> { ["x1"] = "about" };
-            CollectionAssert.AreEqual(new[] { "a" }, NavBarRule.Entries(items, new[] { "x1" }, t => family[t]).Select(e => e.Item.Key).ToList(), "no block, nothing present: no item");
-            var bar = NavBarRule.Entries(items, new[] { "x1" }, t => family[t], new[] { BuiltInFamilies.Media });
+            CollectionAssert.AreEqual(new[] { "a" }, NavBarRule.Entries(items, new[] { "x1" }, t => family[t]).Select(e => e.Item.Key).ToList(), "no block, no media record: no item");
+            var bar = NavBarRule.Entries(items, new[] { "x1" }, t => family[t], mediaRecords: 1);
             CollectionAssert.AreEqual(new[] { "a", "m" }, bar.Select(e => e.Item.Key).ToList(), "the place's media give Media its item");
             CollectionAssert.IsEmpty(bar[1].Targets, "with no block of its own: its tap opens the gallery");
         }
@@ -174,15 +174,12 @@ namespace TileStories.Editor.Tests
         {
             var nav = new CardNavigationSettings();
             Assert.IsTrue(NavBarRule.Enabled(nav), "on by default: the visitor's main way round the card");
-            Assert.AreEqual(CardOptions.NavNone, nav.top, "with the bar on, the old Top Bar defaults to none");
-            Assert.AreEqual(CardOptions.NavNone, nav.bottom);
-            Assert.AreEqual(CardOptions.NavNone, nav.menu);
             Assert.IsTrue(NavBarRule.Shows(nav, true, 2));
             Assert.IsFalse(NavBarRule.Shows(nav, true, 1), "one group is no choice");
             Assert.IsFalse(NavBarRule.Shows(nav, false, 6), "a short card stays clean (Show Navigation From)");
             Assert.IsFalse(NavBarRule.Enabled(null));
             nav.bar.enabled = false;
-            Assert.IsFalse(NavBarRule.Shows(nav, true, 6), "off: the old elements instead");
+            Assert.IsFalse(NavBarRule.Shows(nav, true, 6), "off: no bar");
         }
 
         [Test]
@@ -296,13 +293,10 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void TheShippedWall_CarriesV5sDefaults_AndTheOldElementsAtNone()
+        public void TheShippedWall_CarriesV5sDefaults()
         {
             var nav = Shipped().card_settings.navigation;
             Assert.AreEqual(JsonUtility.ToJson(new CardNavBarSettings()), JsonUtility.ToJson(nav.bar), "the wall's bar = the framework's");
-            Assert.AreEqual(CardOptions.NavNone, nav.top);
-            Assert.AreEqual(CardOptions.NavNone, nav.bottom);
-            Assert.AreEqual(CardOptions.NavNone, nav.menu);
         }
 
         [Test]

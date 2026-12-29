@@ -32,8 +32,6 @@ namespace TileStories.Card
         public TakeoverView Takeover { get; }
         public BlockFullView FullView { get; }
         public CardMenuOverlay Overlay { get; }
-        public TsIconButton MenuButton { get; }
-        public const string MenuName = "poi-card-menu-button";
         public FloatingSlot Floating { get; }
         public SheetMotion Motion => Sheet.Motion;
         public SheetDrag Drag => Motion.Drag;
@@ -162,7 +160,7 @@ namespace TileStories.Card
         private BlockBindContext _context;
         internal BlockBindContext Context => _context;
 
-        public PoiCardSheetView(VisualElement parent, BlockRegistry registry, IEnumerable<StyleSheet> styleSheets, NavElementRegistry navElements = null)
+        public PoiCardSheetView(VisualElement parent, BlockRegistry registry, IEnumerable<StyleSheet> styleSheets)
         {
             Sheet = new TsSheet(TsSheet.Form.Stops) { name = "poi-card-layer", PeekFrom = PeekHeight, TopGap = FullTopGap };
             Layer.AddToClassList("poi-card-layer");
@@ -193,7 +191,7 @@ namespace TileStories.Card
             BottomArea.Add(Stack.Footer);
             Floating = new FloatingSlot(this);
             Flow = new CardFlowHeader(Root, RequestClose);
-            Slots = new NavSlots(Root, Head, BottomArea, navElements ?? NavElementRegistry.Shared);
+            Slots = new NavSlots(Root, Head, BottomArea);
             Stack.FootInset = () => (Slots.BottomKey == NavBarView.ElementKey ? Slots.Bar.Drawing.FootClearance : 0f) + FootPieceRoom;
             Chrome = new CardChromeView(this);
             Pager = new CardPagerView(Root, Stack.Scroll, Layout, Nav);
@@ -212,9 +210,6 @@ namespace TileStories.Card
             PageStrip.Add(stripRow);
             PageSlot.Add(PageStrip);
 
-            MenuButton = TsTopBar.Slot(TsIcons.More, "s", () => Overlay.OpenMenu());
-            MenuButton.name = MenuName;
-            Head.AddTrail(MenuButton);
             Head.Bar.RegisterCallback<GeometryChangedEvent>(_ => PlaceHead());
             Head.RegisterCallback<GeometryChangedEvent>(_ => PlaceHead());
             foreach (var floating in new[] { Handle, Stack.HeaderSlot, Flow.Root })
@@ -304,7 +299,6 @@ namespace TileStories.Card
             Nav.Bind(model, _context);
             Slots.Bind(Nav.Model, Nav, _context);
             Floating.Refresh();
-            ShowMenuButton();
             Chrome.Bind(_context.Settings?.navigation);
             UpdateBarOverHero();
         }
@@ -492,13 +486,6 @@ namespace TileStories.Card
             Guide.Apply(!FootPieceShown && !_guideHeld && Flow.Shown && (GuideButtonOn?.Invoke() ?? true) && CardFlowRule.GuideFloats(Stop, barShown, HeroPieceHeadInView), area);
         }
 
-        private void ShowMenuButton()
-        {
-            bool shown = Slots.MenuView != null;
-            MenuButton.style.display = shown ? DisplayStyle.Flex : DisplayStyle.None;
-            MenuButton.Label = _context?.Strings?.Get(CardStrings.Keys.NavMenu) ?? "";
-        }
-
         public void Hide()
         {
             Path?.Page.Shut();
@@ -511,7 +498,6 @@ namespace TileStories.Card
             Pager?.Unbind();
             Slots?.Unbind();
             Floating?.Unbind();
-            if (MenuButton != null) ShowMenuButton();
             Chrome?.Unbind();
             Stack.UnbindAll();
             Sheet.Rest(SheetStopRule.Stop.Dismissed);

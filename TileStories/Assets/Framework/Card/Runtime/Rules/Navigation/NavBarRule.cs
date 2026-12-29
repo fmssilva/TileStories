@@ -113,7 +113,7 @@ namespace TileStories.Card
         }
 
         public static List<Entry> Entries(IReadOnlyList<Item> items, IReadOnlyList<string> targets, System.Func<string, string> familyOf,
-            ICollection<string> present = null)
+            int mediaRecords = 0)
         {
             var entries = new List<Entry>();
             if (items == null || targets == null || familyOf == null) return entries;
@@ -125,7 +125,7 @@ namespace TileStories.Card
                 if (at >= 0) ofItem[at].Add(target);
             }
             for (int i = 0; i < items.Count; i++)
-                if (ofItem[i].Count > 0 || present != null && items[i].Families != null && items[i].Families.Count > 0 && present.Contains(items[i].Families[0]))
+                if (ofItem[i].Count > 0 || mediaRecords > 0 && items[i].Families != null && items[i].Families.Count > 0 && items[i].Families[0] == BuiltInFamilies.Media)
                     entries.Add(new Entry(items[i], ofItem[i]));
             return entries;
         }

@@ -330,7 +330,7 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator TheFullView()
         {
-            _harness.Show(CardNavGalleryDefinitions.All.ToList().FindIndex(e => e.Name == "Nav_text_tabs_big"));
+            _harness.Show(CardNavGalleryDefinitions.All.ToList().FindIndex(e => e.Name == "Nav_" + BuiltInBlocks.NavContentsKind + "_big"));
             yield return CardTestInput.Settle();
             var sheet = _harness.Gallery.Sheet;
             sheet.OpenFullView(sheet.Nav.Model.Sections[0].Targets[0]);

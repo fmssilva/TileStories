@@ -36,7 +36,6 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Card/Runtime/Elements/Components.uss"] = (1, "A8"),
             ["Assets/Framework/Card/Runtime/Elements/ElementMotion.cs"] = (2, "A8"),
             ["Assets/Framework/Card/Runtime/Elements/MediaFrame.cs"] = (2, "A8"),
-            ["Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss"] = (4, "A7"),
             ["Assets/Framework/Card/Runtime/Sheet/Screen/CardParts.uss"] = (1, "A8"),
             ["Assets/Framework/Card/Runtime/Sheet/Screen/OpenSectionView.cs"] = (1, "A7"),
             ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss"] = (4, "A7"),

@@ -214,13 +214,6 @@
       "lab": []
     },
     {
-      "key": "nav_more",
-      "owner": "",
-      "where": "The last slot of the Bottom Bar when the card has more sections than Bar Slots; a tap on it lists the sections that did not fit.",
-      "cells": [{"key": "en", "value": "More"}, {"key": "pt", "value": "Mais"}],
-      "lab": []
-    },
-    {
       "key": "close",
       "owner": "s5top",
       "where": "The name of the round close button at the top right of the card (read by screen readers and shown as its tooltip).",
@@ -1096,41 +1089,6 @@
       "lab": [{"key": "en", "value": "{0} · {1}"}, {"key": "pt", "value": "{0} · {1}"}]
     },
     {
-      "key": "nav_next_up",
-      "owner": "s2next",
-      "where": "The small line over the block the Up next bar points at (Bottom Bar = Up Next).",
-      "cells": [{"key": "en", "value": "Up next"}, {"key": "pt", "value": "A seguir"}],
-      "lab": [{"key": "en", "value": "Up next"}, {"key": "pt", "value": "A seguir"}]
-    },
-    {
-      "key": "nav_next_up_position",
-      "owner": "s2next",
-      "where": "Beside it, which block of the card that is ({0} = its place, {1} = how many blocks the card has).",
-      "cells": [{"key": "en", "value": "{0} of {1}"}, {"key": "pt", "value": "{0} de {1}"}],
-      "lab": [{"key": "en", "value": "{0} of {1}"}, {"key": "pt", "value": "{0} de {1}"}]
-    },
-    {
-      "key": "nav_next_button",
-      "owner": "s2next",
-      "where": "The button of the Up next bar that moves the card to the block it names.",
-      "cells": [{"key": "en", "value": "Next"}, {"key": "pt", "value": "Seguinte"}],
-      "lab": [{"key": "en", "value": "Next"}, {"key": "pt", "value": "Seguinte"}]
-    },
-    {
-      "key": "nav_next_up_done",
-      "owner": "s2next",
-      "where": "What the Up next bar says at the card's last block, in place of a block and the Next button.",
-      "cells": [{"key": "en", "value": "You have reached the end"}, {"key": "pt", "value": "Chegou ao fim"}],
-      "lab": [{"key": "en", "value": "You have reached the end"}, {"key": "pt", "value": "Chegou ao fim"}]
-    },
-    {
-      "key": "nav_menu",
-      "owner": "s5contents",
-      "where": "The name of the menu button in the card's header and the title of the menu it opens over the card (the outline of the card's sections, or the big tiles).",
-      "cells": [{"key": "en", "value": "Contents"}, {"key": "pt", "value": "Índice"}],
-      "lab": [{"key": "en", "value": "Contents"}, {"key": "pt", "value": "Índice"}]
-    },
-    {
       "key": "placed_model_remove",
       "owner": "bd:place_in_ar",
       "where": "The button on the small chip above the card while a model placed in the room stands, on the card of the point that placed it; it takes the model away.",
@@ -1192,62 +1150,6 @@
       "where": "The name of the button on an open compact row that shows the block in the full view over the card (tooltip and accessible name).",
       "cells": [{"key": "en", "value": "Open in full view"}, {"key": "pt", "value": "Abrir em ecrã inteiro"}],
       "lab": [{"key": "en", "value": "Open in full view"}, {"key": "pt", "value": "Abrir em ecrã inteiro"}]
-    },
-    {
-      "key": "nav_pager_position",
-      "owner": "s5pager",
-      "where": "The Family Pager, the pages layout's header, under the name of the section shown ({0} = its place, {1} = how many sections the card has).",
-      "cells": [{"key": "en", "value": "{0} of {1}"}, {"key": "pt", "value": "{0} de {1}"}],
-      "lab": [{"key": "en", "value": "{0} of {1}"}, {"key": "pt", "value": "{0} de {1}"}]
-    },
-    {
-      "key": "nav_pager_previous",
-      "owner": "s5pager",
-      "where": "The Family Pager's left chevron (its name and tooltip): it moves the card to the section before the one shown.",
-      "cells": [{"key": "en", "value": "Previous section"}, {"key": "pt", "value": "Secção anterior"}],
-      "lab": [{"key": "en", "value": "Previous section"}, {"key": "pt", "value": "Secção anterior"}]
-    },
-    {
-      "key": "nav_pager_next",
-      "owner": "s5pager",
-      "where": "The Family Pager's right chevron (its name and tooltip): it moves the card to the section after the one shown.",
-      "cells": [{"key": "en", "value": "Next section"}, {"key": "pt", "value": "Secção seguinte"}],
-      "lab": [{"key": "en", "value": "Next section"}, {"key": "pt", "value": "Secção seguinte"}]
-    },
-    {
-      "key": "nav_facet_up_to",
-      "owner": "s5contents",
-      "where": "A chip of the card's menus (the outline, the big tiles) that keeps only the blocks that take this long or less to read, watch or listen to ({0} = minutes).",
-      "cells": [{"key": "en", "value": "Up to {0} min"}, {"key": "pt", "value": "Até {0} min"}],
-      "lab": [{"key": "en", "value": "Up to {0} min"}, {"key": "pt", "value": "Até {0} min"}]
-    },
-    {
-      "key": "nav_facet_no_headphones",
-      "owner": "s5contents",
-      "where": "A chip of the card's menus that leaves out the blocks that need headphones (an audio guide) -- for a visitor who has none with them.",
-      "cells": [{"key": "en", "value": "No headphones"}, {"key": "pt", "value": "Sem auscultadores"}],
-      "lab": [{"key": "en", "value": "No headphones"}, {"key": "pt", "value": "Sem auscultadores"}]
-    },
-    {
-      "key": "nav_facet_no_camera",
-      "owner": "s5contents",
-      "where": "A chip of the card's menus that leaves out the blocks that need the phone's camera (placing a model in the room, finding the point on the wall).",
-      "cells": [{"key": "en", "value": "No camera"}, {"key": "pt", "value": "Sem câmara"}],
-      "lab": [{"key": "en", "value": "No camera"}, {"key": "pt", "value": "Sem câmara"}]
-    },
-    {
-      "key": "nav_facet_no_network",
-      "owner": "s5contents",
-      "where": "A chip of the card's menus that leaves out the blocks that need an internet connection to play.",
-      "cells": [{"key": "en", "value": "No network"}, {"key": "pt", "value": "Sem rede"}],
-      "lab": [{"key": "en", "value": "No network"}, {"key": "pt", "value": "Sem rede"}]
-    },
-    {
-      "key": "nav_facet_clear",
-      "owner": "s5contents",
-      "where": "The chip of the card's menus that switches every chip off again and brings back the whole list.",
-      "cells": [{"key": "en", "value": "Clear"}, {"key": "pt", "value": "Limpar"}],
-      "lab": [{"key": "en", "value": "Clear"}, {"key": "pt", "value": "Limpar"}]
     },
     {
       "key": "facts_category",

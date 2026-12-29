@@ -17,7 +17,6 @@ namespace TileStories.Editor.Tests
         {
             ["BlockRegistry._shared"] = "the shared registry of block kinds: composed at load (the built-ins, then the app's at BeforeSceneLoad); a reset would drop the app's kinds",
             ["ElementRegistry._shared"] = "the shared registry of element kinds: composed at load, as BlockRegistry's",
-            ["NavElementRegistry._shared"] = "the shared registry of navigation elements: composed at load, as BlockRegistry's",
             ["WallSession.DemoStagesFactory"] = "the wall's dev hook: set once at load by TileStories.DevTools (DevHooks), the same for every wall; a reset would drop the dev demos",
             ["DeviceSecrets.LocalFile"] = "the Editor's hook: set once at load by LocalSecretsFile (TileStories.Editor: Play Mode outside test runs only); a reset would drop the live voice's key from Play Mode",
             ["AuthoringWallDataSource.DeveloperSwitchesOf"] = "the Editor's dev hook: set once at load by DevSwitchStore (Editor state, the same for every wall); a reset would drop the developer switches from Play Mode",

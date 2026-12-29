@@ -40,7 +40,7 @@ namespace TileStories.Tests
         {
             var copy = ConfigCopy();
             copy.card_settings.navigation.layout = layout;
-            copy.card_settings.navigation.bar.enabled = false;
+            copy.card_settings.navigation.bar.enabled = true;
             CardHost.Of(Session).ApplyCardSettings(copy);
             yield return CardTestInput.Settle(0.3f);
         }
@@ -80,15 +80,20 @@ namespace TileStories.Tests
 
         private IEnumerator TurnTo(int index)
         {
-            var pager = Sheet.Slots.TopView as FamilyPagerNavView;
-            Assert.IsNotNull(pager, "precondition: the top slot holds the Family Pager");
-            for (int guard = 0; guard < 16 && Sheet.Layout.ShownSection != index; guard++)
+            var bar = Sheet.Slots.Bar;
+            var section = Nav.Model.Sections[index];
+            int entry = bar.Entries.ToList().FindIndex(e => section.Targets.Contains(e.FirstTarget));
+            for (int guard = 0; guard < 4 && Sheet.Layout.ShownSection != index; guard++)
             {
-                var chevron = index > Sheet.Layout.ShownSection ? pager.Next : pager.Previous;
-                yield return CardTestInput.Tap(chevron.panel, chevron.worldBound.center);
+                if (entry >= 0)
+                {
+                    var button = bar.Drawing.Items[entry + bar.Actions.Count].Button;
+                    yield return CardTestInput.Tap(button.panel, button.worldBound.center);
+                }
+                else Nav.JumpToBlock(section.Targets[0], NavBarView.ElementKey, _ => 0f);
                 yield return Rested();
             }
-            Assert.AreEqual(index, Sheet.Layout.ShownSection, "precondition: the chevrons turned to page " + index);
+            Assert.AreEqual(index, Sheet.Layout.ShownSection, "precondition: the bar turned to page " + index);
         }
 
         private IEnumerator ReadSectionBySection(Func<int, IEnumerator> show)

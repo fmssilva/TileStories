@@ -1,6 +1,6 @@
 // The card's floating slot and the placed-model chip on a real sheet.
 // The Lamp's real card and shipped words; the chip over the owner's door (StandingPlacement: the real owner lays through the world, PoiCardPlaceInArSceneTests).
-// The layer's place, the Floating Button the wall picks, the dial's and radial's items through the overlay owner, every chip state; real fingers are PoiCardFloatingSceneTests'.
+// The layer's place and every chip state; the chip's place on a real sheet is PoiCardPlaceInArSceneTests'.
 using System;
 using System.IO;
 using System.Linq;
@@ -56,14 +56,10 @@ namespace TileStories.Editor.Tests
             return config;
         }
 
-        protected static WallConfigData With(string floating, string menu = CardOptions.NavNone, int barSlots = 5)
+        protected static WallConfigData ByFamily()
         {
             var wall = Shipped();
-            var nav = wall.card_settings.navigation;
-            nav.menu = menu;
-            nav.top = CardOptions.NavNone;
-            nav.block_order = CardOptions.BlockOrderByFamily;
-            nav.max_slots = barSlots;
+            wall.card_settings.navigation.block_order = CardOptions.BlockOrderByFamily;
             return wall;
         }
 
@@ -130,7 +126,7 @@ namespace TileStories.Editor.Tests
         public void TheChip_DrawsTheOneOwner_ThisCardOffersRemove_AnotherNamesThePoint_NoneHidesIt_AndAClosedCardLetsGo()
         {
             var sheet = Sheet();
-            var wall = With(CardOptions.NavNone);
+            var wall = ByFamily();
             var chip = sheet.Floating.Chip;
             ShowCard(sheet, wall);
             Assert.AreEqual(PlacedModelChipRule.State.Hidden, chip.State, "nothing stands: no chip");

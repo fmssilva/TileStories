@@ -1,32 +1,34 @@
+// The card's time chip: "In 1758 ×" under the hero while the wall is away.
+// A kit TsChip in a TsChipRow; it reads the wall's one TimeState, and its tap takes the wall home (TimeMover.Card).
+// Hidden at home; placed after the stack's first slot (the hero) each time the card shows.
 using UnityEngine.UIElements;
 using TileStories.Services;
 using TileStories.WallTime;
 
 namespace TileStories.Card
 {
-    // The card's time chip (the Lab's world/time-card.js C3): while the wall shows another year than its home, a chip under the card's
-    // hero says "In 1758" and its x takes the wall home (TimeMover.Card). It reads the wall's one TimeState and follows it; at home it
-    // is hidden. Placed after the stack's first slot (the hero) each time the card shows.
     public sealed class CardTimeChip
     {
         public const string ChipName = "ts-card-time-chip";
 
-        private readonly Button _chip;
+        private readonly TsChipRow _row;
+        private readonly TsChip _chip;
         private TimeState _state;
         private CardStrings _strings;
 
-        public VisualElement Root => _chip;
-        public bool IsShown => _chip.style.display == DisplayStyle.Flex;
-        public string Text => _chip.text;
+        public VisualElement Root => _row;
+        public TsChip Chip => _chip;
+        public bool IsShown => _row.style.display == DisplayStyle.Flex;
+        public string Text => _chip.Words;
 
         public CardTimeChip()
         {
-            _chip = new Button(GoHome) { name = ChipName };
-            _chip.AddToClassList("ts-card-time-chip");
-            _chip.style.display = DisplayStyle.None;
+            _chip = new TsChip("", "suggestion", clicked: GoHome) { name = ChipName, Icon = TsIcons.Close, IconAtEnd = true };
+            _row = new TsChipRow(true) { name = ChipName + "-row" };
+            _row.Add(_chip);
+            _row.style.display = DisplayStyle.None;
         }
 
-        // Put the chip under the hero of the card the stack holds now, reading this clock in these words
         public void Bind(BlockStackView stack, TimeState state, CardStrings strings)
         {
             if (_state != state)
@@ -37,12 +39,11 @@ namespace TileStories.Card
             }
             _strings = strings;
             var content = stack.Scroll.contentContainer;
-            _chip.RemoveFromHierarchy();
-            content.Insert(System.Math.Min(1, content.childCount), _chip);
+            _row.RemoveFromHierarchy();
+            content.Insert(System.Math.Min(1, content.childCount), _row);
             Refresh();
         }
 
-        // The x: the wall goes home
         public void GoHome() => _state?.Home(TimeMover.Card);
 
         private void OnChanged(TimeMoved moved)
@@ -54,10 +55,10 @@ namespace TileStories.Card
         {
             var axis = _state?.Rule.YearsAxis;
             bool away = axis != null && _state.Away();
-            _chip.style.display = away ? DisplayStyle.Flex : DisplayStyle.None;
+            _row.style.display = away ? DisplayStyle.Flex : DisplayStyle.None;
             if (!away || _strings == null) return;
             string year = TimeControlRule.TickWord(_state.Rule, axis.stops[TimeRule.StopAt(axis, _state.ValueOf(axis.id))], _strings.Language, AppWords.Audience);
-            _chip.text = string.Format(_strings.Get(CardStrings.Keys.TimeChip), year) + "   ×";
+            _chip.Words = string.Format(_strings.Get(CardStrings.Keys.TimeChip), year);
             _chip.tooltip = _strings.Get(CardStrings.Keys.TimeChipBack);
         }
     }

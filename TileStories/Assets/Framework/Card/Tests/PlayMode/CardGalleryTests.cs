@@ -123,8 +123,7 @@ namespace TileStories.Tests
             Assert.AreEqual(frame.width, card.width, 0.5f, "the sheet spans the phone-width frame");
             var title = sheet.Head.Title;
             Assert.GreaterOrEqual(title.worldBound.xMin, sheet.CloseButton.worldBound.xMax - 0.5f, "the bar's title starts after the X (v5: the X at the left)");
-            float titleEnd = sheet.MenuButton.resolvedStyle.display == DisplayStyle.None ? card.xMax : sheet.MenuButton.worldBound.xMin;
-            if (header.BarTitleShown) Assert.LessOrEqual(title.worldBound.xMax, titleEnd + 0.5f, "...and ends before the bar's menu");
+            if (header.BarTitleShown) Assert.LessOrEqual(title.worldBound.xMax, card.xMax + 0.5f, "...and ends inside the card");
             Assert.AreEqual(WhiteSpace.NoWrap, title.resolvedStyle.whiteSpace, "...on one line");
             Assert.LessOrEqual(header.PeekPart.worldBound.yMax, card.yMin + sheet.Stops.Peek + 0.5f, "peek shows the whole bar");
             if (entry.Stop != SheetStopRule.Stop.Peek && subtitleExpected)

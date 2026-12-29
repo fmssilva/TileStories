@@ -223,8 +223,6 @@ namespace TileStories.Editor.Tests
             var model = CardNavModel.Build(entries, BlockRegistry.Shared, config.card_settings);
             Assert.AreEqual(0, model.TargetCount);
             CollectionAssert.IsEmpty(model.Sections);
-            CollectionAssert.IsEmpty(model.BarSections);
-            CollectionAssert.IsEmpty(model.MoreSections);
             Assert.IsFalse(model.ShowsNavigation);
             Assert.IsFalse(CardNavModel.Build(null, BlockRegistry.Shared, null).ShowsNavigation, "no stack at all: an empty model, never a throw");
         }
@@ -304,41 +302,6 @@ namespace TileStories.Editor.Tests
             var config = Shipped();
             config.card_settings.navigation.min_blocks = minBlocks;
             Assert.AreEqual(shows, Model(config, poiId).ShowsNavigation, poiId + " with Show Navigation From " + minBlocks);
-        }
-
-        [TestCase(3, 2), TestCase(0, 2)]
-        public void BarSlots_TurnTheLastSlotIntoMore_ListingExactlyTheOverflowSections(int maxSlots, int inBar)
-        {
-            var config = ShippedByFamily();
-            config.card_settings.navigation.max_slots = maxSlots;
-            var model = Model(config, Lamp);
-            Assert.AreEqual(4, model.Sections.Count, "precondition: more sections than these bars hold");
-
-            CollectionAssert.AreEqual(Keys(model.Sections.Take(inBar)), Keys(model.BarSections), "the first sections fill the bar");
-            CollectionAssert.AreEqual(Keys(model.Sections.Skip(inBar)), Keys(model.MoreSections), "More lists exactly the others, in order");
-            CollectionAssert.AreEqual(new[] { BuiltInFamilies.Play, BuiltInFamilies.Visit },
-                Keys(model.MoreSections), "3 slots: About, Stories + More");
-        }
-
-        [Test]
-        public void BarSlots_WithEverySectionFitting_ShowAllAndNoMore()
-        {
-            var config = ShippedByFamily();
-            foreach (string kind in new[] { BuiltInBlocks.ShowOnWallKind, BuiltInBlocks.PlaceInArKind, BuiltInBlocks.KnowledgeCheckKind,
-                         BuiltInBlocks.PollKind, BuiltInBlocks.CollectKind, BuiltInBlocks.FeedbackKind })
-                config.card_settings.kinds.Add(new BlockKindSetting { kind = kind, enabled = false });
-            var whole = Model(ShippedByFamily(), Lamp);
-            Assert.AreEqual(4, whole.Sections.Count, "precondition: About, Stories, Games, Visit");
-            CollectionAssert.AreEqual(Keys(whole.Sections), Keys(whole.BarSections), "4 sections in the default 5 slots");
-            CollectionAssert.IsEmpty(whole.MoreSections, "no More");
-            var model = Model(config, Lamp);
-            Assert.AreEqual(3, model.Sections.Count, "precondition: About, Stories, Visit");
-            CollectionAssert.AreEqual(Keys(model.Sections), Keys(model.BarSections), "3 sections in 5 slots");
-            CollectionAssert.IsEmpty(model.MoreSections, "nothing overflows, so no More slot");
-
-            var military = Model(config, LampMilitary);
-            CollectionAssert.AreEqual(Keys(military.Sections), Keys(military.BarSections), "1 section always fits");
-            CollectionAssert.IsEmpty(military.MoreSections);
         }
 
         private static WallConfigData ShippedEndFamiliesLast()

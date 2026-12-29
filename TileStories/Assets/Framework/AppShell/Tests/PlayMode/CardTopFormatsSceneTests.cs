@@ -137,7 +137,7 @@ namespace TileStories.Tests
                 Assert.AreEqual(card.yMin, band.yMin, 0.6f, where + ": from the card's top edge");
                 Assert.AreEqual(card.width, band.width, 0.6f, where + ": the card's full width");
                 Assert.GreaterOrEqual(band.yMax + 0.5f, head.Bar.worldBound.yMax, where + ": under the whole row");
-                foreach (var mark in new VisualElement[] { Sheet.CloseButton, Sheet.MenuButton }.Where(m => m.resolvedStyle.display == DisplayStyle.Flex))
+                foreach (var mark in new VisualElement[] { Sheet.CloseButton }.Where(m => m.resolvedStyle.display == DisplayStyle.Flex))
                 {
                     Assert.IsTrue(head.Bar.Contains(mark), where + ": " + mark.name + " is a part of the bar's row");
                     var picked = Sheet.Root.panel.Pick(mark.worldBound.center);
@@ -362,30 +362,6 @@ namespace TileStories.Tests
                     SelectionEventBus.Clear();
                     yield return CardTestInput.EffectsDone();
                 }
-                CardSettings Now() => JsonUtility.FromJson<CardSettings>(JsonUtility.ToJson(CardHost.Of(Session).CardSettings));
-                var shipped = ConfigCopy();
-                shipped.card_settings = Now();
-                var drawer = ConfigCopy();
-                drawer.card_settings = Now();
-                drawer.card_settings.navigation.menu = BuiltInNavElements.DrawerTree;
-                drawer.card_settings.navigation.bar.enabled = false;
-                CardHost.Of(Session).ApplyCardSettings(drawer);
-                try
-                {
-                    foreach (var (style, mode) in Looks)
-                    {
-                        string look = Look(style, mode);
-                        yield return Full();
-                        Assert.AreEqual(DisplayStyle.Flex, Sheet.MenuButton.resolvedStyle.display, "precondition: the drawer waits behind the menu button");
-                        Sheet.Overlay.OpenMenu();
-                        yield return Frames(8);
-                        yield return Shot("menu_" + look);
-                        Sheet.Overlay.Close();
-                        SelectionEventBus.Clear();
-                        yield return CardTestInput.EffectsDone();
-                    }
-                }
-                finally { CardHost.Of(Session).ApplyCardSettings(shipped); }
             }
         }
 

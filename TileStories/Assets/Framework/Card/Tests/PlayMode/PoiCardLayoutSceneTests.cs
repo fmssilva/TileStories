@@ -35,8 +35,6 @@ namespace TileStories.Tests
 
         protected ScrollView Scroll => Stack.Scroll;
 
-        protected FamilyPagerNavView Pager => Sheet.Slots.TopView as FamilyPagerNavView;
-
         protected float OnePixel => Sheet.Layer.panel.visualTree.layout.height / Screen.height;
 
         protected ManualVideoOutput _videoOut;
@@ -121,23 +119,6 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle(0.2f);
         }
 
-        protected IEnumerator ShowSection(int index)
-        {
-            Assert.IsNotNull(Pager, "precondition: the top slot holds the Family Pager");
-            if (Sheet.Slots.Top.ClassListContains(CardChromeView.TopHiddenClass)) yield return CardTestInput.PastTheHero(Sheet);
-            Assert.IsFalse(Sheet.Slots.Top.ClassListContains(CardChromeView.TopHiddenClass), "precondition: the strip shows (offset "
-                + Scroll.scrollOffset.y + ", hero bottom " + Sheet.Stack.HeaderView?.HeroBottom() + ")");
-            for (int step = 0; step < Nav.Model.Sections.Count && Pager.CurrentIndex != index; step++)
-            {
-                var arrow = Pager.CurrentIndex < index ? Pager.Next : Pager.Previous;
-                yield return CardTestInput.Tap(arrow.panel, arrow.worldBound.center);
-                for (int frame = 0; frame < 600 && Nav.IsJumping; frame++) yield return null;
-                Assert.IsFalse(Nav.IsJumping, "the jump came to rest");
-                yield return CardTestInput.Settle(0.3f);
-            }
-            Assert.AreEqual(index, Pager.CurrentIndex, "the pager reached section " + index);
-        }
-
         protected IEnumerator PressEscape()
         {
             if (_keyboard == null)
@@ -192,26 +173,25 @@ namespace TileStories.Tests
             Assert.AreEqual(SheetStopRule.Stop.Half, Sheet.Stop, "nothing open: the next Escape lowers the card");
         }
 
-        [Ignore("redesign: the Family Pager as the top slot with the bar off; the kept navigation elements' rebuild after the pilot, M12a")]
         [UnityTest]
-        public IEnumerator Tabs_WithTheBarOffAndNeitherBar_UsesTheFamilyPager_AndACardWithNothingToSwitchBetweenScrolls()
+        public IEnumerator Tabs_WithTheBarOff_Scrolls_AndACardWithNothingToSwitchBetweenScrolls()
         {
             yield return UseNavigation(nav =>
             {
                 nav.layout = CardOptions.LayoutTabs;
-                nav.top = CardOptions.NavNone;
-                nav.bottom = CardOptions.NavNone;
                 nav.bar.enabled = false;
             });
             yield return OpenFull(Lamp);
-            Assert.AreEqual(BuiltInNavElements.FamilyPager, Sheet.Slots.TopKey, "tabs with no bar: the top slot holds the Family Pager");
-            Assert.AreEqual(CardOptions.LayoutTabs, Sheet.Layout.Effective);
-            int stories = SectionIndex(BuiltInFamilies.Stories);
-            Assert.Greater(stories, 0, "precondition: Stories is not the first section, so the pager has to move");
-            yield return ShowSection(stories);
-            Assert.AreEqual(stories, Sheet.Layout.ShownSection, "and its arrows switch sections");
-            foreach (string key in Nav.Model.Sections[stories].Targets) Assert.IsFalse(Stack.IsParked(key), key + " of the shown section is drawn");
-            foreach (string key in Nav.Model.Sections[0].Targets) Assert.IsTrue(Stack.IsParked(key), key + " of the first section is set aside");
+            Assert.AreEqual(CardOptions.LayoutScroll, Sheet.Layout.Effective, "tabs with no bar: no way between sections, so it scrolls");
+            foreach (string key in Nav.Model.Targets) Assert.IsFalse(Stack.IsParked(key), key + " is not set aside");
+
+            yield return UseNavigation(nav =>
+            {
+                nav.layout = CardOptions.LayoutTabs;
+                nav.bar.enabled = true;
+            });
+            yield return OpenFull(Lamp);
+            Assert.AreEqual(CardOptions.LayoutTabs, Sheet.Layout.Effective, "with the bar: tabs");
 
             yield return OpenFull(LampMilitary);
             Assert.IsFalse(Nav.Model.ShowsNavigation, "precondition: Lamp - Military is under Show Navigation From");

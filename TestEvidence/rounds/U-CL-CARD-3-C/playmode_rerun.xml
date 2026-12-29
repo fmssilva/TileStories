@@ -1,0 +1,781 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="62" result="Failed(Child)" total="62" passed="20" failed="1" inconclusive="0" skipped="41" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-29 06:22:27Z" end-time="2026-12-29 06:25:34Z" duration="187.2720317">
+  <test-suite type="TestSuite" id="3539" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2134" result="Failed" site="Child" start-time="2026-12-29 06:22:27Z" end-time="2026-12-29 06:25:34Z" duration="187.272032" total="62" passed="20" failed="1" inconclusive="0" skipped="41" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="SetUpFixture" id="1052" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="2100" result="Failed" site="Child" start-time="2026-12-29 06:22:27Z" end-time="2026-12-29 06:25:34Z" duration="187.073169" total="62" passed="20" failed="1" inconclusive="0" skipped="41" asserts="0">
+      <properties>
+        <property name="_PID" value="34884" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="3534" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2100" result="Failed" site="Child" start-time="2026-12-29 06:22:27Z" end-time="2026-12-29 06:25:34Z" duration="186.934838" total="62" passed="20" failed="1" inconclusive="0" skipped="41" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="3535" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="2100" result="Failed" site="Child" start-time="2026-12-29 06:22:27Z" end-time="2026-12-29 06:25:34Z" duration="186.920238" total="62" passed="20" failed="1" inconclusive="0" skipped="41" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="2265" name="PoiCardLayoutSceneTests" fullname="TileStories.Tests.PoiCardLayoutSceneTests" classname="TileStories.Tests.PoiCardLayoutSceneTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-29 06:22:27Z" end-time="2026-12-29 06:22:45Z" duration="17.449560" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Card" />
+            </properties>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 1095ms.
+]]></output>
+            <test-case id="2266" name="Accordion_EveryTargetIsAnEmptyRow_ARealTapOpensOne_OneAtATimeClosesTheOther_AndEscapeFoldsItBeforeTheSheetMoves" fullname="TileStories.Tests.PoiCardLayoutSceneTests.Accordion_EveryTargetIsAnEmptyRow_ARealTapOpensOne_OneAtATimeClosesTheOther_AndEscapeFoldsItBeforeTheSheetMoves" methodname="Accordion_EveryTargetIsAnEmptyRow_ARealTapOpensOne_OneAtATimeClosesTheOther_AndEscapeFoldsItBeforeTheSheetMoves" classname="TileStories.Tests.PoiCardLayoutSceneTests" runstate="Runnable" seed="1503842020" result="Passed" start-time="2026-12-29 06:22:33Z" end-time="2026-12-29 06:22:38Z" duration="4.979610" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="2267" name="Tabs_WithTheBarOff_Scrolls_AndACardWithNothingToSwitchBetweenScrolls" fullname="TileStories.Tests.PoiCardLayoutSceneTests.Tabs_WithTheBarOff_Scrolls_AndACardWithNothingToSwitchBetweenScrolls" methodname="Tabs_WithTheBarOff_Scrolls_AndACardWithNothingToSwitchBetweenScrolls" classname="TileStories.Tests.PoiCardLayoutSceneTests" runstate="Runnable" seed="98436029" result="Passed" start-time="2026-12-29 06:22:38Z" end-time="2026-12-29 06:22:45Z" duration="6.778815" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 35ms.
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2285" name="PoiCardNavBarSceneTests" fullname="TileStories.Tests.PoiCardNavBarSceneTests" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" testcasecount="47" result="Skipped" label="Ignored" start-time="2026-12-29 06:22:45Z" end-time="2026-12-29 06:24:34Z" duration="109.836067" total="47" passed="9" failed="0" inconclusive="0" skipped="38" asserts="0">
+            <properties>
+              <property name="Category" value="Card" />
+            </properties>
+            <reason>
+              <message><![CDATA[One or more child tests were ignored]]></message>
+            </reason>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 43ms.
+]]></output>
+            <test-case id="2336" name="AMergedGroupLandsOnEitherFamily_AndOffTakesTheBarAway" fullname="TileStories.Tests.PoiCardNavBarSceneTests.AMergedGroupLandsOnEitherFamily_AndOffTakesTheBarAway" methodname="AMergedGroupLandsOnEitherFamily_AndOffTakesTheBarAway" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" seed="597201395" result="Passed" start-time="2026-12-29 06:22:46Z" end-time="2026-12-29 06:22:48Z" duration="1.979772" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="2288" name="ARealTap_JumpsToTheGroup_TheBumpSlidesThereWithAnOvershoot_AndFollowsRealDrags" fullname="TileStories.Tests.PoiCardNavBarSceneTests.ARealTap_JumpsToTheGroup_TheBumpSlidesThereWithAnOvershoot_AndFollowsRealDrags" methodname="ARealTap_JumpsToTheGroup_TheBumpSlidesThereWithAnOvershoot_AndFollowsRealDrags" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" seed="1401468506" result="Passed" start-time="2026-12-29 06:22:48Z" end-time="2026-12-29 06:22:54Z" duration="5.785003" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_33 variant=nav_bar value=visit
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="2331" name="Deformation_OnTheCardsRender_ABellAFlatEdgeOrACradle_TheDiscNeverMoves" fullname="TileStories.Tests.PoiCardNavBarSceneTests.Deformation_OnTheCardsRender_ABellAFlatEdgeOrACradle_TheDiscNeverMoves" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Ignored" testcasecount="2" result="Skipped" label="Ignored" site="SetUp" start-time="2026-12-29 06:22:54Z" end-time="2026-12-29 06:22:54Z" duration="0.001556" total="2" passed="0" failed="0" inconclusive="0" skipped="2" asserts="0">
+              <properties>
+                <property name="_SKIPREASON" value="redesign: the Deformation's edge shapes on the render; the card onto the global tokens G1-G43, M2b" />
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <reason>
+                <message><![CDATA[redesign: the Deformation's edge shapes on the render; the card onto the global tokens G1-G43, M2b]]></message>
+              </reason>
+              <test-case id="2329" name="Deformation_OnTheCardsRender_ABellAFlatEdgeOrACradle_TheDiscNeverMoves(&quot;bottom&quot;)" fullname="TileStories.Tests.PoiCardNavBarSceneTests.Deformation_OnTheCardsRender_ABellAFlatEdgeOrACradle_TheDiscNeverMoves(&quot;bottom&quot;)" methodname="Deformation_OnTheCardsRender_ABellAFlatEdgeOrACradle_TheDiscNeverMoves" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" seed="1847142978" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: the Deformation's edge shapes on the render; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2330" name="Deformation_OnTheCardsRender_ABellAFlatEdgeOrACradle_TheDiscNeverMoves(&quot;top&quot;)" fullname="TileStories.Tests.PoiCardNavBarSceneTests.Deformation_OnTheCardsRender_ABellAFlatEdgeOrACradle_TheDiscNeverMoves(&quot;top&quot;)" methodname="Deformation_OnTheCardsRender_ABellAFlatEdgeOrACradle_TheDiscNeverMoves" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" seed="783506346" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: the Deformation's edge shapes on the render; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="2322" name="EveryOptionValue_ChangesWhatTheVisitorSees" fullname="TileStories.Tests.PoiCardNavBarSceneTests.EveryOptionValue_ChangesWhatTheVisitorSees" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Ignored" testcasecount="26" result="Skipped" label="Ignored" site="SetUp" start-time="2026-12-29 06:22:54Z" end-time="2026-12-29 06:22:54Z" duration="0.001015" total="26" passed="0" failed="0" inconclusive="0" skipped="26" asserts="0">
+              <properties>
+                <property name="_SKIPREASON" value="redesign: the bar's option values rendered; the card onto the global tokens G1-G43, M2b" />
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <reason>
+                <message><![CDATA[redesign: the bar's option values rendered; the card onto the global tokens G1-G43, M2b]]></message>
+              </reason>
+              <test-case id="2296" name="EveryOptionValue_ChangesWhatTheVisitorSees(&quot;position=bottom&quot;)" fullname="TileStories.Tests.PoiCardNavBarSceneTests.EveryOptionValue_ChangesWhatTheVisitorSees(&quot;position=bottom&quot;)" methodname="EveryOptionValue_ChangesWhatTheVisitorSees" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" seed="593173249" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: the bar's option values rendered; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2297" name="EveryOptionValue_ChangesWhatTheVisitorSees(&quot;position=top&quot;)" fullname="TileStories.Tests.PoiCardNavBarSceneTests.EveryOptionValue_ChangesWhatTheVisitorSees(&quot;position=top&quot;)" methodname="EveryOptionValue_ChangesWhatTheVisitorSees" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" seed="974451725" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: the bar's option values rendered; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2298" name="EveryOptionValue_ChangesWhatTheVisitorSees(&quot;shape=floating&quot;)" fullname="TileStories.Tests.PoiCardNavBarSceneTests.EveryOptionValue_ChangesWhatTheVisitorSees(&quot;shape=floating&quot;)" methodname="EveryOptionValue_ChangesWhatTheVisitorSees" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" seed="1801255277" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: the bar's option values rendered; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2299" name="EveryOptionValue_ChangesWhatTheVisitorSees(&quot;shape=full_width&quot;)" fullname="TileStories.Tests.PoiCardNavBarSceneTests.EveryOptionValue_ChangesWhatTheVisitorSees(&quot;shape=full_width&quot;)" methodname="EveryOptionValue_ChangesWhatTheVisitorSees" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" seed="109861622" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: the bar's option values rendered; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2300" name="EveryOptionValue_ChangesWhatTheVisitorSees(&quot;fill=solid&quot;)" fullname="TileStories.Tests.PoiCardNavBarSceneTests.EveryOptionValue_ChangesWhatTheVisitorSees(&quot;fill=solid&quot;)" methodname="EveryOptionValue_ChangesWhatTheVisitorSees" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" seed="204344674" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: the bar's option values rendered; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2301" name="EveryOptionValue_ChangesWhatTheVisitorSees(&quot;fill=glass&quot;)" fullname="TileStories.Tests.PoiCardNavBarSceneTests.EveryOptionValue_ChangesWhatTheVisitorSees(&quot;fill=glass&quot;)" methodname="EveryOptionValue_ChangesWhatTheVisitorSees" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" seed="1422507392" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: the bar's option values rendered; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2302" name="EveryOptionValue_ChangesWhatTheVisitorSees(&quot;fill=clear&quot;)" fullname="TileStories.Tests.PoiCardNavBarSceneTests.EveryOptionValue_ChangesWhatTheVisitorSees(&quot;fill=clear&quot;)" methodname="EveryOptionValue_ChangesWhatTheVisitorSees" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" seed="1034670654" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: the bar's option values rendered; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2303" name="EveryOptionValue_ChangesWhatTheVisitorSees(&quot;indicator=raised&quot;)" fullname="TileStories.Tests.PoiCardNavBarSceneTests.EveryOptionValue_ChangesWhatTheVisitorSees(&quot;indicator=raised&quot;)" methodname="EveryOptionValue_ChangesWhatTheVisitorSees" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" seed="1277547144" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: the bar's option values rendered; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2304" name="EveryOptionValue_ChangesWhatTheVisitorSees(&quot;indicator=pill&quot;)" fullname="TileStories.Tests.PoiCardNavBarSceneTests.EveryOptionValue_ChangesWhatTheVisitorSees(&quot;indicator=pill&quot;)" methodname="EveryOptionValue_ChangesWhatTheVisitorSees" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" seed="1719705686" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: the bar's option values rendered; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2305" name="EveryOptionValue_ChangesWhatTheVisitorSees(&quot;indicator=underline&quot;)" fullname="TileStories.Tests.PoiCardNavBarSceneTests.EveryOptionValue_ChangesWhatTheVisitorSees(&quot;indicator=underline&quot;)" methodname="EveryOptionValue_ChangesWhatTheVisitorSees" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" seed="2036252874" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: the bar's option values rendered; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2306" name="EveryOptionValue_ChangesWhatTheVisitorSees(&quot;indicator=none&quot;)" fullname="TileStories.Tests.PoiCardNavBarSceneTests.EveryOptionValue_ChangesWhatTheVisitorSees(&quot;indicator=none&quot;)" methodname="EveryOptionValue_ChangesWhatTheVisitorSees" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" seed="428493170" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: the bar's option values rendered; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2307" name="EveryOptionValue_ChangesWhatTheVisitorSees(&quot;chosen_icon=plain&quot;)" fullname="TileStories.Tests.PoiCardNavBarSceneTests.EveryOptionValue_ChangesWhatTheVisitorSees(&quot;chosen_icon=plain&quot;)" methodname="EveryOptionValue_ChangesWhatTheVisitorSees" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" seed="1389242936" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: the bar's option values rendered; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2308" name="EveryOptionValue_ChangesWhatTheVisitorSees(&quot;chosen_icon=filled&quot;)" fullname="TileStories.Tests.PoiCardNavBarSceneTests.EveryOptionValue_ChangesWhatTheVisitorSees(&quot;chosen_icon=filled&quot;)" methodname="EveryOptionValue_ChangesWhatTheVisitorSees" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" seed="454377763" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: the bar's option values rendered; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2309" name="EveryOptionValue_ChangesWhatTheVisitorSees(&quot;labels=icon_and_text&quot;)" fullname="TileStories.Tests.PoiCardNavBarSceneTests.EveryOptionValue_ChangesWhatTheVisitorSees(&quot;labels=icon_and_text&quot;)" methodname="EveryOptionValue_ChangesWhatTheVisitorSees" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" seed="624586147" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: the bar's option values rendered; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2310" name="EveryOptionValue_ChangesWhatTheVisitorSees(&quot;labels=icon&quot;)" fullname="TileStories.Tests.PoiCardNavBarSceneTests.EveryOptionValue_ChangesWhatTheVisitorSees(&quot;labels=icon&quot;)" methodname="EveryOptionValue_ChangesWhatTheVisitorSees" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" seed="696701825" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: the bar's option values rendered; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2311" name="EveryOptionValue_ChangesWhatTheVisitorSees(&quot;labels=text&quot;)" fullname="TileStories.Tests.PoiCardNavBarSceneTests.EveryOptionValue_ChangesWhatTheVisitorSees(&quot;labels=text&quot;)" methodname="EveryOptionValue_ChangesWhatTheVisitorSees" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" seed="484469702" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: the bar's option values rendered; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2312" name="EveryOptionValue_ChangesWhatTheVisitorSees(&quot;labels=selected_only&quot;)" fullname="TileStories.Tests.PoiCardNavBarSceneTests.EveryOptionValue_ChangesWhatTheVisitorSees(&quot;labels=selected_only&quot;)" methodname="EveryOptionValue_ChangesWhatTheVisitorSees" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" seed="1999156022" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: the bar's option values rendered; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2313" name="EveryOptionValue_ChangesWhatTheVisitorSees(&quot;selected_color=accent&quot;)" fullname="TileStories.Tests.PoiCardNavBarSceneTests.EveryOptionValue_ChangesWhatTheVisitorSees(&quot;selected_color=accent&quot;)" methodname="EveryOptionValue_ChangesWhatTheVisitorSees" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" seed="1283988096" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: the bar's option values rendered; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2314" name="EveryOptionValue_ChangesWhatTheVisitorSees(&quot;selected_color=ink&quot;)" fullname="TileStories.Tests.PoiCardNavBarSceneTests.EveryOptionValue_ChangesWhatTheVisitorSees(&quot;selected_color=ink&quot;)" methodname="EveryOptionValue_ChangesWhatTheVisitorSees" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" seed="931728430" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: the bar's option values rendered; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2315" name="EveryOptionValue_ChangesWhatTheVisitorSees(&quot;selected_color=group&quot;)" fullname="TileStories.Tests.PoiCardNavBarSceneTests.EveryOptionValue_ChangesWhatTheVisitorSees(&quot;selected_color=group&quot;)" methodname="EveryOptionValue_ChangesWhatTheVisitorSees" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" seed="738904034" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: the bar's option values rendered; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2316" name="EveryOptionValue_ChangesWhatTheVisitorSees(&quot;bold=on&quot;)" fullname="TileStories.Tests.PoiCardNavBarSceneTests.EveryOptionValue_ChangesWhatTheVisitorSees(&quot;bold=on&quot;)" methodname="EveryOptionValue_ChangesWhatTheVisitorSees" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" seed="1950944467" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: the bar's option values rendered; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2317" name="EveryOptionValue_ChangesWhatTheVisitorSees(&quot;bold=off&quot;)" fullname="TileStories.Tests.PoiCardNavBarSceneTests.EveryOptionValue_ChangesWhatTheVisitorSees(&quot;bold=off&quot;)" methodname="EveryOptionValue_ChangesWhatTheVisitorSees" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" seed="929267300" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: the bar's option values rendered; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2318" name="EveryOptionValue_ChangesWhatTheVisitorSees(&quot;show=always&quot;)" fullname="TileStories.Tests.PoiCardNavBarSceneTests.EveryOptionValue_ChangesWhatTheVisitorSees(&quot;show=always&quot;)" methodname="EveryOptionValue_ChangesWhatTheVisitorSees" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" seed="865076539" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: the bar's option values rendered; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2319" name="EveryOptionValue_ChangesWhatTheVisitorSees(&quot;show=after_hero&quot;)" fullname="TileStories.Tests.PoiCardNavBarSceneTests.EveryOptionValue_ChangesWhatTheVisitorSees(&quot;show=after_hero&quot;)" methodname="EveryOptionValue_ChangesWhatTheVisitorSees" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" seed="731045536" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: the bar's option values rendered; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2320" name="EveryOptionValue_ChangesWhatTheVisitorSees(&quot;hide=off&quot;)" fullname="TileStories.Tests.PoiCardNavBarSceneTests.EveryOptionValue_ChangesWhatTheVisitorSees(&quot;hide=off&quot;)" methodname="EveryOptionValue_ChangesWhatTheVisitorSees" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" seed="2107446133" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: the bar's option values rendered; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2321" name="EveryOptionValue_ChangesWhatTheVisitorSees(&quot;hide=on&quot;)" fullname="TileStories.Tests.PoiCardNavBarSceneTests.EveryOptionValue_ChangesWhatTheVisitorSees(&quot;hide=on&quot;)" methodname="EveryOptionValue_ChangesWhatTheVisitorSees" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" seed="1738468553" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: the bar's option values rendered; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+            </test-suite>
+            <test-case id="2287" name="FromHalfToFull_TheSectionInViewIsChosen_TheHerosTopChoosesNone" fullname="TileStories.Tests.PoiCardNavBarSceneTests.FromHalfToFull_TheSectionInViewIsChosen_TheHerosTopChoosesNone" methodname="FromHalfToFull_TheSectionInViewIsChosen_TheHerosTopChoosesNone" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" seed="427149066" result="Passed" start-time="2026-12-29 06:22:54Z" end-time="2026-12-29 06:22:57Z" duration="2.891207" asserts="0">
+              <properties>
+                <property name="Category" value="Core" />
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="2334" name="IconColour_EveryGroupsIconReadsOnEveryFill_AndEachChosenDiscWearsItsGroup_LightAndDark" fullname="TileStories.Tests.PoiCardNavBarSceneTests.IconColour_EveryGroupsIconReadsOnEveryFill_AndEachChosenDiscWearsItsGroup_LightAndDark" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Ignored" testcasecount="2" result="Skipped" label="Ignored" site="SetUp" start-time="2026-12-29 06:22:57Z" end-time="2026-12-29 06:22:57Z" duration="0.000128" total="2" passed="0" failed="0" inconclusive="0" skipped="2" asserts="0">
+              <properties>
+                <property name="_SKIPREASON" value="redesign: Icon Colour's contrast on every fill on the render; the card onto the global tokens G1-G43, M2b" />
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <reason>
+                <message><![CDATA[redesign: Icon Colour's contrast on every fill on the render; the card onto the global tokens G1-G43, M2b]]></message>
+              </reason>
+              <test-case id="2332" name="IconColour_EveryGroupsIconReadsOnEveryFill_AndEachChosenDiscWearsItsGroup_LightAndDark(&quot;light&quot;)" fullname="TileStories.Tests.PoiCardNavBarSceneTests.IconColour_EveryGroupsIconReadsOnEveryFill_AndEachChosenDiscWearsItsGroup_LightAndDark(&quot;light&quot;)" methodname="IconColour_EveryGroupsIconReadsOnEveryFill_AndEachChosenDiscWearsItsGroup_LightAndDark" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" seed="103871988" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: Icon Colour's contrast on every fill on the render; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2333" name="IconColour_EveryGroupsIconReadsOnEveryFill_AndEachChosenDiscWearsItsGroup_LightAndDark(&quot;dark&quot;)" fullname="TileStories.Tests.PoiCardNavBarSceneTests.IconColour_EveryGroupsIconReadsOnEveryFill_AndEachChosenDiscWearsItsGroup_LightAndDark(&quot;dark&quot;)" methodname="IconColour_EveryGroupsIconReadsOnEveryFill_AndEachChosenDiscWearsItsGroup_LightAndDark" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" seed="239285009" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: Icon Colour's contrast on every fill on the render; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+            </test-suite>
+            <test-case id="2323" name="RaisedAtTop_TheBumpHangsDown_TheDiscBelowTheBarsFoot" fullname="TileStories.Tests.PoiCardNavBarSceneTests.RaisedAtTop_TheBumpHangsDown_TheDiscBelowTheBarsFoot" methodname="RaisedAtTop_TheBumpHangsDown_TheDiscBelowTheBarsFoot" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" seed="1989789248" result="Passed" start-time="2026-12-29 06:22:57Z" end-time="2026-12-29 06:23:02Z" duration="5.421315" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="2290" name="RealDragsToEachGroupInTurn_TheBumpAndTheDiscFollowTheChosenGroup" fullname="TileStories.Tests.PoiCardNavBarSceneTests.RealDragsToEachGroupInTurn_TheBumpAndTheDiscFollowTheChosenGroup" methodname="RealDragsToEachGroupInTurn_TheBumpAndTheDiscFollowTheChosenGroup" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" seed="468579257" result="Passed" start-time="2026-12-29 06:23:02Z" end-time="2026-12-29 06:24:09Z" duration="66.230741" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="2337" name="StickyActionShown_BringsTheStickyActionBack_InTheShowOnWallWords_AndARealTapShowsThePointOnTheWall" fullname="TileStories.Tests.PoiCardNavBarSceneTests.StickyActionShown_BringsTheStickyActionBack_InTheShowOnWallWords_AndARealTapShowsThePointOnTheWall" methodname="StickyActionShown_BringsTheStickyActionBack_InTheShowOnWallWords_AndARealTapShowsThePointOnTheWall" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" seed="639881591" result="Passed" start-time="2026-12-29 06:24:09Z" end-time="2026-12-29 06:24:13Z" duration="4.108845" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="2289" name="TheBarsClearRoom_IsTheCards_ARealStrokeThereScrollsTheStack_TheBandAndTheDiscStillTakeTheirTaps" fullname="TileStories.Tests.PoiCardNavBarSceneTests.TheBarsClearRoom_IsTheCards_ARealStrokeThereScrollsTheStack_TheBandAndTheDiscStillTakeTheirTaps" methodname="TheBarsClearRoom_IsTheCards_ARealStrokeThereScrollsTheStack_TheBandAndTheDiscStillTakeTheirTaps" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" seed="866271544" result="Passed" start-time="2026-12-29 06:24:13Z" end-time="2026-12-29 06:24:25Z" duration="12.204640" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_2 variant=nav_bar value=about
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="2286" name="TheDefaultBar_FloatsAtTheBottom_SolidRaisedFilled_OnThePageAtRest_TheHerosWordsClearOfIt" fullname="TileStories.Tests.PoiCardNavBarSceneTests.TheDefaultBar_FloatsAtTheBottom_SolidRaisedFilled_OnThePageAtRest_TheHerosWordsClearOfIt" methodname="TheDefaultBar_FloatsAtTheBottom_SolidRaisedFilled_OnThePageAtRest_TheHerosWordsClearOfIt" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" seed="1214148978" result="Passed" start-time="2026-12-29 06:24:25Z" end-time="2026-12-29 06:24:30Z" duration="5.197248" asserts="0">
+              <properties>
+                <property name="Category" value="CardSmoke" />
+                <property name="Category" value="Core" />
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="2328" name="TheLabels_ReadAt7To1_OnTheRealRender_OnEveryFill_OverTheHeroAndAfterIt" fullname="TileStories.Tests.PoiCardNavBarSceneTests.TheLabels_ReadAt7To1_OnTheRealRender_OnEveryFill_OverTheHeroAndAfterIt" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Ignored" testcasecount="4" result="Skipped" label="Ignored" site="SetUp" start-time="2026-12-29 06:24:30Z" end-time="2026-12-29 06:24:30Z" duration="0.000262" total="4" passed="0" failed="0" inconclusive="0" skipped="4" asserts="0">
+              <properties>
+                <property name="_SKIPREASON" value="redesign: the bar labels' contrast on every fill on the render; the card onto the global tokens G1-G43, M2b" />
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <reason>
+                <message><![CDATA[redesign: the bar labels' contrast on every fill on the render; the card onto the global tokens G1-G43, M2b]]></message>
+              </reason>
+              <test-case id="2324" name="TheLabels_ReadAt7To1_OnTheRealRender_OnEveryFill_OverTheHeroAndAfterIt(&quot;bottom&quot;,&quot;light&quot;)" fullname="TileStories.Tests.PoiCardNavBarSceneTests.TheLabels_ReadAt7To1_OnTheRealRender_OnEveryFill_OverTheHeroAndAfterIt(&quot;bottom&quot;,&quot;light&quot;)" methodname="TheLabels_ReadAt7To1_OnTheRealRender_OnEveryFill_OverTheHeroAndAfterIt" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" seed="1240175253" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: the bar labels' contrast on every fill on the render; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2325" name="TheLabels_ReadAt7To1_OnTheRealRender_OnEveryFill_OverTheHeroAndAfterIt(&quot;bottom&quot;,&quot;dark&quot;)" fullname="TileStories.Tests.PoiCardNavBarSceneTests.TheLabels_ReadAt7To1_OnTheRealRender_OnEveryFill_OverTheHeroAndAfterIt(&quot;bottom&quot;,&quot;dark&quot;)" methodname="TheLabels_ReadAt7To1_OnTheRealRender_OnEveryFill_OverTheHeroAndAfterIt" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" seed="119527832" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: the bar labels' contrast on every fill on the render; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2326" name="TheLabels_ReadAt7To1_OnTheRealRender_OnEveryFill_OverTheHeroAndAfterIt(&quot;top&quot;,&quot;light&quot;)" fullname="TileStories.Tests.PoiCardNavBarSceneTests.TheLabels_ReadAt7To1_OnTheRealRender_OnEveryFill_OverTheHeroAndAfterIt(&quot;top&quot;,&quot;light&quot;)" methodname="TheLabels_ReadAt7To1_OnTheRealRender_OnEveryFill_OverTheHeroAndAfterIt" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" seed="581851720" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: the bar labels' contrast on every fill on the render; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2327" name="TheLabels_ReadAt7To1_OnTheRealRender_OnEveryFill_OverTheHeroAndAfterIt(&quot;top&quot;,&quot;dark&quot;)" fullname="TileStories.Tests.PoiCardNavBarSceneTests.TheLabels_ReadAt7To1_OnTheRealRender_OnEveryFill_OverTheHeroAndAfterIt(&quot;top&quot;,&quot;dark&quot;)" methodname="TheLabels_ReadAt7To1_OnTheRealRender_OnEveryFill_OverTheHeroAndAfterIt" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" seed="1425811070" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: the bar labels' contrast on every fill on the render; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+            </test-suite>
+            <test-case id="2335" name="TheMediaItem_ShowsForAPlaceWithMediaRecords_WithNoMediaBlock_AndARealTapOpensTheGallery" fullname="TileStories.Tests.PoiCardNavBarSceneTests.TheMediaItem_ShowsForAPlaceWithMediaRecords_WithNoMediaBlock_AndARealTapOpensTheGallery" methodname="TheMediaItem_ShowsForAPlaceWithMediaRecords_WithNoMediaBlock_AndARealTapOpensTheGallery" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" seed="1021918907" result="Passed" start-time="2026-12-29 06:24:30Z" end-time="2026-12-29 06:24:33Z" duration="2.470246" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="2295" name="TheRaisedBump_IsOneBellWhosePeakIsTheDiscsTop_OnTheRender" fullname="TileStories.Tests.PoiCardNavBarSceneTests.TheRaisedBump_IsOneBellWhosePeakIsTheDiscsTop_OnTheRender" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Ignored" testcasecount="4" result="Skipped" label="Ignored" site="SetUp" start-time="2026-12-29 06:24:33Z" end-time="2026-12-29 06:24:33Z" duration="0.000208" total="4" passed="0" failed="0" inconclusive="0" skipped="4" asserts="0">
+              <properties>
+                <property name="_SKIPREASON" value="redesign: the Raised bump's bell shape on the render; the card onto the global tokens G1-G43, M2b" />
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <reason>
+                <message><![CDATA[redesign: the Raised bump's bell shape on the render; the card onto the global tokens G1-G43, M2b]]></message>
+              </reason>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 39ms.
+]]></output>
+              <test-case id="2291" name="TheRaisedBump_IsOneBellWhosePeakIsTheDiscsTop_OnTheRender(&quot;bottom&quot;,&quot;light&quot;)" fullname="TileStories.Tests.PoiCardNavBarSceneTests.TheRaisedBump_IsOneBellWhosePeakIsTheDiscsTop_OnTheRender(&quot;bottom&quot;,&quot;light&quot;)" methodname="TheRaisedBump_IsOneBellWhosePeakIsTheDiscsTop_OnTheRender" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" seed="1217512337" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: the Raised bump's bell shape on the render; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2292" name="TheRaisedBump_IsOneBellWhosePeakIsTheDiscsTop_OnTheRender(&quot;bottom&quot;,&quot;dark&quot;)" fullname="TileStories.Tests.PoiCardNavBarSceneTests.TheRaisedBump_IsOneBellWhosePeakIsTheDiscsTop_OnTheRender(&quot;bottom&quot;,&quot;dark&quot;)" methodname="TheRaisedBump_IsOneBellWhosePeakIsTheDiscsTop_OnTheRender" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" seed="412783345" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: the Raised bump's bell shape on the render; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2293" name="TheRaisedBump_IsOneBellWhosePeakIsTheDiscsTop_OnTheRender(&quot;top&quot;,&quot;light&quot;)" fullname="TileStories.Tests.PoiCardNavBarSceneTests.TheRaisedBump_IsOneBellWhosePeakIsTheDiscsTop_OnTheRender(&quot;top&quot;,&quot;light&quot;)" methodname="TheRaisedBump_IsOneBellWhosePeakIsTheDiscsTop_OnTheRender" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" seed="973525820" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: the Raised bump's bell shape on the render; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2294" name="TheRaisedBump_IsOneBellWhosePeakIsTheDiscsTop_OnTheRender(&quot;top&quot;,&quot;dark&quot;)" fullname="TileStories.Tests.PoiCardNavBarSceneTests.TheRaisedBump_IsOneBellWhosePeakIsTheDiscsTop_OnTheRender(&quot;top&quot;,&quot;dark&quot;)" methodname="TheRaisedBump_IsOneBellWhosePeakIsTheDiscsTop_OnTheRender" classname="TileStories.Tests.PoiCardNavBarSceneTests" runstate="Runnable" seed="2045750870" result="Skipped" label="Ignored" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[redesign: the Raised bump's bell shape on the render; the card onto the global tokens G1-G43, M2b]]></message>
+                </reason>
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestFixture" id="2369" name="PoiCardPagesSceneTests" fullname="TileStories.Tests.PoiCardPagesSceneTests" classname="TileStories.Tests.PoiCardPagesSceneTests" runstate="Runnable" testcasecount="11" result="Failed" site="Child" start-time="2026-12-29 06:24:34Z" end-time="2026-12-29 06:25:15Z" duration="40.098152" total="11" passed="7" failed="1" inconclusive="0" skipped="3" asserts="0">
+            <properties>
+              <property name="Category" value="Card" />
+            </properties>
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="2377" name="ACardWithNothingToSwitchBetweenScrolls_AndScrollTakesThePagesAway" fullname="TileStories.Tests.PoiCardPagesSceneTests.ACardWithNothingToSwitchBetweenScrolls_AndScrollTakesThePagesAway" methodname="ACardWithNothingToSwitchBetweenScrolls_AndScrollTakesThePagesAway" classname="TileStories.Tests.PoiCardPagesSceneTests" runstate="Runnable" seed="333387754" result="Passed" start-time="2026-12-29 06:24:34Z" end-time="2026-12-29 06:24:39Z" duration="4.725935" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 36ms.
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="2375" name="ADiagonalIsJudgedOnce_AndStaysWhatItWasJudged" fullname="TileStories.Tests.PoiCardPagesSceneTests.ADiagonalIsJudgedOnce_AndStaysWhatItWasJudged" methodname="ADiagonalIsJudgedOnce_AndStaysWhatItWasJudged" classname="TileStories.Tests.PoiCardPagesSceneTests" runstate="Runnable" seed="886321623" result="Passed" start-time="2026-12-29 06:24:39Z" end-time="2026-12-29 06:24:45Z" duration="5.886937" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 37ms.
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="2374" name="AFingerOnACoastingPage_OnlyStopsIt_AndTheNextSwipeTurnsIt" fullname="TileStories.Tests.PoiCardPagesSceneTests.AFingerOnACoastingPage_OnlyStopsIt_AndTheNextSwipeTurnsIt" methodname="AFingerOnACoastingPage_OnlyStopsIt_AndTheNextSwipeTurnsIt" classname="TileStories.Tests.PoiCardPagesSceneTests" runstate="Runnable" seed="1985392466" result="Passed" start-time="2026-12-29 06:24:45Z" end-time="2026-12-29 06:24:50Z" duration="5.100966" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 36ms.
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="2376" name="AShortSwipeSlidesBack_TheFirstAndLastPagesGoNoFurther_AndOneSwipeTurnsOnePage" fullname="TileStories.Tests.PoiCardPagesSceneTests.AShortSwipeSlidesBack_TheFirstAndLastPagesGoNoFurther_AndOneSwipeTurnsOnePage" methodname="AShortSwipeSlidesBack_TheFirstAndLastPagesGoNoFurther_AndOneSwipeTurnsOnePage" classname="TileStories.Tests.PoiCardPagesSceneTests" runstate="Runnable" seed="1408384166" result="Failed" start-time="2026-12-29 06:24:50Z" end-time="2026-12-29 06:24:54Z" duration="3.513783" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  precondition: The Lamp's five sections (DC-15: Listen joined Media; U-DC7 families) are five pages
+  Expected: 5
+  But was:  4
+]]></message>
+                <stack-trace><![CDATA[at TileStories.Tests.PoiCardPagesSceneTests+<AShortSwipeSlidesBack_TheFirstAndLastPagesGoNoFurther_AndOneSwipeTurnsOnePage>d__47.MoveNext () [0x000c6] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Card\Tests\PlayMode\PoiCardPagesSceneTests.cs:406
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 35ms.
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="2373" name="AVerticalDragScrollsThePage_AndNeverTurnsIt_ASidewaysDragTurnsIt_AndNeverScrollsIt" fullname="TileStories.Tests.PoiCardPagesSceneTests.AVerticalDragScrollsThePage_AndNeverTurnsIt_ASidewaysDragTurnsIt_AndNeverScrollsIt" methodname="AVerticalDragScrollsThePage_AndNeverTurnsIt_ASidewaysDragTurnsIt_AndNeverScrollsIt" classname="TileStories.Tests.PoiCardPagesSceneTests" runstate="Runnable" seed="71130636" result="Passed" start-time="2026-12-29 06:24:54Z" end-time="2026-12-29 06:25:01Z" duration="7.051197" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 40ms.
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="2372" name="Prints_APageTurnMidGlide_FullAndReduced" fullname="TileStories.Tests.PoiCardPagesSceneTests.Prints_APageTurnMidGlide_FullAndReduced" methodname="Prints_APageTurnMidGlide_FullAndReduced" classname="TileStories.Tests.PoiCardPagesSceneTests" runstate="Explicit" seed="1056957946" result="Skipped" label="Explicit" start-time="2026-12-29 06:25:01Z" end-time="2026-12-29 06:25:01Z" duration="0.000399" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <reason>
+                <message><![CDATA[prints]]></message>
+              </reason>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="2381" name="Prints_GestureMid" fullname="TileStories.Tests.PoiCardPagesSceneTests.Prints_GestureMid" classname="TileStories.Tests.PoiCardPagesSceneTests" runstate="Explicit" testcasecount="2" result="Skipped" label="Explicit" site="SetUp" start-time="2026-12-29 06:25:01Z" end-time="2026-12-29 06:25:01Z" duration="0.000196" total="2" passed="0" failed="0" inconclusive="0" skipped="2" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <reason>
+                <message><![CDATA[prints]]></message>
+              </reason>
+              <test-case id="2379" name="Prints_GestureMid(&quot;before&quot;)" fullname="TileStories.Tests.PoiCardPagesSceneTests.Prints_GestureMid(&quot;before&quot;)" methodname="Prints_GestureMid" classname="TileStories.Tests.PoiCardPagesSceneTests" runstate="Runnable" seed="227787889" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2380" name="Prints_GestureMid(&quot;after&quot;)" fullname="TileStories.Tests.PoiCardPagesSceneTests.Prints_GestureMid(&quot;after&quot;)" methodname="Prints_GestureMid" classname="TileStories.Tests.PoiCardPagesSceneTests" runstate="Runnable" seed="1160972112" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+            </test-suite>
+            <test-case id="2378" name="TheArrivingPage_BindsNothingMidSwipe_ButListsItsBlocksAsCompactRows_UntilTheTurn" fullname="TileStories.Tests.PoiCardPagesSceneTests.TheArrivingPage_BindsNothingMidSwipe_ButListsItsBlocksAsCompactRows_UntilTheTurn" methodname="TheArrivingPage_BindsNothingMidSwipe_ButListsItsBlocksAsCompactRows_UntilTheTurn" classname="TileStories.Tests.PoiCardPagesSceneTests" runstate="Runnable" seed="1497462472" result="Passed" start-time="2026-12-29 06:25:01Z" end-time="2026-12-29 06:25:05Z" duration="4.593158" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 37ms.
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="2370" name="TheFirstBind_ReadsThePeek_WithNoSizeChange_AndATurnRestsThroughTheKitsGlide" fullname="TileStories.Tests.PoiCardPagesSceneTests.TheFirstBind_ReadsThePeek_WithNoSizeChange_AndATurnRestsThroughTheKitsGlide" methodname="TheFirstBind_ReadsThePeek_WithNoSizeChange_AndATurnRestsThroughTheKitsGlide" classname="TileStories.Tests.PoiCardPagesSceneTests" runstate="Runnable" seed="1624900652" result="Passed" start-time="2026-12-29 06:25:05Z" end-time="2026-12-29 06:25:10Z" duration="4.301443" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 38ms.
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="2371" name="UnderReduced_ATurnLandsAtOnce_ThePageChangesAndTheGlideIsDone" fullname="TileStories.Tests.PoiCardPagesSceneTests.UnderReduced_ATurnLandsAtOnce_ThePageChangesAndTheGlideIsDone" methodname="UnderReduced_ATurnLandsAtOnce_ThePageChangesAndTheGlideIsDone" classname="TileStories.Tests.PoiCardPagesSceneTests" runstate="Runnable" seed="911655133" result="Passed" start-time="2026-12-29 06:25:10Z" end-time="2026-12-29 06:25:15Z" duration="4.903412" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 36ms.
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2488" name="PoiCardShowAfterReadingSceneTests" fullname="TileStories.Tests.PoiCardShowAfterReadingSceneTests" classname="TileStories.Tests.PoiCardShowAfterReadingSceneTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-29 06:25:15Z" end-time="2026-12-29 06:25:34Z" duration="19.529765" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Card" />
+            </properties>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 37ms.
+]]></output>
+            <test-case id="2490" name="Pages_OneShortPageReadIsNotTheCard_EveryPageReadToItsEndIs" fullname="TileStories.Tests.PoiCardShowAfterReadingSceneTests.Pages_OneShortPageReadIsNotTheCard_EveryPageReadToItsEndIs" methodname="Pages_OneShortPageReadIsNotTheCard_EveryPageReadToItsEndIs" classname="TileStories.Tests.PoiCardShowAfterReadingSceneTests" runstate="Runnable" seed="2027325373" result="Passed" start-time="2026-12-29 06:25:17Z" end-time="2026-12-29 06:25:26Z" duration="9.379087" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [Card] event nav_jump wall=living_room poi=lamp block=block_43 variant=nav_bar value=play
+TileStories: [Card] event nav_jump wall=living_room poi=lamp block=block_13 variant=nav_bar value=about
+TileStories: [Card] event nav_jump wall=living_room poi=lamp block=block_22 variant=nav_bar value=stories
+TileStories: [Card] event nav_jump wall=living_room poi=lamp block=block_51 variant=nav_bar value=visit
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="2489" name="Scroll_HalfWayTheQuestionWaits_AndTheEndOfTheOneStackShowsIt" fullname="TileStories.Tests.PoiCardShowAfterReadingSceneTests.Scroll_HalfWayTheQuestionWaits_AndTheEndOfTheOneStackShowsIt" methodname="Scroll_HalfWayTheQuestionWaits_AndTheEndOfTheOneStackShowsIt" classname="TileStories.Tests.PoiCardShowAfterReadingSceneTests" runstate="Runnable" seed="664709255" result="Passed" start-time="2026-12-29 06:25:26Z" end-time="2026-12-29 06:25:34Z" duration="8.165214" asserts="0">
+              <properties>
+                <property name="Category" value="CardSmoke" />
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+[Waits] UntilSettled hit its cap 23 times: SearchSceneFixture's ready wait: 9 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing || TileStories.Tests.PoiCardLayoutSceneTests.Tabs_WithTheBarOff_Scrolls_AndACardWithNothingToSwitchBetweenScrolls (cap 0.45 s): 0.0,794.0,0.0,0.0,1.00;0.0|0.0,795.0,0.0,0.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,0.0,0.0,1.00;0.0,6616.0,0.0,0.0,1.00;0.0,8791.0,0.0,0.0,1.00;0.0,10335.0,0.0,0.0,1.00;0.0,12668.0,0.0,0.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,0.0,0.0,1.00;1.00| || TileStories.Tests.PoiCardLayoutSceneTests.Tabs_WithTheBarOff_Scrolls_AndACardWithNothingToSwitchBetweenScrolls (cap 0.45 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,215.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,618.0,390.0,4961.0,1.00;0.0,5579.0,390.0,2175.0,1.00;0.0,7754.0,390.0,1544.0,1.00;0.0,9298.0,390.0,2333.0,1.00;0.0,11631.0,390.0,1146.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,390.0,73.0,1.00;1.00| || SearchSceneFixture's ready wait: 12 markers revealing || TileStories.Tests.PoiCardNavBarSceneTests.ARealTap_JumpsToTheGroup_TheBumpSlidesThereWithAnOvershoot_AndFollowsRealDrags (cap 0.45 s): 0.0,798.0,390.0,46.0,1.00;0.0|0.0,799.0,390.0,844.0,1.00;0.0,799.0,0.0,0.0,1.00;0.0,1659.0,390.0,3978.0,1.00;0.0,5637.0,390.0,1970.0,1.00;0.0,7607.0,390.0,1487.0,1.00;0.0,9094.0,390.0,1469.0,1.00;0.0,10563.0,390.0,728.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.PoiCardNavBarSceneTests.FromHalfToFull_TheSectionInViewIsChosen_TheHerosTopChoosesNone (cap 0.60 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,222.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,625.0,390.0,3978.0,1.00;0.0,4603.0,390.0,1970.0,1.00;0.0,6573.0,390.0,1487.0,1.00;0.0,8060.0,390.0,1469.0,1.00;0.0,9529.0,390.0,728.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.PoiCardNavBarSceneTests.RealDragsToEachGroupInTurn_TheBumpAndTheDiscFollowTheChosenGroup (cap 0.60 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,222.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,625.0,390.0,3978.0,1.00;0.0,4603.0,390.0,1970.0,1.00;0.0,6573.0,390.0,1487.0,1.00;0.0,8060.0,390.0,1469.0,1.00;0.0,9529.0,390.0,728.0,1.00;0.0,53.0,390.0,88.0,1.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.PoiCardNavBarSceneTests.StickyActionShown_BringsTheStickyActionBack_InTheShowOnWallWords_AndARealTapShowsThePointOnTheWall (cap 0.30 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,222.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,625.0,390.0,3978.0,1.00;0.0,4603.0,390.0,1970.0,1.00;0.0,6573.0,390.0,1487.0,1.00;0.0,8060.0,390.0,1469.0,1.00;0.0,9529.0,390.0,728.0,1.00;0.0,53.0,390.0,88.0,1.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 9 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing || TileStories.Tests.PoiCardPagesSceneTests.TheFirstBind_ReadsThePeek_WithNoSizeChange_AndATurnRestsThroughTheKitsGlide (cap 0.45 s): 0.0,794.0,0.0,0.0,1.00;0.0|0.0,795.0,0.0,0.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,0.0,0.0,1.00;0.0,6616.0,0.0,0.0,1.00;0.0,8899.0,0.0,0.0,1.00;0.0,10443.0,0.0,0.0,1.00;0.0,12884.0,0.0,0.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,0.0,0.0,1.00;1.00| || TileStories.Tests.PoiCardPagesSceneTests.TheFirstBind_ReadsThePeek_WithNoSizeChange_AndATurnRestsThroughTheKitsGlide (cap 0.45 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,215.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,618.0,390.0,4961.0,1.00;0.0,5579.0,390.0,2283.0,1.00;0.0,7862.0,390.0,1544.0,1.00;0.0,9406.0,390.0,2441.0,1.00;0.0,11847.0,390.0,1146.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 12 markers revealing || TileStories.Tests.PoiCardPagesSceneTests.UnderReduced_ATurnLandsAtOnce_ThePageChangesAndTheGlideIsDone (cap 0.45 s): 0.0,794.0,0.0,0.0,1.00;0.0|0.0,795.0,0.0,0.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,0.0,0.0,1.00;0.0,6616.0,0.0,0.0,1.00;0.0,8899.0,0.0,0.0,1.00;0.0,10443.0,0.0,0.0,1.00;0.0,12884.0,0.0,0.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,0.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 12 markers revealing || TileStories.Tests.PoiCardShowAfterReadingSceneTests.Scroll_HalfWayTheQuestionWaits_AndTheEndOfTheOneStackShowsIt (cap 0.45 s): 0.0,795.0,390.0,49.0,1.00;0.0|0.0,796.0,390.0,844.0,1.00;0.0,796.0,0.0,0.0,1.00;0.0,1656.0,390.0,4961.0,1.00;0.0,6617.0,390.0,2283.0,1.00;0.0,8900.0,390.0,1544.0,1.00;0.0,10444.0,390.0,2441.0,1.00;0.0,12885.0,390.0,1146.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00|
+[Waits] shared walls reloaded 2 times: TileStories.Tests.PoiCardLayoutSceneTests.Accordion_EveryTargetIsAnEmptyRow_ARealTapOpensOne_OneAtATimeClosesTheOther_AndEscapeFoldsItBeforeTheSheetMoves swapped a card owner for its own device || TileStories.Tests.PoiCardLayoutSceneTests.Tabs_WithTheBarOff_Scrolls_AndACardWithNothingToSwitchBetweenScrolls swapped a card owner for its own device
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 4 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

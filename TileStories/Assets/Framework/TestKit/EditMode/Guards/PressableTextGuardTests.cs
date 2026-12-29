@@ -87,7 +87,7 @@ namespace TileStories.Editor.Tests
         {
             var names = _names;
             CollectionAssert.IsSubsetOf(new[] { "TsButton", "TsIconButton", "TsChip" }, names.Parts.ToList(), "precondition: the kit's tap parts were found");
-            Assert.Contains("MenuButton", names.Single.ToList(), "precondition: a member typed as a kit part was found (PoiCardSheetView.MenuButton)");
+            Assert.Contains("StripFilter", names.Single.ToList(), "precondition: a member typed as a kit part was found (MediaGalleryPage.StripFilter)");
             var bad = new List<string>();
             int read = 0;
             foreach (string root in new[] { "Assets/Framework", "Assets/Apps" })
@@ -102,14 +102,14 @@ namespace TileStories.Editor.Tests
             Assert.IsEmpty(bad, "a kit tap part's words are its Words (TsText); its Button.text is always empty:\n" + string.Join("\n", bad));
         }
 
-        [TestCase("Assert.AreEqual(\"Captions\", panel.MenuButton.text);", 1)]
+        [TestCase("Assert.AreEqual(\"Captions\", panel.StripFilter.text);", 1)]
         [TestCase("var chip = new TsChip(\"x\"); Assert.AreEqual(\"x\", chip.text);", 1)]
         [TestCase("var words = panel.AskChips.Select(c => c.text).ToList();", 1)]
-        [TestCase("Assert.AreEqual(\"Captions\", panel.MenuButton.Words);", 0)]
+        [TestCase("Assert.AreEqual(\"Captions\", panel.StripFilter.Words);", 0)]
         [TestCase("Assert.AreEqual(\"0:00\", panel.TimeText.text);", 0)]
         [TestCase("var names = panel.TopButtons.Select(b => b.text).ToList();", 1)]
         [TestCase("var b = new Button(); b.text = \"x\";", 0)]
-        [TestCase("// panel.MenuButton.text", 0)]
+        [TestCase("// panel.StripFilter.text", 0)]
         public void APlantedRead_IsCounted(string line, int expected)
         {
             Assert.AreEqual(expected, Hits(line, _names).Count, line);

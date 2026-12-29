@@ -4,26 +4,19 @@ using TileStories.Data;
 
 namespace TileStories.Card
 {
-    // The card's LAYOUT applied to its stack (_3.2 section 6.1, steps 13-14): sheet-owned beside NavController, which asks it before every
-    // jump. CardLayoutRule decides; this class only moves the SAME bound slots -- tabs and pages set the sections not shown aside
-    // (BlockStackView.SetParked: unbound, so a hidden section holds no media), the accordion closes the other rows when Open One At A Time
-    // is on (the accordion's rows themselves are the stack's: CardLayoutRule.ShowsCompact). A kind's view never learns the layout.
-    //   - tabs / pages: one section shown (pages: one page; CardPagerView turns them sideways); a jump first shows the section of its
-    //     block; the scroll-spy names the shown section; a rebind of the same point keeps the section shown, another point starts at its first
-    //   - any layout: a jump to a block drawn as a closed row opens that row first
+    // The card's layout applied to its stack: tabs and pages park the sections not shown.
+    // A jump first shows its block's section, from the new section's top; the accordion closes the other rows (One At A Time).
+    // CardLayoutRule decides; this class only moves the same bound slots, and a kind's view never learns the layout.
     public sealed class CardLayoutView
     {
         private readonly BlockStackView _stack;
         private CardNavModel _model;
         private CardNavigationSettings _settings;
-        // The section tabs shows, by key (what a rebind of the same point keeps), and the point it belongs to
         private string _shownKey;
         private string _poi;
 
-        // The layout the shown card is drawn in (CardLayoutRule.Effective: tabs falls back to scroll on a card with nothing to switch between)
         public string Effective { get; private set; } = CardOptions.LayoutScroll;
 
-        // The index in the model's Sections of the section tabs shows (-1 in any other layout)
         public int ShownSection { get; private set; } = -1;
 
         public CardLayoutView(BlockStackView stack)
@@ -32,8 +25,6 @@ namespace TileStories.Card
             _stack.ExpandedChanged += OnExpandedChanged;
         }
 
-        // Before the stack binds a card: the blocks that start set aside (null = none). `model` is built from the same entries with the reveal
-        // the stack will start from, so the first frame already holds only the shown section's views
         public Func<string, bool> ParkedAtBind(CardNavModel model, BlockBindContext context)
         {
             string effective = CardLayoutRule.Effective(context?.Settings?.navigation, model);
@@ -42,7 +33,6 @@ namespace TileStories.Card
             return key => !CardLayoutRule.ShowsWith(SectionOf(model, key), shown);
         }
 
-        // The shown card's map is (re)built (a Show, a reveal): apply its layout -- before NavController binds, so the spy reads it
         public void Bind(CardNavModel model, BlockBindContext context)
         {
             string poi = context?.Poi?.id;
@@ -51,7 +41,6 @@ namespace TileStories.Card
             _settings = context?.Settings?.navigation;
             _poi = poi;
             Effective = CardLayoutRule.Effective(_settings, model);
-            // - the openers' words follow the layout (tabs: none); the parking below refreshes the sheets with it
             _stack.Sheets.OpenerWords = CardLayoutRule.OpenerShowsWords(Effective);
             if (CardLayoutRule.ParksSections(Effective) && shown >= 0) Show(shown);
             else
@@ -62,7 +51,6 @@ namespace TileStories.Card
             }
         }
 
-        // The card closed
         public void Unbind()
         {
             _model = null;
@@ -74,7 +62,6 @@ namespace TileStories.Card
             _stack.Sheets.OpenerWords = true;
         }
 
-        // Tabs: show section `index` -- its blocks get their views back, every other section's are set aside
         public void Show(int index)
         {
             if (_model == null || index < 0 || index >= _model.Sections.Count) return;
@@ -84,19 +71,20 @@ namespace TileStories.Card
             _stack.SetParked(key => !CardLayoutRule.ShowsWith(SectionOf(model, key), index));
         }
 
-        // A jump is about to go to `blockKey` (of section `section`, -1 for a block of none): show its section (tabs), open its row
         public void PrepareJump(string blockKey, int section)
         {
             if (_model == null) return;
-            if (CardLayoutRule.ShowsSectionBeforeJump(Effective) && section >= 0 && section != ShownSection) Show(section);
+            if (CardLayoutRule.ShowsSectionBeforeJump(Effective) && section >= 0 && section != ShownSection)
+            {
+                TileStories.Services.TsScroll.Place(_stack.Scroll, 0f);
+                Show(section);
+            }
             bool closedRow = _stack.CompactRowOf(blockKey) != null && !_stack.IsExpanded(blockKey);
             if (CardLayoutRule.OpensRowBeforeJump(closedRow)) _stack.Expand(blockKey);
         }
 
-        // The section the scroll-spy names, from what it measured
         public int SpySection(int measured) => CardLayoutRule.SpySection(Effective, ShownSection, measured);
 
-        // The target the block spy names, from what it measured (tabs and pages: a block of the section shown, never one of a section set aside)
         public string SpyBlock(string measured)
         {
             bool shownValid = _model != null && ShownSection >= 0 && ShownSection < _model.Sections.Count;
@@ -105,8 +93,6 @@ namespace TileStories.Card
             return CardLayoutRule.SpyBlock(Effective, measured, onShown, first);
         }
 
-        // Each section as the card's reading sees it (ContentSeenRule.HasReadCard): shown now, or set aside -- and then read to its end when
-        // its last target showing content was viewed earlier in this binding (`viewed`: the controller's memory, NavController.HasViewed)
         public IEnumerable<ContentSeenRule.Section> Reading(Func<string, bool> viewed)
         {
             if (_model == null) yield break;
@@ -130,7 +116,6 @@ namespace TileStories.Card
             }
         }
 
-        // A row opened: with Open One At A Time the others close for it (the opened row keeps its place on screen)
         private void OnExpandedChanged(string key)
         {
             if (!_stack.IsExpanded(key)) return;
@@ -139,7 +124,6 @@ namespace TileStories.Card
                 _stack.CollapseFor(other, key);
         }
 
-        // The section kept over a rebind of the same point (found again by key: indices may move), else the first
         private int SectionToShow(CardNavModel model, string poi)
         {
             if (model == null || model.Sections.Count == 0) return -1;
@@ -149,7 +133,6 @@ namespace TileStories.Card
             return 0;
         }
 
-        // The section a block belongs to (-1: no section -- the sources, a nav block, a block not shown yet)
         private static int SectionOf(CardNavModel model, string blockKey)
         {
             for (int i = 0; i < model.Sections.Count; i++)

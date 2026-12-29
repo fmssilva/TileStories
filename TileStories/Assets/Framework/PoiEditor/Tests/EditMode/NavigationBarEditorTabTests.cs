@@ -12,11 +12,9 @@ using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
-    // Detail Card > Navigation > Navigation Bar (_3.3 S4 third round, v5) on the REAL window (PoiEditorWindowHost): the component first in
-    // the section, ON by default, its rows v5's Tweaks -- same names, same order -- above the Preset, the Elements rows replaced by a notice
-    // (and back when it is turned off); an old config drawn is never rewritten; the Bar Groups table showing the five default groups without
-    // writing, its first real click writing them all as ONE undo step; real clicks moving, hiding, adding and deleting a group, real typing
-    // of a group's name; the warnings read from what the window draws, naming things, never keys.
+    // Detail Card > Navigation > Navigation Bar on the real window.
+    // The component first and on by default, its rows in v5's order, the Bar Groups table by real clicks;
+    // 4.2 Next Up is a later row, and the warnings name things, never keys.
     [Category("PoiEditor")]
     public class NavigationBarEditorTabTests
     {
@@ -68,9 +66,17 @@ namespace TileStories.Editor.Tests
         private float Row(string title) => _rows.First(r => r.Title == title).Rect.y;
         private static string Text(string field) => (string)typeof(POIEditorToolWindow).GetField(field, Static).GetValue(null);
 
-        // Unfold a Bar Groups row (the window's own session view state, never saved): its Name, Icon, Colour and Families rows draw
         private void Unfold(string key) =>
             ((HashSet<string>)typeof(POIEditorToolWindow).GetField("_openBarGroups", Instance).GetValue(_window.Editor)).Add(key);
+
+        [Test]
+        public void NextUp_IsALaterRow_TheBarAndTheContentsBlockAreTheCardsWayRound()
+        {
+            var sections = EditorIndex.Shared.Find("card.sections").Node;
+            var nextUp = EditorIndex.AllRows(sections.Rows).Single(r => r.Id == "card.sections.next-up");
+            Assert.AreEqual(EditorIndex.StatusLater, nextUp.Status, "4.2 Next Up waits for a mockup (DC-06)");
+            StringAssert.Contains("DC-06", nextUp.Help, "its help says why");
+        }
 
         [UnityTest]
         public IEnumerator TheComponent_IsFirst_OnByDefault_ItsRowsAreV5s_InOrder_AndOff_NoOldElementRowComesBack_OneUndoStep()
@@ -80,7 +86,6 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(_window.Unsaved, "drawing writes nothing");
             Assert.IsTrue(Nav.bar.enabled, "on by default");
             Assert.Less(Row("Navigation Bar"), Row("Layout"), "the Navigation Bar is the section's first component");
-            // - every row of v5's Tweaks "Navigation Bar", by its name, in its order, inside the component (above Shape's Layout)
             var rows = POIEditorToolWindow.NavigationBarRows;
             for (int i = 0; i < rows.Length; i++)
             {
@@ -107,8 +112,6 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(Nav.bar.enabled, "one real Ctrl+Z turns it on again");
         }
 
-        // The Families dropdown of an opened group starts and ends where the Icon and Colour dropdowns above it do (it sat ~15 pt to the
-        // right: a bare PrefixLabel kept the full label column under the row's indent)
         [UnityTest]
         public IEnumerator AnOpenedGroup_ItsFamiliesDropdown_LinesUpWithItsIconAndColourDropdowns()
         {
@@ -135,7 +138,6 @@ namespace TileStories.Editor.Tests
         public IEnumerator AnOldConfig_DrawsItsUnderTitleAsTop_AndDrawingNeverRewritesIt_APickWritesOnlyItsRow()
         {
             OpenNavigation();
-            // - the old values put in through the window's own edit path (its history knows them), then left to the drawing alone
             Pick(() =>
             {
                 Nav.bar.position = CardOptions.NavBarUnderTitle;
@@ -148,7 +150,6 @@ namespace TileStories.Editor.Tests
             yield return Draw();
             Assert.AreEqual(before, JsonUtility.ToJson(Nav.bar), "two draws of an old bar write nothing (under_title stays as written)");
             Assert.AreEqual(stepsBefore, _window.UndoStepsLeft, "...and add no undo step");
-            // - each option written through the window's own edit path, one undo step each, read back as the card reads it
             var picks = new (string Row, System.Action Edit, System.Func<bool> Took)[]
             {
                 ("Position", () => Nav.bar.position = CardOptions.NavBarTop, () => !NavBarRule.AtBottom(Nav.bar)),
@@ -270,8 +271,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(defaults.Count, Nav.bar.items.Count, "Ctrl+Z gives the group back");
         }
 
-        // DC-123: Bar Actions on the real window -- under the bar's rows, above Bar Groups; the Guide ("menu") its one item, on; a real click
-        // turns it off, a real "+ Add action" adds the next action that fits, a real trash removes it; each one undo step
         [UnityTest]
         public IEnumerator BarActions_TheGuideIsItsItem_RealClicksTurnOffAddAndRemove_EachOneUndoStep()
         {

@@ -7,8 +7,8 @@ using TileStories.Services;
 namespace TileStories.Editor.Tests
 {
     // NavOntologyRule case by case, on the REAL built-in kind definitions.
-    // which block is a navigation (_3.2 step 2, section 2.5) target (rule 1, each exclusion read from the kind's own definition), Show Navigation From (rule 3, with its clamp), the direct
-    // jump of a single target (rule 4) and the bar's More slot (rule 5, with its clamp). CardNavModelTests runs them on The Lamp.
+    // Which block is a target (each exclusion read from the kind's own definition), Show Navigation From with its clamp,
+    // the direct jump of a single target and a section choice from two. CardNavModelTests runs them on The Lamp.
     [Category("Card")]
     public class NavOntologyRuleTests
     {
@@ -97,12 +97,8 @@ namespace TileStories.Editor.Tests
         public void TheLimits_ComeFromTheSettingsType_AndNoSettingsReadsItsDefaults()
         {
             Assert.AreEqual(new CardNavigationSettings().min_blocks, NavOntologyRule.MinBlocks(null));
-            Assert.AreEqual(new CardNavigationSettings().max_slots, NavOntologyRule.MaxSlots(null));
             Assert.AreEqual(CardNavigationSettings.MinBlocksMin, NavOntologyRule.MinBlocks(new CardNavigationSettings { min_blocks = -4 }));
             Assert.AreEqual(CardNavigationSettings.MinBlocksMax, NavOntologyRule.MinBlocks(new CardNavigationSettings { min_blocks = 99 }));
-            Assert.AreEqual(CardNavigationSettings.MaxSlotsMin, NavOntologyRule.MaxSlots(new CardNavigationSettings { max_slots = 0 }));
-            Assert.AreEqual(CardNavigationSettings.MaxSlotsMax, NavOntologyRule.MaxSlots(new CardNavigationSettings { max_slots = 9 }));
-            Assert.AreEqual(4, NavOntologyRule.MaxSlots(new CardNavigationSettings { max_slots = 4 }), "a value in range is kept");
         }
 
         [Test]
@@ -112,13 +108,6 @@ namespace TileStories.Editor.Tests
             Assert.IsNull(NavOntologyRule.DirectTarget(new List<string>()));
             Assert.AreEqual("block_55", NavOntologyRule.DirectTarget(new List<string> { "block_55" }));
             Assert.IsNull(NavOntologyRule.DirectTarget(new List<string> { "block_54", "block_55" }));
-        }
-
-        [TestCase(0, 5, 0), TestCase(4, 5, 4), TestCase(5, 5, 5), TestCase(6, 5, 4), TestCase(8, 5, 4)]
-        [TestCase(3, 3, 3), TestCase(4, 3, 2), TestCase(8, 3, 2)]
-        public void SectionsInBar_AllWhenTheyFit_ElseOneSlotGoesToMore(int sections, int slots, int inBar)
-        {
-            Assert.AreEqual(inBar, NavOntologyRule.SectionsInBar(sections, slots));
         }
 
         [TestCase(0, false)]

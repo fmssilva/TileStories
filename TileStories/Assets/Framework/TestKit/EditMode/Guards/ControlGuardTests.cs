@@ -28,12 +28,8 @@ namespace TileStories.Editor.Tests
         public static readonly Dictionary<string, (int count, string owner)> Allowed = new()
         {
             ["Assets/Framework/Card/Runtime/Blocks/Media/Media.uss"] = (2, "A10"),
-            ["Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss"] = (6, "A7"),
-            ["Assets/Framework/Card/Runtime/Navigation/Screen/NextUpNavView.cs"] = (1, "A7"),
-            ["Assets/Framework/Card/Runtime/Navigation/Screen/ProgressMapNavView.cs"] = (1, "A7"),
             ["Assets/Framework/Card/Runtime/Sheet/Screen/CardParts.uss"] = (2, "A7"),
             ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss"] = (2, "A6"),
-            ["Assets/Framework/Card/Runtime/Time/Screen/CardTimeChip.cs"] = (1, "A8"),
             ["Assets/Framework/Find/Runtime/Screen/Filter/FilterTrayView.cs"] = (2, "A14"),
             ["Assets/Framework/Find/Runtime/Screen/Results/ResultsListView.cs"] = (1, "A14"),
             ["Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss"] = (2, "A14"),

@@ -89,27 +89,19 @@ namespace TileStories.Data
         public List<CardFamilySetting> families = new();
         public string group_by = CardOptions.GroupByFamily;
         public int min_blocks = 8;
-        public int max_slots = 5;
         public bool follow_scroll = true;
         public string jump_raises_to = CardOptions.JumpRaisesFull;
         public string jump_motion = CardOptions.JumpMotionSmooth;
         public string back_button = CardOptions.BackButtonStepDown;
-        public string top = CardOptions.NavNone;
-        public string bottom = CardOptions.NavNone;
-        public string menu = CardOptions.NavNone;
         public string placed_model_control = CardOptions.PlacedModelChip;
         public string show_at = CardOptions.ShowNavHalfAndFull;
         public string hide_on_scroll = CardOptions.HideOnScrollDown;
-        public string labels = CardOptions.LabelsIconAndText;
-        public bool show_counts = false;
         public string layout = CardOptions.LayoutScroll;
         public bool accordion_one_open = false;
         public CardNavBarSettings bar = new();
 
         public const int MinBlocksMin = 2;
         public const int MinBlocksMax = 30;
-        public const int MaxSlotsMin = 3;
-        public const int MaxSlotsMax = 5;
     }
 
     [Serializable]
@@ -410,9 +402,6 @@ namespace TileStories.Data
         public static readonly string[] BackButtons = { BackButtonStepDown, BackButtonNone };
         public static readonly string[] BackButtonLabels = { "Step The Card Down", "Leave It To The App" };
 
-        public const string NavNone = "none";
-        public const string NavNoneLabel = "None";
-
         public const string PlacedModelChip = "chip";
         public const string PlacedModelNone = "none";
         public static readonly string[] PlacedModelControls = { PlacedModelChip, PlacedModelNone };
@@ -432,12 +421,6 @@ namespace TileStories.Data
         public const string HideOnScrollNever = "never";
         public static readonly string[] HideOnScrolls = { HideOnScrollDown, HideOnScrollNever };
         public static readonly string[] HideOnScrollLabels = { "When Scrolling Down", "Never" };
-
-        public const string LabelsIconAndText = "icon_and_text";
-        public const string LabelsIcon = "icon";
-        public const string LabelsText = "text";
-        public static readonly string[] Labels = { LabelsIconAndText, LabelsIcon, LabelsText };
-        public static readonly string[] LabelsLabels = { "Icon And Text", "Icon", "Text" };
 
         public const string LayoutScroll = "scroll";
         public const string LayoutAccordion = "accordion";

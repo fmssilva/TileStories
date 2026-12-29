@@ -2,7 +2,6 @@
 
 ## 7 one glass · domain sheets with their own see-through face; each domain's U-CL round clears its own (_app-tab «Plano por rondas»)
 Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss: background-color: var(--ts-tonal) (one glass)
-Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: background-color: var(--ts-tonal) (one glass)
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: background-color: var(--ts-glass-sheet) (one glass)
 Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss: --surface: var(--ts-glass-sheet) (one glass)
 Assets/Framework/Services/Runtime/Ui/Components/Balloon/Balloon.uss: background-color: var(--ts-mat-paper-tape) (one glass)
@@ -69,20 +68,9 @@ Assets/Framework/Card/Runtime/Elements/Components.uss: color: var(--ts-accent-te
 Assets/Framework/Card/Runtime/Elements/Components.uss: color: var(--ts-ink) (client look)
 Assets/Framework/Card/Runtime/Elements/Components.uss: color: var(--ts-line) (client look)
 Assets/Framework/Card/Runtime/Elements/Components.uss: color: var(--ts-surface) (client look)
-Assets/Framework/Card/Runtime/Navigation/Screen/NavBarView.cs: "--ts-accent" (client look)
-Assets/Framework/Card/Runtime/Navigation/Screen/NavBarView.cs: "--ts-ink" (client look)
-Assets/Framework/Card/Runtime/Navigation/Screen/NavBarView.cs: "--ts-ink-2" (client look)
-Assets/Framework/Card/Runtime/Navigation/Screen/NavBarView.cs: "--ts-surface" (client look)
-Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: background-color: var(--ts-accent) (client look)
-Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: background-color: var(--ts-ink-3) (client look)
 Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: background-color: var(--ts-scrim) (client look)
-Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: background-color: var(--ts-surface) (client look)
 Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: background-color: var(--ts-surface-2) (client look)
-Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: background-color: var(--ts-tonal) (client look)
-Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: border-color: var(--ts-accent) (client look)
 Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: border-color: var(--ts-line) (client look)
-Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: color: var(--ts-accent) (client look)
-Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: color: var(--ts-accent-text) (client look)
 Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: color: var(--ts-ink) (client look)
 Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: color: var(--ts-ink-2) (client look)
 Assets/Framework/Card/Runtime/Rules/Navigation/SectionStyleRule.cs: "--ts-accent" (client look)
@@ -190,18 +178,7 @@ Assets/Framework/Card/Runtime/Elements/Components.uss: .card-text (domain USS bl
 Assets/Framework/Card/Runtime/Elements/Components.uss: .uss (domain USS block)
 Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: .card-menu (domain USS block)
 Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: .card-pager (domain USS block)
-Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: .nav-bar (domain USS block)
-Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: .nav-chip (domain USS block)
-Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: .nav-chips (domain USS block)
 Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: .nav-contents (domain USS block)
-Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: .nav-drawer (domain USS block)
-Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: .nav-facets (domain USS block)
-Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: .nav-item (domain USS block)
-Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: .nav-next-up (domain USS block)
-Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: .nav-pager (domain USS block)
-Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: .nav-progress (domain USS block)
-Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: .nav-tabs (domain USS block)
-Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: .nav-tabs-chips (domain USS block)
 Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: .poi-card-nav (domain USS block)
 Assets/Framework/Card/Runtime/Sheet/Screen/CardParts.uss: .card-block-heading (domain USS block)
 Assets/Framework/Card/Runtime/Sheet/Screen/CardParts.uss: .card-block-slot (domain USS block)
@@ -277,11 +254,7 @@ Assets/Framework/Wall/Runtime/Session/Screen/ArStatus.uss: .ar-pop (domain USS b
 ## 11 raw controls · raw Unity controls and own taps outside the kit (U-KIT-GUARD2 snapshot, U-KIT-AUDIT2 findings); a reason a line
 Assets/Framework/Card/Runtime/Navigation/Screen/CardChromeView.cs: RegisterCallback<PointerUpEvent> x1 (raw control) | why: not in U-KIT-AUDIT2: a lone PointerUp as the chrome's tap → TsTap.Hook: U-CL-CARD-3
 Assets/Framework/Card/Runtime/Navigation/Screen/CardMenuOverlay.cs: new Clickable( x1 (raw control) | why: finding 7: own tap → TsTap.Hook: U-CL-CARD-3
-Assets/Framework/Card/Runtime/Navigation/Screen/DrawerTreeNavView.cs: new ScrollView( x1 (raw control) | why: finding 5: plain ScrollView → TsScroll: U-CL-CARD-3
-Assets/Framework/Card/Runtime/Navigation/Screen/NextUpNavView.cs: new Button( x1 (raw control) | why: finding 10: plain button → TsButton: U-CL-CARD-3
-Assets/Framework/Card/Runtime/Navigation/Screen/ProgressMapNavView.cs: new Button( x1 (raw control) | why: finding 10: plain button → TsButton: U-CL-CARD-3
 Assets/Framework/Card/Runtime/Rules/Blocks/ActionsRule.cs: new Button( x1 (raw control) | why: finding 6 (ActionsBlockView's builder): plain button → TsButton: U-CL-CARD-3
-Assets/Framework/Card/Runtime/Time/Screen/CardTimeChip.cs: new Button( x1 (raw control) | why: finding 10: plain button as a chip → TsChip: U-CL-CARD-3
 Assets/Framework/Find/Runtime/Screen/Filter/FilterTrayView.cs: new Button( x1 (raw control) | why: finding 16: the tray rebuilds TsFilterPanel (own ScrollView, button, toggle): U-CL-FIND
 Assets/Framework/Find/Runtime/Screen/Filter/FilterTrayView.cs: new ScrollView( x1 (raw control) | why: finding 16: the tray rebuilds TsFilterPanel (own ScrollView, button, toggle): U-CL-FIND
 Assets/Framework/Find/Runtime/Screen/Filter/FilterTrayView.cs: new Toggle( x1 (raw control) | why: finding 16: the tray rebuilds TsFilterPanel (own ScrollView, button, toggle): U-CL-FIND
@@ -291,7 +264,6 @@ Assets/Framework/WallTime/Runtime/Control/Screen/TimeControlView.cs: new Button(
 ## 12 motion read · motion read outside the gate UiMotion.Of (U-KIT-GUARD2 snapshot); a reason a line
 
 ## 13 hand scroll · scroll by hand outside TsScroll / PathPage (U-KIT-GUARD2 snapshot); a reason a line
-Assets/Framework/Card/Runtime/Navigation/Screen/DrawerTreeNavView.cs: scrollOffset= x1 (hand scroll) | why: finding 5: the plain ScrollView's offset by hand → TsScroll: U-CL-CARD-3
 Assets/Framework/Services/Runtime/Ui/Components/Timeline/TsTimeline.cs: scrollOffset= x2 (hand scroll) | why: not a hand glide: Drive is TsScroll.GlideTo's drive callback (and the snap/period hold); the refill reset to top is the other: U-KIT-SKEL
 
 ## 14 world by hand · world placement outside the world container (U-KIT-GUARD2 snapshot); a reason a line

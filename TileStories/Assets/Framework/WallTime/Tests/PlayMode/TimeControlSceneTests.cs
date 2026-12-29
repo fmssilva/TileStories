@@ -105,25 +105,26 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle();
             Card.Sheet.SetStop(SheetStopRule.Stop.Full);
             yield return CardTestInput.Settle();
-            var chip = Card.Sheet.Root.Q<Button>(CardTimeChip.ChipName);
-            Assert.IsNotNull(chip, "the chip sits in the card");
-            Assert.AreEqual(DisplayStyle.Flex, chip.resolvedStyle.display, "shown while the wall is away");
-            StringAssert.StartsWith("In 1755", chip.text);
-            var content = chip.parent;
-            int at = content.IndexOf(chip);
+            var chip = Card.Sheet.Root.Q<TsChip>(CardTimeChip.ChipName);
+            Assert.IsNotNull(chip, "the chip sits in the card, a kit chip");
+            var row = chip.parent;
+            Assert.AreEqual(DisplayStyle.Flex, row.resolvedStyle.display, "shown while the wall is away");
+            StringAssert.StartsWith("In 1755", chip.Words);
+            var content = row.parent;
+            int at = content.IndexOf(row);
             Assert.AreEqual(0, content.IndexOf(content.Q(className: "card-hero")), "precondition: the hero first");
             Assert.AreEqual(at + 1, content.IndexOf(content.Q(className: "card-section")), "the chip right above the first section");
             Assert.IsTrue(System.Linq.Enumerable.All(System.Linq.Enumerable.Take(content.Children(), at), c => c.ClassListContains("card-hero") || c.ClassListContains("poi-card__hero-piece")), "only the hero and its pieces above it");
 
             _state.SetTime(_state.Rule.YearsId, Axis.Index("rebuild"), TimeMover.Visitor);
             yield return null;
-            StringAssert.StartsWith("In 1758", chip.text, "it follows the clock");
+            StringAssert.StartsWith("In 1758", chip.Words, "it follows the clock");
 
             Card.Sheet.Stack.Scroll.ScrollTo(chip);
             yield return CardTestInput.Settle(0.3f);
             yield return CardTestInput.Tap(chip.panel, chip.worldBound.center);
             Assert.AreEqual(Axis.Home, Years, 1e-6, "the x takes the wall home");
-            Assert.AreEqual(DisplayStyle.None, chip.resolvedStyle.display, "and the chip goes");
+            Assert.AreEqual(DisplayStyle.None, row.resolvedStyle.display, "and the chip goes");
         }
 
         [UnityTest]
@@ -147,9 +148,9 @@ namespace TileStories.Tests
             yield return null;
             Assert.AreEqual(Axis.Index("y1500"), Years, 1e-3, "the wall at c. 1500");
             Assert.AreEqual(TimeMover.Card, _state.By, "moved by the card");
-            var chip = Card.Sheet.Root.Q<Button>(CardTimeChip.ChipName);
-            StringAssert.StartsWith("In ", chip.text, "the chip says the year");
-            StringAssert.Contains("1500", chip.text);
+            var chip = Card.Sheet.Root.Q<TsChip>(CardTimeChip.ChipName);
+            StringAssert.StartsWith("In ", chip.Words, "the chip says the year");
+            StringAssert.Contains("1500", chip.Words);
         }
 
         [UnityTest]

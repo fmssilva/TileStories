@@ -10,6 +10,7 @@ using UnityEngine.TestTools;
 using UnityEngine.UIElements;
 using TileStories.Card;
 using TileStories.AppShell;
+using TileStories.Data;
 using TileStories.Services;
 using TileStories.Wall;
 using TileStories.WallTime;
@@ -112,6 +113,47 @@ namespace TileStories.Tests
                     yield return CardTestInput.EffectsDone();
                 }
             }
+        }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_NavBar([Values("before", "after", "pill")] string phase)
+        {
+            const string Folder = "rounds/U-CL-CARD-3-C/raw";
+            var shipped = ConfigCopy();
+            if (phase == "pill")
+            {
+                var pill = ConfigCopy();
+                pill.card_settings.navigation.bar.indicator = CardOptions.NavBarIndicatorPill;
+                CardHost.Of(Session).ApplyCardSettings(pill);
+            }
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            try
+            {
+                yield return null;
+                foreach (var (style, mode) in Looks)
+                {
+                    string look = Look(style, mode);
+                    yield return Full();
+                    yield return Print(phase + "_1_full_" + look, Folder);
+                    yield return SectionAtTop("About");
+                    yield return Print(phase + "_2_about_" + look, Folder);
+                    Sheet.SetStop(SheetStopRule.Stop.Half);
+                    yield return CardTestInput.UntilSettled(Sheet, 0.6f);
+                    yield return CardTestInput.EffectsDone();
+                    yield return Frames(6);
+                    yield return Print(phase + "_3_half_" + look, Folder);
+                    var time = WallTimeHost.Of(Session).State;
+                    time.SetTime(time.Rule.YearsId, TimeRule.StopIndex(time.Rule.YearsAxis, "quake"), TimeMover.Visitor);
+                    yield return Full();
+                    Sheet.Stack.Scroll.scrollOffset = new Vector2(0f, Mathf.Max(0f, Sheet.Stack.HeaderView.HeroBottom() - 0.5f * Sheet.Stack.Scroll.contentViewport.layout.height));
+                    yield return Frames(8);
+                    yield return Print(phase + "_4_time_chip_" + look, Folder);
+                    time.Home(TimeMover.Card);
+                    SelectionEventBus.Clear();
+                    yield return CardTestInput.EffectsDone();
+                }
+            }
+            finally { if (phase == "pill") CardHost.Of(Session).ApplyCardSettings(shipped); }
         }
 
         [UnityTest, Explicit("prints")]

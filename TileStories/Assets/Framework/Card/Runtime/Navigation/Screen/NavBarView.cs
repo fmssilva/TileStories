@@ -43,7 +43,7 @@ namespace TileStories.Card
             var items = NavBarRule.Items(navSettings, BlockRegistry.Shared);
             _entries = NavBarRule.Entries(items, model?.Targets, block =>
                 nav != null && nav.TryGetEntry(block, out var entry) ? entry.Family : null,
-                context?.PlaceMedia?.Items?.Count > 0 ? new[] { BuiltInFamilies.Media } : null);
+                context?.PlaceMedia?.Items?.Count ?? 0);
             _actions = model?.Actions ?? System.Array.Empty<ShownItem>();
             _place = context?.Poi?.id;
             var looks = new List<TsNavBar.ItemLook>();
@@ -117,9 +117,9 @@ namespace TileStories.Card
             Words = AppWords.Get(item.Word),
             Icon = item.Icon,
             SelectedIcon = item.Icon,
-            IconToken = "--ts-ink-2",
-            ChosenToken = "--ts-accent",
-            DiscInkToken = NavBarLookRule.InkOn("--ts-accent"),
+            IconToken = NavBarLookRule.IconToken(NavBarLookRule.IconNeutral, null),
+            ChosenToken = NavBarLookRule.ChosenToken(NavBarLookRule.ChosenAccent, null),
+            DiscInkToken = NavBarLookRule.DiscInk(NavBarLookRule.ChosenAccent, NavBarLookRule.ChosenToken(NavBarLookRule.ChosenAccent, null)),
         };
 
         public void SetOverHero(bool overHero) => Drawing.SetOverHero(overHero);
@@ -139,9 +139,7 @@ namespace TileStories.Card
         private TsNavBar.ItemLook ItemLook(NavBarRule.Item item, CardStrings strings)
         {
             string selected = NavBarRule.SelectedColour(Settings);
-            string chosen = selected == CardOptions.NavBarColourInk ? "--ts-ink"
-                : selected == CardOptions.NavBarColourGroup && !string.IsNullOrEmpty(item.ColorToken) ? item.ColorToken
-                : "--ts-accent";
+            string chosen = NavBarLookRule.ChosenToken(selected, item.ColorToken);
             return new TsNavBar.ItemLook
             {
                 Words = NavBarRule.Words(item, strings),
@@ -149,7 +147,7 @@ namespace TileStories.Card
                 SelectedIcon = CardIconKeys.KitKeyOf(item.SelectedIcon),
                 IconToken = NavBarLookRule.IconToken(NavBarRule.IconColour(Settings), item.ColorToken),
                 ChosenToken = chosen,
-                DiscInkToken = selected == CardOptions.NavBarColourInk ? "--ts-surface" : NavBarLookRule.InkOn(chosen),
+                DiscInkToken = NavBarLookRule.DiscInk(selected, chosen),
             };
         }
 

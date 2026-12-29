@@ -1,6 +1,6 @@
-// The card's floating slot: a row resting above the sheet's top edge.
-// A layer before the card's menu layer, holding the placed-model chip; it follows the sheet's top on every geometry change,
-// where FloatingSlotRule.Bottom says (a gap above the sheet, on the screen, never over the kit head's row: ButtonsFoot).
+// The card's floating slot: the placed-model chip above the sheet's seen top.
+// An absolute row in the card layer, before the menu layer; FloatingSlotRule.Bottom places it from the sheet's seen top on every move
+// (a kit spacing gap above the sheet, on the screen, never over the kit head's row: ButtonsFoot).
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -13,7 +13,7 @@ namespace TileStories.Card
 
         public bool IsShown => Root.style.display == DisplayStyle.Flex;
 
-        private static readonly CustomStyleProperty<float> GapProperty = new("--ts-float-gap");
+        private static readonly CustomStyleProperty<float> GapProperty = new("--ts-space-2");
         private readonly PoiCardSheetView _sheet;
         private float _gap;
 
@@ -23,7 +23,10 @@ namespace TileStories.Card
             Root = new VisualElement { name = "poi-card-floating", pickingMode = PickingMode.Ignore };
             Root.AddToClassList("ts-card");
             Root.AddToClassList("ts-theme-default");
-            Root.AddToClassList("poi-card-floating");
+            Root.StretchToParentSize();
+            Root.style.top = StyleKeyword.Auto;
+            Root.style.flexDirection = FlexDirection.Row;
+            Root.style.justifyContent = Justify.FlexEnd;
             Chip = new PlacedModelChipView();
             Chip.Redrawn += Refresh;
             Root.Add(Chip.Root);
@@ -31,6 +34,7 @@ namespace TileStories.Card
 
             sheet.Root.RegisterCallback<GeometryChangedEvent>(_ => Place());
             sheet.Layer.RegisterCallback<GeometryChangedEvent>(_ => Place());
+            sheet.Sheet.HeightChanged += _ => Place();
             Root.RegisterCallback<GeometryChangedEvent>(_ => Place());
             Root.RegisterCallback<CustomStyleResolvedEvent>(OnCustomStyle);
         }
@@ -57,10 +61,11 @@ namespace TileStories.Card
 
         public void Place()
         {
-            float sheet = _sheet.Root.layout.height, layer = _sheet.Layer.layout.height, slot = Root.layout.height;
-            if (float.IsNaN(sheet) || float.IsNaN(layer)) return;
+            Rect layer = _sheet.Layer.worldBound, seen = _sheet.Root.worldBound;
+            float slot = Root.layout.height;
+            if (float.IsNaN(layer.height) || float.IsNaN(seen.yMin) || layer.height <= 0f) return;
             float chrome = _sheet.ButtonsFoot();
-            float bottom = FloatingSlotRule.Bottom(sheet, layer, float.IsNaN(slot) ? 0f : slot, _gap, float.IsNaN(chrome) ? 0f : chrome);
+            float bottom = FloatingSlotRule.Bottom(layer.yMax - seen.yMin, layer.height, float.IsNaN(slot) ? 0f : slot, _gap, float.IsNaN(chrome) ? 0f : chrome);
             if (Root.style.bottom.keyword != StyleKeyword.Undefined || Mathf.Abs(Root.style.bottom.value.value - bottom) > 0.01f)
                 Root.style.bottom = bottom;
         }

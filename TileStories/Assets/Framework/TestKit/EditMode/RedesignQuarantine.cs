@@ -13,7 +13,7 @@ namespace TileStories.Editor.Tests
     {
         public const string ReasonPrefix = "redesign: ";
 
-        public const int Count = 48;
+        public const int Count = 46;
 
         public static readonly IReadOnlyList<string> Entries = new[]
         {
@@ -41,12 +41,10 @@ namespace TileStories.Editor.Tests
             "TileStories.Tests.CardStoryGalleryTests.EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes",
             "TileStories.Tests.CardStoryGalleryTests.TheOpenRow_PlainNudgeShine_AsFrameSequences_TheBrightestFrameAtSevenToOne",
             "TileStories.Tests.CardStoryMediaGalleryTests.EveryMediaSheet_OnItsPage_EveryWidthAndFrame_FitsAndItsWordsReadSevenToOne_InBothModes",
-            "TileStories.Tests.PoiCardFullViewSiblingsSceneTests.TheCardsIcons_RenderAsOneSheet_OnAnUnreadChipAndOnTheChipBeingRead",
             "TileStories.Tests.PoiCardPageChromeSceneTests.AFullBleedPicture_ReachesThePhonesEdges_WhileTheTextKeepsItsGutter",
-            "TileStories.Tests.PoiCardLayoutSceneTests.Tabs_WithTheBarOffAndNeitherBar_UsesTheFamilyPager_AndACardWithNothingToSwitchBetweenScrolls",
             "TileStories.Tests.PoiCardPaintingSceneTests.LampResidential_DrawsItsContentsBlock_AndNothingOfItsCardIsLeftOut",
             "TileStories.Editor.Tests.CardLayoutRuleTests.TheContentsRows_SectionsFirstByDefault_AlwaysForTheCardsOwnBlock_AndEveryBlockWhereAsked",
-            "TileStories.Editor.Tests.CardLayoutRuleTests.TheOpenersWordsAndThePagersName_PerLayout_TabsDropTheOpenersWords_PagesDropThePagersName",
+            "TileStories.Editor.Tests.CardLayoutRuleTests.TheOpenersWords_PerLayout_TabsDropTheOpenersWords",
         };
 
         public static Dictionary<string, string> Declared()

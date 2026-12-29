@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="9" result="Failed(Child)" total="9" passed="6" failed="1" inconclusive="0" skipped="2" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-29 06:57:21Z" end-time="2026-12-29 06:58:29Z" duration="68.067112">
+  <test-suite type="TestSuite" id="3539" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2134" result="Failed" site="Child" start-time="2026-12-29 06:57:21Z" end-time="2026-12-29 06:58:29Z" duration="68.067112" total="9" passed="6" failed="1" inconclusive="0" skipped="2" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="SetUpFixture" id="1052" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="2100" result="Failed" site="Child" start-time="2026-12-29 06:57:21Z" end-time="2026-12-29 06:58:29Z" duration="67.847360" total="9" passed="6" failed="1" inconclusive="0" skipped="2" asserts="0">
+      <properties>
+        <property name="_PID" value="34884" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="3534" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2100" result="Failed" site="Child" start-time="2026-12-29 06:57:21Z" end-time="2026-12-29 06:58:29Z" duration="67.691485" total="9" passed="6" failed="1" inconclusive="0" skipped="2" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="3535" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="2100" result="Failed" site="Child" start-time="2026-12-29 06:57:21Z" end-time="2026-12-29 06:58:29Z" duration="67.677517" total="9" passed="6" failed="1" inconclusive="0" skipped="2" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="2385" name="PoiCardPlaceInArSceneTests" fullname="TileStories.Tests.PoiCardPlaceInArSceneTests" classname="TileStories.Tests.PoiCardPlaceInArSceneTests" runstate="Runnable" testcasecount="9" result="Failed" site="Child" start-time="2026-12-29 06:57:21Z" end-time="2026-12-29 06:58:29Z" duration="67.673597" total="9" passed="6" failed="1" inconclusive="0" skipped="2" asserts="0">
+            <properties>
+              <property name="Category" value="Card" />
+            </properties>
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 1119ms.
+]]></output>
+            <test-case id="2392" name="KeepModelOnSwitch_Off_ARealTapOnAnotherPoint_RemovesTheModel_NothingLeaksAndTheFirstStateIsBack" fullname="TileStories.Tests.PoiCardPlaceInArSceneTests.KeepModelOnSwitch_Off_ARealTapOnAnotherPoint_RemovesTheModel_NothingLeaksAndTheFirstStateIsBack" methodname="KeepModelOnSwitch_Off_ARealTapOnAnotherPoint_RemovesTheModel_NothingLeaksAndTheFirstStateIsBack" classname="TileStories.Tests.PoiCardPlaceInArSceneTests" runstate="Runnable" seed="1126836908" result="Passed" start-time="2026-12-29 06:57:27Z" end-time="2026-12-29 06:57:33Z" duration="6.779450" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="2393" name="KeepModelOnSwitch_OnInTheBlockLibrary_TheModelSurvivesAnotherPointAndAClosedCard_UntilARealTapOnRemoveFromRoom" fullname="TileStories.Tests.PoiCardPlaceInArSceneTests.KeepModelOnSwitch_OnInTheBlockLibrary_TheModelSurvivesAnotherPointAndAClosedCard_UntilARealTapOnRemoveFromRoom" methodname="KeepModelOnSwitch_OnInTheBlockLibrary_TheModelSurvivesAnotherPointAndAClosedCard_UntilARealTapOnRemoveFromRoom" classname="TileStories.Tests.PoiCardPlaceInArSceneTests" runstate="Runnable" seed="514798003" result="Passed" start-time="2026-12-29 06:57:33Z" end-time="2026-12-29 06:57:41Z" duration="7.991214" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="2394" name="KeepModelOnSwitch_TheBlocksOwnTickWinsOverTheLibrarysDefault_InBothDirections" fullname="TileStories.Tests.PoiCardPlaceInArSceneTests.KeepModelOnSwitch_TheBlocksOwnTickWinsOverTheLibrarysDefault_InBothDirections" methodname="KeepModelOnSwitch_TheBlocksOwnTickWinsOverTheLibrarysDefault_InBothDirections" classname="TileStories.Tests.PoiCardPlaceInArSceneTests" runstate="Runnable" seed="1061002343" result="Passed" start-time="2026-12-29 06:57:41Z" end-time="2026-12-29 06:57:51Z" duration="9.734254" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="2391" name="Prints_ChipAtHalf_AndMidRise" fullname="TileStories.Tests.PoiCardPlaceInArSceneTests.Prints_ChipAtHalf_AndMidRise" classname="TileStories.Tests.PoiCardPlaceInArSceneTests" runstate="Explicit" testcasecount="2" result="Skipped" label="Explicit" site="SetUp" start-time="2026-12-29 06:57:51Z" end-time="2026-12-29 06:57:51Z" duration="0.002560" total="2" passed="0" failed="0" inconclusive="0" skipped="2" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <reason>
+                <message><![CDATA[prints]]></message>
+              </reason>
+              <test-case id="2389" name="Prints_ChipAtHalf_AndMidRise(&quot;before&quot;)" fullname="TileStories.Tests.PoiCardPlaceInArSceneTests.Prints_ChipAtHalf_AndMidRise(&quot;before&quot;)" methodname="Prints_ChipAtHalf_AndMidRise" classname="TileStories.Tests.PoiCardPlaceInArSceneTests" runstate="Runnable" seed="1554421488" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="2390" name="Prints_ChipAtHalf_AndMidRise(&quot;after&quot;)" fullname="TileStories.Tests.PoiCardPlaceInArSceneTests.Prints_ChipAtHalf_AndMidRise(&quot;after&quot;)" methodname="Prints_ChipAtHalf_AndMidRise" classname="TileStories.Tests.PoiCardPlaceInArSceneTests" runstate="Runnable" seed="760291022" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+            </test-suite>
+            <test-case id="2386" name="TheLamp_ARealTapLaysTheArchAtItsPlace_FloatingOverItsRing_AtTheHeightEveryScalePromises_AndTheCardDropsToPeek" fullname="TileStories.Tests.PoiCardPlaceInArSceneTests.TheLamp_ARealTapLaysTheArchAtItsPlace_FloatingOverItsRing_AtTheHeightEveryScalePromises_AndTheCardDropsToPeek" methodname="TheLamp_ARealTapLaysTheArchAtItsPlace_FloatingOverItsRing_AtTheHeightEveryScalePromises_AndTheCardDropsToPeek" classname="TileStories.Tests.PoiCardPlaceInArSceneTests" runstate="Runnable" seed="484996819" result="Failed" start-time="2026-12-29 06:57:51Z" end-time="2026-12-29 06:57:55Z" duration="3.491070" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  real_size: landed, free in front of the wall
+  Expected: True
+  But was:  False
+]]></message>
+                <stack-trace><![CDATA[at TileStories.Tests.PoiCardPlaceInArSceneTests+<TheLamp_ARealTapLaysTheArchAtItsPlace_FloatingOverItsRing_AtTheHeightEveryScalePromises_AndTheCardDropsToPeek>d__23.MoveNext () [0x00405] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Card\Tests\PlayMode\PoiCardPlaceInArSceneTests.cs:135
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="2395" name="TheLamp_Placed_TheButtonReadsRemoveFromRoom_AStatusLineShows_TheCardScrollsToTheTopAtPeek_RemoveBringsTheFirstStateBack_InEnglishAndPortuguese" fullname="TileStories.Tests.PoiCardPlaceInArSceneTests.TheLamp_Placed_TheButtonReadsRemoveFromRoom_AStatusLineShows_TheCardScrollsToTheTopAtPeek_RemoveBringsTheFirstStateBack_InEnglishAndPortuguese" methodname="TheLamp_Placed_TheButtonReadsRemoveFromRoom_AStatusLineShows_TheCardScrollsToTheTopAtPeek_RemoveBringsTheFirstStateBack_InEnglishAndPortuguese" classname="TileStories.Tests.PoiCardPlaceInArSceneTests" runstate="Runnable" seed="1410072577" result="Passed" start-time="2026-12-29 06:57:55Z" end-time="2026-12-29 06:58:05Z" duration="10.198086" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 40ms.
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="2387" name="TheLamp_ThePlacedArchShowsInTheGameView_RemoveTakesItAway_ASecondReplacesIt_LosingTheWallDisables_ClosingLeavesNothing" fullname="TileStories.Tests.PoiCardPlaceInArSceneTests.TheLamp_ThePlacedArchShowsInTheGameView_RemoveTakesItAway_ASecondReplacesIt_LosingTheWallDisables_ClosingLeavesNothing" methodname="TheLamp_ThePlacedArchShowsInTheGameView_RemoveTakesItAway_ASecondReplacesIt_LosingTheWallDisables_ClosingLeavesNothing" classname="TileStories.Tests.PoiCardPlaceInArSceneTests" runstate="Runnable" seed="33626963" result="Passed" start-time="2026-12-29 06:58:05Z" end-time="2026-12-29 06:58:16Z" duration="10.842309" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [ArSession] Lost (was Tracking)
+TileStories: [ArSession] Tracking (was Lost)
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="2388" name="WithAModelPlaced_AtEveryStop_AFingerOnTheXOrSettingsLandsOnThatMark_NeverOnTheChip" fullname="TileStories.Tests.PoiCardPlaceInArSceneTests.WithAModelPlaced_AtEveryStop_AFingerOnTheXOrSettingsLandsOnThatMark_NeverOnTheChip" methodname="WithAModelPlaced_AtEveryStop_AFingerOnTheXOrSettingsLandsOnThatMark_NeverOnTheChip" classname="TileStories.Tests.PoiCardPlaceInArSceneTests" runstate="Runnable" seed="352652142" result="Passed" start-time="2026-12-29 06:58:16Z" end-time="2026-12-29 06:58:27Z" duration="11.088836" asserts="0">
+              <properties>
+                <property name="Category" value="CardSmoke" />
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 37ms.
+[Waits] UntilSettled hit its cap 20 times: SearchSceneFixture's ready wait: 9 markers revealing || TileStories.Tests.PoiCardPlaceInArSceneTests.KeepModelOnSwitch_Off_ARealTapOnAnotherPoint_RemovesTheModel_NothingLeaksAndTheFirstStateIsBack (cap 0.45 s): 0.0,794.0,0.0,0.0,1.00;0.0|0.0,795.0,0.0,0.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,0.0,0.0,1.00;0.0,6616.0,0.0,0.0,1.00;0.0,8899.0,0.0,0.0,1.00;0.0,10443.0,0.0,0.0,1.00;0.0,12997.0,0.0,0.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,0.0,0.0,1.00;1.00| || TileStories.Tests.PoiCardPlaceInArSceneTests.KeepModelOnSwitch_Off_ARealTapOnAnotherPoint_RemovesTheModel_NothingLeaksAndTheFirstStateIsBack (cap 0.45 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,215.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,618.0,390.0,4961.0,1.00;0.0,5579.0,390.0,2283.0,1.00;0.0,7862.0,390.0,1544.0,1.00;0.0,9406.0,390.0,2554.0,1.00;0.0,11960.0,390.0,1146.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.PoiCardPlaceInArSceneTests.KeepModelOnSwitch_OnInTheBlockLibrary_TheModelSurvivesAnotherPointAndAClosedCard_UntilARealTapOnRemoveFromRoom (cap 0.45 s): 0.0,794.0,0.0,0.0,1.00;0.0|0.0,795.0,0.0,0.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,0.0,0.0,1.00;0.0,6616.0,0.0,0.0,1.00;0.0,8899.0,0.0,0.0,1.00;0.0,10443.0,0.0,0.0,1.00;0.0,12997.0,0.0,0.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,0.0,0.0,1.00;1.00| || TileStories.Tests.PoiCardPlaceInArSceneTests.KeepModelOnSwitch_OnInTheBlockLibrary_TheModelSurvivesAnotherPointAndAClosedCard_UntilARealTapOnRemoveFromRoom (cap 0.45 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,215.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,618.0,390.0,4961.0,1.00;0.0,5579.0,390.0,2283.0,1.00;0.0,7862.0,390.0,1544.0,1.00;0.0,9406.0,390.0,2554.0,1.00;0.0,11960.0,390.0,1146.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.PoiCardPlaceInArSceneTests.KeepModelOnSwitch_OnInTheBlockLibrary_TheModelSurvivesAnotherPointAndAClosedCard_UntilARealTapOnRemoveFromRoom (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,4961.0,1.00;0.0,6616.0,390.0,2283.0,1.00;0.0,8899.0,390.0,1544.0,1.00;0.0,10443.0,390.0,2581.0,1.00;0.0,13024.0,390.0,1146.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.PoiCardPlaceInArSceneTests.KeepModelOnSwitch_TheBlocksOwnTickWinsOverTheLibrarysDefault_InBothDirections (cap 0.45 s): 0.0,794.0,0.0,0.0,1.00;0.0|0.0,795.0,0.0,0.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,0.0,0.0,1.00;0.0,6616.0,0.0,0.0,1.00;0.0,8899.0,0.0,0.0,1.00;0.0,10443.0,0.0,0.0,1.00;0.0,12884.0,0.0,0.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,0.0,0.0,1.00;1.00| || TileStories.Tests.PoiCardPlaceInArSceneTests.KeepModelOnSwitch_TheBlocksOwnTickWinsOverTheLibrarysDefault_InBothDirections (cap 0.45 s): 0.0,204.0,390.0,640.0,1.00;0.0|0.0,205.0,390.0,465.0,1.00;8.0,590.0,374.0,215.0,1.00;0.0,205.0,0.0,0.0,1.00;0.0,821.0,390.0,4961.0,1.00;0.0,5782.0,390.0,2283.0,1.00;0.0,8065.0,390.0,1544.0,1.00;0.0,9609.0,390.0,2441.0,1.00;0.0,12050.0,390.0,1146.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.PoiCardPlaceInArSceneTests.KeepModelOnSwitch_TheBlocksOwnTickWinsOverTheLibrarysDefault_InBothDirections (cap 0.45 s): 0.0,794.0,0.0,0.0,1.00;0.0|0.0,795.0,0.0,0.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,0.0,0.0,1.00;0.0,6616.0,0.0,0.0,1.00;0.0,8899.0,0.0,0.0,1.00;0.0,10443.0,0.0,0.0,1.00;0.0,12884.0,0.0,0.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,0.0,0.0,1.00;1.00| || TileStories.Tests.PoiCardPlaceInArSceneTests.KeepModelOnSwitch_TheBlocksOwnTickWinsOverTheLibrarysDefault_InBothDirections (cap 0.45 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,215.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,618.0,390.0,4961.0,1.00;0.0,5579.0,390.0,2283.0,1.00;0.0,7862.0,390.0,1544.0,1.00;0.0,9406.0,390.0,2441.0,1.00;0.0,11847.0,390.0,1146.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.PoiCardPlaceInArSceneTests.TheLamp_ARealTapLaysTheArchAtItsPlace_FloatingOverItsRing_AtTheHeightEveryScalePromises_AndTheCardDropsToPeek (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,4961.0,1.00;0.0,6616.0,390.0,2283.0,1.00;0.0,8899.0,390.0,1544.0,1.00;0.0,10443.0,390.0,2441.0,1.00;0.0,12884.0,390.0,1146.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 9 markers revealing || TileStories.Tests.PoiCardPlaceInArSceneTests.TheLamp_Placed_TheButtonReadsRemoveFromRoom_AStatusLineShows_TheCardScrollsToTheTopAtPeek_RemoveBringsTheFirstStateBack_InEnglishAndPortuguese (cap 0.45 s): 0.0,794.0,0.0,0.0,1.00;0.0|0.0,795.0,0.0,0.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,0.0,0.0,1.00;0.0,6616.0,0.0,0.0,1.00;0.0,8899.0,0.0,0.0,1.00;0.0,10443.0,0.0,0.0,1.00;0.0,12884.0,0.0,0.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,0.0,0.0,1.00;1.00| || TileStories.Tests.PoiCardPlaceInArSceneTests.TheLamp_Placed_TheButtonReadsRemoveFromRoom_AStatusLineShows_TheCardScrollsToTheTopAtPeek_RemoveBringsTheFirstStateBack_InEnglishAndPortuguese (cap 0.45 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,215.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,618.0,390.0,4961.0,1.00;0.0,5579.0,390.0,2283.0,1.00;0.0,7862.0,390.0,1544.0,1.00;0.0,9406.0,390.0,2441.0,1.00;0.0,11847.0,390.0,1146.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.PoiCardPlaceInArSceneTests.TheLamp_Placed_TheButtonReadsRemoveFromRoom_AStatusLineShows_TheCardScrollsToTheTopAtPeek_RemoveBringsTheFirstStateBack_InEnglishAndPortuguese (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,5107.0,1.00;0.0,6762.0,390.0,2348.0,1.00;0.0,9110.0,390.0,1544.0,1.00;0.0,10654.0,390.0,2558.0,1.00;0.0,13212.0,390.0,1146.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.PoiCardPlaceInArSceneTests.TheLamp_Placed_TheButtonReadsRemoveFromRoom_AStatusLineShows_TheCardScrollsToTheTopAtPeek_RemoveBringsTheFirstStateBack_InEnglishAndPortuguese (cap 0.45 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,222.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,625.0,390.0,5107.0,1.00;0.0,5732.0,390.0,2348.0,1.00;0.0,8080.0,390.0,1544.0,1.00;0.0,9624.0,390.0,2558.0,1.00;0.0,12182.0,390.0,1146.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.PoiCardPlaceInArSceneTests.TheLamp_ThePlacedArchShowsInTheGameView_RemoveTakesItAway_ASecondReplacesIt_LosingTheWallDisables_ClosingLeavesNothing (cap 0.45 s): 0.0,794.0,0.0,0.0,1.00;0.0|0.0,795.0,0.0,0.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,0.0,0.0,1.00;0.0,6616.0,0.0,0.0,1.00;0.0,8899.0,0.0,0.0,1.00;0.0,10443.0,0.0,0.0,1.00;0.0,12884.0,0.0,0.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,0.0,0.0,1.00;1.00| || TileStories.Tests.PoiCardPlaceInArSceneTests.TheLamp_ThePlacedArchShowsInTheGameView_RemoveTakesItAway_ASecondReplacesIt_LosingTheWallDisables_ClosingLeavesNothing (cap 0.45 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,215.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,618.0,390.0,4961.0,1.00;0.0,5579.0,390.0,2283.0,1.00;0.0,7862.0,390.0,1544.0,1.00;0.0,9406.0,390.0,2441.0,1.00;0.0,11847.0,390.0,1146.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.PoiCardPlaceInArSceneTests.WithAModelPlaced_AtEveryStop_AFingerOnTheXOrSettingsLandsOnThatMark_NeverOnTheChip (cap 0.45 s): 0.0,795.0,390.0,49.0,1.00;0.0|0.0,796.0,390.0,844.0,1.00;0.0,796.0,0.0,0.0,1.00;0.0,1656.0,390.0,4961.0,1.00;0.0,6617.0,390.0,2283.0,1.00;0.0,8900.0,390.0,1544.0,1.00;0.0,10444.0,390.0,2441.0,1.00;0.0,12885.0,390.0,1146.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 12 markers revealing
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 1 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

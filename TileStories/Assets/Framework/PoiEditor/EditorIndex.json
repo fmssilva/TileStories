@@ -18371,10 +18371,10 @@
        "id": "card.sections.next-up",
        "name": "Next Up",
        "kind": "row",
-       "status": "decided",
+       "status": "later",
        "data": "D.card.secCfg",
        "part": "s2",
-       "help": "The next section's link.",
+       "help": "The next section's link (DC-06: off by default; rebuilt from a mockup if wanted).",
        "block": "M1"
       }
      ]

@@ -301,13 +301,9 @@ namespace TileStories.Editor.Tests
                                 "jump_raises_to" => CardOptions.JumpRaisesKeep,
                                 "jump_motion" => CardOptions.JumpMotionInstant,
                                 "back_button" => CardOptions.BackButtonNone,
-                                "top" => BuiltInNavElements.KindChips,
-                                "bottom" => BuiltInNavElements.BarSheet,
-                                "menu" => BuiltInNavElements.DrawerTree,
                                 "placed_model_control" => CardOptions.PlacedModelNone,
                                 "show_at" => CardOptions.ShowNavFullOnly,
                                 "hide_on_scroll" => CardOptions.HideOnScrollNever,
-                                "labels" => CardOptions.LabelsIcon,
                                 "layout" => CardOptions.LayoutAccordion,
                                 _ => CardOptions.BlockOrderEndFamiliesLast,
                             })));
@@ -341,8 +337,8 @@ namespace TileStories.Editor.Tests
                     edits.Add((f.Name, s => (s.dock ??= new CardDockSettings()).height_cm.Add(new CardDockHeight { family = BuiltInFamilies.About, cm = 7.5f })));
                 else Assert.Fail("no edit for card_settings field " + f.Name);
             }
-            Assert.AreEqual(10 + 1 + 8 + 20 + 3, edits.Count,
-                "every card_settings field (walked by reflection) has an edit: 10 wall-level (sections, on_the_wall and dock among them; the languages are the wall's own) + 1 components + 8 container (no keep_audio_on_close: Média owns the sound) (no reduce_motion: the app's motion level, U-CL-CARD-MOTION) (no top_band: the head is the kit bar, U-CL-CARD-2) + 20 navigation (bar the 20th) + 3 demo card");
+            Assert.AreEqual(10 + 1 + 8 + 14 + 3, edits.Count,
+                "every card_settings field (walked by reflection) has an edit: 10 wall-level (sections, on_the_wall and dock among them; the languages are the wall's own) + 1 components + 8 container (no keep_audio_on_close: Média owns the sound) (no reduce_motion: the app's motion level, U-CL-CARD-MOTION) (no top_band: the head is the kit bar, U-CL-CARD-2) + 14 navigation (bar the 14th; the old elements' keys gone, U-CL-CARD-3-C) + 3 demo card");
 
             foreach (var (name, change) in edits)
             {

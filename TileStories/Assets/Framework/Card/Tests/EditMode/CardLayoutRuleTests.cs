@@ -9,10 +9,9 @@ using TileStories.Data;
 
 namespace TileStories.Editor.Tests
 {
-    // The card's layouts (_3.2 section 6.1, step 13) as pure rules, on the SHIPPED LivingRoom wall through the real BlockStackBuilder and
-    // registry: which layout a card is really drawn in (tabs needs sections to switch between), which blocks the accordion draws as rows,
-    // what a jump does first per layout, what the spy names, the Text Tabs fallback, Open One At A Time (AccordionRule, shared with the
-    // contents list), where the stack rests after a row closes, the contents block's Rows rule, and the spy at the end of a tabs card.
+    // The card's layouts as pure rules, on the shipped LivingRoom wall.
+    // Which layout a card is drawn in (tabs and pages need the bar and sections), what a jump does first,
+    // what the spy names, Open One At A Time, and the contents block's Rows rule.
     [Category("Card")]
     public class CardLayoutRuleTests
     {
@@ -22,7 +21,6 @@ namespace TileStories.Editor.Tests
 
         protected const string LampReligious = "lamp_religious";
 
-        // - the shipped wall with the framework navigation: these tests measure the framework
         protected static WallConfigData Shipped() => ShippedWall.WithFrameworkNavigation();
 
         protected static List<BlockStackBuilder.Entry> Stack(WallConfigData config, string poiId) =>
@@ -31,13 +29,8 @@ namespace TileStories.Editor.Tests
         protected static CardNavModel Model(WallConfigData config, string poiId) =>
             CardNavModel.Build(Stack(config, poiId), BlockRegistry.Shared, config.card_settings);
 
-        protected static CardNavigationSettings Nav(string layout, bool oneOpen = false, string top = null, string bottom = null)
-        {
-            var nav = new CardNavigationSettings { layout = layout, accordion_one_open = oneOpen };
-            if (top != null) nav.top = top;
-            if (bottom != null) nav.bottom = bottom;
-            return nav;
-        }
+        protected static CardNavigationSettings Nav(string layout, bool oneOpen = false) =>
+            new CardNavigationSettings { layout = layout, accordion_one_open = oneOpen };
 
         [Test]
         public void TheLayout_IsScrollByDefault_AndForAnythingUnknown()
@@ -50,17 +43,13 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(CardOptions.LayoutTabs, CardLayoutRule.Layout(Nav(CardOptions.LayoutTabs)));
             Assert.AreEqual(CardOptions.LayoutPages, CardLayoutRule.Layout(Nav(CardOptions.LayoutPages)));
             Assert.AreEqual(CardOptions.LayoutScroll, CardLayoutRule.Layout(Nav("bento")), "a retired layout reads as scroll");
-            // - offered, never the default (Paul 2023, scrolljacking: changing the scroll direction disorients)
             Assert.AreNotEqual(CardOptions.LayoutPages, new CardNavigationSettings().layout);
             CollectionAssert.AreEqual(new[] { "scroll", "accordion", "tabs", "pages" }, CardOptions.Layouts, "the Editor's order: Scroll first");
             Assert.AreEqual("Pages", CardOptions.LayoutLabels[System.Array.IndexOf(CardOptions.Layouts, CardOptions.LayoutPages)]);
         }
 
-        // Pages are tabs turned sideways: the same "sections to switch between" rule on the shipped wall, the same parking, the shown section
-        // as the spy, a jump showing its section first -- and the Family Pager in the top slot whatever the Top Bar says (its chevrons are
-        // the way between pages without a swipe)
         [Test]
-        public void Pages_LikeTabs_NeedSectionsToSwitchBetween_ParkTheOthers_AndAlwaysUseTheFamilyPager()
+        public void Pages_LikeTabs_NeedSectionsToSwitchBetween_ParkTheOthers_AndTheBar()
         {
             var config = Shipped();
             config.card_settings.navigation.layout = CardOptions.LayoutPages;
@@ -78,17 +67,10 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(CardLayoutRule.ShowsSectionBeforeJump(CardOptions.LayoutPages), "a jump turns to its block's page first");
             Assert.AreEqual(2, CardLayoutRule.SpySection(CardOptions.LayoutPages, 2, 6), "the page shown, whatever the scroll measured");
 
-            string none = CardOptions.NavNone;
-            foreach (var (top, bottom) in new[] { (none, none), ("text_tabs", none), ("icon_tabs", "bottom_bar"), (none, "bottom_bar") })
-                Assert.AreEqual(BuiltInNavElements.FamilyPager, CardLayoutRule.TopElement(Nav(CardOptions.LayoutPages, top: top, bottom: bottom)),
-                    "pages with Top Bar " + top + " / Bottom Bar " + bottom);
-            // - through the slot rule the card draws: The Lamp in pages holds the Family Pager, a REGISTERED top element
-            Assert.AreEqual(BuiltInNavElements.FamilyPager, NavSlotRule.TopElement(nav, Model(config, Lamp),
-                key => NavElementRegistry.Shared.TryGet(key, out var d) && d.Slot == NavSlotKeys.Top ? d : null));
+            config.card_settings.navigation.bar.enabled = false;
+            Assert.AreEqual(CardOptions.LayoutScroll, CardLayoutRule.Effective(nav, Model(config, Lamp)), "no bar, no way between pages: scroll");
         }
 
-        // Tabs needs something to switch between: The Lamp (56 targets, 8 sections) is drawn in tabs; Lamp - Military (4 targets, under Show
-        // Navigation From) and Lamp - Religious (the header alone) scroll -- they would otherwise hide blocks behind a bar they never draw
         [Test]
         public void Tabs_IsUsedOnlyWhereTheCardHasSectionsToSwitchBetween_AndTheAccordionEverywhere()
         {
@@ -101,7 +83,6 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(military.ShowsNavigation, "precondition: Lamp - Military is under Show Navigation From");
             Assert.AreEqual(CardOptions.LayoutScroll, CardLayoutRule.Effective(config.card_settings.navigation, military));
             Assert.AreEqual(CardOptions.LayoutScroll, CardLayoutRule.Effective(config.card_settings.navigation, Model(config, LampReligious)));
-            // - Show Navigation From lowered to 2: Military shows navigation, and its sections decide (one tab is not a choice)
             config.card_settings.navigation.min_blocks = 2;
             var lowered = Model(config, LampMilitary);
             Assert.AreEqual(lowered.Sections.Count >= 2 ? CardOptions.LayoutTabs : CardOptions.LayoutScroll,
@@ -112,27 +93,24 @@ namespace TileStories.Editor.Tests
                 Assert.AreEqual(CardOptions.LayoutAccordion, CardLayoutRule.Effective(config.card_settings.navigation, Model(config, poi)), poi + ": rows need no bar");
         }
 
-        // The accordion draws every navigation TARGET as a row -- counted with the reveal gate open, so the Show After Reading question is a
-        // (hidden) row too -- and nothing else: the header, the sticky CTA footer, the two sources (meta: no target)
         [Test]
         public void TheAccordion_DrawsEveryTargetAsARow_TheWaitingQuestionToo_AndNothingElse()
         {
             var config = Shipped();
             var entries = Stack(config, Lamp);
-            Assert.AreEqual(61, entries.Count, "precondition: The Lamp's 61 blocks");
+            Assert.AreEqual(46, entries.Count, "precondition: The Lamp's 46 blocks");
             var scroll = Nav(CardOptions.LayoutScroll);
             Assert.IsFalse(entries.Any(e => CardLayoutRule.ShowsCompact(scroll, e, BlockRegistry.Shared)), "scroll: the shipped blocks are all inline");
 
             var accordion = Nav(CardOptions.LayoutAccordion);
             var rows = entries.Where(e => CardLayoutRule.ShowsCompact(accordion, e, BlockRegistry.Shared)).Select(e => e.Instance.key).ToList();
             var targets = CardNavModel.Build(entries, BlockRegistry.Shared, config.card_settings, _ => true).Targets;
-            Assert.AreEqual(57, targets.Count, "precondition: 56 targets, 57 once the question is revealed");
+            Assert.AreEqual(42, targets.Count, "precondition: 41 targets, 42 once the question is revealed");
             CollectionAssert.AreEquivalent(targets, rows, "a row for exactly the targets, the waiting question included");
             CollectionAssert.IsSubsetOf(new[] { "block_44" }, rows, "the true / false question that waits for the reading");
             foreach (string whole in new[] { "block_1", "block_19", "block_15", "block_16" })
                 CollectionAssert.DoesNotContain(rows, whole, whole + " stays drawn whole (header, sticky CTA, sources)");
 
-            // - an Expandable block is a row in any layout (its own display)
             var expandable = entries.First(e => e.Instance.key == "block_2");
             expandable.Instance.display = CardOptions.DisplayExpandable;
             Assert.IsTrue(CardLayoutRule.ShowsCompact(scroll, expandable, BlockRegistry.Shared));
@@ -160,8 +138,6 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(CardLayoutRule.ShowsWith(2, 4));
         }
 
-        // Audit F2-3 (the Story preset): with no section of the page measured yet the spy falls back to the card's FIRST target, a block of a
-        // page set aside; the page's own first block is the one being read. Only tabs and pages set sections aside
         [Test]
         public void TheBlockSpy_InTabsAndPages_NeverNamesABlockOfASectionSetAside_ButTheShownSectionsFirst()
         {
@@ -191,8 +167,6 @@ namespace TileStories.Editor.Tests
             Assert.IsNull(AccordionRule.ClosedByBack(new List<string>()));
         }
 
-        // NN/g mobile accordions: opening never scrolls; closing a row whose header scrolled off brings the header back; a row closed FOR
-        // another (One At A Time) above it keeps the opened row where it is on screen
         [Test]
         public void AfterARowCloses_ItsHeaderComesBackIfItScrolledOff_AndARowOpenedForItKeepsItsPlace()
         {
@@ -207,8 +181,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(400f, AccordionRule.OffsetAfterClosingFor(400f, 200f, 300f, float.NaN), "no opened row measured: nothing moves");
         }
 
-        // The contents block's Rows: Sections First by default and for the block the card inserts (always), Every Block when a POI's block
-        // or the wall's Block Library says so
         [Ignore("redesign: the Contents rows' rule (nav_contents); the kept navigation elements' rebuild after the pilot, M12a")]
         [Test]
         public void TheContentsRows_SectionsFirstByDefault_AlwaysForTheCardsOwnBlock_AndEveryBlockWhereAsked()
@@ -238,8 +210,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(0, NavContentsRule.ReadCount(null, _ => true));
         }
 
-        // Tabs sets the other sections aside: their first targets are not laid out (infinite tops). At the end of the shown section the spy
-        // must name the last section that IS laid out, never a hidden one
         [Test]
         public void AtTheEnd_TheSpyNamesTheLastLaidOutSection_NeverAHiddenOne()
         {
@@ -251,24 +221,18 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(0, NavScrollRule.CurrentSection(new List<float> { 0f, float.NaN }, 900f, 1500f, 600f), "a NaN top counts as not laid out");
         }
 
-        // The opener in each layout (_3.3 R16, the P4.4c1 review): tabs -- the strip names the section, the opener says no words; pages -- the
-        // opener IS the page's title, so the Family Pager says only its place; scroll, accordion and bento as P4.4c1 left them. Every layout
-        // the Editor offers is answered (an unknown one reads as scroll through Layout / Effective first)
-        [Ignore("redesign: the Cards openers' words and the Family Pager's name per layout; the kept navigation elements' rebuild after the pilot, M12a")]
+        [Ignore("redesign: the Cards openers' words per layout; the kept navigation elements' rebuild after the pilot, M12a")]
         [Test]
-        public void TheOpenersWordsAndThePagersName_PerLayout_TabsDropTheOpenersWords_PagesDropThePagersName()
+        public void TheOpenersWords_PerLayout_TabsDropTheOpenersWords()
         {
             foreach (string layout in CardOptions.Layouts)
             {
-                bool tabs = layout == CardOptions.LayoutTabs, pages = layout == CardOptions.LayoutPages;
+                bool tabs = layout == CardOptions.LayoutTabs;
                 Assert.AreEqual(!tabs, CardLayoutRule.OpenerShowsWords(layout), layout + ": the opener says its words unless the strip names the section");
-                Assert.AreEqual(!pages, CardLayoutRule.PagerNamesTheSection(layout), layout + ": the pager names the section unless the opener is the page's title");
             }
-            // - a card too short for tabs / pages falls back to scroll (Effective): its openers speak and a pager picked there names its section
             var fallback = CardLayoutRule.Effective(new CardNavigationSettings { layout = CardOptions.LayoutTabs }, null);
             Assert.AreEqual(CardOptions.LayoutScroll, fallback, "precondition: no model, no choice between sections -> scroll");
             Assert.IsTrue(CardLayoutRule.OpenerShowsWords(fallback));
-            Assert.IsTrue(CardLayoutRule.PagerNamesTheSection(CardLayoutRule.Effective(new CardNavigationSettings { layout = CardOptions.LayoutPages }, null)));
         }
     }
 }

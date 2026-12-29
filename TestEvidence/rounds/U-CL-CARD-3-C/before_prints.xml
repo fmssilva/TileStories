@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Passed" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-29 05:14:44Z" end-time="2026-12-29 05:15:42Z" duration="58.3396385">
+  <test-suite type="TestSuite" id="3537" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2132" result="Passed" start-time="2026-12-29 05:14:44Z" end-time="2026-12-29 05:15:42Z" duration="58.339639" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1052" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="2098" result="Passed" start-time="2026-12-29 05:14:44Z" end-time="2026-12-29 05:15:42Z" duration="58.136076" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="34884" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="3532" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2098" result="Passed" start-time="2026-12-29 05:14:44Z" end-time="2026-12-29 05:15:42Z" duration="57.974946" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="3533" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="2098" result="Passed" start-time="2026-12-29 05:14:44Z" end-time="2026-12-29 05:15:42Z" duration="57.958751" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1778" name="CardBodyPrintsSceneTests" fullname="TileStories.Tests.CardBodyPrintsSceneTests" classname="TileStories.Tests.CardBodyPrintsSceneTests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-29 05:14:44Z" end-time="2026-12-29 05:15:24Z" duration="40.426902" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Card" />
+            </properties>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 1254ms.
+]]></output>
+            <test-suite type="ParameterizedMethod" id="1782" name="Prints_NavBar" fullname="TileStories.Tests.CardBodyPrintsSceneTests.Prints_NavBar" classname="TileStories.Tests.CardBodyPrintsSceneTests" runstate="Explicit" testcasecount="2" result="Passed" start-time="2026-12-29 05:14:50Z" end-time="2026-12-29 05:15:21Z" duration="30.844094" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <test-case id="1780" name="Prints_NavBar(&quot;before&quot;)" fullname="TileStories.Tests.CardBodyPrintsSceneTests.Prints_NavBar(&quot;before&quot;)" methodname="Prints_NavBar" classname="TileStories.Tests.CardBodyPrintsSceneTests" runstate="Runnable" seed="1955025072" result="Passed" start-time="2026-12-29 05:14:50Z" end-time="2026-12-29 05:15:21Z" duration="30.800393" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 66ms.
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestFixture" id="2383" name="PoiCardPlaceInArSceneTests" fullname="TileStories.Tests.PoiCardPlaceInArSceneTests" classname="TileStories.Tests.PoiCardPlaceInArSceneTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-29 05:15:24Z" end-time="2026-12-29 05:15:42Z" duration="17.526857" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Card" />
+            </properties>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 63ms.
+]]></output>
+            <test-suite type="ParameterizedMethod" id="2389" name="Prints_ChipAtHalf_AndMidRise" fullname="TileStories.Tests.PoiCardPlaceInArSceneTests.Prints_ChipAtHalf_AndMidRise" classname="TileStories.Tests.PoiCardPlaceInArSceneTests" runstate="Explicit" testcasecount="2" result="Passed" start-time="2026-12-29 05:15:27Z" end-time="2026-12-29 05:15:40Z" duration="13.305510" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <test-case id="2387" name="Prints_ChipAtHalf_AndMidRise(&quot;before&quot;)" fullname="TileStories.Tests.PoiCardPlaceInArSceneTests.Prints_ChipAtHalf_AndMidRise(&quot;before&quot;)" methodname="Prints_ChipAtHalf_AndMidRise" classname="TileStories.Tests.PoiCardPlaceInArSceneTests" runstate="Runnable" seed="1865438346" result="Passed" start-time="2026-12-29 05:15:27Z" end-time="2026-12-29 05:15:40Z" duration="13.281576" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+[U-CL-CARD-3-C] chip True slot (x:0.00, y:-346.00, width:390.00, height:64.00) sheet (x:0.00, y:506.00, width:390.00, height:338.00)
+[U-CL-CARD-3-C] chip True slot (x:0.00, y:-346.00, width:390.00, height:64.00) sheet (x:0.00, y:506.00, width:390.00, height:338.00)
+[U-CL-CARD-3-C] chip True slot (x:0.00, y:-346.00, width:390.00, height:64.00) sheet (x:0.00, y:506.00, width:390.00, height:338.00)
+[U-CL-CARD-3-C] chip True slot (x:0.00, y:-346.00, width:390.00, height:64.00) sheet (x:0.00, y:506.00, width:390.00, height:338.00)
+[U-CL-CARD-3-C] mid-rise slot (x:0.00, y:-723.00, width:390.00, height:64.00) sheet (x:0.00, y:0.00, width:390.00, height:844.00)
+
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 42ms.
+[Waits] UntilSettled hit its cap 17 times: SearchSceneFixture's ready wait: 9 markers revealing || TileStories.Tests.CardBodyPrintsSceneTests.Prints_NavBar("before") (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,3978.0,1.00;0.0,5633.0,390.0,1970.0,1.00;0.0,7603.0,390.0,1487.0,1.00;0.0,9090.0,390.0,1469.0,1.00;0.0,10559.0,390.0,728.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.CardBodyPrintsSceneTests.Prints_NavBar("before") (cap 0.60 s): 0.0,506.0,390.0,338.0,1.00;0.0|0.0,507.0,390.0,338.0,1.00;8.0,765.0,374.0,222.0,1.00;0.0,507.0,0.0,0.0,1.00;0.0,1003.0,390.0,3978.0,1.00;0.0,4981.0,390.0,1970.0,1.00;0.0,6951.0,390.0,1487.0,1.00;0.0,8438.0,390.0,1469.0,1.00;0.0,9907.0,390.0,728.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.CardBodyPrintsSceneTests.Prints_NavBar("before") (cap 0.60 s): 0.0,501.0,390.0,343.0,1.00;424.8|0.0,77.0,390.0,338.0,1.00;8.0,335.0,374.0,222.0,1.00;0.0,77.0,0.0,0.0,1.00;0.0,573.0,390.0,3978.0,1.00;0.0,4551.0,390.0,1970.0,1.00;0.0,6521.0,390.0,1487.0,1.00;0.0,8008.0,390.0,1469.0,1.00;0.0,9477.0,390.0,728.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.CardBodyPrintsSceneTests.Prints_NavBar("before") (cap 0.45 s): 0.0,794.0,0.0,0.0,1.00;0.0|0.0,795.0,0.0,0.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,0.0,0.0,1.00;0.0,5633.0,0.0,0.0,1.00;0.0,7603.0,0.0,0.0,1.00;0.0,9090.0,0.0,0.0,1.00;0.0,10559.0,0.0,0.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,0.0,0.0,1.00;1.00| || TileStories.Tests.CardBodyPrintsSceneTests.Prints_NavBar("before") (cap 0.60 s): 0.0,506.0,390.0,338.0,1.00;0.0|0.0,507.0,390.0,338.0,1.00;8.0,765.0,374.0,222.0,1.00;0.0,507.0,0.0,0.0,1.00;0.0,1003.0,390.0,3978.0,1.00;0.0,4981.0,390.0,1970.0,1.00;0.0,6951.0,390.0,1487.0,1.00;0.0,8438.0,390.0,1469.0,1.00;0.0,9907.0,390.0,728.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.CardBodyPrintsSceneTests.Prints_NavBar("before") (cap 0.60 s): 0.0,506.0,390.0,338.0,1.00;424.8|0.0,82.0,390.0,338.0,1.00;8.0,340.0,374.0,222.0,1.00;0.0,82.0,0.0,0.0,1.00;0.0,578.0,390.0,3978.0,1.00;0.0,4556.0,390.0,1970.0,1.00;0.0,6526.0,390.0,1487.0,1.00;0.0,8013.0,390.0,1469.0,1.00;0.0,9482.0,390.0,728.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.CardBodyPrintsSceneTests.Prints_NavBar("before") (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,4210.0,1.00;0.0,5865.0,390.0,2081.0,1.00;0.0,7946.0,390.0,1548.0,1.00;0.0,9494.0,390.0,1514.0,1.00;0.0,11008.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.CardBodyPrintsSceneTests.Prints_NavBar("before") (cap 0.60 s): 0.0,506.0,390.0,338.0,1.00;0.0|0.0,507.0,390.0,844.0,1.00;8.0,893.0,374.0,222.0,1.00;0.0,507.0,0.0,0.0,1.00;0.0,1367.0,390.0,4210.0,1.00;0.0,5577.0,390.0,2081.0,1.00;0.0,7658.0,390.0,1548.0,1.00;0.0,9206.0,390.0,1514.0,1.00;0.0,10720.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.CardBodyPrintsSceneTests.Prints_NavBar("before") (cap 0.60 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,225.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,628.0,390.0,4210.0,1.00;0.0,4838.0,390.0,2081.0,1.00;0.0,6919.0,390.0,1548.0,1.00;0.0,8467.0,390.0,1514.0,1.00;0.0,9981.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.CardBodyPrintsSceneTests.Prints_NavBar("before") (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,4210.0,1.00;0.0,5865.0,390.0,2081.0,1.00;0.0,7946.0,390.0,1548.0,1.00;0.0,9494.0,390.0,1514.0,1.00;0.0,11008.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.CardBodyPrintsSceneTests.Prints_NavBar("before") (cap 0.60 s): 0.0,506.0,390.0,338.0,1.00;0.0|0.0,507.0,390.0,844.0,1.00;8.0,893.0,374.0,225.0,1.00;0.0,507.0,0.0,0.0,1.00;0.0,1367.0,390.0,4210.0,1.00;0.0,5577.0,390.0,2081.0,1.00;0.0,7658.0,390.0,1548.0,1.00;0.0,9206.0,390.0,1514.0,1.00;0.0,10720.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing || TileStories.Tests.PoiCardPlaceInArSceneTests.Prints_ChipAtHalf_AndMidRise("before") (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,4961.0,1.00;0.0,6616.0,390.0,2283.0,1.00;0.0,8899.0,390.0,1544.0,1.00;0.0,10443.0,390.0,2441.0,1.00;0.0,12884.0,390.0,1146.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.PoiCardPlaceInArSceneTests.Prints_ChipAtHalf_AndMidRise("before") (cap 0.45 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,215.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,618.0,390.0,4961.0,1.00;0.0,5579.0,390.0,2283.0,1.00;0.0,7862.0,390.0,1544.0,1.00;0.0,9406.0,390.0,2441.0,1.00;0.0,11847.0,390.0,1146.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 12 markers revealing
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 2 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

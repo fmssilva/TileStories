@@ -96,9 +96,7 @@ namespace TileStories.Editor.Tests
             CollectionAssert.IsEmpty(s.kinds, "no Block Library rows = every kind enabled with its default variant");
             Assert.AreEqual(CardOptions.GroupByFamily, s.navigation.group_by, "sections are families unless the wall says format");
             Assert.AreEqual(8, s.navigation.min_blocks, "a card shows navigation from 8 targets");
-            Assert.AreEqual(5, s.navigation.max_slots, "a bar holds 5 slots before More");
-            Assert.AreEqual(CardOptions.NavNone, s.navigation.bottom, "no bottom bar unless the wall picks one");
-            Assert.AreEqual(CardOptions.NavNone, s.navigation.menu, "no menu button unless the wall picks one");
+            Assert.IsTrue(NavBarRule.Enabled(s.navigation), "the card's way round is the Navigation Bar");
             Assert.AreEqual(CardOptions.PlacedModelChip, s.navigation.placed_model_control, "a placed model says so above the card");
             Assert.IsTrue(s.navigation.follow_scroll, "the marked section follows the scroll");
             Assert.AreEqual(CardOptions.JumpRaisesFull, s.navigation.jump_raises_to, "a jump first raises the card to Full");
@@ -106,8 +104,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(CardOptions.BackButtonStepDown, s.navigation.back_button, "Back steps the card down");
             Assert.AreEqual(CardOptions.ShowNavHalfAndFull, s.navigation.show_at, "the strip may show at Half and Full");
             Assert.AreEqual(CardOptions.HideOnScrollDown, s.navigation.hide_on_scroll, "the bottom area hides while the reader moves down");
-            Assert.AreEqual(CardOptions.LabelsIconAndText, s.navigation.labels, "icon tabs show icon and words");
-            Assert.IsFalse(s.navigation.show_counts, "no block counts");
             Assert.IsNotNull(loaded.pois[0].card);
             CollectionAssert.IsEmpty(loaded.pois[0].card.blocks, "no blocks = the header-only card");
         }
@@ -133,13 +129,10 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void AnOldConfigNamingRetiredElements_LoadsCleanly_OnTheNavigationBarDefault()
+        public void AnOldConfigNamingRetiredElements_LoadsCleanly_OnTheNavigationBarDefault_AndSavesWithoutThem()
         {
             var shipped = TestWall.Load();
             var nav = shipped.card_settings.navigation;
-            nav.top = "text_tabs";
-            nav.bottom = "dock";
-            nav.menu = "grid_overlay";
             nav.layout = "bento";
             nav.bar = new CardNavBarSettings();
             nav.families = new List<CardFamilySetting> { new() { family = "about", order = 10, at_end = false } };
@@ -148,7 +141,8 @@ namespace TileStories.Editor.Tests
             string json = JsonUtility.ToJson(shipped, true);
             const string navigationOpens = "\"navigation\": {";
             Assert.AreEqual(1, json.Split(new[] { navigationOpens }, StringSplitOptions.None).Length - 1, "precondition: one navigation object to write the old keys into");
-            json = json.Replace(navigationOpens, navigationOpens + "\"floating\": \"fab_dial\", \"edge\": \"edge_scrubber\", \"auto_nav_block\": \"nav_icon_grid\", "
+            json = json.Replace(navigationOpens, navigationOpens + "\"top\": \"kind_chips\", \"bottom\": \"bar_sheet\", \"menu\": \"drawer_tree\", \"labels\": \"icon\", \"show_counts\": true, \"max_slots\": 3, "
+                + "\"floating\": \"fab_dial\", \"edge\": \"edge_scrubber\", \"auto_nav_block\": \"nav_icon_grid\", "
                 + "\"groups\": [{\"key\": \"group_1\", \"label\": [{\"lang\": \"en\", \"value\": \"Discover\"}]}], ");
             const string aboutRow = "\"family\": \"about\",";
             Assert.AreEqual(1, json.Split(new[] { aboutRow }, StringSplitOptions.None).Length - 1, "precondition: one About row to give a group");
@@ -169,16 +163,16 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(BlockStackBuilder.SkipReason.UnknownKind, skipped.Reason, "a Rails block is a kind the card no longer has: left out, never drawn");
             var model = CardNavModel.Build(stack.Entries, BlockRegistry.Shared, old.card_settings);
             Assert.IsTrue(model.ShowsNavigation, "precondition: The Lamp shows navigation");
-            NavElementDefinition OfSlot(string slot, string key) =>
-                NavElementRegistry.Shared.TryGet(key, out var d) && d.Slot == slot ? d : null;
-            Assert.IsNull(NavSlotRule.TopElement(loaded, model, key => OfSlot(NavSlotKeys.Top, key)), "even with the bar off, Text Tabs draws nothing");
-            Assert.IsNull(NavSlotRule.BottomElement(loaded, model, key => OfSlot(NavSlotKeys.Bottom, key)), "nor the Dock");
-            Assert.IsNull(NavSlotRule.MenuElement(loaded, model, key => OfSlot(NavSlotKeys.Menu, key)), "nor Big Tiles");
+            Assert.AreEqual(CardOptions.LayoutScroll, CardLayoutRule.Effective(loaded, model), "the card reads on the bar, in Scroll");
             Assert.AreEqual(lampBlocks, stack.Entries.Count + stack.Skipped.Count - 1, "every other block of The Lamp is read as before");
 
             string saved = JsonUtility.ToJson(old, true);
             foreach (string key in new[] { "\"floating\":", "\"edge\":", "\"auto_nav_block\":", "\"groups\":", "\"group\":" })
                 StringAssert.DoesNotContain(key, saved, key + " is not written again");
+            string navigation = JsonUtility.ToJson(loaded).Replace(JsonUtility.ToJson(loaded.bar), "");
+            foreach (string key in new[] { "\"top\":", "\"bottom\":", "\"menu\":", "\"labels\":", "\"show_counts\":", "\"max_slots\":" })
+                StringAssert.DoesNotContain(key, navigation, key + " (an old navigation element's key) is not written again");
+            StringAssert.DoesNotContain("drawer_tree", saved, "nor any old element's name");
         }
 
         [Test]

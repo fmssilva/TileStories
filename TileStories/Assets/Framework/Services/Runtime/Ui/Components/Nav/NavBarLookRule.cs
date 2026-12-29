@@ -29,6 +29,17 @@ namespace TileStories.Services
 
         public const string MainChosen = "--ts-navbar-main-chosen";
 
+        public const string ChosenAccent = "accent";
+        public const string ChosenInk = "ink";
+        public const string ChosenGroup = "group";
+
+        public static string ChosenToken(string chosen, string groupColourToken) =>
+            chosen == ChosenInk ? "--ts-ink"
+            : chosen == ChosenGroup && !string.IsNullOrEmpty(groupColourToken) ? groupColourToken
+            : "--ts-accent";
+
+        public static string DiscInk(string chosen, string chosenToken) => chosen == ChosenInk ? "--ts-surface" : InkOn(chosenToken);
+
         public static string LabelToken(bool chosen, bool lit, string iconToken, string chosenToken, string chosenWordsToken) =>
             chosen ? chosenWordsToken ?? chosenToken ?? "--ts-accent"
             : lit ? GuideLabel
@@ -36,7 +47,6 @@ namespace TileStories.Services
 
         public static bool LabelBold(bool chosen, bool lit) => chosen || lit;
 
-        // A label not in a family's colour (the home bar's, the Guide's) is bold; a family's is regular until chosen (v12 mock .lbl 700, ROLE 400)
         public static bool Neutral(string iconToken) => string.IsNullOrEmpty(iconToken) || iconToken == "--ts-ink-2";
 
         public static string InkOn(string colourToken) =>
