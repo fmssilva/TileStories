@@ -73,3 +73,7 @@ The kit default per part; demo AND app use it with no look arguments:
 - **The other proposals on the red list are OK** (top bar over image follows the look; On tap recipe; item page = demo text panel + app item bar; Explore list; AR panel kit parts; notices inverse TONE within the one glass; celebration; the 3 defects; gallery and the rest stay).
 - **The paused U-KIT-GLASS-SEEN working-tree changes** (TsVolume, TsGlassSource, VolumeRule.Seen, ScreenPrint, the glass Editor row) are taken into this round and committed with it; its open item (search light looks 0.76 vs 0.70) is fixed here.
 - **Proof the developer wants:** prints of the App tab demo pages with every part created WITH NO LOOK ARGUMENTS, 4 looks, one strip per part, plus the demo = app test.
+
+## Developer feedback 29 Dec, 15:00 (parts sheets)
+- The proof is ONE final print per real variant of each part (e.g. nav bar: main, card), 4 looks, the part alone, default state. No repeated rows from many demo pages.
+- Many demo pages repeat the same part: each variant gets ONE canonical demo. The duplicates are listed in this round and removed in the follow-up round U-KIT-DEMO-DEDUP (S).
