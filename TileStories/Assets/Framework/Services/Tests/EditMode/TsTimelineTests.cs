@@ -133,5 +133,18 @@ namespace TileStories.Editor.Tests
             Assert.IsNull(t.Track.parent);
             Assert.AreEqual(t, again.Box.parent, "turning vertical moves the events out of the track");
         }
+
+        [Test]
+        public void Fit_MarksOnlyTheLastEvent_SoItEndsAtTheEdge()
+        {
+            var t = new TsTimeline(TsTimeline.Events, TsTimeline.Horizontal) { Fit = true };
+            Assert.IsTrue(t.ClassListContains(TsTimeline.FitClass));
+            var built = t.AddEvent("built 1500", "", false);
+            var lost = t.AddEvent("lost 1755", "", false);
+            var today = t.AddEvent("today", "", true);
+            Assert.IsFalse(built.Box.ClassListContains(TsTimeline.LastEventClass));
+            Assert.IsFalse(lost.Box.ClassListContains(TsTimeline.LastEventClass));
+            Assert.IsTrue(today.Box.ClassListContains(TsTimeline.LastEventClass), "the last event holds the edge");
+        }
     }
 }

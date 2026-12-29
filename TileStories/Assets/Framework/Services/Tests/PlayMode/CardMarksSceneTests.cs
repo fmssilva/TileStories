@@ -1,5 +1,5 @@
 // The card's marks on the App tab's CardMarks page, four looks.
-// U-CL-CARD-3 slice A: ring marks, fact rows, the reading light and their option sheets.
+// U-CL-CARD-3 slice A: ring marks, fact rows, the reading light, the wash (U-CL-CARD-3-D2) and their option sheets.
 using System.Collections;
 using System.IO;
 using System.Linq;
@@ -250,6 +250,43 @@ namespace TileStories.Tests
                     Object.Destroy(render);
                 });
             }
+        }
+
+        [UnityTest]
+        public IEnumerator TheWash_TintsItsTopInItsFamilysColour_FadesOut_AndDrawsOnlyItsStart_InEveryLook()
+        {
+            for (int look = 0; look < ComponentGalleryHarness.Looks.Length; look++)
+            {
+                yield return Show(look);
+                foreach (string start in LookKit.WashRule.Starts)
+                {
+                    var paper = Root.Q("marks-wash-" + start + "-about-" + TsWash.FamilyTone);
+                    Assert.IsNotNull(paper, "precondition: the demo shows the " + start + " start");
+                    var ground = paper.Q(className: TsWash.GroundClass);
+                    Assert.AreEqual(paper.layout.width, ground.layout.width, 1f, Where(look) + " " + start + ": the ground fills its part");
+                    Assert.AreEqual(start == LookKit.WashRule.Wave, paper.Q(className: TsWash.WaveClass).resolvedStyle.display == DisplayStyle.Flex, start + ": the wave only under Wave");
+                    Assert.AreEqual(start == LookKit.WashRule.Tiles, paper.Q(className: TsWash.TilesClass).resolvedStyle.display == DisplayStyle.Flex, start + ": the tiles only under Tiles");
+                }
+                var fade = Root.Q("marks-wash-" + LookKit.WashRule.Fade + "-about-" + TsWash.FamilyTone);
+                Assert.IsTrue(ThemeController.TryResolverFor(fade, out var theme), "precondition: the look's theme");
+                Assert.IsTrue(theme.TryColour("--ts-family-about", out Color about), "precondition: the family colour");
+                Assert.IsTrue(theme.TryColour(TsWash.TextTokenOf("about"), out Color words), "precondition: the family's text colour");
+                var name = fade.Q(className: "cg-wash__eyebrow").Q<TsText>();
+                Assert.Less(((Vector4)words - (Vector4)name.resolvedStyle.color).magnitude, 0.02f, Where(look) + ": the eyebrow in the family's words colour");
+                var mark = fade.Q(className: "cg-wash__mark");
+                Assert.Less(((Vector4)about - (Vector4)mark.resolvedStyle.backgroundColor).magnitude, 0.02f, Where(look) + ": the mark in the family's colour");
+            }
+        }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_Wash_FourLooks_AndItsOptions()
+        {
+            string to = Path.Combine(Application.dataPath, "..", "TestEvidence", "rounds", "U-CL-CARD-3-D2", "wash_options");
+            Directory.CreateDirectory(to);
+            var asset = ThemeController.Load(ThemeController.DefaultThemeKey);
+            var plan = ComponentGalleryStudy.Variants.Where(v => v.Family == "f25").Select(v => (v, v.Page, v.Ground)).ToList();
+            yield return ComponentGalleryStudy.Run(_harness, asset, plan, a => "", to);
+            Assert.AreEqual(plan.Count * ComponentGalleryHarness.Looks.Length, Directory.GetFiles(to, "f25*_cardmarks_*.png").Length, "every option in the four looks");
         }
 
         [UnityTest, Explicit("prints")]

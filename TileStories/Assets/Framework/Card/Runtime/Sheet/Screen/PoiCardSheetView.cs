@@ -84,7 +84,7 @@ namespace TileStories.Card
                     if (sheet.Family != null && sheet.Family.Key == family) { start = sheet.Open; break; }
             var tiledSheet = on && family != null && start == null ? Stack.Sheets.All.FirstOrDefault(s => s.Open.StartTiles.style.display == DisplayStyle.Flex) : null;
             bool tiled = (start ?? tiledSheet?.Open)?.StartTiles.style.display == DisplayStyle.Flex && !wall;
-            var tiles = start?.StartTileOptions ?? tiledSheet?.Open.TileOptionsFor(BlockRegistry.Shared.TryGetFamily(family, out var own) ? own.ColorToken : null);
+            var tiles = start?.StartTileOptions ?? TsWash.TilesOf(Root, OpenSectionView.ToneOf(tiledSheet?.Open.Style.Colour), family);
             if (tiled) _pageStrip.Options = new TileRowOptions { Colour = tiles.Colour, Paper = tiles.Paper, Size = tiles.Size, Joint = tiles.Joint };
             PageStrip.style.display = tiled ? DisplayStyle.Flex : DisplayStyle.None;
             PageSlot.style.display = on ? DisplayStyle.Flex : DisplayStyle.None;
@@ -202,9 +202,9 @@ namespace TileStories.Card
             PageSlot.style.display = DisplayStyle.None;
             Root.RegisterCallback<GeometryChangedEvent>(_ => { if (PageOverWall) PlacePageRoom(); });
             PageStrip = new VisualElement { name = "poi-card-page-strip", pickingMode = PickingMode.Ignore };
-            PageStrip.AddToClassList(OpenSectionView.StartClass + "-tiles");
+            PageStrip.AddToClassList(TsWash.TilesClass);
             var stripRow = new VisualElement { pickingMode = PickingMode.Ignore };
-            stripRow.AddToClassList(OpenSectionView.StartClass + "-tiles-row");
+            stripRow.AddToClassList(TsWash.TilesRowClass);
             stripRow.AddManipulator(_pageStrip);
             PageStrip.Add(stripRow);
             PageSlot.Add(PageStrip);

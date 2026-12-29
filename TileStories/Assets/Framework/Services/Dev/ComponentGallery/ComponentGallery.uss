@@ -113,6 +113,10 @@
 .cg-demo { flex-grow: 1; overflow: hidden; }
 .cg-demo__nav { margin-bottom: 0; }
 .cg-marks-bar { padding-top: var(--ts-space-6); }
+.cg-wash { width: var(--ts-pill-min-width); min-height: var(--ts-media-height); overflow: hidden; }
+.cg-wash > .ts-type--body { margin: 0 var(--ts-space-3) var(--ts-space-3) var(--ts-space-3); }
+.cg-wash__eyebrow { flex-direction: row; align-items: center; margin: var(--ts-space-3); }
+.cg-wash__mark { flex-shrink: 0; width: var(--ts-space-5); height: var(--ts-line-mark-width); margin-right: var(--ts-space-2); }
 .cg-marks-over { position: absolute; bottom: var(--ts-space-3); align-self: center; }
 
 .cg-tap-cell { flex-grow: 1; flex-basis: 0; margin-right: var(--ts-space-1); }

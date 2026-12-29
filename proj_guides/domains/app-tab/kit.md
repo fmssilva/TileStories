@@ -140,7 +140,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsText* | .ts-type | `Ui/Components/Type/TsText.cs` | A line of words in one type role, on its size token. | Caps; Gold; Quiet; Lead; Paragraph; Below; Words; Role; Size; Weight; UnityBox; Italic; Ellipsis; Align; On; LeadRule; WallDot; Roles: display-xl, display, title, heading, body, open, label, lead, lede, quote, chip, ... | Celebrations, Effects, Gestures, Helpers, Icons |
 | TsTiles* | .ts-tiles | `Ui/Components/Type/TsTiles.cs` | The tiles loader: five azulejo tiles moving in turn (Premium breathes, Playful hops). | - | Pages |
 
-## L1 surfaces (15)
+## L1 surfaces (16)
 
 | part | block | file | what | options | demo pages |
 |---|---|---|---|---|---|
@@ -154,11 +154,12 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsMaterial* | - | `Ui/Components/Surfaces/TsMaterial.cs` | Dresses a non-panel element in one of the theme's wear materials (balloon, frame: the paper card pinned with tape). | Kinds: balloon, frame | Pages |
 | TsPanel* | .ts-panel | `Ui/Components/Surfaces/TsPanel.cs` | The Panel: a container wearing a surface kind; lit, headed or tilted. | Kind; Size; Tilted; Cta; Sizes: s, m, l | Helpers, Marks, MediaControls, Pages, Templates |
 | TsPanelBar* | .ts-panelbar | `Ui/Components/Surfaces/TsPanelBar.cs` | The Panel bar (1.2.6, MD-482): a page's top or bottom bar surface. | Surface; Side | Pages, Templates, V12Page |
-| TsSheet* | .ts-sheet | `Ui/Components/Surfaces/TsSheet.cs` | The kit sheet: a dock form and a Peek/Half/Full stops form. | Title; Line; Stacked; GrabberOff; Fit; Side; HeadOff; Stops: peek, half, full | Pages, Sheet, Templates |
+| TsSheet* | .ts-sheet | `Ui/Components/Surfaces/TsSheet.cs` | The kit sheet: a dock form and a Peek/Half/Full stops form. | Title; Line; Stacked; GrabberOff; Fit; Side; HeadOff; Stops: peek, half, full | Marks, Pages, Sheet, Templates |
 | TsSurface | .ts-surface | `Ui/Components/Surfaces/TsSurface.cs` | TsSurface: the App tab's surfaces. | Kinds: glass, solid, ink, well, stage, card, nested, bar, sheet, stack; Sizes: s, m, l; LevelSizes: s, m, l, round; Hues: about, stories, media, play, visit, guides, community, animate; Inks: about, stories, media, ... | Gestures, Levels, Pages, Separators, V11Page |
 | TsTextPanel* | .ts-textpanel | `Ui/Components/Surfaces/TsTextPanel.cs` | The text panel (V12d item page, AT-255): a glass panel with its grab handle on its top edge, the eyebrow, the title and the body, | - | V12Page |
 | TsVeil* | .ts-veil | `Ui/Components/Surfaces/TsVeil.cs` | The Veil: the mode's glass over what lies under a piece. | Form; Forms: glass, scrim | - |
 | TsVolume | .ts-volume | `Ui/Components/Surfaces/TsVolume.cs` | The volume child: VolumeRule's layers for a surface. | - | - |
+| TsWash | .ts-wash | `Ui/Components/Surfaces/TsWash.cs` | The Wash (Level 1): a part's ground tinted in its family's colour, deepest at its top, with a start drawn there. | - | Marks |
 
 ## Kit utilities (no level) (8)
 

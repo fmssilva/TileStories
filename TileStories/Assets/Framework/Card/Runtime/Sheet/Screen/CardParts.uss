@@ -80,20 +80,6 @@
     color: var(--ts-accent-text);
 }
 
-
-/* ---- the pill button: ONE shape for every block that has one (actions' pill_row, story_chapters' Previous / Next).
-   The radius is half the touch-target height (--ts-pill-radius), so short words give a stadium, not an egg ---- */
-
-.card-pill {
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    min-height: var(--ts-touch-target);
-    min-width: var(--ts-pill-min-width);
-    padding: 0 var(--ts-space-4);
-    border-radius: var(--ts-pill-radius);
-}
-
 /* The generic COMPACT ROW (_3.2 step 12, CompactRowView): a block shown Expandable is one tappable line -- the family icon in its colour,
    the words over the format and minutes, a chevron -- and, open, a full-view button at its end. The slot's own heading steps aside: the
    row's words ARE the heading. Opened, the block's real view follows under the row inside the same slot. */

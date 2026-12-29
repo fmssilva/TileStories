@@ -87,6 +87,11 @@ namespace TileStories.Editor.Tests
             {
                 ["MaxVertices"] = "shape: the 16-bit index cap",
             },
+            ["Assets/Framework/Services/LookKit/WashRule.cs"] = new()
+            {
+                ["BandsShare"] = "shape: v6's Bands, a band at 0.7 of the amount",
+                ["Samples"] = "shape: the fade's stops between its top and its depth",
+            },
             ["Assets/Framework/Services/LookKit/Wave.cs"] = new()
             {
                 ["BoxWidth"] = "shape: the wave path's own box",
@@ -501,7 +506,6 @@ namespace TileStories.Editor.Tests
                 ["Assets/Framework/Card/Runtime/Navigation/Screen/NavTint.cs"] = (2, "A7"),
                 ["Assets/Framework/Card/Runtime/Sheet/Screen/BlockStackView.cs"] = (1, "A7"),
                 ["Assets/Framework/Card/Runtime/Sheet/Screen/CardImage.cs"] = (2, "A7"),
-                ["Assets/Framework/Card/Runtime/Sheet/Screen/OpenSectionView.cs"] = (3, "A7"),
                 ["Assets/Framework/Find/Runtime/Screen/Minimap/MinimapView.cs"] = (7, "A14"),
                 ["Assets/Framework/Guide/Runtime/Mascot/Screen/AzuOnCardView.cs"] = (3, "A3"),
                 ["Assets/Framework/Guide/Runtime/Mascot/Screen/MascotJumpView.cs"] = (2, "A3"),
@@ -531,6 +535,7 @@ namespace TileStories.Editor.Tests
             {
                 ["Assets/Framework/Services/Runtime/Ui/Components/KitPaint.cs"] = (5, "A5 design pass: the kit's C# ink and edge writes (an ink; U-CL C8: an edge, its four sides: the Sub-row close's ring at the row's alpha), each client named in its header; the face left in U4B F"),
                 ["Assets/Framework/Services/Runtime/Ui/Components/Lists/TsDivider.cs"] = (1, "A5 (U-KIT-SEP-1): the Tile line's mosaic strip is a white mask tinted by the line's ink token, which only C# can resolve per client"),
+                ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsWash.cs"] = (2, "A5 (U-CL-CARD-3-D2): the client's words and mark in the family's text colour and colour, tokens only C# resolves per section"),
                 ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsSurface.cs"] = (1, "A5 design pass (moved here from KitPaint in U4B F): a role button's computed face (ButtonStateRule hue x state from --ts-el-role-*) is painted by level 1, not by a component"),
             },
             ["G-T"] = new()

@@ -1,5 +1,6 @@
-/* The living room's size_comparison block: the point and a familiar object, two shapes standing on one ground line, a name under each.
-   Written ONLY with the --ts-* tokens of the framework's CardTokens.uss: no literal colour, size or radius here or in C# (_3.1
+/* The living room's size_comparison block: the point beside a familiar object.
+   Two shapes stand on one ground line, a name under each.
+   Written ONLY with the theme's --ts-* tokens: no literal colour, size or radius here or in C# (_3.1
    section 3). The shapes' and slots' width and height are set by the view (SizeComparisonRule): they are the real sizes, not design
    values. UI Toolkit USS only: no web-CSS gap / calc (UI Toolkit drops them with a warning). */
 

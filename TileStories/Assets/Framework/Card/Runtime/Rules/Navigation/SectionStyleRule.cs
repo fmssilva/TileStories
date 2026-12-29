@@ -1,8 +1,8 @@
 // How each section of an OPEN card looks, pure (_3.3 fourth round).
 // The nearest level wins: a group's Section Style over Vary over the card's Start; the first section has no divider; every option
-// reads with its default; the tint is v6's sRGB mix; the divider is a TsDivider form (DividerNameRule, U-KIT-SEP-1).
-using System.Collections.Generic;
+// reads with its default. The tint itself is the kit's TsWash (WashRule); the divider is a TsDivider form (DividerNameRule).
 using UnityEngine;
+using TileStories.LookKit;
 using TileStories.Data;
 using TileStories.Services;
 
@@ -11,10 +11,6 @@ namespace TileStories.Card
     public static class SectionStyleRule
     {
         public static readonly string[] ByGroupStarts = { CardOptions.SectionStartFade, CardOptions.SectionStartWave, CardOptions.SectionStartTiles };
-        public const float BandsShare = 0.7f;
-        public const string NeutralToken = "--ts-section-neutral";
-        public const string AccentToken = "--ts-accent";
-        public static string TextOf(string colourToken) => string.IsNullOrEmpty(colourToken) ? "--ts-ink" : colourToken + "-text";
 
         public readonly struct Style
         {
@@ -40,7 +36,7 @@ namespace TileStories.Card
                 Once = once;
             }
 
-            public bool HasTint => Start != CardOptions.SectionStartPlain;
+            public bool HasTint => WashRule.Tinted(Start);
             public bool Moves => Motion != CardOptions.SectionMotionStill;
         }
 
@@ -67,66 +63,7 @@ namespace TileStories.Card
             return new Style(start, divider, Colour(s), Intensity(s), Motion(s), TintDepth(s), Replay(s) == CardOptions.SectionReplayOnce, pattern);
         }
 
-        public static bool OrnamentStart(string start) => start == CardOptions.SectionStartTiles || start == CardOptions.SectionStartWave;
-
-        public static string TintToken(string colour, string groupColourToken) =>
-            colour == CardOptions.SectionColourAccent ? AccentToken
-            : colour == CardOptions.SectionColourNeutral ? NeutralToken
-            : string.IsNullOrEmpty(groupColourToken) ? AccentToken : groupColourToken;
-
-        public static float AmountAt(Style style, int position, float y)
-        {
-            if (!style.HasTint || y < 0f) return 0f;
-            if (style.Start == CardOptions.SectionStartBands) return position % 2 == 1 ? style.Intensity * BandsShare : 0f;
-            return style.Intensity * Mathf.Clamp01(1f - y / Mathf.Max(1f, style.TintDepth));
-        }
-
-        public static Color Tint(Color sheet, Color tint, float amount)
-        {
-            if (amount <= 0f) return new Color(tint.r, tint.g, tint.b, 0f);
-            float alpha = amount;
-            void Needs(float s, float t)
-            {
-                float under = Mathf.GammaToLinearSpace(s), target = Mathf.GammaToLinearSpace(Mathf.Lerp(s, t, amount));
-                if (target < under) alpha = Mathf.Max(alpha, (under - target) / under);
-                else if (target > under && under < 1f) alpha = Mathf.Max(alpha, (target - under) / (1f - under));
-            }
-            Needs(sheet.r, tint.r);
-            Needs(sheet.g, tint.g);
-            Needs(sheet.b, tint.b);
-            float Channel(float s, float t)
-            {
-                float under = Mathf.GammaToLinearSpace(s), target = Mathf.GammaToLinearSpace(Mathf.Lerp(s, t, amount));
-                return Mathf.LinearToGammaSpace(Mathf.Clamp01(under + (target - under) / alpha));
-            }
-            return new Color(Channel(sheet.r, tint.r), Channel(sheet.g, tint.g), Channel(sheet.b, tint.b), Mathf.Min(1f, alpha));
-        }
-
-        public static Color BlendLinear(Color sheet, Color drawn)
-        {
-            float Channel(float s, float d) =>
-                Mathf.LinearToGammaSpace(Mathf.GammaToLinearSpace(d) * drawn.a + Mathf.GammaToLinearSpace(s) * (1f - drawn.a));
-            return new Color(Channel(sheet.r, drawn.r), Channel(sheet.g, drawn.g), Channel(sheet.b, drawn.b), 1f);
-        }
-
-        public static List<(float Offset, float Amount)> Stops(Style style, int position, float top)
-        {
-            var stops = new List<(float, float)>();
-            if (!style.HasTint) return stops;
-            stops.Add((top, 0f));
-            if (style.Start == CardOptions.SectionStartBands)
-            {
-                stops.Add((top, AmountAt(style, position, 0f)));
-                return stops;
-            }
-            const int samples = 8;
-            for (int i = 0; i <= samples; i++)
-            {
-                float y = style.TintDepth * i / samples;
-                stops.Add((top + y, AmountAt(style, position, y)));
-            }
-            return stops;
-        }
+        public static bool OrnamentStart(string start) => WashRule.Drawn(start);
 
         private static string Pick(string value, string[] options, string fallback)
         {

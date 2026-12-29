@@ -134,6 +134,18 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
+        public void UseRecordsNull_GivesTheWallsRecordsBack_NotAnEmptyList()
+        {
+            var s = MediaService.Of(_session);
+            var wall = s.Records;
+            Assert.IsNotNull(wall, "precondition: the wall's records were read");
+            s.UseRecords(Records());
+            Assert.AreEqual(3, s.Records.Count, "precondition: a test's records are in");
+            s.UseRecords(null);
+            Assert.AreSame(wall, s.Records, "a test's reset gives the wall's own list back (the card bar's Media entry needs it)");
+        }
+
+        [Test]
         public void SetOf_APlaceReadsTheCardsFiles_TheWallTheKit_AndThePortOpensIt()
         {
             var s = Service();

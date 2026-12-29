@@ -5531,27 +5531,27 @@ MonoBehaviour:
       role: 
       state: 0
       note: 'U-CL-CARD-3-D (was CardTokens.uss): the space over a block after the first'
-    - name: --ts-cmp-card-open-tile
+    - name: --ts-cmp-wash-tile
       value:
         value: 24
         unit: 0
       role: 
       state: 0
-      note: 'U-CL-CARD-3-D (was CardTokens.uss): the start''s tiles'
-    - name: --ts-cmp-card-open-tile-radius
+      note: 'U-CL-CARD-3-D2 TsWash (was --ts-cmp-card-open-tile): the tiles start''s height'
+    - name: --ts-cmp-wash-tile-radius
       value:
         value: 24
         unit: 0
       role: 
       state: 0
-      note: 'U-CL-CARD-3-D (was CardTokens.uss): the start tiles'' top corners'
-    - name: --ts-cmp-card-open-wave
+      note: 'U-CL-CARD-3-D2 TsWash (was --ts-cmp-card-open-tile-radius): the tiles start''s top corners'
+    - name: --ts-cmp-wash-wave
       value:
         value: 30
         unit: 0
       role: 
       state: 0
-      note: 'U-CL-CARD-3-D (was CardTokens.uss): the start''s wave'
+      note: 'U-CL-CARD-3-D2 TsWash (was --ts-cmp-card-open-wave): the wave start''s height'
     - name: --ts-cmp-card-open-divider-gap
       value:
         value: 40

@@ -1772,7 +1772,7 @@
       "D.app.theme",
       "D.app.motion"
      ],
-     "unity": "ThemeAsset, Theme.default.uss, CardTokens.uss, Runtime/UI/Components, FontKeyLibrary",
+     "unity": "ThemeAsset, Theme.default.uss, Runtime/UI/Components, FontKeyLibrary",
      "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
      "never": [
       "a part used on one screen (→ 1.3)",
@@ -2264,6 +2264,12 @@
          "name": "Old panels (until U6)",
          "status": "decided",
          "block": "U-CL-U5"
+        },
+        {
+         "id": "ap:wash",
+         "name": "Wash",
+         "status": "decided",
+         "block": "U-CL-CARD-3-D2"
         }
        ],
        "rows": [
@@ -2547,6 +2553,24 @@
           "max": 1,
           "step": 0.01
          }
+        },
+        {
+         "id": "app.design-system.surfaces.wash",
+         "name": "Wash",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:wash",
+         "help": "Opens the Marks demo page: a part's ground tinted in its family's colour, deepest at its top and fading to the paper, with its start drawn there (plain, bands, fade, wave, tiles) and its tones (family, accent, neutral). The card's sections wear it; the amount and depth are the card's (4.2 Sections); its option sheet sets today's family colours beside the mockup's.",
+         "block": "U-CL-CARD-3-D2",
+         "mark": "new (round U-CL-CARD-3-D2)",
+         "unity": "TsWash + WashRule (LookKit); --ts-cmp-wash-tile, --ts-cmp-wash-tile-radius, --ts-cmp-wash-wave",
+         "options": [
+          {
+           "key": "normal",
+           "name": "Normal wall"
+          }
+         ],
+         "default": "normal"
         }
        ]
       },

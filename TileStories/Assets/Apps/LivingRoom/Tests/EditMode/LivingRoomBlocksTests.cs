@@ -446,8 +446,8 @@ namespace TileStories.LivingRoom.Tests
         public void TheBlockRegistry_ListsTheAppsKindWithItsFamily_NotAfterEveryBuiltInKind()
         {
             var ordered = BlockRegistry.Shared.Ordered.Select(k => k.Key).ToList();
-            var all = BlockRegistry.Shared.All.Select(k => k.Key).ToList();
-            CollectionAssert.AreEquivalent(all, ordered, "the same kinds, only regrouped");
+            var all = BlockRegistry.Shared.All.Where(k => !k.CardAdds).Select(k => k.Key).ToList();
+            CollectionAssert.AreEquivalent(all, ordered, "the same kinds an author picks, only regrouped (the card's own kinds stay out)");
             var aboutKeys = BlockRegistry.Shared.Ordered.Where(k => k.Family == "about").Select(k => k.Key).ToList();
             int firstAbout = ordered.IndexOf(aboutKeys.First());
             Assert.AreEqual(aboutKeys.Count, ordered.Skip(firstAbout).TakeWhile(k => aboutKeys.Contains(k)).Count(), "the about kinds sit together");

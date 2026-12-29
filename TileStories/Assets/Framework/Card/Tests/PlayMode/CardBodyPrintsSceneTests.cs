@@ -136,6 +136,11 @@ namespace TileStories.Tests
                     yield return Full();
                     yield return Print(phase + "_1_full_" + look, Folder);
                     yield return SectionAtTop("About");
+                    var life = Sheet.Stack.BoundViews.OfType<QuickFactsBlockView>().First().LifeDots;
+                    var today = life[life.Count - 1].Words.worldBound;
+                    var column = Sheet.Stack.BoundViews.OfType<QuickFactsBlockView>().First().Root.worldBound;
+                    Assert.LessOrEqual(today.xMax, column.xMax + 0.5f, look + ": «today» whole inside its block (TsTimeline Fit)");
+                    Assert.Greater(today.xMax, column.xMax - 0.25f * column.width, look + ": «today» ends the life line at its right");
                     yield return Print(phase + "_2_about_" + look, Folder);
                     Sheet.SetStop(SheetStopRule.Stop.Half);
                     yield return CardTestInput.UntilSettled(Sheet, 0.6f);
@@ -159,7 +164,7 @@ namespace TileStories.Tests
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_CardBlocks([Values("before", "after")] string phase)
         {
-            const string Folder = "rounds/U-CL-CARD-3-D/raw";
+            const string Folder = "rounds/U-CL-CARD-3-D2/raw";
             using (new CardTestInput.FixedGameViewSize(390, 844))
             {
                 yield return null;

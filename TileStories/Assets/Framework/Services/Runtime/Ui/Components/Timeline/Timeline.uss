@@ -152,6 +152,25 @@
     flex-shrink: 0;
 }
 
+/* Fit: a few events share the width they have, the last one ends at the edge, its words never pass it (the card's «Its life») */
+.ts-timeline--fit .ts-timeline__track-content {
+    width: 100%;
+}
+
+.ts-timeline--horizontal.ts-timeline--fit .ts-timeline__event {
+    width: auto;
+    min-width: 0;
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+}
+
+.ts-timeline--horizontal.ts-timeline--fit .ts-timeline__event--last {
+    flex-grow: 0;
+    flex-basis: auto;
+    align-items: flex-end;
+}
+
 .ts-timeline--horizontal .ts-timeline__event-marker {
     flex-direction: row;
     width: auto;

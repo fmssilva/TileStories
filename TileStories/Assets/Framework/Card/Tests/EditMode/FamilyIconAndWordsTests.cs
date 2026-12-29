@@ -130,7 +130,7 @@ namespace TileStories.Editor.Tests
         {
             var words = WordKeyChecks.Framework.WithWall(TestWall.Load().card_settings.strings);
             var kinds = BlockRegistry.Shared.All;
-            Assert.Greater(kinds.Count, 30, "precondition: the framework's kinds and the app's are registered");
+            Assert.IsTrue(kinds.Any(k => k.Key == "size_comparison"), "precondition: the app's kind is registered beside the framework's");
             foreach (var kind in kinds)
             {
                 Assert.IsFalse(string.IsNullOrEmpty(kind.LabelKey), kind.Key + ": names its words");

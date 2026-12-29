@@ -12,7 +12,7 @@ using TileStories.WallTime;
 namespace TileStories.Media
 {
     // The session's one Media service (MD-27, 364), on the session's object.
-    // MediaService.Of(session), as CardHost.Of: the wall's media records read once (the ONE reader; UseRecords swaps them), the kit,
+    // MediaService.Of(session), as CardHost.Of: the wall's media records read once (the ONE reader; UseRecords swaps them, null gives them back), the kit,
     // the sets, the page stack (its lines for the path: Line, LineAt, From = the tile the top level grew from) and the one playback.
     [DisallowMultipleComponent]
     public sealed class MediaService : MonoBehaviour, IMediaPort
@@ -29,6 +29,7 @@ namespace TileStories.Media
 
         private WallSession _session;
         private List<MediaRecord> _records;
+        private List<MediaRecord> _wallRecords;
         private bool _read;
         private AppMediaDocument _app;
         private MediaKitDocument _kit;
@@ -97,7 +98,7 @@ namespace TileStories.Media
         {
             if (_read) return;
             _read = true;
-            Drain(_session.Documents.ReadItems(WallRegistrations.Media, r => { if (_records == null) _records = r; }), () => _records != null);
+            Drain(_session.Documents.ReadItems(WallRegistrations.Media, r => { _wallRecords = r; if (_records == null) _records = r; }), () => _records != null);
             Drain(_session.Documents.Read(MediaRegistrations.AppMedia, a => { if (_app == null) _app = a; }), () => _app != null);
             Drain(_session.Documents.Read(MediaRegistrations.Kit, k => { if (_kit == null) _kit = k; }), () => _kit != null);
         }
@@ -114,7 +115,7 @@ namespace TileStories.Media
             while (read.MoveNext()) yield return read.Current;
         }
 
-        public void UseRecords(List<MediaRecord> records) => _records = records ?? new List<MediaRecord>();
+        public void UseRecords(List<MediaRecord> records) => _records = records ?? _wallRecords;
 
         public void UseKit(AppMediaDocument app, MediaKitDocument kit)
         {

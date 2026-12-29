@@ -324,3 +324,9 @@
 }
 .ts-reading-light--still { transition-duration: 0s; }
 .ts-reading-light--out { opacity: 0; }
+
+/* TsWash (Level 1): the tinted ground fills its part behind the content; the start's tiles row clips under round top corners; the wave */
+.ts-wash__ground { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+.ts-wash__tiles { height: var(--ts-cmp-wash-tile); overflow: hidden; border-top-left-radius: var(--ts-cmp-wash-tile-radius); border-top-right-radius: var(--ts-cmp-wash-tile-radius); }
+.ts-wash__tiles-row { flex-grow: 1; }
+.ts-wash__wave { height: var(--ts-cmp-wash-wave); }

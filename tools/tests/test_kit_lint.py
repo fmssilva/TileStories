@@ -84,6 +84,10 @@ CARD = "Assets/Framework/Card/Runtime/Blocks/Some/SomeBlockView.cs"
 
 
 class OwnerRuleTests(unittest.TestCase):
+    def test_9_an_import_is_no_uss_block(self):
+        names = [n for n, _ in kit_lint.domain_ui("Assets/Framework/X/Runtime/X.uss", '@import url("Other.uss");\n.x-row { flex-grow: 1; }')]
+        self.assertEqual(["x-row"], names)
+
     def test_11_a_planted_raw_control_in_a_domain_is_red_in_the_kit_not(self):
         code = "class V { void B() { var b = new Button(() => {}); var s = new  ScrollView(); x.RegisterCallback<ClickEvent>(On); } }"
         self.assertEqual(["RegisterCallback<ClickEvent>", "new Button(", "new ScrollView("], hit("raw control", CARD, code))
@@ -361,7 +365,9 @@ class OneGlassUnderAnOptionTests(unittest.TestCase):
         self.assertEqual(4, len(kit_lint.glass_bad("var(--ts-el-role-guide)", kit_lint.glass_faces(), kit_lint.look_vars())))
 
     def test_a_see_through_face_under_an_option_is_still_red(self):
-        self.assertTrue(kit_lint.glass_bad("var(--ts-glass-sheet)", kit_lint.glass_faces(), kit_lint.look_vars({"ts-buttons-soft"})))
+        looks = kit_lint.look_vars({"ts-buttons-soft"})
+        looks["premium_light"]["--ts-glass-sheet"] = "rgba(251, 250, 247, 0.5)"  # planted: since R8 the Sheet glass is opaque in every look
+        self.assertTrue(kit_lint.glass_bad("var(--ts-glass-sheet)", kit_lint.glass_faces(), looks))
 
 
 class TwoGlassLevelsTests(unittest.TestCase):
@@ -371,7 +377,10 @@ class TwoGlassLevelsTests(unittest.TestCase):
         self.assertEqual([], kit_lint.glass_bad("var(--ts-glass-sheet)", kit_lint.glass_faces(), kit_lint.look_vars(), paper=True))
 
     def test_the_sheet_glass_off_the_paper_owners_is_red(self):
-        self.assertTrue(kit_lint.glass_bad("var(--ts-glass-sheet)", kit_lint.glass_faces(), kit_lint.look_vars()))
+        looks = kit_lint.look_vars()
+        looks["premium_light"]["--ts-glass-sheet"] = "rgba(251, 250, 247, 0.5)"  # planted: since R8 the Sheet glass is opaque in every look
+        self.assertTrue(kit_lint.glass_bad("var(--ts-glass-sheet)", kit_lint.glass_faces(), looks))
+        self.assertEqual([], kit_lint.glass_bad("var(--ts-glass-sheet)", kit_lint.glass_faces(), looks, paper=True))
 
     def test_a_paper_owner_gets_no_third_glass(self):
         self.assertEqual(4, len(kit_lint.glass_bad("var(--ts-el-role-guide)", kit_lint.glass_faces(), kit_lint.look_vars(), paper=True)))

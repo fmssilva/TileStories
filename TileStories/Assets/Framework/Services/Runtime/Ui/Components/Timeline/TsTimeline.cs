@@ -14,6 +14,7 @@ namespace TileStories.Services
         public const string Vertical = "vertical", Horizontal = "horizontal";
         public static readonly string[] Looks = { Lanes, Events, Periods };
         public static readonly string[] Directions = { Vertical, Horizontal };
+        public const string FitClass = Block + "--fit", LastEventClass = Block + "__event--last";
         private static readonly CustomStyleProperty<float> DashToken = new("--timeline-dash-step");
         private static readonly CustomStyleProperty<float> GapToken = new("--timeline-dash-gap-step");
         private static readonly CustomStyleProperty<float> WidthToken = new("--timeline-dash-width");
@@ -129,6 +130,7 @@ namespace TileStories.Services
         public TsBadge NowTag { get; }
         public IReadOnlyList<Lane> LaneList => _lanes;
         public IReadOnlyList<Event> EventList => _events;
+        public bool Fit { get => ClassListContains(FitClass); set => EnableInClassList(FitClass, value); }
         public int Now { get; private set; } = -1;
 
         private void Place()
@@ -435,8 +437,13 @@ namespace TileStories.Services
             e.Date.text = date ?? "";
             e.Title.text = title ?? "";
             e.Title.style.display = e.Title.text.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
-            if (_events.Count > 0) _events[_events.Count - 1].Rail.style.visibility = Visibility.Visible;
+            if (_events.Count > 0)
+            {
+                _events[_events.Count - 1].Rail.style.visibility = Visibility.Visible;
+                _events[_events.Count - 1].Box.RemoveFromClassList(LastEventClass);
+            }
             e.Rail.style.visibility = Visibility.Hidden;
+            e.Box.AddToClassList(LastEventClass);
             ShowRail(e);
             _events.Add(e);
             EventHost.Add(e.Box);

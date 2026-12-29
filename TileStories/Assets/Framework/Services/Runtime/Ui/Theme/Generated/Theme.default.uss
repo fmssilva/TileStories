@@ -3022,12 +3022,12 @@
     --ts-cmp-card-open-section-foot: 56px;
     /* U-CL-CARD-3-D (was CardTokens.uss): the space over a block after the first */
     --ts-cmp-card-open-block-gap: 24px;
-    /* U-CL-CARD-3-D (was CardTokens.uss): the start's tiles */
-    --ts-cmp-card-open-tile: 24px;
-    /* U-CL-CARD-3-D (was CardTokens.uss): the start tiles' top corners */
-    --ts-cmp-card-open-tile-radius: 24px;
-    /* U-CL-CARD-3-D (was CardTokens.uss): the start's wave */
-    --ts-cmp-card-open-wave: 30px;
+    /* U-CL-CARD-3-D2 TsWash (was --ts-cmp-card-open-tile): the tiles start's height */
+    --ts-cmp-wash-tile: 24px;
+    /* U-CL-CARD-3-D2 TsWash (was --ts-cmp-card-open-tile-radius): the tiles start's top corners */
+    --ts-cmp-wash-tile-radius: 24px;
+    /* U-CL-CARD-3-D2 TsWash (was --ts-cmp-card-open-wave): the wave start's height */
+    --ts-cmp-wash-wave: 30px;
     /* U-CL-CARD-3-D (was CardTokens.uss): the gap a drawn start keeps under a divider */
     --ts-cmp-card-open-divider-gap: 40px;
     /* U-CL-CARD-3-D (was CardTokens.uss): the stack's foot clear of the floating bar (gap + bar + room) */

@@ -1,5 +1,5 @@
 // The ComponentGallery's Marks pages: progress, dots, status dots and word pills;
-// the card's marks (U-CL-CARD-3): rings, fact rows, the reading light (held still), block, talk, stories and place parts.
+// the card's marks (U-CL-CARD-3): rings, fact rows, the reading light (held still), the wash's starts and tones, block, talk, stories and place parts.
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -45,6 +45,7 @@ namespace TileStories.DevTools
             page.Add(Rings());
             page.Add(Section("Fact rows: the value at the end; a long value drops under its words (DC-306)", Facts()));
             page.Add(Section("Reading light: the block being read lights its rim, in its family's colour (C12)", Reading()));
+            page.Add(Section("Wash (U-CL-CARD-3-D2): a part's ground in its family's colour; the starts plain, bands, fade, wave, tiles; the tones family, accent, neutral", Washes()));
             page.Add(Blocks());
             page.Add(Talk());
             page.Add(Places());
@@ -231,6 +232,41 @@ namespace TileStories.DevTools
             }
             column.RegisterCallback<GeometryChangedEvent>(_ => reading.Light(column.Q<TsPanel>("marks-reading-stories"), 0, "stories"));
             return column;
+        }
+
+        private static VisualElement Washes()
+        {
+            var column = new VisualElement { name = "marks-wash" };
+            var starts = Line();
+            foreach (string start in LookKit.WashRule.Starts) starts.Add(Cell(start, Wash(start, "about", TsWash.FamilyTone)));
+            var tones = Line();
+            foreach (string tone in TsWash.Tones) tones.Add(Cell(tone, Wash(LookKit.WashRule.Tiles, "stories", tone)));
+            var families = Line();
+            foreach (string family in new[] { "about", "stories", "media", "play", "visit" }) families.Add(Cell(family, Wash(LookKit.WashRule.Wave, family, TsWash.FamilyTone)));
+            column.Add(starts);
+            column.Add(tones);
+            column.Add(families);
+            return column;
+        }
+
+        private static VisualElement Wash(string start, string family, string tone)
+        {
+            var paper = El("cg-wash");
+            paper.name = "marks-wash-" + start + "-" + family + "-" + tone;
+            paper.AddToClassList(TsSheet.PaperClass);
+            var wash = new TsWash(paper);
+            var head = El("cg-wash__head", wash.Tiles, wash.Wave);
+            var mark = El("cg-wash__mark");
+            var name = new TsText(family, "eyebrow") { Caps = true };
+            paper.Add(wash.Ground);
+            paper.Add(head);
+            paper.Add(El("cg-wash__eyebrow", mark, name));
+            paper.Add(new TsText("A section the visitor reads.", "body"));
+            wash.Mark(mark);
+            wash.Ink(new[] { name });
+            wash.Show(start, family, tone, 0.2f, 120f, true);
+            head.RegisterCallback<GeometryChangedEvent>(_ => wash.GroundFrom(head.layout.height));
+            return paper;
         }
 
         private static VisualElement Options(Texture2D backdrop)

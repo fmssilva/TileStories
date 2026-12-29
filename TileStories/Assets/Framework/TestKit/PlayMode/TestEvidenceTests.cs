@@ -1,10 +1,11 @@
+// The one evidence-path helper: a domain's render lands in TestEvidence/<domain>/, next to Assets/.
+// An open round's render goes to the repo's TestEvidence/rounds/<id>/; a closed round's (no round file) stays git-ignored.
 using System.IO;
 using NUnit.Framework;
 using UnityEngine;
 
 namespace TileStories.Tests
 {
-    // The one evidence-path helper (_3.1 step 11-fix Part 0): a render of a domain lands in TestEvidence/<domain>/, next to Assets/
     [Category("TestKit")]
     public class TestEvidenceTests
     {
@@ -24,6 +25,31 @@ namespace TileStories.Tests
             {
                 string dir = Path.GetDirectoryName(path);
                 if (Directory.Exists(dir)) Directory.Delete(dir, true);
+            }
+        }
+
+        [Test]
+        public void PathFor_AnOpenRound_IsTheReposEvidence_AClosedRound_StaysOutOfGit()
+        {
+            const string id = "EvidenceProbeRound";
+            string roundFile = Path.Combine(TestEvidence.RoundFiles, id + ".md");
+            try
+            {
+                File.WriteAllText(roundFile, "# probe\n");
+                string open = TestEvidence.PathFor(TestEvidence.Rounds + id + "/raw", "probe.png");
+                Assert.AreEqual(Path.Combine(TestEvidence.RepoRoot, "rounds", id, "raw", "probe.png"), Path.GetFullPath(open), "an open round writes its committed evidence");
+                File.Delete(roundFile);
+                string closed = TestEvidence.PathFor(TestEvidence.Rounds + id, "probe.png");
+                Assert.AreEqual(Path.Combine(TestEvidence.Root, "rounds", id, "probe.png"), Path.GetFullPath(closed), "a closed round never rewrites its committed evidence");
+            }
+            finally
+            {
+                if (File.Exists(roundFile)) File.Delete(roundFile);
+                foreach (string root in new[] { TestEvidence.RepoRoot, TestEvidence.Root })
+                {
+                    string dir = Path.Combine(root, "rounds", id);
+                    if (Directory.Exists(dir)) Directory.Delete(dir, true);
+                }
             }
         }
     }

@@ -9,6 +9,7 @@ using UnityEngine.UIElements;
 using TileStories.AppShell;
 using TileStories.Card;
 using TileStories.Data;
+using TileStories.LookKit;
 using TileStories.Media;
 using TileStories.Services;
 using TileStories.Wall;
@@ -145,12 +146,15 @@ namespace TileStories.Tests
             var o = section.Open;
             var sheet = Theme(o.Edge, "--ts-sheet-open");
             sheet.a = 1f;
-            var tint = Theme(o.Edge, SectionStyleRule.TintToken(o.Style.Colour, section.GroupIndex >= 0 ? section.Group.ColorToken : section.Family?.ColorToken));
+            var tint = Theme(o.Edge, TsWash.TintTokenOf(OpenSectionView.ToneOf(o.Style.Colour), section.Family?.Key));
             tint.a = 1f;
             var strongest = o.GroundOptions.Stops.OrderByDescending(s => s.Colour.a).First().Colour;
-            var expected = SectionStyleRule.Tint(sheet, tint, amount);
+            var expected = WashRule.Tint(sheet, tint, amount);
             Assert.Less(((Vector4)expected - (Vector4)strongest).magnitude, 0.01f, what + ": expected " + (Color32)expected + ", drawn " + (Color32)strongest);
         }
+
+        private static bool OpensTheGallery(NavBarRule.Item item) =>
+            item.Families != null && item.Families.Count > 0 && item.Families[0] == BuiltInFamilies.Media;
 
         private static bool InPullQuote(VisualElement e)
         {
@@ -187,7 +191,7 @@ namespace TileStories.Tests
             var navigated = sections.Where(s => s.Slots.Any(targetSlots.Contains)).ToList();
             Assert.LessOrEqual(sections.Count - navigated.Count, 1, "precondition: at most the meta run holds no target (" + string.Join(", ", sections.Except(navigated).Select(s => s.Run.Family)) + ")");
             CollectionAssert.AreEqual(expected, navigated.Select(s => s.GroupIndex >= 0 ? s.Group.Key : s.Run.Family), "one section per run of a group, in the scroll's order");
-            CollectionAssert.AreEquivalent(bar.Entries.Select(e => e.Item.Key), sections.Where(s => s.GroupIndex >= 0).Select(s => s.Group.Key).Distinct(),
+            CollectionAssert.AreEquivalent(bar.Entries.Where(e => !OpensTheGallery(e.Item)).Select(e => e.Item.Key), sections.Where(s => s.GroupIndex >= 0).Select(s => s.Group.Key).Distinct(),
                 "every group the bar shows opens a section, and no other");
             for (int i = 0; i < sections.Count; i++)
             {
@@ -206,7 +210,7 @@ namespace TileStories.Tests
                 Assert.AreEqual(24f, o.Rule.layout.width, 0.5f, "the rule: --ts-space-5 (LY2 s02, U-DC24)");
                 Assert.AreEqual(o.Rule.worldBound.center.y, o.Name.worldBound.center.y, 1f, what + ": rule and name on one row (DC3 b01)");
                 Assert.AreEqual(2f, o.Rule.layout.height, 0.5f, "--ts-line-mark-width");
-                AreSame(Theme(o.Edge, SectionStyleRule.TextOf(sections[i].Group.ColorToken)), o.Name.resolvedStyle.color, what + ": the name in the colour's words");
+                AreSame(Theme(o.Edge, TsWash.TextTokenOf(sections[i].Family?.Key)), o.Name.resolvedStyle.color, what + ": the name in the colour's words");
                 int barIndex = bar.Entries.ToList().FindIndex(e => e.Item.Key == sections[i].Group.Key);
                 Assert.AreEqual(bar.Drawing.Items[bar.Actions.Count + barIndex].Label.text.ToUpperInvariant(), o.Name.text, what + ": the group's name, the bar's own words in capitals");
                 TintedAt(sections[i], 0.12f, what + ": the fade at Intensity 0.12 where it begins");
@@ -225,20 +229,17 @@ namespace TileStories.Tests
             float open = CardTestInput.TokenPx("--ts-size-body-open");
             Assert.AreEqual(17f, open, "the theme's open body size");
             foreach (var p in prose) Assert.AreEqual(open, p.resolvedStyle.fontSize, 0.01f, "body '" + p.text.Substring(0, Mathf.Min(24, p.text.Length)) + "' at the open size");
-            string components = System.IO.File.ReadAllText(FrameworkPaths.ElementTokensUss);
+            string type = System.IO.File.ReadAllText(FrameworkPaths.ServicesRoot + "/Runtime/Ui/Components/Type/Type.uss");
             int composed = 0;
-            foreach (var p in paragraphs.Where(l => l.ClassListContains("ts-el__paragraph")))
+            var storyText = slots.SelectMany(s => s.Query<Label>(className: "ts-el__paragraph").ToList()).Where(l => l.resolvedStyle.display == DisplayStyle.Flex);
+            foreach (var p in storyText)
             {
-                VisualElement element = p.parent;
-                while (element != null && !element.ClassListContains("ts-el")) element = element.parent;
-                Assert.IsNotNull(element, "precondition: a composed paragraph sits in its element");
-                string kind = element.ClassListContains("ts-el-lede") ? "lede" : element.ClassListContains("ts-el-paragraph") ? "body" : null;
-                string size = new[] { "s", "m", "l" }.FirstOrDefault(k => element.ClassListContains("ts-el--size-" + k));
-                if (kind == null || size == null) continue;
-                var m = System.Text.RegularExpressions.Regex.Match(components, "--ts-el-" + kind + "-" + size + @":\s*(?:([0-9.]+)px|var\((--[a-z0-9-]+)\))");
-                Assert.IsTrue(m.Success, "precondition: ElementTokens.uss sizes --ts-el-" + kind + "-" + size);
-                float want = m.Groups[1].Success ? float.Parse(m.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture) : CardTestInput.TokenPx(m.Groups[2].Value);
-                Assert.AreEqual(want, p.resolvedStyle.fontSize, 0.01f, "the story's " + kind + " (size " + size + ") keeps its own size");
+                string role = new[] { "lede", "body" }.FirstOrDefault(r => p.ClassListContains(TsText.Block + "--" + r));
+                string size = new[] { "s", "m", "l" }.FirstOrDefault(k => p.ClassListContains(TsText.SizeClass(k)));
+                if (role == null || size == null) continue;
+                var m = System.Text.RegularExpressions.Regex.Match(type, @"\.ts-type--" + role + @"\.ts-type--size-" + size + @"\s*\{\s*font-size:\s*var\((--[a-z0-9-]+)\)");
+                Assert.IsTrue(m.Success, "precondition: Type.uss sizes the " + role + " at size " + size);
+                Assert.AreEqual(CardTestInput.TokenPx(m.Groups[1].Value), p.resolvedStyle.fontSize, 0.01f, "the story's " + role + " (size " + size + ") keeps its own size");
                 composed++;
             }
             Assert.Greater(composed, 0, "precondition: the Ribeira Palace's story preview draws composed text in an open section");
@@ -298,7 +299,7 @@ namespace TileStories.Tests
                     if (value == CardOptions.SectionStartPlain) Assert.AreEqual(0f, top, "Plain: no tint");
                     else if (value == CardOptions.SectionStartBands)
                     {
-                        TintedAt(sections[1], 0.12f * SectionStyleRule.BandsShare, "Bands: the second section flat at 0.7 of it");
+                        TintedAt(sections[1], 0.12f * WashRule.BandsShare, "Bands: the second section flat at 0.7 of it");
                         Assert.AreEqual(0f, sections[2].Open.GroundOptions.Stops.Max(s => s.Colour.a), 0.001f, "...the third untinted");
                     }
                     else TintedAt(sections[1], 0.12f, value + ": the fade at the intensity where it begins");
@@ -318,7 +319,7 @@ namespace TileStories.Tests
                     Assert.AreEqual(DisplayStyle.None, second.StartTiles.resolvedStyle.display, value + ": no tile row under the divider");
                     break;
                 case "colour":
-                    string token = SectionStyleRule.TintToken(value, sections[1].Group.ColorToken);
+                    string token = TsWash.TintTokenOf(OpenSectionView.ToneOf(value), sections[1].Family?.Key);
                     AreSame(Theme(second.Edge, token), second.StartTileOptions.Colour, value + ": the tiles in " + token);
                     AreSame(Theme(second.Edge, sections[1].Group.ColorToken), second.Rule.resolvedStyle.backgroundColor, "the rule keeps the group's colour");
                     break;
@@ -476,9 +477,9 @@ namespace TileStories.Tests
             var bar = Sheet.Slots.Bar;
             Assert.IsNotNull(bar.Root.parent, "precondition: the default Navigation Bar floats at the bottom");
             var section = Sections[1];
-            Scroll.scrollOffset += new Vector2(0f, section.Open.StartTilesRow.worldBound.yMin - (bar.Drawing.Row.worldBound.yMin + 4f));
+            Scroll.scrollOffset += new Vector2(0f, section.Open.Wash.TilesRow.worldBound.yMin - (bar.Drawing.Row.worldBound.yMin + 4f));
             yield return CardTestInput.UntilStill(Sheet);
-            int count = LookKit.TileRule.CountFor(section.Open.StartTilesRow.contentRect.width, section.Open.StartTileOptions.Size, section.Open.StartTileOptions.Joint);
+            int count = LookKit.TileRule.CountFor(section.Open.Wash.TilesRow.contentRect.width, section.Open.StartTileOptions.Size, section.Open.StartTileOptions.Joint);
             Assert.AreEqual(16, count, "precondition: 16 tiles across the phone's 390");
             Assert.Greater(section.Open.Edge.worldBound.yMax, bar.Drawing.Row.worldBound.yMin, "precondition: the row is under the bar's top");
             Assert.AreEqual(reduce ? count : 0, TurnedTiles(section, count), reduce ? "Reduce Motion: whole before it moved" : "under the bar: no tile turned");
@@ -536,7 +537,7 @@ namespace TileStories.Tests
             var view = Scroll.contentViewport.worldBound;
             Assert.Less(rowBottom, barTop, "precondition: the row rests over the bar");
             Assert.Greater(rowBottom, view.yMax - view.height / 3f, "precondition: ...short of a third of the way up");
-            int count = LookKit.TileRule.CountFor(section.Open.StartTilesRow.contentRect.width, section.Open.StartTileOptions.Size, section.Open.StartTileOptions.Joint);
+            int count = LookKit.TileRule.CountFor(section.Open.Wash.TilesRow.contentRect.width, section.Open.StartTileOptions.Size, section.Open.StartTileOptions.Joint);
             Assert.AreEqual(16, count, "precondition: 16 tiles across the phone's 390");
             Assert.IsTrue(AllWhole(section, count), "at rest: every tile whole (" + TurnedTiles(section, count) + " turned)");
 
@@ -662,7 +663,7 @@ namespace TileStories.Tests
         private IEnumerator EveryTileOfTheStartRowIsDrawnWhole(SectionSheets.Sheet section, string what)
         {
             var o = section.Open;
-            var row = o.StartTilesRow;
+            var row = o.Wash.TilesRow;
             Assert.AreEqual(Sheet.Root.layout.width, row.contentRect.width, 1f, what + ": the row spans the card");
             var tiles = o.StartTileOptions;
             int count = LookKit.TileRule.CountFor(row.contentRect.width, tiles.Size, tiles.Joint);
@@ -779,8 +780,7 @@ namespace TileStories.Tests
                 yield return CardTestInput.TouchDrag(Sheet.Root.panel, button.worldBound.center, Vector2.zero, frames: 1);
                 yield return CardTestInput.Settle(0.8f);
                 yield return CardTestInput.UntilStill(Sheet);
-                var families = bar.Entries[i].Item.Families;
-                if (families != null && families.Count > 0 && families[0] == BuiltInFamilies.Media)
+                if (OpensTheGallery(bar.Entries[i].Item))
                 {
                     Assert.IsTrue(MediaService.Of(Session).IsOpen, "MD-326: the bar's Media opens the gallery, no jump");
                     MediaService.Of(Session).Close();

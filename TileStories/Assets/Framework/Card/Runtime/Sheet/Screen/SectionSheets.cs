@@ -189,11 +189,11 @@ namespace TileStories.Card
             if (!parts) return;
             string groupStart = sheet.GroupIndex >= 0 ? RowOf(sheet.Group.Key)?.section_style ?? "" : "";
             var style = SectionStyleRule.Of(_context?.Settings?.sections, position, Mathf.Max(0, sheet.GroupIndex), groupStart);
-            string colour = sheet.GroupIndex >= 0 ? sheet.Group.ColorToken : sheet.Family?.ColorToken;
+            string family = sheet.Family?.Key;
             string name = sheet.GroupIndex >= 0 ? NavBarRule.Words(sheet.Group, _context?.Strings)
                 : sheet.Family?.LabelKey != null && _words != null ? _words(sheet.Family.LabelKey) : sheet.Run.Family;
             string shownNow = string.Join("|", style.Start, style.Divider, style.DividerPattern, style.Colour, style.Intensity, style.Motion, style.TintDepth, style.Once,
-                position, colour, name, OpenerWords);
+                position, family, name, OpenerWords);
             var labels = new List<VisualElement>();
             foreach (var slot in sheet.Slots)
             {
@@ -204,7 +204,7 @@ namespace TileStories.Card
             sheet.Open.InkLabels(labels);
             if (shownNow == sheet.Shown) return;
             sheet.Shown = shownNow;
-            sheet.Open.Show(sheet.Run, style, position, colour, name, DividerImage(style), OpenerWords);
+            sheet.Open.Show(style, position, sheet.Family?.Key, name, DividerImage(style), OpenerWords);
         }
 
         private Texture2D DividerImage(SectionStyleRule.Style style)

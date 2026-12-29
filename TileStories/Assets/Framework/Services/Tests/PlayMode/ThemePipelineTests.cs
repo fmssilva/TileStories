@@ -86,7 +86,7 @@ namespace TileStories.Tests
             Assert.AreEqual((Color32)paper, (Color32)sheet.Stack.Scroll.resolvedStyle.backgroundColor, "the stack between blocks paints --ts-glass-sheet as the card's style resolves it (DC-10)");
             Assert.IsTrue(MiniProbe.Of(Card).Root.ClassListContains("ts-panel--glass"), "the Mini is the kit's glass panel (the kit's own paints are ComponentKitViewTests')");
             AssertPaints(sheet.Overlay.Scrim.resolvedStyle.backgroundColor, "--ts-scrim", "the menu layer's scrim");
-            AssertPaints(sheet.Takeover.Root.resolvedStyle.backgroundColor, "--ts-bg", "the full view");
+            AssertPaints(sheet.Takeover.Root.resolvedStyle.backgroundColor, "--ts-sheet-open", "the full view, the kit's paper page (TsScrollPage.Over, TsScreen.PaperForm)");
             Assert.AreEqual(CardTestInput.TokenPx("--ts-line-width"), sheet.Root.resolvedStyle.borderTopWidth, 0.01f, "the sheet's top edge is the theme's --ts-line-width");
             Assert.AreEqual(CardTestInput.TokenPx("--ts-radius-l"), sheet.Root.resolvedStyle.borderTopLeftRadius, 0.01f, "its corners are the theme's --ts-radius-l");
             foreach (var root in new[] { sheet.Root, MiniProbe.Of(Card).Root, sheet.Overlay.Root, sheet.Floating.Root, sheet.Takeover.Root })

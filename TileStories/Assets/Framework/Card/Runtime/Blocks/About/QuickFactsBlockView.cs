@@ -43,7 +43,7 @@ namespace TileStories.Card
             Life.AddToClassList("card-facts__life");
             _lifeLabel = new TsText("", "eyebrow") { Caps = true };
             _lifeLabel.AddToClassList("card-facts__life-label");
-            _rail = new TsTimeline(TsTimeline.Events, TsTimeline.Horizontal);
+            _rail = new TsTimeline(TsTimeline.Events, TsTimeline.Horizontal) { Fit = true };
             _rail.AddToClassList("card-facts__rail");
             Life.Add(new TsDivider(TsDivider.Track));
             Life.Add(_lifeLabel);

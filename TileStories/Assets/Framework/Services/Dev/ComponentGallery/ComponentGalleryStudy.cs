@@ -319,6 +319,12 @@ namespace TileStories.DevTools
                 C("", Light, TsLight.SweepArcToken, "120"), C("", Light, TsLight.RimBandToken, "6px"), C("", Dark, TsLight.SweepArcToken, "90"), C("", Dark, TsLight.RimBandToken, "3px"),
             }),
             V("f24", "c", "Reading light: its family hue at 0.7 in both modes (today: light grey glass, dark hue at 0.45)", "cardmarks", AllLooks, "plain", new[] { C("", Light, TsReadingLight.SweepToken("stories"), "#EB8CAA@0.7"), C("", Dark, TsReadingLight.SweepToken("stories"), "#EB8CAA@0.7") }),
+            V("f25", "a", "Wash: today's family colours (About teal, Stories brown)", "cardmarks", AllLooks, "plain", None),
+            V("f25", "b", "Wash: the mockup's family colours, sampled from dc-13 (About brown #804400, Stories plum #762F5B; light looks only, no dark mockup)", "cardmarks", AllLooks, "plain", new[]
+            {
+                C("", Light, "--ts-family-about", "#804400"), C("", Light, "--ts-family-about-text", "#4F2C0C"),
+                C("", Light, "--ts-family-stories", "#762F5B"), C("", Light, "--ts-family-stories-text", "#57203D"),
+            }),
         };
 
         public static readonly string[] RecommendedKeys = { "f1b", "f2b", "f3b", "f4b", "f5b", "f6b", "f7b", "f8b", "f9b", "f10b", "f11b", "f15b", "f16b" };

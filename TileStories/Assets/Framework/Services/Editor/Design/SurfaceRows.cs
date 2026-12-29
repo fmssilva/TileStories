@@ -1,6 +1,6 @@
 // App > 1.2.2 Surfaces: level-1 sliders, top bar max and hold point.
 // One cell per Theme x Mode (U-CL KIT-U1, AT-263/265), the hold point once for every look (U-KIT-TOPBAR-D); Cell, shared with the lines',
-// elements' and bars' sliders, writes the asset in one Undo step and regenerates its sheet; Demo opens level 1 or the top bar shapes.
+// elements' and bars' sliders, writes the asset in one Undo step and regenerates its sheet; Demo opens level 1, the top bar shapes or the Wash.
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -20,12 +20,18 @@ namespace TileStories.Editor
         public const string HoldAuto = "auto", HoldFixed = "fixed";
         public const float HoldFixedFirst = 0.6f;
         public const string DemoRow = Prefix + "demo-screen", GalleryScene = "Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryScene.unity";
+        public const string WashPart = "ap:wash", WashRow = Prefix + "wash";
 
         public static readonly IReadOnlyDictionary<string, ComponentGalleryHarness.Page> DemoOf = new Dictionary<string, ComponentGalleryHarness.Page>
         {
             ["normal"] = ComponentGalleryHarness.Page.DemoLevel1,
             ["interior"] = ComponentGalleryHarness.Page.DemoLevel1Dark,
             ["top-bars"] = ComponentGalleryHarness.Page.DemoTopBarsShapes,
+        };
+
+        public static readonly IReadOnlyDictionary<string, ComponentGalleryHarness.Page> WashDemoOf = new Dictionary<string, ComponentGalleryHarness.Page>
+        {
+            ["normal"] = ComponentGalleryHarness.Page.CardMarks,
         };
 
         public static readonly IReadOnlyDictionary<string, string> TokenOf = new Dictionary<string, string>
@@ -39,7 +45,7 @@ namespace TileStories.Editor
 
         internal static ThemeAsset AssetForTest;
         internal static System.Action<ComponentGalleryHarness.Page> OpenForTest;
-        private static string _wall = "";
+        private static string _wall = "", _washWall = "";
         private static ThemeAsset Asset => AssetForTest != null ? AssetForTest : ThemeController.Load(ThemeController.DefaultThemeKey);
         private static readonly Dictionary<string, (string Theme, string Mode)> LayoutCell = new();
         private static bool _regenerate;
@@ -118,6 +124,9 @@ namespace TileStories.Editor
 
         [EditorRow(DemoRow)]
         private static void DrawDemo(EditorPartContext ctx, EditorIndex.Row row) => Demo(row, ref _wall, DemoOf, OpenForTest);
+
+        [EditorRow(WashRow)]
+        private static void DrawWash(EditorPartContext ctx, EditorIndex.Row row) => Demo(row, ref _washWall, WashDemoOf, OpenForTest);
 
         public static void Demo(EditorIndex.Row row, ref string wall, IReadOnlyDictionary<string, ComponentGalleryHarness.Page> demoOf,
             System.Action<ComponentGalleryHarness.Page> openForTest)

@@ -303,7 +303,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: TileStories::TileStories.PoiCardHost
   wallSession: {fileID: 961549858}
-  tokens: {fileID: 7433441132597879392, guid: 50288e2b963dbad449e920230ffaf85d, type: 3}
   cardStyle: {fileID: 7433441132597879392, guid: 1ff0daa54f77bb54f9aad0352a25800f, type: 3}
   blockStyles:
   - {fileID: 7433441132597879392, guid: 7f97275d695abf247a4e3742838bcd67, type: 3}
@@ -315,7 +314,6 @@ MonoBehaviour:
   - {fileID: 7433441132597879392, guid: 63cec9ff271a57c46b225a2249898ed0, type: 3}
   - {fileID: 7433441132597879392, guid: fae922760e7649446a23ff8940391b72, type: 3}
   - {fileID: 7433441132597879392, guid: 8b3843ed3a2d5984a9c456c9075dbb94, type: 3}
-  - {fileID: 7433441132597879392, guid: 7ed548ec2a821a34a80e3df104a01c59, type: 3}
   - {fileID: 7433441132597879392, guid: 03aa97f39f807924a8e5631bcdceda11, type: 3}
   - {fileID: 7433441132597879392, guid: 87110c145da2f4345bfa6c06fdfabac5, type: 3}
   - {fileID: 7433441132597879392, guid: ad386b5fac7aaf049b33f35673a6a231, type: 3}

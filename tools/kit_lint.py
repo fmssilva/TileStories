@@ -665,7 +665,7 @@ def domain_ui(p, text):
             if base in DOMAIN_UI_BASES or base in kit:
                 out.append((m.group(1), f"{p}: class {m.group(1)} (domain UI class)"))
     elif p.endswith(".uss"):
-        sheet = strip_comments(text, False)
+        sheet = re.sub(r"@[^;{}]*;", " ", strip_comments(text, False))  # an @import's file name is no selector
         blocks = set()
         for sel in re.findall(r"([^{}]+)\{", sheet):
             blocks |= {re.split(r"__|--", b)[0] for b in USS_BLOCK.findall(sel) if not b.startswith(("ts-", "unity-"))}

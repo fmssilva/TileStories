@@ -454,14 +454,14 @@
 }
 
 /* ---- OPEN sections (_3.3 fourth round, v6's Sections; Look Blocks = Open: SectionSheets + OpenSectionView) ----
-   No glass, no frame, no opener: the stack on the dense open ground; each section its edge (divider, start), its tinted ground (the Look
-   Kit's Fade, painted inline), its eyebrow, then its blocks open -- the side gutter v6's 24, a hairline and space between two blocks.
+   No glass, no frame, no opener: the stack on the dense open ground; each section its edge (divider, start), its tinted ground (the
+   kit's TsWash), its eyebrow, then its blocks open -- the side gutter v6's 24, a hairline and space between two blocks.
    Off an open sheet the open parts never draw */
 .poi-card__stack--open {
     background-image: none;
 }
 
-.card-open-section__ground,
+.card-section > .ts-wash__ground,
 .card-open-section__edge,
 .card-open-section__eyebrow {
     display: none;
@@ -480,13 +480,8 @@
     display: none;
 }
 
-.card-section--open > .card-open-section__ground {
+.card-section--open > .ts-wash__ground {
     display: flex;
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    bottom: 0;
 }
 
 .card-section--open > .card-open-section__edge {
@@ -512,21 +507,6 @@
 
 .card-open-section__gap {
     height: var(--ts-cmp-card-open-divider-gap);
-}
-
-.card-open-section__start-tiles {
-    height: var(--ts-cmp-card-open-tile);
-    overflow: hidden;
-    border-top-left-radius: var(--ts-cmp-card-open-tile-radius);
-    border-top-right-radius: var(--ts-cmp-card-open-tile-radius);
-}
-
-.card-open-section__start-tiles-row {
-    flex-grow: 1;
-}
-
-.card-open-section__start-wave {
-    height: var(--ts-cmp-card-open-wave);
 }
 
 .card-open-section__rule {

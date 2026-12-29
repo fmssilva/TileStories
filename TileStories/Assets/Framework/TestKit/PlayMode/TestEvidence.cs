@@ -1,6 +1,6 @@
 // Where every test render is written: TileStories/TestEvidence/<domain>/, git-ignored.
-// A round's evidence (domain "rounds/<id>/...") goes to the repo's TestEvidence/rounds/<id>/, where the round's context.md and
-// round_check read it. TestEvidenceTests fails the build if a private copy of the old path appears.
+// An OPEN round's evidence (domain "rounds/<id>/...", its proj_guides/rounds/<id>.md still there) goes to the repo's TestEvidence/rounds/<id>/;
+// a closed round's goes to the git-ignored root, so a later walk never rewrites committed evidence. TestEvidenceTests guards both.
 using System.IO;
 using UnityEngine;
 
@@ -16,9 +16,18 @@ namespace TileStories.Tests
 
         public static bool IsOn(string domain, string switchName) => File.Exists(Path.Combine(Root, domain, switchName));
 
+        public static string RoundFiles => Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "proj_guides", "rounds"));
+
+        public static bool IsOpenRound(string domain)
+        {
+            if (!domain.StartsWith(Rounds)) return false;
+            string id = domain.Substring(Rounds.Length).Split('/')[0];
+            return id.Length > 0 && File.Exists(Path.Combine(RoundFiles, id + ".md"));
+        }
+
         public static string PathFor(string domain, string fileName)
         {
-            string dir = domain.StartsWith(Rounds) ? Path.Combine(RepoRoot, domain) : Path.Combine(Root, domain);
+            string dir = IsOpenRound(domain) ? Path.Combine(RepoRoot, domain) : Path.Combine(Root, domain);
             Directory.CreateDirectory(dir);
             return Path.Combine(dir, fileName);
         }

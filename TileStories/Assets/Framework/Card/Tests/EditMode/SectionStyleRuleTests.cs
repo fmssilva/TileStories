@@ -6,6 +6,7 @@ using NUnit.Framework;
 using UnityEngine;
 using TileStories.Card;
 using TileStories.Data;
+using TileStories.LookKit;
 using TileStories.Services;
 
 namespace TileStories.Editor.Tests
@@ -13,6 +14,11 @@ namespace TileStories.Editor.Tests
     [Category("Card")]
     public class SectionStyleRuleTests
     {
+        private static float Amount(SectionStyleRule.Style s, int position, float y) => WashRule.AmountAt(s.Start, s.Intensity, s.TintDepth, position % 2 == 1, y);
+
+        private static System.Collections.Generic.List<(float Offset, float Amount)> Stops(SectionStyleRule.Style s, int position, float top) =>
+            WashRule.Stops(s.Start, s.Intensity, s.TintDepth, position % 2 == 1, top);
+
         [Test]
         public void TheDefaults_AreV6s_AndAnOldConfigLoadsThemUnchanged()
         {
@@ -91,10 +97,11 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(CardOptions.SectionStartPlain, SectionStyleRule.Of(s, 2, 2, CardOptions.SectionStartPlain).Start, "...the group's own still wins");
             Assert.AreEqual(CardOptions.SectionDividerNone, SectionStyleRule.Of(s, 0, 0, "").Divider, "nothing stands before the first section");
             Assert.AreEqual(TsDivider.Tiles, SectionStyleRule.Of(s, 3, 3, "").Divider, "a Fade start keeps the card's divider (old azulejo: the tile line)");
-            Assert.AreEqual("--ts-family-about", SectionStyleRule.TintToken(CardOptions.SectionColourGroup, "--ts-family-about"));
-            Assert.AreEqual(SectionStyleRule.AccentToken, SectionStyleRule.TintToken(CardOptions.SectionColourAccent, "--ts-family-about"));
-            Assert.AreEqual(SectionStyleRule.NeutralToken, SectionStyleRule.TintToken(CardOptions.SectionColourNeutral, "--ts-family-about"));
-            Assert.AreEqual("--ts-family-about-text", SectionStyleRule.TextOf("--ts-family-about"), "the eyebrow's words: the colour's text token");
+            Assert.AreEqual("--ts-family-about", TsWash.TintTokenOf(OpenSectionView.ToneOf(CardOptions.SectionColourGroup), "about"));
+            Assert.AreEqual(TsWash.AccentToken, TsWash.TintTokenOf(OpenSectionView.ToneOf(CardOptions.SectionColourAccent), "about"));
+            Assert.AreEqual(TsWash.NeutralToken, TsWash.TintTokenOf(OpenSectionView.ToneOf(CardOptions.SectionColourNeutral), "about"));
+            Assert.AreEqual("--ts-family-about-text", TsWash.TextTokenOf("about"), "the eyebrow's words: the colour's text token");
+            CollectionAssert.AreEquivalent(WashRule.Starts, CardOptions.SectionStarts, "the card's Starts are the kit's TsWash starts");
         }
 
         [Test]
@@ -103,64 +110,22 @@ namespace TileStories.Editor.Tests
             foreach (float depth in new[] { CardSectionSettings.TintDepthMin, 120f, CardSectionSettings.TintDepthMax })
             {
                 var tiles = SectionStyleRule.Of(new CardSectionSettings { intensity = 0.2f, tint_depth = depth }, 1, 1, "");
-                Assert.AreEqual(0.2f, SectionStyleRule.AmountAt(tiles, 1, 0f), 1e-6f, depth + ": the intensity where it begins");
-                Assert.AreEqual(0.1f, SectionStyleRule.AmountAt(tiles, 1, depth * 0.5f), 1e-6f, depth + ": half at half the depth");
-                Assert.AreEqual(0f, SectionStyleRule.AmountAt(tiles, 1, depth), 1e-6f, depth + ": gone at the depth");
-                Assert.AreEqual(0f, SectionStyleRule.AmountAt(tiles, 1, depth + 200f), depth + ": the paper below it");
-                var stops = SectionStyleRule.Stops(tiles, 1, 24f);
+                Assert.AreEqual(0.2f, Amount(tiles, 1, 0f), 1e-6f, depth + ": the intensity where it begins");
+                Assert.AreEqual(0.1f, Amount(tiles, 1, depth * 0.5f), 1e-6f, depth + ": half at half the depth");
+                Assert.AreEqual(0f, Amount(tiles, 1, depth), 1e-6f, depth + ": gone at the depth");
+                Assert.AreEqual(0f, Amount(tiles, 1, depth + 200f), depth + ": the paper below it");
+                var stops = Stops(tiles, 1, 24f);
                 Assert.AreEqual((24f, 0f), stops[0], "clear above the ground's top");
                 Assert.AreEqual(0.2f, stops[1].Amount, 1e-6f, "the intensity right under the start");
                 Assert.AreEqual(24f + depth, stops.Last().Offset, 1e-4f, depth + ": the fade ends the depth under it");
                 Assert.AreEqual(0f, stops.Last().Amount, 1e-6f, "...at nothing");
             }
             var bands = SectionStyleRule.Of(new CardSectionSettings { start = CardOptions.SectionStartBands, intensity = 0.2f, tint_depth = 40f }, 1, 1, "");
-            Assert.AreEqual(0.14f, SectionStyleRule.AmountAt(bands, 1, 600f), 1e-6f, "an odd section: flat at 0.7 of it, all the way down, whatever the depth");
-            Assert.AreEqual(0f, SectionStyleRule.AmountAt(bands, 2, 0f), "an even one: none");
+            Assert.AreEqual(0.14f, Amount(bands, 1, 600f), 1e-6f, "an odd section: flat at 0.7 of it, all the way down, whatever the depth");
+            Assert.AreEqual(0f, Amount(bands, 2, 0f), "an even one: none");
             var plain = SectionStyleRule.Of(new CardSectionSettings { start = CardOptions.SectionStartPlain }, 1, 1, "");
             Assert.IsFalse(plain.HasTint);
-            Assert.AreEqual(0, SectionStyleRule.Stops(plain, 1, 0f).Count, "plain draws no tint");
-        }
-
-        [Test]
-        public void TheTint_PaintedThroughTheLinearBlend_LandsOnV6sSrgbMix()
-        {
-            var sheet = new Color(15 / 255f, 16 / 255f, 18 / 255f);
-            var tint = new Color(232 / 255f, 168 / 255f, 90 / 255f);
-            foreach (float a in new[] { 0.04f, 0.12f, 0.2f })
-            {
-                var drawn = SectionStyleRule.Tint(sheet, tint, a);
-                var seen = SectionStyleRule.BlendLinear(sheet, drawn);
-                var want = Color.Lerp(sheet, tint, a);
-                Assert.AreEqual(a, drawn.a, 1e-6f, "drawn at the amount");
-                Assert.AreEqual(want.r, seen.r, 0.004f, a + ": red as v6's mix");
-                Assert.AreEqual(want.g, seen.g, 0.004f, a + ": green");
-                Assert.AreEqual(want.b, seen.b, 0.004f, a + ": blue");
-            }
-            var raw = SectionStyleRule.BlendLinear(sheet, new Color(tint.r, tint.g, tint.b, 0.12f));
-            Assert.Greater(raw.r, Color.Lerp(sheet, tint, 0.12f).r + 0.1f, "precondition of the rule: a raw alpha reads far brighter");
-        }
-
-        [Test]
-        public void ADarkTint_OverTheLightSheet_LandsOnV6sMix_AndKeepsItsHue()
-        {
-            var sheet = new Color(248 / 255f, 246 / 255f, 242 / 255f);
-            var navy = new Color(31 / 255f, 58 / 255f, 138 / 255f);
-            var plum = new Color(120 / 255f, 40 / 255f, 90 / 255f);
-            foreach (float a in new[] { 0.04f, 0.12f, 0.2f })
-                foreach (var tint in new[] { navy, plum })
-                {
-                    var drawn = SectionStyleRule.Tint(sheet, tint, a);
-                    var seen = SectionStyleRule.BlendLinear(sheet, drawn);
-                    var want = Color.Lerp(sheet, tint, a);
-                    Assert.GreaterOrEqual(drawn.a, a, "never fainter than the amount");
-                    Assert.AreEqual(want.r, seen.r, 0.004f, a + " " + (Color32)tint + ": red as v6's mix");
-                    Assert.AreEqual(want.g, seen.g, 0.004f, a + " " + (Color32)tint + ": green");
-                    Assert.AreEqual(want.b, seen.b, 0.004f, a + " " + (Color32)tint + ": blue");
-                }
-            var navySeen = SectionStyleRule.BlendLinear(sheet, SectionStyleRule.Tint(sheet, navy, 0.2f));
-            var plumSeen = SectionStyleRule.BlendLinear(sheet, SectionStyleRule.Tint(sheet, plum, 0.2f));
-            Assert.Greater(((Vector4)navySeen - (Vector4)plumSeen).magnitude, 0.05f, "two hues stay two hues");
-            Assert.Greater(navySeen.b, navySeen.r + 0.03f, "...the navy one reads blue");
+            Assert.AreEqual(0, Stops(plain, 1, 0f).Count, "plain draws no tint");
         }
 
         [Test]
@@ -180,15 +145,15 @@ namespace TileStories.Editor.Tests
                     return c;
                 }
                 Color sheet = Of("--ts-sheet-open");
-                var tints = families.Select(f => Of("--ts-family-" + f)).Append(Of("--ts-accent")).Append(Of(SectionStyleRule.NeutralToken)).ToList();
+                var tints = families.Select(f => Of("--ts-family-" + f)).Append(Of("--ts-accent")).Append(Of(TsWash.NeutralToken)).ToList();
                 var words = families.Select(f => ("--ts-family-" + f + "-text", Of("--ts-family-" + f + "-text"))).Append(("--ts-ink", Of("--ts-ink")));
                 foreach (var tint in tints)
                     foreach (float a in new[] { 0f, max })
                         foreach (var camera in new[] { Color.black, Color.white })
                         {
                             var opaque = new Color(sheet.r, sheet.g, sheet.b, 1f);
-                            var section = SectionStyleRule.BlendLinear(opaque, SectionStyleRule.Tint(opaque, tint, a));
-                            var ground = SectionStyleRule.BlendLinear(camera, new Color(section.r, section.g, section.b, sheet.a));
+                            var section = WashRule.BlendLinear(opaque, WashRule.Tint(opaque, tint, a));
+                            var ground = WashRule.BlendLinear(camera, new Color(section.r, section.g, section.b, sheet.a));
                             foreach (var (token, ink) in words)
                             {
                                 float ratio = UIAccessibility.ContrastRatio(ink, ground);
