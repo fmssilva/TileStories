@@ -288,6 +288,8 @@ Estados vazios: secção sem blocos não aparece; a barra só com ≥ 2 secçõe
 **Passos do agente:** §2.5, §2.10; `AppPathSceneTests` passa a usar `OpenFullView`.
 - **Prova:** uma história em vista cheia (chips, pé `TsPageLink`) e o regresso, 4 looks; `PoiCardFullViewSiblingsSceneTests`, `ShowPathSceneTests`.
 
+**Plano aceite (29 Dez):** passos 1–8 do plano do agente, perguntas pela recomendação: (1) o kit ganha `TsScrollPage.Over(layer, rootName, overline, owner)` — o `PageView` nasce no kit, como `TsItemPage.NewView`; nenhum domínio compõe esqueleto; (2) o deslizar entre irmãos fica, como opção do kit `TsScrollPage.Turns(can, turn)` (dono dos gestos: `Services/Runtime/Gestures`); o cartão deixa de ter `SwipeGrab` próprio; (3) Paths alargados a `Services/*`, `kit.md` e `render_index.py`. Mostrar: só `d:` abre a página do item com a moldura (DC-245); `m:`, `@area` e pontos ficam com os cantos na imagem do cartão, sem zoom.
+
 ### R7 · U-CL-CARD-3 C′ (navegação) · M
 **Objetivo (estado final):** barra, cromo, chip do tempo e `FloatingSlot` são peças do kit; a navegação do cartão é a barra + o bloco «Contents»; o chip do modelo posto assenta pelo topo visto a meio ecrã.
 **Decisões tuas:**

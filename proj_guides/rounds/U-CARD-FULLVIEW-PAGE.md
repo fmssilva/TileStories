@@ -1,8 +1,8 @@
 # U-CARD-FULLVIEW-PAGE · detail-card · a block's full view is a kit scroll page; the Guide shows a detail on Média's item page
 Size: M
-Stage: plan
+Stage: build
 Base: e9bd6c2b5
-Paths: TileStories/Assets/Framework/Card/*; TileStories/Assets/Framework/Media/*; TileStories/Assets/Framework/AppShell/*; TileStories/Assets/Framework/PoiEditor/*; TileStories/Assets/Framework/TestKit/*; TileStories/Assets/Framework/Guide/*; TileStories/Assets/Apps/LivingRoom/Data/places/painting.json; tools/owner_lint.baseline; tools/kit_lint.baseline; tools/token_lint.baseline; tools/notes/Card.tsv; proj_guides/_4.2_TileStories_Lab/lab_src/EDITOR_INDEX.md
+Paths: TileStories/Assets/Framework/Card/*; TileStories/Assets/Framework/Media/*; TileStories/Assets/Framework/AppShell/*; TileStories/Assets/Framework/PoiEditor/*; TileStories/Assets/Framework/TestKit/*; TileStories/Assets/Framework/Guide/*; TileStories/Assets/Apps/LivingRoom/Data/places/painting.json; tools/owner_lint.baseline; tools/kit_lint.baseline; tools/token_lint.baseline; tools/notes/Card.tsv; proj_guides/_4.2_TileStories_Lab/lab_src/EDITOR_INDEX.md; TileStories/Assets/Framework/Services/*; proj_guides/domains/app-tab/kit.md; proj_guides/_6.1_Editor_Index/render_index.py
 Model: Opus, high
 
 Goal: a block's full view («Read the story ›», an opened block) is a `TsScrollPage` with the kit top bar and the siblings' chips in the bar's filter row (`TsTopBar.Filters`), and the foot is a `TsPageLink`; ‹ returns to the card as you left it (stop and scroll), the phone's back through `PathPage.BackLast`; when the Guide shows a detail (`d:`), it opens Média's item page with the gold frame on that detail instead of zooming inside the card.
