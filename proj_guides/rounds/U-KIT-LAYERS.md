@@ -89,3 +89,10 @@ Rule: `__AI_worker.md` §3 THE look rule. Kit map: `proj_guides/domains/app-tab/
 - **K3:** a list inside a panel drops its own frame/glass (Playful `Lists.uss:42-51`), same as nested-in-glass.
 - **W4 checks (from C2/C3/K2):** one button-role API only — C3 uses the kit `Act` (Main/Secondary/Quiet); C2 must use the same, and its local `DecidedButton` helper is a second version unless it only names EN-22/AT-109 roles; kit_lint §27 stops on missing `TsField.Materials` (K2 removed the option) → update LOOK_KEYS; dead Editor rows «This wall changes» for six media look fields; prints: stop ask, Privacy close, minimap press, entry pages, time control (As painted secondary), four former «outline» buttons now glass secondary.
 - **W3b (after K1-K4 W3):** clients wire the kit parts/roles/tokens K1-K4 added (C2 suggestions list-in-panel, numbers → tokens), one short pass.
+
+## W4 additions from W3 reports (K4, C4)
+- Shared files: re-add to `kit_lint.baseline` `Mascot.uss: .mascot-figure (domain USS block)` (C4); kit_lint §27 LOOK_KEYS: drop `TsField.Materials` (gone, K2) so the lint runs past §27.
+- Tests to update: `LivingRoomBlocksTests.cs:344` (SizeComparison.uss now 4 tokens); guard tests counting lines in `GuidePanel.uss` / `GuideStrip.uss`; `PoiCardNavBarSceneTests:162`; tests reading TsTimeline's track (now `TsScroll`); `TsNoticeTests:60` stays (AT-268).
+- Callers to drop: `TsTopBar.SetDiscs` size change (demo pages K5, TsItemPage K3) — disc size m→s is a developer decision (pending, print it), not changed silently.
+- Prints to check: row play key at Lead size; TsPlaceFloat glass plate in glass looks; TsPointMarker path button tonal; timeline lane corners (one radius, K1/K2); Guide options-sheet ask field, strip caption, carried Azu without its shadow.
+- Open to U-KIT-SKELETONS (no kit part yet): point-entry form for TsListRow; TsMediaTile corner disc; TsPlaceFloat raw Image/unroll; Guide panel head / grab edge / thread; sheet head close; round shape part (size-comparison coin); Guide look numbers needing K1 tokens.
