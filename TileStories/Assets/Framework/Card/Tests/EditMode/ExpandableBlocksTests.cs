@@ -14,8 +14,8 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // Display Expandable (_3.2 step 12, section 6.2) on a REAL BlockStackView with The Lamp's real card, the shipped words and the wall's real
-    // media folder (ResourcesMediaSource: every picture, clip and caption file a view loads is counted). The point of the step, proved by
+    // Display Expandable on a REAL BlockStackView with The Lamp's real card.
+    // the shipped words and the wall's real (_3.2 step 12, section 6.2) media folder (ResourcesMediaSource: every picture, clip and caption file a view loads is counted). The point of the step, proved by
     // COUNTING: a card of expandable rows binds no view and holds no file until a row is opened; opening binds the kind's real view through
     [Category("Card")]
     public class ExpandableBlocksTests
@@ -42,7 +42,7 @@ namespace TileStories.Editor.Tests
         private static List<BlockStackBuilder.Entry> Entries(WallConfigData wall, string poiId) =>
             BlockStackBuilder.Build(wall.pois.Single(p => p.id == poiId), wall.card_settings, BlockRegistry.Shared, wall.pois).Entries;
 
-        private static BlockBindContext Context(WallConfigData wall, string poiId, IMediaSource media, string language = "en", ICardVideo video = null)
+        private static BlockBindContext Context(WallConfigData wall, string poiId, IMediaSource media, string language = "en", IMediaVideo video = null)
         {
             var poi = wall.pois.Single(p => p.id == poiId);
             return CardContextBuilder.Build(new BlockBindContext { Media = media, Video = video }, poi, wall, wall.card_settings, language,
@@ -61,7 +61,7 @@ namespace TileStories.Editor.Tests
         [Test]
         public void EveryRegisteredKindButTheHeader_ListsExpandable_AfterItsDefaultDisplay()
         {
-            Assert.Greater(BlockRegistry.Shared.All.Count, 30, "precondition: the whole catalogue, the app's kind included");
+            Assert.Greater(BlockRegistry.Shared.All.Count, 25, "precondition: the whole catalogue, the app's kind included");
             foreach (var kind in BlockRegistry.Shared.All)
             {
                 if (kind.Key == BuiltInBlocks.HeaderKind)
@@ -80,7 +80,6 @@ namespace TileStories.Editor.Tests
             var entries = Entries(AllAs(CardOptions.DisplayExpandable), Lamp);
             BlockStackBuilder.Entry Of(string key) => entries.Single(e => e.Instance.key == key);
             Assert.IsTrue(BlockDisplayRule.ShowsCompact(Of("block_2")), "a rich text in the scroll");
-            Assert.IsTrue(BlockDisplayRule.ShowsCompact(Of("block_55")), "the audio player in the scroll");
             Assert.IsFalse(BlockDisplayRule.ShowsCompact(Of("block_19")), "the sticky call to action is the footer: drawn whole");
             Assert.IsFalse(BlockDisplayRule.ShowsCompact(Of("block_1")), "the header has no Expandable: it resolves to inline");
 
@@ -101,7 +100,7 @@ namespace TileStories.Editor.Tests
             var wholeSource = new ResourcesMediaSource(folder);
             var whole = Stack();
             whole.Bind(Entries(inline, Lamp), Context(inline, Lamp, wholeSource));
-            Assert.AreEqual(47, whole.BoundViews.Count, "precondition: drawn whole, the 47 stack views are bound");
+            Assert.AreEqual(46, whole.BoundViews.Count, "precondition: drawn whole, the 46 stack views are bound");
             Assert.AreEqual(1, whole.HeroActionViews.Count, "precondition: and the hero's one");
             int wholeFiles = wholeSource.LoadedCount;
             Assert.GreaterOrEqual(wholeFiles, 5, "precondition: The Lamp drawn whole holds many files (" + wholeFiles + ")");
@@ -112,7 +111,7 @@ namespace TileStories.Editor.Tests
             var entries = Entries(expandable, Lamp);
             stack.Bind(entries, Context(expandable, Lamp, source));
             var rows = entries.Where(e => stack.CompactRowOf(e.Instance.key) != null).Select(e => e.Instance.key).ToList();
-            Assert.AreEqual(45, rows.Count, "every scrolling block of The Lamp is a row: 47 less the header and the footer CTA");
+            Assert.AreEqual(44, rows.Count, "every scrolling block of The Lamp is a row: 46 less the header and the footer CTA");
             CollectionAssert.AreEqual(new[] { BuiltInBlocks.HeaderKind, BuiltInBlocks.ActionsKind },
                 stack.BoundViews.Select(v => entries.First(e => stack.ViewOfBlock(e.Instance.key) == v).Definition.Key),
                 "the only stack views bound: the header and the sticky footer");
@@ -125,7 +124,7 @@ namespace TileStories.Editor.Tests
             }
             Assert.AreEqual(stack.HeldMedia, source.LoadedCount, "every file the card holds is held by the whole blocks and the hero's actions");
             Assert.Less(source.LoadedCount, wholeFiles, "the rows load nothing of what the whole card loads (" + source.LoadedCount + " of " + wholeFiles + ")");
-            Assert.AreEqual(47, stack.BoundKinds.Count, "every block of the stack is still on the card, in its order");
+            Assert.AreEqual(46, stack.BoundKinds.Count, "every block of the stack is still on the card, in its order");
 
             int before = source.LoadedCount;
             Assert.AreEqual(3, stack.CreatedViewCount, "only the whole blocks built a view: header, footer and the hero's action");

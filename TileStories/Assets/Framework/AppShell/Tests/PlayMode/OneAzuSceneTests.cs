@@ -1,6 +1,6 @@
 // One Azu (U-DC18; DC-190/191/192) on the real LivingRoom scene, through real taps.
 // The holder wears his face, other Avatar buttons the ✦; the bar's ✦ opens and closes the panel; a move is a jump with a short comet.
-// Prints: the round's visual walk (TestEvidence/U-DC18/udc18_<what>_<look>.png); Prints_Jump: U-GUIDE-SCREEN-KIT's jump (TestEvidence/rounds/).
+// One voice at a time (MD-508): the Guide's Mini wins over Média's sound while it talks; the sound reads Média's speed and captions keys.
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -13,6 +13,7 @@ using TileStories.AppShell;
 using TileStories.Card;
 using TileStories.DevTools;
 using TileStories.Guide;
+using TileStories.Media;
 using TileStories.Services;
 using TileStories.Wall;
 
@@ -27,11 +28,15 @@ namespace TileStories.Tests
         private GuidePanelHost Panels => Main.GuidePanels;
         private PoiCardSheetView Sheet => Card.Sheet;
         private GuideTourHost _tour;
+        private MediaService Media => MediaService.Of(Session);
 
         [UnityTearDown]
         public IEnumerator BackOnTheWall()
         {
             _tour?.Runner?.Stop();
+            Card.Audio?.Stop();
+            if (Media.IsOpen) Media.Close();
+            Media.Hold(null);
             ThemeController.SetMotion(MotionLevel.Follow, false);
             if (Router != null)
             {
@@ -199,6 +204,52 @@ namespace TileStories.Tests
             Assert.AreEqual(MascotPlace.Panel, Main.Presence.Place, "the panel over the Mini takes him");
             OneFace(Main.Panel.Avatar, "the panel over the Mini");
             Assert.IsTrue(guide.Out, "LY2-01: the Mini shows the ✦");
+        }
+
+        [UnityTest]
+        public IEnumerator TheSound_ReadsMediasSpeed_AndNoCaptionsOfTheCard_TheGuidesMiniWinsWhileItTalks_ThenTheSoundsComesBack()
+        {
+            yield return Ready();
+            MediaSettings.Keys.Picked(MediaSettings.Speed, out string speedBefore);
+            MediaSettings.Keys.Set(MediaSettings.Speed, 1.25f);
+            try
+            {
+                Assert.AreEqual(ServicesSettings.SoundCaptions, MediaSettings.Captions, "Média's captions are the app's sound.captions key");
+                foreach (var kind in BlockRegistry.Shared.All)
+                    foreach (string field in new[] { "captions", "captions_start", "speeds" })
+                        Assert.IsNull(kind.Field(field), kind.Key + " holds no " + field + " of its own: the card reads no captions or speed");
+
+                ((IMediaPort)Media).Open(MediaSet.PlacePrefix + "lamp", "m_lamp_3", "poi:lamp");
+                yield return CardTestInput.Settle(0.5f);
+                var page = Object.FindFirstObjectByType<AppScreensHost>().PagesLayer.Q("md-item");
+                Assert.IsNotNull(page, "precondition: the audio's item page");
+                yield return Tap(page.Q("key-play"));
+                Assert.AreEqual(MediaAudioState.Playing, Card.Audio.State, "precondition: the sound plays");
+                Assert.AreEqual(1.25f, Card.Audio.Speed, 0.001f, "at the speed kept in media.speed");
+
+                Router.ClosePath();
+                SelectionEventBus.Clear();
+                yield return CardTestInput.Settle(0.5f);
+                var place = TourPlanRule.FirstToured(Session.Config.pois);
+                yield return Open(place.id, SheetStopRule.Stop.Peek);
+                var face = Card.Mini.Current as CardMiniFace;
+                Assert.IsTrue(face != null && face.MediaShown, "precondition: the sound's Mini");
+
+                _tour.StartTour(place);
+                yield return Frames(5);
+                Assert.AreEqual(MiniFace.Guide, Card.Mini.Current.Kind, "the Guide talks: his Mini, one voice on the screen");
+
+                _tour.Runner.Stop();
+                SelectionEventBus.Clear();
+                yield return CardTestInput.Settle(0.5f);
+                Assert.AreNotEqual(MediaAudioState.Idle, Card.Audio.State, "precondition: the sound was not stopped");
+                face = Card.Mini.Current as CardMiniFace;
+                Assert.IsTrue(face != null && face.MediaShown, "the Guide done: the sound's Mini comes back");
+            }
+            finally
+            {
+                MediaSettings.Keys.Set(MediaSettings.Speed, speedBefore);
+            }
         }
 
         [UnityTest]

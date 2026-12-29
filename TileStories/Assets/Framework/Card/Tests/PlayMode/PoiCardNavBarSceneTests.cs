@@ -323,9 +323,11 @@ namespace TileStories.Tests
                 if (renders) yield return Save($"follows_{position}_{Bar.Drawing.ChosenIndex}", "NavBar");
             }
             visited.Sort();
-            CollectionAssert.AreEqual(Enumerable.Range(0, Bar.Drawing.Items.Count).ToList(), visited,
-                $"{position}: real strokes down the card chose every group in turn");
-            Assert.GreaterOrEqual(checkedAtRest.Count, Bar.Drawing.Items.Count - 1, $"{position}: the indicators judged at rest on almost every group (" + checkedAtRest.Count + ")");
+            var holding = Enumerable.Range(0, Bar.Drawing.Items.Count).Where(i => Bar.Entries[i].Targets.Count > 0).ToList();
+            Assert.Greater(holding.Count, 2, "precondition: groups that hold blocks (Media's item holds none: its tap opens the gallery)");
+            CollectionAssert.AreEqual(holding, visited,
+                $"{position}: real strokes down the card chose every group that holds blocks, in turn");
+            Assert.GreaterOrEqual(checkedAtRest.Count, holding.Count - 1, $"{position}: the indicators judged at rest on almost every group (" + checkedAtRest.Count + ")");
         }
 
         [Ignore("redesign: the Raised bump's bell shape on the render; the card onto the global tokens G1-G43, M2b")]
@@ -841,7 +843,7 @@ namespace TileStories.Tests
             {
                 b.items = new List<CardNavBarItem>
                 {
-                    new() { key = "group_1", families = new List<string> { BuiltInFamilies.Media, BuiltInFamilies.Guides },
+                    new() { key = "group_1", families = new List<string> { BuiltInFamilies.Media, BuiltInFamilies.Visit },
                         label = new List<ScopeCell> { new ScopeCell("en", "Watch"), new ScopeCell("pt", "Ver") } },
                     new() { key = BuiltInFamilies.About, families = new List<string> { BuiltInFamilies.About } },
                 };
@@ -851,7 +853,7 @@ namespace TileStories.Tests
             string first = Sheet.Nav.Model.Targets.First(t =>
             {
                 Sheet.Nav.TryGetEntry(t, out var e);
-                return e.Family == BuiltInFamilies.Media || e.Family == BuiltInFamilies.Guides;
+                return e.Family == BuiltInFamilies.Media || e.Family == BuiltInFamilies.Visit;
             });
             Assert.AreEqual(first, Bar.Entries[0].FirstTarget, "the merged group lands on the first block of either family");
 

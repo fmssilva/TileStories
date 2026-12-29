@@ -1,5 +1,5 @@
 // One video player on the card: the block and its full-screen page.
-// It plays nothing itself: every control asks the card's video owner (ICardVideo) and draws what it says, redrawing on Changed;
+// It plays nothing itself: every control asks the card's video owner (IMediaVideo) and draws what it says, redrawing on Changed;
 // surface (poster, frames, a big play), controls (play / pause, seek, time, sound, full screen); icons by function.
 using System;
 using System.Collections.Generic;
@@ -38,7 +38,7 @@ namespace TileStories.Card
         public event Action FullScreenRequested;
 
         private readonly List<TsChip> _chapterButtons = new();
-        private ICardVideo _video;
+        private IMediaVideo _video;
         private CardStrings _strings;
         private float _clipLength;
 
@@ -93,7 +93,7 @@ namespace TileStories.Card
             Root.Add(ChapterRow);
         }
 
-        public void Bind(VideoTrack track, ICardVideo video, IMediaSource media, string posterPath, float clipLength, IReadOnlyList<VttRule.Cue> cues,
+        public void Bind(VideoTrack track, IMediaVideo video, IMediaSource media, string posterPath, float clipLength, IReadOnlyList<VttRule.Cue> cues,
             bool captionsOn, IReadOnlyList<ChapterRule.Chapter> chapters, CardStrings strings, bool offerFullScreen)
         {
             Unbind();
@@ -157,7 +157,7 @@ namespace TileStories.Card
         {
             if (Track == null) return;
             bool mine = IsMine();
-            bool playing = mine && _video.State == CardVideoState.Playing;
+            bool playing = mine && _video.State == MediaVideoState.Playing;
             float position = mine ? _video.Position : 0f;
             float length = mine && _video.Length > 0f ? _video.Length : _clipLength;
 
@@ -195,7 +195,7 @@ namespace TileStories.Card
         {
             if (_video == null || !ClipAvailable) return;
             if (!IsMine()) _video.Toggle(Track);
-            else if (_video.State == CardVideoState.Paused) _video.Resume();
+            else if (_video.State == MediaVideoState.Paused) _video.Resume();
             _video.Seek(start);
         }
     }

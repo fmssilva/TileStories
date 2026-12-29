@@ -189,7 +189,7 @@ namespace TileStories.Tests
             header.variant = BuiltInBlocks.HeaderTextOnly;
             yield return OpenFull("lamp");
             Assert.IsFalse(Header.HasPicture, "the text-only look: no picture (its hero is the plate)");
-            Assert.AreEqual(0, Card.Media.RefCount("images/castle_hero.jpg"), "...and none loaded");
+            Assert.AreEqual(1, Card.Media.RefCount("images/castle_hero.jpg"), "...and the header loads none: the one hold is Média's preview tile of m_lamp_12 (R2)");
         }
     }
 }

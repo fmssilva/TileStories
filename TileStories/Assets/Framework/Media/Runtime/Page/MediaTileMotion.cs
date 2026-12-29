@@ -22,13 +22,13 @@ namespace TileStories.Media
         public PanoramaViewState Panorama { get; private set; }
         public TsDemoRing Ring { get; }
         public TsDemoArc Arc { get; }
-        public ICardPreviewSlot Slot { get; }
+        public IMediaPreviewSlot Slot { get; }
         public VideoTrack Loop { get; }
         public bool Held { get; set; }
 
-        private readonly ICardPreview _preview;
+        private readonly IMediaPreview _preview;
         private readonly VideoPreviewPool _pool;
-        private ICardVideo _video;
+        private IMediaVideo _video;
         private readonly string _key, _playing;
         private readonly Func<bool> _revealed;
         private readonly TurntableState _turnStart;
@@ -38,7 +38,7 @@ namespace TileStories.Media
         private float _loopAt;
         private bool _stopped;
 
-        public MediaTileMotion(MediaTileView tile, string key, string poiId, ICardPreview preview, ICardVideo video, MediaKitSettings kit,
+        public MediaTileMotion(MediaTileView tile, string key, string poiId, IMediaPreview preview, IMediaVideo video, MediaKitSettings kit,
             string playing, Func<bool> revealed, bool gallery = false, VideoPreviewPool pool = null)
         {
             Tile = tile;

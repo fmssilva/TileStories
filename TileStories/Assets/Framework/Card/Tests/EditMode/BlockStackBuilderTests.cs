@@ -9,8 +9,8 @@ using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
-    // BlockStackBuilder, BlockLibraryRule and BlockRegistry (_3.1 section 3): which blocks a POI's card shows, in
-    // which order and variant, and why any other is left out. Kinds are registered through the public
+    // BlockStackBuilder, BlockLibraryRule and BlockRegistry: which blocks a POI's card shows, in
+    // (_3.1 section 3) which order and variant, and why any other is left out. Kinds are registered through the public
     // BlockRegistry API into a registry of the test's own (the extension point an app uses), so the shared
     [Category("Card")]
     public class BlockStackBuilderTests
@@ -116,13 +116,13 @@ namespace TileStories.Editor.Tests
             r.Register(Kind("sources", family: BuiltInFamilies.Meta), () => new PlainView());
             r.Register(Kind("credits", family: BuiltInFamilies.Meta), () => new PlainView());
             r.Register(Kind("app_media", family: BuiltInFamilies.Media), () => new PlainView());
-            r.Register(Kind("audio_guide", family: BuiltInFamilies.Guides), () => new PlainView());
+            r.Register(Kind("quiz_game", family: BuiltInFamilies.Play), () => new PlainView());
             return r;
         }
 
         private static POIData PoiWithFamiliesInterleaved() => Poi(
             Block("block_1", "fun_fact"), Block("block_2", "sources"), Block("block_3", "app_media"),
-            Block("block_4", "rich_text", body: "Text"), Block("block_5", "credits"), Block("block_6", "audio_guide"),
+            Block("block_4", "rich_text", body: "Text"), Block("block_5", "credits"), Block("block_6", "quiz_game"),
             Block("block_7", BuiltInBlocks.HeaderKind, title: "Castle"));
 
         private static CardSettings With(string blockOrder)
@@ -166,8 +166,8 @@ namespace TileStories.Editor.Tests
                 "only reordered: no block gained or lost");
 
             Assert.Less(At(r, "block_1"), At(r, "block_3"), "about before media");
-            Assert.Less(At(r, "block_3"), At(r, "block_6"), "media before guides");
-            Assert.Less(At(r, "block_6"), At(r, "block_2"), "guides before meta");
+            Assert.Less(At(r, "block_3"), At(r, "block_6"), "media before play");
+            Assert.Less(At(r, "block_6"), At(r, "block_2"), "play before meta");
             Assert.Less(At(r, "block_1"), At(r, "block_4"), "inside about, the authored order is kept");
             Assert.Less(At(r, "block_2"), At(r, "block_5"), "inside meta, the authored order is kept");
             Assert.AreEqual(1, At(r, "block_4") - At(r, "block_1"), "the two about blocks are adjacent");

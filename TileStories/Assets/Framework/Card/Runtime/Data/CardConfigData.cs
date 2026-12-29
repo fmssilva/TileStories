@@ -179,7 +179,6 @@ namespace TileStories.Data
         public string full_height = CardOptions.FullHeightTop;
         public string blocks = CardOptions.BlocksOpen;
         public bool dismiss_on_tap_outside = true;
-        public bool keep_audio_on_close = true;
         public string audio_when_another_starts = CardOptions.AudioSwitch;
         public bool audio_android_output_poll;
         public bool peek_next_card = true;

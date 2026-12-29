@@ -6,20 +6,17 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // The card's sections (DC-16, U-DC7): About · Stories · Media · Games · Visit in the families' order, the audio guide inside Media (no
-    // Listen section), Play read as Games with the kit's star; the framework orders the stack by family (DC-04)
+    // The card's sections in family order, AR inside Visit (DC-16, DC-04).
     [Category("Card")]
     public class BuiltInFamiliesTests
     {
         [Test]
-        public void TheSections_AreAboutStoriesMediaGamesVisit_InOrder_TheGuideJoinsMedia_NoListen()
+        public void TheSections_AreAboutStoriesMediaGamesVisit_InOrder_NoListen()
         {
             var hosts = NavBarRule.Items(new CardNavigationSettings(), BlockRegistry.Shared).Select(i => i.Key).ToList();
             CollectionAssert.AreEqual(new[] { BuiltInFamilies.About, BuiltInFamilies.Stories, BuiltInFamilies.Media, BuiltInFamilies.Play, BuiltInFamilies.Visit }, hosts);
-            Assert.AreEqual(BuiltInFamilies.Media, NavBarRule.DefaultJoins[BuiltInFamilies.Guides], "the audio guide plays in Media");
             var hostOf = NavBarRule.SectionFamilies(new CardNavigationSettings(), BlockRegistry.Shared);
-            Assert.AreEqual(BuiltInFamilies.Media, hostOf[BuiltInFamilies.Guides], "its blocks read as Media's section");
-            Assert.AreEqual(BuiltInFamilies.Media, hostOf[BuiltInFamilies.Ar]);
+            Assert.AreEqual(BuiltInFamilies.Visit, hostOf[BuiltInFamilies.Ar], "AR reads as Visit (R2)");
             Assert.AreEqual(BuiltInFamilies.Play, hostOf[BuiltInFamilies.Community]);
             Assert.AreEqual(BuiltInFamilies.About, hostOf[BuiltInFamilies.About], "a host is its own section");
         }

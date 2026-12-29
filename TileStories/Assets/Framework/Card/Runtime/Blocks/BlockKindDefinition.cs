@@ -3,8 +3,8 @@ using TileStories.Data;
 
 namespace TileStories.Card
 {
-    // One block kind (_3.1 section 3): its key, family, variants, fields and allowed display modes. The ONE
-    // description of a kind -- the runtime view, the Editor field drawer and the validator all read it, so a
+    // One block kind: its key, family, variants.
+    // fields and allowed display modes. The ONE (_3.1 section 3) description of a kind -- the runtime view, the Editor field drawer and the validator all read it, so a
     // kind registered by an app is drawn and checked exactly like a built-in one.
     public sealed class BlockKindDefinition
     {
@@ -28,8 +28,6 @@ namespace TileStories.Card
         private IReadOnlyList<BlockFieldDefinition> _fields;
 
         public IReadOnlyList<BlockFieldDefinition> OwnFields => _ownFields ?? System.Array.Empty<BlockFieldDefinition>();
-
-        public string ClipLengthField;
 
         public bool OffersReadingTime = true;
 
@@ -60,11 +58,11 @@ namespace TileStories.Card
         {
             Key = MinutesField, Type = BlockFieldType.Number, Label = "Reading Time", NumberMin = 0f, NumberMax = 60f, NumberDefault = 0f,
             Help = "About how many minutes this block takes to read or to do, shown beside it in a contents list (the Contents block). " +
-                   "0 (the default): no time is shown for it. Audio and video blocks need none: the list shows their clip's own length.",
+                   "0 (the default): no time is shown for it.",
         };
 
         public IReadOnlyList<BlockFieldDefinition> CommonFieldsOf() =>
-            OffersReadingTime && ClipLengthField == null ? new[] { HeadingDefinition, MinutesDefinition } : new[] { HeadingDefinition };
+            OffersReadingTime ? new[] { HeadingDefinition, MinutesDefinition } : new[] { HeadingDefinition };
 
         public static readonly IReadOnlyList<string> CommonFieldKeys = new[] { HeadingField, MinutesField };
 

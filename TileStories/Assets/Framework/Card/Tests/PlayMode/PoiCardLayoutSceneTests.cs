@@ -17,8 +17,8 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // Phase B of step 13 (_3.2 section 6.1, the accordion and tabs layouts) on the REAL LivingRoomScene with real taps, real drags and a
-    // real Escape, and the card's REAL owners (the video owner over a stand-in picture device, as in
+    // Phase B of step 13 on the REAL LivingRoomScene with real taps.
+    // real drags and a (_3.2 section 6.1, the accordion and tabs layouts) real Escape, and the card's REAL owners (the video owner over a stand-in picture device, as in
     // every video scene test). The layout is pushed through the live seam, as the POI Editor's Layout row does. Asserted on the stack, the
     [Category("Card")]
     public class PoiCardLayoutSceneTests : SearchSceneFixture
@@ -41,7 +41,7 @@ namespace TileStories.Tests
 
         protected ManualVideoOutput _videoOut;
 
-        protected CardVideoService _video;
+        protected MediaVideoService _video;
 
         protected BackgroundSafeInput _backgroundInput;
 
@@ -51,7 +51,7 @@ namespace TileStories.Tests
         public IEnumerator UseAStandInPictureDevice()
         {
             _videoOut = new ManualVideoOutput();
-            _video = new CardVideoService(_videoOut, () => Card.Media);
+            _video = new MediaVideoService(_videoOut, () => Card.Media);
             Card.UseVideoService(_video);
             Card.State = new CardLocalState(new MemoryCardStateStore(), FindHost.Of(Session).SearchConfig.wall_id);
             yield break;

@@ -65,7 +65,7 @@ namespace TileStories.Card
         private Vector2 _focus;
         private float _zoom = 1f;
         private Vector2 _placedFor;
-        private ICardVideo _video;
+        private IMediaVideo _video;
         private IVisualElementScheduledItem _tick;
         private float _heroHeight;
         private float _wordsBottom;

@@ -40,7 +40,7 @@ namespace TileStories.Tests
 
         private RecordingCardEvents _events;
         private ManualVideoOutput _videoOut;
-        private CardVideoService _video;
+        private MediaVideoService _video;
         private BackgroundSafeInput _backgroundInput;
         private Keyboard _keyboard;
         private List<string> _shippedLanguages;
@@ -49,7 +49,7 @@ namespace TileStories.Tests
         public IEnumerator UseStandInDevicesAndRecordTheEvents()
         {
             _videoOut = new ManualVideoOutput();
-            _video = new CardVideoService(_videoOut, () => Card.Media);
+            _video = new MediaVideoService(_videoOut, () => Card.Media);
             Card.UseVideoService(_video);
             Card.State = new CardLocalState(new MemoryCardStateStore(), FindHost.Of(Session).SearchConfig.wall_id);
             _events = new RecordingCardEvents();
@@ -246,18 +246,18 @@ namespace TileStories.Tests
             }
 
             yield return UseLanguage("en");
-            CardHost.Of(Session).ApplyCardSettings(ReferenceCard.WithListenApart(ConfigCopy()));
+            CardHost.Of(Session).ApplyCardSettings(ReferenceCard.WithArAlone(ConfigCopy()));
             yield return CardTestInput.Settle(0.3f);
             yield return OpenFull(Lamp);
-            var listen = Nav.Model.Sections.Single(s => s.Key == BuiltInFamilies.Guides);
-            Assert.AreEqual(1, listen.Count, "precondition: Listen holds one block");
-            yield return OpenFullViewOf(listen.Targets[0]);
+            var alone = Nav.Model.Sections.Single(s => s.Key == BuiltInFamilies.Ar);
+            Assert.AreEqual(1, alone.Count, "precondition: AR holds one block");
+            yield return OpenFullViewOf(alone.Targets[0]);
             Assert.AreEqual(1, Takeover.PageCount, "one page");
             Assert.AreEqual(DisplayStyle.None, Takeover.ChipStrip.resolvedStyle.display, "no chips for a family of one");
             yield return SwipeThePage(+1, atHeight: 0.9f);
             Assert.IsTrue(Takeover.IsOpen, "a swipe there turns nothing and closes nothing");
-            Assert.AreEqual(listen.Targets[0], Sheet.FullView.BlockKey);
-            yield return CardGalleryChecks.Render("FullView_Lamp_listen_en_390");
+            Assert.AreEqual(alone.Targets[0], Sheet.FullView.BlockKey);
+            yield return CardGalleryChecks.Render("FullView_Lamp_ar_alone_en_390");
         }
     }
 }

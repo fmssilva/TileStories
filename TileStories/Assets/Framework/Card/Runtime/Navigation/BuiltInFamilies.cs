@@ -2,15 +2,14 @@ using TileStories.Services;
 
 namespace TileStories.Card
 {
-    // The framework's own families (_3.2 section 2.2), registered once into a BlockRegistry BEFORE its kinds --
-    // Register refuses a kind whose family is not registered yet. The constants are the ONE home for each name:
+    // The framework's own families.
+    // registered once into a BlockRegistry BEFORE its kinds -- (_3.2 section 2.2) Register refuses a kind whose family is not registered yet. The constants are the ONE home for each name:
     // every BlockKindDefinition.Family and every rule that tests a family reads them, never a string literal.
     public static class BuiltInFamilies
     {
         public const string About = "about";
         public const string Media = "media";
         public const string Animate = "animate";
-        public const string Guides = "guides";
         public const string Stories = "stories";
         public const string Ar = "ar";
         public const string Play = "play";
@@ -27,7 +26,6 @@ namespace TileStories.Card
             var animate = Family(Animate, 32, CardStrings.Keys.FamilyAnimate, CardIconKeys.Animate);
             animate.InNav = false;
             registry.RegisterFamily(animate);
-            registry.RegisterFamily(Family(Guides, 40, CardStrings.Keys.FamilyGuides, CardIconKeys.Listen));
             registry.RegisterFamily(Family(Play, 60, CardStrings.Keys.FamilyPlay, CardIconKeys.Star));
             registry.RegisterFamily(Family(Community, 65, CardStrings.Keys.FamilyCommunity, CardIconKeys.People));
             registry.RegisterFamily(Family(Ar, 68, CardStrings.Keys.FamilyAr, CardIconKeys.ShowOnWall));

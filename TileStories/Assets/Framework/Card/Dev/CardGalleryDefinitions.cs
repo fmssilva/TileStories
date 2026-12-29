@@ -6,8 +6,8 @@ using TileStories.Wall;
 
 namespace TileStories.Card
 {
-    // Phase A data list of the POI Detail Card gallery (_3.1 section 7, 40-testing.md 4.4), fabricated content -- no AR,
-    // no config.json. The ONE list both CardGalleryHarness (to look at) and CardGalleryTests (to assert) read, so the two
+    // Phase A data list of the POI Detail Card gallery, fabricated content.
+    // no AR, (_3.1 section 7, 40-testing.md 4.4) no config.json. The ONE list both CardGalleryHarness (to look at) and CardGalleryTests (to assert) read, so the two
     // cannot drift apart:
     public static partial class CardGalleryDefinitions
     {
@@ -94,7 +94,6 @@ namespace TileStories.Card
             AddDialogues(list);
             AddShowOnWall(list);
             AddPlaceInAr(list);
-            AddAudioGuides(list);
             AddStories(list);
             AddHeadings(list);
             return list;

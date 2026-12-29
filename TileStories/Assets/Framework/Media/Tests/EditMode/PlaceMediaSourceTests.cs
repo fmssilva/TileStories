@@ -23,7 +23,7 @@ namespace TileStories.Editor.Tests
         private static IReadOnlyList<MediaFile> FilesOf(POIData place, CardSettings settings) => CardMediaFilesRule.Files(place, settings, BlockRegistry.Shared);
 
         [Test]
-        public void ThePainting_WithoutItsList_ItsImplicitSetIsItsCardsFiles_TheHeaderAndTheGuide()
+        public void ThePainting_WithoutItsList_ItsImplicitSetIsItsCardsFiles_ItsHeader()
         {
             var config = TestWall.LoadWithoutSwitches();
             var place = JsonUtility.FromJson<POIData>(JsonUtility.ToJson(config.pois.Single(p => p.id == "painting")));
@@ -32,11 +32,11 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(PlaceMediaSource.IsExplicit(place));
             var set = PlaceMediaSource.Set(place, new List<MediaRecord>(), FilesOf(place, config.card_settings));
             Assert.AreEqual("poi:painting", set.Subject);
-            CollectionAssert.AreEqual(new[] { "images/ribeira_palace_hero.jpg", "audio/guide_paco_en.mp3" }, set.Items.Select(r => r.file).ToArray(),
-                "no author media block is left: the card's own files are its header picture and its guide");
+            CollectionAssert.AreEqual(new[] { "images/ribeira_palace_hero.jpg" }, set.Items.Select(r => r.file).ToArray(),
+                "no author media block nor audio guide is left: the card's own file is its header picture");
             Assert.IsTrue(set.Items.All(r => r.id == ""), "no record yet: each is a record in memory only, never written");
-            var withRecord = PlaceMediaSource.Set(place, new[] { Rec("m_painting_1", set.Items[1].file) }, FilesOf(place, config.card_settings));
-            Assert.AreEqual("m_painting_1", withRecord.Items[1].id, "a file with a record is that record");
+            var withRecord = PlaceMediaSource.Set(place, new[] { Rec("m_painting_1", set.Items[0].file) }, FilesOf(place, config.card_settings));
+            Assert.AreEqual("m_painting_1", withRecord.Items[0].id, "a file with a record is that record");
         }
 
         [Test]
@@ -91,15 +91,15 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void APlaceWhoseFamilyOrderDiffersFromItsRawOrder_ListsInTheShownOrder()
+        public void ARetiredAudioGuide_IsLeftOut_TheHeaderListed()
         {
             var header = CardMediaFilesRuleTests.Block("block_2", BuiltInBlocks.HeaderKind, (BuiltInBlocks.HeaderImageField, "images/front.jpg"));
             header.fields.Add(new BlockFieldValue { key = BlockStackBuilder.HeaderTitleField, text = new List<ScopeCell> { new ScopeCell("en", "North Tower") } });
             var place = CardMediaFilesRuleTests.Place(
-                CardMediaFilesRuleTests.Block("block_1", BuiltInBlocks.AudioGuideKind, (BuiltInBlocks.AudioGuideClipField, "audio/guide.mp3")), header);
+                CardMediaFilesRuleTests.Block("block_1", RetiredMediaBlocks.AudioGuideKind, (RetiredMediaBlocks.AudioGuideClipField, "audio/guide.mp3")), header);
             var set = PlaceMediaSource.Set(place, new[] { Rec("m_front", "images/front.jpg") }, FilesOf(place, new CardSettings()));
-            CollectionAssert.AreEqual(new[] { "images/front.jpg", "audio/guide.mp3" }, set.Items.Select(r => r.file).ToArray(),
-                "the header before Guides; never the raw list (guide first)");
+            CollectionAssert.AreEqual(new[] { "images/front.jpg" }, set.Items.Select(r => r.file).ToArray(),
+                "the header; the retired guide's clip is a Média record of its own (R3)");
             Assert.AreEqual("m_front", set.Items[0].id);
         }
 

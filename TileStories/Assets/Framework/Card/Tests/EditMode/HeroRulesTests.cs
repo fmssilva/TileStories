@@ -8,8 +8,8 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // _3.3 P4.4a: the header's bar and hero, pure -- HeroRule (the hero's height, when the bar shows the title, whether the hero is in
-    // view), HeroMotionRule (pan, zoom, parallax, the words' rise and fade, reduce motion), HeroActionsRule (which blocks the hero draws
+    // _3.3 P4.4a: the header's bar and hero, pure.
+    // HeroRule (the hero's height, when the bar shows the title, whether the hero is in view), HeroMotionRule (pan, zoom, parallax, the words' rise and fade, reduce motion), HeroActionsRule (which blocks the hero draws
     // at its foot), the chrome's hero layer (CardChromeRule) and the header's new fields
     [Category("Card")]
     public class HeroRulesTests
@@ -17,7 +17,6 @@ namespace TileStories.Editor.Tests
         [Test]
         public void TheWords_EndAtTheFootOfWhatTheVisitorSees_AboveAFloatingBottomBar()
         {
-            // - a hero 844 tall (the whole sheet at Full), Half 337, a bar clearance of 108
             Assert.AreEqual(844f, HeroRule.WordsBottom(844f, 844f, 0f), 0.001f, "Full, no bar: the hero's own foot");
             Assert.AreEqual(736f, HeroRule.WordsBottom(844f, 844f, 108f), 0.001f, "Full: above the bar");
             Assert.AreEqual(337f, HeroRule.WordsBottom(844f, 337f, 0f), 0.001f, "Half: the half sheet's foot, not the hero's");
@@ -33,8 +32,6 @@ namespace TileStories.Editor.Tests
 
         private static SheetStopRule.Stops LampStops => new(57f, 337.6f, 796f);
 
-        // _3.3 S4a review: the hero is the whole sheet at Full -- its picture runs up under the floating bars (never under the card's
-        // minimum) -- and its words sit at its foot, whatever the stop
         [Test]
         public void TheHero_IsTheWholeSheetAtFull_ItsWordsAtItsFoot()
         {
@@ -48,10 +45,8 @@ namespace TileStories.Editor.Tests
             const float share = 0.552f;
             foreach (var stop in new[] { SheetStopRule.Stop.Peek, SheetStopRule.Stop.Half, SheetStopRule.Stop.Full })
                 Assert.AreEqual(844f, HeroRule.Height(top, 200f, false, stop, share), 0.001f, "no piece after it: the whole sheet at " + stop);
-            // - the guide's panel after it: what Half shows at Half (DC-125, its head peeking) and at Peek (already where Half shows it)...
             Assert.AreEqual(337.6f, HeroRule.Height(top, 200f, true, SheetStopRule.Stop.Half, share), 0.001f, "Half: what Half shows (DC-125)");
             Assert.AreEqual(337.6f, HeroRule.Height(top, 200f, true, SheetStopRule.Stop.Peek, share), 0.001f, "Peek: Half's");
-            // - ...and the mockup's share of Full at Full (DC-324: the head at ~388 of 844)
             Assert.AreEqual(share * 844f, HeroRule.Height(top, 200f, true, SheetStopRule.Stop.Full, share), 0.001f, "Full: its share of Full (DC-324)");
             Assert.AreEqual(500f, HeroRule.Height(new SheetStopRule.Stops(57f, 500f, 844f), 200f, true, SheetStopRule.Stop.Full, share), 0.001f,
                 "Full: never less than Half (a tall Half Height Max)");
@@ -61,7 +56,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(600f, HeroRule.Height(top, 600f, true, SheetStopRule.Stop.Full, share), 0.001f, "...never under the minimum");
             Assert.AreEqual(200f, HeroRule.Height(new SheetStopRule.Stops(57f, float.NaN, float.NaN), 200f, true, SheetStopRule.Stop.Full, share), 0.001f,
                 "not measured: the minimum");
-            // - the tablet held up keeps its cap (LY-08: 40 % of 1180): Full's share is capped by the box
             var column = new CardBoxRule.Box(CardBoxRule.Kind.Column, 90f, 640f, 472f, false);
             Assert.AreEqual(472f, CardBoxRule.Hero(column, HeroRule.Height(new SheetStopRule.Stops(57f, 472f, 1132f), 200f, true, SheetStopRule.Stop.Full, share)),
                 0.001f, "tablet held up: the format's cap");
@@ -119,7 +113,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(-overflow / 2f, HeroMotionRule.PanOffset(HeroMotionRule.Pan, false, half / 2f, overflow), 0.001f, "the middle at a quarter");
             float early = -HeroMotionRule.PanOffset(HeroMotionRule.Pan, false, half * 0.1f, overflow);
             Assert.Less(early, overflow * 0.1f, "eased: slower than linear near the end (" + early + ")");
-            // - monotonic on the way there
             float last = 1f;
             for (float t = 0f; t <= half; t += 0.5f)
             {
@@ -129,15 +122,12 @@ namespace TileStories.Editor.Tests
             }
         }
 
-        // _3.3 S4a: a full-screen hero crops a wide picture a lot -- the pan's period grows with its way, so it never slides faster than
-        // MaxPanSpeed; Pan And Zoom drifts AND pushes in on that same period; both are "moving", both still under Reduce Motion
         [Test]
         public void ThePanNeverSlidesFasterThanAWalk_AndPanAndZoom_DriftsAndPushesInTogether()
         {
             Assert.AreEqual(HeroMotionRule.PanPeriod, HeroMotionRule.PeriodFor(100f), 0.001f, "a short way: the 26 s period");
             Assert.AreEqual(2f * 1010f / HeroMotionRule.MaxPanSpeed, HeroMotionRule.PeriodFor(1010f), 0.001f, "the castle cropped to 390 x 787: slower");
             Assert.AreEqual(HeroMotionRule.PanPeriod, HeroMotionRule.PeriodFor(float.NaN), 0.001f);
-            // - the fastest the picture moves over a whole period, sampled finely: never above the limit (the ease's peak is 1.5x linear)
             foreach (float overflow in new[] { 100f, 400f, 1010f })
             {
                 float period = HeroMotionRule.PeriodFor(overflow), fastest = 0f, step = period / 2000f;
@@ -190,14 +180,11 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(0f, HeroMotionRule.Parallax(100f, 280f, true), 0.001f, "reduce motion");
             Assert.AreEqual(-25f, HeroMotionRule.TextRise(100f, false), 0.001f, "the words rise past the scroll (they outrun the picture)");
             Assert.AreEqual(0f, HeroMotionRule.TextRise(100f, true), 0.001f);
-            // - the fade is the SCROLL's (_3.3 P3a review b): whole at rest wherever the words rest, gone as the scroll brings them to the
-            //   chrome's foot (60 here)
             float span = HeroMotionRule.TextFadeSpan;
             Assert.AreEqual(1f, HeroMotionRule.TextOpacity(700f, 700f, 60f, false), 0.001f, "low on the picture, at rest: whole");
             Assert.AreEqual(1f, HeroMotionRule.TextOpacity(700f, 60f + span, 60f, false), 0.001f, "...until the scroll brings them within the span");
             Assert.AreEqual(0.5f, HeroMotionRule.TextOpacity(700f, 60f + span / 2f, 60f, false), 0.001f, "fading near the top");
             Assert.AreEqual(0f, HeroMotionRule.TextOpacity(700f, 40f, 60f, false), 0.001f, "under the chrome: gone");
-            // - words that REST close under the chrome (a Half stop): whole at rest, the fade spread over the whole way there
             foreach (float rest in new[] { 60f + span - 1f, 120f, 70f, 61f, 60f, 20f })
                 Assert.AreEqual(1f, HeroMotionRule.TextOpacity(rest, rest, 60f, false), 0.001f, "at rest " + rest + " pt down: whole");
             Assert.AreEqual(0.5f, HeroMotionRule.TextOpacity(160f, 110f, 60f, false), 0.001f, "resting 100 over the foot: half way there, half faded");
@@ -223,18 +210,17 @@ namespace TileStories.Editor.Tests
             new(new BlockInstanceData { key = key, kind = kind.Key, variant = variant }, kind, variant, false);
 
         [Test]
-        public void TheHerosAction_IsTheStickyAction_NeverAPillRowNorAnAudioGuide()
+        public void TheHerosAction_IsTheStickyAction_NeverAPillRow()
         {
             var entries = new List<BlockStackBuilder.Entry>
             {
                 Entry(BuiltInBlocks.Header, BuiltInBlocks.HeaderImageParallax, "block_1"),
                 Entry(BuiltInBlocks.Actions, BuiltInBlocks.ActionsPillRow, "block_2"),
-                Entry(BuiltInBlocks.AudioGuide, BuiltInBlocks.AudioGuidePlayer, "block_3"),
-                Entry(BuiltInBlocks.Actions, BuiltInBlocks.ActionsStickyCta, "block_4"),
+                Entry(BuiltInBlocks.Actions, BuiltInBlocks.ActionsStickyCta, "block_3"),
             };
-            Assert.AreEqual(3, HeroActionsRule.Primary(entries), "the sticky action, never a pill row");
-            entries.RemoveAt(3);
-            Assert.AreEqual(-1, HeroActionsRule.Primary(entries), "no sticky action: none (DC-02: an audio guide is never a hero action)");
+            Assert.AreEqual(2, HeroActionsRule.Primary(entries), "the sticky action, never a pill row");
+            entries.RemoveAt(2);
+            Assert.AreEqual(-1, HeroActionsRule.Primary(entries), "no sticky action: none");
             Assert.AreEqual(-1, HeroActionsRule.Primary(null));
         }
 
@@ -298,7 +284,6 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(BlockRegistry.Shared.TryGet(kind.Key, out _), "the registry still validates the header with its new fields");
         }
 
-        // DC-296: «Scroll depth = Words lift away» sits right after Hero Motion, lift by default, on every hero look
         [Test]
         public void TheHeader_OffersScrollDepth_AfterHeroMotion_LiftByDefault()
         {

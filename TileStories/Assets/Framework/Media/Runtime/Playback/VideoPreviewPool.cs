@@ -6,35 +6,31 @@ using TileStories.Services;
 
 namespace TileStories.Media
 {
-    // The gallery's muted preview players (MD-698): a pool of at most Cap video owners, one per video tile in view, never a playback
-    // (MD-27: a muted loop is not the visitor's video; the card's ONE player stays the visitor's). A tile leases one while any of it is in
-    // view and gives it back when it leaves; a 4th tile in view keeps its cover until one is free. Reduce Motion leases none (the tiles
-    // are Still). Players(...) builds them over hidden VideoPlayers; a test gives its own owners.
+    // The gallery's muted preview players: at most Cap.
+    // one per video tile in view. Never a playback; a tile leases one while in view; Reduce Motion leases none; tests give their own owners.
     public sealed class VideoPreviewPool : IDisposable
     {
         public const int Cap = 3;
 
-        private readonly Func<CardVideoService> _make;
-        private readonly Action<CardVideoService> _drop;
-        private readonly List<CardVideoService> _made = new();
-        private readonly List<CardVideoService> _free = new();
-        private readonly Dictionary<string, CardVideoService> _leased = new();
+        private readonly Func<MediaVideoService> _make;
+        private readonly Action<MediaVideoService> _drop;
+        private readonly List<MediaVideoService> _made = new();
+        private readonly List<MediaVideoService> _free = new();
+        private readonly Dictionary<string, MediaVideoService> _leased = new();
 
-        public VideoPreviewPool(Func<CardVideoService> make, Action<CardVideoService> drop = null)
+        public VideoPreviewPool(Func<MediaVideoService> make, Action<MediaVideoService> drop = null)
         {
             _make = make;
             _drop = drop;
         }
 
-        // How many owners exist and how many tiles hold one now
         public int Made => _made.Count;
         public int Leased => _leased.Count;
 
-        // The owner `key`'s tile holds, else a free one, else a new one under the cap; null when all Cap are held
-        public ICardVideo Lease(string key)
+        public IMediaVideo Lease(string key)
         {
             if (_leased.TryGetValue(key, out var held)) return held;
-            CardVideoService video = null;
+            MediaVideoService video = null;
             if (_free.Count > 0)
             {
                 video = _free[_free.Count - 1];
@@ -50,7 +46,6 @@ namespace TileStories.Media
             return video;
         }
 
-        // `key`'s tile left the view (its loop already stopped): its owner is free for the next tile
         public void Release(string key)
         {
             if (!_leased.TryGetValue(key, out var video)) return;
@@ -58,7 +53,6 @@ namespace TileStories.Media
             _free.Add(video);
         }
 
-        // One step of time for `key`'s owner (the loop's span, a new frame)
         public void Tick(string key)
         {
             if (_leased.TryGetValue(key, out var video)) video.Tick();
@@ -72,15 +66,14 @@ namespace TileStories.Media
             _leased.Clear();
         }
 
-        // The app's pool: each owner over its own hidden VideoPlayer (muted while it loops), loading through `media`
         public static VideoPreviewPool Players(Func<IMediaSource> media)
         {
-            var objects = new Dictionary<CardVideoService, (GameObject Host, UnityVideoOutput Output)>();
+            var objects = new Dictionary<MediaVideoService, (GameObject Host, UnityVideoOutput Output)>();
             return new VideoPreviewPool(() =>
             {
                 var host = new GameObject("MediaPreviewVideo") { hideFlags = HideFlags.HideAndDontSave };
                 var output = new UnityVideoOutput(host.AddComponent<VideoPlayer>());
-                var video = new CardVideoService(output, media);
+                var video = new MediaVideoService(output, media);
                 objects[video] = (host, output);
                 return video;
             }, video =>

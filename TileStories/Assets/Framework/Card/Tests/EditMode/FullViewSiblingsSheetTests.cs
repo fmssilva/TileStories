@@ -98,18 +98,17 @@ namespace TileStories.Editor.Tests
         [Test]
         public void AFamilyOfOne_HasNoChips_ABlockOfNoSection_NoSectionInItsCrumb_AndALanguageSwitchKeepsTheSiblingShown()
         {
-            var wall = ReferenceCard.WithListenApart(Shipped());
+            var wall = ReferenceCard.WithArAlone(Shipped());
             var media = new ResourcesMediaSource(wall.card_settings.media_resources_path);
             var sheet = Sheet();
-            var context = ShowCard(sheet, wall, media);
+            ShowCard(sheet, wall, media);
             var model = sheet.Nav.Model;
-            var listen = model.Sections.Single(s => s.Key == BuiltInFamilies.Guides);
-            sheet.OpenFullView(listen.Targets[0]);
-            Assert.AreEqual(1, sheet.Takeover.PageCount, "Listen: one page");
+            var alone = model.Sections.Single(s => s.Key == BuiltInFamilies.Ar);
+            sheet.OpenFullView(alone.Targets[0]);
+            Assert.AreEqual(1, sheet.Takeover.PageCount, "AR: one page");
             Assert.AreEqual(DisplayStyle.None, sheet.Takeover.ChipStrip.style.display.value, "no chips");
             Assert.IsFalse(sheet.FullView.TurnsBetweenBlocks, "nothing to swipe to");
-            Assert.AreEqual(context.Strings.Get(listen.LabelKey), sheet.Nav.RowOf(listen.Targets[0]).Words, "precondition: the block's words repeat the section's");
-            Assert.AreEqual(context.Strings.Get(listen.LabelKey), sheet.Takeover.TitleText, "its head names it once");
+            Assert.AreEqual(sheet.Nav.RowOf(alone.Targets[0]).Words, sheet.Takeover.TitleText, "its head names the block once, never the section too");
 
             var poi = wall.pois.Single(p => p.id == Lamp);
             string source = poi.card.blocks.First(b => b.kind == "sources").key;

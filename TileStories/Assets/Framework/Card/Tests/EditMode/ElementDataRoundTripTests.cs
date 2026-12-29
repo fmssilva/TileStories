@@ -9,9 +9,9 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // The composed blocks' data (_3.3 R14.1, R17.6) through JsonUtility, the serializer the config, the Editor's undo history and the
-    // runtime loader all use. The element data lives under reserved keys INSIDE the existing classes, so:
-    //   - both shipped config copies still round-trip byte for byte, also after every block was read through the new accessors (reading
+    // The composed blocks' data through JsonUtility, the serializer the config.
+    // the Editor's undo history and the (_3.3 R14.1, R17.6) runtime loader all use. The element data lives under reserved keys INSIDE the existing classes, so:
+    // - both shipped config copies still round-trip byte for byte, also after every block was read through the new accessors (reading
     [Category("Card")]
     public class ElementDataRoundTripTests
     {
@@ -35,7 +35,7 @@ namespace TileStories.Editor.Tests
                     _ = BlockSurfaces.OverrideOf(block, ElementOptions.ComponentOpenRow).IsOn;
                     _ = ElementPreviewRule.Of(scope, ElementRegistry.Shared);
                     _ = ElementValidation.Of(scope, ElementRegistry.Shared);
-                    _ = ReadingTimeRule.Minutes(kind, block, 0f, new WordAt("en", "expert"));
+                    _ = ReadingTimeRule.Minutes(kind, block, new WordAt("en", "expert"));
                     _ = BlockSummaryRule.FirstWords(block, kind, new WordAt("en", "expert"));
                     blocks++;
                 }

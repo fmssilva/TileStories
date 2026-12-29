@@ -10,9 +10,9 @@ using TileStories.Data;
 
 namespace TileStories.Editor.Tests
 {
-    // Which blocks the full view swipes between (_3.2 section 5.7, step 16), pure, on the SHIPPED LivingRoom wall through the real
-    // BlockStackBuilder, registry and CardNavModel:
-    //   - a block's siblings are its section's targets whose kind supports the full view, in the stack's order, itself among them: The Lamp's
+    // Which blocks the full view swipes between, pure.
+    // on the SHIPPED LivingRoom wall through the real (_3.2 section 5.7, step 16) BlockStackBuilder, registry and CardNavModel:
+    // - a block's siblings are its section's targets whose kind supports the full view, in the stack's order, itself among them: The Lamp's
     [Category("Card")]
     public class FullViewSiblingRuleTests
     {
@@ -61,12 +61,12 @@ namespace TileStories.Editor.Tests
         [Test]
         public void AFamilyOfOne_AndABlockThatIsNoTarget_HaveNoSiblings()
         {
-            var config = ReferenceCard.WithListenApart(Shipped());
+            var config = ReferenceCard.WithArAlone(Shipped());
             var model = Model(config);
-            var listen = model.Sections.Single(s => s.Key == BuiltInFamilies.Guides);
-            Assert.AreEqual(1, listen.Targets.Count, "precondition: Listen holds the audio guide alone");
-            CollectionAssert.IsEmpty(FullViewSiblingRule.Siblings(model, BlockRegistry.Shared, listen.Targets[0]), "a family of one: no chips");
-            Assert.GreaterOrEqual(FullViewSiblingRule.SectionOf(model, listen.Targets[0]), 0, "but its breadcrumb still names Listen");
+            var alone = model.Sections.Single(s => s.Key == BuiltInFamilies.Ar);
+            Assert.AreEqual(1, alone.Targets.Count, "precondition: AR holds the place-in-AR block alone");
+            CollectionAssert.IsEmpty(FullViewSiblingRule.Siblings(model, BlockRegistry.Shared, alone.Targets[0]), "a family of one: no chips");
+            Assert.GreaterOrEqual(FullViewSiblingRule.SectionOf(model, alone.Targets[0]), 0, "but its breadcrumb still names AR");
 
             var entries = Stack(config, BlockRegistry.Shared);
             string header = entries[0].Instance.key;

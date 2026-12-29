@@ -1,3 +1,5 @@
+// The card's Mini face: Média's held sound wins, else the minimised place.
+// md-24 sound face, dc-06 place face; no page and no card up for the sound (MiniPlayerRule.MediaShows).
 using System;
 using System.Collections.Generic;
 using NUnit.Framework;
@@ -10,10 +12,6 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // The Mini's Media face (MD-287, 389, 573): what an item page left playing shows in the card's one Mini -- the cover with the kind's
-    // mark, the title, «2 of 3 · 1:28», play/pause, Up back to the page, the chapter marks at the foot; it wants the Mini only while the
-    // coordinator says the Media sound shows (no page, no card: MiniPlayerRule.MediaShows) and something is held; back to the held item
-    // needs a line.
     [Category("Card")]
     [Category("Media")]
     public class CardMiniFaceMediaTests
@@ -21,10 +19,11 @@ namespace TileStories.Editor.Tests
         private WordTable _before;
         private GameObject _host;
         private MediaService _media;
+        private bool _page, _card, _minimised;
 
-        private sealed class Audio : ICardAudio
+        private sealed class Audio : IMediaAudio
         {
-            public CardAudioState State { get; set; } = CardAudioState.Playing;
+            public MediaAudioState State { get; set; } = MediaAudioState.Playing;
             public AudioTrack Current { get; set; }
             public float Position { get; set; }
             public float Length { get; set; }
@@ -38,13 +37,13 @@ namespace TileStories.Editor.Tests
             public void Resume() { }
             public void Seek(float seconds) { }
             public void SetSpeed(float speed) { }
-            public void UpdateTitle(AudioTrack track) { }
-            public void Stop() => State = CardAudioState.Idle;
+            public void Stop() => State = MediaAudioState.Idle;
         }
 
         [SetUp]
         public void SetUp()
         {
+            _page = _card = _minimised = false;
             _before = AppWords.Table;
             AppWords.Use(new WordTable(null, WordFileSet.Load().Read()));
             _host = new GameObject("MiniFaceMediaTests");
@@ -67,8 +66,9 @@ namespace TileStories.Editor.Tests
         private (CardMiniFace Face, TsMini Mini, Audio Audio) Built()
         {
             var record = Record();
-            var audio = new Audio { Current = new AudioTrack(ItemPlayback.PoiOf(record), record.file, record.name, true), Position = 88f, Length = 120f };
-            var face = new CardMiniFace(audio) { Media = () => _media };
+            var audio = new Audio { Current = new AudioTrack(ItemPlayback.PoiOf(record), record.file, record.name), Position = 88f, Length = 120f };
+            var face = new CardMiniFace(audio) { Media = () => _media, PageOpen = () => _page, CardOpen = () => _card, Minimised = () => _minimised };
+            face.Place("painting", "The Painting", "Gallery", "", null);
             var mini = new TsMini();
             face.Bind(mini);
             _media.Hold(new MediaService.Held { Record = record, Line = new MediaLineState { Address = "media:place:painting/m:m_audio", Item = "m_audio" }, Index = 1, Count = 3 });
@@ -76,24 +76,47 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void ItWantsTheMiniOnlyWhileTheMediaSoundShows_AndSomethingIsHeld()
+        public void TheSoundShows_WithNoPageAndNoCardUp_AndWinsOverTheMinimisedPlace()
         {
             var (face, _, _) = Built();
-            Assert.IsFalse(face.Wants, "a page or a card open: no Mini (MD-491)");
-            face.MediaVisible = true;
-            Assert.IsTrue(face.Wants && face.MediaShown);
+            _page = true;
+            Assert.IsFalse(face.Wants, "the item page open: the page shows it (MD-491)");
+            _page = false;
+            Assert.IsTrue(face.Wants && face.MediaShown, "left with sound: the Mini shows it");
+            _card = true;
+            Assert.IsFalse(face.Wants, "a card up: it plays on under it with no Mini (Q13)");
+            _minimised = true;
+            Assert.IsTrue(face.Wants && face.MediaShown, "the card minimised with a sound held: the sound face wins (md-24)");
             _media.Hold(null);
-            Assert.IsFalse(face.Wants, "nothing held: nothing to show");
+            Assert.IsTrue(face.Wants, "nothing held, the card minimised: the place face");
+            Assert.IsFalse(face.MediaShown);
+            _minimised = false;
+            Assert.IsFalse(face.Wants, "nothing held, no card minimised: no Mini");
             Assert.IsTrue(MiniPlayerRule.MediaShows(true, false, false));
-            Assert.IsFalse(MiniPlayerRule.MediaShows(true, true, false), "the page open: the page shows it");
-            Assert.IsFalse(MiniPlayerRule.MediaShows(true, false, true), "a card open: it plays on under it with no Mini (Q13)");
+            Assert.IsFalse(MiniPlayerRule.MediaShows(false, false, false), "nothing playing");
+            Assert.IsFalse(MiniPlayerRule.MediaShows(true, true, false), "the page open");
+            Assert.IsFalse(MiniPlayerRule.MediaShows(true, false, true), "the card up");
+        }
+
+        [Test]
+        public void MinimisedWithNoSound_ShowsThePlace_NameLineUp_NoPlayButton()
+        {
+            var (face, mini, audio) = Built();
+            _card = true;
+            _minimised = true;
+            audio.Stop();
+            face.Tick(mini);
+            Assert.IsFalse(face.MediaShown, "no sound: the place face (dc-06)");
+            Assert.AreEqual("The Painting", mini.TitleLabel.text);
+            Assert.AreEqual("Gallery", mini.SubLabel.text);
+            Assert.AreEqual(DisplayStyle.None, mini.Controls.Q<TsIconButton>(CardMiniFace.AudioButtonName).style.display.value);
+            Assert.AreEqual("up", mini.EndButton.Icon, "Up opens the card");
         }
 
         [Test]
         public void ItShowsTheCoverMarkTitleLine_PlayPauseUp_AndTheChapterMarks()
         {
             var (face, mini, _) = Built();
-            face.MediaVisible = true;
             face.Tick(mini);
             Assert.AreEqual("The Palace Yard", mini.TitleLabel.text);
             Assert.AreEqual("2 of 3 \u00b7 1:28", mini.SubLabel.text, "its place in the list, then the time (MiniPlayerRule.MediaLine)");

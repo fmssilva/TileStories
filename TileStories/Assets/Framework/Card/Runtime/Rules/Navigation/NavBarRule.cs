@@ -5,9 +5,9 @@ using TileStories.Services;
 
 namespace TileStories.Card
 {
-    // The Navigation Bar (_3.3 S4 third round, v5), pure: what NavBarView draws from card_settings.navigation.bar and the card's map.
-    //   - Items: the wall's Bar Groups rows, or -- with none -- the framework's six groups (DefaultRows: one per navigable family, in the
-    //     families' effective order, AR inside Media and Community inside Play), each with its first family's words, icon and colour
+    // The Navigation Bar, pure.
+    // what NavBarView draws from card_settings.navigation.bar and the card's map. (_3.3 S4 third round, v5) - Items: the wall's Bar Groups rows, or -- with none -- the framework's six groups (DefaultRows: one per navigable family, in the
+    // families' effective order, AR inside Media and Community inside Play), each with its first family's words, icon and colour
     public static class NavBarRule
     {
         public const int MinEntries = 2;
@@ -63,7 +63,6 @@ namespace TileStories.Card
         public static readonly IReadOnlyDictionary<string, string> DefaultJoins = new Dictionary<string, string>
         {
             { BuiltInFamilies.Ar, BuiltInFamilies.Visit },
-            { BuiltInFamilies.Guides, BuiltInFamilies.Media },
             { BuiltInFamilies.Community, BuiltInFamilies.Play },
         };
 

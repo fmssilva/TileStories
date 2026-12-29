@@ -36,7 +36,7 @@ namespace TileStories.Editor
         public static readonly string[] LeavingKinds =
         {
             RetiredMediaBlocks.GalleryKind, RetiredMediaBlocks.BeforeAfterKind, RetiredMediaBlocks.ZoomImageKind, RetiredMediaBlocks.HotspotImageKind,
-            RetiredMediaBlocks.VideoKind, RetiredMediaBlocks.Model3DKind, RetiredMediaBlocks.Panorama360Kind, BuiltInBlocks.AudioGuideKind,
+            RetiredMediaBlocks.VideoKind, RetiredMediaBlocks.Model3DKind, RetiredMediaBlocks.Panorama360Kind, RetiredMediaBlocks.AudioGuideKind,
         };
 
         private sealed class Run
@@ -62,7 +62,7 @@ namespace TileStories.Editor
                 foreach (var block in place.card.blocks)
                 {
                     if (block == null) continue;
-                    if (block.kind == BuiltInBlocks.AudioGuideKind && Has(moves, Moves.AudioGuide)) AudioGuide(run, block);
+                    if (block.kind == RetiredMediaBlocks.AudioGuideKind && Has(moves, Moves.AudioGuide)) AudioGuide(run, block);
                     else if (block.kind == RetiredMediaBlocks.BeforeAfterKind && Has(moves, Moves.BeforeAfter)) BeforeAfter(run, block);
                     else if (block.kind == RetiredMediaBlocks.GalleryKind && Has(moves, Moves.Gallery)) Gallery(run, block);
                     else if (block.kind == RetiredMediaBlocks.ZoomImageKind && Has(moves, Moves.ZoomImage)) ZoomImage(run, block);
@@ -102,13 +102,13 @@ namespace TileStories.Editor
 
         private static void AudioGuide(Run run, BlockInstanceData block)
         {
-            string clip = Asset(block, BuiltInBlocks.AudioGuideClipField);
+            string clip = Asset(block, RetiredMediaBlocks.AudioGuideClipField);
             if (clip == "") return;
             bool had = Known(run, clip);
             var r = Record(run, clip, MediaRecordKinds.Audio);
-            string captions = Asset(block, BuiltInBlocks.AudioGuideCaptionsField);
+            string captions = Asset(block, RetiredMediaBlocks.AudioGuideCaptionsField);
             if (captions != "" && string.IsNullOrEmpty(r.transcript)) { r.transcript = captions; Touch(run, r); }
-            string title = English(block?.fields?.Find(x => x != null && x.key == BuiltInBlocks.AudioGuideTitleField)?.text);
+            string title = English(block?.fields?.Find(x => x != null && x.key == RetiredMediaBlocks.AudioGuideTitleField)?.text);
             if (title != "" && string.IsNullOrEmpty(r.name)) { r.name = title; Touch(run, r); }
             run.Plan.Lines.Add(run.Name + " \u00b7 Audio guide: " + r.file + (had ? " (its record)" : " (new record)")
                 + (r.transcript != "" ? ", transcript " + r.transcript : "") + (r.name != "" ? ", named \u00ab" + r.name + "\u00bb" : ""));
@@ -319,7 +319,7 @@ namespace TileStories.Editor
             RetiredMediaBlocks.VideoKind => Asset(block, RetiredMediaBlocks.VideoClipField),
             RetiredMediaBlocks.Model3DKind => Asset(block, RetiredMediaBlocks.Model3DModelField),
             RetiredMediaBlocks.Panorama360Kind => Asset(block, RetiredMediaBlocks.Panorama360PanoramaField),
-            BuiltInBlocks.AudioGuideKind => Asset(block, BuiltInBlocks.AudioGuideClipField),
+            RetiredMediaBlocks.AudioGuideKind => Asset(block, RetiredMediaBlocks.AudioGuideClipField),
             _ => "",
         };
 
@@ -328,7 +328,7 @@ namespace TileStories.Editor
             RetiredMediaBlocks.VideoKind => MediaRecordKinds.Video,
             RetiredMediaBlocks.Model3DKind => MediaRecordKinds.Model,
             RetiredMediaBlocks.Panorama360Kind => MediaRecordKinds.Panorama,
-            BuiltInBlocks.AudioGuideKind => MediaRecordKinds.Audio,
+            RetiredMediaBlocks.AudioGuideKind => MediaRecordKinds.Audio,
             _ => MediaRecordKinds.Picture,
         };
 

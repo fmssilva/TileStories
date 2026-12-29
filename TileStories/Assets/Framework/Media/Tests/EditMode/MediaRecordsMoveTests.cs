@@ -47,7 +47,7 @@ namespace TileStories.Editor.Tests
         private static WallDocumentSet Documents()
         {
             var place = Place("quay",
-                Block("block_1", BuiltInBlocks.AudioGuideKind, (BuiltInBlocks.AudioGuideClipField, "audio/quay_en.mp3"), (BuiltInBlocks.AudioGuideCaptionsField, "audio/quay_en.vtt")),
+                Block("block_1", RetiredMediaBlocks.AudioGuideKind, (RetiredMediaBlocks.AudioGuideClipField, "audio/quay_en.mp3"), (RetiredMediaBlocks.AudioGuideCaptionsField, "audio/quay_en.vtt")),
                 Block("block_2", RetiredMediaBlocks.BeforeAfterKind, (RetiredMediaBlocks.BeforeAfterBeforeField, "images/quay_1750.jpg"), (RetiredMediaBlocks.BeforeAfterAfterField, "images/quay_today.jpg")));
             return Wall(place, new POIData { id = "tower" });
         }
@@ -131,12 +131,12 @@ namespace TileStories.Editor.Tests
         [Test]
         public void AudioGuide_NamesTheRecordFromTheEnglishTitle_AndALaterPlaceWithTheSameClipKeepsItsLine()
         {
-            var bare = Block("block_1", BuiltInBlocks.AudioGuideKind, (BuiltInBlocks.AudioGuideClipField, "audio/paco_en.mp3"));
-            bare.fields.Add(new BlockFieldValue { key = BuiltInBlocks.AudioGuideTitleField,
+            var bare = Block("block_1", RetiredMediaBlocks.AudioGuideKind, (RetiredMediaBlocks.AudioGuideClipField, "audio/paco_en.mp3"));
+            bare.fields.Add(new BlockFieldValue { key = RetiredMediaBlocks.AudioGuideTitleField,
                 text = new List<ScopeCell> { new ScopeCell("pt|expert", "O pa\u00e7o"), new ScopeCell("en|expert", "The palace") } });
             var first = Place("fair", bare);
-            var second = Place("palace", Block("block_1", BuiltInBlocks.AudioGuideKind,
-                (BuiltInBlocks.AudioGuideClipField, "audio/paco_en.mp3"), (BuiltInBlocks.AudioGuideCaptionsField, "audio/paco_en.vtt")));
+            var second = Place("palace", Block("block_1", RetiredMediaBlocks.AudioGuideKind,
+                (RetiredMediaBlocks.AudioGuideClipField, "audio/paco_en.mp3"), (RetiredMediaBlocks.AudioGuideCaptionsField, "audio/paco_en.vtt")));
             var documents = Wall(first, second);
 
             var plans = MediaRecordsMove.Plan(documents, MediaRecordsMove.Moves.AudioGuide);

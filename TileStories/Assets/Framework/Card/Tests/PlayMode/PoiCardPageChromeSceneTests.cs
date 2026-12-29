@@ -325,14 +325,14 @@ namespace TileStories.Tests
 
             Assert.IsTrue(video.PlaysInPlace, "the clip plays where the poster was");
             Assert.IsTrue(owner.IsCurrent(video.Track), "the card's ONE video owner holds the story's clip");
-            Assert.AreEqual(CardVideoState.Playing, owner.State, "...and plays it");
+            Assert.AreEqual(MediaVideoState.Playing, owner.State, "...and plays it");
             Assert.IsTrue(Sheet.FullView.IsOpen && Sheet.FullView.BlockKey == blockKey, "the page stays open");
             Assert.IsNull(Sheet.Takeover.Page.Q(className: "card-video--full"), "no full-screen player opened");
             yield return Grab("story_video_in_place");
             yield return CardTestInput.Tap(Sheet.Takeover.Back.panel, Sheet.Takeover.Back.worldBound.center);
             yield return CardTestInput.Settle(0.3f);
             Assert.IsFalse(Sheet.Takeover.IsOpen, "Back closed the page");
-            Assert.AreNotEqual(CardVideoState.Playing, owner.State, "leaving the page paused the clip");
+            Assert.AreNotEqual(MediaVideoState.Playing, owner.State, "leaving the page paused the clip");
         }
 
         [UnityTest]
@@ -361,13 +361,13 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle(0.3f);
             Assert.IsNotNull(Sheet.Takeover.Page.Q(className: "card-video--full"), "the card's full-screen player opened");
             Assert.IsTrue(owner.IsCurrent(track), "on the same clip");
-            Assert.AreEqual(CardVideoState.Playing, owner.State, "still playing: the same playback, not a new start");
+            Assert.AreEqual(MediaVideoState.Playing, owner.State, "still playing: the same playback, not a new start");
             yield return Grab("story_video_full_screen");
 
             yield return CardTestInput.Tap(Sheet.Takeover.Back.panel, Sheet.Takeover.Back.worldBound.center);
             yield return CardTestInput.Settle(0.3f);
             Assert.IsTrue(Sheet.FullView.IsOpen && Sheet.FullView.BlockKey == blockKey, "Back returns to the story's page");
-            Assert.AreNotEqual(CardVideoState.Playing, owner.State, "leaving the player paused the clip");
+            Assert.AreNotEqual(MediaVideoState.Playing, owner.State, "leaving the player paused the clip");
         }
     }
 }

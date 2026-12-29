@@ -104,12 +104,12 @@ namespace TileStories.Editor.Tests
         [Test]
         public void APageAlone_HasNoFoot_ABackThatClosesLeavesNoFootBehind()
         {
-            var wall = ReferenceCard.WithListenApart(Shipped());
+            var wall = ReferenceCard.WithArAlone(Shipped());
             var sheet = Sheet();
             ShowCard(sheet, wall, "lamp");
-            var listen = sheet.Nav.Model.Sections.Single(s => s.Key == BuiltInFamilies.Guides);
-            sheet.OpenFullView(listen.Targets[0]);
-            Assert.AreEqual(1, sheet.Takeover.PageCount, "precondition: Listen is a family of one");
+            var alone = sheet.Nav.Model.Sections.Single(s => s.Key == BuiltInFamilies.Ar);
+            sheet.OpenFullView(alone.Targets[0]);
+            Assert.AreEqual(1, sheet.Takeover.PageCount, "precondition: AR is a family of one");
             Assert.IsFalse(FootIsOnThePage(sheet), "nothing to turn to: no foot");
             sheet.OpenFullView("block_23");
             Assert.IsTrue(FootIsOnThePage(sheet));

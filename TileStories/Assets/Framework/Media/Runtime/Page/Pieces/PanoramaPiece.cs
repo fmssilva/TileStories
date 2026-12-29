@@ -27,7 +27,7 @@ namespace TileStories.Media
         public IReadOnlyList<TsPointMarker> Markers => Points.Markers;
         public PanoramaViewState State { get; private set; }
         public PanoramaViewState Entry { get; }
-        public ICardPreviewSlot Slot { get; }
+        public IMediaPreviewSlot Slot { get; }
         public string Key { get; }
         public bool GyroOn { get; private set; }
         public bool IsFollowingSensor { get; private set; }
@@ -36,7 +36,7 @@ namespace TileStories.Media
         public event Action<string> PointTapped;
         public event Action<string> PathTapped;
 
-        private readonly ICardPreview _preview;
+        private readonly IMediaPreview _preview;
         private readonly List<(string Address, MediaPoint Point)> _points = new();
         private PanoramaGyroFollower _follower;
         private IVisualElementScheduledItem _ease, _sensor;
@@ -45,11 +45,11 @@ namespace TileStories.Media
         private float _width, _tallest;
         private bool _cover, _attitudeBegun, _left;
 
-        public PanoramaPiece(ICardPreview preview, MediaRecord record, MediaSet set, Func<string, MediaRecord> find, WordAt at)
+        public PanoramaPiece(IMediaPreview preview, MediaRecord record, MediaSet set, Func<string, MediaRecord> find, WordAt at)
         {
             _preview = preview;
             Record = record;
-            Key = CardPreviewService.ItemPrefix + (record?.id ?? "");
+            Key = MediaPreviewService.ItemPrefix + (record?.id ?? "");
             var entry = MediaViewRule.EntryOf(record);
             Entry = entry != null ? PanoramaViewRule.From(entry) : PanoramaViewState.Start;
             State = _target = Entry;

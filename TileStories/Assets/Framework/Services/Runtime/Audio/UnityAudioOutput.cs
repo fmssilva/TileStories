@@ -2,8 +2,8 @@ using UnityEngine;
 
 namespace TileStories.Services
 {
-    // IAudioOutput over the ONE AudioSource of the card's audio (_3.1 step 9A): 2D (a narration is not placed in the room), no loop, no
-    // play-on-awake. CardAudioPlayer creates it; nothing else in the app owns an AudioSource for the card.
+    // IAudioOutput over the ONE AudioSource of the card's audio.
+    // 2D (a narration is not placed in the room), no loop, no (_3.1 step 9A) play-on-awake. MediaAudioPlayer creates it; nothing else in the app owns an AudioSource for the card.
     public sealed class UnityAudioOutput : IAudioOutput
     {
         private readonly AudioSource _source;
@@ -24,7 +24,6 @@ namespace TileStories.Services
         public float Time
         {
             get => _source.time;
-            // - AudioSource.time throws a warning past the clip's end: keep a hair inside it
             set { if (_source.clip != null) _source.time = Mathf.Clamp(value, 0f, Mathf.Max(0f, _source.clip.length - 0.01f)); }
         }
 
@@ -42,7 +41,6 @@ namespace TileStories.Services
             set => _source.pitch = value;
         }
 
-        // The RMS of the last 256 samples played, followed in time (VoiceLevelRule); computed when read, once per frame
         public float Level
         {
             get

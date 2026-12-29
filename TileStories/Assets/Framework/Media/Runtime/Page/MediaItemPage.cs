@@ -56,9 +56,9 @@ namespace TileStories.Media
         private readonly TimeRule _time;
         private readonly IVisualElementScheduledItem _clock;
         private float _lastTick;
-        private readonly ICardAudio _audioOwner;
-        private readonly ICardVideo _videoOwner;
-        private readonly ICardPreview _preview;
+        private readonly IMediaAudio _audioOwner;
+        private readonly IMediaVideo _videoOwner;
+        private readonly IMediaPreview _preview;
         private IReadOnlyList<VttRule.Cue> _cues = new List<VttRule.Cue>();
         private List<SegmentBarRule.Segment> _segments = new();
         private List<MediaRecord> _animations = new();
@@ -67,8 +67,8 @@ namespace TileStories.Media
         private string _touchedName = "";
         private float _touchedAt = -1f, _touchedX;
 
-        public MediaItemPage(MediaService media, MediaRecord record, MediaItemState state, PageView view, TimeRule time, ICardAudio audio = null,
-            ICardVideo video = null, ICardPreview preview = null, MediaItemPage previous = null)
+        public MediaItemPage(MediaService media, MediaRecord record, MediaItemState state, PageView view, TimeRule time, IMediaAudio audio = null,
+            IMediaVideo video = null, IMediaPreview preview = null, MediaItemPage previous = null)
         {
             _preview = preview;
             _media = media;
@@ -309,7 +309,7 @@ namespace TileStories.Media
 
         private void ShowTime(float dt)
         {
-            if (Playback == null) return;
+            if (Playback == null || TimeBar == null) return;
             float length = Playback.Length, now = Playback.Position;
             var chapters = ItemPlayback.ChaptersOf(Record, length);
             _segments = SegmentBarRule.Layout(chapters, length, TimeBar.Width, 3f, now);

@@ -49,12 +49,11 @@ namespace TileStories.Card
         public string ShownPoiId { get; private set; }
 
         private CardOwners _owners;
-        public CardAudioCoordinator AudioCoordinator => _owners?.AudioCoordinator;
-        public ICardAudio Audio => _owners?.Audio;
-        public CardVideoService VideoService => _owners?.Video;
-        public ICardVideo Video => VideoService;
-        public CardPreviewService PreviewService => _owners?.Preview;
-        public ICardPreview Preview => PreviewService;
+        public IMediaAudio Audio => _owners?.Audio;
+        public MediaVideoService VideoService => _owners?.Video;
+        public IMediaVideo Video => VideoService;
+        public MediaPreviewService PreviewService => _owners?.Preview;
+        public IMediaPreview Preview => PreviewService;
         public ArPlacementService ArPlacementService => _owners?.ArPlacement;
         public ICardArPlacement ArPlacement => ArPlacementService;
 
@@ -176,7 +175,7 @@ namespace TileStories.Card
             UiMotion.Follow(Sheet.Root, Rebind);
             _tapOutside = new CardTapOutside(() => Clock(), () => wallSession != null ? CardHost.Of(wallSession).CardSettings : null,
                 () => (Sheet != null && Sheet.IsOpen) || OnTapHost.Current != null, CloseTheOpenLook);
-            _owners = CardOwners.ForWall(gameObject, wallSession, Sheet.Layer, () => Files, () => Clock(), () => Sheet != null && Sheet.IsOpen, OpenAudiosCard);
+            _owners = CardOwners.ForWall(gameObject, wallSession, Sheet.Layer, () => Files, () => Clock(), () => Sheet != null && Sheet.IsOpen, OpenTheCard);
             _owners.CloseRequested += SelectionEventBus.Clear;
             WireMiniFace();
             OnWall = new CardOnWallView(Sheet);
@@ -264,18 +263,18 @@ namespace TileStories.Card
             face.GuideButtonOn = () => wallSession?.Config?.guide?.ask?.mini_cta ?? true;
         }
 
-        internal void UseAudioService(CardAudioService service)
+        internal void UseAudioService(MediaAudioService service)
         {
             _owners.UseAudio(service);
             WireMiniFace();
         }
-        internal void UseVideoService(CardVideoService service) => _owners.UseVideo(service);
-        internal void UsePreviewService(CardPreviewService service) => _owners.UsePreview(service);
+        internal void UseVideoService(MediaVideoService service) => _owners.UseVideo(service);
+        internal void UsePreviewService(MediaPreviewService service) => _owners.UsePreview(service);
         internal void UseArPlacementService(ArPlacementService service) => _owners.UseArPlacement(service);
 
         private void OnDestroy() => _owners?.Dispose();
 
-        private void OpenAudiosCard(string poiId)
+        private void OpenTheCard(string poiId)
         {
             if (SelectionEventBus.CurrentPoiId != poiId) SelectionEventBus.Select(poiId);
             else if (Sheet != null && Sheet.Stop == SheetStopRule.Stop.Peek) Sheet.SetStop(SheetStopRule.Stop.Half);
@@ -320,7 +319,7 @@ namespace TileStories.Card
             var hostParts = new BlockBindContext
             {
                 Media = Media, MediaRecords = CardHost.Of(wallSession).MediaRecords, MarkerLook = wallSession.MarkerLook, State = StateOfThisWall(), Events = Events, Services = Services,
-                Audio = Audio, Video = Video, Preview = Preview, ArPlacement = ArPlacement, Languages = CardHost.Of(wallSession).Languages, Time = WallTimeOf(),
+                Video = Video, Preview = Preview, ArPlacement = ArPlacement, Languages = CardHost.Of(wallSession).Languages, Time = WallTimeOf(),
                 PlaceMedia = placeMedia, MediaKit = MediaService.Of(wallSession).Settings, OpenMedia = (record, tile) => OpenMedia(placeMedia, record, tile,
                     string.IsNullOrEmpty(record) ? MediaOrigin.Kind.SeeAll : MediaOrigin.Kind.CardBlock),
             };

@@ -4,6 +4,7 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
+using TileStories.AppShell;
 using TileStories.Card;
 using TileStories.Media;
 using TileStories.Wall;
@@ -11,15 +12,11 @@ using TileStories.Services;
 
 namespace TileStories.Tests
 {
-    // The one test class of the audio guide that leaves the wall's card exactly as the app builds it (_3.1 step 9A): the REAL audio owner
-    // over the card's ONE real AudioSource, playing the real 200 s narration through Unity's audio engine. It needs the machine's audio
-    // to work, so it asserts only what the engine reports right after a tap (playing, which clip, where, at what pitch) and never waits
-    // for the clip to run: every other audio behaviour is proven in PoiCardAudioSceneTests over a silent device.
+    // The place's audio as the app builds it.
+    // Média's REAL audio player over the card object's ONE AudioSource, the lamp's narration (its audio record) played through Unity's engine from its item page. It asserts what the engine reports after a tap, never waits.
     [Category("Card")]
     public class PoiCardRealAudioTests : SearchSceneFixture
     {
-        private PoiCardSheetView Sheet => Card.Sheet;
-
         private static IEnumerator Tap(VisualElement e)
         {
             yield return CardTestInput.Tap(e.panel, e.worldBound.center);
@@ -28,8 +25,7 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator TheWallsOwnCard_PlaysTheRealClipThroughItsOneAudioSource_PausesSeeksAndChangesSpeed()
         {
-            // - the card as the app builds it: one CardAudioService over the AudioSource on the card object, in 2D, not looping
-            Assert.IsInstanceOf<CardAudioService>(Card.Audio, "the app's audio owner");
+            Assert.IsInstanceOf<MediaAudioService>(Card.Audio, "the app's audio owner");
             var source = Card.GetComponent<AudioSource>();
             Assert.IsNotNull(source, "the card object holds the audio source");
             Assert.IsFalse(source.playOnAwake, "nothing plays by itself");
@@ -40,14 +36,14 @@ namespace TileStories.Tests
 
             SelectionEventBus.Select("lamp");
             yield return CardTestInput.Settle();
-            // - the Lamp's player, at Full, scrolled into a finger's reach (DC-02: the hero has no Listen)
-            Sheet.SetStop(SheetStopRule.Stop.Full);
+            ((IMediaPort)MediaService.Of(Session)).Open(MediaSet.PlacePrefix + "lamp", "m_lamp_3", "poi:lamp");
             yield return CardTestInput.Settle();
-            for (int frame = 0; frame < 600 && Mathf.Abs(Sheet.Root.layout.height - Sheet.Stops.Full) > 0.5f; frame++) yield return null;
-            var player = Sheet.Stack.BoundViews.OfType<AudioGuideBlockView>().Single();
-            yield return CardTestInput.TapInReach(Sheet, player.PlayButton);
+            var page = Object.FindFirstObjectByType<AppScreensHost>().PagesLayer.Q("md-item");
+            Assert.IsNotNull(page, "the audio's item page");
+            var play = page.Q("key-play");
+            yield return Tap(play);
             yield return null;
-            Assert.AreEqual(CardAudioState.Playing, Card.Audio.State);
+            Assert.AreEqual(MediaAudioState.Playing, Card.Audio.State);
             Assert.IsTrue(source.isPlaying, "Unity's audio engine is playing");
             Assert.IsNotNull(source.clip);
             Assert.AreEqual("guide_castle_en", source.clip.name, "the real narration");
@@ -58,9 +54,9 @@ namespace TileStories.Tests
             yield return null;
             Assert.AreEqual(50f, source.time, 1f, "the engine's playhead moved to the sought second");
 
-            yield return Tap(player.PlayButton);
+            yield return Tap(play);
             yield return null;
-            Assert.AreEqual(CardAudioState.Paused, Card.Audio.State);
+            Assert.AreEqual(MediaAudioState.Paused, Card.Audio.State);
             Assert.IsFalse(source.isPlaying, "paused in the engine too");
             float pausedAt = source.time;
             yield return null;
@@ -68,7 +64,7 @@ namespace TileStories.Tests
             Assert.AreEqual(pausedAt, source.time, 0.05f, "a paused clip's playhead stands still");
             Assert.Greater(pausedAt, 49f, "it kept its place");
 
-            yield return Tap(player.PlayButton);
+            yield return Tap(play);
             yield return null;
             Assert.IsTrue(source.isPlaying, "resumed");
             Assert.Greater(source.time, pausedAt - 0.05f, "from where it was");
@@ -76,10 +72,11 @@ namespace TileStories.Tests
             Card.Audio.SetSpeed(1.25f);
             Assert.AreEqual(1.25f, source.pitch, "speed is the source's pitch");
 
-            // - closing the card keeps it playing; the mini-player draws the real position
-            yield return Tap(Sheet.CloseButton);
-            yield return null;
-            Assert.IsTrue(source.isPlaying, "the card closed: the sound goes on");
+            MediaService.Of(Session).Close();
+            AppScreens.Router?.ClosePath();
+            SelectionEventBus.Clear();
+            yield return CardTestInput.Settle();
+            Assert.IsTrue(source.isPlaying, "the page and the card closed: the sound goes on");
             Assert.IsTrue(MiniProbe.Of(Card).IsShown);
 
             Card.Audio.Stop();

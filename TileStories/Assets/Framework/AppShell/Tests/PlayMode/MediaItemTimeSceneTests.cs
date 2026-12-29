@@ -275,7 +275,7 @@ namespace TileStories.Tests
             AppScreens.Router?.ClosePath();
             SelectionEventBus.Clear();
             yield return Frames(10);
-            Assert.IsTrue(Card.Audio.State == CardAudioState.Playing, "the sound plays on with no page and no card (MD-274)");
+            Assert.IsTrue(Card.Audio.State == MediaAudioState.Playing, "the sound plays on with no page and no card (MD-274)");
             var mini = Card.Mini;
             Assert.IsTrue(mini.Shown, "the Mini holds it");
             Assert.AreEqual("The Palace Yard", mini.Mini.TitleLabel.text);

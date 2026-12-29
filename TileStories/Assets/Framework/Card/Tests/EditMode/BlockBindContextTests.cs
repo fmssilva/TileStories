@@ -30,29 +30,9 @@ namespace TileStories.Editor.Tests
             public void OpenFullView(string blockKey) { }
         }
 
-        private sealed class StubAudio : ICardAudio
+        private sealed class StubVideo : IMediaVideo
         {
-            public CardAudioState State => CardAudioState.Idle;
-            public AudioTrack Current => null;
-            public float Position => 0f;
-            public float Length => 0f;
-            public float Speed => 1f;
-            public IReadOnlyList<AudioTrack> Queue { get; } = Array.Empty<AudioTrack>();
-            public event Action Changed { add { } remove { } }
-            public bool IsCurrent(AudioTrack track) => false;
-            public bool IsQueued(AudioTrack track) => false;
-            public void Toggle(AudioTrack track) { }
-            public void Pause() { }
-            public void Resume() { }
-            public void Seek(float seconds) { }
-            public void SetSpeed(float speed) { }
-            public void UpdateTitle(AudioTrack track) { }
-            public void Stop() { }
-        }
-
-        private sealed class StubVideo : ICardVideo
-        {
-            public CardVideoState State => CardVideoState.Idle;
+            public MediaVideoState State => MediaVideoState.Idle;
             public VideoTrack Current => null;
             public bool PlayingLoop => false;
             public float Position => 0f;
@@ -94,9 +74,8 @@ namespace TileStories.Editor.Tests
                 State = new CardLocalState(new MemoryCardStateStore(), "wall_under_test"),
                 Events = new LogCardEvents(),
                 Services = new CardServices(),
-                Audio = new StubAudio(),
                 Video = new StubVideo(),
-                Preview = new CardPreviewService(new ManualPreviewStage(), () => null),
+                Preview = new MediaPreviewService(new ManualPreviewStage(), () => null),
             };
 
             var blockMedia = new ResourcesMediaSource("this_blocks_own_scoped_media");

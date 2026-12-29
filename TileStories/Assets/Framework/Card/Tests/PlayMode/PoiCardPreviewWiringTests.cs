@@ -9,8 +9,8 @@ using TileStories.Media;
 
 namespace TileStories.Tests
 {
-    // The wiring of _3.1 step 10A.2b.2: PoiCardHost owns one CardPreviewService over the real CardPreviewStage, and
-    // BlockBindContext.Preview reaches it. The Lamp itself gained two real model_3d blocks in 10A.2b.3, so this proves
+    // The wiring of _3.1 step 10A.2b.2.
+    // PoiCardHost owns one MediaPreviewService over the real MediaPreviewStage, and BlockBindContext.Preview reaches it. The Lamp itself gained two real model_3d blocks in 10A.2b.3, so this proves
     // the OWNERSHIP half: opening and closing a real card several times never grows leftover preview GameObjects.
     [Category("Card")]
     public class PoiCardPreviewWiringTests : SearchSceneFixture
@@ -18,7 +18,7 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator TheCardHost_OwnsOnePreviewServiceOverTheRealStage()
         {
-            Assert.IsInstanceOf<CardPreviewService>(Card.PreviewService, "the app's preview owner");
+            Assert.IsInstanceOf<MediaPreviewService>(Card.PreviewService, "the app's preview owner");
             Assert.AreSame(Card.Preview, Card.PreviewService);
             yield break;
         }
@@ -26,9 +26,6 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator OpeningAndClosingTheLampThreeTimes_LeavesNoLeftoverPreviewObjects()
         {
-            // - the Lamp's own model_3d blocks make CardPreviewStage build its shared rig (camera + key + fill light +
-            //   rig root) lazily on first use; it is kept for reuse, never released, the same shape as
-            //   CardAudioPlayer/CardVideoPlayer -- one open/close first pays that one-time cost before the baseline
             SelectionEventBus.Select("lamp");
             yield return CardTestInput.Settle();
             SelectionEventBus.Clear();
@@ -53,7 +50,7 @@ namespace TileStories.Tests
         public IEnumerator ClosingTheCard_CallsReleaseAllOnThePreviewService()
         {
             var stage = new ManualPreviewStage();
-            var service = new CardPreviewService(stage, () => Card.Media);
+            var service = new MediaPreviewService(stage, () => Card.Media);
             Card.UsePreviewService(service);
             service.Request("probe", MediaKind.Model, "default:azulejo_arch");
             Assert.AreEqual(1, stage.AliveHandles);

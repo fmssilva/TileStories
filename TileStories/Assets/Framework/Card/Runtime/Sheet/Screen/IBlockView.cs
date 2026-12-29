@@ -33,9 +33,8 @@ namespace TileStories.Card
         public CardLocalState State;
         public ICardEvents Events;
         public CardServices Services;
-        public ICardAudio Audio;
-        public ICardVideo Video;
-        public ICardPreview Preview;
+        public IMediaVideo Video;
+        public IMediaPreview Preview;
         public ICardArPlacement ArPlacement;
         public System.Collections.Generic.ICollection<string> JumpTargets;
         public CardMenuOverlay Overlay;

@@ -6,28 +6,19 @@ using TileStories.Services;
 
 namespace TileStories.Card
 {
-    // The facet chips of a card's menu (_3.2 section 5.8, step 18): one row of chips that narrows what drawer_tree already
-    // lists -- reading time (Up to 2 / 5 min), what the visitor does without (No headphones / camera / network) and the formats -- and a Clear
-    // chip while any is on. Nothing new is listed and nothing is drawn outside the two menus: a chip only changes which of the card's blocks
-    // the menu counts and jumps to.
-    // It decides nothing: NavFacetRule says which chips the card offers and which blocks pass, this view draws them and holds the visitor's
-    // choice (NavFacets) for the card. Both menus own one, so both filter by the same rule. Each block's facts are read once at Bind: its
-    // kind's format and needs, and its minutes (a clip's own length for audio and video, loaded through a scope this view releases).
-    // A chip is marked when on by a border AND bolder words (NavChip.CurrentClass), never by colour alone; each is a full touch target.
+    // The facet chips of a card's menu: reading time, needs, formats, Clear.
+    // NavFacetRule decides; this view draws the chips and holds the visitor's NavFacets for the card.
+    // A chip on shows a border and bolder words, never colour alone.
     public sealed class NavFacetBar
     {
-        // On the Clear chip (it is not one of the rule's chips)
         public const string ClearClass = "nav-facets__clear";
 
         public VisualElement Root { get; }
         public NavStrip Strip { get; }
-        // The visitor's choice for this card: cleared on every Bind
         public NavFacets Facets { get; } = new();
-        // The chips shown now, in order: the rule's offered chips, then Clear while any facet is on (its index = Offered.Count)
         public IReadOnlyList<NavChip> Chips => _chips.Shown;
         public IReadOnlyList<NavFacetRule.Chip> Offered => _offered;
         public bool HasClear => _chips.Shown.Count > _offered.Count;
-        // Raised after a chip was tapped and the facets changed: the menu draws its list again
         public event Action Changed;
 
         private readonly ElementPool<NavChip> _chips;
@@ -35,7 +26,6 @@ namespace TileStories.Card
         private List<BlockFacts> _card = new();
         private List<NavFacetRule.Chip> _offered = new();
         private CardStrings _strings;
-        private ScopedMediaSource _media;
 
         public NavFacetBar(string name)
         {
@@ -47,17 +37,15 @@ namespace TileStories.Card
             Root.style.display = DisplayStyle.None;
         }
 
-        // Read the facts of every target of this card's model and draw the chips it offers, with every facet off
         public void Bind(CardNavModel model, NavController nav, BlockBindContext context)
         {
             Unbind();
             _strings = context?.Strings;
-            _media = new ScopedMediaSource(context?.Media);
-            var clips = new ClipLengthReader(_media, (context?.At ?? WordAt.Author));
+            var at = context?.At ?? WordAt.Author;
             foreach (string block in model.Targets)
             {
                 if (!nav.TryGetEntry(block, out var entry)) continue;
-                var facts = NavFacetRule.FactsOf(entry.Definition, clips.MinutesOf(entry.Definition, entry.Instance));
+                var facts = NavFacetRule.FactsOf(entry.Definition, ReadingTimeRule.Minutes(entry.Definition, entry.Instance, at));
                 _facts[block] = facts;
                 _card.Add(facts);
             }
@@ -66,8 +54,6 @@ namespace TileStories.Card
 
         public void Unbind()
         {
-            _media?.ReleaseAll();
-            _media = null;
             _strings = null;
             _facts.Clear();
             _card = new List<BlockFacts>();
@@ -77,13 +63,10 @@ namespace TileStories.Card
             Root.style.display = DisplayStyle.None;
         }
 
-        // The facts of one block of this card (nothing known: no format, no time, no needs -- it passes only an empty facet set)
         public BlockFacts FactsOf(string block) => _facts.TryGetValue(block, out var facts) ? facts : default;
 
-        // The blocks of `blocks` that pass the facets on now, in their order -- what a menu counts and jumps to
         public List<string> Passing(IReadOnlyList<string> blocks) => NavFacetRule.Passing(blocks, FactsOf, Facets);
 
-        // A tap on the chip at this place (what a real tap on its button does): switch its facet, or all of them off
         public void Tap(int index)
         {
             if (index < 0 || index >= _chips.Shown.Count) return;
@@ -93,7 +76,6 @@ namespace TileStories.Card
             Changed?.Invoke();
         }
 
-        // Draw the chips the card offers now: on again after every tap, because a facet on changes what the others would still narrow
         private void Redraw()
         {
             _chips.ReleaseAll();
@@ -129,7 +111,6 @@ namespace TileStories.Card
             return string.IsNullOrEmpty(words) ? fallback : words;
         }
 
-        // A chip that is only words: the family dot of a kind chip is hidden, and so is the count
         private NavChip NewChip(string name, int index)
         {
             var chip = NavChip.Create(name + "-chip-", index, () => Tap(index));

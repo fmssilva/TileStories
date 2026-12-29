@@ -7,17 +7,14 @@ using TileStories.Wall;
 
 namespace TileStories.Media
 {
-    // One item page's way to its sound: the card's audio or video owner, never a player of its own.
-    // A video or audio record as one Media track (AudioTrack/VideoTrack with Media set: it outlives the card's comings and goings,
-    // MD-274) on the session's owners (the card's CardAudioService / CardVideoService, MD-27, 556): play/pause, -10/+10, a seek (before
-    // the first play it waits for it), the speed (AudioSpeedRule's options), the time and length, the video's frame. The page builds one
-    // per record and lets it go when it leaves; what plays keeps playing (the Mini takes it).
+    // One item page's way to its sound: Média's audio or video owner.
+    // Play/pause, -10/+10, seek, speed, time and length, the video's frame; what plays keeps playing (the Mini takes it).
     public sealed class ItemPlayback : IDisposable
     {
         public const float Skip = 10f;
 
-        private readonly ICardAudio _audio;
-        private readonly ICardVideo _video;
+        private readonly IMediaAudio _audio;
+        private readonly IMediaVideo _video;
         private readonly AudioTrack _audioTrack;
         private readonly VideoTrack _videoTrack;
         private float _pending = -1f;
@@ -25,8 +22,7 @@ namespace TileStories.Media
         public MediaRecord Record { get; }
         public bool IsVideo { get; }
 
-        // The owners the page plays through (null: none on this screen, the page shows its keys and plays nothing)
-        public ItemPlayback(MediaRecord record, ICardAudio audio, ICardVideo video)
+        public ItemPlayback(MediaRecord record, IMediaAudio audio, IMediaVideo video)
         {
             Record = record;
             IsVideo = MediaKindsRule.KindOf(record) == MediaRecordKinds.Video;
@@ -35,20 +31,18 @@ namespace TileStories.Media
             string poi = PoiOf(record);
             string title = MediaItemPage.Name(record);
             if (IsVideo) _videoTrack = new VideoTrack(poi, record?.file, title, true);
-            else _audioTrack = new AudioTrack(poi, record?.file, title, true);
+            else _audioTrack = new AudioTrack(poi, record?.file, title);
             if (IsVideo && _video != null) _video.Changed += Relay;
             if (!IsVideo && _audio != null) _audio.Changed += Relay;
         }
 
-        // A Media record's point on the owners: "md:" + its id (no card point is ever named so)
         public static string PoiOf(MediaRecord record) => "md:" + (record?.id ?? "");
 
         public event Action Changed;
 
         public bool HasOwner => IsVideo ? _video != null : _audio != null;
-        // This item holds the owner now (playing or paused)
         public bool Mine => IsVideo ? _video != null && _video.IsCurrent(_videoTrack) : _audio != null && _audio.IsCurrent(_audioTrack);
-        public bool Playing => Mine && (IsVideo ? _video.State == CardVideoState.Playing : _audio.State == CardAudioState.Playing);
+        public bool Playing => Mine && (IsVideo ? _video.State == MediaVideoState.Playing : _audio.State == MediaAudioState.Playing);
         public float Position => Mine ? (IsVideo ? _video.Position : _audio.Position) : Mathf.Max(0f, _pending);
         public float Length
         {
@@ -62,7 +56,6 @@ namespace TileStories.Media
         public bool HasFrame => IsVideo && Mine && _video.HasFrame;
         public Texture Frame => HasFrame ? _video.Texture : null;
 
-        // Play from where it stands (a seek made before waits for it), pause, resume
         public void Toggle()
         {
             if (!HasOwner) return;
@@ -90,7 +83,6 @@ namespace TileStories.Media
 
         public void Step(float by) => Seek(Position + by);
 
-        // The next speed of the kit's preset (Narration, Wide); Off never steps
         public void NextSpeed(string preset)
         {
             var options = AudioSpeedRule.OptionsOf(preset);
@@ -108,7 +100,6 @@ namespace TileStories.Media
 
         private void Relay() => Changed?.Invoke();
 
-        // The record's chapters as ChapterRule's, cut at `length`
         public static IReadOnlyList<ChapterRule.Chapter> ChaptersOf(MediaRecord record, float length)
         {
             var rows = new List<(float At, string Label)>();

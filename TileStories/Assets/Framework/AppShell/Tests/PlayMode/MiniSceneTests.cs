@@ -1,4 +1,6 @@
-// The Mini (two faces, one shell) on the real LivingRoom scene, through real taps.
+// The Mini (two faces, one shell) on the real LivingRoom scene.
+// through real taps. Card face: Média's held sound (md-24), else the minimised place (dc-06); guide face while a tour plays; Stop the visit; above the bar.
+// The tour runs over a silent ManualAudioOutput; the sound is the lamp's audio record through Média's real player.
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,14 +13,12 @@ using TileStories.Card;
 using TileStories.Data;
 using TileStories.DevTools;
 using TileStories.Guide;
+using TileStories.Media;
 using TileStories.Services;
 using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // The Mini replaces the bar at the card's Peek stop: the card's face (the place's photo and name; X closes the card; a tap opens it), the
-    // guide's face while a tour plays (capsule, -10 s, the caption row, the picture box), "Stop the visit?" before X stops a spoken tour, the
-    // "above the bar" option. Each Mini control is tapped for real; the tour runs over a silent ManualAudioOutput.
     [Category("AppShell")]
     public class MiniSceneTests : SearchSceneFixture
     {
@@ -27,11 +27,18 @@ namespace TileStories.Tests
         private POIData _place;
         private GuideTourHost _tour;
         private TsMini Shell => Card.Mini.Mini;
+        private const string Lamp = "lamp", Sound = "m_lamp_3";
+        private MediaService Media => MediaService.Of(Session);
+        private CardMiniFace Face => Card.Mini.Current as CardMiniFace;
+        private static VisualElement ItemPage => Object.FindFirstObjectByType<AppScreensHost>().PagesLayer.Q("md-item");
 
         [UnityTearDown]
         public IEnumerator BackOnTheWall()
         {
             _tour?.Runner?.Stop();
+            Card.Audio?.Stop();
+            if (Media.IsOpen) Media.Close();
+            Media.Hold(null);
             AppLaunchHost.Settings.main.miniPlayer = "bar";
             if (Session?.Config?.guide?.tour != null)
             {
@@ -57,7 +64,6 @@ namespace TileStories.Tests
             yield return Frames();
         }
 
-        // The card of the first toured place open at Peek, the host's frames passed (it finds the card and takes its Peek stop)
         private IEnumerator CardAtPeek()
         {
             for (int i = 0; i < 120 && Session.Config == null; i++) yield return null;
@@ -71,6 +77,99 @@ namespace TileStories.Tests
             Card.Sheet.SetStop(SheetStopRule.Stop.Peek);
             yield return Frames(5);
             Assert.IsTrue(Card.PeekIsTheMini, "the main screen made the card's Peek stop the Mini");
+        }
+
+        private IEnumerator PlayTheLampsSound()
+        {
+            for (int i = 0; i < 120 && Session.Config == null; i++) yield return null;
+            ((IMediaPort)Media).Open(MediaSet.PlacePrefix + Lamp, Sound, "poi:" + Lamp);
+            yield return CardTestInput.Settle(0.5f);
+            Assert.IsNotNull(ItemPage, "precondition: the audio's item page");
+            yield return Tap(ItemPage.Q("key-play"));
+            Assert.AreEqual(MediaAudioState.Playing, Card.Audio.State, "precondition: the page plays it");
+        }
+
+        private IEnumerator Leave()
+        {
+            AppScreens.Router.ClosePath();
+            SelectionEventBus.Clear();
+            yield return CardTestInput.Settle(0.5f);
+        }
+
+        [UnityTest]
+        public IEnumerator TheSound_TheAudioRowOpensItsPage_LeftPlayingTheMiniShowsIt_UpAndATapReturnAtTheSamePoint()
+        {
+            for (int i = 0; i < 120 && Session.Config == null; i++) yield return null;
+            SelectionEventBus.Select(Lamp);
+            yield return CardTestInput.UntilSettled(Card.Sheet);
+            Card.ShowAt(Lamp, BlockStackBuilder.MediaMainKey);
+            yield return CardTestInput.Settle(0.8f);
+            var explore = Card.Sheet.Stack.Scroll.Q(className: MediaPreviewView.Block)?.Q("explore");
+            Assert.IsNotNull(explore, "precondition: the lamp's card shows Média's preview");
+            yield return Tap(explore);
+            yield return CardTestInput.Settle(0.6f);
+            var row = MediaGalleryMount.Current?.Page?.Tiles.FirstOrDefault(t => t.Record?.id == Sound);
+            Assert.IsNotNull(row, "the gallery lists the place's audio (md-04)");
+            yield return Frames(6);
+            var sv = row.Root.GetFirstAncestorOfType<ScrollView>(); if (sv != null) sv.scrollOffset += new Vector2(0f, row.Root.worldBound.center.y - sv.contentViewport.worldBound.center.y);
+            yield return CardTestInput.Settle(0.4f);
+            yield return Tap(row.Root);
+            yield return CardTestInput.Settle(0.5f);
+            Assert.AreEqual(MediaDepthRule.Item, Media.Levels.Last(), "the audio row opens its item page");
+            Assert.AreEqual(Sound, Media.State.Item);
+            yield return Tap(ItemPage.Q("key-play"));
+            Assert.AreEqual(MediaAudioState.Playing, Card.Audio.State, "the page plays it");
+            Card.Audio.Seek(30f);
+            yield return Frames();
+
+            yield return Leave();
+            Assert.IsTrue(Card.Mini.Shown && Face != null && Face.MediaShown, "left with sound: the Mini shows Média's sound (md-24)");
+            Assert.AreEqual(MediaItemPage.Name(Media.Holding.Record), Shell.TitleLabel.text, "its title");
+            Assert.AreEqual("up", Shell.EndButton.Icon, "Up goes back to the item");
+            float at = Card.Audio.Position;
+            Assert.Greater(at, 29f, "precondition: it plays on from the sought second");
+
+            yield return Tap(Shell.EndButton);
+            yield return CardTestInput.Settle(0.4f);
+            Assert.IsTrue(Media.IsOpen && Media.Levels.Last() == MediaDepthRule.Item, "Up opens the item again");
+            Assert.AreEqual(Sound, Media.State.Item, "the same item");
+            Assert.AreEqual(MediaAudioState.Playing, Card.Audio.State, "still playing");
+            Assert.GreaterOrEqual(Card.Audio.Position, at - 0.5f, "at the same point, never from the start");
+            Assert.IsFalse(Card.Mini.Shown, "the page shows it: no Mini");
+
+            yield return Leave();
+            at = Card.Audio.Position;
+            yield return Tap(Shell.OpenButton);
+            yield return CardTestInput.Settle(0.4f);
+            Assert.IsTrue(Media.IsOpen && Media.State.Item == Sound, "a tap on the Mini opens the item too");
+            Assert.GreaterOrEqual(Card.Audio.Position, at - 0.5f, "at the same point");
+
+            yield return Leave();
+            yield return Tap(Shell.CloseButton);
+            Assert.AreEqual(MediaAudioState.Idle, Card.Audio.State, "X stops the sound");
+            Assert.IsFalse(Card.Mini.Shown, "and the Mini goes");
+        }
+
+        [UnityTest]
+        public IEnumerator Minimised_TheHeldSoundWins_SilentThePlaceFace_ATapOpensTheCard()
+        {
+            yield return PlayTheLampsSound();
+            yield return Leave();
+            SelectionEventBus.Select(Lamp);
+            yield return CardTestInput.UntilSettled(Card.Sheet);
+            Card.Sheet.SetStop(SheetStopRule.Stop.Peek);
+            yield return CardTestInput.UntilSettled(Card.Sheet, 0.6f);
+            Assert.IsTrue(Card.PeekIsTheMini, "precondition: the card's Peek stop is the Mini");
+            Assert.IsTrue(Card.Mini.Shown && Face != null && Face.MediaShown, "minimised with a sound held: the sound's face (md-24)");
+            Assert.AreEqual(MediaItemPage.Name(Media.Holding.Record), Shell.TitleLabel.text);
+
+            Card.Audio.Stop();
+            yield return Frames(4);
+            Assert.IsTrue(Card.Mini.Shown && !Face.MediaShown, "no sound: the place's face (dc-06)");
+            Assert.AreEqual(PlaceText.Name(Session.Config.pois.First(p => p.id == Lamp)), Shell.TitleLabel.text, "the place's name");
+            yield return Tap(Shell.OpenButton);
+            Assert.AreEqual(SheetStopRule.Stop.Half, Card.Sheet.Stop, "a tap opens the card");
+            Assert.IsFalse(Card.Mini.Shown);
         }
 
         [UnityTest]

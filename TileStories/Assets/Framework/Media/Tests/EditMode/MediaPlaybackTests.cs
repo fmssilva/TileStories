@@ -8,10 +8,8 @@ using TileStories.Media;
 
 namespace TileStories.Editor.Tests
 {
-    // MediaPlayback (MD-27, 311, 506, 527, 556): the app's one playback loop, plain C#. Two players: the one that starts pauses the other (a
-    // video wins a tie); the Guide's voice pauses what plays and resumes only what it paused; a released player is let go mid-play; a host
-    // with no MediaService builds its own; the card's real audio and video owners are players (a header's muted loop never plays); the loop
-    // holds no Unity object.
+    // MediaPlayback, the app's one playback loop: who pauses whom.
+    // The starter pauses the other (video wins a tie), the Guide's voice pauses and resumes; Média's owners are players.
     [Category("Media")]
     public class MediaPlaybackTests
     {
@@ -78,7 +76,6 @@ namespace TileStories.Editor.Tests
         [Test]
         public void AReleasedPlayer_IsLetGoMidPlay_AndAHostWithNoMediaServiceBuildsItsOwn()
         {
-            // - no GameObject, no session: the card's gallery harness case
             var playback = new MediaPlayback();
             var audio = new FakePlayer(false);
             var video = new FakePlayer(true);
@@ -99,9 +96,9 @@ namespace TileStories.Editor.Tests
         {
             var media = new CardGalleryMedia();
             var videoOut = new ManualVideoOutput();
-            var video = new CardVideoService(videoOut, () => media);
+            var video = new MediaVideoService(videoOut, () => media);
             var audioOut = new ManualAudioOutput();
-            var audio = new CardAudioService(audioOut, () => media, () => 0f, () => false);
+            var audio = new MediaAudioService(audioOut, () => media, () => 0f, () => false);
             var playback = new MediaPlayback();
             playback.Play(audio);
             playback.Play(video);
@@ -112,9 +109,9 @@ namespace TileStories.Editor.Tests
                 Assert.AreSame(audio, playback.Playing);
                 video.PlayLoop(new VideoTrack("poi_1", "long.mp4", ""));
                 Assert.IsFalse(((IMediaPlayer)video).Playing, "a muted loop is never Playing");
-                Assert.AreEqual(CardAudioState.Playing, audio.State, "the loop paused nothing");
+                Assert.AreEqual(MediaAudioState.Playing, audio.State, "the loop paused nothing");
                 video.Toggle(new VideoTrack("poi_1", "short.mp4", "Film"));
-                Assert.AreEqual(CardAudioState.Paused, audio.State, "the visitor's video paused the audio through the one loop");
+                Assert.AreEqual(MediaAudioState.Paused, audio.State, "the visitor's video paused the audio through the one loop");
                 Assert.AreSame(video, playback.Playing);
             }
             finally

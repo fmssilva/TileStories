@@ -25,3 +25,5 @@ Só o que não é dos §1–13 (esses estão em `_media.md`). Cada uma com dono 
 ## U-CARD-MEDIA-PREVIEW (28 Dez)
 - lamp has no shippable 3D model (room scan is Editor-only, 15 MB) — the Média 3D round needs a light model under the 8 MB budget before m_lamp_11 returns to media.items.
 - (29 Dez, R3) `card_settings.container.audio_when_another_starts` (Audio Overlap) e `audio_android_output_poll` ainda vivem no cartão mas são lidos pelo áudio da Média → passam para as definições da Média no fecho das Definições.
+- (29 Dez, R3) Chaves do CardStrings sem uso depois do guia áudio (FamilyGuides, KindAudioGuide, AudioSpeed, AudioQueued, AudioUnavailable) ficaram: retirá-las mexe no `CardStringsTests` (contagem 183 e lista Retired), fora dos Paths do R3 → numa ronda do Cartão.
+- (29 Dez, R3) Mini do som: capa em branco quando o registo não tem poster → usar a capa do lugar ou o ícone do tipo. `MediaService.Holding` nunca é limpo: em modo fila o Mini pode mostrar o registo anterior. A linha de áudio na pré-visualização/galeria não mostra «3:11 · 3 chapters» do md-01/md-25.

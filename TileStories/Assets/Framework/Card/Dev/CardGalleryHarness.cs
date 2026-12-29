@@ -38,32 +38,17 @@ namespace TileStories.Card
         public string Audience { get; set; } = "expert";
         public System.Collections.Generic.IReadOnlyList<string> Languages { get; set; }
 
-        public ManualAudioOutput AudioOutput { get; } = new();
-        public CardAudioService AudioService { get; private set; }
-        public CardAudioCoordinator AudioCoordinator { get; private set; }
-        public MiniDriver Mini { get; private set; }
-        public string AudioMode { get; set; } = CardOptions.AudioSwitch;
-        public bool AutoAdvanceAudio { get; set; } = true;
-        private float _audioClock;
-        private CardSettings _shownSettings = new();
 
         public ManualVideoOutput VideoOutput { get; } = new();
-        public CardVideoService VideoService { get; private set; }
+        public MediaVideoService VideoService { get; private set; }
         public bool AutoAdvanceVideo { get; set; } = true;
         private readonly MediaPlayback _playback = new MediaPlayback();
 
-        public CardPreviewStage PreviewStage { get; private set; }
-        public CardPreviewService PreviewService { get; private set; }
+        public MediaPreviewStage PreviewStage { get; private set; }
+        public MediaPreviewService PreviewService { get; private set; }
 
         public ManualArWall ArWall { get; } = new();
         public ArPlacementService ArPlacementService { get; private set; }
-
-        public void AdvanceAudio(float seconds)
-        {
-            _audioClock += seconds;
-            AudioOutput.Advance(seconds);
-            AudioService.Tick();
-        }
 
         public void AdvanceVideo(float seconds)
         {
@@ -91,29 +76,14 @@ namespace TileStories.Card
             root.Add(Frame);
             Sheet = new PoiCardSheetView(Frame, BlockRegistry.Shared, CardStyleSheets.InOrder(tokens, cardStyle, blockStyles));
             Sheet.Root.style.transitionDuration = new StyleList<TimeValue>(new System.Collections.Generic.List<TimeValue> { new TimeValue(0f) });
-            AudioService = new CardAudioService(AudioOutput, () => Media, () => _audioClock, () => CardOptions.QueuesAudio(AudioMode));
-            var miniShell = new TsMini { name = "poi-card-mini" };
-            miniShell.AddToClassList("ts-card");
-            miniShell.AddToClassList("ts-theme-default");
-            miniShell.AddToClassList("poi-card-mini");
-            miniShell.style.display = UnityEngine.UIElements.DisplayStyle.None;
-            Sheet.Layer.Add(miniShell);
-            Mini = new MiniDriver(miniShell);
-            var miniFace = new CardMiniFace(AudioService);
-            Mini.Add(miniFace);
-            miniFace.Changed += Mini.Tick;
-            AudioCoordinator = new CardAudioCoordinator(AudioService, miniFace, () => _shownSettings, () => Sheet.IsOpen);
-            AudioCoordinator.Mini.OpenRequested += _ => Show(Index);
-            VideoService = new CardVideoService(VideoOutput, () => Media);
-            _playback.Play(AudioService);
+            VideoService = new MediaVideoService(VideoOutput, () => Media);
             _playback.Play(VideoService);
-            PreviewStage = GetComponent<CardPreviewStage>() != null ? GetComponent<CardPreviewStage>() : gameObject.AddComponent<CardPreviewStage>();
-            PreviewService = new CardPreviewService(PreviewStage, () => Media);
+            PreviewStage = GetComponent<MediaPreviewStage>() != null ? GetComponent<MediaPreviewStage>() : gameObject.AddComponent<MediaPreviewStage>();
+            PreviewService = new MediaPreviewService(PreviewStage, () => Media);
             ArPlacementService = new ArPlacementService(ArWall, () => Media, null);
             Sheet.CloseRequested += () =>
             {
                 Sheet.Hide();
-                AudioCoordinator.CardClosed();
                 VideoService.CardClosed();
                 PreviewService.ReleaseAll();
                 ArPlacementService.Remove();
@@ -148,7 +118,6 @@ namespace TileStories.Card
         {
             EnsureBuilt();
             var settings = wall.card_settings;
-            _shownSettings = settings;
             wall.pois.Add(poi);
             Sheet.Viewer = () => viewer;
             ArPlacementService.Remove();
@@ -158,21 +127,18 @@ namespace TileStories.Card
             var hostParts = new BlockBindContext
             {
                 MarkerLook = MarkerVisualSettings.Resolve(wall, null), Media = Media, State = State, Events = Events, Services = Services,
-                Audio = AudioService, Video = VideoService, Preview = PreviewService, ArPlacement = ArPlacementService,
+                Video = VideoService, Preview = PreviewService, ArPlacement = ArPlacementService,
                 PlaceMedia = PlaceMedia, OpenMedia = (record, tile) => OpenedMedia = record,
             };
             var context = CardContextBuilder.Build(hostParts, poi, wall, settings, Language, Words, Audience);
             Sheet.Hide();
             Sheet.Show(stack.Entries, context, SheetStopRule.Stop.Peek, settings.container.half_max_ratio);
             Sheet.SetStop(stop);
-            AudioCoordinator.CardShown(poi.id, context.Strings);
             VideoService.CardShown(poi.id);
         }
 
         private void Update()
         {
-            Mini?.Tick();
-            if (AutoAdvanceAudio && AudioService != null) AdvanceAudio(Time.unscaledDeltaTime);
             if (AutoAdvanceVideo && VideoService != null) AdvanceVideo(Time.unscaledDeltaTime);
             var keyboard = Keyboard.current;
             if (keyboard == null || Sheet == null || !stepsBlockEntries) return;

@@ -10,8 +10,8 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // The audio side of the media seam (_3.1 step 9A) on the REAL LivingRoom fixture files: the media rule for audio and captions, the
-    // clips and caption files load through the real ResourcesMediaSource (the .vtt importer really makes a TextAsset), a clip and its
+    // The audio side of the media seam on the REAL LivingRoom fixture
+    // files: the media rule for audio and captions, the (_3.1 step 9A) clips and caption files load through the real ResourcesMediaSource (the .vtt importer really makes a TextAsset), a clip and its
     // captions with one base name are two assets, and every audio block the shipped wall authors names files that exist.
     [Category("Card")]
     public class AudioMediaTests
@@ -123,36 +123,6 @@ namespace TileStories.Editor.Tests
                 Assert.IsNotNull(importer, name);
                 Assert.AreEqual(AudioClipLoadType.Streaming, importer.defaultSampleSettings.loadType, name + ": a minutes-long clip streams");
             }
-        }
-
-        [Test]
-        public void TheShippedAudioBlocks_NameFilesThatExist_AndNoneIsSkipped_TheTwoLampChipsAndPlayerAreOneAudio()
-        {
-            var config = TestWall.Load();
-            var settings = config.card_settings;
-            var source = new ResourcesMediaSource(settings.media_resources_path);
-            int total = 0;
-            foreach (string id in new[] { "lamp", "lamp_military", "lamp_economic" })
-            {
-                var poi = config.pois.Single(p => p.id == id);
-                var stack = BlockStackBuilder.Build(poi, settings, BlockRegistry.Shared, config.pois);
-                var audio = stack.Entries.Where(e => e.Definition.Key == BuiltInBlocks.AudioGuideKind).ToList();
-                Assert.IsNotEmpty(audio, id + " has an audio guide");
-                CollectionAssert.IsEmpty(stack.Skipped, id + ": every block of the card shows");
-                foreach (var entry in audio)
-                {
-                    total++;
-                    var read = new BlockFieldReader(entry.Instance, new WordAt("en", "expert"));
-                    string clipPath = read.ValidAsset(BuiltInBlocks.AudioGuideClipField, MediaKind.Audio);
-                    Assert.IsNotEmpty(clipPath, id + ": the clip path passes the media rule");
-                    Assert.IsNotNull(source.Load<AudioClip>(clipPath), id + ": " + clipPath + " exists");
-                    string captionsPath = read.ValidAsset(BuiltInBlocks.AudioGuideCaptionsField, MediaKind.Captions);
-                    if (captionsPath.Length > 0) Assert.IsNotNull(source.Load<TextAsset>(captionsPath), id + ": " + captionsPath + " exists");
-                }
-            }
-            Assert.AreEqual(3, total, "lamp, military and economic: one player each (DC-02: no hero chip)");
-            var lampAudio = config.pois.Single(p => p.id == "lamp").card.blocks.Where(b => b.kind == BuiltInBlocks.AudioGuideKind).ToList();
-            CollectionAssert.AreEqual(new[] { BuiltInBlocks.AudioGuidePlayer }, lampAudio.Select(b => b.variant).ToArray(), "the Lamp's one player");
         }
     }
 }

@@ -16,7 +16,7 @@ namespace TileStories.Editor.Tests
         public static readonly string[] Owners =
         {
             "Assets/Framework/Wall/Runtime/Panel/World/", "Assets/Framework/Wall/Runtime/Rules/World/", "Assets/Framework/Wall/Runtime/Lines/World/",
-            "Assets/Framework/AppShell/Runtime/Router/AppScreensHost.cs", "Assets/Framework/Media/Runtime/Preview/CardPreviewStage.cs",
+            "Assets/Framework/AppShell/Runtime/Router/AppScreensHost.cs", "Assets/Framework/Media/Runtime/Preview/MediaPreviewStage.cs",
         };
 
         public static readonly Dictionary<string, (int count, string owner)> Allowed = new();

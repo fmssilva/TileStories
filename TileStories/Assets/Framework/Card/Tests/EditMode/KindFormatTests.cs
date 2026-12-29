@@ -7,8 +7,8 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // The Format facet (_3.2 step 2, section 2.4): every kind says HOW a visitor takes it in -- one of a FIXED list of six,
-    // because formats are universal while families are a wall's vocabulary. What this fixture pins: every kind the framework
+    // The Format facet: every kind says HOW a visitor takes it in.
+    // one of a FIXED list of six, (_3.2 step 2, section 2.4) because formats are universal while families are a wall's vocabulary. What this fixture pins: every kind the framework
     // AND the app register declares a valid one, the kinds the guide names carry the format it names, and the static Validate
     [Category("Card")]
     public class KindFormatTests
@@ -36,7 +36,6 @@ namespace TileStories.Editor.Tests
                 CollectionAssert.Contains(CardOptions.Formats, kind.Format, kind.Key + " declares a format of the fixed list");
         }
 
-        [TestCase(BuiltInBlocks.AudioGuideKind, CardOptions.FormatListen)]
         [TestCase(BuiltInBlocks.PlaceInArKind, CardOptions.FormatModel)]
         [TestCase(BuiltInBlocks.RichTextKind, CardOptions.FormatRead)]
         [TestCase(BuiltInBlocks.MediaPreviewKind, CardOptions.FormatLook)]
@@ -48,11 +47,12 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void EveryFormatOfTheList_IsUsedByAtLeastOneFrameworkKind()
+        public void EveryFormatOfTheList_ButListen_IsUsedByAtLeastOneFrameworkKind()
         {
             var registry = new BlockRegistry();
             BuiltInBlocks.Register(registry);
-            foreach (string format in CardOptions.Formats)
+            Assert.IsFalse(registry.All.Any(k => k.Format == CardOptions.FormatListen), "no framework kind listens: the place's audio is Média's (R3), the format stays for an app kind");
+            foreach (string format in CardOptions.Formats.Where(f => f != CardOptions.FormatListen))
                 Assert.IsTrue(registry.All.Any(k => k.Format == format), "some framework kind is '" + format + "'");
         }
 

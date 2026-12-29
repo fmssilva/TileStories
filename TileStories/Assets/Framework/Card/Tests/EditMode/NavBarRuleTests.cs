@@ -10,11 +10,9 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // Tier 0 of the Navigation Bar (_3.3 S4 third round, NavBarRule): the five default groups (one per navigable family in the families'
-    // order, AR inside Media, Community inside Play), a wall's own rows (hidden, merged, their blanks filled from the first family), the groups
+    // Tier 0 of the Navigation Bar.
+    // the five default groups (one per navigable family in the families' (_3.3 S4 third round, NavBarRule) order, AR inside Media, Community inside Play), a wall's own rows (hidden, merged, their blanks filled from the first family), the groups
     // ONE card shows -- on the SHIPPED Ribeira Palace through the real BlockStackBuilder and CardNavModel -- the group a block belongs to, the
-    // words, v5's defaults (an unknown value reads as its default), a pre-v5 config read unchanged, the disc and the over-the-hero rule;
-    // the Sticky Action row (its default, a config from before it, its matrix).
     [Category("Card")]
     public class NavBarRuleTests
     {
@@ -50,19 +48,19 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void WithNoRows_TheBarHasTheSixGroups_InTheFamiliesOrder_ArInMedia_CommunityInPlay_WithTheFamilysIconAndColour()
+        public void WithNoRows_TheBarHasTheFiveGroups_InTheFamiliesOrder_ArInVisit_CommunityInPlay_WithTheFamilysIconAndColour()
         {
             var nav = new CardNavigationSettings();
             var items = NavBarRule.Items(nav, BlockRegistry.Shared);
-            // - every navigable family that joins no other, in the families' order (an app's own family is a group of its own)
             var navigable = BlockRegistry.Shared.Families.Where(f => f.InNav).OrderBy(f => f.Order).Select(f => f.Key).ToList();
             var hosts = navigable.Where(f => !NavBarRule.DefaultJoins.ContainsKey(f)).ToList();
             CollectionAssert.AreEqual(hosts, items.Select(i => i.Key).ToList(), "one per family that joins no other, in order");
-            // - DC-16: About, Stories, Media, Games, Visit (Listen joins Media; Play reads Games)
             var builtIn = new[] { BuiltInFamilies.About, BuiltInFamilies.Stories, BuiltInFamilies.Media, BuiltInFamilies.Play, BuiltInFamilies.Visit };
             CollectionAssert.AreEqual(builtIn, items.Select(i => i.Key).ToList(), "the framework's five groups, exactly and in order");
-            CollectionAssert.AreEqual(new[] { BuiltInFamilies.Media, BuiltInFamilies.Ar, BuiltInFamilies.Guides }, items.Single(i => i.Key == BuiltInFamilies.Media).Families,
-                "AR's blocks show the point and the audio guide plays it: in Media, after it");
+            CollectionAssert.AreEqual(new[] { BuiltInFamilies.Media }, items.Single(i => i.Key == BuiltInFamilies.Media).Families,
+                "Media alone: the audio guide is retired (R3)");
+            CollectionAssert.AreEquivalent(new[] { BuiltInFamilies.Visit, BuiltInFamilies.Ar }, items.Single(i => i.Key == BuiltInFamilies.Visit).Families,
+                "AR's blocks show the point on the wall or here: in Visit (R2 Q3)");
             CollectionAssert.AreEqual(new[] { BuiltInFamilies.Play, BuiltInFamilies.Community }, items.Single(i => i.Key == BuiltInFamilies.Play).Families,
                 "Community's blocks ask the visitor something: in Play");
             CollectionAssert.DoesNotContain(items.Select(i => i.Key).ToList(), BuiltInFamilies.Navigation, "a nav block family is never a group");
@@ -89,7 +87,7 @@ namespace TileStories.Editor.Tests
         public void AWallsRows_AreTheBar_HiddenOnesLeftOut_TheirBlanksFromTheFirstFamily()
         {
             var nav = new CardNavigationSettings();
-            nav.bar.items.Add(new CardNavBarItem { key = "group_1", families = new List<string> { BuiltInFamilies.Media, BuiltInFamilies.Guides },
+            nav.bar.items.Add(new CardNavBarItem { key = "group_1", families = new List<string> { BuiltInFamilies.Media, BuiltInFamilies.Ar },
                 icon = CardIconKeys.Video, icon_selected = CardIconKeys.Play, color = "--ts-accent" });
             nav.bar.items.Add(new CardNavBarItem { key = BuiltInFamilies.About, families = new List<string> { BuiltInFamilies.About } });
             nav.bar.items.Add(new CardNavBarItem { key = BuiltInFamilies.Visit, shown = false, families = new List<string> { BuiltInFamilies.Visit } });
@@ -147,6 +145,31 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
+        public void AnItemWithNoBlock_IsInTheBar_WhenItsFamilyIsPresent_TheMediaOfThePlace()
+        {
+            var items = new List<NavBarRule.Item>
+            {
+                new("a", null, null, null, null, null, new[] { "about" }),
+                new("m", null, null, null, null, null, new[] { "media", "guides" }),
+                new("v", null, null, null, null, null, new[] { "visit" }),
+            };
+            var family = new Dictionary<string, string> { ["x1"] = "about" };
+            CollectionAssert.AreEqual(new[] { "a" }, NavBarRule.Entries(items, new[] { "x1" }, t => family[t]).Select(e => e.Item.Key).ToList(), "no block, nothing present: no item");
+            var bar = NavBarRule.Entries(items, new[] { "x1" }, t => family[t], new[] { BuiltInFamilies.Media });
+            CollectionAssert.AreEqual(new[] { "a", "m" }, bar.Select(e => e.Item.Key).ToList(), "the place's media give Media its item");
+            CollectionAssert.IsEmpty(bar[1].Targets, "with no block of its own: its tap opens the gallery");
+        }
+
+        [Test]
+        public void TheArFamily_JoinsVisit_ByDefault()
+        {
+            Assert.AreEqual(BuiltInFamilies.Visit, NavBarRule.DefaultJoins[BuiltInFamilies.Ar], "Show on the wall and See it here in 3D sit in Visit (R2 Q3)");
+            var items = NavBarRule.Items(new CardNavigationSettings(), BlockRegistry.Shared);
+            Assert.IsTrue(items.Single(i => i.Key == BuiltInFamilies.Visit).Families.Contains(BuiltInFamilies.Ar), "the Visit item holds the AR blocks");
+            Assert.IsFalse(items.Any(i => i.Key == BuiltInFamilies.Ar), "no AR item of its own");
+        }
+
+        [Test]
         public void TheBarShows_OnlyWhenOn_OnACardWithNavigation_WithTwoGroups()
         {
             var nav = new CardNavigationSettings();
@@ -181,13 +204,11 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(CardOptions.NavBarIndicatorRaised, NavBarRule.Indicator(fresh));
             Assert.AreEqual(CardOptions.NavBarChosenIconFilled, NavBarRule.ChosenIcon(fresh));
             Assert.AreEqual(CardOptions.NavBarLabelsIconAndText, NavBarRule.Labels(fresh));
-            // - the P3c review, second pass c: the chosen disc in its group's colour, every icon in its group's tone
             Assert.AreEqual(CardOptions.NavBarColourGroup, NavBarRule.SelectedColour(fresh));
             Assert.AreEqual(CardOptions.NavBarIconGroup, NavBarRule.IconColour(fresh));
             Assert.IsTrue(NavBarRule.BoldChosen(fresh));
             Assert.AreEqual(CardOptions.NavBarShowAlways, NavBarRule.Show(fresh));
             Assert.IsFalse(NavBarRule.HidesWhileScrolling(fresh));
-            // - the raw fields carry the same values (what a new config writes)
             Assert.AreEqual(NavBarRule.Position(fresh), fresh.position);
             Assert.AreEqual(NavBarRule.Fill(fresh), fresh.fill);
             Assert.AreEqual(NavBarRule.Indicator(fresh), fresh.indicator);
@@ -214,7 +235,6 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(NavBarRule.AtBottom(fresh));
             fresh.position = CardOptions.NavBarTop;
             Assert.IsFalse(NavBarRule.AtBottom(fresh));
-            // - the Editor's option lists are v5's, in its order
             CollectionAssert.AreEqual(new[] { "Bottom", "Top" }, CardOptions.NavBarPositionLabels);
             CollectionAssert.AreEqual(new[] { "Floating", "Full Width" }, CardOptions.NavBarShapeLabels);
             CollectionAssert.AreEqual(new[] { "Solid", "Glass", "Clear" }, CardOptions.NavBarFillLabels);
@@ -226,7 +246,6 @@ namespace TileStories.Editor.Tests
             CollectionAssert.AreEqual(new[] { "Always", "After The Hero" }, CardOptions.NavBarShowLabels);
         }
 
-        // A config written before P3d (no sticky_action) loads Sticky Action Automatic
         [Test]
         public void AConfigFromBeforeStickyAction_LoadsItAutomatic()
         {
@@ -234,8 +253,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(CardOptions.NavBarStickyAuto, NavBarRule.StickyAction(old));
         }
 
-        // Sticky Action: Automatic leaves the old sticky action out only while the bar floats at the bottom; Shown / Hidden as picked; with the
-        // bar off it is drawn as before the bar; an unknown value reads Automatic
         [Test]
         public void TheStickyAction_IsOffUnderABottomBar_ByDefault_KeptAsAnOption()
         {
@@ -252,7 +269,6 @@ namespace TileStories.Editor.Tests
         [Test]
         public void APreV5Config_LoadsUnchanged_ItsUnderTitleReadsAsTop_TheDroppedKeysIgnored()
         {
-            // - the bar as the shipped wall wrote it before v5 (git history of config.json), with other values and a merged group of its own
             const string json = "{\"enabled\": true, \"position\": \"under_title\", \"show\": \"after_hero\", \"hide_on_scroll\": \"down\", "
                 + "\"shape\": \"full_width\", \"corner_radius\": 26.0, \"side_margin\": 12.0, \"height\": 56.0, \"fill\": \"glass\", "
                 + "\"fill_opacity\": 0.5, \"border\": true, \"shadow\": true, \"indicator\": \"pill\", \"slide_indicator\": true, "
@@ -273,7 +289,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(CardOptions.NavBarChosenIconFilled, NavBarRule.ChosenIcon(bar), "a key it never wrote: v5's default");
             Assert.AreEqual(1, bar.items.Count);
             CollectionAssert.AreEqual(new[] { "media", "guides" }, bar.items[0].families);
-            // - written back, the dropped keys are simply gone and everything it set is kept
             string written = JsonUtility.ToJson(bar);
             StringAssert.DoesNotContain("corner_radius", written);
             StringAssert.DoesNotContain("idle_color", written);
@@ -309,7 +324,6 @@ namespace TileStories.Editor.Tests
         [Test]
         public void OverTheHero_AtTheBottom_ByItsTopEdge_AtTop_ByItsFoot_NeverWithoutAPictureHero()
         {
-            // - a hero ending at 600; v5's 24 margin
             Assert.IsTrue(NavBarRule.OverHero(true, 575f, 637f, 600f, 24f), "bottom: the top edge 25 above the hero's foot");
             Assert.IsFalse(NavBarRule.OverHero(true, 577f, 639f, 600f, 24f), "...23 above: no longer on it");
             Assert.IsTrue(NavBarRule.OverHero(false, 513f, 575f, 600f, 24f), "top: the foot 25 above the hero's foot");
@@ -350,10 +364,6 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(NavBarLookRule.LabelBold(false, false));
         }
 
-        // Icon Colour (the P3c review, second pass c), on the theme's own values in both modes: Group -- every icon in its group's -text tone
-        // (a family's, the accent's), each >= 4.5:1 on the solid bar (--ts-bar, the default fill and Clear's after the hero); the chosen disc
-        // in the group's colour with the ink made for it (InkOn: the family's -ink, the accent's on-accent) at >= 4.5:1; Accent -- the
-        // accent's text tone; Neutral -- the idle ink. The render tests read the other fills
         [Test]
         public void IconColour_GroupIconsReadOnTheBar_AndTheChosenDiscsInkReadsOnItsColour_InBothModes()
         {
@@ -367,7 +377,6 @@ namespace TileStories.Editor.Tests
 
             var theme = UnityEditor.AssetDatabase.LoadAssetAtPath<ThemeAsset>(FrameworkPaths.ThemeDefaultAsset);
             Assert.IsNotNull(theme, "precondition: the framework theme");
-            // - every colour a Bar Groups row can wear: each registered family's and the accent (the Colour popup's choices)
             var colours = BlockRegistry.Shared.Families.Select(f => "--ts-family-" + f.Key).Distinct().Append("--ts-accent").ToList();
             Assert.GreaterOrEqual(colours.Count, 8, "precondition: the families are registered");
             float worstIcon = float.MaxValue, worstDisc = float.MaxValue;
@@ -398,8 +407,6 @@ namespace TileStories.Editor.Tests
             Assert.GreaterOrEqual(worstDisc, 4.5f, "every chosen disc's icon reads on it -- worst: " + worstDiscWhat + " = " + worstDisc.ToString("0.00") + ":1");
         }
 
-        // AT-94/95 (U-AT3a4): the main bar's chosen is its own token -- Playful light the AT2 print's navy where the accent is marigold, the
-        // other looks the accent -- its glyph reads on it and its bold label reads on the bar; the path ink is the same navy in Playful light
         [Test]
         public void MainChosen_PlayfulLightNavy_TheOtherLooksTheAccent_ItsInkAndLabelRead_AndThePathInkFollows()
         {
@@ -408,7 +415,6 @@ namespace TileStories.Editor.Tests
             foreach (string style in new[] { "premium", "playful" })
                 foreach (string mode in new[] { "light", "dark" })
                 {
-                    // - the look as a screen wears it (its root's classes: the style, the mode and the knobs the app lays)
                     var root = new UnityEngine.UIElements.VisualElement();
                     ThemeController.ApplyLook(root, style, mode);
                     Assert.IsTrue(ThemeController.TryResolverFor(root, out var r), $"precondition: the look {style} {mode}");

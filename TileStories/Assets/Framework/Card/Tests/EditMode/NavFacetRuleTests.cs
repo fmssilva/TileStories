@@ -10,10 +10,8 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // The in-card facets (_3.2 step 18, section 5.8): the Needs flag on the KIND and the ONE pure rule both menus read. Run on the SHIPPED
-    // LivingRoom wall's real cards, through the real BlockStackBuilder, CardNavModel and ReadingTimeRule: each facet alone, combined,
-    // a card with none of a facet, a block with no reading time, and which chips a card offers. A clip's length needs the media a view
-    // loads, so here an audio / video block has no time (Phase B measures it with the real clips).
+    // The in-card facets on the shipped wall's real cards: kinds' needs.
+    // one pure rule. Each facet alone and combined, a card without one, a block with no reading time, the chips offered.
     [Category("Card")]
     public class NavFacetRuleTests
     {
@@ -30,7 +28,6 @@ namespace TileStories.Editor.Tests
 
         private static WallConfigData Shipped() => TestWall.Load();
 
-        // One card of the shipped wall: its model (every target) and the facts of each target, from the real kinds and fields
         private sealed class Card
         {
             public CardNavModel Model;
@@ -50,7 +47,7 @@ namespace TileStories.Editor.Tests
             foreach (string target in card.Model.Targets)
             {
                 var entry = card.Entries[target];
-                card.Facts[target] = NavFacetRule.FactsOf(entry.Definition, ReadingTimeRule.Minutes(entry.Definition, entry.Instance, 0f, new WordAt("en", "expert")));
+                card.Facts[target] = NavFacetRule.FactsOf(entry.Definition, ReadingTimeRule.Minutes(entry.Definition, entry.Instance, new WordAt("en", "expert")));
             }
             return card;
         }
@@ -69,21 +66,17 @@ namespace TileStories.Editor.Tests
         private static bool Has(IEnumerable<NavFacetRule.Chip> chips, NavFacetRule.Dimension dimension, string value) =>
             chips.Any(c => c.Dimension == dimension && c.Value == value);
 
-        // ---------------- the Needs flag: on the kind, never per block ----------------
 
         [Test]
-        public void TheKinds_DeclareTheirNeeds_AudioGuideHeadphones_PlaceInArAndShowOnWallCamera_AndNoOtherKindNeedsAnything()
+        public void TheKinds_DeclareTheirNeeds_PlaceInArAndShowOnWallCamera_AndNoOtherKindNeedsAnything()
         {
             var needs = BlockRegistry.Shared.All.ToDictionary(k => k.Key, k => k.Needs?.ToArray() ?? new string[0]);
-            Assert.Greater(needs.Count, 30, "precondition: the whole catalogue, framework and app, is registered");
-            CollectionAssert.AreEqual(new[] { CardOptions.NeedHeadphones }, needs[BuiltInBlocks.AudioGuideKind]);
+            Assert.Greater(needs.Count, 25, "precondition: the whole catalogue, framework and app, is registered");
             CollectionAssert.AreEqual(new[] { CardOptions.NeedCamera }, needs[BuiltInBlocks.PlaceInArKind]);
             CollectionAssert.AreEqual(new[] { CardOptions.NeedCamera }, needs[BuiltInBlocks.ShowOnWallKind]);
             var others = needs.Where(pair => pair.Value.Length > 0).Select(pair => pair.Key).Except(new[]
-                { BuiltInBlocks.AudioGuideKind, BuiltInBlocks.PlaceInArKind, BuiltInBlocks.ShowOnWallKind }).ToList();
+                { BuiltInBlocks.PlaceInArKind, BuiltInBlocks.ShowOnWallKind }).ToList();
             CollectionAssert.IsEmpty(others, "most kinds need nothing: their absence of the flag means so");
-            // - no built-in kind loads anything over the network (every picture, clip and model comes from the wall's media folder), so no
-            //   kind declares network today: the word is in the vocabulary for an app kind that streams
             Assert.IsFalse(BlockRegistry.Shared.All.Any(k => k.Needs != null && k.Needs.Contains(CardOptions.NeedNetwork)));
         }
 
@@ -120,22 +113,21 @@ namespace TileStories.Editor.Tests
         [Test]
         public void TheFactsOfABlock_CarryItsKindsFormatAndNeeds_AndItsMinutes()
         {
-            var facts = NavFacetRule.FactsOf(BuiltInBlocks.AudioGuide, 4);
-            Assert.AreEqual(CardOptions.FormatListen, facts.Format);
+            var facts = NavFacetRule.FactsOf(BuiltInBlocks.PlaceInAr, 4);
+            Assert.AreEqual(CardOptions.FormatModel, facts.Format);
             Assert.AreEqual(4, facts.Minutes);
-            Assert.IsTrue(facts.NeedsA(CardOptions.NeedHeadphones));
-            Assert.IsFalse(facts.NeedsA(CardOptions.NeedCamera));
+            Assert.IsTrue(facts.NeedsA(CardOptions.NeedCamera));
+            Assert.IsFalse(facts.NeedsA(CardOptions.NeedHeadphones));
             Assert.IsFalse(NavFacetRule.FactsOf(BuiltInBlocks.RichText, 0).NeedsA(CardOptions.NeedHeadphones), "a kind with no flag needs nothing");
             Assert.IsFalse(default(BlockFacts).NeedsA(CardOptions.NeedCamera), "a default value holds no list and needs nothing");
         }
 
-        // ---------------- the rule, each facet alone, on The Lamp ----------------
 
         [Test]
         public void NoFacetOn_EveryBlockPasses_InTheStacksOrder()
         {
             var lamp = CardOf(Lamp);
-            Assert.AreEqual(56, lamp.Targets.Count, "precondition: The Lamp's 56 targets");
+            Assert.AreEqual(41, lamp.Targets.Count, "precondition: The Lamp's 41 targets");
             CollectionAssert.AreEqual(lamp.Targets, lamp.Passing(new NavFacets()));
             CollectionAssert.AreEqual(lamp.Targets, NavFacetRule.Passing(lamp.Targets, t => lamp.Facts[t], null), "no facet object at all is the same");
             Assert.IsFalse(new NavFacets().IsActive);
@@ -145,9 +137,10 @@ namespace TileStories.Editor.Tests
         public void Format_KeepsExactlyTheBlocksOfThatFormat()
         {
             var lamp = CardOf(Lamp);
-            var listen = lamp.Passing(With(CardOptions.FormatListen));
-            CollectionAssert.AreEqual(new[] { "block_55" }, listen, "The Lamp's one audio player is its only Listen target");
-            foreach (string format in CardOptions.Formats)
+            CollectionAssert.IsEmpty(lamp.Passing(With(CardOptions.FormatListen)), "no Listen block: the place's audio is Média's (R3)");
+            var held = CardOptions.Formats.Where(f => lamp.Targets.Any(b => lamp.Entries[b].Definition.Format == f)).ToList();
+            Assert.GreaterOrEqual(held.Count, 4, "precondition: The Lamp holds blocks of several formats");
+            foreach (string format in held)
             {
                 var kept = lamp.Passing(With(format));
                 Assert.IsNotEmpty(kept, "precondition: The Lamp holds a " + format + " block");
@@ -162,7 +155,6 @@ namespace TileStories.Editor.Tests
         public void ReadingTime_KeepsTheTimedBlocksWithinTheLimit_AndNeverABlockNobodyTimed()
         {
             var lamp = CardOf(Lamp);
-            // - the fixture's four timed blocks (step 11b): block_2 3 min, block_5 4, block_22 2, block_26 5
             CollectionAssert.AreEqual(new[] { "block_22" }, lamp.Passing(With(minutes: NavFacetRule.ShortMinutes)), "<= 2 min: only the 2 min block");
             CollectionAssert.AreEquivalent(new[] { "block_2", "block_5", "block_22", "block_26" }, lamp.Passing(With(minutes: NavFacetRule.MediumMinutes)),
                 "<= 5 min: the four timed blocks, never the 52 nobody timed");
@@ -177,7 +169,7 @@ namespace TileStories.Editor.Tests
         {
             var lamp = CardOf(Lamp);
             var noHeadphones = lamp.Passing(With(without: CardOptions.NeedHeadphones));
-            CollectionAssert.AreEqual(lamp.Targets.Where(t => t != "block_55"), noHeadphones, "everything but the audio player, in order");
+            CollectionAssert.AreEqual(lamp.Targets, noHeadphones, "no kind needs headphones now: everything, in order");
 
             var camera = lamp.Targets.Where(t => lamp.Entries[t].Definition.Needs?.Contains(CardOptions.NeedCamera) == true).ToList();
             Assert.GreaterOrEqual(camera.Count, 2, "precondition: The Lamp has Place In AR and Show On Wall blocks");
@@ -188,7 +180,6 @@ namespace TileStories.Editor.Tests
                 "nothing on The Lamp needs a network: that chip leaves every block, so it is not offered either");
         }
 
-        // ---------------- combined ----------------
 
         [Test]
         public void TheFacetsCombine_FormatAndTimeAndEveryWithout_AsAnAnd()
@@ -201,8 +192,10 @@ namespace TileStories.Editor.Tests
             Assert.Less(both.Count, read.Count, "precondition: the time facet really narrowed the reading blocks");
             Assert.Greater(both.Count, 0, "precondition: some block is both");
 
-            var all = With(CardOptions.FormatListen, 0, CardOptions.NeedHeadphones);
-            CollectionAssert.IsEmpty(lamp.Passing(all), "Listen AND without headphones: the one audio player needs them -- nothing is left");
+            var models = lamp.Targets.Where(t => lamp.Entries[t].Definition.Format == CardOptions.FormatModel).ToList();
+            Assert.IsNotEmpty(models, "precondition: The Lamp has a Model block");
+            var noCamera = models.Where(t => lamp.Entries[t].Definition.Needs?.Contains(CardOptions.NeedCamera) != true);
+            CollectionAssert.AreEqual(noCamera, lamp.Passing(With(CardOptions.FormatModel, 0, CardOptions.NeedCamera)), "Model AND without camera: only the Model blocks that need no camera");
             var twoWithouts = lamp.Passing(With(without: new[] { CardOptions.NeedHeadphones, CardOptions.NeedCamera }));
             CollectionAssert.AreEqual(lamp.Passing(With(without: CardOptions.NeedHeadphones)).Intersect(lamp.Passing(With(without: CardOptions.NeedCamera))).OrderBy(lamp.Targets.IndexOf),
                 twoWithouts, "two withouts leave out both kinds' blocks");
@@ -228,7 +221,6 @@ namespace TileStories.Editor.Tests
             CollectionAssert.IsEmpty(copy.Without);
         }
 
-        // ---------------- which chips a card offers ----------------
 
         [Test]
         public void TheLampOffersEveryChipItsBlocksSupport_InTheMenusOrder_AndNoneItDoesNot()
@@ -238,7 +230,7 @@ namespace TileStories.Editor.Tests
             var time = chips.Where(c => c.Dimension == NavFacetRule.Dimension.Time).Select(c => c.Minutes);
             CollectionAssert.AreEqual(new[] { 2, 5 }, time, "both limits: a 2 min block, and three blocks between 2 and 5");
             var needs = chips.Where(c => c.Dimension == NavFacetRule.Dimension.Without).Select(c => c.Value);
-            CollectionAssert.AreEqual(new[] { CardOptions.NeedHeadphones, CardOptions.NeedCamera }, needs, "network is not offered: nothing needs it");
+            CollectionAssert.AreEqual(new[] { CardOptions.NeedCamera }, needs, "headphones and network are not offered: nothing needs them");
             var formats = chips.Where(c => c.Dimension == NavFacetRule.Dimension.Format).Select(c => c.Value);
             CollectionAssert.AreEqual(CardOptions.Formats.Where(f => lamp.Targets.Any(t => lamp.Entries[t].Definition.Format == f)), formats,
                 "exactly the formats this card holds, in the list's order");
@@ -250,11 +242,10 @@ namespace TileStories.Editor.Tests
         [Test]
         public void ACardWithNoneOfAFacet_OffersNoChipForIt()
         {
-            // - Lamp - Residential (Lamp - Military carries an audio player since DC-02)
             var residential = CardOf(LampResidential);
-            Assert.AreEqual(5, residential.Targets.Count, "precondition: Lamp - Residential's five targets");
+            Assert.AreEqual(2, residential.Targets.Count, "precondition: Lamp - Residential's two targets");
             var chips = Offered(residential.All, new NavFacets());
-            Assert.IsFalse(chips.Any(c => c.Dimension == NavFacetRule.Dimension.Without), "no audio guide, no placement: no needs chip");
+            Assert.IsFalse(chips.Any(c => c.Dimension == NavFacetRule.Dimension.Without), "no placement: no needs chip");
             Assert.IsFalse(chips.Any(c => c.Dimension == NavFacetRule.Dimension.Time), "nothing on it is timed: no time chip");
 
             var religious = CardOf(LampReligious);
@@ -266,16 +257,13 @@ namespace TileStories.Editor.Tests
         public void AChipIsJudgedAgainstTheBlocksTheOtherFacetsLeave_NeverAgainstTheWholeCard()
         {
             var lamp = CardOf(Lamp);
-            // - Listen is on: the one audio player is left. A 2 min limit would leave nothing, and "without headphones" nothing either
-            var listen = Offered(lamp.All, With(CardOptions.FormatListen));
-            Assert.IsTrue(listen.Any(c => c.Dimension == NavFacetRule.Dimension.Format && c.Value == CardOptions.FormatListen && c.Active),
+            var model = Offered(lamp.All, With(CardOptions.FormatModel));
+            Assert.IsTrue(model.Any(c => c.Dimension == NavFacetRule.Dimension.Format && c.Value == CardOptions.FormatModel && c.Active),
                 "the chip that is on stays, so it can be switched off");
-            Assert.IsFalse(Has(listen, NavFacetRule.Dimension.Time, "2"), "Listen + 2 min would be an empty list");
-            Assert.IsFalse(listen.Any(c => c.Dimension == NavFacetRule.Dimension.Time), "the one audio block is untimed here: no limit keeps it");
-            // - the other formats stay offered while one is on: a tap switches to it (the format dimension is judged without its own choice)
-            Assert.IsTrue(Has(listen, NavFacetRule.Dimension.Format, CardOptions.FormatRead), "another format is still one tap away");
+            foreach (var chip in model.Where(c => c.Dimension == NavFacetRule.Dimension.Time))
+                Assert.IsNotEmpty(lamp.Passing(With(CardOptions.FormatModel, chip.Minutes)), "Model + " + chip.Minutes + " min keeps a block");
+            Assert.IsTrue(Has(model, NavFacetRule.Dimension.Format, CardOptions.FormatRead), "another format is still one tap away");
 
-            // - a 2 min limit leaves one block (block_22): a facet that changes nothing in a list of one is not offered
             var fast = Offered(lamp.All, With(minutes: NavFacetRule.ShortMinutes));
             Assert.IsTrue(fast.Any(c => c.Dimension == NavFacetRule.Dimension.Time && c.Minutes == 2 && c.Active));
             Assert.IsFalse(fast.Any(c => c.Dimension == NavFacetRule.Dimension.Without), "no needs chip over a list that needs nothing");
@@ -297,7 +285,6 @@ namespace TileStories.Editor.Tests
                 "a card nobody timed offers no time chip: it would filter to nothing");
         }
 
-        // _3.2 audit F1 (mutation 11): a block of exactly 5 min is the block that makes "<= 5 min" a different list from "<= 2 min"
         [Test]
         public void TheLongerTimeChip_IsOfferedForABlockOfExactlyTheMediumLimit()
         {
@@ -309,8 +296,6 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(Has(overTheLimit, NavFacetRule.Dimension.Time, NavFacetRule.MediumMinutes.ToString()), "a 6 min block is over the limit: no news");
         }
 
-        // _3.2 audit F1 (mutation 13): "No headphones" stays AND-ed while the camera chip is judged. Facts built by hand: no shipped kind
-        // needs two things, and only a block that needs both tells the two pools apart
         [Test]
         public void AWithoutChipIsJudgedInsideThePoolTheOtherWithoutsLeave()
         {
@@ -326,8 +311,6 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(Has(Offered(card, new NavFacets()), NavFacetRule.Dimension.Without, CardOptions.NeedCamera), "with no facet on, the same chip is offered");
         }
 
-        // _3.2 audit F1 (mutation 19): a time chip being on must not hide the OTHER time chip, and the format chips are judged against what
-        // the time limit leaves (never against the whole card)
         [Test]
         public void ATimeChipThatIsOn_NeverHidesTheOtherTimeChip_AndTheFormatChipsAreJudgedInsideIt()
         {

@@ -29,21 +29,14 @@ namespace TileStories.Tests
         private PoiCardSheetView Sheet => Card.Sheet;
         private BlockStackView Stack => Sheet.Stack;
         private CardSettings Live => CardHost.Of(Session).CardSettings;
-        private ManualAudioOutput _audioOut;
-        private CardAudioService _audio;
         private ManualVideoOutput _videoOut;
-        private CardVideoService _video;
-        private float _now;
+        private MediaVideoService _video;
 
         [UnitySetUp]
         public IEnumerator UseStandInSoundAndPictureDevices()
         {
-            _now = 0f;
-            _audioOut = new ManualAudioOutput();
-            _audio = new CardAudioService(_audioOut, () => Card.Media, () => _now, () => CardOptions.QueuesAudio(Live.container.audio_when_another_starts));
-            Card.UseAudioService(_audio);
             _videoOut = new ManualVideoOutput();
-            _video = new CardVideoService(_videoOut, () => Card.Media);
+            _video = new MediaVideoService(_videoOut, () => Card.Media);
             Card.UseVideoService(_video);
             Card.State = new CardLocalState(new MemoryCardStateStore(), FindHost.Of(Session).SearchConfig.wall_id);
             yield break;
@@ -156,15 +149,6 @@ namespace TileStories.Tests
             Assert.IsFalse(Sheet.FullView.IsOpen, "a real tap on Back closed the full view");
         }
 
-        private void Advance(float seconds)
-        {
-            _now += seconds;
-            _audioOut.Advance(seconds);
-            _audio.Tick();
-            _videoOut.Advance(seconds);
-            _video.Tick();
-        }
-
         private static IEnumerator WaitFor(Func<bool> condition, string what, int frames = 900)
         {
             for (int i = 0; i < frames && !condition(); i++) yield return null;
@@ -181,7 +165,7 @@ namespace TileStories.Tests
             yield return OpenFull(Lamp);
             var keys = LampKeys();
             var rows = keys.Where(k => Stack.CompactRowOf(k) != null).ToList();
-            Assert.AreEqual(45, rows.Count, "every scrolling block of The Lamp is a row (47 less the header and the footer CTA)");
+            Assert.AreEqual(44, rows.Count, "every scrolling block of The Lamp is a row (46 less the header and the footer CTA)");
             Assert.IsFalse(NavBarRule.StickyActionShown(Live.navigation), "precondition: the default bar leaves the sticky call to action out");
             Assert.AreEqual(1, Stack.BoundViews.Count, "only the header binds a stack view (bound: " + string.Join(", ", Stack.BoundViews.Select(v => v.GetType().Name)) + ")");
             CollectionAssert.IsEmpty(Stack.HeroActionViews, "and the hero none (DC-02: no Listen)");
@@ -193,7 +177,7 @@ namespace TileStories.Tests
             Assert.IsNotNull(Stack.CompactRowOf(BlockStackBuilder.MediaMainKey), "the auto Best of is a row like the others (MD-676)");
             Assert.IsNull(Stack.ViewOfBlock(BlockStackBuilder.MediaMainKey), "the Best of row: no view");
             Assert.AreEqual(0, Stack.HeldMediaOf(BlockStackBuilder.MediaMainKey), "the Best of row: no file");
-            Assert.AreEqual(CardVideoState.Idle, _video.State, "no video");
+            Assert.AreEqual(MediaVideoState.Idle, _video.State, "no video");
             Assert.IsNull(_videoOut.Clip, "and no clip handed to the device");
             int files = Card.Media.LoadedCount;
             Assert.AreEqual(Stack.HeldMedia, files, "every file the card's media source holds belongs to the three whole blocks");
@@ -208,34 +192,6 @@ namespace TileStories.Tests
             Assert.AreEqual(files, Card.Media.LoadedCount, "the card holds exactly what it held before the row opened");
         }
 
-
-        [UnityTest]
-        public IEnumerator Audio_PlayedInTheFullView_IsWhatTheCardsPlayerShowsAfter_AndTheCardsPlayerStillControlsIt()
-        {
-            yield return Expandable("block_55");
-            yield return OpenFull(Lamp);
-            yield return TapRow("block_55");
-            var cards = (AudioGuideBlockView)Stack.ViewOfBlock("block_55");
-            yield return TapFullView("block_55");
-            var full = (AudioGuideBlockView)Sheet.FullView.View;
-            Assert.AreNotSame(cards, full, "a second view of the player");
-            Assert.IsTrue(full.Track.SameAudio(cards.Track), "of the same audio");
-            Assert.AreEqual(CardAudioState.Idle, _audio.State);
-
-            yield return Tap(full.PlayButton);
-            Assert.AreEqual(CardAudioState.Playing, _audio.State, "a real tap in the full view plays it");
-            Assert.IsTrue(_audio.IsCurrent(cards.Track));
-            Advance(3f);
-            yield return TapBack();
-            Assert.AreEqual(CardAudioState.Playing, _audio.State, "closing the full view does not stop the audio: the card's player shows it");
-            Assert.GreaterOrEqual(_audio.Position, 3f, "where it was");
-            Assert.AreSame(cards, Stack.ViewOfBlock("block_55"), "the card's player was bound all along");
-
-            yield return TapInStack(cards.PlayButton);
-            Assert.AreEqual(CardAudioState.Paused, _audio.State, "the card's own player answers: a real tap pauses it");
-            yield return TapInStack(cards.PlayButton);
-            Assert.AreEqual(CardAudioState.Playing, _audio.State, "and resumes it");
-        }
 
         [UnityTest]
         public IEnumerator ArPlacement_PlacedFromTheFullView_LowersTheCardToTheRoom_AndTheCardsButtonRemovesIt()

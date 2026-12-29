@@ -41,7 +41,7 @@ namespace TileStories.Services
 
         public static readonly string[] CardViewFolders =
         {
-            Cards, CardNavigation, CardRoot + "/Runtime/Audio/Screen", CardRoot + "/Runtime/Video/Screen", BlocksAr,
+            Cards, CardNavigation, CardRoot + "/Runtime/Audio/Screen", BlocksAr,
             CardRoot + "/Runtime/Rules/ArPlacement", BlocksPreview, MediaRoot + "/Runtime/Rules/Preview", UiComponents,
         };
 

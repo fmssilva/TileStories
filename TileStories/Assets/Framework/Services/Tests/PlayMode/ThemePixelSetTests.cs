@@ -15,34 +15,19 @@ using UnityEditor.SceneManagement;
 
 namespace TileStories.Tests
 {
-    // The measuring instrument of a change that must move NO pixel (_3.3 R12.7 steps 1-2: the theme pipeline, the token split): a fixed set
-    // of renders covering the card's colours, compared pixel by pixel with baselines taken before the change (TestEvidence/ThemePixels/:
-    // baseline/ holds them, latest/ the last run's renders). Before the change: create baseline/COLLECT and run the set several times
-    // (Unity in front and in the background) to collect every state the unchanged tree draws; delete COLLECT; make the change; run the
-    // set: every render must equal one of its baselines exactly (Judge). Delete the baseline folder to start over.
-    // A measurement, not a suite member: it runs only while the local switch file TestEvidence/ThemePixels/MEASURING exists (create it
-    // for the measurement, delete it after) and is ignored otherwise -- [Explicit] alone did NOT keep it out of an unfiltered MCP full run
-    // (_3.3 P4.1), and a baseline left from before a deliberate visual change must never fail somebody's full run.
-    // Text pixels depend on the Editor's dynamic font atlas, shared by every scene and filled in the order text is drawn since it was last
-    // reset: twice, right after a re-import, ThemePipelineTests' Lamp card drawn first moved 1-10 text pixels of 7 gallery renders by 1-2
-    // levels -- with the old token file exactly as with the new one (_3.3 P4.1, A/B). Run the set alone in its job.
+    // The pixel set: a change that must move no pixel, against baselines.
+    // Runs only while TestEvidence/ThemePixels/MEASURING exists; collect baselines with COLLECT, then Judge each render.
+    // Text pixels depend on the Editor's font atlas: run the set alone in its job.
     internal static class ThemePixelSet
     {
         private const string Domain = "ThemePixels";
 
-        // Ignore the test unless the measuring switch is on
         public static void RequireMeasuring()
         {
             if (!File.Exists(Path.Combine(TestEvidence.Root, Domain, "MEASURING")))
                 Assert.Ignore("A measurement: create TestEvidence/" + Domain + "/MEASURING to run it (ThemePixelSet)");
         }
 
-        // Render the screen (or only `cropTo`'s rect) as `name`: the baseline when there is none yet, else compared with it.
-        // A cropped element's two top corners are painted out (a square of its own resolved radius): its rounded corner lets the live
-        // wall behind it through, which moves between runs (measured: 28 px at the sheet's top-right corner, nothing else)
-        // - the picture is taken once it holds still: two grabs StableFrames apart identical. A wait in seconds is not enough -- an unfocused
-        //   Editor runs fewer frames, and the real audio chip's time text settled a frame later there (1256 px of The Lamp's Half moved
-        //   between a focused and an unfocused run, the same 1256 in both unfocused ones)
         public static IEnumerator Capture(string name, VisualElement cropTo = null)
         {
             Texture2D render = null;
@@ -51,8 +36,6 @@ namespace TileStories.Tests
             finally { Object.Destroy(render); }
         }
 
-        // The screen (or `cropTo`'s rect, top corners painted out) once it holds still; `done` gets the render and destroys it after use.
-        // Shared with the type measurement (TypefaceMeasureTests), which saves renders instead of judging them
         public static IEnumerator GrabStill(string name, VisualElement cropTo, System.Action<Texture2D> done)
         {
             Texture2D render = null;
@@ -63,7 +46,6 @@ namespace TileStories.Tests
                 var next = Grab(cropTo);
                 bool still = render != null && Same(render, next);
                 string moved = render != null && !still ? Moved(render, next) : "";
-                // - the last try: both grabs kept beside the failure (TestEvidence/ThemePixels/moving/), to see what moves
                 if (!still && render != null && attempt == MaxAttempts - 1)
                 {
                     File.WriteAllBytes(TestEvidence.PathFor(Domain + "/moving", name + "_a.png"), render.EncodeToPNG());
@@ -80,7 +62,6 @@ namespace TileStories.Tests
         private const int StableFrames = 10;
         private const int MaxAttempts = 30;
 
-        // The frame on screen now (call at the end of a frame), cropped to `cropTo` with its top corners painted out
         private static Texture2D Grab(VisualElement cropTo)
         {
             var shot = ScreenCapture.CaptureScreenshotAsTexture();
@@ -97,7 +78,6 @@ namespace TileStories.Tests
             finally { Object.Destroy(shot); }
         }
 
-        // Where two grabs differ (px from the bottom-left, the count): what a failure names, so the moving piece is found from the message
         private static string Moved(Texture2D a, Texture2D b)
         {
             if (a.width != b.width || a.height != b.height) return "the size";
@@ -122,14 +102,6 @@ namespace TileStories.Tests
             return true;
         }
 
-        // - judged against a baseline taken in the SAME focus state: The Lamp's real audio chip lays its text column out a sub-pixel apart
-        //   with Unity in front and in the background (1256 px of its Half, the same colours, stable within each state), which is no
-        //   change of the code under measure
-        // - the real wall's card also draws its text with a sub-pixel difference between runs of the SAME tree in the same focus state
-        //   (661 px of The Lamp's Full, the status block's words; the gallery never varies): a few discrete states, not drift. So a render
-        //   may have several baselines -- <name>.<state>.<k>.png -- and passes when it equals ONE of them exactly. While the file
-        //   baseline/COLLECT exists (before the change, over several runs), a render that equals none is kept as one more baseline;
-        //   without it (after the change), it fails and the closest baseline's differing pixels are reported
         private static void Judge(string name, Texture2D render)
         {
             name += Application.isFocused ? ".fg" : ".bg";
@@ -160,15 +132,12 @@ namespace TileStories.Tests
                 Debug.Log("[ThemePixels] " + name + ": baseline " + kept + " kept" + (best == null ? "" : " (closest " + best + ": " + bestDiffering + " px, max delta " + bestDelta + ")"));
                 return;
             }
-            // - no exact match: every pixel that is NOT noise (the same in all the baselines of the unchanged tree) must still be identical
             var (outside, outsideDelta, inside) = CompareOutsideNoise(baselines, render, name);
             Debug.Log("[ThemePixels] " + name + ": no exact baseline (closest " + best + ": " + bestDiffering + " px); outside the measured noise " +
                       outside + " px differ (max delta " + outsideDelta + "), inside it " + inside);
             Assert.AreEqual(0, outside, name + ": " + outside + " px outside the measured noise differ from the baselines (max channel delta " + outsideDelta + ")");
         }
 
-        // The noise = every pixel where the baselines disagree among themselves; outside it they all hold one value, which the render must
-        // equal. Returns the pixels outside the noise that differ (and their largest delta) and how many differ inside it
         private static (int Outside, int MaxDelta, int Inside) CompareOutsideNoise(System.Collections.Generic.List<string> baselines, Texture2D render, string name)
         {
             Assert.Greater(baselines.Count, 1, name + ": a noise mask needs at least two baselines of the unchanged tree");
@@ -195,7 +164,6 @@ namespace TileStories.Tests
             finally { foreach (var t in pictures) Object.Destroy(t); }
         }
 
-        // How many pixels of `render` differ from the PNG at `path`, and by how much at most (any channel)
         private static (int Differing, int MaxDelta) Compare(string path, Texture2D render, string name)
         {
             var before = new Texture2D(2, 2);
@@ -218,7 +186,6 @@ namespace TileStories.Tests
             finally { Object.Destroy(before); }
         }
 
-        // A square of `side` px at each top corner in one flat colour, the same in every run
         private static void PaintOutTopCorners(Texture2D render, int side)
         {
             side = Mathf.Min(side, render.width / 2, render.height);
@@ -233,7 +200,6 @@ namespace TileStories.Tests
         internal static float PanelUnitsPerPixel(VisualElement e) =>
             RuntimePanelUtils.ScreenToPanel(e.panel, Vector2.right).x - RuntimePanelUtils.ScreenToPanel(e.panel, Vector2.zero).x;
 
-        // An element's rect in the screenshot's pixels (the texture's y runs bottom-up)
         internal static RectInt ScreenRectOf(VisualElement e, Texture2D shot)
         {
             var origin = RuntimePanelUtils.ScreenToPanel(e.panel, Vector2.zero);
@@ -246,11 +212,6 @@ namespace TileStories.Tests
             return new RectInt(xMin, shot.height - yBottom, xMax - xMin, yBottom - yTop);
         }
 
-        // The contrast of drawn ink against what it is READ against, on two renders of the same frame: `drawn` with the ink, `under` with
-        // the ink made clear (everything else the same). The ink's pixels: changed between the two AND moved towards `ink` (an antialiased
-        // edge too: a thin stroke is mostly edge, and a partly covered pixel is ink, never ground; a halo changes too, but away from it).
-        // The ground: the RING 2-3 px out from those pixels (past the antialiased edge), as drawn -- a halo or a shade is part of it. The
-        // worst (lightest for light ink, darkest for dark ink) ring pixel decides. (0, ...) when `area` holds no ink: the caller asserts
         internal static (float Ratio, Color Worst, int InkPixels) RingContrast(Texture2D drawn, Texture2D under, RectInt area, Color ink)
         {
             Color32[] a = drawn.GetPixels32(), b = under.GetPixels32();
@@ -291,9 +252,6 @@ namespace TileStories.Tests
             return (UIAccessibility.ContrastRatio(ink, worst), worst, count);
         }
 
-        // Each ink as SEEN over the darkest and the lightest a camera can show (the scene camera's clear colour behind the card, put back
-        // after): per backdrop one render with the inks and one with them made clear, each read in its own area (RingContrast). What a
-        // background-colour walk cannot see is on the render: the sheet's glass picture, the Top Band's painted fade, the plate
         internal static IEnumerator SeenOverBackdrops(string name, System.Collections.Generic.IReadOnlyList<(VisualElement Ink, VisualElement Area)> inks,
             System.Action<Color, VisualElement, (float Ratio, Color Worst, int InkPixels)> each)
         {
@@ -327,8 +285,6 @@ namespace TileStories.Tests
         }
     }
 
-    // The gallery part of the set: block looks over the token colours (hero header, text, status ramp, media, a quiz, the audio player), the
-    // full view, the mini-player
     [Category("Services")]
     [Explicit("a measurement: run by name before and after a change that must move no pixel")]
     public class ThemePixelSetGalleryTests
@@ -357,8 +313,6 @@ namespace TileStories.Tests
                 yield return null;
             }
             Assert.IsNotNull(_harness, "the navigation gallery scene holds CardNavGalleryHarness");
-            // - time is the test's: a playing clip moves only through AdvanceAudio (its progress line would creep with real time)
-            _harness.Gallery.AutoAdvanceAudio = false;
             _harness.Gallery.AutoAdvanceVideo = false;
             yield return null;
         }
@@ -384,24 +338,8 @@ namespace TileStories.Tests
             Assert.IsTrue(sheet.FullView.IsOpen, "precondition: the full view opened");
             yield return ThemePixelSet.Capture("full_view");
         }
-
-        [UnityTest]
-        public IEnumerator TheMiniPlayer()
-        {
-            var gallery = _harness.Gallery;
-            gallery.Show(CardGalleryDefinitions.All.ToList().FindIndex(e => e.Name == "audio_guide_player_short"));
-            yield return CardTestInput.Settle();
-            var player = gallery.Sheet.Stack.BoundViews.OfType<AudioGuideBlockView>().First();
-            yield return CardTestInput.Tap(player.PlayButton.panel, player.PlayButton.worldBound.center);
-            gallery.AdvanceAudio(2f);
-            yield return CardTestInput.Tap(gallery.Sheet.CloseButton.panel, gallery.Sheet.CloseButton.worldBound.center);
-            yield return CardTestInput.Settle();
-            Assert.IsTrue(MiniProbe.Of(gallery).IsShown, "precondition: the mini-player took over");
-            yield return ThemePixelSet.Capture("mini_player");
-        }
     }
 
-    // The real card on the wall: The Lamp at Half and at Full, cropped to the sheet (the markers behind it animate)
     [Category("Services")]
     [Explicit("a measurement: run by name before and after a change that must move no pixel")]
     public class ThemePixelSetSceneTests : SearchSceneFixture

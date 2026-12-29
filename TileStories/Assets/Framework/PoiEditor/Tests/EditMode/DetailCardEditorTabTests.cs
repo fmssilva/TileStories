@@ -341,8 +341,8 @@ namespace TileStories.Editor.Tests
                     edits.Add((f.Name, s => (s.dock ??= new CardDockSettings()).height_cm.Add(new CardDockHeight { family = BuiltInFamilies.About, cm = 7.5f })));
                 else Assert.Fail("no edit for card_settings field " + f.Name);
             }
-            Assert.AreEqual(10 + 1 + 9 + 20 + 3, edits.Count,
-                "every card_settings field (walked by reflection) has an edit: 10 wall-level (sections, on_the_wall and dock among them; the languages are the wall's own) + 1 components + 9 container (no reduce_motion: the app's motion level, U-CL-CARD-MOTION) (no top_band: the head is the kit bar, U-CL-CARD-2) + 20 navigation (bar the 20th) + 3 demo card");
+            Assert.AreEqual(10 + 1 + 8 + 20 + 3, edits.Count,
+                "every card_settings field (walked by reflection) has an edit: 10 wall-level (sections, on_the_wall and dock among them; the languages are the wall's own) + 1 components + 8 container (no keep_audio_on_close: Média owns the sound) (no reduce_motion: the app's motion level, U-CL-CARD-MOTION) (no top_band: the head is the kit bar, U-CL-CARD-2) + 20 navigation (bar the 20th) + 3 demo card");
 
             foreach (var (name, change) in edits)
             {
@@ -1169,16 +1169,16 @@ namespace TileStories.Editor.Tests
             }
 
             var circles = lamp.card.blocks.Single(b => b.key == "block_17");
-            circles.fields.Single(f => f.key == BuiltInBlocks.ActionsItemsField).items.Add(OpenBlockRow("block_55"));
+            circles.fields.Single(f => f.key == BuiltInBlocks.ActionsItemsField).items.Add(OpenBlockRow("block_15"));
             var repeats = RepeatedActionRule.Find(BlockStackBuilder.Build(lamp, config.card_settings, BlockRegistry.Shared, config.pois).Entries);
             var openBlock = repeats.Single(r => r.Action == BuiltInBlocks.ActionOpenBlock);
-            Assert.AreEqual("block_55", openBlock.Target);
+            Assert.AreEqual("block_15", openBlock.Target);
             string repeated = POIEditorToolWindow.CardRepeatedActionWarnings(circles, repeats, lamp, languages)
                 .Single(w => w.Contains("\"Open Block\""));
-            StringAssert.Contains("\"Open Block\" to " + POIEditorToolWindow.CardBlockName(lamp, "block_55", languages) + " 2 times", repeated);
+            StringAssert.Contains("\"Open Block\" to " + POIEditorToolWindow.CardBlockName(lamp, "block_15", languages) + " 2 times", repeated);
             StringAssert.DoesNotContain("block_", repeated);
             Assert.AreEqual(1, POIEditorToolWindow.CardRepeatedActionWarnings(holder, repeats, lamp, languages).Count(w => w.Contains("\"Open Block\"")),
-                "the Sources button of block_18 opens another block: only the Listen shortcut repeats");
+                "block_18's Sources button is the one that repeats");
         }
 
         [UnityTest]
@@ -1293,136 +1293,6 @@ namespace TileStories.Editor.Tests
             yield return _window.PressUndo();
             Assert.AreEqual(MediaPathRule.PathForDefaultKey("azulejo_detail"), POIEditorToolWindow.AssetValue(Map(), BuiltInBlocks.TodayMapImageField),
                 "one Ctrl+Z gives the default back");
-        }
-
-        [UnityTest]
-        public IEnumerator TheAudioGuideRows_RealDropsOfARealClipAndItsCaptions_StoreTheirPaths_TheWrongKindIsNotTaken_AndCtrlZ()
-        {
-            var config = TwoPoiConfig();
-            config.langs = WallLanguageRule.Of("en");
-            config.card_settings.media_resources_path = MediaFolder;
-            config.pois[0].card.blocks.Add(new BlockInstanceData { key = "block_1", kind = BuiltInBlocks.AudioGuideKind });
-            _window = new PoiEditorWindowHost(config, "_showCardContainer");
-            OpenPoiCardContent("poi_1");
-            var foldouts = (Dictionary<string, bool>)typeof(POIEditorToolWindow).GetField("_cardBlockFoldouts", Instance).GetValue(_window.Editor);
-            foldouts["poi_1/block_1"] = true;
-            yield return _window.WaitForRepaint();
-            _window.RectOf("Block field clip#0");
-            _window.RectOf("Block field captions#0");
-            _window.RectOf("Block field speeds#0");
-            _window.RectOf("Block field captions_start#0");
-            BlockInstanceData Audio() => _window.Config.pois[0].card.blocks[0];
-            Assert.IsNull(Audio().fields.Find(f => f.key == BuiltInBlocks.AudioGuideClipField), "drawing the rows writes nothing");
-            Assert.IsFalse(_window.Unsaved);
-
-            const string audioFolder = TestPaths.WallCardMedia + "/";
-            var clip = AssetDatabase.LoadAssetAtPath<AudioClip>(audioFolder + "audio/lamp_tone.wav");
-            var captions = AssetDatabase.LoadAssetAtPath<TextAsset>(audioFolder + "audio/lamp_tone.vtt");
-            Assert.IsNotNull(clip, "precondition: the fixture clip imports as an AudioClip");
-            Assert.IsNotNull(captions, "precondition: the fixture captions import as a TextAsset");
-
-            yield return DropOnto("Block field clip#0", clip);
-            Assert.AreEqual("audio/lamp_tone.wav", POIEditorToolWindow.AssetValue(Audio(), BuiltInBlocks.AudioGuideClipField), "a real drop of a clip stores its path inside the Media Folder");
-            yield return DropOnto("Block field captions#0", captions);
-            Assert.AreEqual("audio/lamp_tone.vtt", POIEditorToolWindow.AssetValue(Audio(), BuiltInBlocks.AudioGuideCaptionsField), "and so does a captions file");
-            Assert.IsTrue(_window.Unsaved);
-            CollectionAssert.IsEmpty(BlockStackBuilder.Build(_window.Config.pois[0], _window.Config.card_settings, BlockRegistry.Shared).Skipped, "the card shows the block");
-
-            var picture = AssetDatabase.LoadAssetAtPath<Texture2D>(audioFolder + "images/azulejo_detail.jpg");
-            yield return DropOnto("Block field clip#0", picture);
-            yield return DropOnto("Block field captions#0", clip);
-            yield return DropOnto("Block field clip#0", captions);
-            Assert.AreEqual("audio/lamp_tone.wav", POIEditorToolWindow.AssetValue(Audio(), BuiltInBlocks.AudioGuideClipField), "the clip row takes clips only");
-            Assert.AreEqual("audio/lamp_tone.vtt", POIEditorToolWindow.AssetValue(Audio(), BuiltInBlocks.AudioGuideCaptionsField), "the captions row takes captions files only");
-
-            Assert.AreSame(clip, POIEditorToolWindow.MediaAssetFor("audio/lamp_tone.wav", MediaFolder, MediaKind.Audio), "the row shows the clip the app will load (through Resources)");
-            Assert.AreSame(captions, POIEditorToolWindow.MediaAssetFor("audio/lamp_tone.vtt", MediaFolder, MediaKind.Captions));
-            Assert.IsNull(POIEditorToolWindow.MediaAssetFor("audio/ghost.wav", MediaFolder, MediaKind.Audio), "a path with no file: the row can tell");
-            Assert.IsNull(POIEditorToolWindow.MediaAssetFor("audio/lamp_tone.wav", MediaFolder, MediaKind.Captions), "the wrong type for the field is no asset");
-
-            yield return _window.PressUndo();
-            Assert.AreEqual("", POIEditorToolWindow.AssetValue(Audio(), BuiltInBlocks.AudioGuideCaptionsField), "one Ctrl+Z takes the captions drop back");
-            yield return _window.PressUndo();
-            Assert.AreEqual("", POIEditorToolWindow.AssetValue(Audio(), BuiltInBlocks.AudioGuideClipField), "and the next the clip's");
-            yield return _window.PressRedo();
-            Assert.AreEqual("audio/lamp_tone.wav", POIEditorToolWindow.AssetValue(Audio(), BuiltInBlocks.AudioGuideClipField), "Ctrl+Y");
-        }
-
-        [UnityTest]
-        public IEnumerator APerLanguageMediaField_HasARowPerOtherLanguage_ARealDropStoresThatLanguagesFile_AndTheCardReadsIt()
-        {
-            var config = TwoPoiConfig();
-            config.langs = WallLanguageRule.Of("en", "pt");
-            config.card_settings.media_resources_path = MediaFolder;
-            config.pois[0].card.blocks.Add(new BlockInstanceData { key = "block_1", kind = BuiltInBlocks.AudioGuideKind });
-            config.pois[0].card.blocks.Add(new BlockInstanceData { key = "block_2", kind = BuiltInBlocks.TodayMapKind });
-            _window = new PoiEditorWindowHost(config, "_showCardContainer");
-            OpenPoiCardContent("poi_1");
-            var foldouts = (Dictionary<string, bool>)typeof(POIEditorToolWindow).GetField("_cardBlockFoldouts", Instance).GetValue(_window.Editor);
-            foldouts["poi_1/block_1"] = true;
-            foldouts["poi_1/block_2"] = true;
-            yield return _window.WaitForRepaint();
-            _window.RectOf("Block field clip pt#0");
-            _window.RectOf("Block field captions pt#0");
-            _window.RectOf("Block field map#1");
-            Assert.IsFalse(_window.ScreenRects.ContainsKey("Block field clip en#0"), "the first language has no row of its own: the shared row is its file");
-            Assert.IsFalse(_window.ScreenRects.ContainsKey("Block field map pt#1"), "a media field that is not Per Language (the today map's picture) gets no language row");
-            BlockInstanceData Audio() => _window.Config.pois[0].card.blocks[0];
-            Assert.IsNull(Audio().fields.Find(f => f.key == BuiltInBlocks.AudioGuideClipField), "drawing the rows writes nothing");
-
-            const string folder = TestPaths.WallCardMedia + "/audio/";
-            var english = AssetDatabase.LoadAssetAtPath<AudioClip>(folder + "guide_castle_en.mp3");
-            var portuguese = AssetDatabase.LoadAssetAtPath<AudioClip>(folder + "guide_castle_pt.mp3");
-            var portugueseCaptions = AssetDatabase.LoadAssetAtPath<TextAsset>(folder + "guide_castle_pt.vtt");
-            Assert.IsNotNull(english, "precondition: the English guide imports as a clip");
-            Assert.IsNotNull(portuguese, "precondition: the Portuguese guide imports as a clip");
-            Assert.IsNotNull(portugueseCaptions, "precondition: its captions import as a TextAsset");
-
-            yield return DropOnto("Block field clip#0", english);
-            yield return DropOnto("Block field clip pt#0", portuguese);
-            yield return DropOnto("Block field captions pt#0", portugueseCaptions);
-            var clip = Audio().fields.Find(f => f.key == BuiltInBlocks.AudioGuideClipField);
-            Assert.AreEqual("audio/guide_castle_en.mp3", clip.asset, "the shared row keeps the file for every language");
-            Assert.AreEqual("audio/guide_castle_pt.mp3", POIEditorToolWindow.LanguageEntryValue(clip.asset_by_language, "pt"), "the pt row stored the Portuguese file");
-            Assert.AreEqual(1, clip.asset_by_language.Count, "one entry: pt only");
-            yield return DropOnto("Block field captions pt#0", english);
-            Assert.AreEqual("audio/guide_castle_pt.vtt",
-                POIEditorToolWindow.LanguageEntryValue(Audio().fields.Find(f => f.key == BuiltInBlocks.AudioGuideCaptionsField).asset_by_language, "pt"),
-                "a language row takes only the field's own kind of file");
-
-            Assert.AreEqual("audio/guide_castle_en.mp3", new BlockFieldReader(Audio(), new WordAt("en", "expert")).ValidAsset(BuiltInBlocks.AudioGuideClipField, MediaKind.Audio), "the English card plays the shared file");
-            Assert.AreEqual("audio/guide_castle_pt.mp3", new BlockFieldReader(Audio(), new WordAt("pt", "expert")).ValidAsset(BuiltInBlocks.AudioGuideClipField, MediaKind.Audio), "the Portuguese card plays its own");
-            Assert.AreEqual("", new BlockFieldReader(Audio(), new WordAt("en", "expert")).ValidAsset(BuiltInBlocks.AudioGuideCaptionsField, MediaKind.Captions),
-                "English has no captions: the Portuguese file is never another language's fallback");
-            CollectionAssert.IsEmpty(BlockStackBuilder.Build(_window.Config.pois[0], _window.Config.card_settings, BlockRegistry.Shared).Skipped
-                .Where(s => s.Instance.key == "block_1"), "the card shows the audio block (the empty map beside it is only there for its rows)");
-
-            yield return _window.PressUndo();
-            Assert.AreEqual("", POIEditorToolWindow.LanguageEntryValue(Audio().fields.Find(f => f.key == BuiltInBlocks.AudioGuideCaptionsField)?.asset_by_language, "pt"), "one Ctrl+Z takes the captions drop back");
-            yield return _window.PressUndo();
-            Assert.AreEqual("", POIEditorToolWindow.LanguageEntryValue(Audio().fields.Find(f => f.key == BuiltInBlocks.AudioGuideClipField)?.asset_by_language, "pt"), "the next the pt clip's");
-            Assert.AreEqual("audio/guide_castle_en.mp3", POIEditorToolWindow.AssetValue(Audio(), BuiltInBlocks.AudioGuideClipField), "and the shared clip stays");
-        }
-
-        [Test]
-        public void TheAudioGuideFields_WarnInTheirOwnWords_AndTheSpeedsChoiceListsThePresets()
-        {
-            var clip = BuiltInBlocks.AudioGuide.Field(BuiltInBlocks.AudioGuideClipField);
-            var captions = BuiltInBlocks.AudioGuide.Field(BuiltInBlocks.AudioGuideCaptionsField);
-            StringAssert.Contains("an MP3 / WAV / OGG audio file inside the wall's Media Folder", POIEditorToolWindow.CardMediaProblemText(clip.Label, clip.Media, MediaPathProblem.None));
-            StringAssert.Contains("not an audio file the card can use (MP3 / WAV / OGG)", POIEditorToolWindow.CardMediaProblemText(clip.Label, clip.Media, MediaPathProblem.WrongType));
-            StringAssert.Contains("a VTT captions file", POIEditorToolWindow.CardMediaProblemText(captions.Label, captions.Media, MediaPathProblem.None));
-            StringAssert.Contains("outside the wall's Media Folder", POIEditorToolWindow.CardMediaProblemText(clip.Label, clip.Media, MediaPathProblem.OutsideFolder));
-            StringAssert.Contains("no audio file \"audio/x.mp3\"", POIEditorToolWindow.CardMediaMissingText(clip.Label, "audio/x.mp3", clip.Media));
-            var speeds = BuiltInBlocks.AudioGuide.Field(BuiltInBlocks.AudioGuideSpeedsField);
-            var (values, labels) = POIEditorToolWindow.BlockChoiceOptions(speeds, "");
-            CollectionAssert.AreEqual(new[] { "", AudioSpeedRule.Narration, AudioSpeedRule.Wide, AudioSpeedRule.Off }, values, "none, then the presets");
-            Assert.AreEqual(values.Count, labels.Count);
-            StringAssert.Contains("0.75x to 1.5x", labels[1]);
-            foreach (string text in labels.Concat(new[] { clip.Help, captions.Help, speeds.Help, BuiltInBlocks.AudioGuide.Help })) EditorTextChecks.AssertAscii(text, "an audio guide Editor text");
-            var (withStale, staleLabels) = POIEditorToolWindow.BlockChoiceOptions(speeds, "turbo");
-            Assert.AreEqual("turbo", withStale[withStale.Count - 1]);
-            StringAssert.Contains("(missing)", staleLabels[staleLabels.Count - 1]);
         }
 
         [UnityTest]
@@ -1621,7 +1491,7 @@ namespace TileStories.Editor.Tests
             var rowName = typeof(POIEditorToolWindow).GetMethod("FamilyRowName", Instance);
             var familyRows = _window.Editor.FamiliesInEffectiveOrder(_window.Config.card_settings.navigation)
                 .Select(f => (string)rowName.Invoke(_window.Editor, new object[] { f })).ToList();
-            Assert.AreEqual(11, familyRows.Count, "precondition: the table lists the eleven registered families (MD-623: Animate)");
+            Assert.AreEqual(10, familyRows.Count, "precondition: the table lists the ten registered families (MD-623: Animate; no Listen)");
             Assert.AreEqual(1, drawn.Count(d => d.Title == "Families"), "exactly one (i) for the table");
             CollectionAssert.IsEmpty(drawn.Where(d => familyRows.Contains(d.Title)).Select(d => d.Title).ToList(), "no (i) on a family's own row");
             var header = drawn.Single(d => d.Title == "Families");
@@ -1667,16 +1537,16 @@ namespace TileStories.Editor.Tests
             yield return _window.WaitForRepaint();
 
             var families = _window.Editor.FamiliesInEffectiveOrder(_window.Config.card_settings.navigation);
-            int row = families.FindIndex(f => f.Key == BuiltInFamilies.Guides);
-            Assert.GreaterOrEqual(row, 0, "precondition: the guides family is in the table");
-            Assert.IsFalse(families[row].AtEnd, "precondition: guides do not close the card by default");
+            int row = families.FindIndex(f => f.Key == BuiltInFamilies.Play);
+            Assert.GreaterOrEqual(row, 0, "precondition: the play family is in the table");
+            Assert.IsFalse(families[row].AtEnd, "precondition: play does not close the card by default");
 
             yield return _window.ScrollTo("Family at end#" + row);
             _window.Click("Family at end#" + row);
             yield return _window.WaitForRepaint();
 
-            var written = _window.Config.card_settings.navigation.families.Single(f => f.family == BuiltInFamilies.Guides);
-            Assert.IsTrue(written.at_end, "a real click ticked At The End for guides");
+            var written = _window.Config.card_settings.navigation.families.Single(f => f.family == BuiltInFamilies.Play);
+            Assert.IsTrue(written.at_end, "a real click ticked At The End for play");
             Assert.IsTrue(_window.Unsaved);
 
             var lamp = _window.Config.pois.Single(p => p.id == "lamp");
@@ -1689,8 +1559,8 @@ namespace TileStories.Editor.Tests
             var without = Shown();
             written.at_end = true;
             navigation.block_order = order;
-            Assert.Less(without.IndexOf("block_55"), without.IndexOf("block_62"), "precondition: the guide is authored before the AR block");
-            Assert.Greater(shown.IndexOf("block_55"), shown.IndexOf("block_62"), "with At The End on, the guide now sits after the AR block");
+            Assert.Less(without.IndexOf("block_43"), without.IndexOf("block_62"), "precondition: the first quiz is authored before the AR block");
+            Assert.Greater(shown.IndexOf("block_43"), shown.IndexOf("block_62"), "with At The End on, the quiz now sits after the AR block");
 
             yield return _window.PressUndo();
             CollectionAssert.IsEmpty(_window.Config.card_settings.navigation.families, "Ctrl+Z took the whole row back");
@@ -1720,7 +1590,6 @@ namespace TileStories.Editor.Tests
             _window = new PoiEditorWindowHost(ShippedConfig(), "_showCardContainer");
             OpenTab("card");
             yield return _window.WaitForRepaint();
-            _window.RectOf("Keep Audio Playing");
             _window.RectOf("Android Earbud Check");
             Assert.IsFalse(_window.Unsaved, "drawing the rows writes nothing");
             Assert.IsFalse(_window.Config.card_settings.container.audio_android_output_poll, "off until a device test asks for it");
@@ -1764,23 +1633,20 @@ namespace TileStories.Editor.Tests
         }
 
         [UnityTest]
-        public IEnumerator TheReadingTimeRow_IsOnATextBlock_NotOnAudioOrTheHeader_AndARealClickIsUndoneByCtrlZ()
+        public IEnumerator TheReadingTimeRow_IsOnATextBlock_NotOnTheHeader_AndARealClickIsUndoneByCtrlZ()
         {
             var config = TwoPoiConfig();
             config.langs = WallLanguageRule.Of("en");
-            var audio = new BlockInstanceData { key = "block_2", kind = BuiltInBlocks.AudioGuideKind, variant = BuiltInBlocks.AudioGuidePlayer, display = CardOptions.DisplayInline };
             var header = new BlockInstanceData { key = "block_4", kind = BuiltInBlocks.HeaderKind, variant = BuiltInBlocks.HeaderTextOnly, display = CardOptions.DisplayInline };
-            config.pois[0].card.blocks.AddRange(new[] { TextBlock("block_1", "The story of the keep."), audio, header });
+            config.pois[0].card.blocks.AddRange(new[] { TextBlock("block_1", "The story of the keep."), header });
             _window = new PoiEditorWindowHost(config, "_showCardContainer");
             OpenPoiCardContent("poi_1");
             var foldouts = (Dictionary<string, bool>)typeof(POIEditorToolWindow).GetField("_cardBlockFoldouts", Instance).GetValue(_window.Editor);
-            foreach (string key in new[] { "block_1", "block_2", "block_4" }) foldouts["poi_1/" + key] = true;
+            foreach (string key in new[] { "block_1", "block_4" }) foldouts["poi_1/" + key] = true;
             yield return Redraw();
             Assert.IsTrue(Drawn("Block field minutes#0"), "the text block draws Reading Time");
             Assert.Less(_window.RectOf("Block field heading en#0").y, _window.RectOf("Block field minutes#0").y, "right under its Heading");
-            Assert.IsTrue(Drawn("Block field clip#1"), "precondition: the audio block is open (its Clip row is drawn)");
-            Assert.IsFalse(Drawn("Block field minutes#1"), "an audio block reads its clip: no Reading Time row");
-            Assert.IsFalse(Drawn("Block field minutes#2"), "nor the header");
+            Assert.IsFalse(Drawn("Block field minutes#1"), "the header draws no Reading Time");
             Assert.IsFalse(_window.Unsaved, "drawing the rows writes nothing");
             BlockInstanceData Text() => _window.Config.pois[0].card.blocks[0];
             Assert.IsNull(Text().fields.Find(f => f.key == BlockKindDefinition.MinutesField), "no Reading Time stored yet: 0, no time shown");
@@ -1791,14 +1657,14 @@ namespace TileStories.Editor.Tests
             yield return _window.WaitForRepaint();
             var stored = Text().fields.Find(f => f.key == BlockKindDefinition.MinutesField);
             Assert.IsNotNull(stored, "a real click wrote Reading Time");
-            int minutes = ReadingTimeRule.Minutes(BuiltInBlocks.RichText, Text(), 0f, new WordAt("en", "expert"));
+            int minutes = ReadingTimeRule.Minutes(BuiltInBlocks.RichText, Text(), new WordAt("en", "expert"));
             Assert.Greater(minutes, 45, "near the track's right end: most of an hour, in whole minutes for the contents list");
             Assert.LessOrEqual(minutes, (int)BlockKindDefinition.MinutesDefinition.NumberMax);
             Assert.IsTrue(_window.Unsaved);
 
             yield return _window.PressUndo();
             Assert.IsNull(Text().fields.Find(f => f.key == BlockKindDefinition.MinutesField), "one Ctrl+Z: nothing stored again");
-            Assert.AreEqual(0, ReadingTimeRule.Minutes(BuiltInBlocks.RichText, Text(), 0f, new WordAt("en", "expert")));
+            Assert.AreEqual(0, ReadingTimeRule.Minutes(BuiltInBlocks.RichText, Text(), new WordAt("en", "expert")));
         }
 
         [Test]

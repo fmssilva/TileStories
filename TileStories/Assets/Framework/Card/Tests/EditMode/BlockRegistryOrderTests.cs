@@ -5,8 +5,8 @@ using TileStories.Data;
 
 namespace TileStories.Editor.Tests
 {
-    // The order a person sees kinds in (_3.1 step 11-fix, re-grounded by _3.2 step 1): grouped by family, the families by their
-    // REGISTERED Order (no longer by which kind happened to be registered first), the kinds of a family in registration order.
+    // The order a person sees kinds in: grouped by family.
+    // the families by their (_3.1 step 11-fix, re-grounded by _3.2 step 1) REGISTERED Order (no longer by which kind happened to be registered first), the kinds of a family in registration order.
     // All keeps plain registration order (the catalog's own order).
     [Category("Card")]
     public class BlockRegistryOrderTests
@@ -53,11 +53,11 @@ namespace TileStories.Editor.Tests
             var registry = new BlockRegistry();
             BuiltInFamilies.Register(registry);
             registry.RegisterFamily(new FamilyDefinition { Key = "wall_tour", Order = 45, LabelKey = "f_wall_tour" });
-            registry.Register(Kind("guide_clip", BuiltInFamilies.Guides), () => null);
+            registry.Register(Kind("media_clip", BuiltInFamilies.Media), () => null);
             registry.Register(Kind("chapter", BuiltInFamilies.Play), () => null);
             registry.Register(Kind("tour_stop", "wall_tour"), () => null);
-            CollectionAssert.AreEqual(new[] { "guide_clip", "tour_stop", "chapter" }, registry.Ordered.Select(k => k.Key),
-                "Order 45 lands between guides (40) and play (60), however late it was registered");
+            CollectionAssert.AreEqual(new[] { "media_clip", "tour_stop", "chapter" }, registry.Ordered.Select(k => k.Key),
+                "Order 45 lands between media (30) and play (60), however late it was registered");
         }
 
         [Test]
@@ -83,7 +83,7 @@ namespace TileStories.Editor.Tests
         {
             var registry = new BlockRegistry();
             BuiltInBlocks.Register(registry);
-            CollectionAssert.AreEqual(new[] { "about", "stories", "animate", "guides", "play", "community", "ar", "visit", "navigation", "meta" },
+            CollectionAssert.AreEqual(new[] { "about", "stories", "animate", "play", "community", "ar", "visit", "navigation", "meta" },
                 registry.Ordered.Select(k => k.Family).Distinct(), "the canvas order of _3.2 section 2.2");
             var families = registry.Ordered.Select(k => k.Family).ToList();
             var seen = new System.Collections.Generic.List<string>();

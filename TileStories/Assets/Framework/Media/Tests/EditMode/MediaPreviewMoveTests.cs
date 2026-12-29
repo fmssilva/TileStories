@@ -13,14 +13,13 @@ namespace TileStories.Editor.Tests
     [Category("Media")]
     public class MediaPreviewMoveTests
     {
-        // The twelve files and the material, with the GUIDs they had in Card (a reference by GUID keeps working)
         private static readonly (string Path, string Guid)[] Moved =
         {
-            (FrameworkPaths.BlocksPreview + "/CardPreviewService.cs", "8714498843d667f47b1d56256f48c161"),
-            (FrameworkPaths.BlocksPreview + "/CardPreviewStage.cs", "c84332d07a9acd64181a03b9a899c4c9"),
-            (FrameworkPaths.BlocksPreview + "/CardPreviewStage.Handles.cs", "731ea8daa95ac384aa2865134fb6e81d"),
+            (FrameworkPaths.BlocksPreview + "/MediaPreviewService.cs", "8714498843d667f47b1d56256f48c161"),
+            (FrameworkPaths.BlocksPreview + "/MediaPreviewStage.cs", "c84332d07a9acd64181a03b9a899c4c9"),
+            (FrameworkPaths.BlocksPreview + "/MediaPreviewStage.Handles.cs", "731ea8daa95ac384aa2865134fb6e81d"),
             (FrameworkPaths.BlocksPreview + "/DeviceAttitude.cs", "9dcaee99b1a25df4faf67b682d83d7ff"),
-            (FrameworkPaths.BlocksPreview + "/ICardPreview.cs", "dfbbb181aa006214e811af637832fd9b"),
+            (FrameworkPaths.BlocksPreview + "/IMediaPreview.cs", "dfbbb181aa006214e811af637832fd9b"),
             (FrameworkPaths.BlocksPreview + "/IPreviewStage.cs", "f3b0a721c282dbd4889f46f418980e65"),
             (FrameworkPaths.MediaRoot + "/Runtime/Rules/Preview/EquirectRule.cs", "7c0ee21ea6461354f823d594315bc91b"),
             (FrameworkPaths.MediaRoot + "/Runtime/Rules/Preview/ModelFitRule.cs", "9a2c22278ffaae8449dd70c46591df13"),
@@ -41,8 +40,8 @@ namespace TileStories.Editor.Tests
         [Test]
         public void ThePreviewTypes_LiveInMedia()
         {
-            foreach (var type in new[] { typeof(CardPreviewService), typeof(CardPreviewStage), typeof(DeviceAttitude), typeof(ICardPreview),
-                         typeof(ICardPreviewSlot), typeof(IPreviewStage), typeof(IPreviewHandle), typeof(EquirectRule), typeof(ModelFitRule),
+            foreach (var type in new[] { typeof(MediaPreviewService), typeof(MediaPreviewStage), typeof(DeviceAttitude), typeof(IMediaPreview),
+                         typeof(IMediaPreviewSlot), typeof(IPreviewStage), typeof(IPreviewHandle), typeof(EquirectRule), typeof(ModelFitRule),
                          typeof(PanoramaGyroRule), typeof(PanoramaSphereRule), typeof(PanoramaViewRule), typeof(TurntableRule),
                          typeof(TurntableState), typeof(PanoramaViewState), typeof(ModelFitMode) })
             {

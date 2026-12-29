@@ -8,8 +8,8 @@ using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
-    // The picture fields' rules (_3.1 step 7): MediaPathRule (what a stored path may be), the path the Editor stores for a
-    // picked file, and how BlockStackBuilder / BlockFieldReader use the rule -- a required picture that is outside the
+    // The picture fields' rules: MediaPathRule (what a stored path may be).
+    // the path the Editor stores for a (_3.1 step 7) picked file, and how BlockStackBuilder / BlockFieldReader use the rule -- a required picture that is outside the
     // media folder or not a picture hides its block (InvalidMedia), a gallery row with such a picture is left out.
     [Category("Card")]
     public class MediaRulesTests
@@ -29,8 +29,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(MediaPathProblem.WrongType, MediaPathRule.Check("hero.png", MediaKind.None), "a field that names no media kind takes nothing");
         }
 
-        // _3.1 step 13: a "default:<key>" value names a library entry, not a path -- valid for any kind here
-        // (the library lookup, not this syntactic rule, decides whether the key actually holds that kind's media)
         [Test]
         public void MediaPathRule_TakesADefaultKey_AsValidForAnyKind_ButAnEmptyKeyIsStillEmpty()
         {
@@ -66,7 +64,6 @@ namespace TileStories.Editor.Tests
             CollectionAssert.AreEqual(new[] { MediaKind.Model }, MediaPathRule.KindsOfAssetType(typeof(UnityEngine.GameObject)));
         }
 
-        // _3.1 step 10A: a model is a .glb / .gltf (glTFast's prefab); a panorama is a picture FILE but its own kind
         [Test]
         public void MediaPathRule_AModelIsAGlbOrGltf_APanoramaIsAPictureFile_EachOnlyInItsOwnField()
         {
@@ -181,8 +178,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("castle_hero.png", reader.ValidAsset("image", MediaKind.Image));
         }
 
-        // Per Language media (_3.3 P1b): a language's own file wins for that language only; a blank entry, another language or no
-        // language read the shared file; never another language's file. The same for an Items row's sub-field.
         [Test]
         public void APerLanguageAsset_GivesEachLanguageItsOwnFile_ElseTheSharedOne_NeverAnotherLanguages()
         {
@@ -206,8 +201,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("gallery_1.jpg", new BlockFieldReader(block, new WordAt("en", "expert")).ItemValidAsset(Row(), "image", MediaKind.Image));
         }
 
-        // A language's own file the rule refuses hides the block like a refused shared file (else that language's card would lose it silently);
-        // the registry refuses Per Language on anything but an Asset field; the built-in opt-in list is the four narration / video fields
         [Test]
         public void AnInvalidLanguageFile_HidesItsBlockAsInvalidMedia_AndPerLanguageIsForAssetFieldsOnly()
         {
@@ -226,7 +219,6 @@ namespace TileStories.Editor.Tests
                 DefaultVariant = "plain", DisplayModes = new[] { CardOptions.DisplayInline }, Fields = new[] { words },
             };
             StringAssert.Contains("only an Asset field", BlockRegistry.Validate(text));
-            // - Fields lists the common ones first (the heading): flip the kind's OWN field, held here
             words.PerLanguage = false;
             Assert.IsNull(BlockRegistry.Validate(text), "precondition: the same kind without the flag is valid, so the flag is what was refused");
 
@@ -236,8 +228,7 @@ namespace TileStories.Editor.Tests
             foreach (var kind in registry.All)
                 foreach (var field in kind.Fields.Concat(kind.Fields.Where(f => f.ItemFields != null).SelectMany(f => f.ItemFields)))
                     if (field.PerLanguage) perLanguage.Add(kind.Key + "." + field.Key);
-            CollectionAssert.AreEquivalent(new[] { "audio_guide.clip", "audio_guide.captions", "video.clip", "video.captions" }, perLanguage,
-                "a narration and a film are recorded per language; a picture is not (no row per language on every picture)");
+            CollectionAssert.IsEmpty(perLanguage, "no built-in field holds a file per language: narrations and films are Média records (R2, R3)");
         }
 
         [Test]
@@ -252,7 +243,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(1f, new BlockFieldReader(block, WordAt.Author).Number(focus), "clamped to the range");
         }
 
-        // _3.1 [7B] the lightbox swipe
         [Test]
         public void SwipePageRule_TurnsOnlyOnAFarEnoughClearlySidewaysDrag_LeftBringsTheNextPage()
         {

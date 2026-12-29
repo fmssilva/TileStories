@@ -1,0 +1,8 @@
+- 01:55 · code complete; comments/links/lints green; after prints done and looked at (sheet TestEvidence/rounds/U-CARD-AUDIO-MINI/audio_mini_before_after.jpg); the preview now draws an audio record as the gallery's audio row (lamp_economic: About · Media · 1 · audio row) · next: review, then fixtures · sheet yes
+- 01:03 · deletions, renames, data (5 places, EditorIndex 3 nodes, pinned defaults), tests reworked; Card/Media/Editor/Tests compile 0 errors; owner_lint green 0 tagged · next: comment sweep, lints, after prints · no sheet yet
+- 00:41 · before prints done (24, raw in TileStories/TestEvidence/rounds/U-CARD-AUDIO-MINI/raw, prints_before.xml) · next: deletions + renames · no sheet yet
+- plan · plan sheet sent to the Architect (Paths widening + 3 questions) · next: wait for the go · no sheet yet
+- 01:25 review fixes done (blockers 1-4, NavFacet asserts, help, notes); all asm compile 0; round_check fast checks green except context/links (Architect doc S2). Now: named fixtures + prints rerun.
+- 01:35 EditMode 42 fixtures: 21 stale counts fixed (families order/ten, lamp 46 blocks/41 targets, residential 2, Listen format kept for app kinds, painting implicit set, Mini test field reset, FrameworkPaths deleted Video/Screen folder); rerun green. PlayMode 11 fixtures running.
+- 01:50 PlayMode 11 fixtures green after fixes (OneAzu NRE: MediaItemPage.ShowTime before its time bar; drag test skips Media's blockless item; lamp counts; ComingSoon painting list); prints rerun 4/4, sheet rebuilt. Lock released.
+- 01:58 final runs on final code: EditMode 420/0, PlayMode 86/0 (149 Explicit prints skipped), prints 4/4; round_check rows 1-6 ok; open: FrameworkPaths outside Paths + 11 baseline-kept lines. Done.

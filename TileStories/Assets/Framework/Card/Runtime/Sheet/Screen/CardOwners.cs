@@ -1,6 +1,6 @@
-// The wall card's owners: audio, video, preview, AR placement, the Mini.
-// _3.1 15.4.2: kept together so PoiCardHost only wires them; the ONE audio owner (its Mini face after the card closes, CardAudioCoordinator) and the ONE video owner kept to the app's one playback (Media's MediaPlayback), the 3D/360 preview slots and the AR placement (a client of the world container: its place's group, U-MD-3D-WORLD); blocks reach them through BlockBindContext.
-// Each Use* swaps one owner (the host's own, or a test's) and lets the old one go first; a point chosen, the card closed, switched off or gone: the owners follow (a placed model goes unless its block keeps it).
+// The wall card's owners: Média's audio and video players, the preview.
+// AR placement, the Mini. Kept together so PoiCardHost only wires them; audio and video go through the app's one playback (MediaPlayback), the Mini's card face shows
+// Média's held sound or the minimised place. Each Use* swaps one owner (the host's, or a test's) and lets the old one go first.
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -13,35 +13,35 @@ namespace TileStories.Card
 {
     public sealed class CardOwners
     {
-        private readonly CardAudioPlayer _audioPlayer;
-        private readonly CardVideoPlayer _videoPlayer;
+        private readonly MediaAudioPlayer _audioPlayer;
+        private readonly MediaVideoPlayer _videoPlayer;
         private readonly VisualElement _layer;
-        private readonly Func<CardSettings> _settings;
         private readonly Func<bool> _cardOpen;
-        private readonly Action<string> _openAudiosCard;
+        private readonly Action<string> _openCard;
         private readonly MediaPlayback _playback;
+        private WallArSurface _arWall;
+        private MediaService _mediaService;
 
-        public CardOwners(CardAudioPlayer audioPlayer, CardVideoPlayer videoPlayer, VisualElement layer, Func<CardSettings> settings, Func<bool> cardOpen,
-            Action<string> openAudiosCard, MediaPlayback playback)
+        public CardOwners(MediaAudioPlayer audioPlayer, MediaVideoPlayer videoPlayer, VisualElement layer, Func<bool> cardOpen, Action<string> openCard,
+            MediaPlayback playback)
         {
             _playback = playback ?? new MediaPlayback();
             _audioPlayer = audioPlayer;
             _videoPlayer = videoPlayer;
             _layer = layer;
-            _settings = settings;
             _cardOpen = cardOpen;
-            _openAudiosCard = openAudiosCard;
+            _openCard = openCard;
         }
 
         public static CardOwners ForWall(GameObject host, WallSession wall, VisualElement layer, Func<IMediaSource> media, Func<float> clock,
-            Func<bool> cardOpen, Action<string> openAudiosCard)
+            Func<bool> cardOpen, Action<string> openCard)
         {
             Func<CardSettings> settings = () => wall != null ? CardHost.Of(wall).CardSettings : null;
-            var audioPlayer = ComponentOn<CardAudioPlayer>(host);
-            var videoPlayer = ComponentOn<CardVideoPlayer>(host);
+            var audioPlayer = ComponentOn<MediaAudioPlayer>(host);
+            var videoPlayer = ComponentOn<MediaVideoPlayer>(host);
             audioPlayer.PollForOutputLoss = () => settings()?.container.audio_android_output_poll ?? false;
             var playback = wall != null ? MediaService.Of(wall).Playback : new MediaPlayback();
-            var owners = new CardOwners(audioPlayer, videoPlayer, layer, settings, cardOpen, openAudiosCard, playback);
+            var owners = new CardOwners(audioPlayer, videoPlayer, layer, cardOpen, openCard, playback);
             if (wall != null)
             {
                 var service = MediaService.Of(wall);
@@ -51,9 +51,9 @@ namespace TileStories.Card
                 service.Changed += owners.RefreshMini;
                 service.Closed += owners.RefreshMini;
             }
-            owners.UseAudio(new CardAudioService(audioPlayer.CreateOutput(), media, clock, () => CardOptions.QueuesAudio(settings()?.container.audio_when_another_starts)));
-            owners.UseVideo(new CardVideoService(videoPlayer.CreateOutput(), media));
-            owners.UsePreview(new CardPreviewService(ComponentOn<CardPreviewStage>(host), media));
+            owners.UseAudio(new MediaAudioService(audioPlayer.CreateOutput(), media, clock, () => CardOptions.QueuesAudio(settings()?.container.audio_when_another_starts)));
+            owners.UseVideo(new MediaVideoService(videoPlayer.CreateOutput(), media));
+            owners.UsePreview(new MediaPreviewService(ComponentOn<MediaPreviewStage>(host), media));
             owners._arWall = new WallArSurface(wall);
             owners.UseArPlacement(new ArPlacementService(owners._arWall, media, id => WorldLayer.Of(wall)?.Place(id)));
             return owners;
@@ -62,32 +62,27 @@ namespace TileStories.Card
         private static T ComponentOn<T>(GameObject host) where T : Component =>
             host.GetComponent<T>() != null ? host.GetComponent<T>() : host.AddComponent<T>();
 
-        private WallArSurface _arWall;
-
         public MiniDriver MiniDriver { get; private set; }
-        public CardMiniFace MiniFace => AudioCoordinator?.Mini;
-
+        public CardMiniFace MiniFace { get; private set; }
         public Func<MediaService> MediaOf { get; set; }
-
-        private MediaService _mediaService;
-
-        private void RefreshMini() => AudioCoordinator?.Refresh();
 
         public event Action CloseRequested;
 
-        public CardAudioCoordinator AudioCoordinator { get; private set; }
-        public ICardAudio Audio => AudioCoordinator?.Audio;
-        public CardVideoService Video { get; private set; }
-        public CardPreviewService Preview { get; private set; }
+        public IMediaAudio Audio { get; private set; }
+        public MediaVideoService Video { get; private set; }
+        public MediaPreviewService Preview { get; private set; }
         public ArPlacementService ArPlacement { get; private set; }
 
-        public void UseAudio(CardAudioService service)
+        private void RefreshMini() => MiniFace?.Refresh();
+
+        public void UseAudio(MediaAudioService service)
         {
-            if (AudioCoordinator != null)
+            if (Audio != null)
             {
-                _playback.Release(AudioCoordinator.Audio as IMediaPlayer);
-                AudioCoordinator.Shutdown();
-                MiniDriver.Remove(AudioCoordinator.Mini);
+                _playback.Release(Audio as IMediaPlayer);
+                Audio.Changed -= RefreshMini;
+                Audio.Stop();
+                MiniDriver.Remove(MiniFace);
             }
             _audioPlayer.Service = service;
             if (MiniDriver == null)
@@ -96,33 +91,39 @@ namespace TileStories.Card
                 shell.AddToClassList("ts-card");
                 shell.AddToClassList("ts-theme-default");
                 shell.AddToClassList("poi-card-mini");
-                shell.style.display = UnityEngine.UIElements.DisplayStyle.None;
+                shell.style.display = DisplayStyle.None;
                 _layer.Add(shell);
                 MiniDriver = new MiniDriver(shell);
             }
-            var face = new CardMiniFace(service);
-            face.OpenRequested += _openAudiosCard;
-            face.CloseRequested += () => CloseRequested?.Invoke();
-            MiniDriver.Add(face);
-            face.Changed += MiniDriver.Tick;
-            face.Media = MediaOf;
-            AudioCoordinator = new CardAudioCoordinator(service, face, _settings, _cardOpen)
-                { PageOpen = () => MediaOf?.Invoke() != null && MediaOf().IsOpen };
-            AudioCoordinator.Video = Video;
+            Audio = service;
+            Audio.Changed += RefreshMini;
+            MiniFace = new CardMiniFace(service)
+            {
+                Media = MediaOf, Video = Video, CardOpen = _cardOpen, PageOpen = () => MediaOf?.Invoke() != null && MediaOf().IsOpen,
+            };
+            MiniFace.OpenRequested += _openCard;
+            MiniFace.CloseRequested += () => CloseRequested?.Invoke();
+            MiniFace.Changed += MiniDriver.Tick;
+            MiniDriver.Add(MiniFace);
             _playback.Play(service);
         }
 
-        public void UseVideo(CardVideoService service)
+        public void UseVideo(MediaVideoService service)
         {
-            Video?.CardClosed();
+            if (Video != null)
+            {
+                Video.CardClosed();
+                Video.Changed -= RefreshMini;
+            }
             _playback.Release(Video);
             _videoPlayer.Service = service;
             Video = service;
-            if (AudioCoordinator != null) AudioCoordinator.Video = service;
+            Video.Changed += RefreshMini;
+            if (MiniFace != null) MiniFace.Video = service;
             _playback.Play(service);
         }
 
-        public void UsePreview(CardPreviewService service)
+        public void UsePreview(MediaPreviewService service)
         {
             Preview?.ReleaseAll();
             Preview = service;
@@ -138,21 +139,22 @@ namespace TileStories.Card
 
         public void CardShown(string poiId, CardStrings strings)
         {
-            AudioCoordinator?.CardShown(poiId, strings);
+            MiniFace?.SetStrings(strings);
             Video?.CardShown(poiId);
+            RefreshMini();
         }
 
         public void CardClosed()
         {
-            AudioCoordinator?.CardClosed();
             Video?.CardClosed();
             Preview?.ReleaseCard();
             ArPlacement?.SelectionChanged(null);
+            RefreshMini();
         }
 
         public void SwitchedOff()
         {
-            AudioCoordinator?.Shutdown();
+            Audio?.Stop();
             Video?.CardClosed();
             Preview?.ReleaseCard();
             ArPlacement?.Remove();
@@ -160,7 +162,7 @@ namespace TileStories.Card
 
         public void Dispose()
         {
-            _playback.Release(AudioCoordinator?.Audio as IMediaPlayer);
+            _playback.Release(Audio as IMediaPlayer);
             _playback.Release(Video);
             if (_mediaService != null)
             {

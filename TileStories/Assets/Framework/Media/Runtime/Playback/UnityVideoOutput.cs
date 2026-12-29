@@ -4,9 +4,9 @@ using UnityEngine.Video;
 
 namespace TileStories.Media
 {
-    // IVideoOutput over the ONE VideoPlayer of the card's video (_3.1 step 9B): it renders into its own RenderTexture (sized to the clip), plays
-    // the clip's sound straight to the device (Direct; muted for a header loop), never plays on awake. A seek asked before the clip is prepared
-    // is applied once it is. CardVideoPlayer creates it; nothing else in the app owns a VideoPlayer for the card.
+    // IVideoOutput over the ONE VideoPlayer of the card's video.
+    // it renders into its own RenderTexture (sized to the clip), plays (_3.1 step 9B) the clip's sound straight to the device (Direct; muted for a header loop), never plays on awake. A seek asked before the clip is prepared
+    // is applied once it is. MediaVideoPlayer creates it; nothing else in the app owns a VideoPlayer for the card.
     public sealed class UnityVideoOutput : IVideoOutput, IDisposable
     {
         private readonly VideoPlayer _player;
@@ -116,7 +116,6 @@ namespace TileStories.Media
             _texture = null;
         }
 
-        // One texture reused for every clip of the same size: a new one only when the size changes
         private void EnsureTexture(int width, int height)
         {
             if (_texture != null && _texture.width == width && _texture.height == height) return;

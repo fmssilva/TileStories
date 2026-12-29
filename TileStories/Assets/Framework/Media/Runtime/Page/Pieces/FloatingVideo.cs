@@ -22,11 +22,11 @@ namespace TileStories.Media
         public TsText Time { get; }
         public TsIconButton CloseKey { get; }
 
-        private readonly ICardVideo _video;
+        private readonly IMediaVideo _video;
         private readonly MediaService _media;
         private readonly IVisualElementScheduledItem _clock;
 
-        private FloatingVideo(VisualElement layer, ICardVideo video, MediaService media, Texture2D poster)
+        private FloatingVideo(VisualElement layer, IMediaVideo video, MediaService media, Texture2D poster)
         {
             _video = video;
             _media = media;
@@ -42,7 +42,7 @@ namespace TileStories.Media
             Tick();
         }
 
-        public static FloatingVideo Show(VisualElement layer, ICardVideo video, MediaService media, Texture2D poster)
+        public static FloatingVideo Show(VisualElement layer, IMediaVideo video, MediaService media, Texture2D poster)
         {
             Current?.Close(false);
             if (layer == null || video == null) return null;
@@ -60,7 +60,7 @@ namespace TileStories.Media
 
         private void Toggle()
         {
-            if (_video.State == CardVideoState.Playing) _video.Pause();
+            if (_video.State == MediaVideoState.Playing) _video.Pause();
             else _video.Resume();
             Tick();
         }
@@ -73,9 +73,9 @@ namespace TileStories.Media
 
         private void Tick()
         {
-            if (_video.Current == null || !_video.Current.Media || _video.State == CardVideoState.Idle) { Close(false); return; }
+            if (_video.Current == null || !_video.Current.Media || _video.State == MediaVideoState.Idle) { Close(false); return; }
             Frame.image = _video.HasFrame ? _video.Texture : null;
-            PlayKey.Icon = _video.State == CardVideoState.Playing ? TsIcons.Pause : TsIcons.Play;
+            PlayKey.Icon = _video.State == MediaVideoState.Playing ? TsIcons.Pause : TsIcons.Play;
             float length = _video.Length;
             Progress.Value = length > 0f ? _video.Position / length : 0f;
             Time.text = AudioTimeRule.Format(_video.Position) + " / " + AudioTimeRule.Format(length);

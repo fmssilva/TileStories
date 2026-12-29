@@ -30,8 +30,8 @@ namespace TileStories.Media
         public TwoFingerPinch Pinch { get; } = new TwoFingerPinch();
         public IReadOnlyList<MediaTileMotion> Motions => _motions;
         private readonly List<MediaTileMotion> _motions = new();
-        private ICardPreview _preview;
-        private ICardVideo _video;
+        private IMediaPreview _preview;
+        private IMediaVideo _video;
         private VideoPreviewPool _previews;
         private string _poiId = "";
         public TsDots Density { get; }
@@ -286,7 +286,7 @@ namespace TileStories.Media
             Scale(Dock.Motion.TargetHeight);
         }
 
-        public void UseMotion(ICardPreview preview, ICardVideo video, string poiId, VideoPreviewPool previews = null)
+        public void UseMotion(IMediaPreview preview, IMediaVideo video, string poiId, VideoPreviewPool previews = null)
         {
             (_preview, _video, _poiId, _previews) = (preview, video, poiId ?? "", previews);
             Refresh();
@@ -606,7 +606,7 @@ namespace TileStories.Media
             tile.Bind(record, picture, ChipOf(record, kind));
             _pictures[tile] = picture;
             bool audio = kind == MediaRecordKinds.Audio;
-            tile.Shape(shape, markOnly, InDock && CommonSlotsRule.HasWallPlace(record), audio ? AudioLine(record) : "", audio ? MediaItemPage.Name(record) : "");
+            tile.Shape(shape, markOnly, InDock && CommonSlotsRule.HasWallPlace(record), audio ? MediaTileView.AudioLine(record) : "", audio ? MediaItemPage.Name(record) : "");
             if (!markOnly) tile.Chip.Icon = "";
             _tiles.Add(tile);
             return tile;
@@ -641,14 +641,6 @@ namespace TileStories.Media
                 case MediaKindsRule.ThenNow: return AppWords.Get("md_kind_then_now");
                 default: return "";
             }
-        }
-
-        private static string AudioLine(MediaRecord record)
-        {
-            if (record.length <= 0f) return AppWords.Get("md_rail_" + MediaRecordKinds.Audio);
-            string length = AudioTimeRule.Format(record.length);
-            int chapters = record.chapters?.Count ?? 0;
-            return chapters > 0 ? string.Format(AppWords.Get("md_audio_line"), length, chapters) : string.Format(AppWords.Get("md_audio_line_short"), length);
         }
 
         private void ClearTiles()

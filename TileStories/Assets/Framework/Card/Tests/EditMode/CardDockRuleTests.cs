@@ -5,8 +5,8 @@ using TileStories.Data;
 
 namespace TileStories.Editor.Tests
 {
-    // How high a card block's dock opens and whether the block goes on the wall (CardDockRule, MD-191, 194, 399): the block's own, then the
-    // wall's change for its family, then the framework's
+    // How high a card block's dock opens and whether the block goes
+    // on the wall (CardDockRule, MD-191, 194, 399): the block's own, then the wall's change for its family, then the framework's
     [Category("Card")]
     public class CardDockRuleTests
     {
@@ -18,7 +18,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(3.5f, CardDockRule.FrameworkCm(BuiltInFamilies.Stories));
             Assert.AreEqual(5.5f, CardDockRule.FrameworkCm(CardDockRule.Animate), "the Animate family when it exists");
             Assert.AreEqual(3f, CardDockRule.FrameworkCm(BuiltInFamilies.Play), "Games");
-            Assert.AreEqual(2f, CardDockRule.FrameworkCm(BuiltInFamilies.Guides), "Guide / tour");
             foreach (string other in new[] { BuiltInFamilies.Ar, BuiltInFamilies.Community, "an_app_family", "", null })
                 Assert.AreEqual(3f, CardDockRule.FrameworkCm(other), "'" + other + "' is any other family");
         }

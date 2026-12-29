@@ -11,8 +11,8 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // The compact row's words (_3.2 step 12, CompactRowRule) and the one-line summary it falls back to (BlockSummaryRule, the line the
-    // Editor's Card Content rows show since _3.1 15.1 -- moved to Runtime so both read one copy). On the SHIPPED Lamp through the real
+    // The compact row's words and the one-line summary it falls back to
+    // (BlockSummaryRule, the line the (_3.2 step 12, CompactRowRule) Editor's Card Content rows show since _3.1 15.1 -- moved to Runtime so both read one copy). On the SHIPPED Lamp through the real
     // BlockStackBuilder, with the framework's real string table: the heading in each language, the kind's default heading, the first
     [Category("Card")]
     public class CompactRowRuleTests
@@ -28,7 +28,7 @@ namespace TileStories.Editor.Tests
             _config = TestWall.Load();
             _entries = BlockStackBuilder.Build(_config.pois.Single(p => p.id == Lamp), _config.card_settings, BlockRegistry.Shared, _config.pois).Entries;
             _table = WordKeyChecks.Framework;
-            Assert.AreEqual(47, _entries.Count, "precondition: every one of The Lamp's blocks builds (its 14 retired media blocks skipped)");
+            Assert.AreEqual(46, _entries.Count, "precondition: every one of The Lamp's blocks builds (its 14 retired media blocks skipped)");
         }
 
         private BlockStackBuilder.Entry Entry(string key) => _entries.Single(e => e.Instance.key == key);
@@ -106,19 +106,6 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(row.FromFirstWords, "the kind's words are a name, shown whole");
             Assert.AreEqual(0, row.Minutes);
             Assert.AreEqual(row.FormatWords, row.Meta, "no minutes: the format alone");
-        }
-
-        [Test]
-        public void AClipKind_ShowsItsFormatOnly_TheRowNeverLoadsTheClipForItsLength()
-        {
-            var audio = Row("block_55", "en");
-            Assert.AreEqual("Listen", audio.Words, "the player's heading");
-            Assert.AreEqual(0, audio.Minutes, "an audio's minutes are its clip's: the row does not load it");
-            Assert.AreEqual(Strings("en").Get(CardStrings.Keys.FormatListen), audio.Meta);
-            var pt = Row("block_55", "pt");
-            Assert.AreEqual("Ouça", pt.Words, "its heading in Portuguese");
-            Assert.AreEqual(0, pt.Minutes);
-            Assert.AreEqual(Strings("pt").Get(CardStrings.Keys.FormatListen), pt.Meta);
         }
 
         [Test]

@@ -116,7 +116,7 @@ namespace TileStories.Card
                 Panel.Bind(Track, video, _context.Block.Media, _posterPath, ClipLength, null, false, null, _context.Block.Strings,
                     offerFullScreen: _context.Block.Host != null);
                 ShowInPlace(true);
-                if (!video.IsCurrent(Track) || video.PlayingLoop || video.State != CardVideoState.Playing) video.Toggle(Track);
+                if (!video.IsCurrent(Track) || video.PlayingLoop || video.State != MediaVideoState.Playing) video.Toggle(Track);
             }
             else if (Tap == ElementOptions.TapOpenPlayer) OpenPlayer();
         }
@@ -139,10 +139,10 @@ namespace TileStories.Card
                 var panel = new VideoPanel("card-video--full");
                 container.Add(panel.Root);
                 panel.Bind(track, video, media, posterPath, length, null, false, null, strings, false);
-                if (!video.IsCurrent(track) || video.PlayingLoop || video.State != CardVideoState.Playing) video.Toggle(track);
+                if (!video.IsCurrent(track) || video.PlayingLoop || video.State != MediaVideoState.Playing) video.Toggle(track);
                 view.WhenPageLeaves(() =>
                 {
-                    if (video.IsCurrent(track) && !video.PlayingLoop && video.State == CardVideoState.Playing) video.Pause();
+                    if (video.IsCurrent(track) && !video.PlayingLoop && video.State == MediaVideoState.Playing) video.Pause();
                     panel.Unbind();
                 });
             });
@@ -158,7 +158,7 @@ namespace TileStories.Card
         private void PauseMine()
         {
             var video = _context?.Block?.Video;
-            if (video != null && Track != null && video.IsCurrent(Track) && !video.PlayingLoop && video.State == CardVideoState.Playing) video.Pause();
+            if (video != null && Track != null && video.IsCurrent(Track) && !video.PlayingLoop && video.State == MediaVideoState.Playing) video.Pause();
         }
     }
 }

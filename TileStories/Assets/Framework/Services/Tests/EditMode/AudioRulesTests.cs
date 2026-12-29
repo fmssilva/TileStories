@@ -8,13 +8,12 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // The pure rules of the audio guide (_3.1 step 9A): captions (VttRule), the speed list, how a time is written and placed, what
-    // starting an audio does while another plays, the fade, the interruptions of the work plan's Stage 2 item 3, the Android output
+    // The pure rules of Média's audio: captions (VttRule), the speed list.
+    // how a time is written and placed, what (_3.1 step 9A) starting an audio does while another plays, the fade, the interruptions of the work plan's Stage 2 item 3, the Android output
     // watcher and the mini-player's visibility. Every case is a plain `new`-free static call: no scene, no clip, no clock.
     [Category("Services")]
     public class AudioRulesTests
     {
-        // ---------------- VttRule ----------------
 
         [Test]
         public void Vtt_TheGalleryFile_ParsesItsThreeCues_WithTheirTimesAndWords()
@@ -32,7 +31,6 @@ namespace TileStories.Editor.Tests
         [Test]
         public void Vtt_AFileSavedWithAByteOrderMark_ParsesExactlyLikeOneWithout()
         {
-            // - many editors save .vtt as UTF-8 with a BOM: the mark sits before "WEBVTT" and must not cost a cue
             string plain = CardGalleryDefinitions.Captions["short.vtt"];
             var expected = VttRule.Parse(plain);
             var withMark = VttRule.Parse((char)0xFEFF + plain);
@@ -69,7 +67,6 @@ namespace TileStories.Editor.Tests
                                 "00:01,500 --> 00:02,000\nfirst line\nsecond line\n";
             var cues = VttRule.Parse(text);
             Assert.AreEqual(2, cues.Count);
-            // - sorted by start: the short one (1.5 s) comes first
             Assert.AreEqual(1.5f, cues[0].Start, 0.001f, "a comma for the dot, minutes and seconds only");
             Assert.AreEqual("first line second line", cues[0].Text, "the lines of a cue joined with a space");
             Assert.AreEqual(3723.5f, cues[1].Start, 0.001f, "hours");
@@ -102,7 +99,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("late", VttRule.TextAt(cues, 6f), "where two overlap the one that started last is shown");
         }
 
-        // ---------------- speed, time ----------------
 
         [Test]
         public void Speed_ThePresets_ListTheirSpeeds_TheDefaultIsNarration_AndOffHasNoChoice()
@@ -169,7 +165,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(0f, AudioTimeRule.TimeAt(0.5f, 0f));
         }
 
-        // ---------------- switch, fade ----------------
 
         [Test]
         public void Switch_Decide_ANewAudioStartsAtOnceUnlessSomethingPlays_ThenTheSettingDecides()
@@ -198,7 +193,6 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(AudioSwitchRule.FadeFinished(0.5f));
         }
 
-        // ---------------- interruptions ----------------
 
         [Test]
         public void Interruption_ThePhoneCall_PausesWhilePlaying_AndResumesAtTheSamePlace()
@@ -274,27 +268,6 @@ namespace TileStories.Editor.Tests
             watcher.Reset();
             Assert.IsFalse(watcher.Observe(false), "after a reset the next reading starts a new comparison");
             Assert.That(OutputRouteWatcher.PollSeconds, Is.InRange(1f, 2f), "the work plan: every one to two seconds");
-        }
-
-        // ---------------- mini-player ----------------
-
-        [Test]
-        public void MiniPlayer_IsVisibleOnlyForActiveAudio_KeptOnTheWall_WithNoCardOpen()
-        {
-            Assert.IsTrue(MiniPlayerRule.IsVisible(true, true, false));
-            Assert.IsFalse(MiniPlayerRule.IsVisible(false, true, false), "no audio");
-            Assert.IsFalse(MiniPlayerRule.IsVisible(true, false, false), "Keep Audio Playing off");
-            Assert.IsFalse(MiniPlayerRule.IsVisible(true, true, true), "a card is open: it holds its own player");
-        }
-
-        [Test]
-        public void MiniPlayer_AudioStopsWithItsCard_OnlyWhenKeepIsOff_AndNeverForTheCardShownNow()
-        {
-            Assert.IsTrue(MiniPlayerRule.StopsWithCard(false, "lamp", null), "card closed, keep off");
-            Assert.IsTrue(MiniPlayerRule.StopsWithCard(false, "lamp", "lamp_military"), "another point's card opens, keep off");
-            Assert.IsFalse(MiniPlayerRule.StopsWithCard(false, "lamp", "lamp"), "the audio belongs to the card shown now");
-            Assert.IsFalse(MiniPlayerRule.StopsWithCard(true, "lamp", null), "keep on: it plays on");
-            Assert.IsFalse(MiniPlayerRule.StopsWithCard(false, null, null), "no audio: nothing to stop");
         }
     }
 }

@@ -63,7 +63,6 @@ namespace TileStories.Card
         private readonly ElementPool<SectionTitle> _sections;
         private readonly NavTint _tint;
         private readonly HashSet<string> _viewedHere = new();
-        private ClipLengthReader _clips;
         private readonly List<string> _openSections = new();
         private string _blockKey;
         private NavController _nav;
@@ -84,7 +83,6 @@ namespace TileStories.Card
         {
             Unbind();
             _context = context;
-            _clips = new ClipLengthReader(context.Media, context.At);
             _nav = context.Nav;
             _blockKey = instance?.key;
             Root.style.display = DisplayStyle.None;
@@ -107,7 +105,6 @@ namespace TileStories.Card
             _blockKey = null;
             _openSections.Clear();
             _viewedHere.Clear();
-            _clips = null;
             _rows.ReleaseAll();
             _sections.ReleaseAll();
             _tint.Clear();
@@ -220,8 +217,8 @@ namespace TileStories.Card
 
         private int MinutesOf(string blockKey)
         {
-            if (_clips == null || !_nav.TryGetEntry(blockKey, out var entry)) return 0;
-            return _clips.MinutesOf(entry.Definition, entry.Instance);
+            if (_context == null || !_nav.TryGetEntry(blockKey, out var entry)) return 0;
+            return ReadingTimeRule.Minutes(entry.Definition, entry.Instance, _context.At);
         }
 
         private string Words(string key, string fallback)

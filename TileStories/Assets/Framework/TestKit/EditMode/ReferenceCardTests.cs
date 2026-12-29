@@ -7,8 +7,8 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // The golden card stays whole (_Test_Suite_2.md 1.3; 00-process "Real fixtures, one home"), read from the SHIPPED config through the
-    // real registry and builder: every registered kind on the Ribeira Palace (save the named ones), no kind + look twice, every block
+    // The golden card stays whole, read from the SHIPPED config through the
+    // (_Test_Suite_2.md 1.3; 00-process "Real fixtures, one home") real registry and builder: every registered kind on the Ribeira Palace (save the named ones), no kind + look twice, every block
     // drawn; BlockOf finds each kind's block, a look among several, and names what is missing; the edge cards are what their names say.
     [Category("TestKit")]
     public class ReferenceCardTests
@@ -91,7 +91,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(BuiltInBlocks.HeaderModelTurntable, Point(ReferenceCard.Edge.TurntableHero).card.blocks.Single(b => b.kind == BuiltInBlocks.HeaderKind).variant);
             Assert.AreEqual(0, Count(ReferenceCard.Edge.NoHeader, BuiltInBlocks.HeaderKind), "no header");
             Assert.AreEqual(1, Count(ReferenceCard.Edge.NoHeader, BuiltInBlocks.NavContentsKind), "and the kept Contents block");
-            Assert.AreEqual(1, Count(ReferenceCard.Edge.AudioOnly, BuiltInBlocks.AudioGuideKind), "one audio guide");
             Assert.AreEqual(0, Point(ReferenceCard.Edge.NoCard).card?.blocks.Count ?? 0, "no card");
             Assert.IsTrue(Point(ReferenceCard.Edge.NoCard).status_unknown, "its status unknown");
             Assert.AreEqual(0, Point(ReferenceCard.Edge.EmptyPoint).card?.blocks.Count ?? 0, "the empty point");

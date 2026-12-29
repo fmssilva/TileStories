@@ -5,10 +5,8 @@ using TileStories.Media;
 
 namespace TileStories.Card
 {
-    // A fake preview stage that never touches the scene (_3.1 step 10A.2): what Phase A's gallery card previews through,
-    // and what tests hand CardPreviewService so "a model loaded" is a fact they can count, never a real glTFast import or
-    // a real RenderTexture camera. Loads (and fails) synchronously, unlike the real stage's async glTFast import, so a
-    // test never waits a frame for it; a path containing MissingMarker behaves like a missing or wrong-type file.
+    // A fake preview stage that never touches the scene.
+    // Loads and fails synchronously, so a test counts loads and never waits; MissingMarker paths fail.
     public sealed class ManualPreviewStage : IPreviewStage
     {
         public const string MissingMarker = "missing";
@@ -26,8 +24,6 @@ namespace TileStories.Card
                 Texture = texture;
             }
 
-            // Recreates the fake texture at the asked-for size (matching the real stage's contract) so a gallery/scene
-            // test that checks aspect or resolution sees the same shape a real CardPreviewStage would give it.
             public void Resize(int width, int height)
             {
                 if (Released) return;
@@ -39,7 +35,6 @@ namespace TileStories.Card
                 if (old != null) UnityEngine.Object.DestroyImmediate(old);
             }
 
-            // The fake draws nothing, so it only remembers the framing it was asked for
             public ModelFitMode Fit { get; private set; }
             public void SetFit(ModelFitMode mode) => Fit = mode;
 
@@ -56,8 +51,6 @@ namespace TileStories.Card
 
         public int LoadCount { get; private set; }
         public int FailCount { get; private set; }
-        // How many loaded handles have not been released yet -- what a real stage's "no GameObject/texture left behind"
-        // memory check reduces to for this fake: it must be 0 once every slot that was loaded has been released.
         public int AliveHandles { get; private set; }
 
         public IPreviewHandle Load(MediaKind kind, IMediaSource media, string path, Action onReady, Action onFailed)

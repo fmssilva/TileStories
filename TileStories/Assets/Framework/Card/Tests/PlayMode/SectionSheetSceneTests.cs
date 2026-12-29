@@ -15,18 +15,13 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // The card's chapters on the REAL LivingRoomScene (_3.3 P4.4c1, R11, R10.7; SectionSheets): The Lamp's scroll blocks sit on glass sheets
-    // by family -- a new sheet wherever the family changes (its framework-default order interleaves families), the navigation family on the
-    // plain ground; each sheet tinted with its family's glass and laid over the one before; the opener (a filled family pill + a line) names
-    // the family with its blocks' count and minutes, in both languages, its words on the pill (D8), not sticky; a jump to a section lands
-    // on its sheet's top with the opener in view and the spy naming it; the opener's words >= 7:1 on the RENDER in both modes; captures for
-    // the eye. Not Core: the Cards look is an option, and CORE guards the shipped default (the Open sections, PoiCardSectionsSceneTests).
+    // The card's chapters as glass sheets by family on the real LivingRoom
+    // scene. A sheet per family change, its opener with count and minutes in both languages, jumps land on it, 7:1 words.
+    // Not Core: the Cards look is an option.
     [Category("Card")]
     [Ignore("redesign: the family glass sheets and their openers on the Cards look; the Cards container look, superseded by Open, M2b")]
     public class SectionSheetSceneTests : SearchSceneFixture
     {
-        // This fixture's subject is the CARDS look (the family glass sheets, the block frame, the moving light): the framework's default is
-        // Open since _3.3 P3, so the look measured here is pinned to Cards after SearchSceneFixture's own pins
         [UnitySetUp]
         public IEnumerator PinTheCardsLook()
         {
@@ -74,7 +69,6 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle(0.3f);
         }
 
-        // The minutes a sheet's shown blocks give (their Reading Time; a clip's length is never loaded for it), read from the wall's config
         protected int MinutesOf(SectionSheets.Sheet sheet)
         {
             int minutes = 0;
@@ -83,7 +77,7 @@ namespace TileStories.Tests
                 var slot = Stack.SlotOfBlock(block.key);
                 if (slot == null || !sheet.Slots.Contains(slot) || slot.resolvedStyle.display != DisplayStyle.Flex) continue;
                 Assert.IsTrue(Stack.TryGetEntryOfBlock(block.key, out var entry), "precondition: " + block.key + " is bound");
-                minutes += ReadingTimeRule.Minutes(entry.Definition, entry.Instance, 0f, new WordAt("en", "expert"));
+                minutes += ReadingTimeRule.Minutes(entry.Definition, entry.Instance, new WordAt("en", "expert"));
             }
             return minutes;
         }
@@ -104,7 +98,6 @@ namespace TileStories.Tests
             return shot.GetPixel(x, y);
         }
 
-        // ---------------- structure ----------------
 
         [UnityTest]
         public IEnumerator TheLampsBlocks_SitOnOneSheetPerRunOfAFamily_ANewSheetWhereverTheFamilyComesBack()
@@ -122,7 +115,6 @@ namespace TileStories.Tests
             }
             for (int i = 1; i < sheets.Count; i++)
                 Assert.AreNotEqual(sheets[i - 1].Run.Family, sheets[i].Run.Family, "two sheets side by side are two families: one family's run is ONE sheet");
-            // - the framework's default order interleaves The Lamp's families: Visit comes back after Media, so it has two sheets
             Assert.GreaterOrEqual(sheets.Count(s => s.Run.Family == "visit"), 2, "a family that comes back opens a new sheet (interleaved families)");
             Assert.AreEqual(sheets.Sum(s => s.Slots.Count), scrollSlots.Count, "and nothing is left off a sheet");
         }
@@ -134,7 +126,6 @@ namespace TileStories.Tests
             yield return Open("painting");
             var sheets = Shown;
             Assert.Greater(sheets.Count, 4, "precondition: The Painting reads as several chapters");
-            // - the overlap is the sheet's own resolved top margin (--ts-section-overlap: a negative length, which TokenPx does not read)
             float overlap = -sheets[1].Root.resolvedStyle.marginTop, gap = CardTestInput.TokenPx("--ts-block-gap");
             Assert.Greater(overlap, 0f, "precondition: --ts-section-overlap lays a sheet over the one before");
             for (int i = 1; i < sheets.Count; i++)
@@ -149,7 +140,6 @@ namespace TileStories.Tests
             }
         }
 
-        // ---------------- the opener ----------------
 
         [UnityTest]
         public IEnumerator TheOpener_NamesItsFamily_WithItsBlocksAndMinutes_InBothLanguages_ItsWordsOnTheFilledPill(
@@ -165,7 +155,6 @@ namespace TileStories.Tests
                 int count = sheet.Slots.Count(s => s.resolvedStyle.display == DisplayStyle.Flex);
                 Assert.AreEqual(SectionSheetRule.Meta(count, MinutesOf(sheet), words.Get), opener.Meta.text, sheet.Run.Family + ": its blocks and minutes");
                 StringAssert.StartsWith(count.ToString(), opener.Meta.text, sheet.Run.Family + ": the count the sheet really holds");
-                // - D8: no text on the glass -- the pill's fill is the words' ground
                 Color fill = default;
                 Assert.IsTrue(ThemeController.TryResolverFor(opener.Root, out var theme) && theme.TryColour(sheet.Family.ColorToken, out fill), "precondition: the fill");
                 Assert.AreEqual(fill, CardTestInput.EffectiveBackground(opener.Name), sheet.Run.Family + ": its name reads on the filled pill");
@@ -210,7 +199,6 @@ namespace TileStories.Tests
                 "scrolled into its sheet, the opener has gone up with it: the nav strip marks the section, never a second sticky band");
         }
 
-        // ---------------- navigation ----------------
 
         [UnityTest]
         public IEnumerator AJumpToASection_LandsOnItsSheetsTop_TheOpenerInView_AndTheSpyNamesIt()
@@ -237,9 +225,7 @@ namespace TileStories.Tests
             Assert.Greater(checkedSections, 3, "precondition: several sections landed unclamped");
         }
 
-        // ---------------- render ----------------
 
-        // The opener's words on the RENDER: around its name and meta, the pill's worst pixel against the words' colour >= 7:1, in both modes
         [UnityTest]
         public IEnumerator TheOpenersWords_ClearSevenToOne_OnTheRender_InBothModes([Values("light", "dark")] string mode)
         {
@@ -261,7 +247,6 @@ namespace TileStories.Tests
                     {
                         var box = words.worldBound;
                         var pill = sheet.Opener.Pill.worldBound;
-                        // - the pill's ground right around the words (above, below, before, after): where their letters' edges sit
                         foreach (var p in new[] { new Vector2(box.center.x, Mathf.Lerp(pill.yMin, box.yMin, 0.5f)), new Vector2(box.center.x, Mathf.Lerp(box.yMax, pill.yMax, 0.5f)),
                                      new Vector2(box.xMin - 2f, box.center.y), new Vector2(box.xMax + 2f, box.center.y) })
                         {
@@ -276,7 +261,6 @@ namespace TileStories.Tests
             finally { Object.Destroy(shot); }
         }
 
-        // For the eye: The Lamp and The Painting, light and dark, Half and Full, two scroll positions across a section boundary; the pages layout
         [UnityTest]
         public IEnumerator TheChapters_AreRendered_ForTheEye([Values("lamp", "painting")] string poi)
         {

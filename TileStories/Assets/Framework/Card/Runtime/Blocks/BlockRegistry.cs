@@ -5,8 +5,8 @@ using TileStories.Services;
 
 namespace TileStories.Card
 {
-    // Every block kind the card can show, with the view that draws it (_3.1 section 3), and every FAMILY those
-    // kinds belong to (_3.2 section 2.2). The extension point: BuiltInBlocks registers the framework's families
+    // Every block kind the card can show.
+    // with the view that draws it, and every FAMILY those (_3.1 section 3) kinds belong to (_3.2 section 2.2). The extension point: BuiltInBlocks registers the framework's families
     // and then its kinds into Shared, and an app registers its own the same way (BlockRegistry.Shared.RegisterFamily
     public sealed class BlockRegistry
     {
@@ -124,12 +124,6 @@ namespace TileStories.Card
                 if (own.Type == BlockFieldType.Elements) pages++;
             }
             if (pages > 1) return "it declares " + pages + " Elements fields, but a kind has one Page";
-            if (d.ClipLengthField != null)
-            {
-                var clip = d.Field(d.ClipLengthField);
-                if (clip == null || clip.Type != BlockFieldType.Asset || (clip.Media != MediaKind.Audio && clip.Media != MediaKind.Video))
-                    return "its clip length field '" + d.ClipLengthField + "' is not one of its audio or video Asset fields";
-            }
             return null;
         }
 

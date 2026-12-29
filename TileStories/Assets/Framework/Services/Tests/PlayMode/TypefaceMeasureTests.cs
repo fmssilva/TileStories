@@ -135,7 +135,6 @@ namespace TileStories.Tests
                 yield return null;
             }
             Assert.IsNotNull(_harness, "the navigation gallery scene holds CardNavGalleryHarness");
-            _harness.Gallery.AutoAdvanceAudio = false;
             _harness.Gallery.AutoAdvanceVideo = false;
             LookMeasure.FreezeHero(_harness.Gallery.Sheet);
             yield return null;

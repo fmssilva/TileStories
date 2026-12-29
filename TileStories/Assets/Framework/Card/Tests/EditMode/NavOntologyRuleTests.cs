@@ -6,8 +6,8 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // NavOntologyRule (_3.2 step 2, section 2.5) case by case, on the REAL built-in kind definitions: which block is a navigation
-    // target (rule 1, each exclusion read from the kind's own definition), Show Navigation From (rule 3, with its clamp), the direct
+    // NavOntologyRule case by case, on the REAL built-in kind definitions.
+    // which block is a navigation (_3.2 step 2, section 2.5) target (rule 1, each exclusion read from the kind's own definition), Show Navigation From (rule 3, with its clamp), the direct
     // jump of a single target (rule 4) and the bar's More slot (rule 5, with its clamp). CardNavModelTests runs them on The Lamp.
     [Category("Card")]
     public class NavOntologyRuleTests
@@ -36,12 +36,9 @@ namespace TileStories.Editor.Tests
                 Def(BuiltInBlocks.HeaderKind), "compact", synthesized: true)), "the header made from name + summary neither");
         }
 
-        // The kind's own FooterVariants decide, per LOOK: the same kind is a target in its other looks
         [Test]
         public void AFooterLook_IsNoTarget_WhileTheSameKindsOtherLookIs()
         {
-            Assert.IsTrue(IsTarget(Entry(BuiltInBlocks.AudioGuideKind, "player")), "the audio player scrolls with the card (DC-02: no hero chip)");
-
             Assert.IsTrue(Def(BuiltInBlocks.ActionsKind).IsFooter(BuiltInBlocks.ActionsStickyCta), "precondition: sticky_cta is a footer look");
             Assert.IsFalse(IsTarget(Entry(BuiltInBlocks.ActionsKind, BuiltInBlocks.ActionsStickyCta)), "pinned in the footer");
             Assert.IsTrue(IsTarget(Entry(BuiltInBlocks.ActionsKind, "pill_row")), "the pill row scrolls with the card");
@@ -68,7 +65,6 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(IsTarget(Entry(BuiltInBlocks.SourcesKind, "list")), "the credits close the card; no element jumps to them");
             Assert.IsTrue(IsTarget(Entry(BuiltInBlocks.RichTextKind, "plain")), "an about block is a target");
 
-            // - InNav read from the REGISTERED family, so an app family registered off is out too
             var registry = new BlockRegistry();
             registry.RegisterFamily(new FamilyDefinition { Key = BuiltInFamilies.About, Order = 10, LabelKey = CardStrings.Keys.FamilyAbout, InNav = false });
             Assert.IsFalse(NavOntologyRule.IsTarget(Entry(BuiltInBlocks.RichTextKind, "plain"), registry, null), "the family's own flag decides");
@@ -87,7 +83,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(CardOptions.GroupByFamily, NavOntologyRule.GroupBy(null), "no settings: the default");
         }
 
-        // Rule 3 at its boundary, on the default (8) and through the clamp (2..30)
         [TestCase(8, 7, false), TestCase(8, 8, true)]
         [TestCase(0, 1, false), TestCase(0, 2, true)]
         [TestCase(1, 1, false), TestCase(1, 2, true)]
@@ -119,7 +114,6 @@ namespace TileStories.Editor.Tests
             Assert.IsNull(NavOntologyRule.DirectTarget(new List<string> { "block_54", "block_55" }));
         }
 
-        // Rule 5: every section fits -> all of them; one too many -> the last slot is More, so one section fewer shows
         [TestCase(0, 5, 0), TestCase(4, 5, 4), TestCase(5, 5, 5), TestCase(6, 5, 4), TestCase(8, 5, 4)]
         [TestCase(3, 3, 3), TestCase(4, 3, 2), TestCase(8, 3, 2)]
         public void SectionsInBar_AllWhenTheyFit_ElseOneSlotGoesToMore(int sections, int slots, int inBar)
@@ -127,7 +121,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(inBar, NavOntologyRule.SectionsInBar(sections, slots));
         }
 
-        // Rule 7: an element between sections needs at least two of them -- one tab is not a choice
         [TestCase(0, false)]
         [TestCase(1, false)]
         [TestCase(2, true)]
@@ -137,9 +130,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(offers, NavOntologyRule.OffersASectionChoice(sections));
         }
 
-        // Rule 7 belongs to the ELEMENTS that move between sections, not to the card: a one-family card with enough targets still SHOWS
-        // navigation, so an element that lists blocks (a contents list, step 11) keeps working on it. ShowsNavigation reads the targets
-        // only -- the same answer for one section as for eight
         [Test]
         public void ShowsNavigation_DoesNotReadRule7_AOneFamilyCardStillShowsNavigation()
         {

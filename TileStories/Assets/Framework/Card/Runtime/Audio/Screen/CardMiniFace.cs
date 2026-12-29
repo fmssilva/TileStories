@@ -1,19 +1,20 @@
 // The card's face of the Mini (Detail Card > 4.1 Mini player).
-// The place's photo and name (a tap opens the card), the card's audio read-out and play / pause, ✕ (closes the card or ends the audio);
-// it wants the Mini while the card stands minimised or a card's audio plays; icons by function (TsIcons).
+// Média's held sound, else the minimised card's place. Sound or video left playing (md-24): cover, title, «2 of 3 · 1:28», play / pause, ⌃ back to the item, the chapter marks. The place (dc-06):
+// photo, name, the hero's overline, a tap opens the card, ✕ closes it. Both carry the Guide button; icons by function (TsIcons).
 using System;
 using UnityEngine;
+using UnityEngine.UIElements;
+using TileStories.Data;
 using TileStories.Media;
 using TileStories.Services;
-using TileStories.Data;
 
 namespace TileStories.Card
 {
     public sealed class CardMiniFace : IMiniFace
     {
-        public const string AudioButtonName = "mini-audio-play", GuideButtonName = "mini-guide";
+        public const string AudioButtonName = "mini-audio-play", GuideButtonName = "mini-guide", GuideButtonClass = "poi-card-mini__guide";
 
-        private readonly ICardAudio _audio;
+        private readonly IMediaAudio _audio;
         private TsMini _mini;
         private TsIconButton _play;
         private TsAvatarButton _guide;
@@ -24,60 +25,43 @@ namespace TileStories.Card
         private TsIcon _mark;
         private TsProgress _bar;
 
-        public CardMiniFace(ICardAudio audio) => _audio = audio;
+        public CardMiniFace(IMediaAudio audio) => _audio = audio;
 
         public MiniFace Kind => MiniFace.Card;
 
-        public bool AudioVisible
-        {
-            get => _audioVisible;
-            set
-            {
-                if (_audioVisible == value) return;
-                _audioVisible = value;
-                Changed?.Invoke();
-            }
-        }
-
-        private bool _audioVisible;
-
-        public bool MediaVisible
-        {
-            get => _mediaVisible;
-            set
-            {
-                if (_mediaVisible == value) return;
-                _mediaVisible = value;
-                Changed?.Invoke();
-            }
-        }
-
-        private bool _mediaVisible;
-
-        public ICardVideo Video { get; set; }
+        public IMediaVideo Video { get; set; }
         public Func<MediaService> Media { get; set; }
-
-        private MediaService.Held Held => Media?.Invoke()?.Holding;
-
-        public bool MediaShown => MediaVisible && !IsMinimised && Held != null && FloatingVideo.Current == null;
+        public Func<bool> PageOpen { get; set; }
+        public Func<bool> CardOpen { get; set; }
+        public Func<bool> Minimised { get; set; }
+        public Func<bool> GuideButtonOn { get; set; }
 
         public event Action Changed;
-
-        public Func<bool> Minimised { get; set; }
-
-        public Func<bool> GuideButtonOn { get; set; }
+        public event Action<string> OpenRequested;
+        public event Action CloseRequested;
 
         public string PlaceId { get; private set; } = "";
         public string PlaceName { get; private set; } = "";
         public string PlaceLine { get; private set; } = "";
 
-        public event Action<string> OpenRequested;
+        public TsAvatarButton GuideButton => _guide;
 
-        public event Action CloseRequested;
+        private MediaService.Held Held => Media?.Invoke()?.Holding;
 
-        public bool Wants => AudioVisible || IsMinimised || MediaShown;
+        private bool SoundOn => _audio != null && _audio.Current != null && _audio.State != MediaAudioState.Idle;
+
+        private bool VideoOn => Video != null && Video.State != MediaVideoState.Idle && Video.Current != null && Video.Current.Media;
 
         private bool IsMinimised => Minimised != null && Minimised() && PlaceId != "";
+
+        private bool CardUp => CardOpen != null && CardOpen() && !IsMinimised;
+
+        public bool MediaShown => Held != null && FloatingVideo.Current == null &&
+                                  MiniPlayerRule.MediaShows(SoundOn || VideoOn, PageOpen != null && PageOpen(), CardUp);
+
+        public bool Wants => MediaShown || IsMinimised;
+
+        public void Refresh() => Changed?.Invoke();
 
         public void SetStrings(CardStrings strings) => _strings = strings;
 
@@ -91,8 +75,6 @@ namespace TileStories.Card
             _photoPath = photoPath ?? "";
         }
 
-        public const string GuideButtonClass = "poi-card-mini__guide";
-
         public void Bind(TsMini mini)
         {
             _mini = mini;
@@ -105,12 +87,11 @@ namespace TileStories.Card
             mini.Controls.Add(_guide);
             mini.OpenTapped += OnOpen;
             mini.CloseTapped += OnClose;
-            _mark = new TsIcon { name = "mini-mark", pickingMode = UnityEngine.UIElements.PickingMode.Ignore };
+            _mark = new TsIcon { name = "mini-mark", pickingMode = PickingMode.Ignore };
             TsMini.DressMark(_mark);
             mini.Pic.Add(_mark);
-            _bar = new TsProgress("time", 0f) { name = "mini-bar", Marks = true, pickingMode = UnityEngine.UIElements.PickingMode.Ignore };
+            _bar = new TsProgress("time", 0f) { name = "mini-bar", Marks = true, pickingMode = PickingMode.Ignore };
             mini.Foot.Add(_bar);
-            if (_photo == null && _photoPath != "") _photo = _media?.Load<Texture2D>(_photoPath);
         }
 
         public void Release(TsMini mini)
@@ -131,92 +112,72 @@ namespace TileStories.Card
 
         public void Tick(TsMini mini)
         {
-            _mark.style.display = UnityEngine.UIElements.DisplayStyle.None;
-            if (MediaShown) { TickMedia(mini); return; }
-            mini.ShowFoot(false);
-            _play.Strong = false;
-            var current = _audio.Current;
-            bool active = current != null && _audio.State != CardAudioState.Idle;
-            bool placed = IsMinimised;
-            bool playing = _audio.State == CardAudioState.Playing;
-            if (placed && _photo == null && _photoPath != "") _photo = _media?.Load<Texture2D>(_photoPath);
-            string sub = placed ? PlaceLine : "";
-            if (active)
-            {
-                float position = _audio.Position, length = _audio.Length;
-                sub = length > 0f ? AudioTimeRule.Format(position) + " / " + AudioTimeRule.Format(length) : AudioTimeRule.Format(position);
-            }
-            mini.Name(placed ? PlaceName : current?.Title ?? "", sub, placed ? _photo : null);
-            _play.style.display = active ? UnityEngine.UIElements.DisplayStyle.Flex : UnityEngine.UIElements.DisplayStyle.None;
-            _play.Icon = playing ? TsIcons.Pause : TsIcons.Play;
-            _guide.style.display = placed && GuideButtonOn != null && GuideButtonOn() ? UnityEngine.UIElements.DisplayStyle.Flex : UnityEngine.UIElements.DisplayStyle.None;
-            _play.tooltip = _strings?.Get(playing ? CardStrings.Keys.AudioPause : CardStrings.Keys.AudioPlay) ?? "";
-            mini.OpenButton.tooltip = _strings?.Get(CardStrings.Keys.MiniPlayerOpen) ?? "";
+            _guide.style.display = GuideButtonOn != null && GuideButtonOn() ? DisplayStyle.Flex : DisplayStyle.None;
             mini.CloseButton.tooltip = _strings?.Get(CardStrings.Keys.MiniPlayerStop) ?? "";
-            mini.End(placed ? "up" : null, _strings?.Get(CardStrings.Keys.FlowUp) ?? "", placed ? OnOpen : null);
+            if (MediaShown) TickSound(mini);
+            else TickPlace(mini);
         }
 
-        private void TickMedia(TsMini mini)
+        private void TickPlace(TsMini mini)
+        {
+            _mark.style.display = DisplayStyle.None;
+            mini.ShowFoot(false);
+            _play.style.display = DisplayStyle.None;
+            if (_photo == null && _photoPath != "") _photo = _media?.Load<Texture2D>(_photoPath);
+            mini.Name(PlaceName, PlaceLine, _photo);
+            mini.OpenButton.tooltip = _strings?.Get(CardStrings.Keys.MiniPlayerOpen) ?? "";
+            mini.End("up", _strings?.Get(CardStrings.Keys.FlowUp) ?? "", OnOpen);
+        }
+
+        private void TickSound(TsMini mini)
         {
             var held = Held;
-            bool audio = _audio.Current != null && _audio.Current.Media;
-            bool playing = audio ? _audio.State == CardAudioState.Playing : Video != null && Video.State == CardVideoState.Playing;
-            float position = audio ? _audio.Position : Video?.Position ?? 0f;
-            float length = audio ? _audio.Length : Video?.Length ?? 0f;
-            string line = MiniPlayerRule.MediaLine(held.Index, held.Count, position, AppWords.Get("md_n_of"));
-            mini.Name(MediaItemPage.Name(held.Record), line, held.Cover);
-            mini.Pic.style.display = UnityEngine.UIElements.DisplayStyle.Flex;
-            _mark.Key = audio ? TsIcons.Listen : TsIcons.Play;
-            _mark.style.display = UnityEngine.UIElements.DisplayStyle.Flex;
-            _play.style.display = UnityEngine.UIElements.DisplayStyle.Flex;
+            bool sound = SoundOn;
+            bool playing = sound ? _audio.State == MediaAudioState.Playing : Video.State == MediaVideoState.Playing;
+            float position = sound ? _audio.Position : Video.Position;
+            float length = sound ? _audio.Length : Video.Length;
+            mini.Name(MediaItemPage.Name(held.Record), MiniPlayerRule.MediaLine(held.Index, held.Count, position, AppWords.Get("md_n_of")), held.Cover);
+            mini.Pic.style.display = DisplayStyle.Flex;
+            _mark.Key = sound ? TsIcons.Listen : TsIcons.Play;
+            _mark.style.display = DisplayStyle.Flex;
+            _play.style.display = DisplayStyle.Flex;
             _play.Icon = playing ? TsIcons.Pause : TsIcons.Play;
             _play.Strong = playing;
             _play.tooltip = AppWords.Get("md_key_play");
-            _guide.style.display = GuideButtonOn != null && GuideButtonOn() ? UnityEngine.UIElements.DisplayStyle.Flex : UnityEngine.UIElements.DisplayStyle.None;
             mini.OpenButton.tooltip = MediaItemPage.Name(held.Record);
-            mini.CloseButton.tooltip = _strings?.Get(CardStrings.Keys.MiniPlayerStop) ?? "";
             mini.End("up", _strings?.Get(CardStrings.Keys.FlowUp) ?? "", OnOpen);
-            var segments = SegmentBarRule.Layout(ItemPlayback.ChaptersOf(held.Record, length), length, _bar.Width, 3f, position);
             var spans = new System.Collections.Generic.List<TsProgress.Span>();
-            foreach (var g in segments) spans.Add(new TsProgress.Span(g.X, g.Width, g.Current, g.Fill, ""));
+            foreach (var g in SegmentBarRule.Layout(ItemPlayback.ChaptersOf(held.Record, length), length, _bar.Width, 3f, position))
+                spans.Add(new TsProgress.Span(g.X, g.Width, g.Current, g.Fill, ""));
             _bar.Show(spans, false);
             mini.ShowFoot(true);
         }
 
-        private bool MediaAudio => _audio.Current != null && _audio.Current.Media;
-
         private void OnGuide() => PoiCardHost.RunAction(CardNavBarSettings.GuideAction, PlaceId, "the Mini's Guide button");
-
-        public TsAvatarButton GuideButton => _guide;
 
         private void OnPlay()
         {
-            if (MediaShown && !MediaAudio && Video != null)
-            {
-                if (Video.State == CardVideoState.Playing) Video.Pause();
-                else Video.Resume();
-                return;
-            }
-            if (_audio.Current != null) _audio.Toggle(_audio.Current);
+            if (!MediaShown) return;
+            if (SoundOn) _audio.Toggle(_audio.Current);
+            else if (Video.State == MediaVideoState.Playing) Video.Pause();
+            else Video.Resume();
         }
 
         private void OnOpen()
         {
-            if (MediaShown) { Media?.Invoke()?.ReturnToHeld(); return; }
-            string id = IsMinimised ? PlaceId : _audio.Current?.PoiId;
-            if (!string.IsNullOrEmpty(id)) OpenRequested?.Invoke(id);
+            if (MediaShown) Media?.Invoke()?.ReturnToHeld();
+            else if (IsMinimised) OpenRequested?.Invoke(PlaceId);
         }
 
         private void OnClose()
         {
             if (MediaShown)
             {
-                if (MediaAudio) _audio.Stop();
-                else Video?.Stop();
+                if (SoundOn) _audio.Stop();
+                else Video.Stop();
                 return;
             }
             if (IsMinimised) CloseRequested?.Invoke();
-            else _audio.Stop();
         }
 
         private void DropPhoto()

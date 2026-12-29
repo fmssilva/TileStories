@@ -279,8 +279,8 @@ namespace TileStories.Tests
                 yield return CardTestInput.UntilSettled(Card.Sheet);
                 yield return Open("m_voice", false);
                 yield return CardTestInput.Tap(Page.panel, Middle(Page.Q("key-play")));
-                for (int i = 0; i < 300 && !(Card.Audio.State == CardAudioState.Playing && Card.Audio.Position > 0.05f); i++) yield return null;
-                Assert.AreEqual(CardAudioState.Playing, Card.Audio.State, "the item plays through the card's owner");
+                for (int i = 0; i < 300 && !(Card.Audio.State == MediaAudioState.Playing && Card.Audio.Position > 0.05f); i++) yield return null;
+                Assert.AreEqual(MediaAudioState.Playing, Card.Audio.State, "the item plays through the card's owner");
                 Media.Close();
                 AppScreens.Router?.ClosePath();
                 SelectionEventBus.Clear();
@@ -289,7 +289,7 @@ namespace TileStories.Tests
                 var mini = Card.Mini.Mini;
                 yield return CardTestInput.Tap(mini.panel, Middle(mini.CloseButton));
                 yield return Frames(8);
-                Assert.AreEqual(CardAudioState.Idle, Card.Audio.State, "X stops the sound");
+                Assert.AreEqual(MediaAudioState.Idle, Card.Audio.State, "X stops the sound");
                 Assert.IsFalse(Card.Mini.Shown, "and the Mini goes away");
             }
         }
@@ -336,6 +336,8 @@ namespace TileStories.Tests
         {
             var poi = Session.Config.pois.First(p => p.id == Place);
             var shortName = poi.short_name;
+            var items = poi.media.items;
+            poi.media.items = Set(Records()).Items.Select(r => r.id).ToList();
             try
             {
                 foreach (bool named in new[] { false, true })
@@ -371,7 +373,11 @@ namespace TileStories.Tests
                     yield return Frames(2);
                 }
             }
-            finally { poi.short_name = shortName; }
+            finally
+            {
+                poi.short_name = shortName;
+                poi.media.items = items;
+            }
         }
 
         private IEnumerator Print(string id)

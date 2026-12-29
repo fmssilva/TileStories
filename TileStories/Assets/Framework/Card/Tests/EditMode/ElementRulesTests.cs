@@ -10,8 +10,8 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // ElementRules and ElementMotionRule on The Painting's story (_3.3 R14.3, R14.8, R17.3, R17.4), and the seams they feed: the card's
-    // own ReadingTimeRule / BlockSummaryRule / CompactRowRule / BlockStackBuilder read a composed block's rows with no code of their own.
+    // ElementRules and ElementMotionRule on The Painting's story, and the seams they feed.
+    // the card's (_3.3 R14.3, R14.8, R17.3, R17.4) own ReadingTimeRule / BlockSummaryRule / CompactRowRule / BlockStackBuilder read a composed block's rows with no code of their own.
     // Every expected number is counted here from The Painting's shipped texts (a word = a run of non-spaces), never typed in.
     [Category("Card")]
     public class ElementRulesTests
@@ -152,7 +152,7 @@ namespace TileStories.Editor.Tests
         [Test]
         public void TheCardsReadingTimeAndSummaryRules_ReadAComposedBlocksRows()
         {
-            Assert.AreEqual(ExpectedMinutes("en"), ReadingTimeRule.Minutes(_s.Kind, _s.Block, 0f, new WordAt("en", "expert")), "the contents list's and section's minutes");
+            Assert.AreEqual(ExpectedMinutes("en"), ReadingTimeRule.Minutes(_s.Kind, _s.Block, new WordAt("en", "expert")), "the contents list's and section's minutes");
             Assert.AreEqual(new WordAt("pt", "expert").Of(PaintingStory.TextOf(_s.Header, BlockStackBuilder.HeaderTitleField)), BlockSummaryRule.FirstWords(_s.Block, _s.Kind, new WordAt("pt", "expert")));
             PaintingStory.Value(_s.Block, BlockKindDefinition.HeadingField).text = new List<ScopeCell> { new ScopeCell("en", "The story") };
             Assert.AreEqual("The story", BlockSummaryRule.FirstWords(_s.Block, _s.Kind, new WordAt("en", "expert")), "a heading still comes first");

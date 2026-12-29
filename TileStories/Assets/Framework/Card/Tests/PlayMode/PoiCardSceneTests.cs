@@ -339,7 +339,6 @@ namespace TileStories.Tests
                 "header", "status", "status", "quick_facts", "quick_facts", "quick_facts", "media_preview", "rich_text", "rich_text", "rich_text", "rich_text",
                 "fun_fact", "fun_fact", "pull_quote", "pull_quote", "process_steps", "swatches", "actions", "actions",
                 "timeline", "timeline", "person", "person", "story_chapters", "compare_points", "dialogue",
-                "audio_guide",
                 "knowledge_check", "knowledge_check", "knowledge_check", "poll", "collect", "feedback", "feedback", "show_on_wall", "show_on_wall",
                 "practical_info", "wall_locator", "wall_locator", "today_map", "today_map", "related", "related",
                 "sources", "sources",
@@ -442,11 +441,9 @@ namespace TileStories.Tests
         {
             yield return OpenFull("lamp_military");
             CollectionAssert.AreEqual(
-                new[] { BuiltInBlocks.HeaderKind, BuiltInBlocks.RichTextKind, BuiltInBlocks.QuickFactsKind, BuiltInBlocks.MediaPreviewKind,
-                    BuiltInBlocks.AudioGuideKind },
+                new[] { BuiltInBlocks.HeaderKind, BuiltInBlocks.RichTextKind, BuiltInBlocks.QuickFactsKind, BuiltInBlocks.MediaPreviewKind },
                 ShownKinds(),
-                "the short card (_3.1 section 9): header, rich_text, quick_facts, its media preview (MD-142) "
-                + "and (step 9A) its audio player on the tone, in Media (DC-02: no hero Listen)");
+                "the short card (_3.1 section 9): header, rich_text, quick_facts and its media preview (MD-142); its sound is Média's");
             CollectionAssert.IsEmpty(Sheet.Stack.HeroActionViews, "nothing in the hero's action row");
             var facts = Sheet.Stack.BoundViews.OfType<QuickFactsBlockView>().Single();
             CollectionAssert.AreEqual(new[] { "Last refuge", "3 m thick" }, facts.Facts.Select(f => f.Value.text));

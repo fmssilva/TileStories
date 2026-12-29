@@ -1,17 +1,13 @@
 namespace TileStories.Card
 {
-    // The framework's own block kinds (_3.1 section 3), registered once into BlockRegistry.Shared (and into any
-    // registry a test builds). Kinds are added tier by tier, one at a time (_3.1 section 7). Every help text is
+    // The framework's own block kinds, registered once into BlockRegistry.Shared (and into any
+    // (_3.1 section 3) registry a test builds). Kinds are added tier by tier, one at a time (_3.1 section 7). Every help text is
     // framework-authored and app-agnostic: it names Editor Tab controls, never a wall's own content.
     public static partial class BuiltInBlocks
     {
         private const string LongTextHelp =
             "Leave an empty line between paragraphs. Write [[word]] to link a word to its Glossary entry (Detail Card > " +
             "Glossary): the visitor taps it to read the definition. [[shown words|word]] shows other words for the same entry.";
-
-        private const string PerLanguageHelp =
-            " The rows under it, one per other wall language (Detail Card > Card Container > Languages), take that language's own " +
-            "file; a blank row uses this one.";
 
         public static void Register(BlockRegistry registry)
         {
@@ -44,7 +40,6 @@ namespace TileStories.Card
             registry.Register(Dialogue, () => new DialogueBlockView());
             registry.Register(ShowOnWall, () => new ShowOnWallBlockView());
             registry.Register(PlaceInAr, () => new PlaceInArBlockView());
-            registry.Register(AudioGuide, () => new AudioGuideBlockView());
             registry.Register(NavContents, () => new NavContentsBlockView());
         }
     }

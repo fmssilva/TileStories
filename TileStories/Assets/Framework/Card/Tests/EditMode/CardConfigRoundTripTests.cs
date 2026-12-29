@@ -14,8 +14,8 @@ using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
-    // The POI Detail Card config (_3.1 section 5) survives Save All to JSON -> load through JsonUtility, the one
-    // serializer of the POI Editor, its undo history and WallConfigLoader. The whole card tree is walked by
+    // The POI Detail Card config survives Save All to JSON -> load
+    // through JsonUtility, the one (_3.1 section 5) serializer of the POI Editor, its undo history and WallConfigLoader. The whole card tree is walked by
     // reflection -- every leaf set to a non-default, every list given one filled element -- so a field added later
     [Category("Card")]
     public class CardConfigRoundTripTests
@@ -93,7 +93,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(0.40f, s.container.half_max_ratio, 1e-6);
             Assert.AreEqual(CardOptions.FullHeightTop, s.container.full_height);
             Assert.IsTrue(s.container.dismiss_on_tap_outside);
-            Assert.IsTrue(s.container.keep_audio_on_close);
             CollectionAssert.IsEmpty(s.kinds, "no Block Library rows = every kind enabled with its default variant");
             Assert.AreEqual(CardOptions.GroupByFamily, s.navigation.group_by, "sections are families unless the wall says format");
             Assert.AreEqual(8, s.navigation.min_blocks, "a card shows navigation from 8 targets");
@@ -185,6 +184,7 @@ namespace TileStories.Editor.Tests
         [Test]
         public void AnOldPlaceWithAuthorMediaBlocks_ReadsWithThemSkipped_AndSavesWithoutThem()
         {
+            CollectionAssert.Contains(RetiredMediaBlocks.Kinds, "audio_guide", "the audio guide block is one of them (R3)");
             string dir = Path.Combine(Path.GetFullPath("Temp"), "__RetiredMedia_" + Guid.NewGuid().ToString("N"));
             try
             {
@@ -213,6 +213,19 @@ namespace TileStories.Editor.Tests
             {
                 if (Directory.Exists(dir)) Directory.Delete(dir, true);
             }
+        }
+
+        [Test]
+        public void AnOldConfigWithKeepAudioOnClose_Loads_AndSavesWithoutIt()
+        {
+            string json = JsonUtility.ToJson(TestWall.Load(), true);
+            const string container = "\"container\": {";
+            Assert.AreEqual(1, json.Split(new[] { container }, StringSplitOptions.None).Length - 1, "precondition: one container object");
+            json = json.Replace(container, container + "\"keep_audio_on_close\": false, ");
+            WallConfigData old = null;
+            Assert.DoesNotThrow(() => old = JsonUtility.FromJson<WallConfigData>(json), "the old file loads");
+            Assert.IsTrue(old.card_settings.container.dismiss_on_tap_outside, "the rest of the container is read as before");
+            StringAssert.DoesNotContain("keep_audio_on_close", JsonUtility.ToJson(old, true), "the setting is not written again");
         }
     }
 }

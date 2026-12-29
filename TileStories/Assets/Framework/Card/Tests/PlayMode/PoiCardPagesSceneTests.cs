@@ -52,7 +52,7 @@ namespace TileStories.Tests
 
         protected ManualVideoOutput _videoOut;
 
-        protected CardVideoService _video;
+        protected MediaVideoService _video;
 
         protected List<CardEvent> NavJumps => _events.Raised.Where(e => e.Kind == CardEventKinds.NavJump).ToList();
 
@@ -60,7 +60,7 @@ namespace TileStories.Tests
         public IEnumerator UseAStandInPictureDeviceAndRecordTheEvents()
         {
             _videoOut = new ManualVideoOutput();
-            _video = new CardVideoService(_videoOut, () => Card.Media);
+            _video = new MediaVideoService(_videoOut, () => Card.Media);
             Card.UseVideoService(_video);
             Card.State = new CardLocalState(new MemoryCardStateStore(), FindHost.Of(Session).SearchConfig.wall_id);
             _events = new RecordingCardEvents();

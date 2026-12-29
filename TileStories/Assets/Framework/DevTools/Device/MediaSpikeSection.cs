@@ -9,16 +9,9 @@ using TileStories.Services;
 
 namespace TileStories.DevTools
 {
-    // The dev panel's "Media spike" section (M2a5 part 1; developer English; TEMPORARY, part 3 deletes it). Four buttons answer one question on
-    // the tablet: does a video inside an Addressables bundle play when its group is LZ4-compressed?
-    //   Video · LZ4 group / Video · uncompressed group: the castle video plays full screen over the wall through the card's OWN video
-    //     path (CardVideoService over a UnityVideoOutput; the clip is loaded by address, then played). The read-out under it: the load (ms),
-    //     the first frame (ms from the press), frames dropped, sound yes / no, the clip's size, the group's compression, and the verdict.
-    //   Picture + sound · LZ4 group: the castle poster is shown and the narration plays, each with its load time.
-    //   Stop: stops and gives every handle back.
-    // Every result goes to the log as one `TileStories` line (MediaSpikeRule.LogLine): `adb logcat -s TileStories`.
-    // The device (Addressables, VideoPlayer) is made per press by DeviceFactory; a test hands a fake. A panel section, not a data switch:
-    // DevFeatureBuildGuard never sees it, and a release build has no DevTools at all.
+    // The dev panel's temporary Media spike: Addressables video on the tablet.
+    // Plays video and picture with sound from LZ4 or uncompressed groups through Média's video owner, logs one TileStories line per result.
+    // DeviceFactory makes the device per press; a test hands a fake; release builds have no DevTools.
     public sealed class MediaSpikeSection : VisualElement
     {
         private static readonly Color Dim = new Color(1f, 1f, 1f, 0.6f);
@@ -31,14 +24,13 @@ namespace TileStories.DevTools
 
         private IMediaSpikeDevice _device;
         private TimedSource _timed;
-        private CardVideoService _video;
+        private MediaVideoService _video;
         private MediaSpikeResult _result;
         private Stopwatch _clock;
         private VideoTrack _track;
         private string _poster, _narration;
         private bool _startLogged;
 
-        // Makes the device of one press (the tablet's rig unless a test sets its own)
         public Func<IMediaSpikeDevice> DeviceFactory { get; set; } = () => new MediaSpikeRig();
 
         public Button VideoLz4Button { get; }
@@ -46,25 +38,20 @@ namespace TileStories.DevTools
         public Button PictureSoundButton { get; }
         public Button StopButton { get; }
         public Button OverlayStopButton { get; private set; }
-        // The read-out under the buttons (the same text sits under the video)
         public Label Readout => _readout;
         public Label OverlayReadout => _overlayReadout;
-        // The full-screen layer over the wall while a trial runs (null until the first press)
         public VisualElement Overlay => _overlay;
         public VisualElement Surface => _surface;
         public IMediaSpikeDevice Device => _device;
         public MediaSpikeResult Result => _result;
-        // A trial holds its device (and its handles) until it ends or Stop is pressed
         public bool Running => _device != null;
 
-        // overlayHost: where the full-screen layer goes (the panel's parent: above the wall and the panel); null = inside the section
         public MediaSpikeSection(Func<VisualElement> overlayHost = null)
         {
             _overlayHost = overlayHost;
             name = "media-spike";
             Add(Text("Does a video play from an Addressables group on this tablet? Press, watch the full screen, read the numbers. " +
                 "The log line is `MediaSpike:` (adb logcat -s TileStories). Pass: first frame under 2 s, sound, under 5 dropped frames in 55 s.", 12, Dim));
-            // - one button a row: the labels are long and a phone in portrait is 390 pt wide
             VideoLz4Button = Action("Video · LZ4 group", "media-spike-video-lz4", () => StartVideo(MediaSpikeRule.Lz4Group));
             VideoRawButton = Action("Video · uncompressed group", "media-spike-video-raw", () => StartVideo(MediaSpikeRule.RawGroup));
             PictureSoundButton = Action("Picture + sound · LZ4 group", "media-spike-picture-sound", StartPictureSound);
@@ -81,18 +68,15 @@ namespace TileStories.DevTools
             _readout.name = "media-spike-readout";
             _readout.style.marginTop = 8;
             Add(_readout);
-            // - a trial's numbers move while the panel is open
             schedule.Execute(Tick).Every(16);
         }
 
-        // ---- the buttons ----
 
-        // Play the castle video from `group` full screen, through the card's video path
         public void StartVideo(string group)
         {
             if (!Begin(group, "video")) return;
             string address = MediaSpikeRule.AddressOf(group, MediaSpikeRule.VideoId);
-            _video = new CardVideoService(_device.Video, () => _timed);
+            _video = new MediaVideoService(_device.Video, () => _timed);
             _track = new VideoTrack("spike", address, "Media spike");
             _clock = Stopwatch.StartNew();
             _video.Toggle(_track);
@@ -111,7 +95,6 @@ namespace TileStories.DevTools
             if (_result.Failure.Length > 0) Log("start");
         }
 
-        // Show the castle poster and play the narration from the LZ4 group, each timed
         public void StartPictureSound()
         {
             if (!Begin(MediaSpikeRule.Lz4Group, "picture+sound")) return;
@@ -131,7 +114,6 @@ namespace TileStories.DevTools
             Log("start");
         }
 
-        // Stop what plays and give every handle back
         public void Stop()
         {
             if (_device != null)
@@ -145,7 +127,6 @@ namespace TileStories.DevTools
             HideOverlay();
         }
 
-        // ---- one trial ----
 
         private bool Begin(string group, string kind)
         {
@@ -160,7 +141,6 @@ namespace TileStories.DevTools
             return true;
         }
 
-        // The numbers of this moment (the video's position, frames, drops, the first frame's time)
         private void Sample()
         {
             if (_result == null || _result.Kind != "video" || _video == null || _video.Current == null) return;
@@ -174,13 +154,11 @@ namespace TileStories.DevTools
             _result.Frames = _device.FramesReady;
         }
 
-        // Every frame: the video's time moves, the numbers are read, the read-out is redrawn, the first line and the last are logged
         private void Tick()
         {
             if (_device == null) return;
             if (_result.Kind == "video" && _video != null)
             {
-                // - read before the tick: a clip that ran out is let go (and its player stopped) inside it
                 Sample();
                 _video.Tick();
                 if (_result.FirstFrameMs < 0 && _clock.Elapsed.TotalSeconds > MediaSpikeRule.NoFrameAfterSeconds && _result.Failure.Length == 0)
@@ -188,7 +166,6 @@ namespace TileStories.DevTools
                 if (!_startLogged && (_result.Failure.Length > 0 || _result.FirstFrameMs >= 0)) Log("start");
                 if (_video.Current == null && _result.Failure.Length == 0 && _result.FirstFrameMs >= 0)
                 {
-                    // - the clip played to its end: the layer stays up to read the numbers, Stop closes it
                     _result.Ended = true;
                     _result.Played = _result.Length;
                     Log("end");
@@ -198,7 +175,6 @@ namespace TileStories.DevTools
             Publish();
         }
 
-        // Give back the clip, the picture, the sound and the device; the layer closes
         private void Release()
         {
             if (_video != null) _video.CardClosed();
@@ -224,7 +200,6 @@ namespace TileStories.DevTools
             TsLog.Info(MediaSpikeRule.LogLine(_result, phase));
         }
 
-        // The read-out, in the panel and under the video; the handles still open after the trial say what Stop gave back
         private void Publish()
         {
             if (_result == null) return;
@@ -234,7 +209,6 @@ namespace TileStories.DevTools
             if (_overlayReadout != null) _overlayReadout.text = text;
         }
 
-        // ---- the full-screen layer ----
 
         private void EnsureOverlay()
         {
@@ -248,12 +222,10 @@ namespace TileStories.DevTools
                 _overlay.style.paddingLeft = 12; _overlay.style.paddingRight = 12; _overlay.style.paddingBottom = 12; _overlay.style.paddingTop = 12;
                 _overlay.pickingMode = PickingMode.Position;
                 _surface = new VisualElement { name = "media-spike-surface", pickingMode = PickingMode.Ignore };
-                // - as tall as the picture's width asks (FitSurface), never more than 60% of the screen: the read-out sits right under it
                 _surface.style.flexGrow = 0;
                 _surface.style.flexShrink = 1;
                 _surface.style.maxHeight = new Length(60, LengthUnit.Percent);
                 _overlay.style.justifyContent = Justify.Center;
-                // - the whole picture, centred (a letterboxed video, never a crop)
                 _surface.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Contain);
                 _surface.style.backgroundPositionX = new BackgroundPosition(BackgroundPositionKeyword.Center);
                 _surface.style.backgroundPositionY = new BackgroundPosition(BackgroundPositionKeyword.Center);
@@ -264,13 +236,11 @@ namespace TileStories.DevTools
                 _overlayReadout.style.marginTop = 8;
                 _overlay.Add(_overlayReadout);
                 OverlayStopButton = Action("Stop", "media-spike-overlay-stop", Stop);
-                // - a column child: Action's flexBasis 0 (made for a row) would shrink it to its text's height
                 OverlayStopButton.style.flexGrow = 0;
                 OverlayStopButton.style.flexShrink = 0;
                 OverlayStopButton.style.flexBasis = StyleKeyword.Auto;
                 OverlayStopButton.style.marginTop = 8;
                 _overlay.Add(OverlayStopButton);
-                // - below the notch, as the frame-time line is
                 _overlay.RegisterCallback<GeometryChangedEvent>(_ => { PlaceBelowTheNotch(); FitSurface(); });
             }
             if (_overlay.parent != host) host.Add(_overlay);
@@ -285,7 +255,6 @@ namespace TileStories.DevTools
             _overlay.style.paddingTop = 12 + topInset;
         }
 
-        // The surface is as tall as the picture is for the layer's width (the picture's shape: height over width)
         private float _aspect = 9f / 16f;
 
         private void FitSurface()
@@ -308,7 +277,6 @@ namespace TileStories.DevTools
             if (_overlay != null) _overlay.style.display = DisplayStyle.None;
         }
 
-        // ---- the section's parts ----
 
         private static Label Text(string text, int size, Color colour)
         {
@@ -337,7 +305,6 @@ namespace TileStories.DevTools
             return button;
         }
 
-        // A media source that remembers how long its last Load took (WaitForCompletion on the tablet) and what it gave
         private sealed class TimedSource : IMediaSource
         {
             private readonly IMediaSource _inner;

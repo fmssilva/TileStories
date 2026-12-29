@@ -304,6 +304,8 @@ Estados vazios: secção sem blocos não aparece; a barra só com ≥ 2 secçõe
 **Passos do agente:** plano U-CL-CARD-3 §2 D menos os px das vistas apagadas e menos «pinos → `TsPointLayer`»; montagem final.
 - **Prova:** `card_blocks.jpg` ao lado de dc-02, dc-13, dc-14, dc-15, 4 looks.
 
+**Acrescento (29 Dez, da R3):** cartão quase vazio (lamp_economic: só cabeça + Média · 1) — a Half, o painel Ask Azu tapa o herói e o nome «Feira da Ladra» fica fantasma e cortado sob os botões; o abridor «About» aparece sem conteúdo. Corrigir no dono (folha/herói/abridor), com print a Half e Full nos 4 looks.
+
 ### R9 · U-DC29 parte 1 · M
 **Objetivo (estado final):** em repouso a imagem do herói continua por trás do painel do Guia até ao topo da faixa de azulejos e esvai-se no papel; palavras e painel no sítio (cabeça a ~387 pt).
 **Decisões tuas:** já tomadas: DC-324/325, DC-329, DC-330. Por tomar: nenhuma.

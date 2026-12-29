@@ -34,7 +34,7 @@ namespace TileStories.Tests
         private PanoramaPiece Pano => ItemPage?.Panorama;
         private string _suffix = "";
         private GameObject _template;
-        private CardPreviewService _realPreview;
+        private MediaPreviewService _realPreview;
 
         private sealed class PartsSource : IMediaSource
         {
@@ -161,7 +161,7 @@ namespace TileStories.Tests
             var owners = (CardOwners)typeof(PoiCardHost).GetField("_owners", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(Card);
             _realPreview = owners.Preview;
             var card = Card;
-            owners.UsePreview(new CardPreviewService(card.GetComponent<CardPreviewStage>(), () => new PartsSource(card.Media, _template)));
+            owners.UsePreview(new MediaPreviewService(card.GetComponent<MediaPreviewStage>(), () => new PartsSource(card.Media, _template)));
         }
 
         [UnityTearDown]

@@ -7,10 +7,8 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // Families as DATA (_3.2 step 1, section 2.2): a family is a registered FamilyDefinition with its own Order and flags,
-    // not a string literal a kind happens to spell. What this fixture pins: a family can be registered and read back, a
-    // duplicate key is refused, a kind whose family nobody registered is refused WITH the family named, the built-in nine
-    // carry the orders and flags the canvas gives them, and every kind the framework ships belongs to a registered family.
+    // Families as data: registered FamilyDefinitions with their own order and flags.
+    // Registered and read back, duplicates refused, an unregistered family named, the built-in ten's orders and flags, every kind in one.
     [Category("Card")]
     public class FamilyRegistryTests
     {
@@ -58,7 +56,6 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(registry.TryGetFamily("about", out var kept) && kept.Order == 10, "the first registration still stands");
         }
 
-        // The whole point of the check: a typo in a kind's Family used to invent a family in silence
         [Test]
         public void AKindWhoseFamilyIsNotRegistered_IsRefused_WithAMessageThatNamesTheFamily()
         {
@@ -75,7 +72,6 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(registry.TryGet("fun_fact", out _), "the same kind with the real family is accepted");
         }
 
-        // Validate keeps its exact signature and its SHAPE checks: 8 call sites depend on it, and it knows no registry
         [Test]
         public void Validate_StillOnlyChecksTheShape_AndSaysNothingAboutWhetherTheFamilyIsRegistered()
         {
@@ -84,15 +80,15 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void TheBuiltInFamilies_AreTheElevenOfTheCanvas_InOrder_OnlyMetaClosesTheCard_AndNavigationIsNoTarget()
+        public void TheBuiltInFamilies_AreTheTenOfTheCanvas_InOrder_OnlyMetaClosesTheCard_AndNavigationIsNoTarget()
         {
             var registry = new BlockRegistry();
             BuiltInFamilies.Register(registry);
 
             CollectionAssert.AreEqual(
-                new[] { "about", "stories", "media", "animate", "ar", "guides", "play", "community", "visit", "navigation", "meta" },
-                registry.Families.Select(f => f.Key), "the eleven families, in canvas order (MD-358/623: Animate after Media)");
-            CollectionAssert.AreEqual(new[] { 10, 20, 30, 32, 35, 40, 60, 65, 70, 85, 90 }, registry.Families.Select(f => f.Order),
+                new[] { "about", "stories", "media", "animate", "play", "community", "ar", "visit", "navigation", "meta" },
+                registry.Families.Select(f => f.Key), "the ten families, in canvas order (MD-358/623: Animate after Media; AR just before Visit, R2)");
+            CollectionAssert.AreEqual(new[] { 10, 20, 30, 32, 60, 65, 68, 70, 85, 90 }, registry.Families.Select(f => f.Order),
                 "gaps of ten, so an app can slot its own family between any two; navigation (step 11a) at 85, between community and meta");
 
             CollectionAssert.AreEqual(new[] { "meta" }, registry.Families.Where(f => f.AtEnd).Select(f => f.Key),
@@ -108,10 +104,9 @@ namespace TileStories.Editor.Tests
         {
             var registry = new BlockRegistry();
             BuiltInBlocks.Register(registry);
-            Assert.Greater(registry.All.Count, 30, "precondition: the kinds were really registered");
+            Assert.Greater(registry.All.Count, 25, "precondition: the kinds were really registered");
             foreach (var kind in registry.All)
                 Assert.IsTrue(registry.TryGetFamily(kind.Family, out _), kind.Key + " names the unregistered family '" + kind.Family + "'");
-            // - and the app's registry, which adds its own kinds on top of the framework's
             foreach (var kind in BlockRegistry.Shared.All)
                 Assert.IsTrue(BlockRegistry.Shared.TryGetFamily(kind.Family, out _), kind.Key + " (shared) names an unregistered family");
         }

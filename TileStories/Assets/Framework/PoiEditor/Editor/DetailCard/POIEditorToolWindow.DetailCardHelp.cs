@@ -55,10 +55,6 @@ namespace TileStories.Editor
             "A tap on empty camera space closes the card and clears the selection. A tap on a marker still selects that marker; " +
             "a drag across the view never closes it. The X and a swipe down always close it.";
 
-        private const string CardKeepAudioHelp =
-            "For Audio Guide blocks: on, the sound goes on in a small player at the bottom of the wall after the card closes (or " +
-            "another point's card opens); a tap on its title shows that card again. Off, the sound stops when its card closes.";
-
         private const string CardAudioSwitchHelp =
             "What starting an audio does while another one plays (two never play together). Switch To The New One: the playing audio " +
             "fades out over half a second and the new one starts. Queue The New One: the playing audio finishes first, then the queued " +
@@ -187,12 +183,12 @@ namespace TileStories.Editor
             "point's marker: the chip names the first point and has no Remove; click the chip: the first point's card opens, with " +
             "Remove. Set Placed Model Control = None: no chip, live; the block's own button still reads Remove from room.\n\n" +
             "AUDIO\n" +
-            "- Tap the play button of an Audio Guide: the sound starts. Drag its bar to move to any point, tap the speed chip to change the " +
-            "speed, tap Captions to show the line of the moment. A Hero Chip under the title does the same from the Peek stop.\n" +
-            "- Close the card while it plays: with Keep Audio Playing on, a small player stays at the bottom of the wall (tap its button to " +
-            "pause, tap its title to show the card again); off, the sound stops with the card.\n" +
-            "- Start another point's audio while one plays: Audio Overlap decides. Switch fades the first out and plays the new " +
-            "one; Queue lets the first finish (the second block shows Up Next).\n" +
+            "- Open the place's audio from its Media tile or the gallery and tap play: the sound starts on its item page (Words lights " +
+            "the line of the moment; 1x steps the speed).\n" +
+            "- Leave the page while it plays: the Mini at the bottom keeps the sound (App > Media kit > Item page > Leaving while playing); " +
+            "its Up opens the item again at the same point, its X stops the sound.\n" +
+            "- Start another audio while one plays: Audio Overlap decides. Switch fades the first out and plays the new " +
+            "one; Queue lets the first finish.\n" +
             "- Send the app to the background and back while it plays: it pauses, then goes on from the same place.\n\n" +
             "QUESTIONS AND FEEDBACK\n" +
             "- Answer a Knowledge Check: a right answer shows the confirmation and the explanation; a wrong one shows \"Actually...\", " +
@@ -246,7 +242,7 @@ namespace TileStories.Editor
             "against a bright patch of the wall (a white tile, a window) and against a dark one: its words and its edge stay readable " +
             "on both, and Remove reaches with a thumb.\n\n" +
             "AUDIO\n" +
-            "- Play an Audio Guide with Bluetooth earbuds on, then switch them off and on again while it plays: the narration must go on " +
+            "- Play a place's audio with Bluetooth earbuds on, then switch them off and on again while it plays: the narration must go on " +
             "from the same place. If it stays silent, tick Android Earbud Check and test again.\n" +
             "- Take a phone call or lock the phone while it plays: it pauses and goes on from the same place afterwards.";
 

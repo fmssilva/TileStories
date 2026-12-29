@@ -34,7 +34,7 @@ namespace TileStories.Media
         public string ChosenPart { get; private set; } = "";
         public int Stop { get; private set; } = -1;
         public IReadOnlyList<ModelTourRule.Stop> Stops { get; }
-        public ICardPreviewSlot Slot { get; }
+        public IMediaPreviewSlot Slot { get; }
         public string Key { get; }
         public bool ShowsModel { get; private set; }
         public IReadOnlyList<MediaPart> Parts => Record?.model?.parts ?? new List<MediaPart>();
@@ -43,7 +43,7 @@ namespace TileStories.Media
         public event Action<int> StopShown;
         public event Action<string> PointTapped;
 
-        private readonly ICardPreview _preview;
+        private readonly IMediaPreview _preview;
         private readonly Dictionary<string, TsChip> _chips = new();
         private readonly List<(string Address, MediaPoint Point)> _points = new();
         private IVisualElementScheduledItem _ease;
@@ -52,11 +52,11 @@ namespace TileStories.Media
         private float _width, _tallest;
         private bool _cover;
 
-        public ModelPiece(ICardPreview preview, MediaRecord record, string stage, WordAt at)
+        public ModelPiece(IMediaPreview preview, MediaRecord record, string stage, WordAt at)
         {
             _preview = preview;
             Record = record;
-            Key = CardPreviewService.ItemPrefix + (record?.id ?? "");
+            Key = MediaPreviewService.ItemPrefix + (record?.id ?? "");
             var entry = MediaViewRule.EntryOf(record);
             Entry = MediaViewRule.IsSet(entry) ? TurntableRule.From(entry) : TurntableState.Start;
             State = _target = Entry;

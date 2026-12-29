@@ -42,13 +42,13 @@ namespace TileStories.Tests
 
         protected ManualAudioOutput _out;
 
-        protected CardAudioService _audio;
+        protected MediaAudioService _audio;
 
         [UnitySetUp]
         public IEnumerator UseASilentAudioDevice()
         {
             _out = new ManualAudioOutput();
-            _audio = new CardAudioService(_out, () => Card.Media, () => 0f, () => CardOptions.QueuesAudio(CardHost.Of(Session).CardSettings.container.audio_when_another_starts));
+            _audio = new MediaAudioService(_out, () => Card.Media, () => 0f, () => CardOptions.QueuesAudio(CardHost.Of(Session).CardSettings.container.audio_when_another_starts));
             Card.UseAudioService(_audio);
             Card.State = new CardLocalState(new MemoryCardStateStore(), FindHost.Of(Session).SearchConfig.wall_id);
             yield break;

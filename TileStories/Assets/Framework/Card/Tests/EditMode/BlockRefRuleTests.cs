@@ -10,8 +10,8 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // BlockRefRule (_3.2 step 4) on the SHIPPED LivingRoom wall through the REAL BlockStackBuilder: the blocks a BlockRef can take the
-    // visitor to are exactly the shown blocks of the scrolling stack -- The Lamp's header, its sticky footer
+    // BlockRefRule on the SHIPPED LivingRoom wall through the REAL BlockStackBuilder.
+    // the blocks a BlockRef can take the (_3.2 step 4) visitor to are exactly the shown blocks of the scrolling stack -- The Lamp's header, its sticky footer
     // button and its Show After Reading question (until revealed) are not -- and Check names why a pick leads nowhere. Plus the
     [Category("Card")]
     public class BlockRefRuleTests
@@ -68,7 +68,6 @@ namespace TileStories.Editor.Tests
             var holder = Block(config, "block_18");
             System.Func<string, bool> unread = _ => false;
 
-            Assert.AreEqual(BlockRefRule.Problem.None, BlockRefRule.Check("block_55", holder, poi, built, unread), "the Listen player: in the scroll");
             Assert.AreEqual(BlockRefRule.Problem.None, BlockRefRule.Check("block_15", holder, poi, built, unread), "a Sources block: in the scroll");
             Assert.AreEqual(BlockRefRule.Problem.Blank, BlockRefRule.Check("", holder, poi, built, unread));
             Assert.AreEqual(BlockRefRule.Problem.Blank, BlockRefRule.Check("  ", holder, poi, built, unread));

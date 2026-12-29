@@ -327,7 +327,7 @@ namespace TileStories.Tests
             yield return CardTestInput.TapInView(PageScroll, video.Teaser);
             yield return CardTestInput.Settle(0.2f);
             var owner = _harness.VideoService;
-            Assert.IsTrue(owner.IsCurrent(video.Track) && owner.State == CardVideoState.Playing, "the card's video owner plays the story's clip");
+            Assert.IsTrue(owner.IsCurrent(video.Track) && owner.State == MediaVideoState.Playing, "the card's video owner plays the story's clip");
             Assert.IsTrue(video.PlaysInPlace && video.Panel.Root.resolvedStyle.display == DisplayStyle.Flex, "the player shows where the poster was");
             Assert.AreEqual(DisplayStyle.None, video.Teaser.resolvedStyle.display, "the teaser gave way");
             Assert.AreSame(video.Track, video.Panel.Track, "the panel draws THAT playback");
@@ -336,7 +336,7 @@ namespace TileStories.Tests
             yield return CardTestInput.Tap(takeover.Back.panel, takeover.Back.worldBound.center);
             yield return CardTestInput.Settle(0.3f);
             Assert.IsFalse(takeover.IsOpen, "Back closed the page");
-            Assert.AreEqual(CardVideoState.Paused, owner.State, "leaving the page paused the video it played in place");
+            Assert.AreEqual(MediaVideoState.Paused, owner.State, "leaving the page paused the video it played in place");
         }
 
         [UnityTest]
@@ -356,14 +356,14 @@ namespace TileStories.Tests
             var owner = _harness.VideoService;
             Assert.IsTrue(takeover.IsOpen && !_harness.Sheet.FullView.IsOpen, "the player opened in the full-screen view");
             Assert.IsNotNull(takeover.Page.Q(className: "card-video--full"), "a full-screen player (the video block's own panel)");
-            Assert.IsTrue(owner.IsCurrent(track) && owner.State == CardVideoState.Playing, "the one owner plays the story's video");
+            Assert.IsTrue(owner.IsCurrent(track) && owner.State == MediaVideoState.Playing, "the one owner plays the story's video");
             StringAssert.Contains("The square today", takeover.TitleText, "the head names the video");
             yield return Capture("Taps", "video_player_" + mode, null);
             yield return CardTestInput.Tap(takeover.Back.panel, takeover.Back.worldBound.center);
             yield return CardTestInput.Settle(0.4f);
             Assert.IsTrue(_harness.Sheet.FullView.IsOpen && _harness.Sheet.FullView.BlockKey == blockKey, "Back returned to the story's page");
             Assert.IsNull(takeover.Page.Q(className: "card-video--full"), "the player let go");
-            Assert.IsTrue(owner.IsCurrent(track) && owner.State == CardVideoState.Paused, "...and the story's video paused");
+            Assert.IsTrue(owner.IsCurrent(track) && owner.State == MediaVideoState.Paused, "...and the story's video paused");
         }
 
         [UnityTest]

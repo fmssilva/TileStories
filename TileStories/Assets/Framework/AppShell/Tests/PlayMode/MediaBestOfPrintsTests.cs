@@ -27,11 +27,6 @@ namespace TileStories.Tests
         private PlaceMediaSet _before;
         private string _suffix = "";
 
-        private static readonly (string Place, string Block)[] CaptionBlocks =
-        {
-            ("lamp", "block_55"), ("lamp_military", "block_5"), ("painting", "block_7"),
-        };
-
         private static List<MediaRecord> Records() => new List<MediaRecord>
         {
             new MediaRecord { id = "m_b_anim", kind = MediaRecordKinds.Animation, name = "Lights on at dusk", preview = new MediaPreview { image = "images/paco_gallery_2.jpg" } },
@@ -255,26 +250,6 @@ namespace TileStories.Tests
                 yield return Print("reduced_motion");
                 var look = LookOf(BuiltInBlocks.MediaPreviewBestOf);
                 Debug.Log("[U-MD12c] reduce motion: " + string.Join(", ", look.Motions.Select(m => m.Tile.Record.id + " " + m.Motion + " ring " + (m.Ring != null))));
-            }
-        }
-
-        [UnityTest, Explicit("prints")]
-        public IEnumerator Prints_CardCaptions([Values("before", "after")] string tag)
-        {
-            using (new CardTestInput.FixedGameViewSize(390, 844))
-            {
-                for (int i = 0; i < 120 && Session.Config == null; i++) yield return null;
-                foreach (var (place, block) in CaptionBlocks)
-                {
-                    SelectionEventBus.Clear();
-                    yield return CardTestInput.UntilSettled(Card.Sheet);
-                    SelectionEventBus.Select(place);
-                    yield return CardTestInput.UntilSettled(Card.Sheet);
-                    Card.ShowAt(place, block);
-                    yield return CardTestInput.Settle(1.0f);
-                    yield return CardTestInput.EffectsDone();
-                    yield return Print("captions_" + place + "_" + block + "_" + tag);
-                }
             }
         }
     }
