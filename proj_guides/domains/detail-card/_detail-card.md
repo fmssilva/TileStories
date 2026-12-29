@@ -276,6 +276,9 @@ Estados vazios: secção sem blocos não aparece; a barra só com ≥ 2 secçõe
 **Passos do agente:** §2.4; o plano diz o que o «Watch» abre hoje e o seu dono antes de lhe mexer.
 - **Prova:** `screens/dc-14-stories-block.jpg` (**ver aqui:** a imagem da história) → item → ‹ na mesma página, 4 looks; `CardStoryMediaGalleryTests`.
 
+**Da revisão geral 29 Dez (a confirmar / defeitos):**
+- Defeito: o `BlockMediaRule` ainda lê `zoom_image` (vista apagada). Rec.: limpar na próxima ronda do cartão. `TestEvidence/review_29dez/img/cartao-09.jpg`
+
 ### R5 · U-CL-CARD-3 E2b · S
 **Objetivo (estado final):** o texto das histórias só com peças do kit (`TsList`, `TsNotice`/`TsPanel`); a entrada dos elementos por `UiMotion.Enter`; a capitular em tokens.
 **Decisões tuas:** já tomadas: plano U-CL-CARD-3 (28 Dez). Por tomar: nenhuma.
@@ -292,6 +295,9 @@ Estados vazios: secção sem blocos não aparece; a barra só com ≥ 2 secçõe
 
 **Plano aceite (29 Dez):** passos 1–8 do plano do agente, perguntas pela recomendação: (1) o kit ganha `TsScrollPage.Over(layer, rootName, overline, owner)` — o `PageView` nasce no kit, como `TsItemPage.NewView`; nenhum domínio compõe esqueleto; (2) o deslizar entre irmãos fica, como opção do kit `TsScrollPage.Turns(can, turn)` (dono dos gestos: `Services/Runtime/Gestures`); o cartão deixa de ter `SwipeGrab` próprio; (3) Paths alargados a `Services/*`, `kit.md` e `render_index.py`. Mostrar: só `d:` abre a página do item com a moldura (DC-245); `m:`, `@area` e pontos ficam com os cantos na imagem do cartão, sem zoom.
 
+**Da revisão geral 29 Dez (a confirmar / defeitos):**
+- Defeito: a vista cheia fica sem título na barra. Rec.: título + caminho na cabeça do `TsScrollPage.Over`. `TestEvidence/review_29dez/img/cartao-08.jpg`
+
 ### R7 · U-CL-CARD-3 C′ (navegação) · M
 **Objetivo (estado final):** barra, cromo, chip do tempo e `FloatingSlot` são peças do kit; a navegação do cartão é a barra + o bloco «Contents»; o chip do modelo posto assenta pelo topo visto a meio ecrã.
 **Decisões tuas:**
@@ -301,6 +307,10 @@ Estados vazios: secção sem blocos não aparece; a barra só com ≥ 2 secçõe
 - **Prova:** `screens/dc-15-card-navbar.jpg`, `dc-02-full-card-top.jpg` ao lado do Unity, 4 looks; `PoiCardNavBarSceneTests`, NavFacetRuleTests.
 
 **Plano aceite (29 Dez):** plano do agente (`TestEvidence/rounds/U-CL-CARD-3-C/plan.md`); o botão Média já existia desde a R2, passa só para `NavBarRule.Entries` (contagem dos registos do lugar). Apaga também o que só servia os 7 elementos (NavChipRow, NavFacetBar, NavElementRegistry, NavSlotRule, NextUpRule, ProgressMapRule, BarSheetRule, NavFacetRule, NavLabelRule, botão de menu da cabeça). Perguntas pela recomendação: (A) Tabs/Pages com a barra desligada leem como Scroll; (B) só se tiram os campos (ficheiro antigo com elemento apagado → barra; barra desligada de propósito fica desligada); (C) e (F) Paths alargados (TimeControlSceneTests, `Services/Runtime/Words` para as palavras mortas `nav_next_up*`); (E) a linha PointerUp crua do `CardChromeView` vai para a R8/kit (forma nova de `Gesture`). Corrige também os testes já partidos que procuram `Nav_text_tabs_big` e o `CardNavGalleryDefinitions` com tipos apagados na R2. Prova NavFacetRuleTests sai (a regra apaga-se).
+
+**Da revisão geral 29 Dez (a confirmar / defeitos):**
+- Defeito (a confirmar com a linha de leitura): a barra acende a secção errada com a História à vista. `TestEvidence/review_29dez/img/cartao-07.jpg`
+- Defeito: no Full escuro «Media» às vezes falta na barra. Rec.: investigar antes de fechar a navegação. `TestEvidence/rounds/U-APP-TOUR/tour_card.jpg`
 
 ### R8 · U-CL-CARD-3 D′ (folha e fecho) · M
 **Objetivo (estado final):** o papel do cartão é a superfície `sheet` do kit, a luz do aro é a `TsReadingLight`, os estilos de secção vêm das cores de família do kit, e não há `CardTokens.uss`; o que fica no cartão está fora das baselines do kit_lint, dos tokens e do owner_lint.
@@ -322,6 +332,9 @@ Estados vazios: secção sem blocos não aparece; a barra só com ≥ 2 secçõe
 
 **R8b plano aceite (29 Dez):** plano do agente (`TestEvidence/rounds/U-CL-CARD-3-D2/plan.md`), opção B: `TsWash` (nível 1, Editor 1.2.2 «Wash», início plano/fade/bands/wave/tiles), todos os seguimentos da R8, blocos mortos fora; `Navigation`, `Visit`, `CardParts`, `Components.uss`, `SectionStyleRule` e `OpenSectionView` saem das baselines; blocos só de layout ficam como classes de domínio permitidas pelo nome. Causas certas dos vermelhos: cenas com `Guides.uss` apagado + campo `tokens:` órfão; teste à espera da secção Media (não existe desde md-25); `media_preview` fora de `Ordered`; limiar de contagem; vista cheia em papel desde e58f5b3 (o teste está velho, o tema fica). «Media» que some: o teardown deixa o `MediaService` com lista vazia → corrige-se no serviço. «today» cortado → opção Fit no `TsTimeline`. `PathFor`: só rondas com ficheiro aberto escrevem na pasta seguida. Diagnostica também ThemeParity, GlassRoleGuard, OneGlassCensus e PoiCardLiveUpdate. **Nova R8c U-CL-CARD-3-D3:** `PoiCard.uss` e `Media.uss` fora da baseline com opções novas do kit (aro e elevação da moldura do bloco, texto sobre imagem, capitular, sombra da secção).
 
+**Da revisão geral 29 Dez (a confirmar / defeitos):**
+- Defeito: o título «Ribeira Palace» lê-se através do painel do Guia sobre o cartão. Rec.: superfície opaca no dono (ver `guide/_guide.md`). `TestEvidence/rounds/U-APP-TOUR/tour_guide.jpg`
+
 ### R9 · U-DC29 parte 1 · M
 **Objetivo (estado final):** em repouso a imagem do herói continua por trás do painel do Guia até ao topo da faixa de azulejos e esvai-se no papel; palavras e painel no sítio (cabeça a ~387 pt).
 **Decisões tuas:** já tomadas: DC-324/325, DC-329, DC-330. Por tomar: nenhuma.
@@ -341,3 +354,8 @@ Estados vazios: secção sem blocos não aparece; a barra só com ≥ 2 secçõe
 5. **Secções da barra** (aberta na Nav bar §1): o print tem Guide · About · Stories · Media · Games · Visit; a MD-228 diz Guide · About · Media · Animate · Stories · Games, com o Visit no fim do About. **Recomendo** a da MD-228 quando o Animate existir (bloco D da Média); até lá fica a do print.
 
 ### Notas
+
+## Em aberto (sem ronda)
+- Bloco História como dc-14: «Watch», «Tell it on the wall» e «Stories here» não existem no Unity e não têm ronda. Rec.: uma ronda S antes da R9/R10. `TestEvidence/review_29dez/img/cartao-07.jpg`
+- «Watch» do bloco História: o que abre, o vídeo da Média ou a visita do Guia? Por decidir. `TestEvidence/review_29dez/img/cartao-07.jpg`
+- Pé: «Learn more» e «Suggest a correction» continuam por conferir (DC-14; a R8 fechou sem os ver). Rec.: conferir na R8b/R8c. `TestEvidence/review_29dez/img/cartao-01.jpg`

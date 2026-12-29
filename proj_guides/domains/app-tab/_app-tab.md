@@ -49,6 +49,14 @@ Fonte: auditoria U-KIT-SCAN (21 Dez), `TestEvidence/rounds/U-KIT-SCAN/fixes.md` 
 | U-KIT-TOUCH-TOKEN | `--ts-touch-target` (alvo de toque, fora dos prefixos de nível) passa a um nome com prefixo (`--ts-el-*` ou `--ts-size-*`) e os 5 .cs que o leem mudam juntos; tira-o do `token_lint.baseline` (pedido pela U-WC2-DEPTH: `WorldPiece.cs` ficou com `Baseline: kept`) | S, sem Unity; por planear |
 | Por domínio | F15 world-container → v2 (`world-container/_world-container.md` §11), F16 → U-SETTINGS (`settings/_settings.md`), F17 WallTime, F18 Find, F19 Cartão (rondas de área) | nas rondas de cada domínio |
 
+**Da revisão geral 29 Dez (a confirmar / defeitos):**
+- Folha final dos Helpers (`domains/rondas/helpers_final.html`, desde 25 Dez), 6 escolhas. Rec.: (a) luz da borda 0,5 dourada em elipse; (b) diagonal do boneco é o teu olho (alternativa seta reta); (c) «Next» = CTA do kit; (d) respirar do frame 0,55/0,14; (e) traço na parede 5 pt; (f) raios do objetivo ficam, provar no tablet. `TestEvidence/review_29dez/img/kit-04.jpg` `TestEvidence/review_29dez/img/kit-05.jpg` `TestEvidence/review_29dez/img/kit-06.jpg`
+- Barra de topo sobre página a rolar: texto meio visível por baixo do caminho. Rec.: aceitar (o automático foi decisão tua). `TestEvidence/review_29dez/img/kit-02.jpg`
+- Gestos: «carregar o Azu» 0,35 s e menu 0,5 s ficam dois limiares (tomada pela rec.). Confirmar só no tablet. `TestEvidence/review_29dez/img/kit-11.jpg`
+- Sub-row: badge do tipo escolhido e escolhas poço/período, tirar ou repor? Por decidir (exceção `SubRowLooks` da U-HEALTH; sem rec.). `TestEvidence/rounds/U-APP-TOUR/tour_card.jpg`
+- Defeitos: título do painel quase invisível no Playful claro; seta 3D Premium pálida. `TestEvidence/review_29dez/img/kit-06.jpg`
+- Defeito: caixa branca do mini-plano debaixo da cabeça da doca aberta. `TestEvidence/review_29dez/img/kit-03.jpg`
+
 ## Regras de todos os ecrãs
 - **Receita para planear uma página, uma funcionalidade ou um domínio** (22 Dez; vai em todos os pacotes):
   1. **Esqueleto:** procura no `kit.md` o esqueleto (nível 5) que serve; a página é esse esqueleto + dados. Não serve → compõe um esqueleto novo no kit a partir das maiores peças, com tudo de origem: `PathPage` (abre do botão, fecha para ele, caminho, ‹, volta como deixaste), movimento pela porta `UiMotion.Of`, toques pelo `TsTap`, rolar pelo `TsScroll`; só depois o usa a página.

@@ -112,3 +112,7 @@ Os `[X]` da Média e de `find.view` mudam-se no seu ecrã e gravam para todos (S
 - **Saiu:** «Exploring together?», «Tips stay until I tap them», «Azu's place» (SE-34); as barras de pormenor dos nomes e das setas e o grupo «Later» (domínio LOD, SE-44); a Captions própria do guia (passa a `sound.captions`).
 - **Não é definição:** filtros da Média e da Pesquisa (SE-10), «Try asking» (ajuda do painel), Then and now no item, os valores por omissão do autor da Média (1.2.9).
 - **Memória** (nunca nas Definições; o Editor mostra «What the app remembers»): consentimento, estudo (adaptação, condição), retoma da Média (MD-662), o que o guia já contou (DC-347), My list, pesquisas recentes (`TileStories.recent_searches`), estado local do cartão (`ts.card.*`), ajudas já vistas (`ts.guide.drag_home_shown`, guidance), «já disse uma vez» (`visitor.once.*`, SE-26), packs descarregados (ficam no New visitor).
+
+## Em aberto (revisão geral 29 Dez)
+- Definições não abrem (só aparece a parede): a página ainda não existe (U-SET3; antes U-SET2, Editor). Rec.: depois dos inquéritos ou com eles, antes do estudo. `TestEvidence/rounds/U-APP-TOUR/tour_entry.jpg`
+- Cerca de 17 chaves sem leitor (Guia, Parede, voz, música). Rec.: cada uma ganha leitor na ronda do seu domínio. `TestEvidence/rounds/U-APP-TOUR/tour_entry.jpg`

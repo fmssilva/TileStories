@@ -31,3 +31,12 @@ Next rounds:
 | U-GUIDE-SCREEN-KIT | the screen jump (`MascotJumpView`) leaves the domain: a kit part or `Helpers.Show(Trail)` on the screen layer for its comet, its ink by tokens; clears its 3 `kit_lint.baseline` lines | S/M, Unity |
 
 Demo: App › 1.2.8 › Azu in the world (▶). Tests: `AzuWorldSceneTests`, `ChosenPlaceGuideSceneTests`, `OneAzuSceneTests`, `GuideShowSceneTests`, `ShowPathSceneTests`, `AzuWorldSpotTests`, `MascotPresenceTests`.
+
+## Em aberto (revisão geral 29 Dez; a confirmar e defeitos)
+- Azu depois do «show» no cartão: sentado (o cartão deixa espaço) ou de pé? Teste vermelho (`AzuOnCard` Sit, U-HEALTH). Rec.: de pé, não mexe no cartão. `TestEvidence/review_29dez/img/app-04.jpg`
+- Azu no balão do On tap Playful pousa sobre a foto e o título. Rec.: contornar o painel e pousar ao lado. `TestEvidence/review_29dez/img/app-06.jpg`
+- Painel do Guia com conversa: deixa ver o texto, sobe a ~15 % do topo e a cabeça está errada. Rec.: superfície opaca (dono: kit), teto de 40 % com rolagem sob a cabeça, cabeça «Answering you…» (DC-342/362/365). `TestEvidence/review_29dez/img/app-03.jpg`
+- Bolha «Drag me home» por cima do texto (Playful escuro). Rec.: só aparece fora do conteúdo. `TestEvidence/review_29dez/img/app-04.jpg`
+- Tomadas pela rec. na U-CL-GUIDE-WORLD: o Azu é sempre UI do ecrã sem balão no mundo; sem espaço sai em vez de tapar; rasto 0,25 s; no Premium fica em casa e olha (DC-197). `TestEvidence/review_29dez/img/app-01.jpg` `TestEvidence/review_29dez/img/app-08.jpg`
+- Sem bloco «Audio guide» no cartão: o áudio do lugar é a linha de áudio da Média (R3). Rec.: manter. `TestEvidence/review_29dez/img/app-04.jpg`
+- Aviso no Editor quando duas pistas `d:` ficam a menos de ~4 palavras (a mão não chega a andar). Rec.: sim, na ronda do Guia/Editor. `TestEvidence/review_29dez/img/app-05.jpg`

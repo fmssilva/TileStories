@@ -23,3 +23,9 @@ State: built (look OT-01..134, `ontap_close_check.md`); in the world through the
 Conflicts settled (newest taken): `_world-container.md` §12 (22 Dez) «perdida: On tap esvai» vs §19 R7 (25 Dez) «o painel congela no vidro» → frozen. Round U-CL-WALL-WORLD Acceptance 7 «hints follow `wall.hints`» vs §18 + `WallRegistrations` → `wall.pointers`.
 
 Demo: App › 1.2.8 › On tap in the world (▶ `OnTapWorldDemo`: open, Media open, beside a laid piece, squeezed 2 m, off screen 4 m, away, lost, closed by ‹). Tests: `OnTapWorldSceneTests`, `OnTapFlowTests`, `OnTapSceneTests`, `PanelLiftRuleTests`.
+
+## Em aberto (revisão geral 29 Dez; detalhe em `_todo.md`)
+- Faixa dourada do título no Playful. Rec.: seguir a maqueta ot5, sem faixa. `TestEvidence/review_29dez/img/mundo-03.jpg`
+- Balão Playful mais pequeno que a ot5 e sem subtítulo. Rec.: ronda de aspeto do On tap, pelos tokens `--ts-cmp-place-float-*`. `TestEvidence/review_29dez/img/mundo-01.jpg`
+- Defeito: em Away o mini-mapa tapa o canto do painel (`WallPlanFlow.Seat`). `TestEvidence/review_29dez/img/mundo-02.jpg`
+- Azu em cima do título do balão no Playful: decisão em `../guide/_guide.md`. `TestEvidence/review_29dez/img/mundo-04.jpg`

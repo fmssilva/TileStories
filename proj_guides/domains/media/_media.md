@@ -8,11 +8,22 @@ A galeria de um lugar, a página de cada item e as suas versões na parede.
 | Bloco | Secções | Unity (linhas) | Próxima ronda |
 |---|---|---|---|
 | A · Galeria | §1–5 | 63 ✓ · 2 n/a (`feature_check.py media 1-5`) | ✓ fechado (9d91bff) |
-| B · Item | §6–13 | 77 ✓ · 16 ~ · 17 ✗ · 1 n/a | planear a seguir ao A: escolhas do visitante (Settings), continuar/capa, planta do 360, cor por ponto |
-| C · Parede | §14–17 | §15 ✓; §14, 16, 17 ✗ (World page da média não existe; `U-MD-C-AUDIT/gaps.md` M1–M8) | **espera o contentor no mundo v2** (22 Dez: sem páginas soltas no mundo; `world-container/_world-container.md` §11); Q1 selo sim, Q2 = MD-234, Q5/Q6 resolvidas lá |
-| D · Animate | §18–19 | regras + Editor ✓; página, parede a tocar, dados ✗ (`U-MD-D-AUDIT/gaps.md` G-D1–D7) | **mais tarde** (22 Dez: depois dos blocos A–C); o botão Animate dentro da página já existe (§12); a página Animate (§18) usa o esqueleto da galeria |
+| B · Item | §6–13 | 77 ✓ · 16 ~ · 17 ✗ · 1 n/a; quase (29 Dez) | U-MD-TIDY (título, nome por língua, capítulos, mosaico em branco, desvanecer do painel, etiquetas) + reprint dos 7 tipos; B2 só depois das Definições |
+| C · Parede | §14–17 | quase: item e galeria na parede feitos no contentor (U-MD10, U-MD11, U-MD-3D-WORLD, 26 Dez) | prints de então-e-agora e animação na parede; pontos na peça e etiqueta do sítio (md-31) |
+| D · Animate | §18–19 | por fazer: regras + Editor ✓; luzes, página (md-14), parede a tocar (md-29), cor da família e dados ✗ (`U-MD-D-AUDIT/gaps.md` G-D1–D7) | depois da U-MD-TIDY, com o domínio marcadores/regiões/animações no mundo |
 | E · Entradas e Guia | §20–25 | §22, 23, 25 ✓ (prints 4 looks); §20, 21, 24 ✗/~ (`U-MD-E-AUDIT/gaps.md` G-E1–E6) | pílula «na parede» no About (S), leitura sozinha (M); §21 é do Guia, §24 da Guidance. **22 Dez:** as 3 perguntas do E (Mini por cima da barra, §24 para a Guidance, maqueta do §20) decidem-se quando chegarmos ao bloco E, com prints |
 | Parede inteira | §26 | por auditar | no fim do domínio |
+
+**Por tipo (29 Dez, revisão geral): domínio aberto; A fechado, B e C quase, D por fazer.**
+| Tipo | Ecrã | Parede | Falta |
+|---|---|---|---|
+| Foto | ✓ | ✓ encaixa/flutua, See through | pontos na peça e etiqueta do sítio (md-31) |
+| Vídeo | ~ | ~ barra + legenda ✓ | fila de capítulos nos vídeos vindos do cartão; tamanho da peça; Continuar / capa / «começa em» |
+| Áudio | ✓ (29 Dez) | fica no ecrã | capa do Mini e do palco sem poster; `MediaService.Holding` nunca limpo; duração/capítulos na linha |
+| 3D | ~ (print 21 Dez) | ✓ | modelo leve (< 8 MB) para a lâmpada; moldura de câmara por parte; retomar tour |
+| 360 | ~ (print 21 Dez) | fica no ecrã | botão «Plan» + planta do autor (`media.plans`, `on_plan`); retomar |
+| Então e agora | ✓ (print 21 Dez) | ? (código aceita, sem print) | print na parede |
+| Animação | ~ lista toca, imagem parada | ✗ | luzes (pintor), cor da família, página Animate (md-14), parede a tocar (md-29), dados de rascunho (G-D1..D7) |
 
 ## Plano por rondas (por esta ordem)
 Cada ronda: o que faz, as secções e as imagens a abrir (com **ver aqui**), e o print que a prova no fim. Dependências de outros domínios entre parênteses (vivem no doc deles).
@@ -104,6 +115,9 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 
 **Por decidir:** nada.
 
+**Da revisão geral 29 Dez (a confirmar / defeitos):**
+- 3D, áudio e 360 ficam no ecrã ou vão à parede por tipo: 360 e áudio ficam no ecrã; foto, vídeo, então-e-agora, animação e 3D vão (tomada pela rec., U-MD10/3D-WORLD). `TestEvidence/review_29dez/img/media-12.jpg` `TestEvidence/review_29dez/img/media-14.jpg`
+
 ### Notas
 
 ## 2. Painel de filtros
@@ -189,6 +203,9 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 
 **Decidido 22 Dez (barra de topo + filtros):** a barra de topo da página passa a aceitar, como opção, a barra de filtros lá dentro: a altura ajusta-se, o degradê de transparência acompanha, sai o espaço a mais entre as duas, e uma linha suave com brilho, forte ao centro e a sumir nas bordas, separa-as. É uma opção do `TsTopBar` no kit (ronda U-KIT-TOPBAR, `_app-tab.md`), não uma peça nova.
 
+**Da revisão geral 29 Dez (a confirmar / defeitos):**
+- Defeito: a barra de tempo quase não se vê. Rec.: subir o contraste no dono (kit). `TestEvidence/review_29dez/img/media-07.jpg`
+
 ### Notas
 
 ## 4. Galeria com a parede à vista
@@ -223,6 +240,9 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 **Decidido 21 Dez:** o «● N» fica só na fita (Q2). A pega vê-se no print grande (Q8: vê-se; o kit não precisou de mudar). Sem «Roomy» na cabeça da doca (Q6: não existe no código).
 
 **Por decidir:** nada.
+
+**Da revisão geral 29 Dez (a confirmar / defeitos):**
+- Galeria na parede: 1.ª peça ao abrir, mais ao rolar; item aberto põe as outras fantasma; a 2.ª peça no mesmo sítio flutua (tomada pela rec., U-MD11). Rec.: manter. `TestEvidence/review_29dez/img/media-13.jpg`
 
 ### Notas
 
@@ -321,6 +341,10 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 
 **Por decidir:** nada.
 
+**Da revisão geral 29 Dez (a confirmar / defeitos):**
+- Etiquetas nas teclas do item: decidido 21 Dez «sem etiqueta», mas as maquetas e a U-KIT-ITEM pedem «Animate · 3 / Compose / On the wall / Full». Rec.: etiqueta quando cabe (regra «When they fit» do kit). `TestEvidence/review_29dez/img/media-03.jpg` `TestEvidence/review_29dez/img/media-06.jpg`
+- Defeitos: ids como nomes (`m_anim_1`), mosaico em branco na barra de itens e linha cortada no topo do painel (falta o desvanecer). Rec.: U-MD-TIDY. `TestEvidence/rounds/U-APP-TOUR/tour_media.jpg`
+
 ### Notas
 
 ## 7. Vídeo
@@ -361,6 +385,10 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 **Visto no print 21 Dez (a corrigir):** Falta o cartão «Make it yours» da maqueta (visto no print 21 Dez) → B1.
 
 **Por decidir:** nada.
+
+**Da revisão geral 29 Dez (a confirmar / defeitos):**
+- Defeito: o título do vídeo sai cortado. Rec.: U-MD-TIDY. `TestEvidence/rounds/U-APP-TOUR/tour_media.jpg`
+- Vídeo vindo do cartão sem a fila de capítulos (também em `_todo.md`). `TestEvidence/review_29dez/img/media-07.jpg`
 
 ### Notas
 
@@ -438,6 +466,10 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 **Visto no print 21 Dez (a corrigir):** Faltam o título «The Ribeira Palace» e o cartão «Make it yours»; a lista aparece sem Parts (Q5) → B1.
 
 **Por decidir:** nada.
+
+**Da revisão geral 29 Dez (a confirmar / defeitos):**
+- Defeito: no 3D por partes as etiquetas sobrepõem-se ao ponto 2. `TestEvidence/rounds/U-APP-TOUR/tour_media_2.jpg`
+- Sem prints de 3D, 360 e então-e-agora no ecrã desde o esqueleto (25 Dez). Rec.: reimprimir os 7 tipos, ecrã e parede, 4 looks. `TestEvidence/review_29dez/img/media-09.jpg` `TestEvidence/review_29dez/img/media-10.jpg` `TestEvidence/review_29dez/img/media-11.jpg`
 
 ### Notas
 
@@ -606,6 +638,10 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 
 ![3D](screens/md-27-item-wall-3d.jpg)
 
+**Da revisão geral 29 Dez (a confirmar / defeitos):**
+- 3D na parede: 20-60 % do lado curto fora do sítio, anel elipse ao pé, sem moldura, volta em 30 s, cantos dourados = sítio (tomada pela rec., U-MD-3D-WORLD). Rec.: manter. `TestEvidence/review_29dez/img/media-14.jpg`
+- Verbo vazio no mundo: o Editor diz «Not in the world», o runtime faz «auto». Rec.: alinhar ao Editor. `TestEvidence/review_29dez/img/mundo-15.jpg`
+
 ### Notas
 
 ## 15. Ecrã inteiro e transparência
@@ -663,6 +699,9 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 
 **Decidido 22 Dez:** a página Animate é a única página própria das animações: a galeria com o conjunto Animate (MD-255), no **mesmo esqueleto da galeria** (`MediaGalleryPage`), com os seus filtros (grupo «Wall · Pictures · 3D», «Any time» só com mais de 6; MD-265). Faz-se **mais tarde**, depois dos blocos A–C. As perguntas da auditoria D (cor tijolo/magenta, entrada só com animações, pílula da hora…) ficam para essa altura.
 
+**Da revisão geral 29 Dez (a confirmar / defeitos):**
+- Luzes da animação e cor da família Animate ficam para o bloco D. Rec.: manter lá. `TestEvidence/review_29dez/img/media-05.jpg`
+
 ### Notas
 
 ## 19. Animação a tocar na parede
@@ -704,6 +743,9 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 
 **Decidido 22 Dez:** quando o Guia aponta (ligação) para uma imagem que tem ficha na Média, abre a página do item da Média, a única página de item; não a vista cheia do Cartão. Abre onde o visitante escolheu ver as coisas (Screen ou Wall, a escolha global): no ecrã, a página do item; na parede, a mesma página no mundo (`PagePlace.World`). O teste `ShowPathSceneTests.TheHand_TapsTheBarItem…` passa a esperar isto (ronda U-NAV-CRUMB). **U-MD10:** feito para imagem, antes/agora, animação e vídeo (`WorldMediaRule.Takes`; 3D → U-MD-3D-WORLD; 360 e áudio ficam no ecrã); a página chama só `Item.OpenIn(MediaSettings.PlaceChoice)` e escreve a escolha em `PlaceChanged`; prova na parede: `ShowPathSceneTests.TheGuidesLink_ToAPictureWithAWorldCell_…` e `MediaWorldPageSceneTests`. O convite «On its tiles» põe-no na parede e esconde-se lá ou quando o tipo não vai ao mundo (`Item.PlaceInvite`). LivingRoom: `m_painting_2` (cortejo, fit `w:painting`) e `m_painting_8` (filme, float).
 
+**Da revisão geral 29 Dez (a confirmar / defeitos):**
+- `d:` do Guia = página do item com cantos dourados, nunca zoom no cartão (tomada pela rec., R6). Rec.: manter. `TestEvidence/review_29dez/img/media-04.jpg`
+
 ### Notas
 
 ## 22. Sair com a média a tocar
@@ -716,6 +758,9 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 - **Editor:** 1.2.9 › Leaving while playing
 - **Dados:** só na sessão
 - **Prova:** print ao lado deste; `MiniSceneTests`
+
+**Da revisão geral 29 Dez (a confirmar / defeitos):**
+- Áudio do lugar = linha de áudio da Média; minimizado com som mostra a cara do som, sem som a do lugar (tomada pela rec., R3). `TestEvidence/review_29dez/img/media-01.jpg` `TestEvidence/review_29dez/img/media-16.jpg`
 
 ### Notas
 
@@ -755,6 +800,11 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 - **Editor:** 1.2.9 › Best of · 3.3.4
 - **Dados:** `highlight`
 - **Prova:** print ao lado deste; `MediaEntriesSceneTests`, `MediaBestOfPrintsTests`
+
+**Da revisão geral 29 Dez (a confirmar / defeitos):**
+- Best of logo a seguir aos Quick Facts, 3 mosaicos (1 + 2), tocar em qualquer parte abre a galeria (tomada pela rec.). `TestEvidence/review_29dez/img/media-02.jpg`
+- O cartão já não tem blocos de média do autor; «Show on the wall» e «See it here in 3D» passam para Visit (tomada pela rec., R2). `TestEvidence/review_29dez/img/media-02.jpg`
+- Imagem de história sem registo na Média não abre nada (tomada pela rec., R4). `TestEvidence/review_29dez/img/media-07.jpg`
 
 ### Notas
 > Nota: o print junta três entradas. Só a da esquerda é deste doc: a do meio é do On tap e a da direita é o §20, e as duas estão na forma antiga.

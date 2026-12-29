@@ -58,6 +58,9 @@ As duas barras de baixo (principal e do cartão) e o caminho no topo das página
 
 **Decidido 22 Dez:** os resultados do Find entram no caminho como um tipo novo de página, «results» (U-KIT-SCAN F18). Constrói-se com o domínio da Pesquisa, mais tarde.
 
+**Da revisão geral 29 Dez (a confirmar / defeitos):**
+- Defeito: o caminho repete «Ribeira Palace › Ribeira Palace» no 360 e no 3D. Rec.: corrigir no router. `TestEvidence/rounds/U-APP-TOUR/tour_media.jpg`
+
 ### Notas
 
 ## 4. Caminho no cartão a meio ecrã

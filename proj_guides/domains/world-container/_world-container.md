@@ -483,6 +483,18 @@ Falta alguma coisa a um cliente → entra primeiro no esqueleto e na demo (§19)
 5. **Parede plana:** inclinar e profundidade (setas z, fantasma) desligados numa foto ortográfica sem paralaxe. **Rec.: sim**; ficam mover, escala, torção, ✕ e Repor.
 6. **`CardPreviewStage`** (palco de pré-visualização fora do ecrã, numa RenderTexture, não a parede): **Rec.:** isenção de dono escrita na kit_lint §14 com a razão, em vez de o migrar.
 
+**Da revisão geral 29 Dez (a confirmar / defeitos):**
+- Folha da pele (`domains/rondas/skin_final.html`), por escolher. Rec.: fantasma 0,45; chevron na borda 0,5; encolher o painel apertado 0,7; See through inicial 0,5; desfoque do Full 24; Playful claro com vidro mais tingido (8,5:1; hoje 1,0:1, ilegível). `TestEvidence/review_29dez/img/mundo-08.jpg` `TestEvidence/review_29dez/img/mundo-09.jpg`
+- Moldura A: dourado e brilho mais finos que na maqueta. Rec.: afinar no tablet. `TestEvidence/review_29dez/img/mundo-08.jpg`
+- «Um toque na peça fecha a régua» do See through (MD-233): a regra existe mas ninguém a chama. Rec.: ronda do kit; até lá fecha com ✓, ‹ ou ao fim de 4 s. `TestEvidence/review_29dez/img/mundo-07.jpg`
+- Cartão na parede: falhas G1-G5 resolvidas primeiro no contentor; o realce do «show» passa a ser dos Helpers (tomada pela rec.). `TestEvidence/review_29dez/img/mundo-05.jpg`
+- Valores que ficam para o tablet (R12), com o da maqueta: sombra, setas de mover, rasto do voo, luz do boneco, luz que corre na moldura (tomada pela rec.). `TestEvidence/review_29dez/img/mundo-14.jpg`
+- Defeito: o aviso de parede perdida é mais estreito que a maqueta e o OK não tem linha própria. `TestEvidence/review_29dez/img/mundo-10.jpg`
+- Defeitos na planta: a barra da parede sai em troços no Panorama e o brilho da borda é uma elipse grande (maqueta: só chevron). `TestEvidence/review_29dez/img/mundo-11.jpg`
+- Defeito: boneco meio por baixo da barra no telemóvel deitado. `TestEvidence/review_29dez/img/mundo-12.jpg`
+- Defeito: no Premium claro a barra da peça bate na pílula «Through time». `TestEvidence/rounds/U-APP-TOUR/tour_world.jpg`
+- Pequenos: o painel apertado que vai para a doca não tem teste; o Panorama não tem foto própria; a demo do See through mostra o id «m_see» em vez do nome. `TestEvidence/review_29dez/img/mundo-07.jpg`
+
 ## 20. v2 · as maquetas: o que ficou decidido (comentários dele, 22 Dez)
 O plano em vigor é o §19; esta secção é o registo dos comentários.
 Folha: `proj_guides/_4.2_TileStories_Lab/design_review/wc2_world.html` (U-WC2-STUDY). Aceite o que não está abaixo.
