@@ -95,3 +95,5 @@ Ordem do BOARD: Kit + Navegação → Cartão → Média → Contentor + On tap 
 - **D4 · O zoom de 1755 e o dia no painel** (construídos, sem lugar na linha nova). Rec.: **tecla «1 Nov 1755 · The morning ›» só em Expert/Deep; linha do dia só se a parede tem eixo Dia.**
 
 ### Notas
+
+- **Conflito com Marcadores (29 Dez, Architect):** o `_markers.md` mantém `TimeMarkersSettings` e a linha 2.4 «Through time» (construídos e decididos); este doc propunha tirá-los. Resolve-se na U-MARK-STATES: o que é aspeto vai para o default do kit, o que é sentido (a parede mostra estados no tempo ou não) fica na parede. Até lá vale o `_markers.md`.
