@@ -64,14 +64,14 @@ It comes before every Lab build of a new feature or redesign. Small fixes skip i
 **Concise:** bullets, one line per decision, no prose. Each block is readable in about 1-2 minutes.
 
 ## 3. Design principles (judge every mockup against them; full rule `30` §3)
-- **Fundamental: only the App tab's styles and elements.** Every piece in a mockup is a real App tab component/material/state (selected, pressed, open…), injected as is. A missing element is designed AS an App tab element (shown in the 1.2 tree on the page), never as a domain look. An improvement is offered as "novo default na tab App" or "override deste elemento" for the developer to pick.
+- **Fundamental: only the App tab's styles and elements.** Every piece in a mockup is a real App tab component/material/state (selected, pressed, open…), injected as is. A missing element is designed AS an App tab element (shown in the 1.2 tree on the page), never as a domain look. An improvement is offered only as "novo default na tab App" for the developer to pick (never a per-page override: `__AI_worker.md` §3 «THE look rule»).
 
 - **Design, look, motion, UX, contrast:** `30` §3 (design serves use; Premium calm dense glass; Playful hand-drawn with meaning; contrast on the real pixels, per-letter, sun wall).
 - **Studies print only phone portrait · Premium light;** styles and formats come in the domain's looks + formats round.
 - Playful stays minimal: drawn lines only on the few lead pieces (panel, CTA); the rest plain/Premium-like (e.g. the guide's chat); compact controls stay compact (a toggle stays a toggle).
 - Motion shown as a 3-4 frame strip (start, mid, end) or a short loop, with its Effects-library preset name; each template/component names its effects (entry, press, page open, parallax, sound, haptic).
 - UX extras: thumb reach; world-space buttons never carry essential controls (they shrink with distance).
-- **Editor:** each option the mockup shows has a home row (lowest owner, domain-centric), edited in place. No per-field override buttons.
+- **Editor:** each content or behaviour option the mockup shows has a home row (lowest owner, domain-centric), edited in place; a look option has none in a domain: it picks the kit default on the App tab. No per-field override buttons.
 
 ## 4. Capture method
 - **Build:** a clean copy of HEAD:

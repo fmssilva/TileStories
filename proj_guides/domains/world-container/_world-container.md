@@ -12,7 +12,7 @@ Ler com `_estudos.md` (estudos e racional). Decisões: `design_review/decisions/
   - **Indicador de borda** (chevron + brilho, AT-41/42/43): a orientação quando o lugar sai do ecrã.
   - **Kit de efeitos** (AT-06/07, FX): entrada/saída do painel (papel «A panel enters»), voo ecrã ↔ parede (WP-62), rebentar (AT-34), Reduzir movimento.
   - **Escala** («ladder» de tamanho): 60 cm reais, 20-60 % do ecrã, conteúdo desenhado a 390 px, uma escala (WP-40/42/63).
-- **Tab App vs parede vs cliente (WP-67, decidido):** a tab App define (1.2.11 «In the world»: regras + classes + guiar); a parede só altera (2.5, opcional); cada cliente muda o seu nó. Quem ganha: **cliente › parede › tab App › código**. A pele é do estilo (Premium vidro denso, Playful papel/mão, AT-17); a pele nunca muda regras.
+- **Tab App vs parede vs cliente (WP-67, decidido):** a tab App define (1.2.11 «In the world»: regras + classes + guiar); a parede só altera (2.5, opcional); cada cliente muda o seu nó. Quem ganha: **cliente › parede › tab App › código** (só regras e números de comportamento; o aspeto nunca: é o default do kit, `__AI_worker.md` §3). A pele é do estilo (Premium vidro denso, Playful papel/mão, AT-17); a pele nunca muda regras.
 
 ## 2. Clientes
 Legenda das peças: Â âncora · L linha · T tamanho (classe) · V virar · S solver+escada de encaixe · E escada (rank) · G gestos · H esconder sob controlo · B guiar na borda · F entrada/saída.

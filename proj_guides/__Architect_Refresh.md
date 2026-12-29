@@ -40,7 +40,7 @@ Ler depois de cada compactação e sempre que o developer pedir. §0-§7 = resum
 - Sem limite de perguntas: todas as decisões que ele tem de tomar, cada uma com recomendação; conciso mas completo.
 - O conteúdo em palavras, nunca só códigos; nomes claros dos docs (o domínio em palavras).
 - Perguntas 🔔: primeiro o que a funcionalidade faz, depois a recomendação. Nunca formulários.
-- Modo contínuo: não parar à espera; decidir pela recomendação e reportar.
+- Modo contínuo: não parar à espera; decidir pela recomendação e reportar (nunca num aspeto do kit: fica o default até ele decidir, `__AI_worker.md` §3).
 - Cada relatório acaba com a tabela: bloco · estado · «Validado por ti?» (✅ / ❌ / técnico).
 - Blocos técnicos (AR, serviços, rede, exportação, voz, inquéritos, testes): sem página; orientação curta no chat antes e depois.
 - Docs e regras sempre v1: sem históricos nem changelogs.
@@ -57,13 +57,13 @@ Ler depois de cada compactação e sempre que o developer pedir. §0-§7 = resum
 7. **Pele = linguagem da maqueta (casa `visual-check` §1):** hierarquia, material, cor e luz iguais; tamanhos pelos tokens; estrutura e função da página ficam. Folha lado a lado por ecrã (maqueta | Unity); o que está errado corrige-se no dono antes do commit; a linguagem não cabe → para, 🔔 a ele com os dois prints.
 
 **Build:** implementar e compilar → **volta visual** (prints de cada ação, julgados como design; `visual-check`) → print feio bloqueia → testes da funcionalidade → commit.
-- O design serve o uso; só elementos da tab App (elemento → override → elemento novo que ele decide); imagens grandes atrás, volume, um ponto focal; contraste de texto ≥ 4,5:1 nos píxeis finais (opacidades só no tema); cada toque responde, Reduzir movimento respeitado; uma só maneira de fazer cada coisa; Editor: cada linha muda a app, tudo dentro do seu componente.
+- O design serve o uso; só elementos da tab App (elemento → novo default do kit ou elemento novo, que ele decide; nunca um override numa página); imagens grandes atrás, volume, um ponto focal; contraste de texto ≥ 4,5:1 nos píxeis finais (opacidades só no tema); cada toque responde, Reduzir movimento respeitado; uma só maneira de fazer cada coisa; Editor: cada linha muda a app, tudo dentro do seu componente.
 
 **Vigiar:** nenhum agente fica mais de 30 min sem linha de estado. Ao lançar um agente, marco um lembrete de 30 min; sem linha nova no `.progress.md` → pergunto-lhe logo (SendMessage) o que faz e o que falta.
 
 **Domínio a domínio (29 Dez, ele):** fecha-se um domínio de cada vez (no máximo 2 em paralelo) com um doc de decisão final validado por ele (maqueta | demo | app real por decisão); ver BOARD «MODO NOVO».
 
-**O valor por omissão decidido na demo é o valor da app (29 Dez, ele):** nenhuma página cliente escolhe, sobrepõe ou tem omissão própria para um aspeto do kit; recomendação minha nunca vira valor do kit sem ele decidir.
+**Regra do aspeto (29 Dez, ele; manda sobre todas):** o aspeto só se muda no default global do kit; demo e clientes sem argumentos de aspeto. Texto único: `__AI_worker.md` §3 «THE look rule».
 
 **App real primeiro (29 Dez, ele):** uma ronda de kit ou de tab App só fecha com prints da **app real** (cena LivingRoom) de cada ecrã que usa o elemento, ao lado da demo; a demo sozinha nunca prova nada.
 

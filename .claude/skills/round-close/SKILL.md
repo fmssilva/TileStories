@@ -12,7 +12,7 @@ description: TileStories worker's final report - 8 short fields, acceptance with
 3. **Runs:** tier, fixtures, time, server «nudge» count.
 4. **Paths:** changed/added/deleted, one per line.
 5. **Decisions taken:** once each + reason; conflicting or missing decision IDs; proposed Editor index changes.
-6. **Questions:** feature in one sentence → decision → options + consequences → recommendation (taken).
+6. **Questions:** feature in one sentence → decision → options + consequences → recommendation (taken; a look: the kit default stays until he decides, `__AI_worker.md` §3).
 7. **Not verified:** what, why. Never blur "re-ran" with "a guide said". Any `> CTX ALERT` line.
 8. **Commit message:** one imperative line, ~50-72 chars, no codes, no trailer.
 - Only if true: a script worth adding to `tools/`; a rule that was wrong or unclear, with the exact new text.

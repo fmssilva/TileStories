@@ -1,6 +1,6 @@
 # U-KIT-USE-AUDIT · local look and structure that should be kit (27 Dec 2026)
 
-The rule: client pages only call kit skeletons and components; a kit part uses the biggest kit part that fits, down to tokens.
+The rule: client pages only call kit skeletons and components, with no look arguments (`proj_guides/__AI_worker.md` §3); a kit part uses the biggest kit part that fits, down to tokens.
 Scope: `TileStories/Assets/Framework/<Domain>/Runtime` (+ .uss/.uxml) for Card, Media, Wall, WallTime, Guide, Find, AppShell,
 PoiEditor, World container (`Wall/Runtime/Panel/World`, `Wall/Runtime/Rules/World`). Read-only on code; no Unity.
 Paths below are under `Assets/Framework/<Domain>/Runtime/` unless they say otherwise.

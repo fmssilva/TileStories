@@ -19,7 +19,7 @@ description: Adding or changing a TileStories POI Editor row, table, popup, noti
 
 ## 3. Behaviour
 - **Edit in place:** a list is its accordion (collapsed row = table line). No summary table above. Cross-cutting views read-only, linking back.
-- **Modes, no per-field clicks:** the scope bar decides where edits land; variation declared in code. No "Override"/"Vary by" buttons. Robustness = visibility (tint, marks, counts) + Undo. Count clicks.
+- **Modes, no per-field clicks:** the scope bar decides where edits land; variation declared in code. A kit look row lives only on the App tab (one default for the app); the scope bar never lands it on a wall, domain or client node (`__AI_worker.md` §3). No "Override"/"Vary by" buttons. Robustness = visibility (tint, marks, counts) + Undo. Count clicks.
 - **Every row:** (i), default, one Undo step, save, live sync, Test guide.
 - **Show it, per element (Unity):** one ▶ on the element's foldout header (an On-tap recipe, a panel, a sheet), never one per row. It opens that element on the Game view in the state its rows need; live sync then shows every row's change at once.
   - A row gets its own ▶ only when its effect needs a trigger to be seen: a sound or haptic (Try it), an entrance or exit (Replay), a timed or first-run moment.

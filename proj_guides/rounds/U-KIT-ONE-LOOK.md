@@ -20,7 +20,7 @@ Do:
    - `CardNavBarSettings.indicator` and similar client look settings are deleted, with a data migration if they are stored.
 4. **Demo = app:** each App tab demo row builds its part through the same factory or skeleton a client uses, with the app defaults. Options are shown only on the option sheets, never in the «as the app» row.
 5. **Guards:**
-   - `kit_lint`: a new rule makes it red when a file outside the kit sets a look member (the list comes from the inventory). The baseline only shrinks.
+   - `kit_lint`: a new rule (§27) makes it red when a file outside the kit sets a look member (the list comes from the inventory), **demo pages included (`/Dev/` is read, unlike §8)**: constructor/initializer settings, look enums (e.g. `Bar.OverMedia`), settings fields (e.g. `CardNavBarSettings.indicator`). The baseline only shrinks and holds only his decided exceptions (e.g. `TsPointLayer` no-frame).
    - A PlayMode test compares the resolved style of each part in its demo row and in its real page: card bar, main bar, top bar (page, over picture, over text), dock head, path list, search, On tap, card paper. The key fields are size, colour, opacity, radius, indicator shape and the gradient stops. They must be equal.
 6. **Guide button rule (developer, 29 Dez):** exactly one picture of the guide mascot on screen.
    - If the mascot is on screen (panel, walking Azu), the Guide button shows the AI symbol ✦.
