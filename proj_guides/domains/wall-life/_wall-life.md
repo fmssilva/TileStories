@@ -201,3 +201,11 @@ Ordem do BOARD (tu, 29 Dez): marcadores + regiões → **vida da parede + Animat
 
 ## Pedido dele, 29 Dez 15:10 (comentários na página v3) · respondido em v4
 - Pacote «wow» antes de 20 Jan, fasquia cinema/jogos de topo, kit de efeitos com maquetas, onde vive no Editor e como se aplica → §3, §4.2, §5, D1. Referências: `references/`; pesquisa: `research/heritage_realestate.md`, `research/murals_playful.md`, `research/reactions_unity_build.md`.
+
+### 29 Dez — decisões dele (comentários na página v4)
+- **Próximo passo:** um «kit de animações» na tab App (página demo), elemento a elemento em Unity, para confirmar o acabamento real de cada efeito antes dos clientes; depois agentes em paralelo aplicam-no na parede final na última semana.
+- **Entardecer:** pode ficar mais escuro.
+- **Estilos:** os tokens são iguais em Premium e Playful por omissão; só há dois estilos onde fizer mesmo sentido.
+- **Pacote wow:** realce de alguns lugares e itens, um Compose fixe e simulações sobre lugar, zona ou parede; nada de linhas e regiões transparentes tipo «paint».
+- **Simulação de um dia** (vinda do Tempo, D4): é daqui.
+- Ronda seguinte: U-LIFE-KIT-1 (plano agora, construção depois da U-KIT-LAYERS).

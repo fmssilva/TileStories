@@ -133,3 +133,9 @@ Tamanhos e números finais afinam-se na sessão de tablet (20 Jan); até lá as 
 5. D4 explicado: o marcador uGUI dentro do contentor do mundo, a ordem/distância pela regra de camadas (WorldStackRule) e o LOD entre uGUI e contentores.
 6. Ligações a outros domínios: Tempo, LOD, Pesquisa/filtros, On tap, Guia, contentor do mundo.
 7. Atualizar este doc com as decisões finais só depois de ele rever as maquetas finais.
+
+### 29 Dez, 23h — comentários dele na página v4
+- Concorda com as recomendações em geral; **D10-D15 aceites**.
+- **D16 (pontos < 44 pt) não fecha:** mais estudo. O visitante pode estar longe (sentado num banco) e ver os marcadores pequenos e juntos; pede uma «lupa» quadrada ou num painel que amplia essa parte da parede, com LOD mais denso e mais labels lá dentro; juntar a opção painel + «foto da lupa no sítio do toque». Várias versões, UX simples, fácil de implementar.
+- **Legenda global:** foca no que o visitante tem de decorar. Duas dimensões com nome claro: 1.ª **categoria do lugar** (cores e símbolos), 2.ª **estado do lugar** (o que cada linha/aro significa). Uso das cores explícito.
+- Próximo: v5 — passagem funda pelas 6 dimensões (design/kit, código, Editor, dados, settings, navegação) + D16 + legenda revista.

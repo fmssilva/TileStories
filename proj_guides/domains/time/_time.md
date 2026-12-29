@@ -97,3 +97,11 @@ Ordem do BOARD: Kit + Navegação → Cartão → Média → Contentor + On tap 
 ### Notas
 
 - **Conflito com Marcadores (29 Dez, Architect):** o `_markers.md` mantém `TimeMarkersSettings` e a linha 2.4 «Through time» (construídos e decididos); este doc propunha tirá-los. Resolve-se na U-MARK-STATES: o que é aspeto vai para o default do kit, o que é sentido (a parede mostra estados no tempo ou não) fica na parede. Até lá vale o `_markers.md`.
+
+### 29 Dez, 23h — comentários dele na página v3
+- **Período vs ano (T1):** cada lugar tem a sua fita temporal. Ano → o estado desse ano. Período → mostrar os lugares que **intersetam** o período, com a info de todos os anos dentro dele; estado mostrado = o do início do período, **ou** o developer escolhe o «ano capa» de cada lugar por período. Estudar e recomendar.
+- **Aspeto de marcadores, categorias e estados → domínio Marcadores** (o Tempo só diz o ano/estado).
+- **Filtros da Média vs tempo:** ver se a lógica dos filtros da galeria (fotos ao longo do tempo) e a do tempo da parede se partilham ou são mesmo diferentes.
+- **D2 não percebido:** a Pesquisa é outro domínio e a galeria já rola para o ano escolhido — rever o que fica realmente por decidir (provavelmente nada).
+- **D4:** o zoom do dia não é preciso no tempo global. Uma simulação de um dia ao nível da parede (controlo do tempo da simulação) pertence à **Vida da parede**.
+- Próximo: v4 com estes pontos.
