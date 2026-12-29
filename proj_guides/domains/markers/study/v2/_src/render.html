@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="pt-PT"><head><meta charset="utf-8"><title>Markers study v2 render</title>
+<link rel="stylesheet" href="../../mockups/_src/kit.css"><link rel="stylesheet" href="mk2.css">
+<script src="../../mockups/_src/places.js"></script><script src="mk2.js"></script><script src="sheets.js"></script></head>
+<body><div id="stage"></div>
+<script>
+window.renderSheet = async function (id) {
+  for (const f of ['15px Fraunces','15px Fredoka','500 15px Atk','700 15px Atk','400 15px Atk']) await document.fonts.load(f);
+  const S = SHEETS[id], st = document.getElementById('stage'); st.innerHTML = '';
+  st.insertAdjacentHTML('beforeend', `<div class="sheet-title">MAQUETA · ${S.t}</div><div class="sheet-sub">parede: Panorama, zona Castelo e Sé (foto real do painel, 114 cm de alto) · câmara 64° (WorldSizeRule) · estudo Marcadores v2, 29 Dez</div>`);
+  const row = document.createElement('div'); row.className = 'row'; st.appendChild(row);
+  if (S.cols) row.style.cssText = `display:grid;grid-template-columns:repeat(${S.cols},auto);gap:12px`;
+  const jobs = [];
+  for (const fr of S.frames) {
+    const f = typeof fr.fmt === 'string' ? MK2.FMT[fr.fmt] : fr.fmt;
+    const w = document.createElement('div'); w.className = 'frame-wrap'; w.style.width = (fr.kind === 'chart' ? 1180 : f.W) + 'px';
+    w.innerHTML = `<div class="flabel"><b class="mq">MAQUETA</b>${fr.label}${fr.rec ? '<b class="rec">RECOMENDADO</b>' : ''}</div>`;
+    let scr;
+    if (fr.kind === 'spec') scr = MK2.specimen(fr.look, f, fr.mode);
+    else if (fr.kind === 'chart') scr = MK2.chart(fr.fmt);
+    else { const o = MK2.screen(fr.sc, fr.look, fr.fmt); scr = o.scr; jobs.push(() => MK2.place(o)); }
+    w.appendChild(scr);
+    if (fr.ruler) w.insertAdjacentHTML('beforeend', `<div class="frule">${MK2.rulerHtml(fr.ruler[0], fr.ruler[1], f.W)}</div>`);
+    else if (fr.rule) w.insertAdjacentHTML('beforeend', `<div class="frule">${fr.rule}</div>`);
+    row.appendChild(w);
+  }
+  jobs.forEach(j => j());
+  await new Promise(r => setTimeout(r, 150));
+  return true;
+};
+const q = new URLSearchParams(location.search); if (q.get('id')) renderSheet(q.get('id'));
+</script></body></html>

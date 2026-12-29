@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marcadores · estudo do domínio (v2, 29 Dez)</title>
+<style>
+body{margin:0;background:#f6f4ef;color:#1d1a16;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:20px 18px 80px}
+h1{font-size:28px;margin:4px 0 2px}h2{font-size:22px;margin:38px 0 8px;padding-top:12px;border-top:3px solid #1d1a16}
+h3{font-size:18px;margin:22px 0 6px}h4{font-size:16px;margin:14px 0 4px}
+.sub{color:#555;margin:0 0 14px}
+.dec{border:3px solid #c00;border-radius:10px;padding:10px 16px;margin:14px 0;background:#fff}
+.dec h3{color:#c00;margin:4px 0 8px}
+.dec ol{margin:0;padding-left:22px}.dec li{margin:5px 0}
+.dec a{color:#c00;font-weight:700;text-decoration:none}
+.rec{color:#1a7f37;font-weight:700}
+.ask{border-left:5px solid #c00;background:#fff;padding:8px 14px;margin:12px 0}
+.ask b.q{color:#c00}
+figure{margin:10px 0 18px}figure img{max-width:100%;border-radius:6px;display:block}
+figcaption{font-size:14px;color:#444;margin-top:4px}
+.tag{display:inline-block;font:700 11px/1 system-ui;padding:3px 6px;border-radius:4px;color:#fff;background:#1a7f37;vertical-align:2px}
+.no{color:#8a1f1f}
+table{border-collapse:collapse;font-size:14px;margin:8px 0;background:#fff}td,th{border:1px solid #ddd;padding:4px 8px;text-align:left;vertical-align:top}th{background:#eee}
+.tree{font:13px/1.45 ui-monospace,Consolas,monospace;background:#fff;border:1px solid #ddd;border-radius:6px;padding:10px 12px;white-space:pre;overflow-x:auto}
+.n{color:#1a7f37;font-weight:700}.c{color:#c56a00;font-weight:700}.r{color:#999;text-decoration:line-through}
+ul{padding-left:22px}li{margin:3px 0}
+code{background:#eee;padding:0 4px;border-radius:3px;font-size:90%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+</style></head><body><main>
+
+<h1>Marcadores · tudo o que marca um lugar na parede</h1>
+<p class="sub">Tamanho, estados (com o Tempo), chip fora do ecrã, legenda geral, regiões · ~12 min · 32 prints · parede real do Panorama (zona Castelo e Sé) · estudo, nada construído</p>
+
+<div class="dec">
+<h3>DECISÕES PARA TI (só isto precisa de resposta)</h3>
+<ol>
+<li><a href="#mk1">MK-1 · Regra do tamanho</a> — <span class="rec">Rec.: D · tamanho real na parede, com teto e chão no ecrã, toque sempre ≥ 44 pt.</span></li>
+<li><a href="#mk2">MK-2 · Os números da regra</a> — <span class="rec">Rec.: cm por parede (LivingRoom 20/15/10, Panorama 12/9/6); teto 1,5/1,0/0,8 cm (94/63/50 pt); chão 28/20/12 pt.</span></li>
+<li><a href="#mk3">MK-3 · O nome escala com a marca?</a> — <span class="rec">Rec.: não; o nome fica 15 pt (N1) / 13 pt (N2, N3).</span></li>
+<li><a href="#mk4">MK-4 · Uma só linguagem de estados (lugar + tempo + atenção)</a> — <span class="rec">Rec.: A · o aro da condição de hoje passa a dizer o estado no ano escolhido; nada de contornos novos do Tempo.</span></li>
+<li><a href="#mk5">MK-5 · «De pé» sem aro</a> — <span class="rec">Rec.: sim; o aro só aparece quando há algo a dizer.</span></li>
+<li><a href="#mk6">MK-6 · Os selos de cor (verde/amarelo/vermelho) saem da marca</a> — <span class="rec">Rec.: sim; só cor não chega e repete o aro.</span></li>
+<li><a href="#mk7">MK-7 · Pesquisa e período escolhido usam a mesma marca</a> — <span class="rec">Rec.: sim, aro dourado por fora; os outros não mudam (o filtro é que esbate).</span></li>
+<li><a href="#mk8">MK-8 · Chip fora do ecrã</a> — <span class="rec">Rec.: A · a marca pequena + nome + etiqueta do ano + distância, só para escolhido / destaque / resultados / alvo; ≤ 3 por borda.</span></li>
+<li><a href="#mk9">MK-9 · Legenda geral «Map key»</a> — <span class="rec">Rec.: A · um painel único; aberto pelo painel do Tempo e pelo painel de Filtros.</span></li>
+<li><a href="#mk10">MK-10 · Regiões</a> — <span class="rec">Rec.: nada em repouso (Quiet); Soft glow no escolhido; Spotlight no destaque do Guia.</span></li>
+</ol>
+</div>
+
+<h2>Como funciona o domínio</h2>
+<ul>
+<li><b>O visitante vê</b> cada lugar como uma marca na parede: disco com o ícone e a cor da categoria; 3 tamanhos = 3 níveis de importância. O nome é uma etiqueta de tamanho fixo.</li>
+<li><b>A marca tem tamanho real na parede</b> (cm por nível) e segue a distância como um objeto verdadeiro, mas nunca passa de um teto no ecrã nem desce de um chão. O toque tem sempre ≥ 44 pt.</li>
+<li><b>Uma linguagem de estados</b> para a marca e para o chip: <i>face</i> = categoria (cheia quando escolhido, esbatida quando perdido); <i>aro</i> = quanto do lugar está de pé no ano do relógio; <i>por fora</i> = dourado quando o lugar responde ao que pediste; <i>selo</i> = obra, «?», bandeira de jogo; <i>etiqueta</i> = o ano (−1755, 1790).</li>
+<li><b>Fora do ecrã</b>, só o que não pode desaparecer (escolhido, destaque do Guia, resultados, alvo) ganha um chip na borda com a mesma marca em pequeno.</li>
+<li><b>Legenda «Map key»</b>: um painel do kit que explica todos os símbolos e cores; abre-se pelo painel do Tempo e pelo de Filtros. É a única fonte de legendas da app.</li>
+<li><b>Regiões</b>: invisíveis em repouso; acendem quando o lugar é escolhido ou mostrado pelo Guia.</li>
+<li><b>O developer</b> escolhe a categoria e o nível de cada lugar (3.3), os cm por nível da parede (2.2) e os limites no ecrã (1.2.8/2.5); os estados vêm dos dados do lugar e do relógio do Tempo, nunca de uma escolha por lugar.</li>
+<li><b>Depois da construção existem</b>: <code>TsPlaceMark</code> (marca), <code>TsChip</code> variante «edge» (chip fora do ecrã), página <code>Map key</code> (esqueleto de lista do kit), a regra pura <code>MarkSizeRule</code> e o mapeamento <code>PlaceMarkState</code>. Quem aparece e o «+N» são do <a href="../../lod/study/study.md">estudo LOD</a>; quando um estado vale é do <a href="../../time/study/v2/">estudo do Tempo</a>.</li>
+</ul>
+
+<h3>O que já existe (donos) e o que se repete</h3>
+<ul>
+<li><b>Tamanho:</b> <code>Wall/Runtime/Rules/World/WorldSizeRule.cs</code> (<code>PxForCm</code>, <code>Limit</code>, câmara 64°, 63 pt/cm) já faz «cm + pelo menos + no máximo», mas o marcador não o chama; hoje o Unity desenha cm puros (Panorama 9/7/6/5/4, LivingRoom 30/20/15/10/7) e o Lab pt fixos.</li>
+<li><b>Aro:</b> <code>Services/…/Messages/TsRingMark.cs</code> + <code>RingMarkRule.cs</code> (5 linhas: solid, dash_long, dash_medium, dash_short, dotted) <span class="no">duplica</span> <code>Wall/Runtime/Markers/World/MarkerRingView.cs</code> (sprites) + <code>Wall/Runtime/Rules/StatusRamp.cs</code> (cores em código) + <code>MarkerVisualResolver.cs</code> (aro, selo, «?»).</li>
+<li><b>Condição de hoje:</b> <code>markers.json › outline_levels</code> (intact solid, partial_damage dash_long, destroyed/lost dash_short, unknown dotted cinza) + <code>badge_categories</code> (verde/amarelo/vermelho/cinza). <span class="no">Duas codificações do mesmo facto.</span></li>
+<li><b>Tempo:</b> <code>WallTime/Runtime/Rules/Places/PlaceTimeRule.cs</code> (4 estados) + <code>Wall/Runtime/Data/TimeMarkersSettings.cs</code> (Hollow/Ghost por parede). O estudo do Tempo v1 propunha contornos próprios: <span class="no">uma 2.ª linguagem</span> (Opção B abaixo).</li>
+<li><b>Fora do ecrã:</b> <code>Services/…/Edge/EdgeIndicatorView.cs</code> + <code>Wall/Runtime/Rules/World/EdgeGuideRule.cs</code> (setas douradas, «Bursts at» 4 m para o painel). Não há chip para uma marca.</li>
+<li><b>Legendas hoje</b> (procura «legend|Legend» em <code>Framework/**/*.cs</code> e <code>lab_src/src</code>, e <code>conditionStep(</code> no Lab): Lab <code>world/city-screen.js › csLegend</code> (legenda da condição no mapa da cidade); Unity <code>Card/…/About/StatusBlockView.cs</code> (a condição com o aro, num cartão); <code>Card/…/Visit/WallLocatorBlockView.cs</code> (legenda «este lugar / tu»); Lab <code>world/on-tap.js</code> e <code>card/blocks.js › conditionHtml</code> (a palavra da condição). Nenhuma explica categorias, tamanhos nem as marcas de atenção. <span class="no">4 legendas parciais, cada uma desenhada à sua maneira.</span></li>
+</ul>
+
+<!-- ================= TAMANHO ================= -->
+<h2 id="mk1">1 · Tamanho da marca</h2>
+<h3>Versão recomendada · D: real na parede, entre um chão e um teto no ecrã</h3>
+<ul>
+<li>Cada nível tem cm na parede; o tamanho no ecrã é o real à distância do visitante (câmara 64°: a 1 m o telemóvel vê 1,25 m de parede = 3,1 pt por cm).</li>
+<li><b>Teto</b> quando o visitante se aproxima muito: N1 94 pt (1,5 cm no ecrã), N2 63 pt (1,0 cm), N3 50 pt (0,8 cm).</li>
+<li><b>Chão</b> do desenho quando se afasta: N1 28 pt, N2 20 pt, N3 12 pt (abaixo disto o ícone não se lê).</li>
+<li><b>Toque</b> sempre ≥ 44 pt, invisível, mesmo quando o desenho é menor (tracejado vermelho no print de toque).</li>
+<li>Por baixo de cada print: a régua com os números (verde = real, vermelho = teto, azul = chão).</li>
+</ul>
+<figure><img src="img/size_D_phone.jpg"><figcaption>Opção D <span class="tag">RECOMENDADO</span> · telemóvel a 1, 2, 4 e 8 m · 20/15/10 cm · a 1-2 m é real, a partir de ~2,2 m fica no chão.</figcaption></figure>
+<figure><img src="img/size_D_tablet.jpg"><figcaption>Opção D <span class="tag">RECOMENDADO</span> · tablet · a 1-2 m bate no teto, a 4 m é real, a 8 m fica no chão.</figcaption></figure>
+<figure><img src="img/touch_phone.jpg"><figcaption>Opção D · a área de toque (≥ 44 pt) desenhada, a 2 m e a 4 m.</figcaption></figure>
+
+<h3>Opções também analisadas (a tua ideia 20/15/10 + teto é a C)</h3>
+<figure><img src="img/chart_phone.jpg"><figcaption>As 4 regras em números, telemóvel (pt desenhados × distância; a linha tracejada é o toque de 44 pt).</figcaption></figure>
+<figure><img src="img/chart_tablet.jpg"><figcaption>O mesmo no tablet (ecrã 3× mais largo em pt, a mesma câmara: tudo 3× maior à mesma distância).</figcaption></figure>
+<table><tr><th>pt desenhados (N1/N2/N3)</th><th>0,5 m</th><th>1 m</th><th>2 m</th><th>4 m</th><th>8 m</th></tr>
+<tr><td>A · constante (telemóvel = tablet)</td><td>44/32/20</td><td>44/32/20</td><td>44/32/20</td><td>44/32/20</td><td>44/32/20</td></tr>
+<tr><td>B · real 20/15/10, sem limites · telemóvel</td><td>125/94/62</td><td>62/47/31</td><td>31/23/16</td><td>16/12/8</td><td>8/6/4</td></tr>
+<tr><td>C · real + teto · telemóvel</td><td>94/63/50</td><td>62/47/31</td><td>31/23/16</td><td class="no">16/12/8</td><td class="no">8/6/4</td></tr>
+<tr><td>D · real + teto + chão · telemóvel</td><td>94/63/50</td><td>62/47/31</td><td>31/23/16</td><td>28/20/12</td><td>28/20/12</td></tr>
+<tr><td>B · tablet</td><td class="no">378/283/189</td><td class="no">189/142/94</td><td>94/71/47</td><td>47/35/24</td><td>24/18/12</td></tr>
+<tr><td>C · tablet</td><td>94/63/50</td><td>94/63/50</td><td>94/63/47</td><td>47/35/24</td><td>24/18/12</td></tr>
+<tr><td>D · tablet</td><td>94/63/50</td><td>94/63/50</td><td>94/63/47</td><td>47/35/24</td><td>28/20/12</td></tr></table>
+<h4>Opção A · constante no ecrã (44/32/20 pt) — a do estudo v1</h4>
+<figure><img src="img/size_K_phone.jpg"><figcaption>Opção A · igual a qualquer distância. <span class="no">Não: perde a sensação de que a marca está na parede; de perto não cresce.</span></figcaption></figure>
+<figure><img src="img/size_K_tablet.jpg"><figcaption>Opção A · tablet: 44 pt num ecrã de 1180 pt parece um ponto.</figcaption></figure>
+<h4>Opção B · real 20/15/10 cm, sem limites</h4>
+<figure><img src="img/size_R_tablet.jpg"><figcaption>Opção B · tablet a 1 m: 189 pt (3 cm) só para o N1. <span class="no">Não: de perto tapa a parede; de longe 4-8 pt no telemóvel.</span></figcaption></figure>
+<figure><img src="img/size_R_phone.jpg"><figcaption>Opção B · telemóvel.</figcaption></figure>
+<h4>Opção C · real 20/15/10 cm + teto 1,5/1,0/0,8 cm (a tua ideia)</h4>
+<figure><img src="img/size_C_phone.jpg"><figcaption>Opção C · telemóvel. O teto só atua abaixo de ~0,7 m; o problema é o outro lado: a 4 m N3 = 8 pt, a 8 m N1 = 8 pt, ícones ilegíveis. <span class="no">Falta-lhe o chão: é isso que D acrescenta.</span></figcaption></figure>
+<figure><img src="img/size_C_tablet.jpg"><figcaption>Opção C · tablet: o teto atua até ~2 m, como querias.</figcaption></figure>
+
+<div class="ask" id="mk1a"><b class="q">MK-1 · Regra do tamanho</b> → <span class="rec">Recomendado: D · real + teto + chão, toque ≥ 44 pt</span> (é a C com um chão: mantém o «está na parede» de perto e fica legível de longe). Encaixa na linha que já existe <i>Classes › Marker › Size (cm · at least · at most)</i> e em <code>WorldSizeRule.Limit</code>.</div>
+
+<h3 id="mk2">Os números: cm por parede</h3>
+<ul>
+<li>O painel do Panorama tem 114 cm de alto e lugares a 10 cm uns dos outros (Limoeiro e Santa Mónica). Com 20/15/10 cm, a 0,7 m as marcas tapam os edifícios.</li>
+<li>Os cm ficam na parede (2.2 Hierarchy Levels, já existe <code>size_cm</code>); teto e chão ficam na app (1.2.8), iguais para todas as paredes.</li>
+</ul>
+<figure><img src="img/size_cm_phone.jpg"><figcaption>Panorama a 1 m e a 0,7 m: 20/15/10 cm (esq.) vs 12/9/6 cm <span class="tag">RECOMENDADO</span> (dir.).</figcaption></figure>
+<div class="ask"><b class="q">MK-2 · Os números</b> → <span class="rec">Recomendado: LivingRoom 20/15/10 cm, Panorama 12/9/6 cm; teto 94/63/50 pt; chão 28/20/12 pt</span> (afinar no tablet a 20 Jan; no Panorama ao telemóvel fica no chão a partir de ~1,3 m, ou seja quase constante, o que é bom num painel denso).</div>
+
+<h3 id="mk3">O nome</h3>
+<figure><img src="img/names_phone.jpg"><figcaption>Nome fixo <span class="tag">RECOMENDADO</span> vs nome a escalar com a marca (a 2,5 m o nome cai para ~9 pt).</figcaption></figure>
+<div class="ask"><b class="q">MK-3 · O nome escala?</b> → <span class="rec">Recomendado: não; 15 pt na placa do N1, 13 pt no chip do N2 e do N3</span> (texto abaixo de 11 pt não se lê num ecrã ao sol).</div>
+
+<!-- ================= ESTADOS ================= -->
+<h2 id="mk4">2 · Estados: uma só linguagem (marca e chip)</h2>
+<h3>Versão recomendada · A · cada canal diz uma coisa</h3>
+<table><tr><th>Canal</th><th>Diz</th><th>Valores</th><th>Peça do kit</th></tr>
+<tr><td>Face</td><td>a categoria</td><td>ícone + cor; cheia na cor quando escolhido; esbatida quando perdido/planeado; 36 % fora do filtro</td><td><code>TsPlaceMark</code> (novo)</td></tr>
+<tr><td>Aro (dentro da borda)</td><td>quanto está de pé no ano do relógio</td><td>de pé = sem aro · danificado = traço longo · ruína = médio · perdido = curto · sem data = pontos cinza · planeado = pontos azuis</td><td><code>TsRingMark</code> (existe, as mesmas 5 linhas)</td></tr>
+<tr><td>Por fora</td><td>responde ao que pediste</td><td>destaque = brilho dourado a respirar (o único loop) · resultado/período/alvo = aro dourado</td><td>tokens <code>--ts-halo-point</code></td></tr>
+<tr><td>Selo (canto)</td><td>um tipo</td><td>«?» sem data · grua em obra · bandeira alvo de jogo</td><td><code>TsBadge</code> (existe)</td></tr>
+<tr><td>Etiqueta do ano</td><td>quando</td><td>«−1755» perdido · «1790» a azul depois do painel · «2027» planeado · «1147–» em obra; dentro do nome quando há nome</td><td><code>TsBadge</code> texto</td></tr></table>
+<p>Esta é a folha que o estudo do Tempo usa (ficheiros <code>img/states_sheet_*.jpg</code>). <b>O Tempo decide quando cada estado vale</b> (ex.: «ainda não existe» = escondido, D2 do Tempo); este estudo decide como se vê.</p>
+<figure><img src="img/states_sheet_pl.jpg"><figcaption>Opção A <span class="tag">RECOMENDADO</span> · todos os estados × N1 / N2 / N3 / chip fora do ecrã · Premium claro.</figcaption></figure>
+<div class="two"><figure><img src="img/states_sheet_pd.jpg"><figcaption>Premium escuro</figcaption></figure><figure><img src="img/states_sheet_ql.jpg"><figcaption>Playful claro</figcaption></figure></div>
+<figure><img src="img/states_sheet_qd.jpg" style="max-width:50%"><figcaption>Playful escuro</figcaption></figure>
+<figure><img src="img/attention.jpg"><figcaption>Na parede: escolhido, destaque do Guia, pesquisa «church», alvo de jogo, filtro «Religious» em 1756.</figcaption></figure>
+
+<h3>Opções também analisadas</h3>
+<figure><img src="img/wall_1756.jpg"><figcaption>A mesma parede em 1756 (estados de exemplo): A <span class="tag">RECOMENDADO</span> · B · C.</figcaption></figure>
+<div class="two">
+<figure><img src="img/states_optB.jpg"><figcaption>Opção B · contornos próprios do Tempo v1 (tracejado à volta, ponto laranja). <span class="no">Não: 2.ª linguagem ao lado do aro de 1755 que já existe; o tracejado à volta confunde-se com o aro dourado do resultado.</span></figcaption></figure>
+<figure><img src="img/states_optC.jpg"><figcaption>Opção C · só selos de cor (os de hoje). <span class="no">Não: só cor (daltónicos, sol); a 20 pt o selo some.</span></figcaption></figure>
+</div>
+<div class="ask"><b class="q">MK-4 · Uma linguagem</b> → <span class="rec">Recomendado: A</span>: o aro da condição (<code>outline_levels</code>) passa a ler o estado no ano do relógio; o Tempo não desenha nada seu; sai <code>TimeMarkersSettings</code> (Hollow/Ghost) como já propunha o D8 do Tempo.</div>
+<div class="ask" id="mk5"><b class="q">MK-5 · «De pé» sem aro</b> → <span class="rec">Recomendado: sim</span> (hoje «intact» desenha um aro sólido dourado: um aro que não diz nada; sem ele a parede fica limpa, como na maqueta dc-12, e o aro passa a querer dizer sempre «mudou»).</div>
+<div class="ask" id="mk6"><b class="q">MK-6 · Selos de cor saem da marca</b> → <span class="rec">Recomendado: sim</span>; <code>badge_categories</code> deixa de se desenhar na marca (fica só como fonte de nome/cor da condição na legenda e no mapa da cidade).</div>
+<div class="ask" id="mk7"><b class="q">MK-7 · Pesquisa e período = a mesma marca</b> → <span class="rec">Recomendado: sim, aro dourado por fora</span> (o D9 do Tempo pedia «halo»; o halo fica reservado ao destaque do Guia, que respira). Os de fora esbatem só se o visitante ligou um filtro.</div>
+
+<!-- ================= CHIP FORA DO ECRÃ ================= -->
+<h2 id="mk8">3 · Chip fora do ecrã</h2>
+<h3>Versão recomendada · A · a marca pequena na borda</h3>
+<ul>
+<li><b>Quem tem chip:</b> só os que nunca se escondem: escolhido, destaque do Guia, resultados de pesquisa, alvo de jogo. Nenhum outro (não há chip de «fora do filtro» nem de «ainda não existe»).</li>
+<li><b>O chip</b> = <code>TsChip</code> variante «edge» (kit novo): seta dourada para o lado de saída · a mesma <code>TsPlaceMark</code> a 24 pt com aro e selo · nome 13 pt · etiqueta do ano · distância na parede.</li>
+<li><b>Onde:</b> na ponta da corrida de setas do <code>EdgeIndicatorView</code>, à altura do lugar; empilhados de 60 pt; no máximo 3 por borda, o resto num «+N» (LOD).</li>
+<li><b>Toque:</b> escolhe o lugar (abre o On tap) e o Guiar-ao-lugar que já existe leva o olhar até lá.</li>
+</ul>
+<figure><img src="img/offchip.jpg"><figcaption>Opção A <span class="tag">RECOMENDADO</span> · telemóvel e tablet (escolhido, destaque, resultado perdido em 1755, alvo de jogo).</figcaption></figure>
+<h3>Opções também analisadas</h3>
+<figure><img src="img/offchip_opts.jpg"><figcaption>A <span class="tag">RECOMENDADO</span> · B só a seta (<span class="no">diz «há algo» mas não o quê nem o estado</span>) · C contagem por borda (<span class="no">não diz o quê; pede um toque extra</span>).</figcaption></figure>
+<div class="ask"><b class="q">MK-8 · Chip fora do ecrã</b> → <span class="rec">Recomendado: A, só para os 4 estados que nunca se escondem, ≤ 3 por borda.</span></div>
+
+<!-- ================= LEGENDA ================= -->
+<h2 id="mk9">4 · Legenda geral «Map key» (nova)</h2>
+<h3>Versão recomendada · A · um painel do kit</h3>
+<ul>
+<li>5 secções, por esta ordem: <b>Kinds of place</b> (as categorias da parede, ícone + cor + nome, de <code>category_styles</code>) · <b>Size</b> (3 níveis) · <b>Through time</b> (os 8 estados + «not built yet: not shown») · <b>Marks</b> (escolhido, destaque, resultado, alvo, fora do filtro) · <b>Off the screen</b> (o chip).</li>
+<li>Cada linha desenha a peça real (<code>TsPlaceMark</code> a 30 pt), nunca uma imagem: muda de look sozinha.</li>
+<li>Telemóvel: folha (<code>TsSheet</code>) com lista; tablet: painel lateral de 2 colunas.</li>
+<li>Abre na secção de quem a chamou: do Tempo → «Through time»; dos Filtros → «Kinds of place». ‹ volta a esse painel.</li>
+<li>Substitui as 4 legendas parciais de hoje: o mapa da cidade, o bloco de condição do cartão e o «on tap» passam a usar as mesmas linhas (a mesma fonte de dados e o mesmo desenho).</li>
+</ul>
+<figure><img src="img/legend.jpg"><figcaption>Opção A <span class="tag">RECOMENDADO</span> · telemóvel (topo e rolada) e tablet.</figcaption></figure>
+<figure><img src="img/legend_looks.jpg"><figcaption>Os 4 looks (secção «Through time»).</figcaption></figure>
+<h3>As duas entradas</h3>
+<figure><img src="img/legend_from_time.jpg"><figcaption>Entrada 1 · faixa do tempo fechada → painel do Tempo («What the marks mean ›», por baixo do resumo «13 lost · 11 damaged») → legenda em «Through time». O painel do Tempo é desenhado pelo estudo do Tempo; aqui só a linha de entrada.</figcaption></figure>
+<figure><img src="img/legend_from_filters.jpg"><figcaption>Entrada 2 · ícone de filtros na pesquisa → painel de Filtros (os chips já usam as marcas) → legenda em «Kinds of place». O painel de Filtros é do estudo Pesquisa; aqui só a linha de entrada.</figcaption></figure>
+<h3>Opções também analisadas</h3>
+<figure><img src="img/legend_opts.jpg"><figcaption>A <span class="tag">RECOMENDADO</span> · B cada painel com a sua legenda (<span class="no">repete-se 4 vezes e diverge</span>) · C toque longo numa marca (<span class="no">ninguém o descobre</span>).</figcaption></figure>
+<div class="ask"><b class="q">MK-9 · Legenda</b> → <span class="rec">Recomendado: A, um painel «Map key», aberto pelo Tempo e pelos Filtros; o mapa da cidade e o cartão passam a usar as suas linhas.</span></div>
+
+<!-- ================= REGIÕES ================= -->
+<h2 id="mk10">5 · Regiões</h2>
+<h3>Versão recomendada</h3>
+<ul>
+<li><b>Repouso:</b> nada (Quiet). A pintura é o conteúdo; uma região invisível não recebe toques.</li>
+<li><b>Escolhido:</b> Soft glow na cor da categoria (linha 0,4 cm, brilho 2 cm, incha 2 cm contra o tremor). Um lugar sem região leva a moldura de cantos.</li>
+<li><b>Em destaque (Guia):</b> Spotlight, o resto escurece a 55 %; 1 por vista.</li>
+</ul>
+<figure><img src="img/regions.jpg"><figcaption>Repouso · escolhido · destaque <span class="tag">RECOMENDADO</span>.</figcaption></figure>
+<figure><img src="img/regions_opts.jpg" style="max-width:66%"><figcaption>B · Hairline em todas em repouso (<span class="no">risca a pintura</span>) · C · moldura no escolhido (<span class="no">só para quem não tem região</span>).</figcaption></figure>
+<div class="ask"><b class="q">MK-10 · Regiões</b> → <span class="rec">Recomendado: Quiet / Soft glow / Spotlight.</span></div>
+
+<!-- ================= FINAL ================= -->
+<h2>Maqueta final integrada</h2>
+<p>1756, a 1,1 m, regra D com 12/9/6 cm: a Sé escolhida (face cheia + Soft glow, aro de danificado), os perdidos com «−1755», o «?» de sem data, o Guia a apontar São Vicente fora do ecrã (chip com brilho), a faixa do tempo fechada.</p>
+<figure><img src="img/final.jpg"><figcaption>Final · telemóvel · 4 looks <span class="tag">RECOMENDADO</span></figcaption></figure>
+<figure><img src="img/final_tablet.jpg"><figcaption>Final · tablet (chip à esquerda: o Forte de São João)</figcaption></figure>
+
+<!-- ================= 6 DIMENSÕES ================= -->
+<h2>No kit (tab App)</h2>
+<ul>
+<li><b>Novo <code>TsPlaceMark</code></b> (L4): face + <code>TsRingMark</code> + <code>TsBadge</code> + etiqueta; estados = classes; tokens <code>--ts-cmp-place-mark-*</code> (face, sombra, lift); cores das categorias = tokens do tema. Folha de opções «Place mark» com ▶ «3 níveis × distância», «Todos os estados», «Telemóvel e tablet».</li>
+<li><b><code>TsChip</code> variante «edge»</b>: seta + marca 24 pt + nome + etiqueta + distância; usado só pelo contentor do mundo.</li>
+<li><b>Página «Map key»</b>: esqueleto de lista do kit (<code>TsSheet</code> + <code>TsList</code>/<code>TsListRow</code>), nenhum desenho próprio.</li>
+<li>Movimento: brilho do destaque = preset Halo «breathe» pelo <code>UiMotion</code> (Reduce Motion: parado; Calm: sem loop); escolher = Lift 14 % + 1 ripple; estado novo entra por fade 250 ms.</li>
+</ul>
+
+<h2>No Editor</h2>
+<h3>O que muda e detalhes importantes</h3>
+<ul>
+<li>Tamanho: a célula <i>Classes › Marker › Size</i> passa a ter 3 valores por nível (cm vem da 2.2; at least = chão; at most = teto). 1 clique para abrir, edição no sítio.</li>
+<li>Estados: a tabela <i>2.4 › Condition</i> ganha as linhas ruin, building, after, planned (padrões do framework) e cada linha diz a sua linha do aro; sai «Through time» (mode/after/tag) e o «Markers by the visit's interest» (×1,3/×0,8: agora o filtro esbate).</li>
+<li>Legenda: uma linha só leitura com ▶ (pré-visualização), sem campos: tudo vem das tabelas acima.</li>
+</ul>
+<h3>Estrutura recomendada da tab</h3>
+<div class="tree">Tab 1 · App
+▸ 1.1 Profiles
+▾ 1.2 Styles
+  ▸ 1.2.1 … 1.2.4
+  ▾ 1.2.5 Level 4 · Components
+      <span class="n">+ Place mark (TsPlaceMark) · option sheet ▶</span>
+      <span class="c">~ Chip · variant «edge» (off-screen)</span>
+  ▸ 1.2.6 Level 5 · Pages and templates   <span class="n">+ Map key (list skeleton) ▶</span>
+  ▸ 1.2.7 Effects and motion
+  ▾ 1.2.8 In the world
+      <span class="c">~ Classes › Marker · Size: cm (2.2) · at least 28/20/12 pt · at most 94/63/50 pt · touch 44 pt</span>
+▸ 1.3 Screens … 1.9
+Tab 2 · Marker Config
+▸ 2.1 Categories            (fonte da secção «Kinds of place»)
+▾ 2.2 Hierarchy Levels
+      <span class="c">~ size_cm por nível (Panorama 12/9/6)</span>
+▸ 2.3 Labels and tags
+▾ 2.4 Markers
+      Marker looks
+      <span class="c">~ Condition (+ ruin, building, after, planned; linha do aro por linha)</span>
+      <span class="r">Through time</span>
+      <span class="r">Markers by the visit's interest</span>
+      <span class="n">+ Map key (read only) ▶</span>
+▾ 2.5 In the world
+      <span class="c">~ Classes › Marker (a mesma célula, vazio = a da app)</span>
+Tab 3 · Places: ▸ 3.3 A POI › 3.3.1 Identity (categoria, nível: existe)</div>
+
+<h2>Na estrutura do código</h2>
+<h3>O que muda e detalhes importantes</h3>
+<ul>
+<li><code>MarkSizeRule</code> (puro): <code>pt = clamp(cm × ptPerCm(d), chão, teto)</code> e o toque <code>max(44, pt)</code>, sobre <code>WorldSizeRule.Frac/Limit</code> e o <code>SizeCalm</code> (zona morta 10 %).</li>
+<li><code>PlaceMarkState</code> (puro): junta <code>PlaceTimeRule</code> (estado no ano) + condição + estado de atenção (<code>PlaceGroupRule</code>) → <code>{face, ring, glow, badge, tag}</code>. A marca e o chip leem o mesmo resultado.</li>
+<li>Por frame (<code>WorldLayer.LateUpdate</code>): tamanho → estado → desenho; o LOD decide quem aparece; o <code>EdgeGuideRule</code> põe os chips.</li>
+<li>Saem: <code>MarkerRingView</code> + sprites <code>Rings/</code>, <code>StatusRamp</code> (as cores passam a tokens), o selo de cor do <code>MarkerVisualResolver</code>, <code>TimeMarkersSettings</code>.</li>
+</ul>
+<h3>Estrutura de pastas</h3>
+<div class="tree">TileStories/Assets/Framework/
+▸ AppShell · Album · Card · DevTools · Feedback · Find · Games · Geo · Guide · Media · PoiEditor · Routes · SharedPlay · Stories · TestKit
+▾ Services/Runtime/Ui/Components/
+    ▾ Messages/   TsRingMark.cs · RingMarkRule.cs · TsBadge.cs (reutilizados)
+    ▾ Chips/      <span class="c">~ TsChip.cs (variante edge)</span> · Chips.uss
+    ▾ Edge/       EdgeIndicatorView.cs (a corrida de setas, existe)
+    <span class="n">+ Place/      TsPlaceMark.cs · PlaceMark.uss · MapKeyPage.cs</span>
+    ▸ Buttons · Fields · Helpers · Lists · Media · Mini · Nav · Page · Show · Surfaces · Talk · Timeline · Type …
+▾ Wall/Runtime/
+    ▾ Markers/World/   MarkerView.cs <span class="c">(~ só âncora + TsPlaceMark)</span> · <span class="r">MarkerRingView.cs</span> · <span class="r">Rings/</span>
+    ▾ Rules/           <span class="r">StatusRamp.cs</span> · <span class="c">~ MarkerVisualResolver.cs</span> · <span class="n">+ MarkSizeRule.cs</span> · <span class="n">+ PlaceMarkState.cs</span>
+        ▾ World/       WorldSizeRule.cs · EdgeGuideRule.cs · PlaceGroupRule.cs (existem)
+    ▾ Data/            <span class="r">TimeMarkersSettings.cs</span> · <span class="c">~ MarkerLookData.cs</span>
+▾ WallTime/Runtime/Rules/Places/   PlaceTimeRule.cs (8 estados: estudo do Tempo)
+
+proj_guides/_4.2_TileStories_Lab/lab_src/src/
+▾ world/   <span class="c">~ markers.js · markers.css · labels.js · time-wall.js</span> · <span class="c">~ city-screen.js (csLegend → linhas do Map key)</span> · <span class="c">~ on-tap.js</span>
+▾ card/    <span class="c">~ blocks.js (conditionHtml → linha do Map key)</span>
+▾ components/   <span class="n">+ place-mark.js · map-key.js</span></div>
+
+<h2>Nos dados</h2>
+<h3>O que muda e detalhes importantes</h3>
+<ul>
+<li><b>Framework</b> (só leitura): <code>DefaultOutlineLevels.cs</code> ganha ruin (dash_medium), building, after, planned; os 3 limites por nível no <code>WorldClasses</code>.</li>
+<li><b>App</b>: <code>D.app.world.classes.marker</code> (at least / at most por nível); a Editor escreve aqui, vazio = framework.</li>
+<li><b>Parede</b>: <code>markers.json › hierarchy_levels[].size_cm</code> (existe; Panorama 9/7/6 → 12/9/6 depois da junção a 3 níveis do LOD); <code>outline_levels[]</code> (existe, + linhas novas); sai <code>time_markers</code>; <code>badge_categories</code> deixa de pintar a marca (migração: ignorado, apagado na limpeza do domínio).</li>
+<li><b>Lugar</b>: nada novo; o estado vem de <code>status_level_key</code> + os eventos de tempo (<code>lifecycle[]</code>, do estudo do Tempo).</li>
+<li><b>Visitante</b>: nada (os filtros e o ano vivem em memória, são do Tempo e da Pesquisa).</li>
+</ul>
+<h3>Estrutura dos dados</h3>
+<div class="tree">Assets/
+▾ Framework/PoiEditor/Editor/Kit/   <span class="c">~ DefaultOutlineLevels.cs (+ ruin, building, after, planned)</span>
+▾ Apps/Panorama/Data/
+    ▾ markers.json   <span class="c">~ hierarchy_levels[].size_cm</span> · <span class="c">~ outline_levels[]</span> · <span class="r">time_markers</span> · <span class="r">badge_categories (na marca)</span> · category_styles (fonte da legenda)
+    ▸ places/&lt;id&gt;.json   (category, hierarchy_level_key, status_level_key, regions: existem)
+▾ Apps/&lt;App&gt;/Data/app/   <span class="c">~ world classes › marker: at_least[3] · at_most[3] (pt)</span></div>
+
+<h2>Nas definições</h2>
+<ul>
+<li>Nenhuma chave nova. Respeita as que existem: <b>Reduce Motion</b> (o destaque não respira, os estados entram por fade), <b>Calm</b> (sem loop), <b>tamanho do texto</b> (os nomes crescem; a marca não; o escolhido e o N1 nunca perdem o nome).</li>
+</ul>
+
+<h2>Na navegação</h2>
+<ul>
+<li>Marca → On tap do lugar (como hoje, pelo router, <code>PlaceSelect</code>).</li>
+<li>Chip fora do ecrã → escolhe o lugar (On tap) + Guiar-ao-lugar; o chip some quando o lugar entra no ecrã.</li>
+<li>«Map key» = uma página do caminho (<code>PathPage.Open(address, kind, origin)</code>): abre a partir da linha «What the marks mean ›» do painel do Tempo ou dos Filtros, na secção de quem chamou; ‹ / Back volta a esse painel, com o scroll como estava.</li>
+</ul>
+
+<h2>O que construir (Lab) · Caminho Unity</h2>
+<table><tr><th>#</th><th>Ronda</th><th>Tam.</th><th>O quê</th></tr>
+<tr><td>1</td><td>U-KIT-PLACE-MARK</td><td>M</td><td><code>TsPlaceMark</code> + <code>TsChip</code> edge + página Map key no kit, com a folha de opções e as 4 looks; sai <code>MarkerRingView</code>/<code>StatusRamp</code></td></tr>
+<tr><td>2</td><td>U-MARK-SIZE</td><td>S</td><td><code>MarkSizeRule</code> (regra D) ligada a <code>WorldSizeRule.Limit</code>; a célula Classes › Marker com 3 valores; prints telemóvel + tablet a 1/2/4/8 m</td></tr>
+<tr><td>3</td><td>U-MARK-STATES (= U-TIME-MARK)</td><td>M</td><td><code>PlaceMarkState</code>; linhas novas da Condition; sai <code>TimeMarkersSettings</code>; chips fora do ecrã pelo <code>EdgeGuideRule</code></td></tr>
+<tr><td>4</td><td>U-MAP-KEY</td><td>S</td><td>as duas entradas (Tempo, Filtros); mapa da cidade e cartão passam a usar as linhas</td></tr>
+<tr><td>5</td><td>U-REGION-1</td><td>M</td><td>regiões: Quiet / Soft glow / Spotlight (depois de 20 Jan)</td></tr></table>
+<p><b>Depois da aprovação, atualizar</b> <code>EDITOR_INDEX.md</code> + <code>EditorIndex.json</code>, <code>PROTOTYPE_STRUCTURE.md</code> e a estrutura Unity em <code>_6.0_Unity_Implementation_Plan.md</code>.</p>
+<p class="sub">Não verificado: a câmara de 64° e os 63 pt/cm são os do <code>WorldSizeRule</code>, não medidos num aparelho; os estados de 1756 são de exemplo; o Playful é aproximado (contorno CSS, não o pincel do kit); quem aparece em cada print é um passe simples, não o LOD. Fonte das maquetas: <code>v2/_src/</code> (<code>node capture.js</code>).</p>
+</main></body></html>
