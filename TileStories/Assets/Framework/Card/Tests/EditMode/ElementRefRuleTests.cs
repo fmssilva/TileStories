@@ -27,7 +27,6 @@ namespace TileStories.Editor.Tests
         [Test]
         public void ABlockReference_ResolvesToThatRowOfTheOtherBlocksPage_ThroughItsKind()
         {
-            // - the second block's row is el_1 too: an id is unique in its block, so the block key is what tells them apart
             Assert.AreEqual(_s.Picture.Id, _s.SecondHeading.Id, "precondition: both blocks hold an el_1");
             var result = ElementRefRule.Resolve(ElementRef.ToBlock(PaintingStory.SecondBlockKey, _s.SecondHeading.Id), _s.Scope);
             Assert.IsFalse(result.IsBroken);
@@ -40,14 +39,12 @@ namespace TileStories.Editor.Tests
             var pooled = ElementRow.Create(new BlockInstanceData { key = "pool" }, Element(BuiltInElements.PullQuote));
             var scope = new ElementScope(_s.Block, _s.Kind, _s.Painting.card.blocks, _s.Blocks, new List<BlockItemData> { pooled.Data });
             Assert.AreSame(pooled.Data, ElementRefRule.Resolve(ElementRef.ToShared(pooled.Id), scope).Target);
-            // - The Painting stores no shared elements (phase 2): ElementScope.Of brings an empty pool
             Assert.AreEqual(ElementRefRule.Problem.MissingRow, ElementRefRule.Resolve(ElementRef.ToShared(pooled.Id), _s.Scope).Problem);
         }
 
         [Test]
         public void AReferenceToAReference_IsBroken_InEveryScope()
         {
-            // - a Page link row, a link row in the second block's Page, a link row in the shared pool: each a valid target's id
             var pageLink = _s.AddPage(BuiltInElements.Spacer);
             pageLink.SetRef(ElementRef.ToPage(_s.Title.Id));
             var otherLink = PaintingStory.AddRow(_s.Second, _s.Elements, BuiltInElements.Spacer);
@@ -66,11 +63,9 @@ namespace TileStories.Editor.Tests
         {
             Assert.AreEqual(ElementRefRule.Problem.MissingRow, ElementRefRule.Resolve(ElementRef.ToPage("el_99"), _s.Scope).Problem, "no such row");
             Assert.AreEqual(ElementRefRule.Problem.MissingBlock, ElementRefRule.Resolve(ElementRef.ToBlock("block_404", "el_1"), _s.Scope).Problem, "no such block");
-            // - The Painting's shipped gallery exists but composes nothing: it has no Page to point into
-            Assert.AreEqual(ElementRefRule.Problem.NoPage, ElementRefRule.Resolve(ElementRef.ToBlock(PaintingStory.GalleryKey, "el_1"), _s.Scope).Problem, "a block with no Page");
+            Assert.AreEqual(ElementRefRule.Problem.NoPage, ElementRefRule.Resolve(ElementRef.ToBlock(PaintingStory.HeaderKey, "el_1"), _s.Scope).Problem, "a block with no Page");
             Assert.AreEqual(ElementRefRule.Problem.UnknownScope, ElementRefRule.Resolve(new ElementRef("elsewhere", "", _s.Title.Id), _s.Scope).Problem);
             Assert.AreEqual(ElementRefRule.Problem.MissingRow, ElementRefRule.Resolve(ElementRef.ToPage(""), _s.Scope).Problem, "a blank row id");
-            // - a deleted row: the link that named it breaks; it never jumps to a neighbour
             string titleId = _s.Title.Id;
             _s.PageValue.items.Remove(_s.Title.Data);
             Assert.AreEqual(ElementRefRule.Problem.MissingRow, ElementRefRule.Resolve(ElementRef.ToPage(titleId), _s.Scope).Problem, "the row was deleted");

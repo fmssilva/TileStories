@@ -222,6 +222,15 @@ namespace TileStories.Card
             return float.IsNaN(width) ? 0 : TileRule.CountFor(width, o.Size, o.Joint);
         }
 
+        public TileRowOptions TileOptionsFor(string groupColourToken)
+        {
+            Color sheet = Colour(SheetToken, default);
+            sheet.a = 1f;
+            Color tint = Colour(SectionStyleRule.TintToken(Style.Colour, groupColourToken), default);
+            tint.a = 1f;
+            return new TileRowOptions { Colour = tint, Paper = sheet, Size = TileRule.Unit, Joint = 1f };
+        }
+
         private Color Colour(string token, Color fallback) => CardTokenColours.TryResolve(_host, token, out Color c) ? c : fallback;
     }
 }

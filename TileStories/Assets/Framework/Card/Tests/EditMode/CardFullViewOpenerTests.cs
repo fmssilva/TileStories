@@ -15,14 +15,11 @@ namespace TileStories.Editor.Tests
     // CardFullViewOpener (_3.2 chunk D: what opens in the full view, out of PoiCardSheetView) on a REAL sheet with The Lamp's real card and
     // the shipped words -- the edges the sheet-level full view tests (BlockFullViewTests, FullViewSiblingsSheetTests, BentoLayoutSheetTests)
     // do not reach:
-    //   - a same-point rebind that DELETED the open block (a live edit) reopens nothing, and the card stays where it was
-    //   - a same-point rebind closes a gallery's lightbox for good: only a block's full view or a bento section is reopened
-    //   - a closed card opens nothing, by either door; a section outside the card's map opens no page and says so
     [Category("Card")]
     public class CardFullViewOpenerTests
     {
         private const string Lamp = "lamp";
-        private const string OpenBlock = "block_58";
+        private const string OpenBlock = "block_22";
 
         private static WallConfigData Shipped() => TestWall.Load();
 
@@ -47,7 +44,6 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(sheet.FullView.IsOpen, "precondition: " + OpenBlock + " opens in the full view");
             Assert.AreEqual(OpenBlock, sheet.FullView.BlockKey);
 
-            // - the live edit: the same point, without the block that was open
             var edited = JsonUtility.FromJson<WallConfigData>(JsonUtility.ToJson(wall));
             var lamp = edited.pois.Single(p => p.id == Lamp);
             int removed = lamp.card.blocks.RemoveAll(b => b.key == OpenBlock);
@@ -60,26 +56,24 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(sheet.IsOpen, "the card itself stays open");
             Assert.AreEqual(SheetStopRule.Stop.Full, sheet.Stop, "at the stop it had");
 
-            // - the next same-point rebind (a language switch) has nothing to reopen either
             ShowCard(sheet, edited, "pt");
             Assert.IsFalse(sheet.Takeover.IsOpen, "a later rebind reopens nothing");
             sheet.Hide();
         }
 
         [Test]
-        public void ASamePointRebind_ClosesAGallerysLightbox_ButReopensABlocksFullView()
+        public void ASamePointRebind_ClosesAPictureLightbox_ButReopensABlocksFullView()
         {
             var wall = Shipped();
             var sheet = Sheet();
             ShowCard(sheet, wall);
-            sheet.FullViewOpener.OpenTakeover("Gallery", 3, 1, (view, container, media, page) => { });
+            sheet.FullViewOpener.OpenTakeover("Pictures", 3, 1, (view, container, media, page) => { });
             Assert.IsTrue(sheet.Takeover.IsOpen, "precondition: the lightbox is open");
             Assert.IsFalse(sheet.FullView.IsOpen, "precondition: a lightbox is not a block's full view");
 
             ShowCard(sheet, wall, "pt");
-            Assert.IsFalse(sheet.Takeover.IsOpen, "the lightbox closes over the rebind and is not reopened (its block draws its own pages again)");
+            Assert.IsFalse(sheet.Takeover.IsOpen, "the lightbox closes over the rebind and is not reopened (its element draws its own pages again)");
 
-            // - the same rebind with a block's full view open brings it back on that block
             sheet.FullViewOpener.OpenFullView(OpenBlock);
             ShowCard(sheet, wall, "en");
             Assert.IsTrue(sheet.FullView.IsOpen, "a block's full view is reopened");
@@ -96,11 +90,10 @@ namespace TileStories.Editor.Tests
             int sections = sheet.Nav.Model.Sections.Count;
             Assert.Greater(sections, 1, "precondition: The Lamp's map has several sections");
 
-            // - closed: neither a block nor a lightbox opens
             sheet.Hide();
             sheet.FullViewOpener.OpenFullView(OpenBlock);
             Assert.IsFalse(sheet.Takeover.IsOpen, "a closed card opens no block");
-            sheet.FullViewOpener.OpenTakeover("Gallery", 3, 0, (view, container, media, page) => { });
+            sheet.FullViewOpener.OpenTakeover("Pictures", 3, 0, (view, container, media, page) => { });
             Assert.IsFalse(sheet.Takeover.IsOpen, "nor a lightbox");
         }
     }

@@ -14,7 +14,6 @@ namespace TileStories.Editor.Tests
     // The compact row's words (_3.2 step 12, CompactRowRule) and the one-line summary it falls back to (BlockSummaryRule, the line the
     // Editor's Card Content rows show since _3.1 15.1 -- moved to Runtime so both read one copy). On the SHIPPED Lamp through the real
     // BlockStackBuilder, with the framework's real string table: the heading in each language, the kind's default heading, the first
-    // words, the kind's words, the format and minutes -- and a clip kind that shows no minutes, because the row never loads its clip.
     [Category("Card")]
     public class CompactRowRuleTests
     {
@@ -29,7 +28,7 @@ namespace TileStories.Editor.Tests
             _config = TestWall.Load();
             _entries = BlockStackBuilder.Build(_config.pois.Single(p => p.id == Lamp), _config.card_settings, BlockRegistry.Shared, _config.pois).Entries;
             _table = WordKeyChecks.Framework;
-            Assert.AreEqual(61, _entries.Count, "precondition: every one of The Lamp's blocks builds");
+            Assert.AreEqual(47, _entries.Count, "precondition: every one of The Lamp's blocks builds (its 14 retired media blocks skipped)");
         }
 
         private BlockStackBuilder.Entry Entry(string key) => _entries.Single(e => e.Instance.key == key);
@@ -41,8 +40,6 @@ namespace TileStories.Editor.Tests
 
         private static BlockFieldValue Text(string key, params (string lang, string value)[] texts) =>
             new() { key = key, text = texts.Select(t => new ScopeCell(t.lang, t.value)).ToList() };
-
-        // ---------------- the one-line summary (moved from the Editor) ----------------
 
         [Test]
         public void ABlockSummary_IsItsHeadingInTheLanguage_ElseItsFirstWords_OnOneLine()
@@ -69,8 +66,6 @@ namespace TileStories.Editor.Tests
                 "a block with no words says nothing");
         }
 
-        // ---------------- the compact row ----------------
-
         [Test]
         public void AHeadedBlock_SaysItsHeading_InEachLanguage_WithItsFormatAndMinutes()
         {
@@ -93,11 +88,9 @@ namespace TileStories.Editor.Tests
         [Test]
         public void ABlockWithNoHeading_SaysItsKindsDefaultHeading_ElseItsFirstWords_ElseItsKindsWords()
         {
-            // - sources has a default heading: the words the stack draws over it, never its first source's title
             Assert.AreEqual(Strings("en").Get(BuiltInBlocks.Sources.DefaultHeadingKey), Row("block_15", "en").Words);
             Assert.AreEqual(Strings("pt").Get(BuiltInBlocks.Sources.DefaultHeadingKey), Row("block_15", "pt").Words);
 
-            // - no heading, no default: the block's first words, exactly the Editor's summary of it
             var funFact = Entry("block_9");
             string first = BlockSummaryRule.FirstWords(funFact.Instance, funFact.Definition, new WordAt("en", "expert"));
             Assert.Greater(first.Length, 0, "precondition: The Lamp's first fun fact has words");
@@ -106,7 +99,6 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(Row("block_15", "en").FromFirstWords, "a heading is shown whole");
             Assert.IsFalse(Row("block_2", "en").FromFirstWords);
 
-            // - no words at all: the kind's own words (what a chip calls it), so a row is never blank
             var bare = new BlockStackBuilder.Entry(new BlockInstanceData { key = "block_x", kind = BuiltInBlocks.ShowOnWallKind },
                 BuiltInBlocks.ShowOnWall, BuiltInBlocks.ShowOnWall.Variants[0], false);
             var row = CompactRowRule.Of(bare, BlockRegistry.Shared, new WordAt("pt", "expert"), Strings("pt").Get);
@@ -123,9 +115,10 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("Listen", audio.Words, "the player's heading");
             Assert.AreEqual(0, audio.Minutes, "an audio's minutes are its clip's: the row does not load it");
             Assert.AreEqual(Strings("en").Get(CardStrings.Keys.FormatListen), audio.Meta);
-            var video = Row("block_56", "pt");
-            Assert.AreEqual("Em vídeo", video.Words);
-            Assert.AreEqual(Strings("pt").Get(CardStrings.Keys.FormatWatch), video.Meta);
+            var pt = Row("block_55", "pt");
+            Assert.AreEqual("Ouça", pt.Words, "its heading in Portuguese");
+            Assert.AreEqual(0, pt.Minutes);
+            Assert.AreEqual(Strings("pt").Get(CardStrings.Keys.FormatListen), pt.Meta);
         }
 
         [Test]

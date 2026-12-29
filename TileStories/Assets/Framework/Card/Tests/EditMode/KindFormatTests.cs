@@ -10,7 +10,6 @@ namespace TileStories.Editor.Tests
     // The Format facet (_3.2 step 2, section 2.4): every kind says HOW a visitor takes it in -- one of a FIXED list of six,
     // because formats are universal while families are a wall's vocabulary. What this fixture pins: every kind the framework
     // AND the app register declares a valid one, the kinds the guide names carry the format it names, and the static Validate
-    // (a shape check, it needs no registry) refuses a missing or unknown format so a typo can never reach the navigation.
     [Category("Card")]
     public class KindFormatTests
     {
@@ -32,19 +31,15 @@ namespace TileStories.Editor.Tests
         {
             var shared = BlockRegistry.Shared;
             Assert.IsTrue(shared.TryGet("size_comparison", out _), "precondition: the LivingRoom app's kind is registered in Edit Mode, so the app is covered too");
-            Assert.GreaterOrEqual(shared.All.Count, 34, "precondition: the 33 framework kinds and the app's");
+            Assert.GreaterOrEqual(shared.All.Count, 28, "precondition: the 27 framework kinds and the app's");
             foreach (var kind in shared.All)
                 CollectionAssert.Contains(CardOptions.Formats, kind.Format, kind.Key + " declares a format of the fixed list");
         }
 
-        // The ones _3.2 2.4 names itself; the others are decided per kind (the step 2 report) and only need to be valid
-        [TestCase(BuiltInBlocks.VideoKind, CardOptions.FormatWatch)]
         [TestCase(BuiltInBlocks.AudioGuideKind, CardOptions.FormatListen)]
-        [TestCase(BuiltInBlocks.Model3DKind, CardOptions.FormatModel)]
-        [TestCase(BuiltInBlocks.Panorama360Kind, CardOptions.FormatModel)]
         [TestCase(BuiltInBlocks.PlaceInArKind, CardOptions.FormatModel)]
         [TestCase(BuiltInBlocks.RichTextKind, CardOptions.FormatRead)]
-        [TestCase(BuiltInBlocks.GalleryKind, CardOptions.FormatLook)]
+        [TestCase(BuiltInBlocks.MediaPreviewKind, CardOptions.FormatLook)]
         [TestCase(BuiltInBlocks.KnowledgeCheckKind, CardOptions.FormatInteract)]
         public void TheKindsTheGuideNames_CarryTheFormatItNames(string kind, string format)
         {
@@ -52,7 +47,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(format, definition.Format);
         }
 
-        // A format no kind uses would be a dead label in every format-grouped navigation
         [Test]
         public void EveryFormatOfTheList_IsUsedByAtLeastOneFrameworkKind()
         {

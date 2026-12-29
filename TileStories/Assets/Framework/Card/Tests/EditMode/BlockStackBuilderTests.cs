@@ -12,7 +12,6 @@ namespace TileStories.Editor.Tests
     // BlockStackBuilder, BlockLibraryRule and BlockRegistry (_3.1 section 3): which blocks a POI's card shows, in
     // which order and variant, and why any other is left out. Kinds are registered through the public
     // BlockRegistry API into a registry of the test's own (the extension point an app uses), so the shared
-    // registry is never touched. The media blocks the card adds (AddMedia: MD-142, 156; MD-669 the Best of in About after Quick Facts).
     [Category("Card")]
     public class BlockStackBuilderTests
     {
@@ -43,7 +42,6 @@ namespace TileStories.Editor.Tests
         private static BlockRegistry Registry()
         {
             var r = new BlockRegistry();
-            // - the kinds below name built-in families, so those families must be registered first (_3.2 2.2)
             BuiltInFamilies.Register(r);
             r.Register(Kind(BuiltInBlocks.HeaderKind), () => new PlainView());
             r.Register(Kind("rich_text", requiredBody: true), () => new PlainView());
@@ -92,8 +90,6 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(r.Entries[0].Synthesized);
         }
 
-        // What the visitor is shown (ShownRule over the tags): a block for another audience, or past their Depth, is left out and never
-        // Skipped (no warning); the author's view (no options) keeps every block
         [Test]
         public void ABlockTheVisitorIsNotShown_IsLeftOut_NeverSkipped_AndTheAuthorSeesItAll()
         {
@@ -114,27 +110,21 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(4, author.Entries.Count(e => !e.Synthesized), "no options: the author's view, every block (Never too)");
         }
 
-        // The test registry plus two `meta` kinds (Sources and a second one) and one kind of two further families,
-        // so Block Order has something to move AND something to group (_3.2 2.3)
         private static BlockRegistry RegistryWithMeta()
         {
             var r = Registry();
             r.Register(Kind("sources", family: BuiltInFamilies.Meta), () => new PlainView());
             r.Register(Kind("credits", family: BuiltInFamilies.Meta), () => new PlainView());
-            r.Register(Kind("gallery", family: BuiltInFamilies.Media), () => new PlainView());
+            r.Register(Kind("app_media", family: BuiltInFamilies.Media), () => new PlainView());
             r.Register(Kind("audio_guide", family: BuiltInFamilies.Guides), () => new PlainView());
             return r;
         }
 
-        // Four families interleaved on purpose, with a `meta` block in the MIDDLE: without that, `authored` and
-        // `end_families_last` would give the same answer and neither test would prove anything.
-        //   block_1 about | block_2 meta | block_3 media | block_4 about | block_5 meta | block_6 guides | block_7 header
         private static POIData PoiWithFamiliesInterleaved() => Poi(
-            Block("block_1", "fun_fact"), Block("block_2", "sources"), Block("block_3", "gallery"),
+            Block("block_1", "fun_fact"), Block("block_2", "sources"), Block("block_3", "app_media"),
             Block("block_4", "rich_text", body: "Text"), Block("block_5", "credits"), Block("block_6", "audio_guide"),
             Block("block_7", BuiltInBlocks.HeaderKind, title: "Castle"));
 
-        // The settings of a wall that picked one Block Order and changed nothing else
         private static CardSettings With(string blockOrder)
         {
             var s = new CardSettings();
@@ -142,7 +132,6 @@ namespace TileStories.Editor.Tests
             return s;
         }
 
-        // Where `key` sits in the built stack (for relative-order assertions: never a hard index, 40-testing 4.2.4b)
         private static int At(BlockStackBuilder.Result r, string key)
         {
             int i = Keys(r).ToList().IndexOf(key);
@@ -176,13 +165,11 @@ namespace TileStories.Editor.Tests
             CollectionAssert.AreEquivalent(new[] { "block_7", "block_1", "block_2", "block_3", "block_4", "block_5", "block_6" }, Keys(r),
                 "only reordered: no block gained or lost");
 
-            // - relative order only (40-testing 4.2.4b): about(10) < media(20) < guides(30) < meta(90)
             Assert.Less(At(r, "block_1"), At(r, "block_3"), "about before media");
             Assert.Less(At(r, "block_3"), At(r, "block_6"), "media before guides");
             Assert.Less(At(r, "block_6"), At(r, "block_2"), "guides before meta");
             Assert.Less(At(r, "block_1"), At(r, "block_4"), "inside about, the authored order is kept");
             Assert.Less(At(r, "block_2"), At(r, "block_5"), "inside meta, the authored order is kept");
-            // - each family is ONE run: nothing of another family sits between a family's first and last block
             Assert.AreEqual(1, At(r, "block_4") - At(r, "block_1"), "the two about blocks are adjacent");
             Assert.AreEqual(1, At(r, "block_5") - At(r, "block_2"), "the two meta blocks are adjacent");
             Assert.AreEqual(At(r, "block_7"), 0, "the header still opens the card");
@@ -192,22 +179,17 @@ namespace TileStories.Editor.Tests
         public void BlockOrder_AWallsFamiliesRow_PutsAtTheEndOnASecondFamily_AndEndFamiliesLastObeysIt()
         {
             var s = With(CardOptions.BlockOrderEndFamiliesLast);
-            // - At The End is a FAMILY fact, not a Sources special case: media closes the card here too
             s.navigation.families.Add(new CardFamilySetting { family = BuiltInFamilies.Media, order = 20, at_end = true });
             var r = BlockStackBuilder.Build(PoiWithFamiliesInterleaved(), s, RegistryWithMeta());
             CollectionAssert.AreEqual(new[] { "block_7", "block_1", "block_4", "block_6", "block_2", "block_3", "block_5" }, Keys(r),
                 "the kept blocks in authored order, then the At The End ones (meta and now media) in authored order");
 
-            // - and a row can take At The End OFF a family that has it by default
             var keep = With(CardOptions.BlockOrderEndFamiliesLast);
             keep.navigation.families.Add(new CardFamilySetting { family = BuiltInFamilies.Meta, order = 90, at_end = false });
             CollectionAssert.AreEqual(new[] { "block_7", "block_1", "block_2", "block_3", "block_4", "block_5", "block_6" },
                 Keys(BlockStackBuilder.Build(PoiWithFamiliesInterleaved(), keep, RegistryWithMeta())), "nothing is At The End any more");
         }
 
-        // Audit chunk F3: the audit's section 5 called the Families table's At The End box of the `navigation` family meaningless, "a family that is
-        // never a target". It is not: At The End orders EVERY block of the family, targets or not, so an authored nav block really moves to the
-        // end of the card -- the box stays, and this pins why. On The Lamp's real Residential point (an icon grid, a contents list, rails)
         [Test]
         public void AtTheEndOnTheNavigationFamily_MovesTheAuthoredNavBlocksToTheEndOfTheCard_SoTheBoxIsARealOption()
         {
@@ -216,7 +198,7 @@ namespace TileStories.Editor.Tests
             config.card_settings.navigation.block_order = CardOptions.BlockOrderEndFamiliesLast;
             var contents = poi.card.blocks.Single(b => b.kind == BuiltInBlocks.NavContentsKind);
             poi.card.blocks.Remove(contents);
-            poi.card.blocks.Insert(0, contents); // its Contents authored first, so blocks of other families follow it
+            poi.card.blocks.Insert(0, contents);
             List<BlockStackBuilder.Entry> Entries() => BlockStackBuilder.Build(poi, config.card_settings, BlockRegistry.Shared, config.pois).Entries;
             bool IsNav(BlockStackBuilder.Entry e) => e.Definition.Family == BuiltInFamilies.Navigation;
             bool ClosesTheCard(BlockStackBuilder.Entry e) => BlockRegistry.Shared.TryGetFamily(e.Definition.Family, out var f) && f.AtEnd;
@@ -326,7 +308,6 @@ namespace TileStories.Editor.Tests
             StringAssert.Contains("default variant", BlockRegistry.Validate(noDefault));
             var dupField = Kind("b", fields: new[] { new BlockFieldDefinition { Key = "x" }, new BlockFieldDefinition { Key = "x" } });
             StringAssert.Contains("two fields", BlockRegistry.Validate(dupField));
-            // - the common heading is every kind's: a kind declaring its own "heading" clashes with it (6C)
             var ownHeading = Kind("h", fields: new[] { new BlockFieldDefinition { Key = BlockKindDefinition.HeadingField } });
             StringAssert.Contains("two fields are keyed 'heading'", BlockRegistry.Validate(ownHeading));
             var choice = Kind("c", fields: new[] { new BlockFieldDefinition { Key = "x", Type = BlockFieldType.Choice } });
@@ -368,8 +349,6 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(BuiltInBlocks.Status.ShowsFor(new POIData { has_status = true, status_unknown = true }, null, BuiltInBlocks.StatusRing, null), "unknown is still a status: the question mark");
             Assert.IsFalse(string.IsNullOrWhiteSpace(BuiltInBlocks.Status.NotShownForPoiNote));
         }
-
-        // ---------------- compare_points: a kind that points at another POI ----------------
 
         [Test]
         public void ACompareBlock_ShowsOnlyWhenBothPointsHaveAStatus_AndTheOtherIsOnTheWall()
@@ -414,8 +393,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("Lámpara", BlockStackBuilder.CardTitleOf(poi, new WordAt("es", "expert")), "a language the title lacks: the point's name in it");
             Assert.AreEqual("", BlockStackBuilder.CardTitleOf(null, new WordAt("en", "expert")));
         }
-
-        // ---------------- item rows: required sub-fields ----------------
 
         private static BlockKindDefinition StepsKind() => new()
         {
@@ -507,7 +484,7 @@ namespace TileStories.Editor.Tests
         {
             var r = Registry();
             r.Register(Kind(BuiltInBlocks.QuickFactsKind), () => new PlainView());
-            r.Register(BuiltInBlocks.Gallery, () => new PlainView());
+            r.Register(BuiltInBlocks.MediaPreview, () => new PlainView());
             return r;
         }
 
@@ -537,7 +514,7 @@ namespace TileStories.Editor.Tests
             var entries = WithMedia(MediaPoi(facts: true), Set("animation", "model", "panorama", "picture", "picture"));
             CollectionAssert.AreEqual(new[] { "b_head", "b_text", "b_facts", BlockStackBuilder.MediaMainKey, "b_fun" }, entries.Select(e => e.Instance.key).ToArray());
             var best = entries[3];
-            Assert.AreEqual(BuiltInBlocks.GalleryBestOf, best.Variant);
+            Assert.AreEqual(BuiltInBlocks.MediaPreviewBestOf, best.Variant);
             Assert.AreEqual(BuiltInFamilies.About, best.Family, "the Best of reads as About (MD-669)");
             Assert.IsTrue(best.Synthesized);
         }
@@ -561,7 +538,7 @@ namespace TileStories.Editor.Tests
         public void APoorPlace_GetsTheStrip()
         {
             var entries = WithMedia(MediaPoi(true), Set("picture", "picture", "picture"));
-            Assert.AreEqual(BuiltInBlocks.GalleryStrip, entries.Single(e => e.Instance.key == BlockStackBuilder.MediaMainKey).Variant);
+            Assert.AreEqual(BuiltInBlocks.MediaPreviewStrip, entries.Single(e => e.Instance.key == BlockStackBuilder.MediaMainKey).Variant);
         }
 
         [Test]
@@ -571,14 +548,12 @@ namespace TileStories.Editor.Tests
             CollectionAssert.AreEqual(new[] { "b_head", "b_text", "b_facts", BlockStackBuilder.MediaMainKey, BlockStackBuilder.MediaWowKey + "_animation", "b_fun" },
                 entries.Select(e => e.Instance.key).ToArray(), "the wow block follows the Best of (ly_best_c2)");
             var wow = entries[4];
-            Assert.AreEqual(BuiltInBlocks.GalleryWow, wow.Variant);
+            Assert.AreEqual(BuiltInBlocks.MediaPreviewWow, wow.Variant);
             Assert.AreEqual(BuiltInFamilies.About, wow.Family, "About stays one run");
             Assert.IsTrue(wow.Synthesized);
             Assert.AreEqual("animation", BlockStackBuilder.WowKindOf(wow.Instance));
         }
 
-        // MD-676: the auto Best of (and the wow block) follow the card's Expandable layout: Expandable rows when every authored block that
-        // can be Expandable is, else the Gallery's own default (Inline)
         [Test]
         public void TheMediaBlocks_FollowTheCardsDisplay_ExpandableOnlyWhenEveryAuthoredBlockIs()
         {
@@ -591,7 +566,7 @@ namespace TileStories.Editor.Tests
                 k.DisplayModes = new[] { CardOptions.DisplayInline, CardOptions.DisplayExpandable };
                 registry.Register(k, () => new PlainView());
             }
-            registry.Register(BuiltInBlocks.Gallery, () => new PlainView());
+            registry.Register(BuiltInBlocks.MediaPreview, () => new PlainView());
             string DisplayOfBestOf(bool allExpandable)
             {
                 var poi = MediaPoi(facts: true);
@@ -605,7 +580,7 @@ namespace TileStories.Editor.Tests
                 return BlockDisplayRule.Resolve(best.Definition, best.Instance.display);
             }
             Assert.AreEqual(CardOptions.DisplayExpandable, DisplayOfBestOf(true), "every authored block Expandable: one more row like the others");
-            Assert.AreEqual(CardOptions.DisplayInline, DisplayOfBestOf(false), "one authored block Inline: the Gallery's own default");
+            Assert.AreEqual(CardOptions.DisplayInline, DisplayOfBestOf(false), "one authored block Inline: the preview's own default");
         }
     }
 }

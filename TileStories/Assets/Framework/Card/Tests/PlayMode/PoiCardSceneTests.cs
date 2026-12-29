@@ -336,16 +336,14 @@ namespace TileStories.Tests
             BuiltInBlocks.Register(builtIn);
             CollectionAssert.AreEqual(new[]
             {
-                "header", "status", "status", "quick_facts", "quick_facts", "quick_facts", "gallery", "rich_text", "rich_text", "rich_text", "rich_text",
+                "header", "status", "status", "quick_facts", "quick_facts", "quick_facts", "media_preview", "rich_text", "rich_text", "rich_text", "rich_text",
                 "fun_fact", "fun_fact", "pull_quote", "pull_quote", "process_steps", "swatches", "actions", "actions",
                 "timeline", "timeline", "person", "person", "story_chapters", "compare_points", "dialogue",
-                "gallery", "gallery", "gallery", "gallery", "before_after", "zoom_image", "hotspot_image", "hotspot_image", "video", "video",
-                "show_on_wall", "show_on_wall", "audio_guide",
-                "knowledge_check", "knowledge_check", "knowledge_check", "poll", "collect", "feedback", "feedback",
+                "audio_guide",
+                "knowledge_check", "knowledge_check", "knowledge_check", "poll", "collect", "feedback", "feedback", "show_on_wall", "show_on_wall",
                 "practical_info", "wall_locator", "wall_locator", "today_map", "today_map", "related", "related",
                 "sources", "sources",
-            }, ShownKinds().Where(k => builtIn.TryGet(k, out _) && k != BuiltInBlocks.Model3DKind && k != BuiltInBlocks.Panorama360Kind
-                && k != BuiltInBlocks.PlaceInArKind).ToList(),
+            }, ShownKinds().Where(k => builtIn.TryGet(k, out _) && k != BuiltInBlocks.PlaceInArKind).ToList(),
                 "one block per kind and variant of Tiers 1 to 4 (the sticky look left out by the default bar), nothing skipped");
             var lampConfig = FindHost.Of(Session).SearchPois.First(p => p.id == "lamp");
             CollectionAssert.IsEmpty(BlockStackBuilder.Build(lampConfig, LiveSettings, BlockRegistry.Shared, FindHost.Of(Session).SearchPois).Skipped, "no authored block skipped");
@@ -378,7 +376,7 @@ namespace TileStories.Tests
                 var block = stackOrder[i].Instance;
                 BlockRegistry.Shared.TryGet(block.kind, out var definition);
                 string authored = new BlockFieldReader(block, new WordAt("en", "expert")).Text(BlockKindDefinition.HeadingField);
-                bool mediaLook = block.kind == BuiltInBlocks.GalleryKind && GalleryBlockView.IsMediaLook(stackOrder[i].Variant);
+                bool mediaLook = block.kind == BuiltInBlocks.MediaPreviewKind;
                 string expected = authored.Length > 0 ? authored : definition.OwnLabel || mediaLook ? "" : strings.Get(definition.DefaultHeadingKey ?? definition.LabelKey);
                 var heading = stack.HeadingOf(views[i]);
                 Assert.AreEqual(expected, heading.Words, block.kind + " #" + i);
@@ -440,18 +438,16 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator LampMilitary_IsTheShortCard_HeaderRichTextQuickFactsAndGallery()
+        public IEnumerator LampMilitary_IsTheShortCard_HeaderRichTextQuickFactsAndItsMediaPreview()
         {
             yield return OpenFull("lamp_military");
             CollectionAssert.AreEqual(
-                new[] { BuiltInBlocks.HeaderKind, BuiltInBlocks.RichTextKind, BuiltInBlocks.QuickFactsKind, BuiltInBlocks.GalleryKind, BuiltInBlocks.GalleryKind,
-                    BuiltInBlocks.ZoomImageKind,
+                new[] { BuiltInBlocks.HeaderKind, BuiltInBlocks.RichTextKind, BuiltInBlocks.QuickFactsKind, BuiltInBlocks.MediaPreviewKind,
                     BuiltInBlocks.AudioGuideKind },
                 ShownKinds(),
-                "the short card (_3.1 section 9): header, rich_text, quick_facts, its Best of (MD-142), gallery, (step 13) a zoom_image on a Framework default picture "
+                "the short card (_3.1 section 9): header, rich_text, quick_facts, its media preview (MD-142) "
                 + "and (step 9A) its audio player on the tone, in Media (DC-02: no hero Listen)");
             CollectionAssert.IsEmpty(Sheet.Stack.HeroActionViews, "nothing in the hero's action row");
-            Assert.IsTrue(Sheet.Stack.BoundViews.OfType<GalleryBlockView>().Last().Shots.All(s => s.Image.Texture != null), "its gallery's pictures load (the last gallery: the Best of comes first)");
             var facts = Sheet.Stack.BoundViews.OfType<QuickFactsBlockView>().Single();
             CollectionAssert.AreEqual(new[] { "Last refuge", "3 m thick" }, facts.Facts.Select(f => f.Value.text));
             Assert.AreEqual("Castle Keep", Header.TitleText);

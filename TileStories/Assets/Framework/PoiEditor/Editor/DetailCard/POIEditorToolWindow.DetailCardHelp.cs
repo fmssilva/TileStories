@@ -417,6 +417,7 @@ namespace TileStories.Editor
         {
             BlockStackBuilder.SkipReason.NotForThisPoint => "Not shown: " + (notForThisPointNote ?? "this kind has nothing to show for this point."),
             BlockStackBuilder.SkipReason.UnknownKind => "Not shown: no block kind of this name is registered.",
+            BlockStackBuilder.SkipReason.Retired => "Not shown: the place's media show through its media preview (Media).",
             BlockStackBuilder.SkipReason.KindDisabled => "Not shown: this kind is switched off in Detail Card > Block Library.",
             BlockStackBuilder.SkipReason.MissingRequired => "Not shown: " + CardEmptyFieldText(field) + ".",
             BlockStackBuilder.SkipReason.NoCompleteRow => "Not shown: " + CardNoCompleteRowText(field) + ".",

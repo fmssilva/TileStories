@@ -23,14 +23,13 @@ namespace TileStories.Tests
     {
         private const string Folder = "U-MD4b", Place = "painting";
         private MediaService Media => MediaService.Of(Session);
-        private VisualElement Look => Card.Sheet.Stack.Scroll.Q(className: GalleryMediaLook.Block);
+        private VisualElement Look => Card.Sheet.Stack.Scroll.Q(className: MediaPreviewView.Block);
         private PlaceMediaSet _before;
         private string _suffix = "";
 
         private static readonly (string Place, string Block)[] CaptionBlocks =
         {
-            ("lamp", "block_56"), ("lamp", "block_57"), ("lamp", "block_55"), ("lamp_military", "block_5"),
-            ("lamp_residential", "block_4"), ("lamp_residential", "block_7"), ("painting", "block_30"), ("painting", "block_7"),
+            ("lamp", "block_55"), ("lamp_military", "block_5"), ("painting", "block_7"),
         };
 
         private static List<MediaRecord> Records() => new List<MediaRecord>
@@ -116,12 +115,12 @@ namespace TileStories.Tests
             }
         }
 
-        private GalleryMediaLook LookOf(string variant) => Card.Sheet.Stack.BoundViews.OfType<GalleryBlockView>().Select(v => v.MediaLook)
-            .FirstOrDefault(l => l != null && l.Root.ClassListContains(GalleryMediaLook.Block + "--" + variant));
+        private MediaPreviewView LookOf(string variant) => Card.Sheet.Stack.BoundViews.OfType<MediaPreviewView>()
+            .FirstOrDefault(l => l != null && l.Root.ClassListContains(MediaPreviewView.Block + "--" + variant));
 
         private IEnumerator HoldAt(float seconds)
         {
-            var look = LookOf(BuiltInBlocks.GalleryBestOf);
+            var look = LookOf(BuiltInBlocks.MediaPreviewBestOf);
             var rings = look.Motions.Where(m => m.Motion == MediaTileMotionRule.Motion.Ring).ToList();
             float until = Time.realtimeSinceStartup + 10f;
             while (rings.Any(m => !m.IsReady) && Time.realtimeSinceStartup < until) yield return null;
@@ -154,7 +153,7 @@ namespace TileStories.Tests
                         yield return OpenCardAtTheBestOf(Records());
                         yield return HoldAt(1.5f);
                         yield return MediaPagePrints.Shot(run, "s25_entries", pair, "normal");
-                        MediaPagePrints.Fit(LookOf(BuiltInBlocks.GalleryBestOf).Root, "s25_entries", pair, found);
+                        MediaPagePrints.Fit(LookOf(BuiltInBlocks.MediaPreviewBestOf).Root, "s25_entries", pair, found);
                         SelectionEventBus.Clear();
                         yield return CardTestInput.UntilSettled(Card.Sheet);
                     }
@@ -187,7 +186,7 @@ namespace TileStories.Tests
                     yield return CardTestInput.Settle(0.8f);
                     yield return HoldAt(1.5f);
                     var scroll = Card.Sheet.Stack.Scroll;
-                    scroll.scrollOffset -= new Vector2(0f, LookOf(BuiltInBlocks.GalleryWow).Root.worldBound.y - LookOf(BuiltInBlocks.GalleryBestOf).Mosaic.worldBound.y);
+                    scroll.scrollOffset -= new Vector2(0f, LookOf(BuiltInBlocks.MediaPreviewWow).Root.worldBound.y - LookOf(BuiltInBlocks.MediaPreviewBestOf).Mosaic.worldBound.y);
                     yield return Frames(4);
                     yield return Print("wow_" + pair);
                 }
@@ -217,7 +216,7 @@ namespace TileStories.Tests
                 yield return OpenCardAtTheBestOf(records);
                 yield return HoldAt(1.5f);
                 yield return Print("best_4");
-                Debug.Log("[U-MD12c] four highlights: tiles " + LookOf(BuiltInBlocks.GalleryBestOf).Tiles.Count);
+                Debug.Log("[U-MD12c] four highlights: tiles " + LookOf(BuiltInBlocks.MediaPreviewBestOf).Tiles.Count);
             }
         }
 
@@ -231,11 +230,11 @@ namespace TileStories.Tests
                 {
                     yield return HoldAt(s);
                     yield return Print(id);
-                    var at = LookOf(BuiltInBlocks.GalleryBestOf);
+                    var at = LookOf(BuiltInBlocks.MediaPreviewBestOf);
                     Debug.Log("[U-MD4b] " + id + ": yaw " + Mathf.DeltaAngle(0f, at.MotionOf("m_b_model").Turntable.Yaw).ToString("0.0")
                         + ", pan yaw " + Mathf.DeltaAngle(0f, at.MotionOf("m_b_pano").Panorama.Yaw).ToString("0.0"));
                 }
-                var look = LookOf(BuiltInBlocks.GalleryBestOf);
+                var look = LookOf(BuiltInBlocks.MediaPreviewBestOf);
                 LogRect("mosaic", look.Mosaic);
                 LogRect("model tile", look.TileOf("m_b_model").Root);
                 var model = look.MotionOf("m_b_model");
@@ -254,7 +253,7 @@ namespace TileStories.Tests
                 yield return OpenCardAtTheBestOf(Records());
                 yield return CardTestInput.Settle(1.5f);
                 yield return Print("reduced_motion");
-                var look = LookOf(BuiltInBlocks.GalleryBestOf);
+                var look = LookOf(BuiltInBlocks.MediaPreviewBestOf);
                 Debug.Log("[U-MD12c] reduce motion: " + string.Join(", ", look.Motions.Select(m => m.Tile.Record.id + " " + m.Motion + " ring " + (m.Ring != null))));
             }
         }

@@ -17,17 +17,12 @@ namespace TileStories.Editor.Tests
     // Display Expandable (_3.2 step 12, section 6.2) on a REAL BlockStackView with The Lamp's real card, the shipped words and the wall's real
     // media folder (ResourcesMediaSource: every picture, clip and caption file a view loads is counted). The point of the step, proved by
     // COUNTING: a card of expandable rows binds no view and holds no file until a row is opened; opening binds the kind's real view through
-    // its own scope, closing unbinds it and gives every file back, and the view goes back to the pool. Plus: which kinds offer it, where a row
-    // is drawn (never for a footer look), rows kept open over a rebind of the same point, and a playing video paused on close.
-    // Real taps on the row are Phase A / B's (CardGalleryTests.Expandable, PoiCardExpandableSceneTests): Edit Mode has no panel to tap on.
     [Category("Card")]
     public class ExpandableBlocksTests
     {
         private const string Lamp = "lamp";
         private const string LampMilitary = "lamp_military";
 
-        // - the sticky call to action drawn (Sticky Action Shown): the rows' counts below include the footer CTA and its hero view, which
-        //   the default bottom bar's Automatic leaves out (_3.3 P3d) -- this fixture measures the rows, not the bar
         private static WallConfigData Shipped()
         {
             var wall = TestWall.Load();
@@ -35,7 +30,6 @@ namespace TileStories.Editor.Tests
             return wall;
         }
 
-        // The shipped wall with every block of every point set to `display` (an in-memory copy: display is content, never an identity field)
         private static WallConfigData AllAs(string display)
         {
             var wall = Shipped();
@@ -63,8 +57,6 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(BlockRegistry.Shared.TryGet("size_comparison", out _), "precondition: the LivingRoom app's kind is registered in Edit Mode");
             Assert.IsTrue(WordKeyChecks.Framework.Has(CardStrings.Keys.Close), "precondition: the framework's words");
         }
-
-        // ---------------- which kinds, where ----------------
 
         [Test]
         public void EveryRegisteredKindButTheHeader_ListsExpandable_AfterItsDefaultDisplay()
@@ -99,8 +91,6 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(BlockDisplayRule.ShowsCompact(typo), "a display the kind does not offer reads as its first (inline)");
         }
 
-        // ---------------- the acceptance: count what is bound ----------------
-
         [Test]
         public void TheLamp_AllExpandable_BindsNoViewAndHoldsNoFile_InItsRows_UntilOneIsOpened()
         {
@@ -108,15 +98,13 @@ namespace TileStories.Editor.Tests
             var expandable = AllAs(CardOptions.DisplayExpandable);
             string folder = inline.card_settings.media_resources_path;
 
-            // - the same card drawn whole first: what "the media of a card" is on this wall, so the zero below is not vacuous
             var wholeSource = new ResourcesMediaSource(folder);
             var whole = Stack();
             whole.Bind(Entries(inline, Lamp), Context(inline, Lamp, wholeSource));
-            // - the hero draws the sticky action's second view (DC-02: no Listen): 61 + 1
-            Assert.AreEqual(61, whole.BoundViews.Count, "precondition: drawn whole, the 61 stack views are bound");
+            Assert.AreEqual(47, whole.BoundViews.Count, "precondition: drawn whole, the 47 stack views are bound");
             Assert.AreEqual(1, whole.HeroActionViews.Count, "precondition: and the hero's one");
             int wholeFiles = wholeSource.LoadedCount;
-            Assert.GreaterOrEqual(wholeFiles, 10, "precondition: The Lamp drawn whole holds many files (" + wholeFiles + ")");
+            Assert.GreaterOrEqual(wholeFiles, 5, "precondition: The Lamp drawn whole holds many files (" + wholeFiles + ")");
             whole.UnbindAll();
 
             var source = new ResourcesMediaSource(folder);
@@ -124,7 +112,7 @@ namespace TileStories.Editor.Tests
             var entries = Entries(expandable, Lamp);
             stack.Bind(entries, Context(expandable, Lamp, source));
             var rows = entries.Where(e => stack.CompactRowOf(e.Instance.key) != null).Select(e => e.Instance.key).ToList();
-            Assert.AreEqual(59, rows.Count, "every scrolling block of The Lamp is a row: 61 less the header and the footer CTA");
+            Assert.AreEqual(45, rows.Count, "every scrolling block of The Lamp is a row: 47 less the header and the footer CTA");
             CollectionAssert.AreEqual(new[] { BuiltInBlocks.HeaderKind, BuiltInBlocks.ActionsKind },
                 stack.BoundViews.Select(v => entries.First(e => stack.ViewOfBlock(e.Instance.key) == v).Definition.Key),
                 "the only stack views bound: the header and the sticky footer");
@@ -137,32 +125,31 @@ namespace TileStories.Editor.Tests
             }
             Assert.AreEqual(stack.HeldMedia, source.LoadedCount, "every file the card holds is held by the whole blocks and the hero's actions");
             Assert.Less(source.LoadedCount, wholeFiles, "the rows load nothing of what the whole card loads (" + source.LoadedCount + " of " + wholeFiles + ")");
-            Assert.AreEqual(61, stack.BoundKinds.Count, "every block of the stack is still on the card, in its order");
+            Assert.AreEqual(47, stack.BoundKinds.Count, "every block of the stack is still on the card, in its order");
 
-            // - open the picture gallery: its real view, its own files; close it: everything back
             int before = source.LoadedCount;
             Assert.AreEqual(3, stack.CreatedViewCount, "only the whole blocks built a view: header, footer and the hero's action");
-            Assert.IsTrue(stack.Expand("block_29"));
+            Assert.IsTrue(stack.Expand("block_40"));
             int created = stack.CreatedViewCount;
-            Assert.AreEqual(4, created, "opening built the gallery's view, the first time only");
-            var gallery = stack.ViewOfBlock("block_29");
-            Assert.IsInstanceOf<GalleryBlockView>(gallery, "the kind's own view, bound under its row");
-            Assert.IsTrue(stack.IsExpanded("block_29"));
-            Assert.IsTrue(stack.CompactRowOf("block_29").IsExpanded, "the row shows it open");
-            Assert.AreSame(stack.SlotOfBlock("block_29"), gallery.Root.parent, "in the row's own slot");
-            Assert.Greater(stack.HeldMediaOf("block_29"), 0, "its pictures loaded through its own scope");
-            Assert.AreEqual(before + stack.HeldMediaOf("block_29"), source.LoadedCount);
-            Assert.IsFalse(stack.Expand("block_29"), "already open: nothing more");
+            Assert.AreEqual(4, created, "opening built the map's view, the first time only");
+            var gallery = stack.ViewOfBlock("block_40");
+            Assert.IsInstanceOf<TodayMapBlockView>(gallery, "the kind's own view, bound under its row");
+            Assert.IsTrue(stack.IsExpanded("block_40"));
+            Assert.IsTrue(stack.CompactRowOf("block_40").IsExpanded, "the row shows it open");
+            Assert.AreSame(stack.SlotOfBlock("block_40"), gallery.Root.parent, "in the row's own slot");
+            Assert.Greater(stack.HeldMediaOf("block_40"), 0, "its picture loaded through its own scope");
+            Assert.LessOrEqual(source.LoadedCount, before + stack.HeldMediaOf("block_40"), "the map loads at most its own file (one the card already holds is shared)");
+            Assert.IsFalse(stack.Expand("block_40"), "already open: nothing more");
 
-            Assert.IsTrue(stack.Collapse("block_29"));
-            Assert.IsNull(stack.ViewOfBlock("block_29"));
-            Assert.AreEqual(0, stack.HeldMediaOf("block_29"));
+            Assert.IsTrue(stack.Collapse("block_40"));
+            Assert.IsNull(stack.ViewOfBlock("block_40"));
+            Assert.AreEqual(0, stack.HeldMediaOf("block_40"));
             Assert.AreEqual(before, source.LoadedCount, "closing gave every file back");
             Assert.IsNull(gallery.Root.parent, "the view left the card");
-            Assert.IsFalse(stack.Collapse("block_29"), "already closed: nothing");
+            Assert.IsFalse(stack.Collapse("block_40"), "already closed: nothing");
 
-            stack.Expand("block_29");
-            Assert.AreSame(gallery, stack.ViewOfBlock("block_29"), "opened again: the pooled view, never a new one");
+            stack.Expand("block_40");
+            Assert.AreSame(gallery, stack.ViewOfBlock("block_40"), "opened again: the pooled view, never a new one");
             Assert.AreEqual(created, stack.CreatedViewCount, "no view built for a second opening");
             stack.UnbindAll();
             Assert.AreEqual(0, source.LoadedCount, "closing the card holds nothing");
@@ -200,13 +187,12 @@ namespace TileStories.Editor.Tests
             var stack = Stack();
             stack.Bind(Entries(wall, Lamp), Context(wall, Lamp, media));
             stack.Expand("block_2");
-            stack.Expand("block_29");
+            stack.Expand("block_40");
 
-            // - a language switch rebinds the same point: the rows stay open, drawn in the new language
             stack.Bind(Entries(wall, Lamp), Context(wall, Lamp, media, "pt"));
-            Assert.IsTrue(stack.IsExpanded("block_2") && stack.IsExpanded("block_29"), "both rows open again after the rebind");
+            Assert.IsTrue(stack.IsExpanded("block_2") && stack.IsExpanded("block_40"), "both rows open again after the rebind");
             Assert.AreEqual("A história", stack.CompactRowOf("block_2").Words.text, "in Portuguese");
-            Assert.Greater(stack.HeldMediaOf("block_29"), 0, "the gallery's view is bound again with its files");
+            Assert.Greater(stack.HeldMediaOf("block_40"), 0, "the gallery's view is bound again with its files");
 
             stack.Bind(Entries(wall, LampMilitary), Context(wall, LampMilitary, media));
             stack.Bind(Entries(wall, Lamp), Context(wall, Lamp, media));
@@ -216,39 +202,5 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(0, media.LoadedCount);
         }
 
-        [Test]
-        public void ClosingAVideosRow_PausesTheVisitorsVideo_ItWasShowing_AndOnlyThat()
-        {
-            var wall = AllAs(CardOptions.DisplayExpandable);
-            var media = new ResourcesMediaSource(wall.card_settings.media_resources_path);
-            var output = new ManualVideoOutput();
-            var video = new CardVideoService(output, () => media);
-            try
-            {
-                var stack = Stack();
-                stack.Bind(Entries(wall, Lamp), Context(wall, Lamp, media, video: video));
-                stack.Expand("block_56");
-                var track = ((VideoBlockView)stack.ViewOfBlock("block_56")).Track;
-                Assert.IsNotNull(track, "precondition: the block names a clip");
-                video.Toggle(track);
-                Assert.AreEqual(CardVideoState.Playing, video.State, "precondition: the visitor started it");
-
-                stack.Collapse("block_56");
-                Assert.AreEqual(CardVideoState.Paused, video.State, "closed: nothing on the card shows it, so it pauses");
-                Assert.IsTrue(video.IsCurrent(track), "paused, not dropped: opening the row again shows where it was");
-
-                // - another block's row closing never touches it
-                video.Resume();
-                stack.Expand("block_2");
-                stack.Collapse("block_2");
-                Assert.AreEqual(CardVideoState.Playing, video.State, "a text row closing leaves the video alone");
-                stack.UnbindAll();
-            }
-            finally
-            {
-                video.CardClosed();
-                output.Release();
-            }
-        }
     }
 }

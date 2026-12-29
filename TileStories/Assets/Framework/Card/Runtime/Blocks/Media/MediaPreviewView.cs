@@ -1,5 +1,5 @@
-// The Gallery's media looks (best_of, wow), drawn from the place's media.
-// A tile tap opens Media at that record; a tap elsewhere or "Explore all" opens the gallery.
+// The card's one media block: Média's preview of the place's set (best_of, strip, wow; MD-141, 142, 156, 669, 676).
+// Kit parts only: eyebrow, title, TsMediaGrid by height, Média's tiles, TsOpenRow; a tile opens its item, the rest the gallery.
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -11,18 +11,16 @@ using TileStories.Wall;
 
 namespace TileStories.Card
 {
-    public sealed class GalleryMediaLook
+    public sealed class MediaPreviewView : IBlockView
     {
-        public const string Block = "card-media-look";
+        public const string Block = "card-media-preview";
 
         public VisualElement Root { get; }
-        public VisualElement Overline { get; }
-        public TsText OverlineWords { get; }
+        public TsText Overline { get; }
         public TsText Sentence { get; }
         public TsMediaGrid Mosaic { get; }
-        public TsListRow Explore { get; }
-        public VisualElement WowDisc { get; }
-        public TsAnimatedIcon WowIcon { get; }
+        public TsOpenRow Explore { get; }
+        public string Variant { get; private set; } = "";
         public IReadOnlyList<MediaTileView> Tiles => _shown;
         public IReadOnlyList<MediaRecord> Picks => _picks;
         public IReadOnlyList<MediaTileMotion> Motions => _motions;
@@ -35,75 +33,68 @@ namespace TileStories.Card
         private bool _pressOnBlock;
         private string _variantClass;
 
-        public GalleryMediaLook()
+        public MediaPreviewView()
         {
             Root = new VisualElement { name = Block };
+            Root.AddToClassList("card-block");
             Root.AddToClassList(Block);
-            OverlineWords = new TsText("", "eyebrow") { name = "overline", pickingMode = PickingMode.Ignore, LeadRule = true };
-            OverlineWords.AddToClassList(Block + "__overline");
-            Overline = OverlineWords;
-            Sentence = new TsText("", "title") { name = "sentence", pickingMode = PickingMode.Ignore };
-            Sentence.AddToClassList(Block + "__sentence");
-            Mosaic = new TsMediaGrid { name = "mosaic", Fill = true };
-            Mosaic.AddToClassList(Block + "__mosaic");
-            Explore = new TsListRow("") { name = "explore" };
-            Explore.AddToClassList(Block + "__explore");
-            Explore.Trailing = TsChevron.Glyph(TsChevron.Right);
-            Explore.Tapped += OpenGallery;
+            Root.AddToClassList("card-tap");
+            Overline = new TsText("", "eyebrow") { name = "overline", pickingMode = PickingMode.Ignore, LeadRule = true };
+            Sentence = new TsText("", "heading") { name = "sentence", pickingMode = PickingMode.Ignore, Below = true };
+            Mosaic = new TsMediaGrid { name = "mosaic" };
+            Explore = new TsOpenRow { name = "explore" };
             Root.RegisterCallback<PointerDownEvent>(e => _pressOnBlock = OnBlockNotATile(e.target as VisualElement), TrickleDown.TrickleDown);
             TsTap.Hook(Root, BlockTapped, look: TsTap.Looks.None);
-            WowDisc = new VisualElement { name = "wow-disc", pickingMode = PickingMode.Ignore };
-            WowDisc.AddToClassList(Block + "__wow-disc");
-            WowIcon = new TsAnimatedIcon("animate") { pickingMode = PickingMode.Ignore };
-            WowDisc.Add(WowIcon);
         }
 
-        public void Bind(BlockBindContext context, BlockInstanceData instance)
+        public void Bind(BlockInstanceData instance, BlockBindContext context)
         {
             BindTiles(context, instance);
-            if (context.Variant != BuiltInBlocks.GalleryStrip) StartMotions(context, instance);
+            if (Variant != BuiltInBlocks.MediaPreviewStrip) StartMotions(context, instance);
         }
 
         private void BindTiles(BlockBindContext context, BlockInstanceData instance)
         {
             Unbind();
             _context = context;
-            string variant = context.Variant;
-            _variantClass = Block + "--" + variant;
+            Variant = context.Variant;
+            _variantClass = Block + "--" + Variant;
             Root.AddToClassList(_variantClass);
-            Root.AddToClassList("card-tap");
             var set = context.PlaceMedia ?? MediaSet.Empty;
             var items = set.Items.Where(r => r != null).ToList();
             var words = context.Strings;
             string Get(string key) => words?.Get(key) ?? "";
             Root.Add(Overline);
-            if (variant == BuiltInBlocks.GalleryWow)
+            if (Variant == BuiltInBlocks.MediaPreviewWow)
             {
                 string kind = BlockStackBuilder.WowKindOf(instance);
-                _picks.AddRange(MediaHighlightsRule.Tiles(set, variant, kind).Take(1));
+                _picks.AddRange(MediaHighlightsRule.Tiles(set, Variant, kind).Take(1));
                 int count = MediaKindsRule.Count(set, kind);
-                OverlineWords.Words = OverlineOf(kind, count, Get);
+                Overline.Words = OverlineOf(kind, count, Get);
+                Mosaic.Height = "wide";
                 Root.Add(Mosaic);
                 Place(Mosaic.AddRow(), _picks, 0, _picks.Count);
                 if (_shown.Count > 0) Wow(_shown[0], count, Get);
                 return;
             }
-            OverlineWords.Words = string.Format(Get(CardStrings.Keys.BestOfOverline), items.Count);
-            if (variant == BuiltInBlocks.GalleryStrip)
+            Overline.Words = string.Format(Get(CardStrings.Keys.BestOfOverline), items.Count);
+            if (Variant == BuiltInBlocks.MediaPreviewStrip)
             {
-                _picks.AddRange(MediaHighlightsRule.Tiles(set, variant));
+                _picks.AddRange(MediaHighlightsRule.Tiles(set, Variant));
+                Mosaic.Height = "cell";
                 Root.Add(Mosaic);
                 Place(Mosaic.AddRow(), _picks, 0, _picks.Count);
                 return;
             }
-            _picks.AddRange(MediaHighlightsRule.Tiles(set, variant));
+            _picks.AddRange(MediaHighlightsRule.Tiles(set, Variant));
             Sentence.Words = string.Format(Get(CardStrings.Keys.BestOfLine), PlaceText.Name(context.Poi, context.At));
             Root.Add(Sentence);
+            Mosaic.Height = "best";
             Root.Add(Mosaic);
             var row = Mosaic.AddRow();
             if (_picks.Count > 0) Mosaic.Place(row, TakeTile(_picks[0], big: true).Root);
             if (_picks.Count > 1) Place(Mosaic.AddColumn(row), _picks, 1, _picks.Count - 1);
-            Explore.Words = string.Format(Get(CardStrings.Keys.BestOfExplore), items.Count);
+            Explore.Words.Words = string.Format(Get(CardStrings.Keys.BestOfExplore), items.Count);
             Root.Add(Explore);
         }
 
@@ -111,10 +102,10 @@ namespace TileStories.Card
         {
             foreach (var motion in _motions) motion.Stop();
             _motions.Clear();
-            WowDisc.RemoveFromHierarchy();
             foreach (var tile in _shown)
             {
-                tile.Root.RemoveFromClassList(MediaTileView.Block + "--big");
+                tile.Root.Shape = "square";
+                tile.Root.Corner = "";
                 TsMediaGrid.Release(tile.Root);
                 tile.Unbind();
                 _pool.Add(tile);
@@ -126,16 +117,19 @@ namespace TileStories.Card
             if (_variantClass != null) Root.RemoveFromClassList(_variantClass);
             _variantClass = null;
             _context = null;
+            Variant = "";
         }
 
         public MediaTileView TileOf(string record) => _shown.FirstOrDefault(t => t.Record?.id == record);
+
+        public MediaTileMotion MotionOf(string record) => _motions.FirstOrDefault(m => m.Tile.Record?.id == record);
 
         private void OpenGallery() => _context?.OpenMedia?.Invoke("", Explore);
 
         private bool OnBlockNotATile(VisualElement hit)
         {
             for (var v = hit; v != Root; v = v.parent)
-                if (v == null || v == Explore || v.ClassListContains(MediaTileView.Block)) return false;
+                if (v == null || v.ClassListContains(MediaTileView.Block)) return false;
             return true;
         }
 
@@ -148,18 +142,14 @@ namespace TileStories.Card
             OpenGallery();
         }
 
-        private void Wow(MediaTileView tile, int count, System.Func<string, string> get)
+        private static void Wow(MediaTileView tile, int count, System.Func<string, string> get)
         {
             string name = tile.Record?.name ?? "";
             tile.Chip.Words = count > 1 ? string.Format(get(CardStrings.Keys.BestOfAndMore), name, count - 1) : name;
             tile.Chip.Icon = "";
             tile.Chip.style.display = tile.Chip.Words.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
-            WowDisc.RemoveFromHierarchy();
-            tile.Root.Add(WowDisc);
-            WowIcon.Play();
+            tile.Root.Corner = TsIcons.Animate;
         }
-
-        public MediaTileMotion MotionOf(string record) => _motions.FirstOrDefault(m => m.Tile.Record?.id == record);
 
         private void StartMotions(BlockBindContext context, BlockInstanceData instance)
         {
@@ -199,7 +189,7 @@ namespace TileStories.Card
                 tile.Root.AddToClassList("card-tap");
                 tile.Tapped += t => { if (t.Record != null) _context?.OpenMedia?.Invoke(CarouselRule.KeyOf(t.Record), t.Root); };
             }
-            tile.Root.EnableInClassList(MediaTileView.Block + "--big", big);
+            tile.Root.Shape = big ? "big" : "square";
             string path = MediaTileView.PictureOf(record);
             var picture = string.IsNullOrEmpty(path) ? null : _context.Media?.Load<Texture2D>(path);
             tile.Bind(record, picture, ChipOf(record, big));

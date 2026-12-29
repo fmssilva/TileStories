@@ -17729,16 +17729,6 @@
          "block": "M3"
         },
         {
-         "id": "places.a-poi.card.media-here-cells",
-         "name": "Media here cells",
-         "kind": "row",
-         "status": "later",
-         "data": "D.poi.card",
-         "part": "mcard",
-         "help": "Each media cell and its links (Show it on the wall, On by default).",
-         "block": "M3"
-        },
-        {
          "id": "places.a-poi.card.header",
          "name": "Header",
          "kind": "row",
@@ -17747,18 +17737,6 @@
          "part": "mcard",
          "help": "Its own title (default: the POI's name); Then picture (Split then and now's Then side); Hero Motion (the picture's drift), then Scroll Depth: Words Lift Away (the words rise faster than the picture and fade over the hero's first 60 %) or Off.",
          "addedFromLog": "2.31.0",
-         "block": "M3"
-        },
-        {
-         "id": "places.a-poi.card.before-and-after-two-stops",
-         "name": "Before and After › Two stops",
-         "kind": "row",
-         "status": "decided",
-         "owner": "time",
-         "data": "D.poi.card",
-         "part": "mcard",
-         "help": "Then stop and Now stop.",
-         "addedFromLog": "2.26.0",
          "block": "M3"
         },
         {
@@ -17778,7 +17756,7 @@
          "status": "decided",
          "data": "D.poi.card",
          "part": "mcard",
-         "help": "In its foldout: the Gallery's pictures and focus points, Before and After's pictures, the 3D model, the 360 picture, the Audio Guide's cover and chapters.",
+         "help": "In its foldout: the Audio Guide's cover and chapters (the place's pictures, 3D and 360 are its media, in Média).",
          "block": "M3"
         },
         {
@@ -18493,34 +18471,6 @@
        "part": "s3",
        "help": "Offered, default variant, its options and declared properties, default words (Aa), its preview, its full page, its demo; every option a row with its ▶.",
        "block": "M1"
-      },
-      {
-       "id": "card.blocks.video-captions-on-at-start",
-       "name": "Video › Captions on at start",
-       "kind": "row",
-       "status": "decided",
-       "owner": "card",
-       "data": "pois[].card.blocks[].fields.captions_start",
-       "part": "s3",
-       "block": "U-MD12c",
-       "mark": "new (U-MD12c)",
-       "options": [
-        {
-         "key": "",
-         "name": "As the media kit"
-        },
-        {
-         "key": "on",
-         "name": "On"
-        },
-        {
-         "key": "off",
-         "name": "Off"
-        }
-       ],
-       "default": "",
-       "help": "Whether the caption line shows as soon as the video is shown; the visitor can still switch it. Empty: as the media kit (1.2.9 Item page > Captions at start), named in the row. Needs a Captions file.",
-       "note": "Decided MD-674 (key captions_start; the old captions_on toggle moved here, the shipped blocks written Off so no card changed). Resolver: MediaKitRule.Captions."
       },
       {
        "id": "card.blocks.audio-guide-captions-on-at-start",
@@ -20521,58 +20471,8 @@
        "kind": "group",
        "status": "decided",
        "part": "eg:Media",
-       "help": "Shown controls, defaults, gallery layouts, the viewer's and player's options, captions on, the counter (Progress dots with \"2 of 4\").",
+       "help": "Shown controls, defaults, the viewer's and player's options, captions on, the counter (Progress dots with \"2 of 4\").",
        "rows": [
-        {
-         "id": "library.media-looks.the-presentation.carousel-marks",
-         "name": "Position marks",
-         "kind": "row",
-         "status": "decided",
-         "part": "eg:Media",
-         "block": "M2",
-         "help": "Under the strip: dots, a counter, or nothing.",
-         "data": "D.blocks.styles.carousel.*.o.marks",
-         "options": [
-          {
-           "key": "dots",
-           "name": "Dots"
-          },
-          {
-           "key": "count",
-           "name": "Counter"
-          },
-          {
-           "key": "none",
-           "name": "None"
-          }
-         ],
-         "cell": "none",
-         "default": "dots",
-         "note": "Grid style: none; Filmstrip: count."
-        },
-        {
-         "id": "library.media-looks.the-presentation.carousel-layout",
-         "name": "Gallery layout",
-         "kind": "row",
-         "status": "decided",
-         "part": "eg:Media",
-         "block": "M2",
-         "help": "The gallery's layout.",
-         "data": "D.blocks.styles.carousel.*.o.layout",
-         "options": [
-          {
-           "key": "peek",
-           "name": "Peek Strip"
-          },
-          {
-           "key": "one",
-           "name": "One at a time"
-          }
-         ],
-         "cell": "none",
-         "default": "peek",
-         "note": "Styles Grid ('grid') and Filmstrip ('film') use values outside this list (card/elements.js:80)."
-        },
         {
          "id": "library.media-looks.the-presentation.picture-pictap",
          "name": "Picture tap",
@@ -20690,40 +20590,6 @@
        ]
       },
       {
-       "id": "library.media-looks.carousel-order",
-       "name": "Carousel › Order",
-       "kind": "group",
-       "status": "decided",
-       "owner": "time",
-       "part": "eg:Media",
-       "help": "As listed (the default) · By date (the order of what each depicts, a band of years under them).",
-       "addedFromLog": "2.34.0",
-       "rows": [
-        {
-         "id": "library.media-looks.carousel-order.order",
-         "name": "Order",
-         "kind": "row",
-         "status": "decided",
-         "part": "eg:Media",
-         "block": "M2",
-         "help": "The pictures as listed, or by the year each depicts.",
-         "data": "D.blocks.styles.carousel.*.o.gorder",
-         "options": [
-          {
-           "key": "author",
-           "name": "As listed"
-          },
-          {
-           "key": "date",
-           "name": "By date"
-          }
-         ],
-         "cell": "none",
-         "default": "author"
-        }
-       ]
-      },
-      {
        "id": "library.media-looks.interactive-elements",
        "name": "Interactive elements",
        "kind": "group",
@@ -20754,50 +20620,6 @@
          "default": "bar"
         },
         {
-         "id": "library.media-looks.interactive-elements.hotspot-pulse",
-         "name": "Pins",
-         "kind": "row",
-         "status": "decided",
-         "part": "eg:Interactive",
-         "block": "M2",
-         "help": "Pulsing pins invite a tap.",
-         "data": "D.blocks.styles.hotspot.*.o.pulse",
-         "options": [
-          {
-           "key": "pulse",
-           "name": "Pulse"
-          },
-          {
-           "key": "still",
-           "name": "Still"
-          }
-         ],
-         "cell": "none",
-         "default": "pulse"
-        },
-        {
-         "id": "library.media-looks.interactive-elements.hotspot-pinlook",
-         "name": "Pin look",
-         "kind": "row",
-         "status": "decided",
-         "part": "eg:Interactive",
-         "block": "M2",
-         "help": "How a pin is drawn.",
-         "data": "D.blocks.styles.hotspot.*.o.pinlook",
-         "options": [
-          {
-           "key": "plate",
-           "name": "Plate"
-          },
-          {
-           "key": "section",
-           "name": "Section colour"
-          }
-         ],
-         "cell": "none",
-         "default": "plate"
-        },
-        {
          "id": "library.media-looks.interactive-elements.callout-calltap",
          "name": "Callout tap",
          "kind": "row",
@@ -20818,50 +20640,6 @@
          ],
          "cell": "none",
          "default": "none"
-        },
-        {
-         "id": "library.media-looks.interactive-elements.model_3d-rotate",
-         "name": "Visitor may turn it",
-         "kind": "row",
-         "status": "decided",
-         "part": "eg:Interactive",
-         "block": "M2",
-         "help": "Whether a drag turns the model.",
-         "data": "D.blocks.styles.model_3d.*.o.rotate",
-         "options": [
-          {
-           "key": "on",
-           "name": "On"
-          },
-          {
-           "key": "off",
-           "name": "Off"
-          }
-         ],
-         "cell": "none",
-         "default": "on"
-        },
-        {
-         "id": "library.media-looks.interactive-elements.model_3d-zoom",
-         "name": "Visitor may zoom",
-         "kind": "row",
-         "status": "decided",
-         "part": "eg:Interactive",
-         "block": "M2",
-         "help": "Whether a pinch zooms the model.",
-         "data": "D.blocks.styles.model_3d.*.o.zoom",
-         "options": [
-          {
-           "key": "on",
-           "name": "On"
-          },
-          {
-           "key": "off",
-           "name": "Off"
-          }
-         ],
-         "cell": "none",
-         "default": "on"
         }
        ]
       },
@@ -27352,7 +27130,7 @@
    "labNode": "3.3.7",
    "text": "Media here cells and their links",
    "labRound": "P4.0",
-   "now": "places.a-poi.card.media-here-cells"
+   "now": "retired:media-preview"
   },
   {
    "labNode": "3.3.7",

@@ -9,9 +9,6 @@ namespace TileStories.Card
     // Phase A data list of the POI Detail Card gallery (_3.1 section 7, 40-testing.md 4.4), fabricated content -- no AR,
     // no config.json. The ONE list both CardGalleryHarness (to look at) and CardGalleryTests (to assert) read, so the two
     // cannot drift apart:
-    //   - header entries: every header variant x content (short, long, no subtitle) x stop
-    //   - block entries: every other kind x variant x content (short, long, and the states that kind has: an optional
-    //     field left empty, unknown...), each shown at the full stop under a short header
     public static partial class CardGalleryDefinitions
     {
         public readonly struct Entry
@@ -21,15 +18,11 @@ namespace TileStories.Card
             public readonly string Variant;
             public readonly string Content;
             public readonly SheetStopRule.Stop Stop;
-            // Header entries: the header's own texts
             public readonly string Title;
             public readonly string Subtitle;
-            // Block entries: the block shown under the header, and what the POI must hold for it (a status...)
             public readonly BlockInstanceData Block;
             public readonly System.Action<POIData> Setup;
-            // Block entries: a change to the fabricated wall this entry needs (e.g. no Outline Types rows)
             public readonly System.Action<WallConfigData> WallSetup;
-            // Where the visitor stands in the wall's frame (wall_locator's "You are here"); null = no viewer known
             public readonly Vector3? Viewer;
 
             public bool IsHeader => Kind == BuiltInBlocks.HeaderKind;
@@ -69,8 +62,6 @@ namespace TileStories.Card
         public const string CategoryKey = "category_1";
         public const string LevelKey = "level_1";
 
-        // The wall change of the "_nopeek" swipe-track entries (_3.1 15.4.6): Peek Next Card off, so the track shows whole cards only (every
-        // other entry keeps the default, on)
         public static void PeekNextCardOff(WallConfigData wall) => wall.card_settings.container.peek_next_card = false;
 
         public static readonly IReadOnlyList<Entry> All = Build();
@@ -93,13 +84,6 @@ namespace TileStories.Card
             AddPracticalInfo(list);
             AddSources(list);
             AddActions(list);
-            AddGalleries(list);
-            AddBeforeAfter(list);
-            AddZoomImages(list);
-            AddHotspots(list);
-            AddVideos(list);
-            AddModel3D(list);
-            AddPanorama360(list);
             AddWallLocators(list);
             AddTodayMaps(list);
             AddRelated(list);
@@ -116,12 +100,8 @@ namespace TileStories.Card
             return list;
         }
 
-        // The heading every block may have (the stack draws it, _3.1 step 6C): the first entry of each kind x variant
-        // carries one, so every kind is seen with a heading above it and without one. A kind with a default heading
-        // (compare, sources) gets it on its "long" entry instead: there the authored heading must win over the default.
         public const string HeadingPrefix = "About the ";
 
-        // The gallery's heading for a kind: its display name in a sentence ("About the 3D Model"), the key when it is not registered
         public static string HeadingFor(string kind) =>
             HeadingPrefix + (BlockRegistry.Shared.TryGet(kind, out var definition) ? definition.DisplayName : kind.Replace('_', ' '));
 
@@ -139,7 +119,6 @@ namespace TileStories.Card
             }
         }
 
-        // Whether this entry's block has an authored heading
         public static bool HasHeading(Entry entry) =>
             !entry.IsHeader && entry.Block.fields.Exists(f => f.key == BlockKindDefinition.HeadingField);
 
@@ -156,22 +135,16 @@ namespace TileStories.Card
                 foreach (var (content, title, subtitle) in contents)
                     foreach (var stop in new[] { SheetStopRule.Stop.Peek, SheetStopRule.Stop.Half, SheetStopRule.Stop.Full })
                         list.Add(new Entry(variant, content, title, subtitle, stop));
-            // - a picture look with no picture written (the video loop: no clip): the text-only look, no hero
             foreach (string variant in BuiltInBlocks.HeaderImageVariants)
                 list.Add(new Entry(variant, NoPicture, "Gate", "1640", SheetStopRule.Stop.Full));
             list.Add(new Entry(BuiltInBlocks.HeaderVideoLoop, NoPicture, "Gate", "1640", SheetStopRule.Stop.Full));
             list.Add(new Entry(BuiltInBlocks.HeaderModelTurntable, NoPicture, "Gate", "1640", SheetStopRule.Stop.Full));
         }
 
-        // The header video_loop entries' clip (a generated gallery video, CardGalleryDefinitions.Videos)
         public const string LoopClip = "long.mp4";
-
-        // ---------------- pictures (Tier 2) ----------------
 
         public const string NoPicture = "nopicture";
 
-        // The gallery's pictures by name: made in memory by CardGalleryMedia, each its own colour (a render pixel tells them
-        // apart) and size (landscape, portrait, square). Any other name is a missing file.
         public static readonly IReadOnlyDictionary<string, (Vector2Int Size, Color Colour)> Pictures = new Dictionary<string, (Vector2Int, Color)>
         {
             ["wide.png"] = (new Vector2Int(768, 432), new Color(0.12f, 0.25f, 0.56f)),
@@ -186,7 +159,6 @@ namespace TileStories.Card
             ["detail.png"] = (new Vector2Int(1024, 1024), new Color(0.15f, 0.30f, 0.50f)),
         };
 
-        // Where a spotlight entry's focus is and how much it enlarges
         public static readonly Vector2 SpotlightFocus = new(0.25f, 0.4f);
         public const float SpotlightZoom = 2.5f;
 
@@ -201,9 +173,6 @@ namespace TileStories.Card
             header.fields.Add(new BlockFieldValue { key = BuiltInBlocks.HeaderZoomField, number = SpotlightZoom });
         }
 
-        // ---------------- the fabricated wall ----------------
-
-        // One category and one level (the header chip), a glossary with the terms the texts use
         public static WallConfigData Taxonomy()
         {
             var config = new WallConfigData
@@ -212,7 +181,6 @@ namespace TileStories.Card
                 hierarchy_levels = new List<HierarchyLevelEntry> { new() { key = LevelKey, level_name = "Landmark" } },
             };
             config.langs = WallLanguageRule.Of("en");
-            // - the markers' Outline Types, per type with the stock colours (an empty colour = the framework ramp)
             config.marker_outline_mode = "per_type";
             config.outline_levels = new List<OutlineLevelEntry>
             {
@@ -231,7 +199,6 @@ namespace TileStories.Card
             return config;
         }
 
-        // The POI of one entry: a header entry's own header, or a short header + the entry's block
         public static POIData Poi(Entry e)
         {
             var poi = new POIData { id = e.Name, name = PlaceText.Words(e.Title), category = CategoryKey, hierarchy_level_key = LevelKey };
@@ -240,13 +207,11 @@ namespace TileStories.Card
             if (e.Subtitle.Length > 0) header.fields.Add(Text(BlockStackBuilder.HeaderSubtitleField, e.Subtitle));
             if (e.IsHeader && System.Array.IndexOf(BuiltInBlocks.HeaderImageVariants, e.Variant) >= 0 && e.Content != NoPicture)
                 AddPictureFields(header, e.Variant);
-            // - the video loop: the gallery's short clip, the wide picture as its poster
             if (e.IsHeader && e.Variant == BuiltInBlocks.HeaderVideoLoop && e.Content != NoPicture)
             {
                 header.fields.Add(new BlockFieldValue { key = BuiltInBlocks.HeaderLoopClipField, asset = LoopClip });
                 header.fields.Add(new BlockFieldValue { key = BuiltInBlocks.HeaderImageField, asset = "wide.png" });
             }
-            // - model_turntable (10A.3.2): the Framework's own default model, the wide picture as its Fallback
             if (e.IsHeader && e.Variant == BuiltInBlocks.HeaderModelTurntable && e.Content != NoPicture)
             {
                 header.fields.Add(new BlockFieldValue { key = BuiltInBlocks.HeaderModelField, asset = MediaPathRule.PathForDefaultKey("azulejo_arch") });

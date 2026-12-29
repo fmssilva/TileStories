@@ -14,10 +14,7 @@ namespace TileStories.Editor.Tests
 {
     // Specific Marker > Card Content > Card Starter (_3.2 step 17b) on the REAL window (PoiEditorWindowHost) and the shipped wall's real
     // points: the row is the section's first and drawing it writes nothing; a real click on the button opens the picker; a real click on a
-    // starter's row writes exactly its blocks into an empty point (The Camera) and asks nothing, and ONE real Ctrl+Z gives the whole config
-    // back; Start from scratch writes nothing there; on a point with blocks (Lamp - Military, 6) the ONE question names the point by its
-    // list title and how many blocks go -- Cancel changes nothing, Confirm replaces them, and one Ctrl+Z gives every block back, walked
-    // field by field. Answers are scripted through EditorDecision.Responder: a test never meets a modal (40-testing 4.2.2).
+    // starter's row writes exactly its blocks into an empty point (The Camera) and asks nothing, and ONE real Ctrl+Z gives the whole config back; on a point with blocks the one question names it and the count.
     [Category("PoiEditor")]
     public class CardStarterEditorTabTests
     {
@@ -29,7 +26,7 @@ namespace TileStories.Editor.Tests
         private readonly List<DecisionRequest> _asked = new();
 
         [SetUp]
-        public void SetUp() => EditorPopup.ShowWhileUnattended = true;   // the picker is a real popup
+        public void SetUp() => EditorPopup.ShowWhileUnattended = true;
 
         [TearDown]
         public void TearDown()
@@ -48,7 +45,6 @@ namespace TileStories.Editor.Tests
         private POIData Point(string id) => _window.Config.pois.Single(p => p.id == id);
         private int IndexOf(string id) => _window.Config.pois.FindIndex(p => p.id == id);
 
-        // The window on the shipped wall, Specific Marker > `poiId` > Card Content open; every question recorded and answered `answer`
         private IEnumerator Open(string poiId, DecisionAnswer answer = DecisionAnswer.Cancel)
         {
             _asked.Clear();
@@ -60,7 +56,6 @@ namespace TileStories.Editor.Tests
             yield return _window.WaitForRepaint();
         }
 
-        // A real click on the Card Starter button, then the picker's rows once drawn (their rects, in the popup's own space)
         private IEnumerator OpenThePicker(List<Rect> rows)
         {
             rows.Clear();
@@ -70,7 +65,6 @@ namespace TileStories.Editor.Tests
             _window.Click("Card Starter");
             var popup = EditorPopup.FindOpen(CardStarters.PickerKind);
             Assert.IsNotNull(popup, "a real click on the Card Starter button opens the picker");
-            // - one row per starter, then one per block template (S3b: the templates offered beside the sets)
             int expected = CardStarters.All.Count + BlockTemplates.All(_window.Config.card_settings, ElementRegistry.Shared).Count;
             for (int frame = 0; frame < 90 && seen.Count < expected; frame++)
             {
@@ -81,7 +75,6 @@ namespace TileStories.Editor.Tests
             for (int i = 0; i < seen.Count; i++) rows.Add(seen[i]);
         }
 
-        // A real click on picker row `index`
         private IEnumerator Pick(int index)
         {
             var rows = new List<Rect>();
@@ -94,7 +87,6 @@ namespace TileStories.Editor.Tests
 
         private static int Index(string label) => CardStarters.All.ToList().FindIndex(s => s.Label == label);
 
-        // A point's blocks, walked field by field into one comparable line each (key, kind, look, display and every field's value)
         private static List<string> Walk(POIData poi) =>
             (poi.card?.blocks ?? new List<BlockInstanceData>()).Select(b => b.key + "|" + b.kind + "|" + b.variant + "|" + b.display + "|"
                 + string.Join(";", b.fields.Select(f => f.key + "=" + JsonUtility.ToJson(f)))).ToList();
@@ -131,7 +123,6 @@ namespace TileStories.Editor.Tests
                 var blocks = Point(EmptyPoint).card.blocks;
                 CollectionAssert.AreEqual(starter.Entries.Select(e => e.Kind), blocks.Select(b => b.kind), starter.Label + ": exactly its kinds, in order");
                 CollectionAssert.AreEqual(starter.Entries.Select(e => e.Variant), blocks.Select(b => b.variant), starter.Label + ": in their looks");
-                // - nothing else in the whole config moved: put the point's card back as it was and the two configs are the same text
                 var after = JsonUtility.FromJson<WallConfigData>(JsonUtility.ToJson(_window.Config));
                 after.pois.Single(p => p.id == EmptyPoint).card = JsonUtility.FromJson<WallConfigData>(before).pois.Single(p => p.id == EmptyPoint).card;
                 Assert.AreEqual(before, JsonUtility.ToJson(after), starter.Label + ": only this point's blocks changed");
@@ -162,16 +153,16 @@ namespace TileStories.Editor.Tests
         {
             yield return Open(AuthoredPoint, DecisionAnswer.Cancel);
             var walked = Walk(Point(AuthoredPoint));
-            Assert.AreEqual(6, walked.Count, "precondition: Lamp - Military's 6 authored blocks");
+            Assert.AreEqual(4, walked.Count, "precondition: Lamp - Military's 4 authored blocks");
             string before = JsonUtility.ToJson(_window.Config);
 
             yield return Pick(Index("Rich point"));
             Assert.AreEqual(1, _asked.Count, "ONE question");
             var question = _asked[0];
             string name = EditorNames.Poi(IndexOf(AuthoredPoint), Point(AuthoredPoint));
-            StringAssert.Contains(name + " has 6 blocks", question.Message, "the point by its list title, and how many blocks go");
+            StringAssert.Contains(name + " has 4 blocks", question.Message, "the point by its list title, and how many blocks go");
             StringAssert.Contains("Rich point replaces them with its own " + CardStarters.All[Index("Rich point")].Entries.Count + " blocks", question.Message);
-            Assert.AreEqual("Replace 6 Blocks", question.ConfirmLabel, "a verb and the count, never OK");
+            Assert.AreEqual("Replace 4 Blocks", question.ConfirmLabel, "a verb and the count, never OK");
             Assert.IsNull(question.AlternativeLabel, "Replace or Cancel, nothing else");
             StringAssert.DoesNotContain(AuthoredPoint, question.Message, "never the point's id");
             EditorTextChecks.AssertAscii(question.Title + question.Message + question.ConfirmLabel, "the question");
@@ -201,10 +192,9 @@ namespace TileStories.Editor.Tests
             CollectionAssert.AreEqual(walked, Walk(Point(AuthoredPoint)), "one real Ctrl+Z: every block back -- key, kind, look, display, every field");
             Assert.AreEqual(before, JsonUtility.ToJson(_window.Config), "and the whole config exactly as it was");
 
-            // - Start from scratch over blocks asks the same way, with its own verb
             _asked.Clear();
             yield return Pick(Index("Start from scratch"));
-            Assert.AreEqual("Remove 6 Blocks", _asked.Single().ConfirmLabel);
+            Assert.AreEqual("Remove 4 Blocks", _asked.Single().ConfirmLabel);
             CollectionAssert.IsEmpty(Point(AuthoredPoint).card.blocks, "Confirm: an empty card");
             yield return _window.PressUndo();
             CollectionAssert.AreEqual(walked, Walk(Point(AuthoredPoint)), "and one Ctrl+Z gives them back");

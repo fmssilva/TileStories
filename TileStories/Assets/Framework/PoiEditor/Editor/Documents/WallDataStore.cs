@@ -23,7 +23,6 @@ namespace TileStories.Editor
         public readonly List<string> Refused = new List<string>();
     }
 
-    // What one Save did, by path under the data folder
     public sealed class WallDataSaveResult
     {
         public readonly List<string> Written = new List<string>();
@@ -31,21 +30,10 @@ namespace TileStories.Editor
         public string Refusal;
     }
 
-    // The POI Editor's load and Save on Apps/<Wall>/Data/ (`_6.3_M1_Data_Kit/undo_and_io.md` sections 1, 3 and 4). Plain C# over a
-    // folder, so EditMode tests run it on a temp copy; the window adds the AssetDatabase refresh and the notices.
-    //   - Load: family by family (AppDocumentFamilies), each file's header is read; a newer version than its family's refuses the
-    //     whole load (nothing can be overwritten), an older one is migrated in memory and its document marked to save; then the
-    //     config's files are assembled with the wall's switches and each record family's file is read into its record.
-    //   - Save: every document's canonical text; only those that differ from the disk are written (to <file>.tmp, then moved over the
-    //     file), a place or a folder record's item that is gone has its file and .meta deleted. A no-op Save touches nothing. A record
-    //     family's one file is written when it changed, never removed.
     public static class WallDataStore
     {
         private static readonly UTF8Encoding Utf8 = new UTF8Encoding(false);
 
-        // Load a data folder (the wall's developer switches given, or their defaults; families and version steps: the app's, or a
-        // test's). wall.json is read first (the wall's languages), then app/profiles.json (the app's audiences) when the wall has it,
-        // then every other file: an older file's steps run with that context.
         public static WallDataLoad LoadAuthoring(string dataFolder, JsonObject developerSwitches, WallDocumentFamilyRegistry families = null,
             IReadOnlyDictionary<(string Family, int From), MigrationStep> steps = null)
         {
@@ -108,8 +96,6 @@ namespace TileStories.Editor
             return load;
         }
 
-        // The record families' records of a data folder, with no config (a window handed its config by a test reads them so);
-        // a file that does not parse leaves a fresh record
         public static WallDocumentSet LoadRecords(string dataFolder, WallDocumentFamilyRegistry families)
         {
             var documents = new WallDocumentSet();
@@ -123,18 +109,17 @@ namespace TileStories.Editor
             return documents;
         }
 
-        // Save a config alone (no record family's record held: none is written)
         public static WallDataSaveResult Save(string dataFolder, WallConfigData config, SortedDictionary<string, string> savedTexts,
             out JsonObject developerSwitches) =>
             Save(dataFolder, new WallDocumentSet { Config = config }, savedTexts, out developerSwitches);
 
-        // Save the documents into the folder against the texts on disk (updated in place); returns what was written and deleted
         public static WallDataSaveResult Save(string dataFolder, WallDocumentSet documents, SortedDictionary<string, string> savedTexts,
             out JsonObject developerSwitches, WallDocumentFamilyRegistry families = null)
         {
             families ??= AppDocumentFamilies.Build();
             var result = new WallDataSaveResult();
             developerSwitches = null;
+            DropRetiredBlocks(documents.Config);
             WallDataSplit split;
             try { split = WallDataFiles.Split(documents.Config); }
             catch (Exception e) when (e is ArgumentException || e is InvalidOperationException)
@@ -152,7 +137,6 @@ namespace TileStories.Editor
                 savedTexts[file.Key] = file.Value;
                 result.Written.Add(file.Key);
             }
-            // - only the config's own files go (a place that is gone, a node file back at its defaults): never another family's
             foreach (string key in savedTexts.Keys.Where(k => !texts.ContainsKey(k) && WallRegistrations.FamilyOf(k) != null).ToList())
             {
                 string path = Path.Combine(dataFolder, key);
@@ -173,7 +157,6 @@ namespace TileStories.Editor
                 string path = Path.Combine(dataFolder, family.Path);
                 if (!savedTexts.TryGetValue(family.Path, out var onDisk) && File.Exists(path)) onDisk = File.ReadAllText(path, Utf8);
                 if (onDisk == text) continue;
-                // - a wall without the file and a record nobody changed: no file is born
                 if (onDisk == null && text == CanonicalJsonWriter.RecordText(Activator.CreateInstance(family.RecordType), family)) continue;
                 WriteAtomically(path, text);
                 savedTexts[family.Path] = text;
@@ -182,7 +165,12 @@ namespace TileStories.Editor
             return result;
         }
 
-        // A folder of records: each item's file written when it changed, the files of items that are gone deleted (with their .meta)
+        private static void DropRetiredBlocks(WallConfigData config)
+        {
+            foreach (var poi in config?.pois ?? new List<POIData>())
+                poi?.card?.blocks?.RemoveAll(b => b != null && TileStories.Card.RetiredMediaBlocks.IsRetired(b.kind));
+        }
+
         private static void SaveItems(string dataFolder, WallDocumentFamily family, System.Collections.IList items, SortedDictionary<string, string> savedTexts,
             WallDataSaveResult result)
         {
@@ -210,9 +198,6 @@ namespace TileStories.Editor
             }
         }
 
-        // Write a whole data folder from a config (its canonical files; any other file of the config's families in it removed, a
-        // record family's file left as it is); returns the texts written by path. A test's hand-made wall and the 300-place
-        // measurement's synthetic wall are made with it.
         public static SortedDictionary<string, string> WriteFolder(string dataFolder, WallConfigData config)
         {
             var texts = CanonicalJsonWriter.Texts(WallDataFiles.Split(config));
@@ -234,18 +219,14 @@ namespace TileStories.Editor
             return texts;
         }
 
-        // A file's version from its header (0 when it has none: older than every versioned file)
         public static int VersionOf(JsonObject tree) => tree.Get("version") is JsonNumber n ? (int)n.Value : 0;
 
-        // Write to <path>.tmp, then move it over the file, so a failed write never leaves half a document
         private static void WriteAtomically(string path, string text)
         {
             Directory.CreateDirectory(Path.GetDirectoryName(path));
             string temp = path + ".tmp";
             File.WriteAllText(temp, text, Utf8);
             if (!File.Exists(path)) { File.Move(temp, path); return; }
-            // - Windows may hold a file for a moment after its last write (a scanner): about 1 replace in 120 of a file written
-            //   milliseconds before failed with "Unable to remove the file to be replaced". A short wait, then again.
             for (int attempt = 1; ; attempt++)
             {
                 try { File.Replace(temp, path, null); return; }

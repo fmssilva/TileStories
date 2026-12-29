@@ -18,8 +18,6 @@ namespace TileStories.Card
         public static readonly IReadOnlyList<string> Prefixes = new[] { ShowTarget.Place, ShowTarget.Section, ShowTarget.Block };
         public const string PlaceKind = "place", SectionKind = "section", BlockKind = "block", MediaKind = "media", DetailKind = "detail", AreaKind = "area";
 
-        public static readonly IReadOnlyList<string> LinkKinds = new[] { BuiltInBlocks.GalleryKind, BuiltInBlocks.VideoKind };
-
         private readonly Func<IReadOnlyList<POIData>> _places;
         private readonly Func<CardSettings> _settings;
         private readonly Func<PoiCardHost> _host;
@@ -199,11 +197,10 @@ namespace TileStories.Card
         private ShowNode MediaNode(POIData place, ShowNode block, int index, List<MediaRecord> tiles = null)
         {
             string id = place.id, blockKey = block.Id;
-            var instance = place.card?.blocks?.FirstOrDefault(b => b != null && b.key == blockKey);
             var tile = tiles != null && index < tiles.Count ? tiles[index] : null;
-            bool link = tile != null || instance != null && LinkKinds.Contains(instance.kind);
+            bool link = tile != null;
             string nodeId = !string.IsNullOrEmpty(tile?.id) ? tile.id : index.ToString(System.Globalization.CultureInfo.InvariantCulture);
-            MediaRecord Own() => tile ?? (link ? RegionLookupRule.RecordOf(SetOf(place)?.Items ?? new List<MediaRecord>(), PicturePath(place, blockKey, index)) : null);
+            MediaRecord Own() => tile;
             bool Go()
             {
                 var own = tile == null && PageOver(id) ? Own() : null;
@@ -340,7 +337,7 @@ namespace TileStories.Card
         private List<MediaRecord> TileRecords(POIData place, string blockKey)
         {
             var entry = Entries(place).FirstOrDefault(e => e.Instance != null && e.Instance.key == blockKey);
-            if (entry.Instance == null || !entry.Synthesized || entry.Definition.Key != BuiltInBlocks.GalleryKind || !GalleryBlockView.IsMediaLook(entry.Variant)) return new List<MediaRecord>();
+            if (entry.Instance == null || !entry.Synthesized || entry.Definition.Key != BuiltInBlocks.MediaPreviewKind) return new List<MediaRecord>();
             return MediaHighlightsRule.Tiles(SetOf(place), entry.Variant, BlockStackBuilder.WowKindOf(entry.Instance));
         }
 

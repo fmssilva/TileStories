@@ -32,7 +32,7 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/AppShell/Runtime/Main/ArPopHost.cs"] = (1, "A2"),
             ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Camera.uss"] = (2, "A1"),
             ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Choose.uss"] = (2, "A1"),
-            ["Assets/Framework/Card/Runtime/Blocks/Media/Media.uss"] = (2, "A10"),
+            ["Assets/Framework/Card/Runtime/Blocks/Media/Media.uss"] = (1, "A10"),
             ["Assets/Framework/Card/Runtime/Elements/Components.uss"] = (1, "A8"),
             ["Assets/Framework/Card/Runtime/Elements/ElementMotion.cs"] = (2, "A8"),
             ["Assets/Framework/Card/Runtime/Elements/MediaFrame.cs"] = (2, "A8"),

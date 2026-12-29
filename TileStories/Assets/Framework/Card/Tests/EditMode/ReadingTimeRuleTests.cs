@@ -19,8 +19,6 @@ namespace TileStories.Editor.Tests
             return block;
         }
 
-        // ---------------- the three sources: field, clip, neither ----------------
-
         [Test]
         public void AKindWithTheField_ShowsWhatWasTyped_InWholeMinutes_AndNothingWhileUnsetOrZero()
         {
@@ -41,7 +39,6 @@ namespace TileStories.Editor.Tests
             var audio = BuiltInBlocks.AudioGuide;
             var block = new BlockInstanceData { key = "block_55", kind = audio.Key, fields = new List<BlockFieldValue>
             {
-                // - a stray minutes value in a hand-edited file is not this kind's field: the clip wins
                 new() { key = BlockKindDefinition.MinutesField, number = 9f },
             } };
             Assert.AreEqual(2, ReadingTimeRule.Minutes(audio, block, 95f, new WordAt("en", "expert")), "95 s -> 2 min (rounded up)");
@@ -49,7 +46,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(1, ReadingTimeRule.Minutes(audio, block, 60f, new WordAt("en", "expert")), "exactly one minute");
             Assert.AreEqual(0, ReadingTimeRule.Minutes(audio, block, 0f, new WordAt("en", "expert")), "a missing clip: no time, and not the stray 9");
             Assert.AreEqual(0, ReadingTimeRule.FromClip(float.NaN));
-            Assert.AreEqual(12, ReadingTimeRule.Minutes(BuiltInBlocks.Video, block, 12f * 60f - 0.5f, new WordAt("en", "expert")), "a video reads its clip the same way");
             Assert.AreSame(audio.Field(BuiltInBlocks.AudioGuideClipField), ReadingTimeRule.ClipField(audio), "what the view loads");
             Assert.IsNull(ReadingTimeRule.ClipField(BuiltInBlocks.RichText));
         }
@@ -62,8 +58,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(0, ReadingTimeRule.Minutes(null, WithMinutes(5f), 0f, new WordAt("en", "expert")));
             Assert.AreEqual(0, ReadingTimeRule.Minutes(BuiltInBlocks.RichText, null, 0f, new WordAt("en", "expert")));
         }
-
-        // ---------------- which kinds carry the field ----------------
 
         [Test]
         public void EveryRegisteredKind_CarriesTheHeading_AndReadingTimeUnlessItReadsAClipOrIsNeverAContentsRow()
@@ -79,10 +73,10 @@ namespace TileStories.Editor.Tests
                 Assert.AreEqual(kind.OffersReadingTime && kind.ClipLengthField == null, carries, kind.Key);
                 if (carries) Assert.AreSame(BlockKindDefinition.MinutesDefinition, kind.Fields[1], kind.Key + ": Reading Time right after the heading");
             }
-            CollectionAssert.AreEquivalent(new[] { BuiltInBlocks.AudioGuideKind, BuiltInBlocks.VideoKind }, clips, "the kinds that read a clip");
+            CollectionAssert.AreEquivalent(new[] { BuiltInBlocks.AudioGuideKind }, clips, "the kinds that read a clip");
             CollectionAssert.AreEquivalent(new[]
             {
-                BuiltInBlocks.HeaderKind, BuiltInBlocks.NavContentsKind,
+                BuiltInBlocks.HeaderKind, BuiltInBlocks.NavContentsKind, BuiltInBlocks.MediaPreviewKind,
             }, none,
                 "the kinds that are never a row of a contents list");
         }
@@ -101,7 +95,6 @@ namespace TileStories.Editor.Tests
         [Test]
         public void TheCommonList_DoesNotDependOnTheInitializersOrder()
         {
-            // - ClipLengthField set AFTER Fields in the initializer: the merge happens on the first read, so it still has no Reading Time
             var kind = new BlockKindDefinition
             {
                 Key = "app_clip", Family = BuiltInFamilies.Media, Format = CardOptions.FormatListen, IconKey = CardIconKeys.Listen, Variants = new[] { "a" }, DefaultVariant = "a",
@@ -113,8 +106,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(new[] { BlockKindDefinition.HeadingField, "clip" }, kind.Fields.Select(f => f.Key).ToArray());
             Assert.IsNull(BlockRegistry.Validate(kind), "an app kind that reads a clip registers");
         }
-
-        // ---------------- what the registry refuses ----------------
 
         private static BlockKindDefinition AppKind(string clipField, params BlockFieldDefinition[] own) => new()
         {

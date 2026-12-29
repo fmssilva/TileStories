@@ -90,7 +90,7 @@ namespace TileStories.Panorama.Tests
         {
             var media = MediaService.Of(_session);
             var set = media.SetOf(MediaSet.PlacePrefix + Castelo);
-            Assert.AreEqual(9, set.Items.Count, "the Castelo's set");
+            Assert.AreEqual(12, set.Items.Count, "the Castelo's set (its media.items, U-CARD-MEDIA-DATA)");
             CollectionAssert.IsSubsetOf(MediaRecordKinds.All, set.Items.Select(r => r.kind).Distinct().ToList(), "every kind");
 
             var source = new ResourcesMediaSource(_session.Config.card_settings.media_resources_path);
@@ -114,11 +114,11 @@ namespace TileStories.Panorama.Tests
             card.Sheet.SetStop(SheetStopRule.Stop.Full);
             yield return CardTestInput.UntilSettled(card.Sheet);
             yield return Print("castelo_card_top");
-            var gallery = card.Sheet.Stack.BoundViews.FirstOrDefault(v => v is GalleryBlockView);
-            Assert.IsNotNull(gallery, "the Castelo's card shows its gallery");
+            var gallery = card.Sheet.Stack.BoundViews.FirstOrDefault(v => v is MediaPreviewView);
+            Assert.IsNotNull(gallery, "the Castelo's card shows its media preview");
             card.Sheet.Stack.Scroll.ScrollTo(card.Sheet.Stack.SlotOf(gallery));
             yield return CardTestInput.Settle(0.3f);
-            yield return Print("castelo_card_gallery");
+            yield return Print("castelo_card_media");
         }
 
         private static IEnumerator Print(string name)

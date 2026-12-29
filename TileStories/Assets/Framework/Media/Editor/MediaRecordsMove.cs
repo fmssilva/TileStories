@@ -35,8 +35,8 @@ namespace TileStories.Editor
 
         public static readonly string[] LeavingKinds =
         {
-            BuiltInBlocks.GalleryKind, BuiltInBlocks.BeforeAfterKind, BuiltInBlocks.ZoomImageKind, BuiltInBlocks.HotspotImageKind,
-            BuiltInBlocks.VideoKind, BuiltInBlocks.Model3DKind, BuiltInBlocks.Panorama360Kind, BuiltInBlocks.AudioGuideKind,
+            RetiredMediaBlocks.GalleryKind, RetiredMediaBlocks.BeforeAfterKind, RetiredMediaBlocks.ZoomImageKind, RetiredMediaBlocks.HotspotImageKind,
+            RetiredMediaBlocks.VideoKind, RetiredMediaBlocks.Model3DKind, RetiredMediaBlocks.Panorama360Kind, BuiltInBlocks.AudioGuideKind,
         };
 
         private sealed class Run
@@ -63,14 +63,14 @@ namespace TileStories.Editor
                 {
                     if (block == null) continue;
                     if (block.kind == BuiltInBlocks.AudioGuideKind && Has(moves, Moves.AudioGuide)) AudioGuide(run, block);
-                    else if (block.kind == BuiltInBlocks.BeforeAfterKind && Has(moves, Moves.BeforeAfter)) BeforeAfter(run, block);
-                    else if (block.kind == BuiltInBlocks.GalleryKind && Has(moves, Moves.Gallery)) Gallery(run, block);
-                    else if (block.kind == BuiltInBlocks.ZoomImageKind && Has(moves, Moves.ZoomImage)) ZoomImage(run, block);
-                    else if (block.kind == BuiltInBlocks.HotspotImageKind && Has(moves, Moves.Hotspot)) Hotspot(run, block);
-                    else if (block.kind == BuiltInBlocks.VideoKind && Has(moves, Moves.Video)) Video(run, block);
-                    else if (block.kind == BuiltInBlocks.Model3DKind && Has(moves, Moves.Model)) Model(run, block);
-                    if (block.kind == BuiltInBlocks.Panorama360Kind && Has(moves, Moves.StartHeading)) StartHeading(run, block);
-                    if (block.kind == BuiltInBlocks.Panorama360Kind && Has(moves, Moves.Panorama)) Panorama(run, block);
+                    else if (block.kind == RetiredMediaBlocks.BeforeAfterKind && Has(moves, Moves.BeforeAfter)) BeforeAfter(run, block);
+                    else if (block.kind == RetiredMediaBlocks.GalleryKind && Has(moves, Moves.Gallery)) Gallery(run, block);
+                    else if (block.kind == RetiredMediaBlocks.ZoomImageKind && Has(moves, Moves.ZoomImage)) ZoomImage(run, block);
+                    else if (block.kind == RetiredMediaBlocks.HotspotImageKind && Has(moves, Moves.Hotspot)) Hotspot(run, block);
+                    else if (block.kind == RetiredMediaBlocks.VideoKind && Has(moves, Moves.Video)) Video(run, block);
+                    else if (block.kind == RetiredMediaBlocks.Model3DKind && Has(moves, Moves.Model)) Model(run, block);
+                    if (block.kind == RetiredMediaBlocks.Panorama360Kind && Has(moves, Moves.StartHeading)) StartHeading(run, block);
+                    if (block.kind == RetiredMediaBlocks.Panorama360Kind && Has(moves, Moves.Panorama)) Panorama(run, block);
                 }
                 if (Has(moves, Moves.Items)) Items(run, config.card_settings);
                 var plan = run.Plan;
@@ -91,7 +91,7 @@ namespace TileStories.Editor
                     if (at >= 0) media[at] = changed;
                 }
                 media.AddRange(plan.Added);
-                foreach (var block in plan.Headings) block.fields?.RemoveAll(f => f != null && f.key == BuiltInBlocks.Panorama360StartHeadingField);
+                foreach (var block in plan.Headings) block.fields?.RemoveAll(f => f != null && f.key == RetiredMediaBlocks.Panorama360StartHeadingField);
                 if (plan.Items == null) continue;
                 plan.Place.media ??= new PlaceMediaSet();
                 plan.Place.media.items = new List<string>(plan.Items);
@@ -116,7 +116,7 @@ namespace TileStories.Editor
 
         private static void BeforeAfter(Run run, BlockInstanceData block)
         {
-            string before = Asset(block, BuiltInBlocks.BeforeAfterBeforeField), after = Asset(block, BuiltInBlocks.BeforeAfterAfterField);
+            string before = Asset(block, RetiredMediaBlocks.BeforeAfterBeforeField), after = Asset(block, RetiredMediaBlocks.BeforeAfterAfterField);
             if (before == "" || after == "") return;
             bool hadThen = Known(run, before);
             var now = Record(run, after, MediaRecordKinds.Picture);
@@ -130,8 +130,8 @@ namespace TileStories.Editor
 
         private static void StartHeading(Run run, BlockInstanceData block)
         {
-            string file = Asset(block, BuiltInBlocks.Panorama360PanoramaField);
-            var heading = block.fields?.Find(x => x != null && x.key == BuiltInBlocks.Panorama360StartHeadingField);
+            string file = Asset(block, RetiredMediaBlocks.Panorama360PanoramaField);
+            var heading = block.fields?.Find(x => x != null && x.key == RetiredMediaBlocks.Panorama360StartHeadingField);
             if (file == "" || heading == null) return;
             bool existed = Known(run, file);
             var r = Record(run, file, MediaRecordKinds.Panorama);
@@ -150,45 +150,45 @@ namespace TileStories.Editor
 
         private static void Gallery(Run run, BlockInstanceData block)
         {
-            var rows = block.fields?.Find(x => x != null && x.key == BuiltInBlocks.GalleryItemsField)?.items ?? new List<BlockItemData>();
+            var rows = block.fields?.Find(x => x != null && x.key == RetiredMediaBlocks.GalleryItemsField)?.items ?? new List<BlockItemData>();
             foreach (var row in rows)
             {
-                string file = Usable(ItemField(row, BuiltInBlocks.GalleryImageField)?.asset);
+                string file = Usable(ItemField(row, RetiredMediaBlocks.GalleryImageField)?.asset);
                 if (file == "") continue;
                 var said = new List<string>();
                 var r = Target(run, file, MediaRecordKinds.Picture, said);
-                Words(run, r, ItemField(row, BuiltInBlocks.GalleryCaptionField)?.text, x => x.caption, (x, v) => x.caption = v, "caption", said);
-                Words(run, r, ItemField(row, BuiltInBlocks.GalleryCreditField)?.text, x => x.credit, (x, v) => x.credit = v, "credit", said);
+                Words(run, r, ItemField(row, RetiredMediaBlocks.GalleryCaptionField)?.text, x => x.caption, (x, v) => x.caption = v, "caption", said);
+                Words(run, r, ItemField(row, RetiredMediaBlocks.GalleryCreditField)?.text, x => x.credit, (x, v) => x.credit = v, "credit", said);
                 Line(run, "Gallery", r, said);
             }
         }
 
         private static void ZoomImage(Run run, BlockInstanceData block)
         {
-            string file = Usable(Asset(block, BuiltInBlocks.ZoomImageImageField));
+            string file = Usable(Asset(block, RetiredMediaBlocks.ZoomImageImageField));
             if (file == "") return;
             var said = new List<string>();
             var r = Target(run, file, MediaRecordKinds.Picture, said);
-            Words(run, r, Field(block, BuiltInBlocks.ZoomImageCaptionField)?.text, x => x.caption, (x, v) => x.caption = v, "caption", said);
+            Words(run, r, Field(block, RetiredMediaBlocks.ZoomImageCaptionField)?.text, x => x.caption, (x, v) => x.caption = v, "caption", said);
             Line(run, "Zoom image", r, said);
         }
 
         private static void Hotspot(Run run, BlockInstanceData block)
         {
-            string file = Usable(Asset(block, BuiltInBlocks.HotspotImageField));
+            string file = Usable(Asset(block, RetiredMediaBlocks.HotspotImageField));
             if (file == "") return;
             var said = new List<string>();
             var r = Target(run, file, MediaRecordKinds.Picture, said);
             r.regions ??= new List<MediaRegion>();
             int added = 0, merged = 0;
-            foreach (var spot in Field(block, BuiltInBlocks.HotspotItemsField)?.items ?? new List<BlockItemData>())
+            foreach (var spot in Field(block, RetiredMediaBlocks.HotspotItemsField)?.items ?? new List<BlockItemData>())
             {
-                var title = ItemField(spot, BuiltInBlocks.HotspotTitleField)?.text ?? new List<ScopeCell>();
+                var title = ItemField(spot, RetiredMediaBlocks.HotspotTitleField)?.text ?? new List<ScopeCell>();
                 if (English(title) == "") continue;
-                float x = ItemField(spot, BuiltInBlocks.HotspotXField)?.number ?? 0.5f, y = ItemField(spot, BuiltInBlocks.HotspotYField)?.number ?? 0.5f;
+                float x = ItemField(spot, RetiredMediaBlocks.HotspotXField)?.number ?? 0.5f, y = ItemField(spot, RetiredMediaBlocks.HotspotYField)?.number ?? 0.5f;
                 float side = RegionRectRule.MinSide;
                 var rect = RegionRectRule.Stored(RegionRectRule.Clean(new Rect(x - side / 2f, y - side / 2f, side, side)));
-                string opens = Opens(run, ItemField(spot, BuiltInBlocks.HotspotOpensBlockField)?.value);
+                string opens = Opens(run, ItemField(spot, RetiredMediaBlocks.HotspotOpensBlockField)?.value);
                 var same = r.regions.FirstOrDefault(p => p != null && p.rect != null && p.rect.SequenceEqual(rect) && English(p.name) == English(title));
                 if (same != null)
                 {
@@ -200,7 +200,7 @@ namespace TileStories.Editor
                 r.regions.Add(new MediaRegion
                 {
                     id = RegionRectRule.NewId(MediaPointRule.All(r).Select(p => p.Point.id)),
-                    name = Cells(title), text = Cells(ItemField(spot, BuiltInBlocks.HotspotTextField)?.text), opens = opens, rect = rect,
+                    name = Cells(title), text = Cells(ItemField(spot, RetiredMediaBlocks.HotspotTextField)?.text), opens = opens, rect = rect,
                 });
                 added++;
             }
@@ -212,13 +212,13 @@ namespace TileStories.Editor
 
         private static void Video(Run run, BlockInstanceData block)
         {
-            string file = Usable(Asset(block, BuiltInBlocks.VideoClipField));
+            string file = Usable(Asset(block, RetiredMediaBlocks.VideoClipField));
             if (file == "") return;
             var said = new List<string>();
             var r = Target(run, file, MediaRecordKinds.Video, said);
-            Name(run, r, English(Field(block, BuiltInBlocks.VideoTitleField)?.text), said);
-            Preview(run, r, Usable(Asset(block, BuiltInBlocks.VideoPosterField)), said);
-            var captions = Field(block, BuiltInBlocks.VideoCaptionsField);
+            Name(run, r, English(Field(block, RetiredMediaBlocks.VideoTitleField)?.text), said);
+            Preview(run, r, Usable(Asset(block, RetiredMediaBlocks.VideoPosterField)), said);
+            var captions = Field(block, RetiredMediaBlocks.VideoCaptionsField);
             string own = Usable(captions?.asset);
             var languages = (captions?.asset_by_language ?? new List<ScopeCell>()).Where(c => c != null && !string.IsNullOrWhiteSpace(c.value)).ToList();
             if (string.IsNullOrEmpty(r.transcript) && (r.transcript_by_language?.Count ?? 0) == 0 && (own != "" || languages.Count > 0))
@@ -229,12 +229,12 @@ namespace TileStories.Editor
                 said.Add("transcript" + (r.transcript_by_language.Count > 0 ? " (+ " + string.Join(", ", r.transcript_by_language.Select(c => c.key)) + ")" : ""));
                 if (languages.Any(c => string.IsNullOrWhiteSpace(c.key))) said.Add("a captions file with no language left out");
             }
-            var rows = Field(block, BuiltInBlocks.VideoChaptersField)?.items ?? new List<BlockItemData>();
+            var rows = Field(block, RetiredMediaBlocks.VideoChaptersField)?.items ?? new List<BlockItemData>();
             var chapters = new List<MediaChapter>();
             foreach (var row in rows)
             {
-                var label = ItemField(row, BuiltInBlocks.VideoChapterLabelField)?.text;
-                if (English(label) == "" || !TimeCodeRule.TryParse(ItemField(row, BuiltInBlocks.VideoChapterTimeField)?.value, out float at)) continue;
+                var label = ItemField(row, RetiredMediaBlocks.VideoChapterLabelField)?.text;
+                if (English(label) == "" || !TimeCodeRule.TryParse(ItemField(row, RetiredMediaBlocks.VideoChapterTimeField)?.value, out float at)) continue;
                 chapters.Add(new MediaChapter { at = at, name = Cells(label) });
             }
             if (chapters.Count > 0)
@@ -247,18 +247,18 @@ namespace TileStories.Editor
 
         private static void Model(Run run, BlockInstanceData block)
         {
-            string file = Usable(Asset(block, BuiltInBlocks.Model3DModelField));
+            string file = Usable(Asset(block, RetiredMediaBlocks.Model3DModelField));
             if (file == "") return;
             var said = new List<string>();
             var r = Target(run, file, MediaRecordKinds.Model, said);
-            Name(run, r, English(Field(block, BuiltInBlocks.Model3DTitleField)?.text), said);
-            Preview(run, r, Usable(Asset(block, BuiltInBlocks.Model3DFallbackField)), said);
+            Name(run, r, English(Field(block, RetiredMediaBlocks.Model3DTitleField)?.text), said);
+            Preview(run, r, Usable(Asset(block, RetiredMediaBlocks.Model3DFallbackField)), said);
             Line(run, "3D model", r, said);
         }
 
         private static void Panorama(Run run, BlockInstanceData block)
         {
-            string file = Asset(block, BuiltInBlocks.Panorama360PanoramaField);
+            string file = Asset(block, RetiredMediaBlocks.Panorama360PanoramaField);
             if (file == "") return;
             bool stock = Usable(file) == "";
             var said = new List<string>();
@@ -266,8 +266,8 @@ namespace TileStories.Editor
             if (r == null) return;
             if (stock) said.Add("its record");
             r.panorama ??= new MediaPanorama();
-            Words(run, r, Field(block, BuiltInBlocks.Panorama360TitleField)?.text, x => x.panorama.name, (x, v) => x.panorama.name = v, "360 name", said);
-            if (!stock) Preview(run, r, Usable(Asset(block, BuiltInBlocks.Panorama360FallbackField)), said);
+            Words(run, r, Field(block, RetiredMediaBlocks.Panorama360TitleField)?.text, x => x.panorama.name, (x, v) => x.panorama.name = v, "360 name", said);
+            if (!stock) Preview(run, r, Usable(Asset(block, RetiredMediaBlocks.Panorama360FallbackField)), said);
             Line(run, "360 view", r, said);
         }
 
@@ -312,22 +312,22 @@ namespace TileStories.Editor
 
         private static string MainFile(BlockInstanceData block) => block.kind switch
         {
-            BuiltInBlocks.GalleryKind => ItemField(Field(block, BuiltInBlocks.GalleryItemsField)?.items?.FirstOrDefault(), BuiltInBlocks.GalleryImageField)?.asset ?? "",
-            BuiltInBlocks.BeforeAfterKind => Asset(block, BuiltInBlocks.BeforeAfterBeforeField),
-            BuiltInBlocks.ZoomImageKind => Asset(block, BuiltInBlocks.ZoomImageImageField),
-            BuiltInBlocks.HotspotImageKind => Asset(block, BuiltInBlocks.HotspotImageField),
-            BuiltInBlocks.VideoKind => Asset(block, BuiltInBlocks.VideoClipField),
-            BuiltInBlocks.Model3DKind => Asset(block, BuiltInBlocks.Model3DModelField),
-            BuiltInBlocks.Panorama360Kind => Asset(block, BuiltInBlocks.Panorama360PanoramaField),
+            RetiredMediaBlocks.GalleryKind => ItemField(Field(block, RetiredMediaBlocks.GalleryItemsField)?.items?.FirstOrDefault(), RetiredMediaBlocks.GalleryImageField)?.asset ?? "",
+            RetiredMediaBlocks.BeforeAfterKind => Asset(block, RetiredMediaBlocks.BeforeAfterBeforeField),
+            RetiredMediaBlocks.ZoomImageKind => Asset(block, RetiredMediaBlocks.ZoomImageImageField),
+            RetiredMediaBlocks.HotspotImageKind => Asset(block, RetiredMediaBlocks.HotspotImageField),
+            RetiredMediaBlocks.VideoKind => Asset(block, RetiredMediaBlocks.VideoClipField),
+            RetiredMediaBlocks.Model3DKind => Asset(block, RetiredMediaBlocks.Model3DModelField),
+            RetiredMediaBlocks.Panorama360Kind => Asset(block, RetiredMediaBlocks.Panorama360PanoramaField),
             BuiltInBlocks.AudioGuideKind => Asset(block, BuiltInBlocks.AudioGuideClipField),
             _ => "",
         };
 
         private static string KindOf(string blockKind) => blockKind switch
         {
-            BuiltInBlocks.VideoKind => MediaRecordKinds.Video,
-            BuiltInBlocks.Model3DKind => MediaRecordKinds.Model,
-            BuiltInBlocks.Panorama360Kind => MediaRecordKinds.Panorama,
+            RetiredMediaBlocks.VideoKind => MediaRecordKinds.Video,
+            RetiredMediaBlocks.Model3DKind => MediaRecordKinds.Model,
+            RetiredMediaBlocks.Panorama360Kind => MediaRecordKinds.Panorama,
             BuiltInBlocks.AudioGuideKind => MediaRecordKinds.Audio,
             _ => MediaRecordKinds.Picture,
         };

@@ -48,7 +48,7 @@ namespace TileStories.Editor.Tests
         {
             var place = Place("quay",
                 Block("block_1", BuiltInBlocks.AudioGuideKind, (BuiltInBlocks.AudioGuideClipField, "audio/quay_en.mp3"), (BuiltInBlocks.AudioGuideCaptionsField, "audio/quay_en.vtt")),
-                Block("block_2", BuiltInBlocks.BeforeAfterKind, (BuiltInBlocks.BeforeAfterBeforeField, "images/quay_1750.jpg"), (BuiltInBlocks.BeforeAfterAfterField, "images/quay_today.jpg")));
+                Block("block_2", RetiredMediaBlocks.BeforeAfterKind, (RetiredMediaBlocks.BeforeAfterBeforeField, "images/quay_1750.jpg"), (RetiredMediaBlocks.BeforeAfterAfterField, "images/quay_today.jpg")));
             return Wall(place, new POIData { id = "tower" });
         }
 
@@ -57,29 +57,29 @@ namespace TileStories.Editor.Tests
 
         private static BlockInstanceData Gallery(params (string File, string Caption, string Credit)[] pictures)
         {
-            var block = Block("block_g", BuiltInBlocks.GalleryKind);
+            var block = Block("block_g", RetiredMediaBlocks.GalleryKind);
             block.fields.Add(new BlockFieldValue
             {
-                key = BuiltInBlocks.GalleryItemsField,
+                key = RetiredMediaBlocks.GalleryItemsField,
                 items = pictures.Select(p => Row(
-                    new BlockItemFieldValue { key = BuiltInBlocks.GalleryImageField, asset = p.File },
-                    new BlockItemFieldValue { key = BuiltInBlocks.GalleryCaptionField, text = p.Caption == null ? new List<ScopeCell>() : Words(p.Caption, "pt " + p.Caption) },
-                    new BlockItemFieldValue { key = BuiltInBlocks.GalleryCreditField, text = p.Credit == null ? new List<ScopeCell>() : Words(p.Credit) })).ToList(),
+                    new BlockItemFieldValue { key = RetiredMediaBlocks.GalleryImageField, asset = p.File },
+                    new BlockItemFieldValue { key = RetiredMediaBlocks.GalleryCaptionField, text = p.Caption == null ? new List<ScopeCell>() : Words(p.Caption, "pt " + p.Caption) },
+                    new BlockItemFieldValue { key = RetiredMediaBlocks.GalleryCreditField, text = p.Credit == null ? new List<ScopeCell>() : Words(p.Credit) })).ToList(),
             });
             return block;
         }
 
         private static BlockItemData Spot(float x, float y, string title, string opens = "") => Row(
-            new BlockItemFieldValue { key = BuiltInBlocks.HotspotXField, number = x },
-            new BlockItemFieldValue { key = BuiltInBlocks.HotspotYField, number = y },
-            new BlockItemFieldValue { key = BuiltInBlocks.HotspotTitleField, text = Words(title) },
-            new BlockItemFieldValue { key = BuiltInBlocks.HotspotTextField, text = Words(title + " text") },
-            new BlockItemFieldValue { key = BuiltInBlocks.HotspotOpensBlockField, value = opens });
+            new BlockItemFieldValue { key = RetiredMediaBlocks.HotspotXField, number = x },
+            new BlockItemFieldValue { key = RetiredMediaBlocks.HotspotYField, number = y },
+            new BlockItemFieldValue { key = RetiredMediaBlocks.HotspotTitleField, text = Words(title) },
+            new BlockItemFieldValue { key = RetiredMediaBlocks.HotspotTextField, text = Words(title + " text") },
+            new BlockItemFieldValue { key = RetiredMediaBlocks.HotspotOpensBlockField, value = opens });
 
         private static BlockInstanceData Hotspot(string key, string file, params BlockItemData[] spots)
         {
-            var block = Block(key, BuiltInBlocks.HotspotImageKind, (BuiltInBlocks.HotspotImageField, file));
-            block.fields.Add(new BlockFieldValue { key = BuiltInBlocks.HotspotItemsField, items = spots.ToList() });
+            var block = Block(key, RetiredMediaBlocks.HotspotImageKind, (RetiredMediaBlocks.HotspotImageField, file));
+            block.fields.Add(new BlockFieldValue { key = RetiredMediaBlocks.HotspotItemsField, items = spots.ToList() });
             return block;
         }
 
@@ -166,10 +166,10 @@ namespace TileStories.Editor.Tests
         [Test]
         public void ZoomImage_CaptionMoves_AndAStockFileIsNotTheWallsMedia()
         {
-            var zoom = Block("block_z", BuiltInBlocks.ZoomImageKind, (BuiltInBlocks.ZoomImageImageField, "images/z.jpg"));
-            zoom.fields.Add(Text(BuiltInBlocks.ZoomImageCaptionField, "Ships"));
-            var stock = Block("block_s", BuiltInBlocks.ZoomImageKind, (BuiltInBlocks.ZoomImageImageField, "default:azulejo_detail"));
-            stock.fields.Add(Text(BuiltInBlocks.ZoomImageCaptionField, "A generated pattern"));
+            var zoom = Block("block_z", RetiredMediaBlocks.ZoomImageKind, (RetiredMediaBlocks.ZoomImageImageField, "images/z.jpg"));
+            zoom.fields.Add(Text(RetiredMediaBlocks.ZoomImageCaptionField, "Ships"));
+            var stock = Block("block_s", RetiredMediaBlocks.ZoomImageKind, (RetiredMediaBlocks.ZoomImageImageField, "default:azulejo_detail"));
+            stock.fields.Add(Text(RetiredMediaBlocks.ZoomImageCaptionField, "A generated pattern"));
             var plan = MediaRecordsMove.Plan(Wall(Place("quay", zoom, stock)), MediaRecordsMove.Moves.ZoomImage).Single();
             Assert.AreEqual("Ships", plan.Added.Single().caption[0].value);
             Assert.AreEqual("images/z.jpg", plan.Added.Single().file, "no record for the framework's stand-in");
@@ -178,7 +178,7 @@ namespace TileStories.Editor.Tests
         [Test]
         public void Hotspot_SpotsBecomeBoxedPoints_TheSecondBlockMergesItsLinks_AndAMediaBlockLinkNamesItsRecord()
         {
-            var ba = Block("block_ba", BuiltInBlocks.BeforeAfterKind, (BuiltInBlocks.BeforeAfterBeforeField, "images/then.jpg"), (BuiltInBlocks.BeforeAfterAfterField, "images/now.jpg"));
+            var ba = Block("block_ba", RetiredMediaBlocks.BeforeAfterKind, (RetiredMediaBlocks.BeforeAfterBeforeField, "images/then.jpg"), (RetiredMediaBlocks.BeforeAfterAfterField, "images/now.jpg"));
             var text = Block("block_t", BuiltInBlocks.RichTextKind);
             var numbered = Hotspot("block_h1", "images/panel.jpg", Spot(0.4f, 0.09f, "The castle", "block_t"), Spot(0.73f, 0.06f, "A tower"), Spot(0.5f, 0.5f, ""));
             var loupes = Hotspot("block_h2", "images/panel.jpg", Spot(0.4f, 0.09f, "The castle"), Spot(0.73f, 0.06f, "A tower", "block_ba"));
@@ -204,15 +204,15 @@ namespace TileStories.Editor.Tests
         [Test]
         public void Video_ChaptersTranscriptPreviewAndName_MoveOnce()
         {
-            var video = Block("block_v", BuiltInBlocks.VideoKind, (BuiltInBlocks.VideoClipField, "video/film.mp4"), (BuiltInBlocks.VideoPosterField, "video/poster.jpg"));
-            video.fields.Add(new BlockFieldValue { key = BuiltInBlocks.VideoCaptionsField, asset = "video/film.vtt",
+            var video = Block("block_v", RetiredMediaBlocks.VideoKind, (RetiredMediaBlocks.VideoClipField, "video/film.mp4"), (RetiredMediaBlocks.VideoPosterField, "video/poster.jpg"));
+            video.fields.Add(new BlockFieldValue { key = RetiredMediaBlocks.VideoCaptionsField, asset = "video/film.vtt",
                 asset_by_language = new List<ScopeCell> { new ScopeCell("pt", "video/film_pt.vtt"), new ScopeCell("", "video/film_x.vtt") } });
-            video.fields.Add(Text(BuiltInBlocks.VideoTitleField, "The square", "A pra\u00e7a"));
-            video.fields.Add(new BlockFieldValue { key = BuiltInBlocks.VideoChaptersField, items = new List<BlockItemData>
+            video.fields.Add(Text(RetiredMediaBlocks.VideoTitleField, "The square", "A pra\u00e7a"));
+            video.fields.Add(new BlockFieldValue { key = RetiredMediaBlocks.VideoChaptersField, items = new List<BlockItemData>
             {
-                Row(new BlockItemFieldValue { key = BuiltInBlocks.VideoChapterTimeField, value = "0:20" }, new BlockItemFieldValue { key = BuiltInBlocks.VideoChapterLabelField, text = Words("The view", "A vista") }),
-                Row(new BlockItemFieldValue { key = BuiltInBlocks.VideoChapterTimeField, value = "0:00" }, new BlockItemFieldValue { key = BuiltInBlocks.VideoChapterLabelField, text = Words("The square") }),
-                Row(new BlockItemFieldValue { key = BuiltInBlocks.VideoChapterTimeField, value = "soon" }, new BlockItemFieldValue { key = BuiltInBlocks.VideoChapterLabelField, text = Words("Bad time") }),
+                Row(new BlockItemFieldValue { key = RetiredMediaBlocks.VideoChapterTimeField, value = "0:20" }, new BlockItemFieldValue { key = RetiredMediaBlocks.VideoChapterLabelField, text = Words("The view", "A vista") }),
+                Row(new BlockItemFieldValue { key = RetiredMediaBlocks.VideoChapterTimeField, value = "0:00" }, new BlockItemFieldValue { key = RetiredMediaBlocks.VideoChapterLabelField, text = Words("The square") }),
+                Row(new BlockItemFieldValue { key = RetiredMediaBlocks.VideoChapterTimeField, value = "soon" }, new BlockItemFieldValue { key = RetiredMediaBlocks.VideoChapterLabelField, text = Words("Bad time") }),
             } });
             var documents = Wall(Place("quay", video));
             var plans = MediaRecordsMove.Plan(documents, MediaRecordsMove.Moves.Video);
@@ -229,10 +229,10 @@ namespace TileStories.Editor.Tests
         [Test]
         public void ModelAndPanorama_NamesAndPreviews_AStockViewOnlyNamesItsRecord()
         {
-            var model = Block("block_m", BuiltInBlocks.Model3DKind, (BuiltInBlocks.Model3DModelField, "models/room.glb"), (BuiltInBlocks.Model3DFallbackField, "images/room.jpg"));
-            model.fields.Add(Text(BuiltInBlocks.Model3DTitleField, "The room"));
-            var view = Block("block_p", BuiltInBlocks.Panorama360Kind, (BuiltInBlocks.Panorama360PanoramaField, "default:tiled_room_360"));
-            view.fields.Add(Text(BuiltInBlocks.Panorama360TitleField, "The tiled room", "A sala"));
+            var model = Block("block_m", RetiredMediaBlocks.Model3DKind, (RetiredMediaBlocks.Model3DModelField, "models/room.glb"), (RetiredMediaBlocks.Model3DFallbackField, "images/room.jpg"));
+            model.fields.Add(Text(RetiredMediaBlocks.Model3DTitleField, "The room"));
+            var view = Block("block_p", RetiredMediaBlocks.Panorama360Kind, (RetiredMediaBlocks.Panorama360PanoramaField, "default:tiled_room_360"));
+            view.fields.Add(Text(RetiredMediaBlocks.Panorama360TitleField, "The tiled room", "A sala"));
             var documents = Wall(Place("quay", model, view));
             documents.Items(WallRegistrations.Media).Add(new MediaRecord { id = "m_quay_1", kind = MediaRecordKinds.Panorama, file = "default:tiled_room_360" });
 
@@ -245,53 +245,19 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void Items_TheImplicitSetBecomesTheList_InTheCardsOrder_AndAnOwnListOnlyGainsWhatItLacks()
-        {
-            var header = Block("block_1", BuiltInBlocks.HeaderKind, (BuiltInBlocks.HeaderImageField, "images/hero.jpg"));
-            var implicitPlace = Place("quay", header, Gallery(("images/a.jpg", null, null), ("images/b.jpg", null, null)));
-            var ownPlace = Place("tower", Block("block_1", BuiltInBlocks.HeaderKind, (BuiltInBlocks.HeaderImageField, "images/tower.jpg")),
-                Gallery(("images/c.jpg", null, null), ("images/d.jpg", null, null)));
-            var onlyHeader = Place("bridge", Block("block_1", BuiltInBlocks.HeaderKind, (BuiltInBlocks.HeaderImageField, "images/bridge.jpg")));
-            var documents = Wall(implicitPlace, ownPlace, onlyHeader);
-            documents.Items(WallRegistrations.Media).Add(new MediaRecord { id = "m_tower_1", file = "images/tower.jpg" });
-            documents.Items(WallRegistrations.Media).Add(new MediaRecord { id = "m_tower_2", file = "images/d.jpg" });
-            ownPlace.media.items = new List<string> { "m_tower_2", "m_tower_1" };
-
-            var before = Files(documents, implicitPlace);
-            var plans = MediaRecordsMove.Plan(documents, MediaRecordsMove.Moves.Items);
-            Assert.AreEqual(2, plans.Count, "a place with only its header keeps its implicit set");
-            MediaRecordsMove.Apply(documents, plans);
-
-            Assert.IsTrue(PlaceMediaSource.IsExplicit(implicitPlace));
-            CollectionAssert.AreEqual(before, Files(documents, implicitPlace), "the same media, the same order");
-            CollectionAssert.AreEqual(new[] { "images/d.jpg", "images/tower.jpg", "images/c.jpg" }, Files(documents, ownPlace), "its own order, the missing picture at the end");
-            StringAssert.Contains("its own list gains images/c.jpg at its end", plans[1].Lines.Single());
-            Assert.IsEmpty(MediaRecordsMove.Plan(documents, MediaRecordsMove.Moves.Items), "a second run: nothing to move");
-        }
-
-        private static List<string> Files(WallDocumentSet documents, POIData place) =>
-            PlaceMediaSource.Set(place, documents.Items(WallRegistrations.Media), CardMediaFilesRule.Files(place, documents.Config.card_settings, BlockRegistry.Shared))
-                .Items.Select(r => r.file).ToList();
-
-        [Test]
-        public void TheLivingRoom_HasMovedItsMediaBlocks_EachListIsTheCardsSet_NothingLeftToPlan()
+        public void TheLivingRoom_HasNoAuthorMediaBlockLeft_EveryListedIdIsARecord_NothingLeftToPlan()
         {
             var load = WallDataStore.LoadAuthoring(TestPaths.WallData, null);
             CollectionAssert.IsEmpty(load.Refused);
             var documents = load.Documents;
             var records = documents.Items(WallRegistrations.Media);
-            foreach (var place in load.Config.pois.Where(p => p.card.blocks.Any(b => MediaRecordsMove.LeavingKinds.Contains(b.kind))))
-            {
-                Assert.IsTrue(PlaceMediaSource.IsExplicit(place), place.id + ": its own list");
-                var own = Files(documents, place);
-                var items = place.media.items;
-                place.media.items = new List<string>();
-                try { CollectionAssert.AreEqual(Files(documents, place), own, place.id + ": the card's media, the card's order"); }
-                finally { place.media.items = items; }
-            }
+            CollectionAssert.IsEmpty(load.Config.pois.SelectMany(p => p.card.blocks.Where(b => RetiredMediaBlocks.IsRetired(b.kind)).Select(b => p.id + "." + b.key)),
+                "the card's media blocks were moved (U-CARD-MEDIA-DATA) and dropped (U-CARD-MEDIA-PREVIEW)");
+            foreach (var place in load.Config.pois.Where(PlaceMediaSource.IsExplicit))
+                CollectionAssert.IsEmpty(PlaceMediaSource.Unknown(place, records), place.id + ": every listed id is a record");
             Assert.IsFalse(records.Any(r => r.file.StartsWith("default:") && load.Config.pois.Any(p => p.media?.items?.Contains(r.id) ?? false)), "no stand-in in a list");
             Assert.IsTrue(records.SelectMany(r => r.regions).All(p => p.rect.Length == 4), "every point has its box");
-            CollectionAssert.IsEmpty(MediaRecordsMove.Plan(documents), "the run on the LivingRoom (U-CARD-MEDIA-DATA) left nothing to move");
+            CollectionAssert.IsEmpty(MediaRecordsMove.Plan(documents), "nothing left to move");
         }
 
         [UnityTest, Explicit("print walk: run by name")]

@@ -347,8 +347,7 @@ namespace TileStories.Tests
             {
                 yield return null;
                 yield return Open(Painting, SheetStopRule.Stop.Full);
-                foreach (var view in Sheet.Stack.BoundViews.Where(v => v is VideoBlockView || v is ZoomImageBlockView || v is BeforeAfterBlockView
-                    || v is HotspotImageBlockView || v is GalleryBlockView || v is PreviewBlockView || v is TimelineBlockView || v is RelatedBlockView).ToList())
+                foreach (var view in Sheet.Stack.BoundViews.Where(v => v is MediaPreviewView || v is TimelineBlockView || v is RelatedBlockView).ToList())
                 {
                     yield return ScrollTo(Sheet.Stack.SlotOf(view));
                     string kind = view.GetType().Name.Replace("BlockView", "");

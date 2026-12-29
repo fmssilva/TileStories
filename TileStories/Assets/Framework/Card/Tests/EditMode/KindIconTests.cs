@@ -37,7 +37,6 @@ namespace TileStories.Editor.Tests
             StringAssert.Contains("not one of the card's icons", BlockRegistry.Validate(Kind("sparkles")), "a typo is named, not drawn as an empty chip");
         }
 
-        // The kinds a block can open the full view as, in a family the card's map lists: their chips share a row, so their icons differ
         [Test]
         public void TheKindsOfOneSection_NeverShareAnIcon()
         {
@@ -54,22 +53,10 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void TheMediaFamily_TellsEveryKindApart_TheGalleryTheVideoThe3DModelAndThe360Panorama()
+        public void ThePlaceInArKind_WearsTheModelsCube()
         {
-            string Icon(string kind)
-            {
-                Assert.IsTrue(BlockRegistry.Shared.TryGet(kind, out var definition), kind);
-                return definition.IconKey;
-            }
-            var media = new[]
-            {
-                BuiltInBlocks.GalleryKind, BuiltInBlocks.BeforeAfterKind, BuiltInBlocks.ZoomImageKind, BuiltInBlocks.HotspotImageKind,
-                BuiltInBlocks.VideoKind, BuiltInBlocks.Model3DKind, BuiltInBlocks.Panorama360Kind,
-            };
-            Assert.AreEqual(media.Length, media.Select(Icon).Distinct().Count(), "seven Media kinds, seven different icons");
-            Assert.AreNotEqual(Icon(BuiltInBlocks.Panorama360Kind), Icon(BuiltInBlocks.GalleryKind), "the 360 panorama is not the gallery (the step 16 finding)");
-            Assert.AreNotEqual(Icon(BuiltInBlocks.Panorama360Kind), Icon(BuiltInBlocks.Model3DKind));
-            Assert.AreEqual(CardIconKeys.Cube, Icon(BuiltInBlocks.PlaceInArKind), "a model placed in the room wears the model's cube");
+            Assert.IsTrue(BlockRegistry.Shared.TryGet(BuiltInBlocks.PlaceInArKind, out var definition));
+            Assert.AreEqual(CardIconKeys.Cube, definition.IconKey, "a model placed in the room wears the model's cube");
         }
     }
 }

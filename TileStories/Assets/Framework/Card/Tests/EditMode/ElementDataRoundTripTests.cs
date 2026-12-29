@@ -12,10 +12,6 @@ namespace TileStories.Editor.Tests
     // The composed blocks' data (_3.3 R14.1, R17.6) through JsonUtility, the serializer the config, the Editor's undo history and the
     // runtime loader all use. The element data lives under reserved keys INSIDE the existing classes, so:
     //   - both shipped config copies still round-trip byte for byte, also after every block was read through the new accessors (reading
-    //     never writes) -- the guard that no new serialized member slipped into the config classes
-    //   - a config written before elements reads as "no rows, Automatic preview, Auto reading time, nothing overridden"
-    //   - The Painting's story keeps every row value, media item, reference and surface value through Save / load
-    //   - a row id is never handed out twice in a block, even after the row holding it was deleted
     [Category("Card")]
     public class ElementDataRoundTripTests
     {
@@ -43,14 +39,13 @@ namespace TileStories.Editor.Tests
                     _ = BlockSummaryRule.FirstWords(block, kind, new WordAt("en", "expert"));
                     blocks++;
                 }
-            Assert.Greater(blocks, 90, "precondition: the shipped wall's blocks were all read (97 at the time of writing)");
+            Assert.Greater(blocks, 80, "precondition: the shipped wall's blocks were all read (86 at the time of writing)");
             Assert.AreEqual(original, JsonUtility.ToJson(config, prettyPrint: true), path + ": reading through the element accessors wrote nothing");
         }
 
         [Test]
         public void ABlockWrittenBeforeElements_ReadsAsNoRows_Automatic_AutoMinutes_NothingOverridden()
         {
-            // - a composed kind's block as a config from before S1 holds it: key and kind, no element data at all
             var block = JsonUtility.FromJson<BlockInstanceData>("{\"key\":\"block_9\",\"kind\":\"" + PaintingStory.StoryKindKey + "\"}");
             var kind = PaintingStory.StoryKind();
             var scope = new ElementScope(block, kind, null, null, null);
@@ -73,8 +68,6 @@ namespace TileStories.Editor.Tests
         public void ThePaintingsStory_KeepsEveryRowValue_MediaItem_Reference_AndSurfaceValue_ThroughSaveAndLoad()
         {
             var s = PaintingStory.Build();
-            // - the parts a story holds beyond its Page: a Custom preview (an own teaser, links into all three scopes), a by-hand Reading
-            //   Time, an Open Row override, a strong motion, a stored tap, mixed Validated flags
             PaintingStory.Value(s.Block, BlockSurfaces.PreviewModeField).value = ElementOptions.PreviewCustom;
             var teaser = ElementRow.Create(s.Block, Element(BuiltInElements.Lede));
             PaintingStory.SetText(teaser, BuiltInElements.TextField, Entries(("en", "A palace the sea took back."), ("pt", "Um palácio que o mar levou.")));
@@ -119,17 +112,12 @@ namespace TileStories.Editor.Tests
         public void ARowId_IsNeverHandedOutTwice_AfterTheLastRowIsDeleted_AcrossPageAndPreview_AndAboveAHandEditedId()
         {
             var s = PaintingStory.Build();
-            // - delete the LAST row (el_7): a free-slot rule would give el_7 back, and a link still naming el_7 would quietly show the new row
             s.PageValue.items.RemoveAt(s.PageValue.items.Count - 1);
             Assert.AreEqual("el_8", s.AddPage(BuiltInElements.Spacer).Id);
-            // - a Preview row draws from the same numbers: ids are unique in the block, not per surface
             Assert.AreEqual("el_9", ElementRow.CreateRef(s.Block, ElementRef.ToPage("el_1")).Id);
-            // - a hand-edited file holding a higher id moves the count past it
             new ElementRow(s.PageValue.items[0]).SetValue(ElementRow.IdKey, "el_40");
             Assert.AreEqual("el_41", s.AddPage(BuiltInElements.Spacer).Id);
-            // - another block counts on its own (the block-key rule is per block)
             Assert.AreEqual("el_2", PaintingStory.AddRow(s.Second, s.Elements, BuiltInElements.Spacer).Id);
-            // - the memory survives Save / load
             var loaded = JsonUtility.FromJson<BlockInstanceData>(JsonUtility.ToJson(s.Block));
             loaded.fields.Find(f => f.key == PaintingStory.PageField).items.Clear();
             Assert.AreEqual("el_42", BlockSurfaces.TakeRowId(loaded), "with every row gone, the next id still follows the highest ever handed out");
@@ -147,7 +135,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(s.Carousel.Kind, copy.Kind);
             Assert.AreEqual(s.Carousel.Media.Select(m => m.Asset), copy.Media.Select(m => m.Asset));
             Assert.AreEqual(s.Carousel.Media.Select(m => m.Caption(new WordAt("pt", "expert"))), copy.Media.Select(m => m.Caption(new WordAt("pt", "expert"))));
-            // - a copy, not a shared list: changing the copy leaves the original alone
             copy.Media[0].Data.text[0].value = "changed";
             Assert.AreNotEqual("changed", s.Carousel.Media[0].Data.text[0].value);
         }
@@ -157,7 +144,6 @@ namespace TileStories.Editor.Tests
         private static List<ScopeCell> Entries(params (string lang, string value)[] texts) =>
             texts.Select(t => new ScopeCell(t.lang, t.value)).ToList();
 
-        // Row by row through the typed accessors: identity, kind, reference, motion, tap, Validated, every sub-field, every media item
         private static void AssertSameRows(IReadOnlyList<BlockItemData> expected, IReadOnlyList<BlockItemData> actual)
         {
             Assert.AreEqual(expected.Count, actual.Count, "row count");

@@ -72,10 +72,10 @@ namespace TileStories.Tests
             Assert.IsNotNull(Look, "the painting's card shows the Best of (MD-142 auto, MD-669 in About)");
         }
 
-        private VisualElement Look => Card.Sheet.Stack.Scroll.Q(className: GalleryMediaLook.Block);
+        private VisualElement Look => Card.Sheet.Stack.Scroll.Q(className: MediaPreviewView.Block);
 
-        private GalleryMediaLook BestOf => Card.Sheet.Stack.BoundViews.OfType<GalleryBlockView>().Select(v => v.MediaLook)
-            .First(l => l != null && l.Root.ClassListContains(GalleryMediaLook.Block + "--" + BuiltInBlocks.GalleryBestOf));
+        private MediaPreviewView BestOf => Card.Sheet.Stack.BoundViews.OfType<MediaPreviewView>()
+            .First(l => l != null && l.Root.ClassListContains(MediaPreviewView.Block + "--" + BuiltInBlocks.MediaPreviewBestOf));
 
         private static IEnumerator Until(System.Func<bool> done, float seconds)
         {
@@ -112,6 +112,49 @@ namespace TileStories.Tests
             AppScreens.Router.Back();
             yield return CardTestInput.Settle(0.5f);
             Assert.IsFalse(Media.IsOpen, "the router's Back leaves the item");
+            Assert.IsTrue(Card.Sheet.IsOpen, "back on the card");
+        }
+
+        [UnityTest]
+        public IEnumerator ATileTap_AndBack_ReturnToTheSameStopAndScroll_AndNoAuthorMediaBlockIsOnTheCard()
+        {
+            yield return OpenCardAtTheBestOf();
+            Card.Sheet.SetStop(SheetStopRule.Stop.Full);
+            yield return CardTestInput.UntilSettled(Card.Sheet, 0.6f);
+            Card.ShowAt(Place, BlockStackBuilder.MediaMainKey);
+            yield return CardTestInput.Settle(0.8f);
+            var stop = Card.Sheet.Stop;
+            float scroll = Card.Sheet.Stack.Scroll.scrollOffset.y;
+            Assert.Greater(scroll, 0f, "precondition: the card scrolled down to its preview");
+            CollectionAssert.IsEmpty(Card.Sheet.Stack.BoundKinds.Where(RetiredMediaBlocks.IsRetired), "no author media block on the card");
+            Assert.AreEqual(1, Card.Sheet.Stack.BoundKinds.Count(k => k == BuiltInBlocks.MediaPreviewKind), "the media show only through the preview");
+            yield return Tap(Look.Query(className: MediaTileView.Block).ToList()[1]);
+            Assert.IsTrue(Media.IsOpen, "precondition: the item page");
+            AppScreens.Router.Back();
+            yield return CardTestInput.Settle(0.6f);
+            Assert.IsFalse(Media.IsOpen);
+            Assert.AreEqual(stop, Card.Sheet.Stop, "Back: the same stop");
+            Assert.AreEqual(scroll, Card.Sheet.Stack.Scroll.scrollOffset.y, 1f, "and the same scroll");
+        }
+
+        [UnityTest]
+        public IEnumerator TheBarsMedia_OpensTheGallery_TheBarLightsMedia_AndBackReturnsToTheCard()
+        {
+            yield return OpenCardAtTheBestOf();
+            var bar = Card.Sheet.Slots.Bar;
+            int index = bar.Entries.ToList().FindIndex(e => e.Item.Families != null && e.Item.Families.Count > 0 && e.Item.Families[0] == BuiltInFamilies.Media);
+            Assert.GreaterOrEqual(index, 0, "the place's media give the bar its Media item");
+            var button = bar.Drawing.Items[index + bar.Actions.Count].Button;
+            for (int i = 0; i < 120 && button.worldBound.height <= 0f; i++) yield return null;
+            yield return Tap(button);
+            yield return CardTestInput.Settle(0.5f);
+            Assert.IsTrue(Media.IsOpen, "the bar's Media opens Media");
+            Assert.AreEqual(MediaDepthRule.Gallery, Media.Levels.Last(), "on its gallery (md-01)");
+            Assert.AreEqual(MediaOrigin.Kind.CardBar, Media.Origin.Way);
+            Assert.AreEqual(index + bar.Actions.Count, bar.Drawing.ChosenIndex, "the bar lights Media while the gallery shows");
+            Media.Back();
+            yield return CardTestInput.Settle(0.4f);
+            Assert.IsFalse(Card.Sheet.PageShown, "Back: the card's blocks again (the gallery is the card's own page, MD-677)");
             Assert.IsTrue(Card.Sheet.IsOpen, "back on the card");
         }
 
@@ -179,7 +222,7 @@ namespace TileStories.Tests
             var few = Records().Take(3).ToList();
             Assert.AreEqual(3, few.Count, "precondition: three records, the poor strip (MD-142)");
             yield return OpenCardAtTheBestOf(few);
-            Assert.IsTrue(Look.ClassListContains(GalleryMediaLook.Block + "--" + BuiltInBlocks.GalleryStrip), "precondition: the strip look");
+            Assert.IsTrue(Look.ClassListContains(MediaPreviewView.Block + "--" + BuiltInBlocks.MediaPreviewStrip), "precondition: the strip look");
             Assert.IsTrue(Look.ClassListContains("card-tap"), "the block is a tap target");
             yield return Tap(Look.Q("overline"));
             Assert.IsTrue(Media.IsOpen, "a tap on the overline opens Media");

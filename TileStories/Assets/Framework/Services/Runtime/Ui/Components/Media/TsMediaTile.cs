@@ -1,4 +1,6 @@
 // The media tile: one picture tile for every grid and strip.
+// Flush: no rounding, it fills its parent (a hero's picture). Corner: an icon function in the accent disc at its foot right, animated.
+// Live frames replace the still: a model's clear backdrop never shows the picture under it.
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -22,6 +24,8 @@ namespace TileStories.Services
         public TsText WideLine { get; private set; }
         public TsText WideTitle { get; private set; }
         public TsStatusDot WallDot { get; private set; }
+        public VisualElement CornerDisc { get; private set; }
+        public TsAnimatedIcon CornerIcon { get; private set; }
 
         public event Action Tapped;
         public event Action FullTapped;
@@ -56,6 +60,31 @@ namespace TileStories.Services
 
         [UxmlAttribute] public bool Stage { get => ClassListContains(Block + "--stage"); set => EnableInClassList(Block + "--stage", value); }
 
+        [UxmlAttribute] public bool Flush { get => ClassListContains(Block + "--flush"); set => EnableInClassList(Block + "--flush", value); }
+
+        [UxmlAttribute] public string Corner
+        {
+            get => CornerIcon?.Glyph ?? "";
+            set
+            {
+                if (string.IsNullOrEmpty(value))
+                {
+                    CornerDisc?.RemoveFromHierarchy();
+                    return;
+                }
+                if (CornerDisc == null)
+                {
+                    CornerDisc = new VisualElement { name = "corner", pickingMode = PickingMode.Ignore };
+                    CornerDisc.AddToClassList(Block + "__corner");
+                    CornerIcon = new TsAnimatedIcon(value) { pickingMode = PickingMode.Ignore };
+                    CornerDisc.Add(CornerIcon);
+                }
+                CornerIcon.Glyph = value;
+                Add(CornerDisc);
+                CornerIcon.Play();
+            }
+        }
+
         [UxmlAttribute] public bool Mark { get => ClassListContains(Block + "--mark"); set { EnableInClassList(Block + "--mark", value); Chip.Glass = value; } }
 
         public void SetPicture(Texture2D picture, Vector2? focus = null)
@@ -86,6 +115,7 @@ namespace TileStories.Services
             Live.style.backgroundImage = frames is RenderTexture rt ? new StyleBackground(Background.FromRenderTexture(rt))
                 : frames is Texture2D t ? new StyleBackground(t) : new StyleBackground(StyleKeyword.None);
             Live.style.display = frames != null ? DisplayStyle.Flex : DisplayStyle.None;
+            Picture.style.visibility = frames != null ? Visibility.Hidden : Visibility.Visible;
             Live.MarkDirtyRepaint();
         }
 

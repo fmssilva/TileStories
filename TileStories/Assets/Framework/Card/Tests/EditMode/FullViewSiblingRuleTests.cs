@@ -13,10 +13,6 @@ namespace TileStories.Editor.Tests
     // Which blocks the full view swipes between (_3.2 section 5.7, step 16), pure, on the SHIPPED LivingRoom wall through the real
     // BlockStackBuilder, registry and CardNavModel:
     //   - a block's siblings are its section's targets whose kind supports the full view, in the stack's order, itself among them: The Lamp's
-    //     Media block_58 (a 3D model) has the 14 Media blocks, block_56 and block_57 (two videos) among them
-    //   - a family of one (The Lamp's Listen, kept apart by the wall's bar: the audio guide alone) has none, nor does a block that is no target (the header, the sources)
-    //   - an app kind that does not list Expandable is no sibling, and opens alone
-    //   - Group By = format: the section is the format the card shows, so a video's siblings are the card's other video
     [Category("Card")]
     public class FullViewSiblingRuleTests
     {
@@ -41,24 +37,23 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void TheLampsMediaBlock_HasItsSectionsTargets_InTheStacksOrder_ItselfAmongThem()
+        public void TheLampsStoriesBlock_HasItsSectionsTargets_InTheStacksOrder_ItselfAmongThem()
         {
             var config = Shipped();
             var model = Model(config);
-            int media = model.Sections.ToList().FindIndex(s => s.Key == BuiltInFamilies.Media);
-            Assert.GreaterOrEqual(media, 0, "precondition: The Lamp has a Media section");
-            var targets = model.Sections[media].Targets;
-            Assert.AreEqual(18, targets.Count, "precondition: The Lamp's 18 Media targets (media 14, AR 3 and the audio guide: DC-16)");
+            int stories = model.Sections.ToList().FindIndex(s => s.Key == BuiltInFamilies.Stories);
+            Assert.GreaterOrEqual(stories, 0, "precondition: The Lamp has a Stories section");
+            var targets = model.Sections[stories].Targets;
+            Assert.AreEqual(7, targets.Count, "precondition: The Lamp's 7 Stories targets (2 timelines, 2 people, chapters, compare points, dialogue)");
 
-            var siblings = FullViewSiblingRule.Siblings(model, BlockRegistry.Shared, "block_58");
-            CollectionAssert.AreEqual(targets, siblings, "every Media target, in the section's (the stack's) order");
-            CollectionAssert.Contains(siblings, "block_56");
-            CollectionAssert.Contains(siblings, "block_57");
-            Assert.Less(siblings.ToList().IndexOf("block_56"), siblings.ToList().IndexOf("block_57"), "the two videos in the card's order");
-            Assert.AreEqual(media, FullViewSiblingRule.SectionOf(model, "block_58"), "the breadcrumb names Media");
+            var siblings = FullViewSiblingRule.Siblings(model, BlockRegistry.Shared, "block_22");
+            CollectionAssert.AreEqual(targets, siblings, "every Stories target, in the section's (the stack's) order");
+            CollectionAssert.Contains(siblings, "block_22");
+            CollectionAssert.Contains(siblings, "block_23");
+            Assert.Less(siblings.ToList().IndexOf("block_22"), siblings.ToList().IndexOf("block_23"), "the two timelines in the card's order");
+            Assert.AreEqual(stories, FullViewSiblingRule.SectionOf(model, "block_22"), "the breadcrumb names Stories");
             foreach (string key in targets)
                 CollectionAssert.AreEqual(siblings, FullViewSiblingRule.Siblings(model, BlockRegistry.Shared, key), key + ": the same siblings from any of them");
-            // - the stack's own order, measured on the stack itself
             var order = Stack(config, BlockRegistry.Shared).Select(e => e.Instance.key).ToList();
             CollectionAssert.AreEqual(siblings.OrderBy(k => order.IndexOf(k)).ToList(), siblings, "the stack's order");
         }
@@ -66,7 +61,6 @@ namespace TileStories.Editor.Tests
         [Test]
         public void AFamilyOfOne_AndABlockThatIsNoTarget_HaveNoSiblings()
         {
-            // - a family of one: the wall's bar keeps Listen apart (Media holds the guide by default, DC-16)
             var config = ReferenceCard.WithListenApart(Shipped());
             var model = Model(config);
             var listen = model.Sections.Single(s => s.Key == BuiltInFamilies.Guides);
@@ -83,7 +77,7 @@ namespace TileStories.Editor.Tests
                 CollectionAssert.IsEmpty(FullViewSiblingRule.Siblings(model, BlockRegistry.Shared, key), key + ": no target, no siblings");
                 Assert.AreEqual(-1, FullViewSiblingRule.SectionOf(model, key), key + ": no section to name");
             }
-            CollectionAssert.IsEmpty(FullViewSiblingRule.Siblings(null, BlockRegistry.Shared, "block_58"), "no model: none");
+            CollectionAssert.IsEmpty(FullViewSiblingRule.Siblings(null, BlockRegistry.Shared, "block_22"), "no model: none");
         }
 
         [Test]
@@ -93,27 +87,24 @@ namespace TileStories.Editor.Tests
             BuiltInBlocks.Register(registry);
             registry.Register(new BlockKindDefinition
             {
-                Key = "app_still", Family = BuiltInFamilies.Media, Format = CardOptions.FormatLook, IconKey = CardIconKeys.Picture, DisplayName = "App still",
+                Key = "app_still", Family = BuiltInFamilies.Stories, Format = CardOptions.FormatLook, IconKey = CardIconKeys.Picture, DisplayName = "App still",
                 Variants = new[] { "plain" }, DefaultVariant = "plain", DisplayModes = new[] { CardOptions.DisplayInline },
             }, () => new PlainView());
             var config = Shipped();
-            // - an in-memory copy (no identity field touched): one app block among The Lamp's Media blocks
             config.pois.Single(p => p.id == Lamp).card.blocks.Add(new BlockInstanceData { key = "block_app", kind = "app_still" });
             var model = Model(config, registry);
             int media = FullViewSiblingRule.SectionOf(model, "block_app");
-            Assert.AreEqual(BuiltInFamilies.Media, model.Sections[media].Key, "precondition: the app block is a Media target");
+            Assert.AreEqual(BuiltInFamilies.Stories, model.Sections[media].Key, "precondition: the app block is a Stories target");
             Assert.IsFalse(FullViewSiblingRule.SupportsTheFullView("app_still", registry));
-            Assert.IsTrue(FullViewSiblingRule.SupportsTheFullView(BuiltInBlocks.Video.Key, registry));
+            Assert.IsTrue(FullViewSiblingRule.SupportsTheFullView(BuiltInBlocks.TimelineKind, registry));
             Assert.IsFalse(FullViewSiblingRule.SupportsTheFullView("header", registry), "the header lists no Expandable");
 
-            var siblings = FullViewSiblingRule.Siblings(model, registry, "block_58");
+            var siblings = FullViewSiblingRule.Siblings(model, registry, "block_22");
             CollectionAssert.DoesNotContain(siblings, "block_app", "a kind that refuses the full view is not swiped to");
-            Assert.AreEqual(model.Sections[media].Targets.Count - 1, siblings.Count, "every other Media target is");
+            Assert.AreEqual(model.Sections[media].Targets.Count - 1, siblings.Count, "every other Stories target is");
             CollectionAssert.IsEmpty(FullViewSiblingRule.Siblings(model, registry, "block_app"), "and it opens alone");
         }
 
-        // The chips' strip (NavStripRule.OffsetToCentre): the current chip goes to the middle, so the NEXT chip is always in view to tap --
-        // the least move (OffsetToShow) leaves it cut at the edge, which found Phase B unable to step on by taps. 20 chips of 56 in a 358 strip
         [Test]
         public void TheChipStrip_CentresTheCurrentChip_SoItsNeighboursStayATapAway_AndStopsAtBothEnds()
         {
@@ -136,15 +127,15 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void GroupByFormat_TheSectionIsTheFormat_SoAVideosSiblingsAreTheCardsVideos()
+        public void GroupByFormat_TheSectionIsTheFormat_SoAnArBlocksSiblingsAreTheCardsModelBlocks()
         {
             var config = Shipped();
             config.card_settings.navigation.group_by = CardOptions.GroupByFormat;
             var model = Model(config);
-            int section = FullViewSiblingRule.SectionOf(model, "block_56");
-            Assert.AreEqual(CardOptions.FormatWatch, model.Sections[section].Key, "precondition: the video's section is Watch");
-            CollectionAssert.AreEqual(new[] { "block_56", "block_57" }, FullViewSiblingRule.Siblings(model, BlockRegistry.Shared, "block_56"),
-                "the two videos: what the breadcrumb (Watch) and its jump also name");
+            int section = FullViewSiblingRule.SectionOf(model, "block_51");
+            Assert.AreEqual(CardOptions.FormatModel, model.Sections[section].Key, "precondition: the show-on-wall block's section is Model");
+            CollectionAssert.AreEqual(new[] { "block_51", "block_52", "block_62" }, FullViewSiblingRule.Siblings(model, BlockRegistry.Shared, "block_51"),
+                "the two show-on-wall blocks and the place-in-AR one: what the breadcrumb (Model) and its jump also name");
         }
     }
 }

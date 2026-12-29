@@ -11,7 +11,6 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // The move kept every card: captioned blocks say off (or on); speeds stay stored.
     [Category("Card")]
     public class CaptionsMigrationTests
     {
@@ -29,7 +28,7 @@ namespace TileStories.Editor.Tests
             {
                 var place = JsonUtility.FromJson<POIData>(File.ReadAllText(file));
                 foreach (var block in place?.card?.blocks ?? new List<BlockInstanceData>())
-                    if (block != null && (block.kind == BuiltInBlocks.VideoKind || block.kind == BuiltInBlocks.AudioGuideKind))
+                    if (block != null && block.kind == BuiltInBlocks.AudioGuideKind)
                         yield return (Path.GetFileName(file), block);
             }
         }
@@ -46,11 +45,11 @@ namespace TileStories.Editor.Tests
         [Test]
         public void EveryBlockWithACaptionsFile_SaysOnOrOff_SoTheKitsOnChangesNoCard()
         {
-            var withFile = TimedBlocks().Where(b => Field(b.Block, BuiltInBlocks.VideoCaptionsField) != null).ToList();
-            Assert.GreaterOrEqual(withFile.Count, 8, "the LivingRoom's video and audio guide blocks with captions");
+            var withFile = TimedBlocks().Where(b => Field(b.Block, BuiltInBlocks.AudioGuideCaptionsField) != null).ToList();
+            Assert.GreaterOrEqual(withFile.Count, 4, "the walls' audio guide blocks with captions");
             foreach (var (file, block) in withFile)
             {
-                string value = Field(block, BuiltInBlocks.VideoCaptionsStartField)?.value ?? "";
+                string value = Field(block, BuiltInBlocks.AudioGuideCaptionsStartField)?.value ?? "";
                 Assert.Contains(value, BuiltInBlocks.CaptionsStartOptions, file + " " + block.key + ": its own on/off, never the kit's");
             }
         }
@@ -65,13 +64,11 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(AudioSpeedRule.Narration, MediaKitRule.Speeds("", MediaKitRule.Resolve(null, null)), "empty = the kit's Narration, as before");
         }
 
-        // The Editor's empty choice names what it inherits (editor-rows: inherit shown): «As the media kit (On)»
         [Test]
         public void TheEmptyChoice_NamesTheKitsValue()
         {
-            var video = BuiltInBlocks.Video.Field(BuiltInBlocks.VideoCaptionsStartField);
             var guide = BuiltInBlocks.AudioGuide.Field(BuiltInBlocks.AudioGuideCaptionsStartField);
-            Assert.AreEqual("As the media kit (On)", TileStories.Editor.POIEditorToolWindow.BlockChoiceKitLabel(video, MediaKitRule.Resolve(null, null)));
+            Assert.AreEqual("As the media kit (On)", TileStories.Editor.POIEditorToolWindow.BlockChoiceKitLabel(guide, MediaKitRule.Resolve(null, null)));
             var off = MediaKitRule.Resolve(new AppMediaDocument { item = { captions = "off" } }, null);
             Assert.AreEqual("As the media kit (Off)", TileStories.Editor.POIEditorToolWindow.BlockChoiceKitLabel(guide, off));
             StringAssert.StartsWith("As the media kit (", TileStories.Editor.POIEditorToolWindow.BlockChoiceKitLabel(

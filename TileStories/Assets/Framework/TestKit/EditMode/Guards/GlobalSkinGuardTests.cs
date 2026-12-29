@@ -15,9 +15,6 @@ namespace TileStories.Editor.Tests
 
         private static readonly Dictionary<string, string> Allowed = new()
         {
-            ["state Assets/Framework/Card/Runtime/Blocks/Media/Media.uss :: .card-gallery__dot--current"] = "A10: the card gallery's dots become TsDots",
-            ["state Assets/Framework/Card/Runtime/Blocks/Media/Media.uss :: .card-gallery__thumb--current"] = "A10: the card gallery's thumbs become the item bar",
-            ["paint Assets/Framework/Card/Runtime/Blocks/Media/Media.uss :: .card-media-look__explore .ts-row__words"] = "A10: Explore all = TsOpenRow (AT-48)",
             ["state Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss :: .nav-tabs__tab--current .nav-tabs__label"] = "A7 (AT-58): the card's alternate nav looks wear TsChip/TsSegmented states",
             ["state Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss :: .nav-tabs__tab--current .nav-tabs__underline"] = "A7 (AT-58): the card's alternate nav looks wear TsChip/TsSegmented states",
             ["state Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss :: .nav-tabs__tab--icon.nav-tabs__tab--current"] = "A7 (AT-58): the card's alternate nav looks wear TsChip/TsSegmented states",
@@ -36,8 +33,6 @@ namespace TileStories.Editor.Tests
             ["paint Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss :: .entry-page__ic > .ts-icon"] = "A1 (O3): the Entry lines' icons become a kit row's",
             ["paint Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss :: .st .ts-type--eyebrow"] = "A1 (O6): the Start eyebrow wears the kit's eyebrow as it is",
             ["paint Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss :: .ts-fmt-wide .entry-page .ts-type--eyebrow"] = "A1 (O6): the Start eyebrow wears the kit's eyebrow as it is",
-            ["paint Assets/Framework/Card/Runtime/Blocks/Media/Media.uss :: .card-media-look__explore .ts-icon"] = "A10: Explore all = TsOpenRow (AT-48)",
-            ["paint Assets/Framework/Card/Runtime/Blocks/Media/Media.uss :: .card-media-look__wow-disc > .ts-icon"] = "A10: the wow disc's icon takes a kit disc",
             ["paint Assets/Framework/Wall/Runtime/Session/Screen/ArStatus.uss :: .ar-panel__head-badge > .ts-icon"] = "A2: the AR panel's head badge becomes a kit badge",
             ["paint Assets/Framework/Wall/Runtime/Session/Screen/ArStatus.uss :: .ts-mode-dark .ar-panel__head-badge > .ts-icon"] = "A2: the AR panel's head badge becomes a kit badge",
         };
@@ -182,7 +177,7 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Choose.uss"] = (34, "U-CL PROPAGATE: swapped for kit parts"),
             ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss"] = (59, "U-CL PROPAGATE: swapped for kit parts"),
             ["Assets/Framework/AppShell/Runtime/Router/AppScreens.uss"] = (1, "U-CL PROPAGATE: swapped for kit parts"),
-            ["Assets/Framework/Card/Runtime/Blocks/Media/Media.uss"] = (147, "U-CL PROPAGATE: swapped for kit parts"),
+            ["Assets/Framework/Card/Runtime/Blocks/Media/Media.uss"] = (64, "U-CL PROPAGATE: swapped for kit parts"),
             ["Assets/Framework/Card/Runtime/Elements/Components.uss"] = (28, "U-CL PROPAGATE: swapped for kit parts"),
             ["Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss"] = (103, "U-CL PROPAGATE: swapped for kit parts"),
             ["Assets/Framework/Card/Runtime/Sheet/Screen/CardParts.uss"] = (33, "U-CL PROPAGATE: swapped for kit parts"),
@@ -459,7 +454,6 @@ namespace TileStories.Editor.Tests
             ["pill Assets/Framework/AppShell/Runtime/Onboarding/Screen/Camera.uss :: .cam-view__tag"] = "A1: the camera's tag becomes a TsBadge",
             ["pill Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss :: .entry-page__dots"] = "A1: the entry's dots become TsDots (Pill)",
             ["dot Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss :: .entry-page__dot"] = "A1: the entry's dots become TsDots",
-            ["dot Assets/Framework/Card/Runtime/Blocks/Media/Media.uss :: .card-gallery__dot"] = "A10: the card gallery's dots become TsDots round",
             ["line Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss :: .nav-progress__bar"] = "A7: the navigation's progress becomes a TsProgress (its tinted pieces need the Fill's family tint, with the card navigation)",
             ["line Assets/Framework/WallTime/Runtime/Control/Screen/TimeControl.uss :: .ts-time__track"] = "A13: the time control's track becomes a TsProgress",
         };

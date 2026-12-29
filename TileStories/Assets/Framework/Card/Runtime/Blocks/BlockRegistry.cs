@@ -8,16 +8,12 @@ namespace TileStories.Card
     // Every block kind the card can show, with the view that draws it (_3.1 section 3), and every FAMILY those
     // kinds belong to (_3.2 section 2.2). The extension point: BuiltInBlocks registers the framework's families
     // and then its kinds into Shared, and an app registers its own the same way (BlockRegistry.Shared.RegisterFamily
-    // / .Register) with zero Framework edits. Tests build their own instance.
-    // Families are registered BEFORE kinds: Register refuses a kind whose family is unknown, so a typo in a
-    // Family string can no longer invent a family that nothing ever navigates to.
     public sealed class BlockRegistry
     {
         private readonly List<BlockKindDefinition> _kinds = new();
         private readonly Dictionary<string, Func<IBlockView>> _views = new();
         private readonly List<FamilyDefinition> _families = new();
 
-        // The app's registry: the framework kinds plus whatever the app registered
         public static BlockRegistry Shared
         {
             get
@@ -32,26 +28,18 @@ namespace TileStories.Card
         }
         private static BlockRegistry _shared;
 
-        // Every registered kind, in registration order (the order the catalog and its tests are written in)
         public IReadOnlyList<BlockKindDefinition> All => _kinds;
 
-        // Every registered family, in registration order (BuiltInFamilies first, then whatever an app added).
-        // Their own Order field, not this list's order, is what sorts them -- see Ordered.
         public IReadOnlyList<FamilyDefinition> Families => _families;
 
-        // Every registered kind grouped by family, for a person choosing one (the Editor's Block Library and "+ Add block"): the families
-        // sorted by their registered Order, then the kinds of a family in registration order. An app's kind therefore sits with its own
-        // family, and an app family with Order 35 really lands between guides (30) and stories (40).
         public IReadOnlyList<BlockKindDefinition> Ordered
         {
             get
             {
-                // - a list of the families that actually have a kind here, sorted by their registered Order. A stable insertion sort
-                //   keeps two families that share an Order in registration order, so the result never depends on sort internals.
                 var families = new List<FamilyDefinition>();
                 foreach (var kind in _kinds)
                 {
-                    if (!TryGetFamily(kind.Family, out var family) || families.Contains(family)) continue;
+                    if (kind.CardAdds || !TryGetFamily(kind.Family, out var family) || families.Contains(family)) continue;
                     int at = families.Count;
                     while (at > 0 && families[at - 1].Order > family.Order) at--;
                     families.Insert(at, family);
@@ -59,13 +47,11 @@ namespace TileStories.Card
                 var ordered = new List<BlockKindDefinition>(_kinds.Count);
                 foreach (var family in families)
                     foreach (var kind in _kinds)
-                        if (kind.Family == family.Key) ordered.Add(kind);
+                        if (kind.Family == family.Key && !kind.CardAdds) ordered.Add(kind);
                 return ordered;
             }
         }
 
-        // Add a family the kinds may then belong to. A second family with the same key is refused, like a kind:
-        // a silent replace would let an app quietly re-order or re-label a framework family.
         public void RegisterFamily(FamilyDefinition definition)
         {
             if (definition == null) throw new ArgumentNullException(nameof(definition));
@@ -84,9 +70,6 @@ namespace TileStories.Card
             return false;
         }
 
-        // Add a kind and the factory of its view. A second kind with the same key is refused (a silent
-        // replace would hide a clash between an app kind and a framework kind), and so is a kind whose
-        // family nobody registered -- that used to make a new family silently, out of a typo.
         public void Register(BlockKindDefinition definition, Func<IBlockView> viewFactory)
         {
             string problem = Validate(definition);
@@ -109,25 +92,20 @@ namespace TileStories.Card
             return false;
         }
 
-        // A new view of this kind, or null for a kind that is not registered
         public IBlockView CreateView(string kind) => kind != null && _views.TryGetValue(kind, out var f) ? f() : null;
 
-        // What is wrong with a definition, or null when it can be registered
         public static string Validate(BlockKindDefinition d)
         {
             if (d == null) return "no definition";
             if (string.IsNullOrWhiteSpace(d.Key)) return "no key";
             if (string.IsNullOrWhiteSpace(d.Family)) return "no family";
-            // - a SHAPE check, unlike the family's: the formats are a fixed list every registry shares, so no registry is needed
             if (string.IsNullOrWhiteSpace(d.Format)) return "no format";
             if (!Contains(CardOptions.Formats, d.Format))
                 return "its format '" + d.Format + "' is not one of " + string.Join(", ", CardOptions.Formats);
-            // - the needs are a fixed list too; a typo would add a chip no visitor could read
             if (d.Needs != null)
                 foreach (string need in d.Needs)
                     if (!Contains(CardOptions.Needs, need))
                         return "its need '" + need + "' is not one of " + string.Join(", ", CardOptions.Needs);
-            // - the icon set is one list every registry shares, so a SHAPE check too: a typo would draw an empty chip
             if (string.IsNullOrWhiteSpace(d.IconKey)) return "no icon";
             if (!Contains(CardIconKeys.All, d.IconKey))
                 return "its icon '" + d.IconKey + "' is not one of the card's icons (CardIconKeys.All)";
@@ -138,8 +116,6 @@ namespace TileStories.Card
             if (fieldProblem != null) return fieldProblem;
             if (d.ShowAfterViewedField != null && d.Field(d.ShowAfterViewedField)?.Type != BlockFieldType.Toggle)
                 return "its show-after-viewed field '" + d.ShowAfterViewedField + "' is not one of its Toggle fields";
-            // - a common key is the card's, even on a kind that does not carry that common field (a clip kind and 'minutes'): a kind's
-            //   own field under it would read as Reading Time to every other reader. The surface keys likewise (_3.3 R17.1)
             int pages = 0;
             foreach (var own in d.OwnFields)
             {
@@ -147,7 +123,6 @@ namespace TileStories.Card
                     return "its own field '" + own.Key + "' takes a key every kind shares";
                 if (own.Type == BlockFieldType.Elements) pages++;
             }
-            // - ONE Page per block: a reference names a block and a row, never a field (ElementRef)
             if (pages > 1) return "it declares " + pages + " Elements fields, but a kind has one Page";
             if (d.ClipLengthField != null)
             {
@@ -158,8 +133,6 @@ namespace TileStories.Card
             return null;
         }
 
-        // What is wrong with a field list (a kind's, an Items field's rows, an element kind's sub-fields: ElementRegistry), or null.
-        // allowItems false = the fields of ONE row, where Items and Elements cannot nest
         internal static string ValidateFields(IReadOnlyList<BlockFieldDefinition> fields, bool allowItems, IReadOnlyList<string> variants)
         {
             if (fields == null) return "no field list";
@@ -169,7 +142,6 @@ namespace TileStories.Card
                 if (f == null || string.IsNullOrWhiteSpace(f.Key)) return "a field has no key";
                 if (!keys.Add(f.Key)) return "two fields are keyed '" + f.Key + "'";
                 if (f.Type == BlockFieldType.Choice && (f.Options == null || f.Options.Count == 0)) return "Choice field '" + f.Key + "' has no options";
-                // - a fixed list on any other type would be silently ignored: a PoiRef lists the wall's points, a BlockRef its own card's blocks
                 if (f.Type != BlockFieldType.Choice && (f.Options != null || f.OptionLabels != null))
                     return f.Type + " field '" + f.Key + "' lists options, but only a Choice field has a fixed list";
                 if (f.ChoiceDefault != null && (f.Type != BlockFieldType.Choice || !Contains(f.Options, f.ChoiceDefault)))
@@ -191,7 +163,6 @@ namespace TileStories.Card
                 if (f.Type == BlockFieldType.Elements)
                 {
                     if (!allowItems) return "Elements field '" + f.Key + "' inside a row (rows cannot nest)";
-                    // - a row's fields come from the element kind it names (ElementRegistry), never from the field
                     if (f.ItemFields != null) return "Elements field '" + f.Key + "' lists item fields, but each row's fields come from its element kind";
                 }
             }
@@ -203,8 +174,6 @@ namespace TileStories.Card
             return null;
         }
 
-        // A field's ShownWhen must name what really exists in its own scope (a typo would hide the field for good): looks of the kind, a
-        // Choice field of the same list with those options, a text field of the same list -- never the field itself
         private static string ValidateShownWhen(BlockFieldDefinition f, IReadOnlyList<BlockFieldDefinition> scope, IReadOnlyList<string> variants)
         {
             var when = f.ShownWhen;

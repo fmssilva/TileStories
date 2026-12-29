@@ -36,7 +36,8 @@ namespace TileStories.Card
         public VisualElement LoopFrames { get; }
         public VideoTrack LoopTrack { get; private set; }
         public bool LoopShowsFrames { get; private set; }
-        public ModelTurntableBlockView ModelView { get; }
+        public MediaTileView ModelTile { get; }
+        public MediaTileMotion ModelMotion { get; private set; }
 
         public const string BarTitleShownClass = "card-header--title-shown";
         public const string PlateClass = "card-hero--plate";
@@ -124,8 +125,9 @@ namespace TileStories.Card
             Ring.AddToClassList("card-hero__ring");
             LoopFrames = new VisualElement { name = "card-hero-loop", pickingMode = PickingMode.Ignore };
             LoopFrames.AddToClassList("card-hero__loop");
-            ModelView = new ModelTurntableBlockView();
-            ModelView.Root.AddToClassList("card-hero__model");
+            ModelTile = new MediaTileView();
+            ModelTile.Root.Flush = true;
+            ModelTile.Root.pickingMode = PickingMode.Ignore;
             Foot.RegisterCallback<GeometryChangedEvent>(_ =>
             {
                 OnStackScrolled(_scrollY);
@@ -284,15 +286,13 @@ namespace TileStories.Card
             HeroPart.AddToClassList("card-hero--" + _variant);
             if (_variant == BuiltInBlocks.HeaderModelTurntable)
             {
-                Media.Add(ModelView.Root);
-                var modelInstance = new BlockInstanceData { key = (instance?.key ?? "") + "::header_model" };
-                modelInstance.fields.Add(new BlockFieldValue { key = BuiltInBlocks.Model3DModelField, asset = read.ValidAsset(BuiltInBlocks.HeaderModelField, MediaKind.Model) });
-                modelInstance.fields.Add(new BlockFieldValue { key = BuiltInBlocks.Model3DFallbackField, asset = read.ValidAsset(BuiltInBlocks.HeaderImageField, MediaKind.Image) });
-                modelInstance.fields.Add(new BlockFieldValue { key = BuiltInBlocks.Model3DAutoSpinField, flag = true });
-                modelInstance.fields.Add(new BlockFieldValue { key = BuiltInBlocks.Model3DFitField, value = BlockLibraryRule.Choice(context.Settings,
-                    BuiltInBlocks.Header, BuiltInBlocks.Header.Field(BuiltInBlocks.HeaderModelFitField), read) });
-                ModelView.Bind(modelInstance, context);
-                ModelView.Hint.style.display = DisplayStyle.None;
+                string cover = read.ValidAsset(BuiltInBlocks.HeaderImageField, MediaKind.Image);
+                var model = new MediaRecord { id = (instance?.key ?? "") + "::hero_model", kind = MediaRecordKinds.Model,
+                    file = read.ValidAsset(BuiltInBlocks.HeaderModelField, MediaKind.Model), preview = new MediaPreview { image = cover } };
+                Media.Add(ModelTile.Root);
+                ModelTile.Bind(model, cover.Length > 0 ? context.Media?.Load<Texture2D>(cover) : null, "");
+                ModelMotion = new MediaTileMotion(ModelTile, "hero:" + model.id, context.Poi?.id ?? "", context.Preview, null, context.MediaKit, "",
+                    () => true, gallery: true);
                 return;
             }
             string picture = read.ValidAsset(BuiltInBlocks.HeaderImageField, MediaKind.Image);
@@ -351,7 +351,9 @@ namespace TileStories.Card
         {
             _tick?.Pause();
             _tick = null;
-            ModelView.Unbind();
+            ModelMotion?.Stop();
+            ModelMotion = null;
+            ModelTile.Unbind();
             if (_video != null)
             {
                 _video.Changed -= RefreshLoop;

@@ -32,8 +32,15 @@ namespace TileStories.Editor.Tests
         private static string[] Files(POIData place) =>
             CardMediaFilesRule.Files(place, new CardSettings(), BlockRegistry.Shared).Select(f => f.File).ToArray();
 
+        private static BlockInstanceData Header(string key, params (string Field, string File)[] assets)
+        {
+            var b = Block(key, BuiltInBlocks.HeaderKind, assets);
+            b.fields.Add(new BlockFieldValue { key = BlockStackBuilder.HeaderTitleField, text = new List<ScopeCell> { new ScopeCell("en", "North Tower") } });
+            return b;
+        }
+
         [Test]
-        public void TheFlaggedFields_AreTheTenDecided_EachAFileField()
+        public void TheFlaggedFields_AreTheHeadersPictures_AndTheGuidesClip()
         {
             var flagged = new List<string>();
             foreach (var def in BlockRegistry.Shared.All)
@@ -43,22 +50,19 @@ namespace TileStories.Editor.Tests
                     foreach (var sub in field.ItemFields ?? new List<BlockFieldDefinition>())
                         if (sub.InMediaSet) flagged.Add(def.Key + "." + field.Key + "." + sub.Key);
                 }
-            CollectionAssert.AreEquivalent(new[]
-            {
-                "header.image", "header.second_image", "gallery.pictures.image", "before_after.before", "hotspot_image.image",
-                "zoom_image.image", "video.clip", "model_3d.model", "panorama_360.panorama", "audio_guide.clip",
-            }, flagged);
+            CollectionAssert.AreEquivalent(new[] { "header.image", "header.second_image", "audio_guide.clip" }, flagged,
+                "the author's media blocks are retired: the place's other media are Média records (U-CARD-MEDIA-PREVIEW)");
         }
 
         [Test]
         public void TheShownOrder_NotTheRawOrder_AndKindsFromTheField()
         {
             var place = Place(Block("block_1", BuiltInBlocks.AudioGuideKind, (BuiltInBlocks.AudioGuideClipField, "audio/guide.mp3")),
-                Block("block_2", BuiltInBlocks.ZoomImageKind, (BuiltInBlocks.ZoomImageImageField, "images/detail.jpg")));
+                Header("block_2", (BuiltInBlocks.HeaderImageField, "images/front.jpg")));
             var shown = BlockStackBuilder.Build(place, new CardSettings(), BlockRegistry.Shared).Entries.Select(e => e.Instance.key).ToList();
-            Assert.Less(shown.IndexOf("block_2"), shown.IndexOf("block_1"), "precondition: Media (30) shows before Guides (40)");
+            Assert.Less(shown.IndexOf("block_2"), shown.IndexOf("block_1"), "precondition: the header shows before Guides");
             var files = CardMediaFilesRule.Files(place, new CardSettings(), BlockRegistry.Shared);
-            CollectionAssert.AreEqual(new[] { "images/detail.jpg", "audio/guide.mp3" }, files.Select(f => f.File).ToArray());
+            CollectionAssert.AreEqual(new[] { "images/front.jpg", "audio/guide.mp3" }, files.Select(f => f.File).ToArray());
             CollectionAssert.AreEqual(new[] { MediaRecordKinds.Picture, MediaRecordKinds.Audio }, files.Select(f => f.Kind).ToArray());
         }
 
@@ -71,15 +75,15 @@ namespace TileStories.Editor.Tests
                 key = BuiltInBlocks.AudioGuideClipField, asset = "audio/guide_en.mp3",
                 asset_by_language = new List<ScopeCell> { new ScopeCell("pt", "audio/guide_pt.mp3") },
             });
-            var stock = Block("block_2", BuiltInBlocks.ZoomImageKind, (BuiltInBlocks.ZoomImageImageField, MediaPathRule.DefaultKeyPrefix + "tiles"));
+            var stock = Header("block_2", (BuiltInBlocks.HeaderImageField, MediaPathRule.DefaultKeyPrefix + "tiles"));
             CollectionAssert.AreEqual(new[] { "audio/guide_en.mp3" }, Files(Place(audio, stock)), "the PT narration is the same media in another language");
         }
 
         [Test]
         public void AnUnflaggedFileField_IsNotMedia_AndTheRegistryRefusesTheFlagOnAWordField()
         {
-            var ba = Block("block_1", "before_after", ("before", "images/then.jpg"), ("after", "images/now.jpg"));
-            CollectionAssert.AreEqual(new[] { "images/then.jpg" }, Files(Place(ba)), "the after picture is the wall today, not one of the place's media");
+            var header = Header("block_1", (BuiltInBlocks.HeaderImageField, "images/front.jpg"), (BuiltInBlocks.HeaderLoopClipField, "video/loop.mp4"));
+            CollectionAssert.AreEqual(new[] { "images/front.jpg" }, Files(Place(header)), "the header's loop clip is its motion, not one of the place's media");
             BlockKindDefinition Kind(BlockFieldType type) => new BlockKindDefinition
             {
                 Key = "picture_note", Family = "about", Format = CardOptions.FormatRead, IconKey = CardIconKeys.Info, DisplayName = "Note",

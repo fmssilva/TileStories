@@ -8,7 +8,6 @@ namespace TileStories.Card
     // field constants first, then the definitions.
     public static partial class BuiltInBlocks
     {
-        // The card's identity block: the stack always starts with one (BlockStackBuilder)
         public const string HeaderKind = "header";
 
         public const string HeaderCompact = "compact";
@@ -18,7 +17,6 @@ namespace TileStories.Card
         public const string HeaderWordsOnPictureField = "words_on_picture";
         public const string HeaderToneSpreadField = "tone_spread";
         public const string HeaderScrollDepthField = "scroll_depth";
-        // Tier 2: the looks with a picture under the title (the hero, BlockStackView puts it at the top of the scroll)
         public const string HeaderImageParallax = "image_parallax";
         public const string HeaderSplitThenNow = "split_then_now";
         public const string HeaderSpotlightCrop = "spotlight_crop";
@@ -28,14 +26,10 @@ namespace TileStories.Card
         public const string HeaderFocusXField = "focus_x";
         public const string HeaderFocusYField = "focus_y";
         public const string HeaderZoomField = "zoom";
-        // Tier 4: a muted looping film under the title, Picture as its poster (step 9B)
         public const string HeaderVideoLoop = "video_loop";
         public const string HeaderLoopClipField = "loop_clip";
-        // Tier 5: a 3D model under the title, auto-spinning, a drag allowed there too; Picture as its Fallback while it
-        // loads (step 10A.3.2)
         public const string HeaderModelTurntable = "model_turntable";
         public const string HeaderModelField = "model";
-        public const string HeaderModelFitField = "model_fit";
 
         public const string StatusKind = "status";
         public const string StatusRing = "ring";
@@ -50,12 +44,10 @@ namespace TileStories.Card
         public const string QuickFactsItemsField = "facts";
         public const string QuickFactsLabelField = "label";
         public const string QuickFactsValueField = "value";
-        // Show Category (P4.4a: the category left the header): a first fact naming the point's category, with its level or without
         public const string QuickFactsCategoryField = "show_category";
         public const string QuickFactsCategoryNone = "none";
         public const string QuickFactsCategoryOnly = "category";
         public const string QuickFactsCategoryAndLevel = "category_and_level";
-        // Its life line (DC-12, DC-307): a row under the facts with the place's built, lost and today, each a tap to that year
         public const string QuickFactsLifeField = "life_line";
         public const string QuickFactsLifeShown = "shown";
         public const string QuickFactsLifeHidden = "hidden";
@@ -75,13 +67,9 @@ namespace TileStories.Card
         public const string FunFactPostcard = "postcard";
         public const string FunFactItemsField = "facts";
         public const string FunFactTextField = "text";
-        // A fact's own heading ("Lost in a day"): what is behind the tap. Blank = the card's "Did you know?" (Card Texts)
         public const string FunFactHeadingField = "heading";
-        // What a tap on a Flip card turns to (DC-308). Blank: the card has nothing behind it, no invitation to tap
         public const string FunFactBackField = "back";
 
-        // The story (_3.3 R14, R17): a page COMPOSED by the wall developer row by row -- titles, paragraphs, quotes, pictures (the element
-        // rows of its Page) -- shown on the card as its Preview (capped, faded, the Open Row) and whole in its own page
         public const string StoryKind = "story";
         public const string StoryMagazine = "magazine";
         public const string StoryPageField = "page";
@@ -114,15 +102,11 @@ namespace TileStories.Card
         public const string ActionsItemsField = "actions";
         public const string ActionsLabelField = "label";
         public const string ActionsActionField = "action";
-        // An Open Block row's target: a block of the same card (BlockRef, shown only for that action)
         public const string ActionsTargetField = "target";
-        // The actions a button can do today. listen and save join this list with the first element that needs them: a button is
-        // only offered once it can really do its job. open_block (_3.2 step 4) moves the card to another of its blocks.
         public const string ActionShowOnWall = "show_on_wall";
         public const string ActionOpenBlock = "open_block";
         public static readonly string[] ActionOptions = { ActionShowOnWall, ActionOpenBlock };
 
-        // Tier 1: the header; Tier 2 adds the picture looks, Tier 4 the video loop. 3D header variants arrive with Tier 5.
         public static readonly BlockKindDefinition Header = new()
         {
             Key = HeaderKind,
@@ -148,9 +132,7 @@ namespace TileStories.Card
                    "its name and summary. The point's category is no longer shown here: Quick Facts > Show Category shows it.",
             Variants = new[] { HeaderCompact, HeaderTextOnly, HeaderImageParallax, HeaderSplitThenNow, HeaderSpotlightCrop, HeaderVideoLoop, HeaderModelTurntable },
             DefaultVariant = HeaderTextOnly,
-            // - the card's pinned title: never a compact row (_3.2 step 12), whatever a block below it shows as
             DisplayModes = new[] { CardOptions.DisplayInline },
-            // - the title block is never a navigation target, so never a row of a contents list: no Reading Time
             OffersReadingTime = false,
             Fields = new[]
             {
@@ -272,12 +254,9 @@ namespace TileStories.Card
                     ShownWhen = FieldShownWhen.Looks(HeaderModelTurntable),
                     Help = "Model Turntable only: a .glb or .gltf file inside the Media Folder, or a Framework/wall default.",
                 },
-                ModelFitField(HeaderModelFitField, "Model Turntable only. ", FieldShownWhen.Looks(HeaderModelTurntable)),
             },
         };
 
-        // Whether a header look shows a picture, and whether this header has what that look needs (a picture the card
-        // can load, and for Split Then Now the second one too; for Video Loop its Loop Clip). A look without it falls back to text only.
         public static bool HeaderShowsPicture(string variant, BlockInstanceData header)
         {
             if (variant == HeaderVideoLoop) return new BlockFieldReader(header, WordAt.Author).ValidAsset(HeaderLoopClipField, MediaKind.Video).Length > 0;
@@ -288,7 +267,6 @@ namespace TileStories.Card
             return variant != HeaderSplitThenNow || read.ValidAsset(HeaderSecondImageField, MediaKind.Image).Length > 0;
         }
 
-        // Tier 1: the point's condition, drawn like its marker's outline
         public static readonly BlockKindDefinition Status = new()
         {
             Key = StatusKind,
@@ -316,7 +294,6 @@ namespace TileStories.Card
             },
         };
 
-        // Tier 1: short label + value facts
         public static readonly BlockKindDefinition QuickFacts = new()
         {
             Key = QuickFactsKind,
@@ -368,7 +345,6 @@ namespace TileStories.Card
             },
         };
 
-        // Tier 1: surprising facts, one small card each
         public static readonly BlockKindDefinition FunFact = new()
         {
             Key = FunFactKind,
@@ -411,7 +387,6 @@ namespace TileStories.Card
             },
         };
 
-        // Tier 1: a quotation set apart
         public static readonly BlockKindDefinition PullQuote = new()
         {
             Key = PullQuoteKind,
@@ -446,7 +421,6 @@ namespace TileStories.Card
             },
         };
 
-        // Tier 1: how something was made or done, step by step
         public static readonly BlockKindDefinition ProcessSteps = new()
         {
             Key = ProcessStepsKind,
@@ -476,7 +450,6 @@ namespace TileStories.Card
             },
         };
 
-        // Tier 1: the colours of the thing itself (a palette, the pigments of a panel)
         public static readonly BlockKindDefinition Swatches = new()
         {
             Key = SwatchesKind,
@@ -518,7 +491,6 @@ namespace TileStories.Card
             },
         };
 
-        // Tier 1: buttons that do something for the visitor
         public static readonly BlockKindDefinition Actions = new()
         {
             Key = ActionsKind,
@@ -574,8 +546,6 @@ namespace TileStories.Card
             },
         };
 
-        // Tier 1: text in paragraphs, with glossary words
-        // _3.3 S2a: the first composed kind. Its Page is an Elements field; the Preview surface's fields follow it (BlockSurfaces)
         public static readonly BlockKindDefinition Story = new()
         {
             Key = StoryKind,

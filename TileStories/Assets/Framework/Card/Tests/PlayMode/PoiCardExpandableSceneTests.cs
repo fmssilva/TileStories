@@ -181,7 +181,7 @@ namespace TileStories.Tests
             yield return OpenFull(Lamp);
             var keys = LampKeys();
             var rows = keys.Where(k => Stack.CompactRowOf(k) != null).ToList();
-            Assert.AreEqual(59, rows.Count, "every scrolling block of The Lamp is a row (61 less the header and the footer CTA)");
+            Assert.AreEqual(45, rows.Count, "every scrolling block of The Lamp is a row (47 less the header and the footer CTA)");
             Assert.IsFalse(NavBarRule.StickyActionShown(Live.navigation), "precondition: the default bar leaves the sticky call to action out");
             Assert.AreEqual(1, Stack.BoundViews.Count, "only the header binds a stack view (bound: " + string.Join(", ", Stack.BoundViews.Select(v => v.GetType().Name)) + ")");
             CollectionAssert.IsEmpty(Stack.HeroActionViews, "and the hero none (DC-02: no Listen)");
@@ -193,65 +193,19 @@ namespace TileStories.Tests
             Assert.IsNotNull(Stack.CompactRowOf(BlockStackBuilder.MediaMainKey), "the auto Best of is a row like the others (MD-676)");
             Assert.IsNull(Stack.ViewOfBlock(BlockStackBuilder.MediaMainKey), "the Best of row: no view");
             Assert.AreEqual(0, Stack.HeldMediaOf(BlockStackBuilder.MediaMainKey), "the Best of row: no file");
-            CollectionAssert.IsEmpty(Card.PreviewService.HeldKeys, "no 3D / 360 slot held: the two models and two panoramas wait in their rows");
             Assert.AreEqual(CardVideoState.Idle, _video.State, "no video");
             Assert.IsNull(_videoOut.Clip, "and no clip handed to the device");
             int files = Card.Media.LoadedCount;
             Assert.AreEqual(Stack.HeldMedia, files, "every file the card's media source holds belongs to the three whole blocks");
 
-            yield return TapRow("block_59");
-            Assert.IsTrue(Stack.IsExpanded("block_59"), "the tap opened it");
-            var model = Stack.ViewOfBlock("block_59") as ModelTurntableBlockView;
-            Assert.IsNotNull(model, "the model's own view, bound under the row");
-            CollectionAssert.AreEquivalent(new[] { "block_59" }, Card.PreviewService.HeldKeys, "the preview owner holds the block's slot");
-            yield return WaitFor(() => model.ShowsSubject, "the real glb to load into the slot");
+            yield return TapRow(BlockStackBuilder.MediaMainKey);
+            Assert.IsTrue(Stack.IsExpanded(BlockStackBuilder.MediaMainKey), "the tap opened the Best of row");
+            Assert.IsInstanceOf<MediaPreviewView>(Stack.ViewOfBlock(BlockStackBuilder.MediaMainKey), "the preview's own view, bound under the row");
 
-            yield return TapRow("block_59");
-            Assert.IsFalse(Stack.IsExpanded("block_59"), "the second tap closed it");
-            CollectionAssert.IsEmpty(Card.PreviewService.HeldKeys, "the slot released");
-            Assert.AreEqual(0, Stack.HeldMediaOf("block_59"));
+            yield return TapRow(BlockStackBuilder.MediaMainKey);
+            Assert.IsFalse(Stack.IsExpanded(BlockStackBuilder.MediaMainKey), "the second tap closed it");
+            Assert.AreEqual(0, Stack.HeldMediaOf(BlockStackBuilder.MediaMainKey));
             Assert.AreEqual(files, Card.Media.LoadedCount, "the card holds exactly what it held before the row opened");
-        }
-
-
-        private int VisibleFullScreenControls(string key)
-        {
-            var slot = Stack.SlotOfBlock(key);
-            Assert.IsNotNull(slot, "precondition: " + key + " sits in the stack");
-            return slot.Query<Button>().ToList().Count(b =>
-                b.Query<TsIcon>().ToList().Any(g => g.Key == "expand")
-                && b.resolvedStyle.display == DisplayStyle.Flex && b.worldBound.width > 0f
-                && AllAncestorsShown(b, slot));
-        }
-
-        private static bool AllAncestorsShown(VisualElement e, VisualElement upTo)
-        {
-            for (var p = e; p != null && p != upTo.parent; p = p.parent)
-                if (p.resolvedStyle.display == DisplayStyle.None || p.resolvedStyle.visibility == Visibility.Hidden) return false;
-            return true;
-        }
-
-        [UnityTest]
-        public IEnumerator AnOpenVideoRow_AndAnOpenTextRow_EachOfferExactlyOneFullScreenControl()
-        {
-            yield return Expandable("block_56", "block_2");
-            yield return OpenFull(Lamp);
-            yield return TapRow("block_56");
-            yield return TapRow("block_2");
-            yield return null;
-            Assert.IsTrue(Stack.IsExpanded("block_56") && Stack.IsExpanded("block_2"), "precondition: real taps opened both rows");
-            var video = Stack.ViewOfBlock("block_56") as VideoBlockView;
-            Assert.IsNotNull(video, "precondition: the video's own view is bound under its row");
-            yield return WaitFor(() => video.Panel.FullScreenButton.resolvedStyle.display == DisplayStyle.Flex, "the player's full-screen button (its clip loaded)");
-
-            Assert.AreEqual(1, VisibleFullScreenControls("block_56"), "an open video row: the player's own button, not the row's beside it");
-            Assert.AreEqual(DisplayStyle.None, Stack.CompactRowOf("block_56").FullView.resolvedStyle.display, "the row's button is the one left out");
-            Assert.AreEqual(1, VisibleFullScreenControls("block_2"), "an open text row: the row's own full-view button");
-            Assert.AreEqual(DisplayStyle.Flex, Stack.CompactRowOf("block_2").FullView.resolvedStyle.display);
-
-            yield return TapInStack(video.Panel.FullScreenButton);
-            Assert.IsTrue(Sheet.Takeover.IsOpen, "a real tap on the player's button opened the full screen");
-            yield return TapBack();
         }
 
 
@@ -284,72 +238,6 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator Video_PlayedInTheFullView_IsWhatTheCardsPanelShowsAfter_AndTheCardsPanelStillControlsIt()
-        {
-            yield return Expandable("block_56");
-            yield return OpenFull(Lamp);
-            yield return TapRow("block_56");
-            var cards = (VideoBlockView)Stack.ViewOfBlock("block_56");
-            yield return OpenFullViewThroughTheHost("block_56");
-            var full = (VideoBlockView)Sheet.FullView.View;
-            Assert.AreNotSame(cards, full);
-            Assert.AreEqual(DisplayStyle.None, full.Panel.FullScreenButton.style.display.value, "no full screen to open from the full view");
-
-            yield return Tap(full.Panel.PlayOverlay);
-            Assert.AreEqual(CardVideoState.Playing, _video.State, "a real tap in the full view plays it");
-            Advance(2f);
-            yield return null;
-            Assert.IsTrue(full.Panel.ShowsFrames, "the full view draws the playback");
-            yield return TapBack();
-            Assert.AreEqual(CardVideoState.Playing, _video.State, "closing the full view keeps the one playback");
-            Assert.IsTrue(_video.IsCurrent(cards.Track));
-            Advance(1f);
-            yield return null;
-            Assert.IsTrue(cards.Panel.ShowsFrames, "the card's own panel shows the same video now");
-            Assert.GreaterOrEqual(_video.Position, 3f, "at the moment it reached");
-
-            yield return TapInStack(cards.Panel.PlayButton);
-            Assert.AreEqual(CardVideoState.Paused, _video.State, "the card's panel answers: a real tap pauses it");
-            yield return TapInStack(cards.Panel.PlayButton);
-            Assert.AreEqual(CardVideoState.Playing, _video.State);
-            yield return TapRow("block_56");
-            Assert.AreEqual(CardVideoState.Paused, _video.State, "a real tap closing the row paused the video");
-        }
-
-        [UnityTest]
-        public IEnumerator Preview_TheFullViewTakesASlotOfItsOwn_ClosingGivesOnlyThatBack_AndTheCardsModelStillTurns()
-        {
-            yield return Expandable("block_59");
-            yield return OpenFull(Lamp);
-            yield return TapRow("block_59");
-            var cards = (ModelTurntableBlockView)Stack.ViewOfBlock("block_59");
-            yield return WaitFor(() => cards.ShowsSubject, "the card's model");
-            var held = Card.PreviewService.HeldKeys.ToList();
-            CollectionAssert.Contains(held, "block_59", "precondition: the open row holds its slot");
-            yield return TapFullView("block_59");
-            var full = (ModelTurntableBlockView)Sheet.FullView.View;
-            CollectionAssert.AreEquivalent(held.Append("block_59::takeover"), Card.PreviewService.HeldKeys,
-                "the block bound twice holds TWO slots: the card's untouched, the full view's own");
-            yield return WaitFor(() => full.ShowsSubject, "the full view's model");
-            Assert.IsTrue(full.Root.ClassListContains(PreviewBlockView.FullClass), "its stage takes the page's height");
-            Assert.Greater(full.Frame.worldBound.height, cards.Frame.worldBound.height, "taller than the card's stage");
-
-            var before = cards.State;
-            float yaw = full.State.Yaw;
-            yield return CardTestInput.DragFrom(full.Frame.panel, full.Frame.worldBound.center, new Vector2(120f, 0f));
-            Assert.AreNotEqual(yaw, full.State.Yaw, "a real drag turns the full view's model");
-            Assert.AreEqual(before.Yaw, cards.State.Yaw, "and never the card's");
-
-            yield return TapBack();
-            CollectionAssert.AreEquivalent(held, Card.PreviewService.HeldKeys, "closing gave back ONLY the full view's slot");
-            Assert.IsTrue(cards.ShowsSubject, "the card's model is still drawn");
-            yield return InViewAndStill(cards.Frame);
-            float cardYaw = cards.State.Yaw;
-            yield return CardTestInput.DragFrom(cards.Frame.panel, cards.Frame.worldBound.center, new Vector2(120f, 0f));
-            Assert.AreNotEqual(cardYaw, cards.State.Yaw, "and a real drag turns it: the card's own view works again");
-        }
-
-        [UnityTest]
         public IEnumerator ArPlacement_PlacedFromTheFullView_LowersTheCardToTheRoom_AndTheCardsButtonRemovesIt()
         {
             Assert.IsTrue(Session.GetComponent<MockLocalizationProvider>().IsLocalised, "precondition: the mock has localised the wall");
@@ -373,47 +261,6 @@ namespace TileStories.Tests
             Assert.AreEqual("Remove from room", cards.ButtonLabel.text, "it shows the one placed model");
             yield return TapInStack(cards.Button);
             Assert.IsNull(Card.ArPlacementService.Placed, "the card's button removes it: the owner answers the card again");
-        }
-
-
-        [UnityTest]
-        public IEnumerator TheFullView_SurvivesTheLanguageSwitch_ALiveEdit_AndReduceMotion_WithItsVideoPlaying_AndAnotherPointClosesIt()
-        {
-            yield return Expandable("block_56");
-            yield return OpenFull(Lamp);
-            yield return TapRow("block_56");
-            yield return OpenFullViewThroughTheHost("block_56");
-            yield return Tap(((VideoBlockView)Sheet.FullView.View).Panel.PlayOverlay);
-            Advance(2f);
-            Assert.AreEqual(CardVideoState.Playing, _video.State, "precondition: playing in the full view");
-            Assert.AreEqual("On film", Sheet.Takeover.TitleText);
-
-            yield return CardTestInput.SwitchToNextLanguage(Sheet);
-            Assert.IsTrue(Sheet.FullView.IsOpen, "the language switch kept the full view");
-            Assert.AreEqual("block_56", Sheet.FullView.BlockKey);
-            Assert.AreEqual("Em vídeo", Sheet.Takeover.TitleText, "redrawn in Portuguese");
-            Assert.AreEqual(CardVideoState.Playing, _video.State, "the video plays on");
-            Assert.IsTrue(_video.IsCurrent(((VideoBlockView)Sheet.FullView.View).Track), "the full view draws it again");
-            Assert.IsTrue(Stack.IsExpanded("block_56"), "and the card's row is still open under it");
-
-            yield return Push(c =>
-            {
-                var heading = c.pois.Single(p => p.id == Lamp).card.blocks.Single(b => b.key == "block_56").fields.Single(f => f.key == BlockKindDefinition.HeadingField);
-                foreach (var cell in heading.text.Where(t => t.key.Split('|')[0] == "pt")) cell.value = "Em filme";
-            });
-            Assert.IsTrue(Sheet.FullView.IsOpen, "a live edit kept it");
-            Assert.AreEqual("Em filme", Sheet.Takeover.TitleText, "with the edited words");
-
-            VisitorMotion.Reduced();
-            yield return CardTestInput.Settle(0.3f);
-            Assert.IsTrue(Sheet.FullView.IsOpen, "the visitor's Reduce Motion switched on live kept it");
-            Assert.AreEqual(CardVideoState.Playing, _video.State, "the visitor's own video plays on (Reduce Motion stills only the header's loop)");
-
-            SelectionEventBus.Select(LampMilitary);
-            yield return CardTestInput.Settle();
-            Assert.IsFalse(Sheet.FullView.IsOpen, "another point closes the old card's full view");
-            Assert.IsFalse(Sheet.Takeover.IsOpen);
-            Assert.AreNotEqual(CardVideoState.Playing, _video.State, "and its video stops with the old card");
         }
 
 

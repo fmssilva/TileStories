@@ -214,6 +214,21 @@ namespace TileStories.Editor.Tests
         }
 
         [UnityTest]
+        public IEnumerator TheBlockLibrary_OffersNoAuthorMediaKind_AndNotTheCardsOwnPreview()
+        {
+            _window = new PoiEditorWindowHost(ShippedConfig(), "_showCardContainer");
+            _window.SetWindowField("_showCardBlockLibrary", true);
+            OpenTab("card");
+            yield return _window.WaitForRepaint();
+            var offered = BlockRegistry.Shared.Ordered.Select(k => k.Key).ToList();
+            foreach (string kind in RetiredMediaBlocks.Kinds) CollectionAssert.DoesNotContain(offered, kind, kind + " is no block an author adds");
+            CollectionAssert.DoesNotContain(offered, BuiltInBlocks.MediaPreviewKind, "the preview is the card's own: no Library row, no + Add block");
+            Assert.IsTrue(BlockRegistry.Shared.TryGet(BuiltInBlocks.MediaPreviewKind, out var preview) && preview.CardAdds, "precondition: registered for the card");
+            _window.RectOf("Block Library enabled#" + (offered.Count - 1));
+            Assert.IsFalse(_window.ScreenRects.ContainsKey("Block Library enabled#" + offered.Count), "one row per offered kind, no more");
+        }
+
+        [UnityTest]
         public IEnumerator RealClicks_TapOutsideCloses_AndHalfHeightMax_EditUndoAndRedo()
         {
             _window = new PoiEditorWindowHost(ShippedConfig(), "_showCardContainer");
@@ -1205,21 +1220,21 @@ namespace TileStories.Editor.Tests
             var config = TwoPoiConfig();
             config.langs = WallLanguageRule.Of("en");
             config.card_settings.media_resources_path = MediaFolder;
-            var block = new BlockInstanceData { key = "block_1", kind = BuiltInBlocks.ZoomImageKind };
+            var block = new BlockInstanceData { key = "block_1", kind = BuiltInBlocks.TodayMapKind };
             config.pois[0].card.blocks.Add(block);
             _window = new PoiEditorWindowHost(config, "_showCardContainer");
             OpenPoiCardContent("poi_1");
             var foldouts = (Dictionary<string, bool>)typeof(POIEditorToolWindow).GetField("_cardBlockFoldouts", Instance).GetValue(_window.Editor);
             foldouts["poi_1/block_1"] = true;
             yield return _window.WaitForRepaint();
-            _window.RectOf("Block field image#0");
-            BlockInstanceData Zoom() => _window.Config.pois[0].card.blocks[0];
-            Assert.IsNull(Zoom().fields.Find(f => f.key == BuiltInBlocks.ZoomImageImageField), "drawing the picture row writes nothing");
+            _window.RectOf("Block field map#0");
+            BlockInstanceData Map() => _window.Config.pois[0].card.blocks[0];
+            Assert.IsNull(Map().fields.Find(f => f.key == BuiltInBlocks.TodayMapImageField), "drawing the picture row writes nothing");
 
             var inside = AssetDatabase.LoadAssetAtPath<Texture2D>(TestPaths.WallCardMedia + "/images/azulejo_detail.jpg");
             Assert.IsNotNull(inside, "precondition: the fixture picture exists");
-            yield return DropOnto("Block field image#0", inside);
-            Assert.AreEqual("images/azulejo_detail.jpg", POIEditorToolWindow.AssetValue(Zoom(), BuiltInBlocks.ZoomImageImageField),
+            yield return DropOnto("Block field map#0", inside);
+            Assert.AreEqual("images/azulejo_detail.jpg", POIEditorToolWindow.AssetValue(Map(), BuiltInBlocks.TodayMapImageField),
                 "a real drop stores the path inside the Media Folder, not the project path");
             Assert.IsTrue(_window.Unsaved);
             Assert.AreSame(inside, POIEditorToolWindow.MediaAssetFor("images/azulejo_detail.jpg", MediaFolder), "the row shows the picture the app will load (through Resources)");
@@ -1227,19 +1242,19 @@ namespace TileStories.Editor.Tests
             CollectionAssert.IsEmpty(shown.Skipped, "the card shows the block");
 
             yield return _window.PressUndo();
-            Assert.AreEqual("", POIEditorToolWindow.AssetValue(Zoom(), BuiltInBlocks.ZoomImageImageField), "one Ctrl+Z takes the drop back");
+            Assert.AreEqual("", POIEditorToolWindow.AssetValue(Map(), BuiltInBlocks.TodayMapImageField), "one Ctrl+Z takes the drop back");
             yield return _window.PressRedo();
-            Assert.AreEqual("images/azulejo_detail.jpg", POIEditorToolWindow.AssetValue(Zoom(), BuiltInBlocks.ZoomImageImageField), "Ctrl+Y");
+            Assert.AreEqual("images/azulejo_detail.jpg", POIEditorToolWindow.AssetValue(Map(), BuiltInBlocks.TodayMapImageField), "Ctrl+Y");
 
             const string outsidePath = FrameworkPaths.MarkerSymbolCircle;
             var outside = AssetDatabase.LoadAssetAtPath<Texture2D>(outsidePath);
             Assert.IsNotNull(outside, "precondition: a picture outside the Media Folder");
-            yield return DropOnto("Block field image#0", outside);
-            Assert.AreEqual(outsidePath, POIEditorToolWindow.AssetValue(Zoom(), BuiltInBlocks.ZoomImageImageField), "a picture from outside is kept as picked, never silently refused");
+            yield return DropOnto("Block field map#0", outside);
+            Assert.AreEqual(outsidePath, POIEditorToolWindow.AssetValue(Map(), BuiltInBlocks.TodayMapImageField), "a picture from outside is kept as picked, never silently refused");
             var skipped = BlockStackBuilder.Build(_window.Config.pois[0], _window.Config.card_settings, BlockRegistry.Shared).Skipped.Single();
             Assert.AreEqual(BlockStackBuilder.SkipReason.InvalidMedia, skipped.Reason, "the card leaves it out...");
-            var imageField = BuiltInBlocks.ZoomImage.Field(BuiltInBlocks.ZoomImageImageField);
-            StringAssert.StartsWith("Not shown: Picture must be a PNG / JPG / JPEG picture inside the wall's Media Folder",
+            var imageField = BuiltInBlocks.TodayMap.Field(BuiltInBlocks.TodayMapImageField);
+            StringAssert.StartsWith("Not shown: Map must be a PNG / JPG / JPEG picture inside the wall's Media Folder",
                 POIEditorToolWindow.CardBlockSkipText(skipped.Reason, imageField), "...and Card Content says why, naming the field");
             StringAssert.Contains("outside the wall's Media Folder",
                 POIEditorToolWindow.CardMediaProblemText(imageField.Label, imageField.Media, MediaPathRule.Check(outsidePath, imageField.Media)), "the warning under the row");
@@ -1254,29 +1269,29 @@ namespace TileStories.Editor.Tests
             var config = TwoPoiConfig();
             config.langs = WallLanguageRule.Of("en");
             config.card_settings.media_resources_path = MediaFolder;
-            var block = new BlockInstanceData { key = "block_1", kind = BuiltInBlocks.ZoomImageKind };
-            block.fields.Add(new BlockFieldValue { key = BuiltInBlocks.ZoomImageImageField, asset = MediaPathRule.PathForDefaultKey("azulejo_detail") });
+            var block = new BlockInstanceData { key = "block_1", kind = BuiltInBlocks.TodayMapKind };
+            block.fields.Add(new BlockFieldValue { key = BuiltInBlocks.TodayMapImageField, asset = MediaPathRule.PathForDefaultKey("azulejo_detail") });
             config.pois[0].card.blocks.Add(block);
             _window = new PoiEditorWindowHost(config, "_showCardContainer");
             OpenPoiCardContent("poi_1");
             var foldouts = (Dictionary<string, bool>)typeof(POIEditorToolWindow).GetField("_cardBlockFoldouts", Instance).GetValue(_window.Editor);
             foldouts["poi_1/block_1"] = true;
             yield return _window.WaitForRepaint();
-            BlockInstanceData Zoom() => _window.Config.pois[0].card.blocks[0];
+            BlockInstanceData Map() => _window.Config.pois[0].card.blocks[0];
 
-            Rect field = _window.RectOf("Block field image#0");
-            Rect clear = _window.RectOf("Block field image clear default#0");
+            Rect field = _window.RectOf("Block field map#0");
+            Rect clear = _window.RectOf("Block field map clear default#0");
             Assert.LessOrEqual(clear.xMax, field.xMax + 1f, "Clear default ends inside the row, under its field: " + clear + " vs " + field);
             Assert.Greater(clear.y, field.y, "on the line under the field");
 
-            _window.Click("Block field image clear default#0");
+            _window.Click("Block field map clear default#0");
             yield return _window.WaitForRepaint();
-            Assert.AreEqual("", POIEditorToolWindow.AssetValue(Zoom(), BuiltInBlocks.ZoomImageImageField), "a real click cleared the default");
-            Rect pick = _window.RectOf("Block field image pick default#0");
+            Assert.AreEqual("", POIEditorToolWindow.AssetValue(Map(), BuiltInBlocks.TodayMapImageField), "a real click cleared the default");
+            Rect pick = _window.RectOf("Block field map pick default#0");
             Assert.LessOrEqual(pick.xMax, field.xMax + 1f, "Pick default... sits inside the row too: " + pick + " vs " + field);
 
             yield return _window.PressUndo();
-            Assert.AreEqual(MediaPathRule.PathForDefaultKey("azulejo_detail"), POIEditorToolWindow.AssetValue(Zoom(), BuiltInBlocks.ZoomImageImageField),
+            Assert.AreEqual(MediaPathRule.PathForDefaultKey("azulejo_detail"), POIEditorToolWindow.AssetValue(Map(), BuiltInBlocks.TodayMapImageField),
                 "one Ctrl+Z gives the default back");
         }
 
@@ -1340,7 +1355,7 @@ namespace TileStories.Editor.Tests
             config.langs = WallLanguageRule.Of("en", "pt");
             config.card_settings.media_resources_path = MediaFolder;
             config.pois[0].card.blocks.Add(new BlockInstanceData { key = "block_1", kind = BuiltInBlocks.AudioGuideKind });
-            config.pois[0].card.blocks.Add(new BlockInstanceData { key = "block_2", kind = BuiltInBlocks.VideoKind });
+            config.pois[0].card.blocks.Add(new BlockInstanceData { key = "block_2", kind = BuiltInBlocks.TodayMapKind });
             _window = new PoiEditorWindowHost(config, "_showCardContainer");
             OpenPoiCardContent("poi_1");
             var foldouts = (Dictionary<string, bool>)typeof(POIEditorToolWindow).GetField("_cardBlockFoldouts", Instance).GetValue(_window.Editor);
@@ -1349,10 +1364,9 @@ namespace TileStories.Editor.Tests
             yield return _window.WaitForRepaint();
             _window.RectOf("Block field clip pt#0");
             _window.RectOf("Block field captions pt#0");
-            _window.RectOf("Block field clip pt#1");
-            _window.RectOf("Block field poster#1");
+            _window.RectOf("Block field map#1");
             Assert.IsFalse(_window.ScreenRects.ContainsKey("Block field clip en#0"), "the first language has no row of its own: the shared row is its file");
-            Assert.IsFalse(_window.ScreenRects.ContainsKey("Block field poster pt#1"), "a media field that is not Per Language (the video's poster) gets no language row");
+            Assert.IsFalse(_window.ScreenRects.ContainsKey("Block field map pt#1"), "a media field that is not Per Language (the today map's picture) gets no language row");
             BlockInstanceData Audio() => _window.Config.pois[0].card.blocks[0];
             Assert.IsNull(Audio().fields.Find(f => f.key == BuiltInBlocks.AudioGuideClipField), "drawing the rows writes nothing");
 
@@ -1381,7 +1395,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("", new BlockFieldReader(Audio(), new WordAt("en", "expert")).ValidAsset(BuiltInBlocks.AudioGuideCaptionsField, MediaKind.Captions),
                 "English has no captions: the Portuguese file is never another language's fallback");
             CollectionAssert.IsEmpty(BlockStackBuilder.Build(_window.Config.pois[0], _window.Config.card_settings, BlockRegistry.Shared).Skipped
-                .Where(s => s.Instance.key == "block_1"), "the card shows the audio block (the empty video beside it is only there for its rows)");
+                .Where(s => s.Instance.key == "block_1"), "the card shows the audio block (the empty map beside it is only there for its rows)");
 
             yield return _window.PressUndo();
             Assert.AreEqual("", POIEditorToolWindow.LanguageEntryValue(Audio().fields.Find(f => f.key == BuiltInBlocks.AudioGuideCaptionsField)?.asset_by_language, "pt"), "one Ctrl+Z takes the captions drop back");
@@ -1569,54 +1583,6 @@ namespace TileStories.Editor.Tests
             NavKindHasABlockLibraryRowAndPlusAddBlock(BuiltInBlocks.NavContentsKind);
 
         [UnityTest]
-        public IEnumerator AHotspotSpotsOpensBlock_IsOptional_BlankIsNotWarned_AStaleKeyIs_AndAPickIsUndoneByCtrlZ()
-        {
-            var config = TwoPoiConfig();
-            config.langs = WallLanguageRule.Of("en");
-            var hotspot = new BlockInstanceData { key = "block_2", kind = BuiltInBlocks.HotspotImageKind, variant = BuiltInBlocks.HotspotNumbered, display = CardOptions.DisplayInline };
-            var blank = new BlockItemData();
-            var staleRow = new BlockItemData();
-            POIEditorToolWindow.SetItemChoiceValue(staleRow, BuiltInBlocks.HotspotOpensBlockField, "block_9");
-            BlockItemData SpotRow(int row) =>
-                _window.Config.pois[0].card.blocks[1].fields.Single(f => f.key == BuiltInBlocks.HotspotItemsField).items[row];
-            hotspot.fields.Add(new BlockFieldValue { key = BuiltInBlocks.HotspotItemsField, items = new List<BlockItemData> { blank, staleRow } });
-            config.pois[0].card.blocks.AddRange(new[] { TextBlock("block_1", "The story of the keep."), hotspot, TextBlock("block_3", "Second text") });
-            _window = new PoiEditorWindowHost(config, "_showCardContainer");
-            OpenPoiCardContent("poi_1");
-            var foldouts = (Dictionary<string, bool>)typeof(POIEditorToolWindow).GetField("_cardBlockFoldouts", Instance).GetValue(_window.Editor);
-            foldouts["poi_1/block_2"] = true;
-            yield return Redraw();
-
-            _window.RectOf("Block item spots 0 opens_block#1");
-            _window.RectOf("Block item spots 1 opens_block#1");
-            Assert.IsFalse(Drawn("Block item spots 0 opens_block warning#1"), "nothing picked is the normal spot: no warning");
-            Assert.IsTrue(Drawn("Block item spots 1 opens_block warning#1"), "a deleted pick is warned under its row, like an Open Block action's");
-            Assert.IsFalse(_window.Unsaved, "drawing the rows writes nothing");
-            Assert.AreEqual("block_9", POIEditorToolWindow.ItemChoiceValue(SpotRow(1), BuiltInBlocks.HotspotOpensBlockField), "the deleted key is kept, never rewritten by drawing");
-
-            var poi = _window.Config.pois[0];
-            var options = POIEditorToolWindow.BlockRefOptions(poi, poi.card.blocks[1], "block_9", WallLanguageRule.Codes(config.langs));
-            CollectionAssert.AreEqual(new[] { "(none)", "1. Rich Text: The story of the keep.", "3. Rich Text: Second text", "(a deleted block)" }, options.Labels,
-                "the same popup as an Open Block action's: the other blocks by row number, kind and first words");
-
-            var built = BlockStackBuilder.Build(poi, _window.Config.card_settings, BlockRegistry.Shared, _window.Config.pois);
-            Assert.AreEqual(BlockRefRule.Problem.Blank, BlockRefRule.Check("", poi.card.blocks[1], poi, built, _ => false));
-
-            Pick(() => POIEditorToolWindow.SetItemChoiceValue(SpotRow(1), BuiltInBlocks.HotspotOpensBlockField, options.KeyAt(2)));
-            Assert.IsTrue(_window.Unsaved);
-            yield return Redraw();
-            Assert.IsFalse(Drawn("Block item spots 1 opens_block warning#1"), "a block of the scrolling part: no warning");
-            built = BlockStackBuilder.Build(_window.Config.pois[0], _window.Config.card_settings, BlockRegistry.Shared, _window.Config.pois);
-            var read = new BlockFieldReader(_window.Config.pois[0].card.blocks[1], new WordAt("en", "expert"));
-            string stored = read.ItemValue(read.Items(BuiltInBlocks.HotspotItemsField)[1], BuiltInBlocks.HotspotOpensBlockField);
-            Assert.AreEqual("block_3", HotspotPinRule.JumpTarget(stored, BlockRefRule.JumpTargets(built.Entries, _ => false)), "the card now draws that pin as a jump");
-            yield return _window.PressUndo();
-            Assert.AreEqual("block_9", POIEditorToolWindow.ItemChoiceValue(SpotRow(1), BuiltInBlocks.HotspotOpensBlockField), "Ctrl+Z");
-            yield return Redraw();
-            _window.RectOf("Block item spots 1 opens_block warning#1");
-        }
-
-        [UnityTest]
         public IEnumerator TheFamiliesTable_HasARowPerRegisteredFamily_InOrder_NamedByItsVisitorLabelAndItsKey()
         {
             _window = new PoiEditorWindowHost(ShippedConfig(), "_showCardNavigation");
@@ -1701,24 +1667,30 @@ namespace TileStories.Editor.Tests
             yield return _window.WaitForRepaint();
 
             var families = _window.Editor.FamiliesInEffectiveOrder(_window.Config.card_settings.navigation);
-            int row = families.FindIndex(f => f.Key == BuiltInFamilies.Media);
-            Assert.GreaterOrEqual(row, 0, "precondition: the media family is in the table");
-            Assert.IsFalse(families[row].AtEnd, "precondition: media does not close the card by default");
+            int row = families.FindIndex(f => f.Key == BuiltInFamilies.Guides);
+            Assert.GreaterOrEqual(row, 0, "precondition: the guides family is in the table");
+            Assert.IsFalse(families[row].AtEnd, "precondition: guides do not close the card by default");
 
             yield return _window.ScrollTo("Family at end#" + row);
             _window.Click("Family at end#" + row);
             yield return _window.WaitForRepaint();
 
-            var written = _window.Config.card_settings.navigation.families.Single(f => f.family == BuiltInFamilies.Media);
-            Assert.IsTrue(written.at_end, "a real click ticked At The End for media");
+            var written = _window.Config.card_settings.navigation.families.Single(f => f.family == BuiltInFamilies.Guides);
+            Assert.IsTrue(written.at_end, "a real click ticked At The End for guides");
             Assert.IsTrue(_window.Unsaved);
 
             var lamp = _window.Config.pois.Single(p => p.id == "lamp");
-            var keys = BlockStackBuilder.Build(lamp, _window.Config.card_settings, BlockRegistry.Shared)
-                .Entries.Select(e => e.Definition.Family).ToList();
-            int lastMedia = keys.LastIndexOf(BuiltInFamilies.Media);
-            int lastAbout = keys.LastIndexOf(BuiltInFamilies.About);
-            Assert.Greater(lastMedia, lastAbout, "with At The End on, the media blocks now sit after the About ones");
+            var navigation = _window.Config.card_settings.navigation;
+            string order = navigation.block_order;
+            navigation.block_order = CardOptions.BlockOrderEndFamiliesLast;
+            List<string> Shown() => BlockStackBuilder.Build(lamp, _window.Config.card_settings, BlockRegistry.Shared).Entries.Select(e => e.Instance.key).ToList();
+            var shown = Shown();
+            written.at_end = false;
+            var without = Shown();
+            written.at_end = true;
+            navigation.block_order = order;
+            Assert.Less(without.IndexOf("block_55"), without.IndexOf("block_62"), "precondition: the guide is authored before the AR block");
+            Assert.Greater(shown.IndexOf("block_55"), shown.IndexOf("block_62"), "with At The End on, the guide now sits after the AR block");
 
             yield return _window.PressUndo();
             CollectionAssert.IsEmpty(_window.Config.card_settings.navigation.families, "Ctrl+Z took the whole row back");
@@ -1767,7 +1739,7 @@ namespace TileStories.Editor.Tests
         {
             var config = TwoPoiConfig();
             config.langs = WallLanguageRule.Of("en");
-            var block = new BlockInstanceData { key = "block_1", kind = BuiltInBlocks.BeforeAfterKind };
+            var block = new BlockInstanceData { key = "block_1", kind = BuiltInBlocks.HeaderKind, variant = BuiltInBlocks.HeaderSpotlightCrop };
             config.pois[0].card.blocks.Add(block);
             _window = new PoiEditorWindowHost(config, "_showCardContainer");
             OpenPoiCardContent("poi_1");
@@ -1775,85 +1747,40 @@ namespace TileStories.Editor.Tests
             foldouts["poi_1/block_1"] = true;
             yield return _window.WaitForRepaint();
             BlockInstanceData Slider() => _window.Config.pois[0].card.blocks[0];
-            var start = BuiltInBlocks.BeforeAfter.Field(BuiltInBlocks.BeforeAfterStartField);
+            var start = BuiltInBlocks.Header.Field(BuiltInBlocks.HeaderFocusXField);
             Assert.IsNull(Slider().fields.Find(f => f.key == start.Key), "drawing writes nothing");
             Assert.AreEqual(0.5f, POIEditorToolWindow.NumberValue(Slider(), start), "the row shows the default");
 
-            _window.BringIntoView("Block field start#0");
-            Rect row = _window.RectOf("Block field start#0");
+            _window.BringIntoView("Block field " + start.Key + "#0");
+            Rect row = _window.RectOf("Block field " + start.Key + "#0");
             _window.ClickAt(new Vector2(row.x + 6f, row.center.y));
             yield return _window.WaitForRepaint();
             var stored = Slider().fields.Find(f => f.key == start.Key);
             Assert.IsNotNull(stored, "a real click wrote the value");
-            Assert.Less(stored.number, 0.2f, "near the track's left end: near 0 (all After)");
+            Assert.Less(stored.number, 0.2f, "near the track's left end: near 0");
             Assert.GreaterOrEqual(stored.number, start.NumberMin, "inside the range");
             yield return _window.PressUndo();
             Assert.IsNull(Slider().fields.Find(f => f.key == start.Key), "one Ctrl+Z: back to the default, nothing stored");
         }
 
         [UnityTest]
-        public IEnumerator AHotspotSpotRow_AcrossAndDownAreRealSliders_DrawingNeverWrites_AClickPlacesTheSpot_AndCtrlZ()
-        {
-            var config = TwoPoiConfig();
-            config.langs = WallLanguageRule.Of("en");
-            var block = new BlockInstanceData { key = "block_1", kind = BuiltInBlocks.HotspotImageKind };
-            var spots = new BlockFieldValue { key = BuiltInBlocks.HotspotItemsField };
-            spots.items.Add(new BlockItemData { fields = new List<BlockItemFieldValue>
-            {
-                new() { key = BuiltInBlocks.HotspotTitleField, text = new List<ScopeCell> { new ScopeCell("en", "The bell") } },
-            } });
-            block.fields.Add(spots);
-            config.pois[0].card.blocks.Add(block);
-            _window = new PoiEditorWindowHost(config, "_showCardContainer");
-            OpenPoiCardContent("poi_1");
-            var foldouts = (Dictionary<string, bool>)typeof(POIEditorToolWindow).GetField("_cardBlockFoldouts", Instance).GetValue(_window.Editor);
-            foldouts["poi_1/block_1"] = true;
-            yield return _window.WaitForRepaint();
-            BlockItemData Spot() => _window.Config.pois[0].card.blocks[0].fields.Single(f => f.key == BuiltInBlocks.HotspotItemsField).items[0];
-            var rowFields = BuiltInBlocks.HotspotImage.Field(BuiltInBlocks.HotspotItemsField).ItemFields;
-            var across = rowFields.Single(f => f.Key == BuiltInBlocks.HotspotXField);
-            var down = rowFields.Single(f => f.Key == BuiltInBlocks.HotspotYField);
-            _window.BringIntoView("Block item spots 0 x#0");
-            Rect acrossRow = _window.RectOf("Block item spots 0 x#0");
-            Rect downRow = _window.RectOf("Block item spots 0 y#0");
-            Assert.Greater(downRow.y, acrossRow.y, "Across, then Down, each its own slider row under the spot");
-            Assert.IsFalse(_window.Unsaved, "drawing the sliders writes nothing");
-            Assert.IsNull(Spot().fields.Find(f => f.key == across.Key), "no Across stored yet");
-            Assert.AreEqual(0.5f, BlockFieldReader.ItemNumber(Spot(), across), "the row shows the default: the middle");
-
-            _window.ClickAt(new Vector2(acrossRow.xMax - EditorGUIUtility.fieldWidth - 12f, acrossRow.center.y));
-            yield return _window.WaitForRepaint();
-            var stored = Spot().fields.Find(f => f.key == across.Key);
-            Assert.IsNotNull(stored, "a real click wrote Across");
-            Assert.Greater(stored.number, 0.8f, "near the track's right end: near 1 (the right edge)");
-            Assert.LessOrEqual(stored.number, across.NumberMax);
-            Assert.IsNull(Spot().fields.Find(f => f.key == down.Key), "Down is untouched");
-
-            yield return _window.PressUndo();
-            Assert.IsNull(Spot().fields.Find(f => f.key == across.Key), "one Ctrl+Z: back to the default, nothing stored");
-        }
-
-        [UnityTest]
-        public IEnumerator TheReadingTimeRow_IsOnATextBlock_NotOnAudioVideoOrTheHeader_AndARealClickIsUndoneByCtrlZ()
+        public IEnumerator TheReadingTimeRow_IsOnATextBlock_NotOnAudioOrTheHeader_AndARealClickIsUndoneByCtrlZ()
         {
             var config = TwoPoiConfig();
             config.langs = WallLanguageRule.Of("en");
             var audio = new BlockInstanceData { key = "block_2", kind = BuiltInBlocks.AudioGuideKind, variant = BuiltInBlocks.AudioGuidePlayer, display = CardOptions.DisplayInline };
-            var video = new BlockInstanceData { key = "block_3", kind = BuiltInBlocks.VideoKind, variant = BuiltInBlocks.VideoInline, display = CardOptions.DisplayInline };
             var header = new BlockInstanceData { key = "block_4", kind = BuiltInBlocks.HeaderKind, variant = BuiltInBlocks.HeaderTextOnly, display = CardOptions.DisplayInline };
-            config.pois[0].card.blocks.AddRange(new[] { TextBlock("block_1", "The story of the keep."), audio, video, header });
+            config.pois[0].card.blocks.AddRange(new[] { TextBlock("block_1", "The story of the keep."), audio, header });
             _window = new PoiEditorWindowHost(config, "_showCardContainer");
             OpenPoiCardContent("poi_1");
             var foldouts = (Dictionary<string, bool>)typeof(POIEditorToolWindow).GetField("_cardBlockFoldouts", Instance).GetValue(_window.Editor);
-            foreach (string key in new[] { "block_1", "block_2", "block_3", "block_4" }) foldouts["poi_1/" + key] = true;
+            foreach (string key in new[] { "block_1", "block_2", "block_4" }) foldouts["poi_1/" + key] = true;
             yield return Redraw();
             Assert.IsTrue(Drawn("Block field minutes#0"), "the text block draws Reading Time");
             Assert.Less(_window.RectOf("Block field heading en#0").y, _window.RectOf("Block field minutes#0").y, "right under its Heading");
             Assert.IsTrue(Drawn("Block field clip#1"), "precondition: the audio block is open (its Clip row is drawn)");
             Assert.IsFalse(Drawn("Block field minutes#1"), "an audio block reads its clip: no Reading Time row");
-            Assert.IsTrue(Drawn("Block field clip#2"), "precondition: the video block is open");
-            Assert.IsFalse(Drawn("Block field minutes#2"), "a video block neither");
-            Assert.IsFalse(Drawn("Block field minutes#3"), "nor the header");
+            Assert.IsFalse(Drawn("Block field minutes#2"), "nor the header");
             Assert.IsFalse(_window.Unsaved, "drawing the rows writes nothing");
             BlockInstanceData Text() => _window.Config.pois[0].card.blocks[0];
             Assert.IsNull(Text().fields.Find(f => f.key == BlockKindDefinition.MinutesField), "no Reading Time stored yet: 0, no time shown");

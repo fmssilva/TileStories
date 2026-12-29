@@ -22,11 +22,9 @@ namespace TileStories.Editor.Tests
             return new CardSettings { kinds = new List<BlockKindSetting> { row } };
         }
 
-        // The keys of a block's fields the Editor draws, in order
         private static string[] ShownFields(BlockKindDefinition kind, BlockInstanceData block, CardSettings settings) =>
             kind.Fields.Where(f => FieldVisibilityRule.IsShown(f, block, kind, settings)).Select(f => f.Key).ToArray();
 
-        // The keys of one Items row's sub-fields the Editor draws, in order
         private static string[] ShownSubFields(BlockKindDefinition kind, string itemsKey, BlockItemData row, BlockInstanceData block, CardSettings settings)
         {
             var items = kind.Field(itemsKey);
@@ -40,8 +38,6 @@ namespace TileStories.Editor.Tests
                 row.fields.Add(new BlockItemFieldValue { key = key, text = new List<ScopeCell> { new ScopeCell(lang, text) } });
             return row;
         }
-
-        // ---------------- the predicate ----------------
 
         [Test]
         public void ThePredicate_Looks_Choice_Filled_HoldOnlyForWhatTheyName()
@@ -70,8 +66,6 @@ namespace TileStories.Editor.Tests
                 Assert.IsTrue(FieldVisibilityRule.IsShown(title, Block(BuiltInBlocks.HeaderKind, look), BuiltInBlocks.Header, null), look);
         }
 
-        // ---------------- place_in_ar: Height / Marker Multiple by Scale Mode ----------------
-
         [Test]
         public void PlaceInAr_HeightAndMarkerMultiple_FollowTheEffectiveScaleMode_TheBlocksOwnThenTheBlockLibrarys()
         {
@@ -90,16 +84,12 @@ namespace TileStories.Editor.Tests
             CollectionAssert.Contains(ShownFields(kind, block, null), BuiltInBlocks.PlaceInArMultipleField);
             CollectionAssert.DoesNotContain(ShownFields(kind, block, null), BuiltInBlocks.PlaceInArHeightField);
 
-            // - a block that names no Scale Mode reads the wall's Default Scale Mode: its Height row is drawn
             var empty = Block(BuiltInBlocks.PlaceInArKind);
             var wall = LibraryWith(BuiltInBlocks.PlaceInArKind, fieldKey: BuiltInBlocks.PlaceInArScaleField, fieldValue: ArPlacementRule.ScaleHeightCm);
             CollectionAssert.Contains(ShownFields(kind, empty, wall), BuiltInBlocks.PlaceInArHeightField, "the Block Library's default reaches the Editor");
-            // - a stale option falls through to the default like the card's own read (BlockLibraryRule.Choice)
             POIEditorToolWindow.SetChoiceValue(empty, BuiltInBlocks.PlaceInArScaleField, "giant");
             CollectionAssert.Contains(ShownFields(kind, empty, wall), BuiltInBlocks.PlaceInArHeightField, "a stale option reads the default");
         }
-
-        // ---------------- knowledge_check: the fields of each look ----------------
 
         [Test]
         public void KnowledgeCheck_EachLook_DrawsOnlyTheRowFieldsItUses_AndANamelessBlockUsesTheLibrarysLook()
@@ -126,11 +116,8 @@ namespace TileStories.Editor.Tests
                 "a block with no look of its own is drawn in the Block Library's default look");
             CollectionAssert.AreEqual(new[] { q, isTrue, why }, ShownSubFields(kind, BuiltInBlocks.KnowledgeCheckQuestionsField, row, Block(kind.Key, "flashcards"), wall),
                 "a look the kind lacks reads the default too");
-            // - the block-level fields (heading, the rows, Show After Reading) never depend on the look
             CollectionAssert.AreEqual(kind.Fields.Select(f => f.Key), ShownFields(kind, Block(kind.Key, BuiltInBlocks.KnowledgeCheckTrueFalseSwipe), null));
         }
-
-        // ---------------- dialogue: the next Choice / Reply once the one before has words ----------------
 
         [Test]
         public void Dialogue_ChoiceAndReplyNPlusOne_AppearOnlyOnceChoiceNHasWords_InAnyLanguage()
@@ -149,8 +136,6 @@ namespace TileStories.Editor.Tests
                 "blank words are no words");
         }
 
-        // ---------------- header: each look's own fields ----------------
-
         [Test]
         public void Header_EachLook_DrawsItsOwnFields_AndNoOther()
         {
@@ -160,34 +145,18 @@ namespace TileStories.Editor.Tests
                 words = BuiltInBlocks.HeaderWordsOnPictureField, spread = BuiltInBlocks.HeaderToneSpreadField, depth = BuiltInBlocks.HeaderScrollDepthField;
             var expected = new Dictionary<string, string[]>
             {
-                // - _3.3 P4.4a: the hero's Eyebrow after the title in the Editor (the title stays the block's summary; not Compact), Hero Motion for Image Parallax only, Words On Picture and its Tone Spread for every picture look (_3.3 P3c addendum), Scroll Depth for every look but Compact (DC-299);
-                //   the category chip and its Show Level are gone (Quick Facts > Show Category)
                 [BuiltInBlocks.HeaderCompact] = new[] { heading, title },
                 [BuiltInBlocks.HeaderTextOnly] = new[] { heading, title, eyebrow, subtitle, depth },
                 [BuiltInBlocks.HeaderImageParallax] = new[] { heading, title, eyebrow, subtitle, picture, BuiltInBlocks.HeaderHeroMotionField, depth, words, spread },
                 [BuiltInBlocks.HeaderSplitThenNow] = new[] { heading, title, eyebrow, subtitle, picture, depth, words, spread, BuiltInBlocks.HeaderSecondImageField },
                 [BuiltInBlocks.HeaderSpotlightCrop] = new[] { heading, title, eyebrow, subtitle, picture, depth, words, spread, BuiltInBlocks.HeaderFocusXField, BuiltInBlocks.HeaderFocusYField, BuiltInBlocks.HeaderZoomField },
                 [BuiltInBlocks.HeaderVideoLoop] = new[] { heading, title, eyebrow, subtitle, picture, depth, words, spread, BuiltInBlocks.HeaderLoopClipField },
-                // - the picture is the turntable's Fallback (HeaderBlockView hands it to the model view)
-                [BuiltInBlocks.HeaderModelTurntable] = new[] { heading, title, eyebrow, subtitle, picture, depth, words, spread, BuiltInBlocks.HeaderModelField, BuiltInBlocks.HeaderModelFitField },
+                [BuiltInBlocks.HeaderModelTurntable] = new[] { heading, title, eyebrow, subtitle, picture, depth, words, spread, BuiltInBlocks.HeaderModelField },
             };
             CollectionAssert.AreEquivalent(kind.Variants, expected.Keys, "every look is checked");
             foreach (var pair in expected)
                 CollectionAssert.AreEqual(pair.Value, ShownFields(kind, Block(kind.Key, pair.Key), null), pair.Key);
         }
-
-        // ---------------- video: Chapters for the Chapters look ----------------
-
-        [Test]
-        public void Video_ChaptersRows_OnlyForTheChaptersLook_AndTheRestForBoth()
-        {
-            var kind = BuiltInBlocks.Video;
-            CollectionAssert.DoesNotContain(ShownFields(kind, Block(kind.Key, BuiltInBlocks.VideoInline), null), BuiltInBlocks.VideoChaptersField);
-            CollectionAssert.AreEqual(kind.Fields.Select(f => f.Key), ShownFields(kind, Block(kind.Key, BuiltInBlocks.VideoChapters), null));
-            Assert.AreEqual(kind.Fields.Count - 1, ShownFields(kind, Block(kind.Key, BuiltInBlocks.VideoInline), null).Length, "only Chapters is left out");
-        }
-
-        // ---------------- hiding never writes ----------------
 
         [Test]
         public void JudgingVisibility_NeverChangesTheBlock()
@@ -199,45 +168,16 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(before, UnityEngine.JsonUtility.ToJson(block), "a hidden Height keeps its 80 cm");
         }
 
-        // ---------------- the Block Library's default rows ----------------
-
-        [Test]
-        public void TheLibrarysHeaderDefaultFit_IsDrawnWhileAHeaderCanUseIt_TheDefaultLookOrAnyHeaderOnTheWall()
-        {
-            var kind = BuiltInBlocks.Header;
-            var fit = kind.Field(BuiltInBlocks.HeaderModelFitField);
-            Assert.IsTrue(fit.LibraryDefault, "precondition: the header's Fit has a Block Library row");
-
-            Assert.IsFalse(FieldVisibilityRule.IsShownInLibrary(fit, kind, new CardSettings(), new List<POIData>()), "the stock default look is Text Only: no model to fit");
-            Assert.IsTrue(FieldVisibilityRule.IsShownInLibrary(fit, kind, LibraryWith(kind.Key, BuiltInBlocks.HeaderModelTurntable), null),
-                "the wall's default header look is Model Turntable");
-
-            var picturesOnly = new POIData { id = "p1", card = new POICardData { blocks = { Block(kind.Key, BuiltInBlocks.HeaderImageParallax) } } };
-            Assert.IsFalse(FieldVisibilityRule.IsShownInLibrary(fit, kind, new CardSettings(), new List<POIData> { picturesOnly }));
-            var withModel = new POIData { id = "p2", card = new POICardData { blocks = { Block(kind.Key, BuiltInBlocks.HeaderModelTurntable) } } };
-            Assert.IsTrue(FieldVisibilityRule.IsShownInLibrary(fit, kind, new CardSettings(), new List<POIData> { picturesOnly, withModel }),
-                "one header on the wall drawn as a model: the default it would read is never hidden");
-
-            // - a default row with no condition (3D Model's Fit, Place In AR's Scale Mode) is always drawn
-            Assert.IsTrue(FieldVisibilityRule.IsShownInLibrary(BuiltInBlocks.Model3D.Field(BuiltInBlocks.Model3DFitField), BuiltInBlocks.Model3D, new CardSettings(), null));
-            Assert.IsTrue(FieldVisibilityRule.IsShownInLibrary(BuiltInBlocks.PlaceInAr.Field(BuiltInBlocks.PlaceInArScaleField), BuiltInBlocks.PlaceInAr, new CardSettings(), null));
-        }
-
-        // ---------------- the Display popup ----------------
-
         [Test]
         public void TheDisplayPopup_IsOfferedOnlyByKindsWithTwoDisplaysOrMore()
         {
-            // - since _3.2 step 12 every kind but the header offers Expandable beside Inline, so every block row but the header's has the popup
             var offering = BlockRegistry.Shared.All.Where(POIEditorToolWindow.CardBlockOffersDisplayChoice).Select(k => k.Key).ToList();
             var expected = BlockRegistry.Shared.All.Where(k => k.Key != BuiltInBlocks.HeaderKind).Select(k => k.Key).ToList();
             CollectionAssert.AreEquivalent(expected, offering, "every kind but the header (inline / expandable, + takeover on the teaser kinds)");
             Assert.IsFalse(POIEditorToolWindow.CardBlockOffersDisplayChoice(BuiltInBlocks.Header), "the pinned title has one display");
             CollectionAssert.AreEqual(new[] { "Inline", "Expandable", "Takeover" },
-                BuiltInBlocks.Video.DisplayModes.Select(POIEditorToolWindow.CardBlockDisplayLabel), "the popup names its options, never their ids");
+                new[] { CardOptions.DisplayInline, CardOptions.DisplayExpandable, CardOptions.DisplayTakeover }.Select(POIEditorToolWindow.CardBlockDisplayLabel), "the popup names its options, never their ids");
         }
-
-        // ---------------- the declarations are checked ----------------
 
         [Test]
         public void BlockRegistryValidate_RefusesACondition_ThatNamesALookAFieldOrAnOptionTheKindDoesNotHave()
@@ -262,10 +202,8 @@ namespace TileStories.Editor.Tests
             StringAssert.Contains("not another field beside it", BlockRegistry.Validate(KindWith(mode, Shown(FieldShownWhen.Filled("missing")))));
             StringAssert.Contains("not another field beside it", BlockRegistry.Validate(KindWith(new BlockFieldDefinition
                 { Key = "self", Type = BlockFieldType.LocalizedText, ShownWhen = FieldShownWhen.Filled("self") })), "never itself");
-            // - a row's sub-field names a field of its OWN row, not one of the block
             var rows = new BlockFieldDefinition { Key = "rows", Type = BlockFieldType.Items, ItemFields = new[] { Shown(FieldShownWhen.Filled("words")) } };
             StringAssert.Contains("not another field beside it", BlockRegistry.Validate(KindWith(words, rows)));
-            // - and every built-in kind's declarations pass (an error would also stop BuiltInBlocks from registering)
             foreach (var kind in BlockRegistry.Shared.All) Assert.IsNull(BlockRegistry.Validate(kind), kind.Key);
         }
     }

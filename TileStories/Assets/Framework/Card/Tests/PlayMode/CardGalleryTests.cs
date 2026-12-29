@@ -111,7 +111,7 @@ namespace TileStories.Tests
             if (heroExpected)
             {
                 if (entry.Variant == BuiltInBlocks.HeaderModelTurntable)
-                    Assert.AreSame(header.Media, header.ModelView.Root.parent, "the hero holds the model view, not a picture");
+                    Assert.AreSame(header.Media, header.ModelTile.Root.parent, "the hero holds the model tile, not a picture");
                 else
                 {
                     Assert.IsNotNull(header.Picture.Texture, "the picture was loaded (lazily, on bind)");

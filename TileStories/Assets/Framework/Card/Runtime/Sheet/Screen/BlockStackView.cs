@@ -396,7 +396,7 @@ namespace TileStories.Card
         private static string HeadingWords(BlockStackBuilder.Entry entry, BlockBindContext context)
         {
             string heading = new BlockFieldReader(entry.Instance, context.At).Text(BlockKindDefinition.HeadingField);
-            if (heading.Length > 0 || entry.Definition.OwnLabel || entry.Definition.Key == BuiltInBlocks.GalleryKind && GalleryBlockView.IsMediaLook(entry.Variant) || context.Strings == null) return heading;
+            if (heading.Length > 0 || entry.Definition.OwnLabel || entry.Definition.Key == BuiltInBlocks.MediaPreviewKind || context.Strings == null) return heading;
             string key = entry.Definition.DefaultHeadingKey ?? entry.Definition.LabelKey;
             return key != null ? context.Strings.Get(key) : "";
         }

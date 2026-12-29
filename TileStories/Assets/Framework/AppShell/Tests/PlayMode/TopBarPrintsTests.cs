@@ -1,5 +1,5 @@
-// The App tab's global elements in their clients, per look, for the U-AT3 sheets,
-// and the U-CL C2 pages on the kit top bar (TestEvidence/U-CL/c2p2_<run>).
+// The App tab's global elements in their clients, per look.
+// For the U-AT3 sheets and the U-CL C2 pages on the kit top bar (TestEvidence/U-CL/c2p2_<run>).
 // Explicit prints only; the sheets are the evidence.
 using System.Collections;
 using System.Collections.Generic;
@@ -141,7 +141,7 @@ namespace TileStories.Tests
         {
             AppScreens.Router.ClosePath();
             yield return OpenFull(Place);
-            string gallery = Sheet.Context.Poi.card.blocks.First(b => b.kind == BuiltInBlocks.GalleryKind).key;
+            string gallery = Sheet.Context.Poi.card.blocks.First(b => b.kind == BuiltInBlocks.TimelineKind).key;
             Sheet.OpenFullView(gallery);
             yield return CardTestInput.Settle(0.4f);
             yield return CardTestInput.EffectsDone();
@@ -156,7 +156,7 @@ namespace TileStories.Tests
             yield return Frames(8);
             LogPath("card full top", Sheet.Flow.Path);
             yield return Print("e0-path-card-full-top");
-            string lampGallery = Sheet.Context.Poi.card.blocks.First(b => b.kind == BuiltInBlocks.GalleryKind).key;
+            string lampGallery = Sheet.Context.Poi.card.blocks.First(b => b.kind == BuiltInBlocks.TimelineKind).key;
             Sheet.OpenFullView(lampGallery);
             yield return CardTestInput.Settle(0.4f);
             yield return CardTestInput.EffectsDone();

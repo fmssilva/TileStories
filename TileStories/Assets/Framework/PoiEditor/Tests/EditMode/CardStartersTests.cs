@@ -14,8 +14,6 @@ namespace TileStories.Editor.Tests
     // The Card Starter (_3.1 "Card Starter", _3.2 step 17b) as DATA, on a REAL point of the shipped wall (The Camera: no blocks) with the
     // wall's real points around it: every starter names registered kinds in looks they have and choices that are real options; it writes
     // ordinary blocks and NO content -- every required field it leaves empty is named by the card's own builder as the author's to fill,
-    // and the kinds that need nothing show at once; Start from scratch writes nothing on an empty point; a replaced block's key is never
-    // reused; the row's name reads back the starter a point's blocks still follow.
     [Category("PoiEditor")]
     public class CardStartersTests
     {
@@ -80,7 +78,6 @@ namespace TileStories.Editor.Tests
                 {
                     BlockRegistry.Shared.TryGet(block.kind, out var kind);
                     var entry = starter.Entries.Single(e => e.Kind == block.kind);
-                    // - no content: the only values written are the starter's own choices
                     CollectionAssert.AreEquivalent(entry.Choices.Select(c => c.Field), block.fields.Select(f => f.key),
                         starter.Label + ": " + block.kind + " holds its preset choices and nothing else");
                     foreach (var value in block.fields)
@@ -97,7 +94,6 @@ namespace TileStories.Editor.Tests
                         Assert.IsTrue(shown, starter.Label + ": " + kind.DisplayName + " needs nothing written, so it shows at once on " + PlaceText.EditorName(poi));
                         continue;
                     }
-                    // - a kind that needs words, a picture or a clip: the card leaves it out and says which field is the author's to fill
                     Assert.IsFalse(shown, starter.Label + ": an empty " + kind.DisplayName + " is not shown");
                     var skipped = built.Skipped.Single(s => ReferenceEquals(s.Instance, block));
                     Assert.That(skipped.Reason, Is.EqualTo(BlockStackBuilder.SkipReason.MissingRequired).Or.EqualTo(BlockStackBuilder.SkipReason.NoCompleteRow),
@@ -157,7 +153,7 @@ namespace TileStories.Editor.Tests
             var config = ShippedConfig();
             var lamp = Point(config, "lamp");
             var oldKeys = lamp.card.blocks.Select(b => b.key).ToList();
-            Assert.Greater(oldKeys.Count, 50, "precondition: The Lamp's long authored card");
+            Assert.Greater(oldKeys.Count, 40, "precondition: The Lamp's long authored card");
 
             var simple = Sets.First();
             CardStarters.Apply(lamp, simple);

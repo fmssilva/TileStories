@@ -281,26 +281,26 @@ namespace TileStories.Tests
 
         [UnityTest]
         [TestCase("pt", "light", ExpectedResult = null)]
-        public IEnumerator AnotherBlocksPage_TheGallery_WearsTheSameChrome_AndKeepsItsOwnGutter(string language, string mode)
+        public IEnumerator AnotherBlocksPage_TheTimeline_WearsTheSameChrome_AndKeepsItsOwnGutter(string language, string mode)
         {
             yield return Open(language, mode);
-            string gallery = ConfigCopy().pois.Single(p => p.id == Painting).card.blocks.First(b => b.kind == BuiltInBlocks.GalleryKind).key;
-            Sheet.OpenFullView(gallery);
+            string timeline = ConfigCopy().pois.Single(p => p.id == Painting).card.blocks.First(b => b.kind == BuiltInBlocks.TimelineKind).key;
+            Sheet.OpenFullView(timeline);
             yield return CardTestInput.Settle(0.4f);
             var takeover = Sheet.Takeover;
-            Assert.IsTrue(Sheet.FullView.IsOpen && Sheet.FullView.BlockKey == gallery, "precondition: the gallery's page is open");
+            Assert.IsTrue(Sheet.FullView.IsOpen && Sheet.FullView.BlockKey == timeline, "precondition: the timeline's page is open");
             var bar = takeover.Bar;
             Assert.AreEqual("", bar.Back.text, "no 'Back' word on any block page");
-            Assert.AreEqual(Sheet.Takeover.NameOf(Sheet.Takeover.PageIndex), takeover.TitleText, "the gallery's page is named in its head");
-            Assert.Less(bar.Title.worldBound.xMax, bar.Back.worldBound.xMin + 0.5f, "the same head on the gallery's page");
+            Assert.AreEqual(Sheet.Takeover.NameOf(Sheet.Takeover.PageIndex), takeover.TitleText, "the timeline's page is named in its head");
+            Assert.Less(bar.Title.worldBound.xMax, bar.Back.worldBound.xMin + 0.5f, "the same head on the timeline's page");
             Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(bar.Back.worldBound.width, bar.Back.worldBound.height));
             var view = Sheet.FullView.View.Root;
-            Assert.GreaterOrEqual(view.worldBound.xMin, 15f, "the gallery's content starts at the gutter, not at the phone's edge");
+            Assert.GreaterOrEqual(view.worldBound.xMin, 15f, "the timeline's content starts at the gutter, not at the phone's edge");
             Assert.AreEqual(0f, PageScroll.worldBound.xMin, 1f, "its scroll reaches the phone's edge like every block page's");
-            yield return Grab("gallery_page_top_" + language + "_" + mode);
+            yield return Grab("timeline_page_top_" + language + "_" + mode);
             PageScroll.scrollOffset = new Vector2(0f, PageScroll.verticalScroller.highValue);
             yield return CardTestInput.Settle(0.3f);
-            if (Sheet.FullView.Foot.Root.hierarchy.parent != null) yield return Grab("gallery_page_foot_" + language + "_" + mode);
+            if (Sheet.FullView.Foot.Root.hierarchy.parent != null) yield return Grab("timeline_page_foot_" + language + "_" + mode);
             yield return CardTestInput.Tap(bar.Back.panel, bar.Back.worldBound.center);
             yield return CardTestInput.Settle(0.3f);
             Assert.IsFalse(takeover.IsOpen, "a real tap on Back closed it");

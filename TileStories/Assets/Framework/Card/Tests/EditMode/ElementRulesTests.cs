@@ -21,8 +21,6 @@ namespace TileStories.Editor.Tests
         [SetUp]
         public void BuildTheStory() => _s = PaintingStory.Build();
 
-        // The story's reading time in `language` as the guide defines it: its words at 200 a minute plus 10 s for the picture and 6 s for each
-        // of the carousel's four, rounded up to whole minutes
         private int ExpectedMinutes(string language)
         {
             int words = new[] { _s.Eyebrow, _s.Title, _s.Lede, _s.Paragraph }.Sum(r => Words(r, language));
@@ -49,7 +47,6 @@ namespace TileStories.Editor.Tests
             PaintingStory.Value(_s.Block, BlockKindDefinition.MinutesField).number = 0f;
             _s.PageValue.items.Clear();
             Assert.AreEqual(0, ElementRules.Minutes(_s.Scope, _s.Elements, new WordAt("en", "expert")), "0 = Auto, and an empty Page takes no time");
-            // - a single divider takes no time either; a broken link counts as nothing
             _s.AddPage(BuiltInElements.Divider);
             var link = _s.AddPage(BuiltInElements.Spacer);
             link.SetRef(ElementRef.ToPage("el_99"));
@@ -59,13 +56,11 @@ namespace TileStories.Editor.Tests
         [Test]
         public void FirstWords_AreTheTitlesWords_ElseThePagesFirstWords_InTheLanguage_GlossaryMarksAsTheirWords()
         {
-            // - what a story is called: its title, even after the eyebrow above it
             Assert.AreEqual(new WordAt("en", "expert").Of(PaintingStory.TextOf(_s.Header, BlockStackBuilder.HeaderTitleField)),
                 ElementRules.FirstWords(_s.Scope, _s.Elements, new WordAt("en", "expert")), "the title row names the story");
             Assert.AreEqual(new WordAt("pt", "expert").Of(PaintingStory.TextOf(_s.Header, BlockStackBuilder.HeaderTitleField)),
                 ElementRules.FirstWords(_s.Scope, _s.Elements, new WordAt("pt", "expert")));
 
-            // - no title row: the first words (the picture has none: the eyebrow's)
             _s.PageValue.items.Remove(_s.Title.Data);
             Assert.AreEqual(new WordAt("en", "expert").Of(PaintingStory.TextOf(_s.Header, "eyebrow")), ElementRules.FirstWords(_s.Scope, _s.Elements, new WordAt("en", "expert")),
                 "with no title, the first row with words");
@@ -73,8 +68,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("Ribeira by the river", ElementRules.FirstWords(_s.Scope, _s.Elements, new WordAt("en", "expert")));
         }
 
-        // The page breadcrumb's question (the S2c review): does the Page show a title of its own? A title-like row with words in the
-        // language (or its fallback) -- a heading counts, an empty one does not, a link plays its target's part
         [Test]
         public void HasOwnTitle_IsATitleLikeRowWithWords_InTheLanguageOrItsFallback()
         {
@@ -107,14 +100,13 @@ namespace TileStories.Editor.Tests
         {
             var words = ElementRules.SearchWords(_s.Scope, _s.Elements);
             foreach (var entry in PaintingStory.TextOf(_s.Header, BlockStackBuilder.HeaderTitleField)) CollectionAssert.Contains(words, entry.value, "the title in " + entry.key);
-            foreach (var picture in _s.GalleryPictures())
-                foreach (var caption in picture.fields.Single(f => f.key == BuiltInBlocks.GalleryCaptionField).text)
-                    CollectionAssert.Contains(words, BlockSummaryRule.OneLine(caption.value), "a gallery caption in " + caption.key);
+            foreach (var picture in PaintingStory.GalleryPictures)
+                foreach (var (language, caption) in new[] { ("en", picture.En), ("pt", picture.Pt) })
+                    CollectionAssert.Contains(words, BlockSummaryRule.OneLine(caption), "a gallery caption in " + language);
             foreach (var media in _s.Carousel.Media)
                 if (media.Credit.Length > 0) CollectionAssert.DoesNotContain(words, media.Credit, "a credit is not what a visitor searches for");
             Assert.AreEqual(words.Count, words.Distinct().Count(), "no repeats");
 
-            // - a link adds nothing (its words are its target's); an own preview row adds its words; the same words twice are one entry
             int before = words.Count;
             _s.AddPreview(ElementRow.CreateRef(_s.Block, ElementRef.ToPage(_s.Title.Id)));
             var again = _s.AddPage(BuiltInElements.Title);
@@ -153,12 +145,9 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(ElementOptions.MotionAuto, _s.Paragraph.Motion, "an unknown stored effect reads as Auto");
             Assert.AreEqual(ElementOptions.StrengthSubtle, _s.Paragraph.Strength);
 
-            // - Reduce Motion: every effect still, the reveal included (the row is simply there: identical frames, _3.3 S2b)
             foreach (string moving in new[] { ElementOptions.MotionNone, ElementOptions.MotionReveal, ElementOptions.MotionSlideIn, ElementOptions.MotionParallax, ElementOptions.MotionSlowZoom, ElementOptions.MotionPan })
                 Assert.AreEqual(ElementMotionRule.Reduced.Still, ElementMotionRule.ReducedOf(moving), moving);
         }
-
-        // ---------------- the seams: the card's own rules read the rows ----------------
 
         [Test]
         public void TheCardsReadingTimeAndSummaryRules_ReadAComposedBlocksRows()
@@ -168,7 +157,6 @@ namespace TileStories.Editor.Tests
             PaintingStory.Value(_s.Block, BlockKindDefinition.HeadingField).text = new List<ScopeCell> { new ScopeCell("en", "The story") };
             Assert.AreEqual("The story", BlockSummaryRule.FirstWords(_s.Block, _s.Kind, new WordAt("en", "expert")), "a heading still comes first");
 
-            // - an Open Row's words describe a button, never the block: a Page with no words gives no summary, whatever the override says
             var bare = new BlockInstanceData { key = "block_bare", kind = PaintingStory.StoryKindKey };
             var open = new BlockItemData();
             open.fields.Add(new BlockItemFieldValue { key = BlockSurfaces.WordsKey, text = new List<ScopeCell> { new ScopeCell("en", "Read the story") } });
@@ -192,15 +180,12 @@ namespace TileStories.Editor.Tests
         [Test]
         public void TheStackBuilder_SkipsAStoryWithNoRowItCanShow_AndResolvesLinksOnThePoi()
         {
-            // - no rows: the required Page is empty
             _s.PageValue.items.Clear();
             AssertSkipped(BlockStackBuilder.SkipReason.MissingRequired);
-            // - rows, none complete: a picture with no picture, a paragraph with no words, a link to a row that is gone
             _s.AddPage(BuiltInElements.Picture);
             _s.AddPage(BuiltInElements.Paragraph);
             _s.AddPage(BuiltInElements.Spacer).SetRef(ElementRef.ToPage("el_99"));
             AssertSkipped(BlockStackBuilder.SkipReason.NoCompleteRow);
-            // - a link to the second block's heading IS a row the card can show: resolved on The Painting's own card
             _s.AddPage(BuiltInElements.Spacer).SetRef(ElementRef.ToBlock(PaintingStory.SecondBlockKey, _s.SecondHeading.Id));
             var built = BlockStackBuilder.Build(_s.Painting, _s.Config.card_settings, _s.Blocks, _s.Config.pois);
             Assert.IsTrue(built.Entries.Any(e => e.Instance.key == PaintingStory.StoryBlockKey));

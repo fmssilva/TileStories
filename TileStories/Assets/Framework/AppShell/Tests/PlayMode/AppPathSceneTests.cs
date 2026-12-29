@@ -141,7 +141,7 @@ namespace TileStories.Tests
         private IEnumerator LongPath()
         {
             yield return OpenCard(Painting);
-            yield return OpenPage(BuiltInBlocks.GalleryKind);
+            yield return OpenPage(BuiltInBlocks.TimelineKind);
             Sheet.Path.OpenOther(Lamp);
             SelectionEventBus.Select(Lamp);
             yield return CardTestInput.UntilSettled(Sheet);
@@ -197,7 +197,7 @@ namespace TileStories.Tests
         public IEnumerator SectionPage_TitleAlone_CloseLeft_BackRight_OneRow()
         {
             yield return OpenCard(Painting);
-            yield return OpenPage(BuiltInBlocks.GalleryKind);
+            yield return OpenPage(BuiltInBlocks.TimelineKind);
             var bar = Takeover.Bar;
             Assert.AreEqual(Takeover.NameOf(Takeover.PageIndex), Takeover.TitleText, "the page's name is its title");
             Assert.AreEqual(2, Router.Crumb().Pages, "precondition: card › page");
@@ -243,7 +243,7 @@ namespace TileStories.Tests
             Sheet.SetStop(SheetStopRule.Stop.Half);
             yield return CardTestInput.UntilSettled(Sheet);
 
-            yield return OpenPage(BuiltInBlocks.GalleryKind);
+            yield return OpenPage(BuiltInBlocks.TimelineKind);
             var line = Takeover.Bar.Path;
             var crumb = Router.Crumb();
             Assert.AreEqual(4, crumb.Pages);
@@ -728,7 +728,7 @@ namespace TileStories.Tests
                 ThemeController.SetMode(mode);
                 string look = style + "_" + mode;
                 yield return LongPath();
-                yield return OpenPage(BuiltInBlocks.GalleryKind);
+                yield return OpenPage(BuiltInBlocks.TimelineKind);
                 var line = Takeover.Bar.Path;
                 Assert.AreEqual(4, Router.Crumb().Pages, "precondition: a 4-page path");
                 foreach (float width in new[] { 0f, 190f, 120f })
@@ -777,7 +777,7 @@ namespace TileStories.Tests
                 yield return CardTestInput.Settle(0.3f);
 
                 yield return LongPath();
-                yield return OpenPage(BuiltInBlocks.GalleryKind);
+                yield return OpenPage(BuiltInBlocks.TimelineKind);
                 yield return Tap(Takeover.Bar.Path);
                 yield return CardTestInput.Settle(0.4f);
                 yield return Shot("veil_page_" + look, R);
@@ -802,7 +802,7 @@ namespace TileStories.Tests
                 ThemeController.SetMode(mode);
                 string look = style + "_" + mode;
                 yield return LongPath();
-                yield return OpenPage(BuiltInBlocks.GalleryKind);
+                yield return OpenPage(BuiltInBlocks.TimelineKind);
                 yield return Tap(Takeover.Bar.Path);
                 Assert.AreEqual(3, Takeover.List.PageRows.Count, "precondition: 4 pages");
                 yield return Shot("list4_" + look, R);
@@ -819,7 +819,7 @@ namespace TileStories.Tests
                 Sheet.SetStop(SheetStopRule.Stop.Half);
                 yield return CardTestInput.UntilSettled(Sheet);
                 yield return CardTestInput.Settle(0.3f);
-                yield return OpenPage(BuiltInBlocks.GalleryKind);
+                yield return OpenPage(BuiltInBlocks.TimelineKind);
                 yield return Tap(Takeover.Bar.Path);
                 var list = Takeover.List;
                 Debug.Log("[U-NAV-LIST] " + look + " rows " + list.PageRows.Count);
@@ -877,7 +877,7 @@ namespace TileStories.Tests
         public IEnumerator PathTap_OpensTheList_RowsNewestFirst_HereChosen_StartMarked_ARowReturnsToItsPage()
         {
             yield return LongPath();
-            yield return OpenPage(BuiltInBlocks.GalleryKind);
+            yield return OpenPage(BuiltInBlocks.TimelineKind);
             yield return Tap(Takeover.Bar.Path);
             var list = Takeover.List;
             Assert.IsNotNull(list, "a tap on the path opened the list");
@@ -953,7 +953,7 @@ namespace TileStories.Tests
         {
             yield return OpenCard(Painting);
             Router.BeginGuide();
-            yield return OpenPage(BuiltInBlocks.GalleryKind);
+            yield return OpenPage(BuiltInBlocks.TimelineKind);
             Router.EndGuide();
             yield return OpenPage(BuiltInBlocks.StoryKind);
             yield return Tap(Takeover.Bar.Path);
@@ -969,7 +969,7 @@ namespace TileStories.Tests
         public IEnumerator Close_EmptiesThePath_ToItsBase_HomeAndExplore()
         {
             yield return OpenCard(Painting);
-            yield return OpenPage(BuiltInBlocks.GalleryKind);
+            yield return OpenPage(BuiltInBlocks.TimelineKind);
             yield return Tap(Takeover.CloseAll);
             Assert.IsFalse(Takeover.IsOpen, "✕ closed the page");
             Assert.IsNull(Router.Crumb(), "the path is empty");
@@ -993,7 +993,7 @@ namespace TileStories.Tests
             AppProfile.Service.Set(ProfileService.Lang, "pt", ProfileService.BarSource);
             yield return CardTestInput.Settle(0.3f);
             yield return OpenCard(Painting);
-            yield return OpenPage(BuiltInBlocks.GalleryKind);
+            yield return OpenPage(BuiltInBlocks.TimelineKind);
             yield return OpenPage(BuiltInBlocks.StoryKind);
             Assert.AreEqual("Início", Takeover.Bar.Path.Parts[0], "«Início» in Portuguese (the 3rd page: the path shows)");
             Assert.AreEqual("Voltar ao Início", Takeover.Bar.Close.tooltip);

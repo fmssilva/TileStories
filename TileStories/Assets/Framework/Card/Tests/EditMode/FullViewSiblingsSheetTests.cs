@@ -34,27 +34,27 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void AMediaBlock_OpensAmongItsSiblings_ATurnHandsThePageOn_TheCrumbAndChipFollow_AndBackReturnsToTheCard()
+        public void AStoriesBlock_OpensAmongItsSiblings_ATurnHandsThePageOn_TheCrumbAndChipFollow_AndBackReturnsToTheCard()
         {
             var wall = Shipped();
             var media = new ResourcesMediaSource(wall.card_settings.media_resources_path);
             var sheet = Sheet();
             var context = ShowCard(sheet, wall, media);
             var model = sheet.Nav.Model;
-            var section = model.Sections.Single(s => s.Key == BuiltInFamilies.Media);
-            var siblings = FullViewSiblingRule.Siblings(model, BlockRegistry.Shared, "block_58").ToList();
-            Assert.AreEqual(section.Targets.ToList(), siblings, "precondition: the rule's 14 Media siblings");
+            var section = model.Sections.Single(s => s.Key == BuiltInFamilies.Stories);
+            var siblings = FullViewSiblingRule.Siblings(model, BlockRegistry.Shared, "block_22").ToList();
+            Assert.AreEqual(section.Targets.ToList(), siblings, "precondition: the rule's 7 Stories siblings");
             var cardsOwn = siblings.ToDictionary(k => k, k => sheet.Stack.ViewOfBlock(k));
             int cardFiles = siblings.Sum(k => sheet.Stack.HeldMediaOf(k));
 
-            sheet.OpenFullView("block_58");
+            sheet.OpenFullView("block_22");
             var takeover = sheet.Takeover;
-            int at = siblings.IndexOf("block_58");
+            int at = siblings.IndexOf("block_22");
             Assert.AreEqual(siblings.Count, takeover.PageCount, "a page per sibling");
             Assert.AreEqual(at, takeover.PageIndex, "opened at its own place among them");
-            Assert.AreEqual("block_58", sheet.FullView.BlockKey);
+            Assert.AreEqual("block_22", sheet.FullView.BlockKey);
             Assert.IsTrue(sheet.FullView.TurnsBetweenBlocks, "a swipe turns between them");
-            Assert.AreEqual(sheet.Nav.RowOf("block_58").Words, takeover.TitleText, "the head's title: the block");
+            Assert.AreEqual(sheet.Nav.RowOf("block_22").Words, takeover.TitleText, "the head's title: the block");
             Assert.AreEqual(DisplayStyle.Flex, takeover.ChipStrip.style.display.value, "chips drawn");
             Assert.AreEqual(siblings.Count, takeover.Chips.childCount, "a chip per sibling");
             for (int i = 0; i < siblings.Count; i++)
@@ -67,7 +67,7 @@ namespace TileStories.Editor.Tests
             takeover.Turn(+1);
             string next = siblings[at + 1];
             Assert.AreEqual(next, sheet.FullView.BlockKey, "the next sibling");
-            Assert.AreEqual(first.GetType(), sheet.FullView.View.GetType(), "precondition: two blocks of one kind");
+            Assert.AreEqual(first.GetType(), sheet.FullView.View.GetType(), "precondition: two blocks of one kind (the two timelines)");
             Assert.AreEqual(1, sheet.FullView.Scroll.contentContainer.Children().Count(c => c.ClassListContains(BlockFullView.BlockClass)),
                 "ONE view on the page: the previous binding left it");
             Assert.AreEqual(1, sheet.FullView.Scroll.contentContainer.Children().Count(c => c == sheet.FullView.Foot.Root), "and ONE Page Chrome foot at its end");
@@ -117,10 +117,10 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(sheet.FullView.IsOpen, "precondition: the sources open in the full view");
             Assert.AreEqual(sheet.Nav.RowOf(source).Words, sheet.Takeover.TitleText, "a block of no section: its name");
 
-            sheet.OpenFullView("block_56");
+            sheet.OpenFullView("block_22");
             sheet.Takeover.Turn(+1);
             string shown = sheet.FullView.BlockKey;
-            Assert.AreNotEqual("block_56", shown, "precondition: turned to the next sibling");
+            Assert.AreNotEqual("block_22", shown, "precondition: turned to the next sibling");
             var pt = ShowCard(sheet, wall, media, "pt");
             Assert.IsTrue(sheet.FullView.IsOpen, "the language switch keeps the full view");
             Assert.AreEqual(shown, sheet.FullView.BlockKey, "on the sibling shown");
@@ -143,10 +143,10 @@ namespace TileStories.Editor.Tests
             var sheet = Sheet();
             ShowCard(sheet, wall, media, language);
             var poi = wall.pois.Single(p => p.id == Lamp);
-            var siblings = FullViewSiblingRule.Siblings(sheet.Nav.Model, BlockRegistry.Shared, "block_58").ToList();
-            sheet.OpenFullView("block_58");
+            var siblings = FullViewSiblingRule.Siblings(sheet.Nav.Model, BlockRegistry.Shared, "block_22").ToList();
+            sheet.OpenFullView("block_22");
             var takeover = sheet.Takeover;
-            int at = siblings.IndexOf("block_58");
+            int at = siblings.IndexOf("block_22");
             int withHeading = 0;
             var icons = new System.Collections.Generic.List<string>();
             for (int i = 0; i < siblings.Count; i++)
@@ -170,8 +170,8 @@ namespace TileStories.Editor.Tests
                 Assert.AreEqual(current ? DisplayStyle.Flex : DisplayStyle.None, takeover.ChipWords(i).style.display.value, when + ": words only on the current chip");
                 if (current) Assert.AreEqual(takeover.Chips[i].tooltip, takeover.ChipWords(i).text, when + ": the current chip reads its block's words");
             }
-            Assert.Greater(withHeading, 3, "precondition: several Media blocks of The Lamp author a heading in " + language);
-            Assert.Greater(icons.Distinct().Count(), 3, "the 14 Media blocks show several different icons, not one");
+            Assert.Greater(withHeading, 3, "precondition: several Stories blocks of The Lamp author a heading in " + language);
+            Assert.Greater(icons.Distinct().Count(), 3, "the 7 Stories blocks show several different icons, not one");
 
             takeover.Turn(+1);
             Assert.AreEqual(DisplayStyle.None, takeover.ChipWords(at).style.display.value, "the chip left shows an icon again");
@@ -186,7 +186,7 @@ namespace TileStories.Editor.Tests
             var wall = Shipped();
             var sheet = Sheet();
             ShowCard(sheet, wall, new ResourcesMediaSource(wall.card_settings.media_resources_path));
-            sheet.OpenTakeover("Gallery", 3, 1, (view, container, media, page) => { });
+            sheet.OpenTakeover("Pictures", 3, 1, (view, container, media, page) => { });
             var takeover = sheet.Takeover;
             Assert.AreEqual(3, takeover.Chips.childCount);
             for (int i = 0; i < 3; i++)

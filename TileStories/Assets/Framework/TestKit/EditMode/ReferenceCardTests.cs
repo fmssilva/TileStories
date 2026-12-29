@@ -10,7 +10,6 @@ namespace TileStories.Editor.Tests
     // The golden card stays whole (_Test_Suite_2.md 1.3; 00-process "Real fixtures, one home"), read from the SHIPPED config through the
     // real registry and builder: every registered kind on the Ribeira Palace (save the named ones), no kind + look twice, every block
     // drawn; BlockOf finds each kind's block, a look among several, and names what is missing; the edge cards are what their names say.
-    // A kind registered tomorrow fails here until the golden card holds it.
     [Category("TestKit")]
     public class ReferenceCardTests
     {
@@ -28,8 +27,8 @@ namespace TileStories.Editor.Tests
         public void EveryRegisteredKind_IsOnTheGoldenCard_SaveTheNamedOnes_AndNoNamedOneIsStale()
         {
             var onCard = _golden.card.blocks.Select(b => b.kind).ToHashSet();
-            var registered = BlockRegistry.Shared.All.Select(k => k.Key).ToList();
-            Assert.Greater(registered.Count, 30, "precondition: the framework's kinds (and the app's) are registered");
+            var registered = BlockRegistry.Shared.All.Where(k => !k.CardAdds).Select(k => k.Key).ToList();
+            Assert.Greater(registered.Count, 25, "precondition: the framework's kinds (and the app's) are registered");
             var missing = registered.Where(k => !onCard.Contains(k) && !ReferenceCard.KeptOffTheGoldenCard.ContainsKey(k)).ToList();
             CollectionAssert.IsEmpty(missing, "every registered kind is on the golden card: add a block of each to the Ribeira Palace");
             foreach (var named in ReferenceCard.KeptOffTheGoldenCard)
@@ -64,7 +63,6 @@ namespace TileStories.Editor.Tests
                 string key = ReferenceCard.BlockOf(kind);
                 Assert.AreEqual(kind, _golden.card.blocks.Single(b => b.key == key).kind, kind + ": BlockOf hands that kind's block");
             }
-            // - three looks of the quiz: the default without a look, each look by its name
             var quizzes = _golden.card.blocks.Where(b => b.kind == BuiltInBlocks.KnowledgeCheckKind).ToList();
             Assert.Greater(quizzes.Count, 1, "precondition: the golden card carries several looks of the quiz");
             Assert.AreEqual(BuiltInBlocks.KnowledgeCheck.DefaultVariant,

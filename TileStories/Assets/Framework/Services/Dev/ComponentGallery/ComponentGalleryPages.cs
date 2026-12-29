@@ -564,7 +564,9 @@ namespace TileStories.DevTools
                 new TsText("Plain: cover, contain, stretch; missing (its words); a round crop round a focus (Crop)", "caption"), PlainFrames(backdrop),
                 new TsText("Media tile", "title"),
                 new TsText("A grid's tile: big with its Full disc, a video's Play, a mark; the card's (Size s) with its kind chip", "caption"), MediaTiles(backdrop),
-                new TsText("A mosaic (TsMediaGrid Fill): the big tile and a column of two share the block's height", "caption"), Mosaic(backdrop),
+                new TsText("A mosaic (TsMediaGrid Height best): the big tile and a column of two share its height", "caption"), Mosaic(backdrop),
+                new TsText("A strip (Height cell); a wow row (Height wide), its tile with a Corner disc", "caption"), MosaicRows(backdrop),
+                new TsText("Flush: the tile fills its holder edge to edge, no rounding (a hero's model)", "caption"), FlushTile(backdrop),
                 new TsText("The audio's wide row", "caption"), El("cg-row", MediaTile(backdrop, "wide", t => t.Gallery(false, false, false, "Audio · 2:10", "The bells of the chapel"))),
                 new TsText("Compare", "title"),
                 new TsText("Then over now, cut at the handle; a press or a drag moves it", "caption"), Compare(backdrop),
@@ -605,7 +607,7 @@ namespace TileStories.DevTools
 
         private static VisualElement Mosaic(Texture2D backdrop)
         {
-            var grid = new TsMediaGrid { Fill = true, name = "mosaic", style = { height = 180 } };
+            var grid = new TsMediaGrid { Height = "best", name = "mosaic" };
             var row = grid.AddRow();
             grid.Place(row, MediaTile(backdrop, "big", null));
             var column = grid.AddColumn(row);
@@ -613,6 +615,27 @@ namespace TileStories.DevTools
             grid.Place(column, MediaTile(backdrop, "square", null, "s"));
             foreach (var t in grid.Query<TsMediaTile>().ToList()) t.style.height = StyleKeyword.Null;
             return grid;
+        }
+
+        private static VisualElement MosaicRows(Texture2D backdrop)
+        {
+            var strip = new TsMediaGrid { Height = "cell", name = "mosaic-strip" };
+            var row = strip.AddRow();
+            for (int i = 0; i < 3; i++) strip.Place(row, MediaTile(backdrop, "square", null, "s"));
+            var wow = new TsMediaGrid { Height = "wide", name = "mosaic-wow" };
+            wow.Place(wow.AddRow(), MediaTile(backdrop, "big", t => t.Corner = TsIcons.Animate));
+            foreach (var t in strip.Query<TsMediaTile>().ToList()) t.style.height = StyleKeyword.Null;
+            foreach (var t in wow.Query<TsMediaTile>().ToList()) t.style.height = StyleKeyword.Null;
+            return El("", strip, wow);
+        }
+
+        private static VisualElement FlushTile(Texture2D backdrop)
+        {
+            var holder = new VisualElement { name = "flush-holder", style = { width = 200, height = 120 } };
+            var tile = new TsMediaTile { Flush = true };
+            tile.SetPicture(backdrop);
+            holder.Add(tile);
+            return holder;
         }
 
         private static VisualElement MediaTile(Texture2D backdrop, string shape, System.Action<TsMediaTile> form, string size = "m")

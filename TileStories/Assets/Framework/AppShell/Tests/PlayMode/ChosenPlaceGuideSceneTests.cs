@@ -238,7 +238,7 @@ namespace TileStories.Tests
                 yield return Put(marker, 0.5f, 0.72f);
                 Assert.IsTrue(Guide.InView, "precondition: the corners on the chosen place above the card");
 
-                string gallery = Card.Sheet.Context.Poi.card.blocks.First(b => b.kind == BuiltInBlocks.GalleryKind).key;
+                string gallery = Card.Sheet.Context.Poi.card.blocks.First(b => b.kind == BuiltInBlocks.TimelineKind).key;
                 Card.Sheet.OpenFullView(gallery);
                 yield return CardTestInput.Settle(0.4f);
                 yield return CardTestInput.EffectsDone();

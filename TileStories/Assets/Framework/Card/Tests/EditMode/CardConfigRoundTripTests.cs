@@ -17,7 +17,6 @@ namespace TileStories.Editor.Tests
     // The POI Detail Card config (_3.1 section 5) survives Save All to JSON -> load through JsonUtility, the one
     // serializer of the POI Editor, its undo history and WallConfigLoader. The whole card tree is walked by
     // reflection -- every leaf set to a non-default, every list given one filled element -- so a field added later
-    // is covered without touching this test, and the test fails if a card type is never reached.
     [Category("Card")]
     public class CardConfigRoundTripTests
     {
@@ -29,7 +28,6 @@ namespace TileStories.Editor.Tests
             typeof(ScopeCell), typeof(WordEntry), typeof(GlossaryEntry), typeof(BlockFieldDefault),
         };
 
-        // Set every public field of `target` (and of everything it holds) to a value that differs from the default
         private static void Fill(object target, HashSet<Type> reached, int seed)
         {
             reached.Add(target.GetType());
@@ -77,7 +75,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(JsonUtility.ToJson(config.card_settings), JsonUtility.ToJson(loaded.card_settings), "card_settings survives");
             Assert.AreEqual(JsonUtility.ToJson(poi.card), JsonUtility.ToJson(loaded.pois[0].card), "POIData.card survives");
 
-            // - spot-check the deepest leaf, so a silently empty list cannot pass the string compare above
             var deep = loaded.pois[0].card.blocks[0].fields[0].items[0].fields[0].text[0];
             Assert.AreEqual("key_5", deep.key);
             Assert.AreEqual("value_5", deep.value);
@@ -94,31 +91,22 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("", s.media_resources_path);
             Assert.AreEqual(CardOptions.StopPeek, s.container.open_stop, "opens at peek, never auto-expanded");
             Assert.AreEqual(0.40f, s.container.half_max_ratio, 1e-6);
-            // - _3.3 S4a: an old config rises to the top at Full (the default)
             Assert.AreEqual(CardOptions.FullHeightTop, s.container.full_height);
             Assert.IsTrue(s.container.dismiss_on_tap_outside);
             Assert.IsTrue(s.container.keep_audio_on_close);
             CollectionAssert.IsEmpty(s.kinds, "no Block Library rows = every kind enabled with its default variant");
-            // - _3.2 step 2: the nav model's three fields load on _3.2 section 3's defaults
             Assert.AreEqual(CardOptions.GroupByFamily, s.navigation.group_by, "sections are families unless the wall says format");
             Assert.AreEqual(8, s.navigation.min_blocks, "a card shows navigation from 8 targets");
             Assert.AreEqual(5, s.navigation.max_slots, "a bar holds 5 slots before More");
-            // - _3.2 step 7a: an old config has no Bottom Bar
             Assert.AreEqual(CardOptions.NavNone, s.navigation.bottom, "no bottom bar unless the wall picks one");
-            // - _3.2 step 8: an old config has no Menu (never a default)
             Assert.AreEqual(CardOptions.NavNone, s.navigation.menu, "no menu button unless the wall picks one");
-            // - _3.2 step 9: a placed model gets its chip
             Assert.AreEqual(CardOptions.PlacedModelChip, s.navigation.placed_model_control, "a placed model says so above the card");
-            // - _3.2 step 3: the jump and spy options load on their section 3 defaults
             Assert.IsTrue(s.navigation.follow_scroll, "the marked section follows the scroll");
             Assert.AreEqual(CardOptions.JumpRaisesFull, s.navigation.jump_raises_to, "a jump first raises the card to Full");
             Assert.AreEqual(CardOptions.JumpMotionSmooth, s.navigation.jump_motion, "a jump glides");
-            // - _3.2 step 4: an old config steps the card down on Back
             Assert.AreEqual(CardOptions.BackButtonStepDown, s.navigation.back_button, "Back steps the card down");
-            // - _3.2 step 5b: the chrome options load on their section 3 defaults
             Assert.AreEqual(CardOptions.ShowNavHalfAndFull, s.navigation.show_at, "the strip may show at Half and Full");
             Assert.AreEqual(CardOptions.HideOnScrollDown, s.navigation.hide_on_scroll, "the bottom area hides while the reader moves down");
-            // - _3.2 step 6: the top elements' options load on their section 3 defaults
             Assert.AreEqual(CardOptions.LabelsIconAndText, s.navigation.labels, "icon tabs show icon and words");
             Assert.IsFalse(s.navigation.show_counts, "no block counts");
             Assert.IsNotNull(loaded.pois[0].card);
@@ -145,10 +133,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("military", military.category);
         }
 
-        // _3.3 R1, no shims: a config written while the old navigation elements existed loads as it is -- every retired key ignored, every
-        // retired value read as the option's default -- and the card it makes is the Navigation Bar's. The old file is the SHIPPED wall with
-        // what such a file held: Text Tabs / Dock / Big Tiles in the three kept slots, the Floating / Edge / Auto Nav keys, a Groups table and
-        // a Families row's group, the Bento layout, and a Rails block authored on The Lamp
         [Test]
         public void AnOldConfigNamingRetiredElements_LoadsCleanly_OnTheNavigationBarDefault()
         {
@@ -193,10 +177,42 @@ namespace TileStories.Editor.Tests
             Assert.IsNull(NavSlotRule.MenuElement(loaded, model, key => OfSlot(NavSlotKeys.Menu, key)), "nor Big Tiles");
             Assert.AreEqual(lampBlocks, stack.Entries.Count + stack.Skipped.Count - 1, "every other block of The Lamp is read as before");
 
-            // - the next save writes none of it back: the retired keys simply go
             string saved = JsonUtility.ToJson(old, true);
             foreach (string key in new[] { "\"floating\":", "\"edge\":", "\"auto_nav_block\":", "\"groups\":", "\"group\":" })
                 StringAssert.DoesNotContain(key, saved, key + " is not written again");
+        }
+
+        [Test]
+        public void AnOldPlaceWithAuthorMediaBlocks_ReadsWithThemSkipped_AndSavesWithoutThem()
+        {
+            string dir = Path.Combine(Path.GetFullPath("Temp"), "__RetiredMedia_" + Guid.NewGuid().ToString("N"));
+            try
+            {
+                foreach (string path in Directory.GetFiles(TestPaths.WallData, "*.json", SearchOption.AllDirectories))
+                {
+                    string target = Path.Combine(dir, path.Substring(TestPaths.WallData.Length + 1));
+                    Directory.CreateDirectory(Path.GetDirectoryName(target));
+                    File.Copy(path, target);
+                }
+                var load = WallDataStore.LoadAuthoring(dir, null);
+                var place = load.Config.pois.Single(p => p.id == "lamp");
+                int kept = place.card.blocks.Count;
+                foreach (string kind in RetiredMediaBlocks.Kinds)
+                    place.card.blocks.Add(new BlockInstanceData { key = "block_9" + Array.IndexOf(RetiredMediaBlocks.Kinds, kind), kind = kind });
+                var built = BlockStackBuilder.Build(place, load.Config.card_settings, BlockRegistry.Shared);
+                Assert.AreEqual(RetiredMediaBlocks.Kinds.Length, built.Skipped.Count(s => s.Reason == BlockStackBuilder.SkipReason.Retired), "every old media block is skipped on read");
+                Assert.IsFalse(built.Entries.Any(e => RetiredMediaBlocks.IsRetired(e.Instance.kind)), "none reaches the card");
+
+                WallDataStore.Save(dir, load.Documents, load.SavedTexts, out _);
+                string saved = File.ReadAllText(Path.Combine(dir, "places", "lamp.json"));
+                foreach (string kind in RetiredMediaBlocks.Kinds)
+                    StringAssert.DoesNotContain("\"kind\": \"" + kind + "\"", saved, kind + " is dropped on save");
+                Assert.AreEqual(kept, WallDataStore.LoadAuthoring(dir, null).Config.pois.Single(p => p.id == "lamp").card.blocks.Count, "the other blocks stay");
+            }
+            finally
+            {
+                if (Directory.Exists(dir)) Directory.Delete(dir, true);
+            }
         }
     }
 }

@@ -1,17 +1,20 @@
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
 using TileStories.Card;
 using TileStories.Data;
 using TileStories.Media;
+using TileStories.Services;
 using TileStories.Tests;
+using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
-    // The sources (MD-302, 363; Editor 3.3.4, 3.1.8): a place's explicit set = its ids in order (unknown left out, a repeat once); its
-    // implicit set = the card's media files in the card's SHOWN order, each matched to its record by file, a file once; the wall's set =
-    // media-kit.json > set.items. Read, never copied: nothing is written.
+    // A place's media sets: its ids, its card's files, the wall's set.
+    // Explicit = its ids in order (unknown out, a repeat once); implicit = the card's files (header, guide) in shown order.
+    // The wall's set is media-kit.json > set.items; read, never copied: nothing is written.
     [Category("Media")]
     public class PlaceMediaSourceTests
     {
@@ -19,34 +22,46 @@ namespace TileStories.Editor.Tests
 
         private static IReadOnlyList<MediaFile> FilesOf(POIData place, CardSettings settings) => CardMediaFilesRule.Files(place, settings, BlockRegistry.Shared);
 
-        // The LivingRoom painting (no media field), copied so nothing reaches the wall's files. Its implicit set, in the card's shown order:
-        //   header ribeira_palace_hero · gallery paco_gallery_1..4 · before paco_before_1755 · hotspot paco_hotspots · zoom azulejo_detail ·
-        //   video lisbon_square_castle_55s · audio guide_paco_en (its own file; the PT one is a language's). The 3D and the 360 hold stock
-        //   keys (default:...), the after picture is the «now»: none of them counts.
         [Test]
-        public void ThePainting_HasNoMediaField_AndItsImplicitSetIsItsCardsFiles_InTheShownOrder()
+        public void ThePainting_WithoutItsList_ItsImplicitSetIsItsCardsFiles_TheHeaderAndTheGuide()
         {
             var config = TestWall.LoadWithoutSwitches();
             var place = JsonUtility.FromJson<POIData>(JsonUtility.ToJson(config.pois.Single(p => p.id == "painting")));
-            Assert.IsFalse(PlaceMediaSource.IsExplicit(place), "precondition: the painting names no set of its own");
+            Assert.IsTrue(PlaceMediaSource.IsExplicit(place), "precondition: the painting names its own set (U-CARD-MEDIA-DATA)");
+            place.media.items = new List<string>();
+            Assert.IsFalse(PlaceMediaSource.IsExplicit(place));
             var set = PlaceMediaSource.Set(place, new List<MediaRecord>(), FilesOf(place, config.card_settings));
             Assert.AreEqual("poi:painting", set.Subject);
-            CollectionAssert.AreEqual(new[]
-            {
-                "images/ribeira_palace_hero.jpg",
-                "images/paco_gallery_1.jpg",
-                "images/paco_gallery_2.jpg",
-                "images/paco_gallery_3.jpg",
-                "images/paco_gallery_4.jpg",
-                "images/paco_before_1755.jpg",
-                "images/paco_hotspots.jpg",
-                "images/azulejo_detail.jpg",
-                "video/lisbon_square_castle_55s.mp4",
-                "audio/guide_paco_en.mp3",
-            }, set.Items.Select(r => r.file).ToArray());
+            CollectionAssert.AreEqual(new[] { "images/ribeira_palace_hero.jpg", "audio/guide_paco_en.mp3" }, set.Items.Select(r => r.file).ToArray(),
+                "no author media block is left: the card's own files are its header picture and its guide");
             Assert.IsTrue(set.Items.All(r => r.id == ""), "no record yet: each is a record in memory only, never written");
             var withRecord = PlaceMediaSource.Set(place, new[] { Rec("m_painting_1", set.Items[1].file) }, FilesOf(place, config.card_settings));
             Assert.AreEqual("m_painting_1", withRecord.Items[1].id, "a file with a record is that record");
+        }
+
+        [Test]
+        public void EveryMediaFileAPlaceShows_ExistsOnDisk_ItsRecordsAndItsCardsOwn()
+        {
+            var load = WallDataStore.LoadAuthoring(TestPaths.WallData, null);
+            CollectionAssert.IsEmpty(load.Refused);
+            var records = load.Documents.Items(WallRegistrations.Media);
+            var missing = new List<string>();
+            int seen = 0;
+            foreach (var place in load.Config.pois)
+                foreach (var record in PlaceMediaSource.Set(place, records, FilesOf(place, load.Config.card_settings)).Items)
+                {
+                    string now = record.then_now?.now ?? "";
+                    if (now.Length > 0 && !records.Any(r => r.id == now)) missing.Add(place.id + " " + record.id + ": its now " + now + " is no record");
+                    foreach (string file in new[] { record.file, record.preview?.image, record.audio_picture }.Concat(record.picture ?? new List<string>()))
+                    {
+                        if (string.IsNullOrEmpty(file) || file.StartsWith(MediaPathRule.DefaultKeyPrefix)) continue;
+                        seen++;
+                        if (!File.Exists(Path.Combine(TestPaths.WallCardMedia, file)))
+                            missing.Add(place.id + " " + (record.id.Length > 0 ? record.id : "(card)") + ": " + file);
+                    }
+                }
+            Assert.Greater(seen, 20, "precondition: the LivingRoom's places show their media");
+            CollectionAssert.IsEmpty(missing, "every file a place's media set shows is in the wall's media folder");
         }
 
         [Test]
@@ -75,27 +90,17 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual((MediaRecordKinds.Video, "v.mp4"), (set.Items[1].kind, set.Items[1].file), "the kind from the card's field");
         }
 
-        // The planted break of U-MD1b: walking place.card.blocks raw instead of the shown order turns this red
         [Test]
         public void APlaceWhoseFamilyOrderDiffersFromItsRawOrder_ListsInTheShownOrder()
         {
+            var header = CardMediaFilesRuleTests.Block("block_2", BuiltInBlocks.HeaderKind, (BuiltInBlocks.HeaderImageField, "images/front.jpg"));
+            header.fields.Add(new BlockFieldValue { key = BlockStackBuilder.HeaderTitleField, text = new List<ScopeCell> { new ScopeCell("en", "North Tower") } });
             var place = CardMediaFilesRuleTests.Place(
-                CardMediaFilesRuleTests.Block("block_1", BuiltInBlocks.AudioGuideKind, (BuiltInBlocks.AudioGuideClipField, "audio/guide.mp3")),
-                CardMediaFilesRuleTests.Block("block_2", BuiltInBlocks.GalleryKind),
-                CardMediaFilesRuleTests.Block("block_3", BuiltInBlocks.ZoomImageKind, (BuiltInBlocks.ZoomImageImageField, "images/detail.jpg")));
-            place.card.blocks[1].fields.Add(new BlockFieldValue
-            {
-                key = BuiltInBlocks.GalleryItemsField,
-                items = new List<BlockItemData>
-                {
-                    new BlockItemData { fields = { new BlockItemFieldValue { key = BuiltInBlocks.GalleryImageField, asset = "images/g1.jpg" } } },
-                    new BlockItemData { fields = { new BlockItemFieldValue { key = BuiltInBlocks.GalleryImageField, asset = "images/g2.jpg" } } },
-                },
-            });
-            var set = PlaceMediaSource.Set(place, new[] { Rec("m_detail", "images/detail.jpg") }, FilesOf(place, new CardSettings()));
-            CollectionAssert.AreEqual(new[] { "images/g1.jpg", "images/g2.jpg", "images/detail.jpg", "audio/guide.mp3" }, set.Items.Select(r => r.file).ToArray(),
-                "the Media family (30) before Guides (40), authored order inside a family; never the raw list (guide first)");
-            Assert.AreEqual("m_detail", set.Items[2].id);
+                CardMediaFilesRuleTests.Block("block_1", BuiltInBlocks.AudioGuideKind, (BuiltInBlocks.AudioGuideClipField, "audio/guide.mp3")), header);
+            var set = PlaceMediaSource.Set(place, new[] { Rec("m_front", "images/front.jpg") }, FilesOf(place, new CardSettings()));
+            CollectionAssert.AreEqual(new[] { "images/front.jpg", "audio/guide.mp3" }, set.Items.Select(r => r.file).ToArray(),
+                "the header before Guides; never the raw list (guide first)");
+            Assert.AreEqual("m_front", set.Items[0].id);
         }
 
         [Test]

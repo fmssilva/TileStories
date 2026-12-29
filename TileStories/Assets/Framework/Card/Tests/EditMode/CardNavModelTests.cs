@@ -15,7 +15,6 @@ namespace TileStories.Editor.Tests
     // CardNavModel (_3.2 step 2, section 4.1) on the SHIPPED LivingRoom wall, through the REAL BlockStackBuilder and the shared
     // registry (framework + the app's kind): The Lamp reproduces section 4.4's worked example exactly, the short fixtures get no
     // navigation, an app family takes its own section where its Order says, a Show After Reading block joins once revealed (the
-    // real CardLocalState), group_by = format regroups the very same targets, and Show Navigation From / Bar Slots do what they say.
     [Category("Card")]
     public class CardNavModelTests
     {
@@ -54,46 +53,42 @@ namespace TileStories.Editor.Tests
         public void TheAppsKindIsRegistered()
         {
             Assert.IsTrue(BlockRegistry.Shared.TryGet("size_comparison", out _),
-                "precondition: the LivingRoom app registers size_comparison in Edit Mode, so The Lamp's 61 blocks all build");
+                "precondition: the LivingRoom app registers size_comparison in Edit Mode, so The Lamp's blocks all build");
         }
 
-        // _3.2 4.4, block by block: 61 blocks -> 56 targets in 5 sections (DC-16: a joined family reads as its host's section -- AR and the
-        // audio guide in Media, Community in Games); no Sources section
         [Test]
         public void TheLamp_GroupedByFamily_ReproducesTheWorkedExampleExactly()
         {
             var config = ShippedByFamily();
             var entries = Stack(config, Lamp);
-            Assert.AreEqual(61, entries.Count, "precondition: every one of The Lamp's 61 authored blocks survives the builder");
+            Assert.AreEqual(47, entries.Count, "precondition: The Lamp's 61 authored blocks less its 14 retired media blocks survive the builder");
 
             var model = CardNavModel.Build(entries, BlockRegistry.Shared, config.card_settings);
             Assert.AreEqual(CardOptions.GroupByFamily, model.GroupBy, "family is the default grouping");
-            Assert.AreEqual(56, model.TargetCount);
+            Assert.AreEqual(42, model.TargetCount);
             CollectionAssert.AreEqual(new[]
             {
                 BuiltInFamilies.About, BuiltInFamilies.Stories, BuiltInFamilies.Media, BuiltInFamilies.Play, BuiltInFamilies.Visit,
             }, Keys(model.Sections), "5 sections in the families' order (by_family: the stack's order IS the family order)");
-            CollectionAssert.AreEqual(new[] { 18, 7, 18, 6, 7 }, model.Sections.Select(s => s.Count), "Media = media 14 + AR 3 + the guide 1; Games = play 4 + community 2");
-            Assert.AreEqual(56, model.Sections.Sum(s => s.Count), "the counts add up to the targets");
-            Assert.IsTrue(model.ShowsNavigation, "56 targets >= Show Navigation From (8)");
+            CollectionAssert.AreEqual(new[] { 18, 7, 1, 6, 10 }, model.Sections.Select(s => s.Count), "Media = the guide alone; Games = play 4 + community 2; Visit = visit 7 + AR 3");
+            Assert.AreEqual(42, model.Sections.Sum(s => s.Count), "the counts add up to the targets");
+            Assert.IsTrue(model.ShowsNavigation, "42 targets >= Show Navigation From");
 
-            // - exactly the five blocks 4.4 names are left out, each for its rule-1 reason
             var excluded = entries.Select(e => e.Instance.key).Except(AllTargets(model)).ToList();
             CollectionAssert.AreEquivalent(new[]
             {
-                "block_1",              // the header
-                "block_19",             // actions sticky_cta (footer)
-                "block_15", "block_16", // the two sources (meta: InNav off)
-                "block_44",             // the true_false_swipe knowledge_check (Show After Reading, not revealed)
+                "block_1",
+                "block_19",
+                "block_15", "block_16",
+                "block_44",
             }, excluded);
-            Assert.AreEqual(56, AllTargets(model).Distinct().Count(), "no block is a target twice");
+            Assert.AreEqual(42, AllTargets(model).Distinct().Count(), "no block is a target twice");
             CollectionAssert.DoesNotContain(Keys(model.Sections), BuiltInFamilies.Meta, "meta is no section at all");
 
-            // - rule 4: every section holds several targets, so none jumps straight to one (no Listen section, DC-02)
             CollectionAssert.DoesNotContain(Keys(model.Sections), BuiltInFamilies.Guides, "the guide is part of Media");
-            Assert.IsTrue(model.Sections.All(s => s.DirectTarget == null), "a section of several targets offers a choice");
+            Assert.AreEqual("block_55", model.Sections.Single(s => s.Key == BuiltInFamilies.Media).DirectTarget, "Media's one target: straight to the guide");
+            Assert.IsTrue(model.Sections.Where(s => s.Key != BuiltInFamilies.Media).All(s => s.DirectTarget == null), "a section of several targets offers a choice");
 
-            // - each section labelled with its registered family's own words
             foreach (var section in model.Sections)
             {
                 Assert.IsTrue(BlockRegistry.Shared.TryGetFamily(section.Key, out var family));
@@ -101,7 +96,6 @@ namespace TileStories.Editor.Tests
             }
         }
 
-        // L2 / L3: a section's kinds partition its targets; a kind with one block jumps straight to it; the app's kind sits in its family
         [Test]
         public void TheLamp_EachSectionsKindsHoldItsTargets_AndAOneBlockKindSkipsTheThirdLevel()
         {
@@ -120,16 +114,13 @@ namespace TileStories.Editor.Tests
             Assert.IsNull(rich.DirectTarget, "four blocks: the kind opens its list (L3)");
             Assert.AreEqual("block_20", about.Kinds.Single(k => k.Key == BuiltInBlocks.ProcessStepsKind).DirectTarget, "one block: straight to it");
 
-            // - the app's own kind (LivingRoom's size_comparison) is navigated like a built-in one, in the family it declares
             var appKind = about.Kinds.Single(k => k.Key == "size_comparison");
             CollectionAssert.AreEqual(new[] { "block_53" }, appKind.Targets);
         }
 
-        // The default Block Order keeps the authored order (meta last): the SAME targets, and the sections follow the stack
         [Test]
         public void TheLampInTheDefaultBlockOrder_HasTheSameTargets_AndItsSectionsFollowWhatTheVisitorScrolls()
         {
-            // - the demo wall ships By Family (the framework's default since DC-04); this test is about the authored order (End Families Last)
             var config = ShippedEndFamiliesLast();
             var entries = Stack(config, Lamp);
             var model = CardNavModel.Build(entries, BlockRegistry.Shared, config.card_settings);
@@ -158,10 +149,10 @@ namespace TileStories.Editor.Tests
             var byFormat = CardNavModel.Build(entries, BlockRegistry.Shared, config.card_settings);
 
             Assert.AreEqual(CardOptions.GroupByFormat, byFormat.GroupBy);
-            CollectionAssert.AreEquivalent(AllTargets(byFamily), AllTargets(byFormat), "the identical multiset of 56 targets");
+            CollectionAssert.AreEquivalent(AllTargets(byFamily), AllTargets(byFormat), "the identical multiset of 42 targets");
             Assert.AreEqual(byFamily.TargetCount, byFormat.TargetCount);
             Assert.AreEqual(byFamily.ShowsNavigation, byFormat.ShowsNavigation, "the pivot never changes whether the card has navigation");
-            Assert.AreEqual(6, byFormat.Sections.Count, "precondition (not vacuous): The Lamp has a block of each of the six formats");
+            Assert.AreEqual(5, byFormat.Sections.Count, "precondition (not vacuous): The Lamp has a block of five of the six formats (no Watch: its videos are retired)");
 
             var kindOf = entries.ToDictionary(e => e.Instance.key, e => e.Definition);
             foreach (var section in byFormat.Sections)
@@ -173,15 +164,15 @@ namespace TileStories.Editor.Tests
                 CollectionAssert.Contains(CardStrings.Keys.All, section.LabelKey, section.Key + ": labelled by a CardStrings key");
             }
             Assert.AreEqual(byFormat.Sections.Count, byFormat.Sections.Select(s => s.LabelKey).Distinct().Count(), "one label per format");
-            Assert.AreEqual(CardStrings.Keys.FormatWatch, byFormat.Sections.Single(s => s.Key == CardOptions.FormatWatch).LabelKey);
-            Assert.AreEqual(2, byFormat.Sections.Single(s => s.Key == CardOptions.FormatWatch).Count, "The Lamp's two videos");
+            CollectionAssert.DoesNotContain(Keys(byFormat.Sections), CardOptions.FormatWatch, "no Watch section: no block of that format is left");
+            Assert.AreEqual(CardStrings.Keys.FormatListen, byFormat.Sections.Single(s => s.Key == CardOptions.FormatListen).LabelKey);
+            CollectionAssert.AreEqual(new[] { "block_55" }, byFormat.Sections.Single(s => s.Key == CardOptions.FormatListen).Targets, "The Lamp's audio guide");
 
             config.card_settings.navigation.group_by = "Format";
             Assert.AreEqual(CardOptions.GroupByFamily, CardNavModel.Build(entries, BlockRegistry.Shared, config.card_settings).GroupBy,
                 "a value that is not exactly 'format' falls back to the family default");
         }
 
-        // The reveal comes from the card's real local state, scoped to this point: rebuilt after it, the model gains the block
         [Test]
         public void AShowAfterReadingBlock_IsNoTargetUntilRevealed_AndTheModelRebuiltAfterTheRevealGainsIt()
         {
@@ -193,15 +184,15 @@ namespace TileStories.Editor.Tests
                 "precondition: block_44 has Show After Reading on");
 
             var before = Model(config, Lamp, seen);
-            Assert.AreEqual(56, before.TargetCount);
+            Assert.AreEqual(42, before.TargetCount);
             Assert.AreEqual(6, before.Sections.Single(s => s.Key == BuiltInFamilies.Play).Count, "Games: play 4 + community 2 (DC-16)");
 
             state.MarkSeen(LampMilitary, "block_44");
-            Assert.AreEqual(56, Model(config, Lamp, seen).TargetCount, "a reveal on ANOTHER point is not this card's");
+            Assert.AreEqual(42, Model(config, Lamp, seen).TargetCount, "a reveal on ANOTHER point is not this card's");
 
             state.MarkSeen(Lamp, "block_44");
             var after = Model(config, Lamp, seen);
-            Assert.AreEqual(57, after.TargetCount);
+            Assert.AreEqual(43, after.TargetCount);
             CollectionAssert.AreEqual(new[] { "block_44" }, AllTargets(after).Except(AllTargets(before)), "the revealed block, and only it, joined");
             var play = after.Sections.Single(s => s.Key == BuiltInFamilies.Play);
             CollectionAssert.AreEqual(new[] { "block_43", "block_44", "block_45", "block_48", "block_49", "block_46", "block_47" }, play.Targets,
@@ -210,20 +201,19 @@ namespace TileStories.Editor.Tests
                 play.Kinds.Single(k => k.Key == BuiltInBlocks.KnowledgeCheckKind).Targets);
         }
 
-        // _3.2 4.4: 5 targets (its audio guide is a player in the stack since DC-02) -- below Show Navigation From, so no navigation
         [Test]
-        public void LampMilitary_HasFiveTargets_BelowShowNavigationFrom_SoNoNavigation_ItsGuideInMedia()
+        public void LampMilitary_HasThreeTargets_BelowShowNavigationFrom_SoNoNavigation_ItsGuideInMedia()
         {
             var config = Shipped();
             var entries = Stack(config, LampMilitary);
-            Assert.AreEqual(6, entries.Count, "precondition: all six authored blocks build");
+            Assert.AreEqual(4, entries.Count, "precondition: its four blocks build (its gallery and zoom picture are retired)");
 
             var model = CardNavModel.Build(entries, BlockRegistry.Shared, config.card_settings);
-            CollectionAssert.AreEquivalent(new[] { "block_2", "block_3", "block_4", "block_5", "block_6" }, AllTargets(model));
-            Assert.AreEqual(5, model.TargetCount);
-            Assert.IsFalse(model.ShowsNavigation, "5 < 8: the card scrolls, no navigation element");
+            CollectionAssert.AreEquivalent(new[] { "block_2", "block_3", "block_5" }, AllTargets(model));
+            Assert.AreEqual(3, model.TargetCount);
+            Assert.IsFalse(model.ShowsNavigation, "3 targets, under Show Navigation From: the card scrolls, no navigation element");
             CollectionAssert.AreEqual(new[] { BuiltInFamilies.About, BuiltInFamilies.Media }, Keys(model.Sections));
-            CollectionAssert.AreEqual(new[] { 2, 3 }, model.Sections.Select(s => s.Count), "the guide joins Media (DC-16)");
+            CollectionAssert.AreEqual(new[] { 2, 1 }, model.Sections.Select(s => s.Count), "the guide joins Media (DC-16)");
         }
 
         [Test]
@@ -241,8 +231,6 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(CardNavModel.Build(null, BlockRegistry.Shared, null).ShowsNavigation, "no stack at all: an empty model, never a throw");
         }
 
-        // The shared registry's families and kinds, the very same definitions, each drawn by a plain view (what a block draws is beside
-        // the point of a test about which blocks the stack hides)
         private static BlockRegistry PlainCopyOfTheSharedRegistry()
         {
             var plain = new BlockRegistry();
@@ -254,9 +242,6 @@ namespace TileStories.Editor.Tests
             return plain;
         }
 
-        // _3.2 step 3 (its [step 3] TODO): the REAL stack hides a block on the SAME call the model leaves it out on
-        // (NavOntologyRule.WaitsToBeRevealed) with the SAME predicate (the stack's IsRevealed, which the sheet hands CardNavModel.Build),
-        // so the stack and the navigation can never disagree -- for The Lamp's waiting block, and for it once revealed
         [Test]
         public void TheStackAndTheModel_AnswerAWaitingBlockWithOneCall_BeforeAndAfterItsReveal()
         {
@@ -279,7 +264,6 @@ namespace TileStories.Editor.Tests
                 Assert.AreEqual(!revealed, waits, "precondition, " + when + ": block_44 (Show After Reading) waits exactly until it is revealed");
                 Assert.AreEqual(waits, stack.SlotOfBlock("block_44").style.display.value == DisplayStyle.None, when + ": the stack hides it on that answer");
                 Assert.AreEqual(!waits, AllTargets(model).Contains("block_44"), when + ": the model leaves it out on that same answer");
-                // - the sticky action has no slot to hide while the bar's Sticky Action leaves it out (_3.3 P3d: Automatic under the default bottom bar)
                 bool sticky = NavBarRule.StickyActionShown(config.card_settings.navigation);
                 foreach (var entry in entries.Where(e => (sticky || !e.Definition.IsFooter(e.Variant))))
                     Assert.AreEqual(NavOntologyRule.WaitsToBeRevealed(entry, stack.IsRevealed),
@@ -287,7 +271,6 @@ namespace TileStories.Editor.Tests
             }
         }
 
-        // An app registers a family between two built-in ones (Order 35) and a kind in it: it is navigated like any other
         [Test]
         public void AnAppFamilyAndItsKind_GetTheirOwnSection_WhereTheFamilysOrderPutsIt_LabelledByTheAppsKey()
         {
@@ -302,7 +285,6 @@ namespace TileStories.Editor.Tests
 
             var config = ShippedByFamily();
             var lamp = config.pois.Single(p => p.id == Lamp);
-            // - two app blocks authored early in The Lamp's card (an in-memory copy; no identity field touched): by_family moves them
             lamp.card.blocks.Insert(3, new BlockInstanceData { key = "block_app_1", kind = "workshop_note" });
             lamp.card.blocks.Insert(8, new BlockInstanceData { key = "block_app_2", kind = "workshop_note" });
 
@@ -312,13 +294,11 @@ namespace TileStories.Editor.Tests
             CollectionAssert.AreEqual(new[] { "block_app_1", "block_app_2" }, workshop.Targets);
             CollectionAssert.AreEqual(new[] { "workshop_note" }, workshop.Kinds.Select(k => k.Key));
             Assert.AreEqual("app_family_workshop", workshop.LabelKey, "the app's own label key");
-            Assert.AreEqual(keys.IndexOf(BuiltInFamilies.Media) + 1, keys.IndexOf("workshop"), "right after Media (30, with AR 35 and the guide 40 in it)");
+            Assert.AreEqual(keys.IndexOf(BuiltInFamilies.Media) + 1, keys.IndexOf("workshop"), "right after Media (30, with the guide 40 in it)");
             Assert.AreEqual(keys.IndexOf("workshop") + 1, keys.IndexOf(BuiltInFamilies.Play), "right before Play (60)");
         }
 
-        // Show Navigation From on the real counts: exactly at Lamp - Military's 5 targets (inside the 2..30 range), and the clamp --
-        // any value above 30 reads as 30, so The Lamp's 56 targets always show; a 0 reads as 2, so a card with none never does
-        [TestCase(LampMilitary, 5, true), TestCase(LampMilitary, 6, false), TestCase(LampMilitary, 8, false)]
+        [TestCase(LampMilitary, 3, true), TestCase(LampMilitary, 4, false), TestCase(LampMilitary, 8, false)]
         [TestCase(Lamp, 30, true), TestCase(Lamp, 57, true), TestCase(Lamp, 100, true)]
         [TestCase(LampReligious, 0, false), TestCase(LampReligious, 2, false)]
         public void ShowNavigationFrom_TurnsTheNavigationOnExactlyAtItsCount(string poiId, int minBlocks, bool shows)
@@ -328,7 +308,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(shows, Model(config, poiId).ShowsNavigation, poiId + " with Show Navigation From " + minBlocks);
         }
 
-        // Bar Slots on The Lamp's 5 sections: below 5 slots the bar shows (slots - 1) and More names EXACTLY the rest, in order
         [TestCase(4, 3), TestCase(3, 2), TestCase(0, 2)]
         public void BarSlots_TurnTheLastSlotIntoMore_ListingExactlyTheOverflowSections(int maxSlots, int inBar)
         {
@@ -344,8 +323,6 @@ namespace TileStories.Editor.Tests
                     Keys(model.MoreSections), "4 slots: About, Stories, Media + More");
         }
 
-        // When the sections fit, no More: the default 5 slots hold The Lamp's 5 sections; the Block Library switching off AR, Play and
-        // Community's kinds leaves 4
         [Test]
         public void BarSlots_WithEverySectionFitting_ShowAllAndNoMore()
         {
@@ -367,9 +344,6 @@ namespace TileStories.Editor.Tests
             CollectionAssert.IsEmpty(military.MoreSections);
         }
 
-        // ---------------- runs (_3.3 R10.7: what the spy reads) ----------------
-
-        // The wall's config at the authored Block Order (end_families_last: authored, the Sources last; the default before DC-04)
         private static WallConfigData ShippedEndFamiliesLast()
         {
             var config = Shipped();
@@ -377,7 +351,6 @@ namespace TileStories.Editor.Tests
             return config;
         }
 
-        // The runs cut by hand from the model's own targets and SectionOf: a new run wherever the section changes
         private static List<(int Section, string First)> RunsByHand(CardNavModel model)
         {
             var runs = new List<(int, string)>();
@@ -393,8 +366,6 @@ namespace TileStories.Editor.Tests
 
         private static List<string> RunKeys(CardNavModel model) => model.Runs.Select(r => model.Sections[r.Section].Key).ToList();
 
-        // The Lamp at the default order interleaves its families: Visit (block_28) before Media, Visit back at block_37, Media back at
-        // block_58 -- each comeback a run of its own, every target in exactly one run, two neighbouring runs never of one section
         [Test]
         public void TheLamp_AtTheAuthoredOrder_IsCutIntoRuns_AFamilyThatComesBackHasARunPerStretch()
         {
@@ -404,20 +375,17 @@ namespace TileStories.Editor.Tests
                 Assert.AreNotEqual(model.Runs[i - 1].Section, model.Runs[i].Section, "runs " + (i - 1) + " and " + i + ": two neighbours are two sections");
             var keys = RunKeys(model);
             Assert.Greater(model.Runs.Count, model.Sections.Count, "precondition: interleaved -- more runs than sections");
-            Assert.AreEqual(2, keys.Count(k => k == "visit"), "Visit comes back once: two runs");
-            Assert.AreEqual(4, keys.Count(k => k == "media"), "Media comes back three times (AR and the guide read as Media, DC-16): four runs");
-            CollectionAssert.AreEqual(new[] { "block_28", "block_37" }, model.Runs.Where((r, i) => keys[i] == "visit").Select(r => r.FirstTarget), "Visit's runs start at its practical info and its wall locator");
-            CollectionAssert.AreEqual(new[] { "block_29", "block_51", "block_55", "block_58" }, model.Runs.Where((r, i) => keys[i] == "media").Select(r => r.FirstTarget),
-                "Media's at its first gallery, its AR blocks, the audio player and its first 3D model");
-            Assert.AreEqual("visit", keys[keys.IndexOf("media") - 1], "the first Media run follows the first Visit run (a Visit -> Media -> Visit stretch)");
-            Assert.AreEqual("visit", keys[keys.IndexOf("media") + 1]);
-            // - a section's first target is its first run's: a jump to the section lands on its FIRST stretch
+            CollectionAssert.AreEqual(new[] { "about", "stories", "visit", "play", "stories", "visit", "about", "media", "about", "visit" }, keys,
+                "the authored order, section by section");
+            CollectionAssert.AreEqual(new[] { "block_28", "block_51", "block_62" }, model.Runs.Where((r, i) => keys[i] == "visit").Select(r => r.FirstTarget),
+                "Visit's runs start at its practical info, its show-on-wall blocks (AR reads as Visit) and its place in AR");
+            CollectionAssert.AreEqual(new[] { "block_55" }, model.Runs.Where((r, i) => keys[i] == "media").Select(r => r.FirstTarget), "Media: the audio player alone");
+            CollectionAssert.AreEqual(new[] { "block_13", "block_53", "block_17" }, model.Runs.Where((r, i) => keys[i] == "about").Select(r => r.FirstTarget),
+                "About's at its status, its size comparison and its actions, the guide between the last two");
             for (int s = 0; s < model.Sections.Count; s++)
                 Assert.AreEqual(model.Sections[s].Targets[0], model.Runs.First(r => r.Section == s).FirstTarget, model.Sections[s].Key + ": its first target opens its first run");
         }
 
-        // At the default order one block is enough to interleave: the golden card's fun fact (About) authored after its zoom picture comes
-        // back as a second About run, right after Media (the case is built here: the shipped card keeps About together)
         [Test]
         public void AtTheAuthoredOrder_OneAboutBlockAuthoredAfterMedia_OpensAboutAgain()
         {
@@ -425,16 +393,14 @@ namespace TileStories.Editor.Tests
             var golden = config.pois.Single(p => p.id == ReferenceCard.Golden);
             var fun = golden.card.blocks.Single(b => b.key == ReferenceCard.BlockOf(BuiltInBlocks.FunFactKind));
             golden.card.blocks.Remove(fun);
-            golden.card.blocks.Insert(golden.card.blocks.FindIndex(b => b.key == ReferenceCard.BlockOf(BuiltInBlocks.ZoomImageKind)) + 1, fun);
+            golden.card.blocks.Insert(golden.card.blocks.FindIndex(b => b.key == ReferenceCard.BlockOf(BuiltInBlocks.AudioGuideKind)) + 1, fun);
             var model = Model(config, ReferenceCard.Golden);
             var keys = RunKeys(model);
-            Assert.AreEqual(2, keys.Count(k => k == "about"), "About: its facts and story, then the fun fact after the pictures");
+            Assert.AreEqual(2, keys.Count(k => k == "about"), "About: its facts and story, then the fun fact after the audio guide");
             Assert.AreEqual(fun.key, model.Runs.Where((r, i) => keys[i] == "about").Last().FirstTarget, "the second About run is the fun fact");
             Assert.AreEqual("media", keys[keys.LastIndexOf("about") - 1], "right after Media");
         }
 
-        // Grouped by family: one run per section, run i = section i opening at its first target -- the spy reads the very same tops as
-        // before runs existed, so nothing moves on a by-family card
         [Test]
         public void ByFamily_EverySectionIsOneRun_RunIIsSectionIAtItsFirstTarget([Values("lamp", "painting")] string poi)
         {
@@ -448,8 +414,6 @@ namespace TileStories.Editor.Tests
             }
         }
 
-        // DC-97: the bar's action items come before its groups -- the Guide ("menu") by default, resolved through the app's registry in the
-        // card's scope; an action the registry does not offer in the card is dropped; no registry, no actions
         [Test]
         public void TheBarsActions_AreTheGuideByDefault_ResolvedInTheCardsScope()
         {

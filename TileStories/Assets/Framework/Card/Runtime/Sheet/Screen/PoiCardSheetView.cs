@@ -2,6 +2,7 @@
 // Holds the grab strip, kit head, header and block stack; over the wall, taps pass through to the world.
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using TileStories.LookKit;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -83,8 +84,9 @@ namespace TileStories.Card
             if (on && family != null)
                 foreach (var sheet in Stack.Sheets.All)
                     if (sheet.Family != null && sheet.Family.Key == family) { start = sheet.Open; break; }
-            bool tiled = start != null && start.StartTiles.style.display == DisplayStyle.Flex && !wall;
-            var tiles = start?.StartTileOptions;
+            var tiledSheet = on && family != null && start == null ? Stack.Sheets.All.FirstOrDefault(s => s.Open.StartTiles.style.display == DisplayStyle.Flex) : null;
+            bool tiled = (start ?? tiledSheet?.Open)?.StartTiles.style.display == DisplayStyle.Flex && !wall;
+            var tiles = start?.StartTileOptions ?? tiledSheet?.Open.TileOptionsFor(BlockRegistry.Shared.TryGetFamily(family, out var own) ? own.ColorToken : null);
             if (tiled) _pageStrip.Options = new TileRowOptions { Colour = tiles.Colour, Paper = tiles.Paper, Size = tiles.Size, Joint = tiles.Joint };
             PageStrip.style.display = tiled ? DisplayStyle.Flex : DisplayStyle.None;
             PageSlot.style.display = on ? DisplayStyle.Flex : DisplayStyle.None;
@@ -95,6 +97,7 @@ namespace TileStories.Card
             Stack.Scroll.style.visibility = on ? Visibility.Hidden : StyleKeyword.Null;
             Flow.TitleIn(on || Stack.BarShowsTitle);
             UpdateBarOverHero();
+            Slots.Bar?.ChooseFamily(on ? family : null);
         }
 
         private void PlacePageRoom()

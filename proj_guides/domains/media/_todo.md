@@ -21,3 +21,6 @@ Só o que não é dos §1–13 (esses estão em `_media.md`). Cada uma com dono 
 - Parede Panorama: as palavras do castelo (`castelo_de_sao_jorge.json` e os registos que recebeu) têm células sem língua (`"|expert"`); o movimento copiou-as tal como estão. **Rec.:** corrigir as chaves para `en|…`/`pt|…` na próxima ronda que mexa nos dados da Panorama.
 - Castle Keep (`lamp_military`): as legendas e créditos da sua galeria diferiam das do St George's Castle; o registo de cada ficheiro é um só e ficou com as do castelo (o primeiro lugar). **Rec.:** se o autor quiser palavras por lugar, a Média decide uma legenda por conjunto (pergunta para o líder da Média).
 - **Da U-CARD-MEDIA-DATA (28 Dez):** a página do item mostra o nome do ficheiro como título quando o registo não tem nome nem legenda de uma frase (`castle_then.jpg`, `paco_before_1755.jpg` na ligação do ponto 2) → regra do título (frase da legenda, senão o tipo), não nos dados · a página do vídeo não tem a fila de capítulos do md-03, embora os dados já tenham 3.
+
+## U-CARD-MEDIA-PREVIEW (28 Dez)
+- lamp has no shippable 3D model (room scan is Editor-only, 15 MB) — the Média 3D round needs a light model under the 8 MB budget before m_lamp_11 returns to media.items.

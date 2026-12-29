@@ -1,5 +1,5 @@
 // The media grid (U-CL C7): rows of media tiles, columns and holes.
-// Fill: the grid has a given height and its rows and column tiles share it (a mosaic block). PlaceCell: any part as an equal cell.
+// Fill: the grid has a given height and its rows and column tiles share it (a mosaic block); Height: best · cell · wide, the Best of, a strip, the wow's row. PlaceCell: an equal cell.
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
@@ -15,6 +15,23 @@ namespace TileStories.Services
 
         [UxmlAttribute] public bool Dense { get => ClassListContains(Block + "--dense"); set => EnableInClassList(Block + "--dense", value); }
         [UxmlAttribute] public bool Fill { get => ClassListContains(Block + "--fill"); set => EnableInClassList(Block + "--fill", value); }
+
+        public static readonly string[] Heights = { "", "best", "cell", "wide" };
+        private string _height = "";
+
+        [UxmlAttribute] public string Height
+        {
+            get => _height;
+            set
+            {
+                if (_height.Length > 0) RemoveFromClassList(Block + "--height-" + _height);
+                _height = System.Array.IndexOf(Heights, value) > 0 ? value : "";
+                if (_height.Length == 0) return;
+                AddToClassList(Block + "--height-" + _height);
+                Fill = true;
+            }
+        }
+
         [UxmlAttribute] public bool BigSpan { get => ClassListContains(Block + "--big-span"); set => EnableInClassList(Block + "--big-span", value); }
 
         public VisualElement AddRow()

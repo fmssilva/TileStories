@@ -42,7 +42,8 @@ namespace TileStories.Card
             Settings = navSettings?.bar ?? new CardNavBarSettings();
             var items = NavBarRule.Items(navSettings, BlockRegistry.Shared);
             _entries = NavBarRule.Entries(items, model?.Targets, block =>
-                nav != null && nav.TryGetEntry(block, out var entry) ? entry.Family : null);
+                nav != null && nav.TryGetEntry(block, out var entry) ? entry.Family : null,
+                context?.PlaceMedia?.Items?.Count > 0 ? new[] { BuiltInFamilies.Media } : null);
             _actions = model?.Actions ?? System.Array.Empty<ShownItem>();
             _place = context?.Poi?.id;
             var looks = new List<TsNavBar.ItemLook>();
@@ -166,6 +167,13 @@ namespace TileStories.Card
                 if (Drawing.ChosenIndex >= 0) Drawing.Choose(-1);
             }
             else if (Drawing.ChosenIndex < 0) OnCurrentBlockChanged(_nav.CurrentBlock);
+        }
+
+        public void ChooseFamily(string family)
+        {
+            int index = _entries.FindIndex(e => e.Item.Families != null && e.Item.Families.Count > 0 && e.Item.Families[0] == family);
+            if (index >= 0) Drawing.Choose(index + _actions.Count);
+            else if (_nav != null) OnCurrentBlockChanged(_nav.CurrentBlock);
         }
 
         private void OnCurrentBlockChanged(string block)

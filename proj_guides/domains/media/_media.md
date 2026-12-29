@@ -428,7 +428,7 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 | Modo de realce por item (points_look): substituído pelo realce único decidido (21 Dez, §13): cor por número, linha azul + brilho branco, moldura dourada, parte 3D pintada suave; sem modo por item | ✓ | `TsPointLayer` (kit) + `TsPointMarker`; `PartsOverlayRule` (tinta); U-MD-B1-FIX | MD-647, 665 |
 
 - **Peças:** `TsPointLayer` (os pontos com o escolhido), `TsCommandRows`.
-- **Código:** `Framework/Media/Runtime/Page/Pieces/` (`ModelPiece`), `PartsOverlayRule`, `ModelTourRule`, `TurntableRule` (uma só sensibilidade do arrasto: `ModelTurntableBlockView.DegreesPerPixel` e `ModelPiece.DegreesPerUnit` apontam para `TurntableRule.DegreesPerPoint` = 0,3)
+- **Código:** `Framework/Media/Runtime/Page/Pieces/` (`ModelPiece`), `PartsOverlayRule`, `ModelTourRule`, `TurntableRule` (uma só sensibilidade do arrasto: `ModelPiece.DegreesPerUnit` aponta para `TurntableRule.DegreesPerPoint` = 0,3)
 - **Editor:** 5.1 › 3D model (Entry view · Parts · Tour) · 1.2.9 › 3D stage
 - **Dados:** `model`
 - **Settings:** posição da visita guiada (`ts.media.resume.<id>`).
@@ -751,7 +751,7 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 - **Fica:** no cartão: bloco com 3 mosaicos (1 + 2), logo a seguir aos Quick Facts (MD-669/676).
 - **Comporta-se:** tocar em qualquer parte do bloco abre a galeria (MD-697). Só o primeiro mosaico toca sozinho.
 - **Peças:** `TsMediaGrid`, `TsDemoHand`.
-- **Código:** `Card` (`GalleryBlockView`), `MediaHighlightsRule`
+- **Código:** `Card` (`MediaPreviewView`), `MediaHighlightsRule`
 - **Editor:** 1.2.9 › Best of · 3.3.4
 - **Dados:** `highlight`
 - **Prova:** print ao lado deste; `MediaEntriesSceneTests`, `MediaBestOfPrintsTests`

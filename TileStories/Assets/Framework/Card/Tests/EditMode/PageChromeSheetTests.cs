@@ -1,5 +1,5 @@
 // The Page Chrome on a real sheet with the shipped cards.
-// TearDown closes every sheet, so a gyro panorama gives the device sensor back (static count).
+// TearDown closes every sheet a test opened.
 using System;
 using System.IO;
 using System.Linq;
@@ -54,7 +54,7 @@ namespace TileStories.Editor.Tests
             var wall = Shipped();
             var sheet = Sheet();
             var context = ShowCard(sheet, wall, "lamp");
-            sheet.OpenFullView("block_58");
+            sheet.OpenFullView("block_23");
             var back = sheet.Takeover.Back;
             var close = sheet.Takeover.CloseAll;
             Assert.AreEqual("", back.text, "no word on ‹");
@@ -74,13 +74,13 @@ namespace TileStories.Editor.Tests
             var sheet = Sheet();
             var context = ShowCard(sheet, wall, "lamp");
             var model = sheet.Nav.Model;
-            var siblings = FullViewSiblingRule.Siblings(model, BlockRegistry.Shared, "block_58").ToList();
-            sheet.OpenFullView("block_58");
+            var siblings = FullViewSiblingRule.Siblings(model, BlockRegistry.Shared, "block_23").ToList();
+            sheet.OpenFullView("block_23");
             var takeover = sheet.Takeover;
             var foot = sheet.FullView.Foot;
-            int at = siblings.IndexOf("block_58");
+            int at = siblings.IndexOf("block_23");
             Assert.IsTrue(FootIsOnThePage(sheet), "the foot is at the end of the page's scroll");
-            Assert.AreSame(sheet.FullView.Scroll.contentContainer[sheet.FullView.Scroll.contentContainer.childCount - 1], foot, "the LAST thing on the page");
+            Assert.AreSame(sheet.FullView.Scroll.contentContainer[sheet.FullView.Scroll.contentContainer.childCount - 1], foot.Root, "the LAST thing on the page");
             Assert.AreEqual(context.Strings.Get(CardStrings.Keys.PagePrevious), foot.PreviousLabel.text);
             Assert.AreEqual(context.Strings.Get(CardStrings.Keys.PageNext), foot.NextLabel.text);
             Assert.AreEqual(sheet.Nav.RowOf(siblings[at - 1]).Words, foot.PreviousName.text, "Previous names the block before");
@@ -111,7 +111,7 @@ namespace TileStories.Editor.Tests
             sheet.OpenFullView(listen.Targets[0]);
             Assert.AreEqual(1, sheet.Takeover.PageCount, "precondition: Listen is a family of one");
             Assert.IsFalse(FootIsOnThePage(sheet), "nothing to turn to: no foot");
-            sheet.OpenFullView("block_58");
+            sheet.OpenFullView("block_23");
             Assert.IsTrue(FootIsOnThePage(sheet));
             Assert.IsTrue(sheet.Sheet.Back(true));
             Assert.IsFalse(FootIsOnThePage(sheet), "closed: the foot left the page");
@@ -123,13 +123,13 @@ namespace TileStories.Editor.Tests
             var wall = Shipped();
             var sheet = Sheet();
             ShowCard(sheet, wall, "lamp");
-            sheet.OpenFullView("block_58");
+            sheet.OpenFullView("block_23");
             Assert.IsTrue(FootIsOnThePage(sheet), "precondition: the foot shows");
             sheet.Hide();
 
             wall.card_settings.components.page_chrome_prev_next = false;
             ShowCard(sheet, wall, "lamp");
-            sheet.OpenFullView("block_58");
+            sheet.OpenFullView("block_23");
             Assert.IsFalse(FootIsOnThePage(sheet), "Previous / Next off: no foot");
             Assert.AreNotEqual("", sheet.Takeover.TitleText, "the head is always whole (NB-81)");
             Assert.IsTrue(sheet.FullView.TurnsBetweenBlocks, "the sibling swipe and the chips are unchanged");

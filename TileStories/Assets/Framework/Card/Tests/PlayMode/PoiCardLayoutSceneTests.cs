@@ -18,15 +18,8 @@ using TileStories.Wall;
 namespace TileStories.Tests
 {
     // Phase B of step 13 (_3.2 section 6.1, the accordion and tabs layouts) on the REAL LivingRoomScene with real taps, real drags and a
-    // real Escape, and the card's REAL owners (the preview stage loading the real glb; the video owner over a stand-in picture device, as in
+    // real Escape, and the card's REAL owners (the video owner over a stand-in picture device, as in
     // every video scene test). The layout is pushed through the live seam, as the POI Editor's Layout row does. Asserted on the stack, the
-    // controller and the OWNERS, never on pixels:
-    //   - accordion: every target of The Lamp is a row holding no view and no file; a real tap opens one (its view and the preview owner's
-    //     slot), with Open One At A Time a second tap closes the first (the owner gives its slot back) and the tapped row keeps its place;
-    //     Escape folds the row opened last before the sheet moves
-    //   - tabs: one section at a time, the others set aside; with the Navigation Bar off and neither a Top nor a Bottom element the card
-    //     uses the Family Pager, whose real taps switch sections; a card with nothing to switch between scrolls; back to Scroll, every block
-    //     is whole again
     [Category("Card")]
     public class PoiCardLayoutSceneTests : SearchSceneFixture
     {
@@ -60,7 +53,6 @@ namespace TileStories.Tests
             _videoOut = new ManualVideoOutput();
             _video = new CardVideoService(_videoOut, () => Card.Media);
             Card.UseVideoService(_video);
-            // - the language chip's pick is remembered in this throwaway state, never in the developer's own PlayerPrefs
             Card.State = new CardLocalState(new MemoryCardStateStore(), FindHost.Of(Session).SearchConfig.wall_id);
             yield break;
         }
@@ -77,9 +69,6 @@ namespace TileStories.Tests
             yield break;
         }
 
-        // ---------------- helpers ----------------
-
-        // The wall's navigation edited and pushed through the live seam, as a POI Editor row does
         protected IEnumerator UseNavigation(Action<CardNavigationSettings> edit)
         {
             var copy = ConfigCopy();
@@ -105,12 +94,10 @@ namespace TileStories.Tests
             Assert.AreEqual(rest, Sheet.Root.layout.height, OnePixel, "precondition: the sheet rests at its full height");
         }
 
-        // `target` in the card's view and still for three frames (a long scroll collapses the header for a few frames after it)
         protected IEnumerator InViewAndStill(VisualElement target)
         {
             Rect last = default;
             int still = 0;
-            // - "in view" = where a finger reaches it: not under the floating header or strip (_3.3 S4a), not under the bottom area
             for (int frame = 0; frame < 240 && still < 3; frame++)
             {
                 var reach = CardTestInput.ReachableStack(Sheet);
@@ -125,7 +112,6 @@ namespace TileStories.Tests
                 "precondition: " + target.name + " is inside the reachable part of the card: " + target.worldBound + " in " + CardTestInput.ReachableStack(Sheet));
         }
 
-        // A real tap on a compact row's line, scrolled into view and still first
         protected IEnumerator TapRow(string key)
         {
             var row = Stack.CompactRowOf(key);
@@ -135,11 +121,9 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle(0.2f);
         }
 
-        // Real taps on the Family Pager's arrows (the tabs layout's own switch while the Navigation Bar is off) until section `index` shows
         protected IEnumerator ShowSection(int index)
         {
             Assert.IsNotNull(Pager, "precondition: the top slot holds the Family Pager");
-            // - _3.3 S4a: the strip is chrome and waits for the hero (the screen at Full): a reader taps it once the picture is read away
             if (Sheet.Slots.Top.ClassListContains(CardChromeView.TopHiddenClass)) yield return CardTestInput.PastTheHero(Sheet);
             Assert.IsFalse(Sheet.Slots.Top.ClassListContains(CardChromeView.TopHiddenClass), "precondition: the strip shows (offset "
                 + Scroll.scrollOffset.y + ", hero bottom " + Sheet.Stack.HeaderView?.HeroBottom() + ")");
@@ -154,7 +138,6 @@ namespace TileStories.Tests
             Assert.AreEqual(index, Pager.CurrentIndex, "the pager reached section " + index);
         }
 
-        // A real press and release of Escape on an Input System keyboard (where Android's Back arrives), under BackgroundSafeInput
         protected IEnumerator PressEscape()
         {
             if (_keyboard == null)
@@ -170,16 +153,12 @@ namespace TileStories.Tests
 
         protected int SectionIndex(string family) => Nav.Model.Sections.ToList().FindIndex(s => s.Key == family);
 
-        // ---------------- the accordion ----------------
-
         [UnityTest]
         public IEnumerator Accordion_EveryTargetIsAnEmptyRow_ARealTapOpensOne_OneAtATimeClosesTheOther_AndEscapeFoldsItBeforeTheSheetMoves()
         {
             yield return UseNavigation(nav => { nav.layout = CardOptions.LayoutAccordion; nav.accordion_one_open = true; });
             yield return OpenFull(Lamp);
             var targets = Nav.Model.Targets;
-            // - the count follows the Lamp's data (a block or a synthesized Best of added moves it); the case needs two targets to open one
-            //   and then another, and every target is checked below
             Assert.Greater(targets.Count, 1, "precondition: The Lamp has targets enough to open one and then another (it has " + targets.Count + ")");
             foreach (string key in targets)
             {
@@ -189,35 +168,29 @@ namespace TileStories.Tests
             }
             foreach (string whole in new[] { "block_15", "block_16" })
                 Assert.IsNotNull(Stack.ViewOfBlock(whole), whole + ": the sources, no target, stay whole");
-            CollectionAssert.IsEmpty(Card.PreviewService.HeldKeys, "no 3D / 360 slot held while every row is folded");
 
-            // - a real tap opens the inline model's row: its view and the owner's slot
-            yield return TapRow("block_59");
-            Assert.IsTrue(Stack.IsExpanded("block_59"), "the real tap opened it");
-            CollectionAssert.AreEquivalent(new[] { "block_59" }, Card.PreviewService.HeldKeys, "the preview owner holds the row's slot");
+            yield return TapRow("block_40");
+            Assert.IsTrue(Stack.IsExpanded("block_40"), "the real tap opened it");
+            Assert.IsNotNull(Stack.ViewOfBlock("block_40"), "its view is bound");
+            Assert.Greater(Stack.HeldMediaOf("block_40"), 0, "and its picture loaded");
 
-            // - Open One At A Time: a real tap on another row closes the first -- the owner gives its slot back -- and the tapped row stays put
             var textRow = Stack.CompactRowOf("block_2");
             yield return InViewAndStill(textRow.Toggle);
             float before = textRow.Toggle.worldBound.yMin;
             yield return CardTestInput.Tap(textRow.Toggle.panel, textRow.Toggle.worldBound.center);
             yield return CardTestInput.Settle(0.3f);
             Assert.IsTrue(Stack.IsExpanded("block_2"), "the second row opened");
-            Assert.IsFalse(Stack.IsExpanded("block_59"), "and the first closed for it");
+            Assert.IsFalse(Stack.IsExpanded("block_40"), "and the first closed for it");
             CollectionAssert.AreEqual(new[] { "block_2" }, Stack.OpenRows, "exactly one row open");
-            CollectionAssert.IsEmpty(Card.PreviewService.HeldKeys, "the closed row's preview slot given back");
-            Assert.AreEqual(0, Stack.HeldMediaOf("block_59"), "and its files");
+            Assert.AreEqual(0, Stack.HeldMediaOf("block_40"), "the closed row's files given back");
             Assert.AreEqual(before, textRow.Toggle.worldBound.yMin, OnePixel, "the tapped row kept its place on the screen (no auto-scroll)");
 
-            // - Escape: the open row folds, the sheet stays; the next Escape lowers it
             yield return PressEscape();
             Assert.IsFalse(Stack.IsExpanded("block_2"), "Escape folded the open row");
             Assert.AreEqual(SheetStopRule.Stop.Full, Sheet.Stop, "and the card stayed at full");
             yield return PressEscape();
             Assert.AreEqual(SheetStopRule.Stop.Half, Sheet.Stop, "nothing open: the next Escape lowers the card");
         }
-
-        // ---------------- the tabs layout's own switch ----------------
 
         [Ignore("redesign: the Family Pager as the top slot with the bar off; the kept navigation elements' rebuild after the pilot, M12a")]
         [UnityTest]
@@ -245,7 +218,6 @@ namespace TileStories.Tests
             Assert.AreEqual(CardOptions.LayoutScroll, Sheet.Layout.Effective, "nothing to switch between: it scrolls");
             foreach (string key in Nav.Model.Targets) Assert.IsFalse(Stack.IsParked(key), key + " is not set aside");
 
-            // - live: back to Scroll, every block of The Lamp is back, whole
             yield return OpenFull(Lamp);
             yield return UseNavigation(nav => nav.layout = CardOptions.LayoutScroll);
             foreach (string key in Nav.Model.Targets)

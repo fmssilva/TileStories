@@ -21,9 +21,9 @@ namespace TileStories.Editor.Tests
         private static POIData Place(float? heading, string file = File)
         {
             var place = new POIData { id = "lamp", name = new List<ScopeCell> { new ScopeCell("en", "The lamp") } };
-            var block = new BlockInstanceData { key = "block_1", kind = BuiltInBlocks.Panorama360Kind };
-            block.fields.Add(new BlockFieldValue { key = BuiltInBlocks.Panorama360PanoramaField, asset = file });
-            if (heading.HasValue) block.fields.Add(new BlockFieldValue { key = BuiltInBlocks.Panorama360StartHeadingField, number = heading.Value });
+            var block = new BlockInstanceData { key = "block_1", kind = RetiredMediaBlocks.Panorama360Kind };
+            block.fields.Add(new BlockFieldValue { key = RetiredMediaBlocks.Panorama360PanoramaField, asset = file });
+            if (heading.HasValue) block.fields.Add(new BlockFieldValue { key = RetiredMediaBlocks.Panorama360StartHeadingField, number = heading.Value });
             place.card.blocks.Add(block);
             return place;
         }
@@ -81,7 +81,7 @@ namespace TileStories.Editor.Tests
             MediaRecordsMove.Apply(docs, MediaRecordsMove.Plan(docs, MediaRecordsMove.Moves.StartHeading));
             var record = docs.Items(WallRegistrations.Media).Single();
             Assert.AreEqual(90f, record.panorama.entry_view.yaw, "the record holds the view");
-            Assert.IsFalse(place.card.blocks[0].fields.Any(f => f.key == BuiltInBlocks.Panorama360StartHeadingField), "the field left the block (MD-494)");
+            Assert.IsFalse(place.card.blocks[0].fields.Any(f => f.key == RetiredMediaBlocks.Panorama360StartHeadingField), "the field left the block (MD-494)");
             Assert.IsEmpty(MediaRecordsMove.Plan(docs, MediaRecordsMove.Moves.StartHeading), "a second run: nothing to move");
         }
 
@@ -91,8 +91,8 @@ namespace TileStories.Editor.Tests
             var config = TestWall.Load();
             var docs = new WallDocumentSet { Config = config };
             Assert.IsEmpty(MediaRecordsMove.Plan(docs, MediaRecordsMove.Moves.StartHeading), "the run on the LivingRoom (U-MD8b) left no Start Heading");
-            Assert.IsFalse(config.pois.SelectMany(p => p.card.blocks).Any(b => b.kind == BuiltInBlocks.Panorama360Kind
-                && b.fields.Any(f => f.key == BuiltInBlocks.Panorama360StartHeadingField)), "no panorama_360 block keeps the field");
+            Assert.IsFalse(config.pois.SelectMany(p => p.card.blocks).Any(b => b.kind == RetiredMediaBlocks.Panorama360Kind
+                && b.fields.Any(f => f.key == RetiredMediaBlocks.Panorama360StartHeadingField)), "no panorama_360 block keeps the field");
         }
     }
 }

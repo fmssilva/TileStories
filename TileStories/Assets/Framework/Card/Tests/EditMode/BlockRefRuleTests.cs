@@ -13,12 +13,10 @@ namespace TileStories.Editor.Tests
     // BlockRefRule (_3.2 step 4) on the SHIPPED LivingRoom wall through the REAL BlockStackBuilder: the blocks a BlockRef can take the
     // visitor to are exactly the shown blocks of the scrolling stack -- The Lamp's header, its sticky footer
     // button and its Show After Reading question (until revealed) are not -- and Check names why a pick leads nowhere. Plus the
-    // definition side: BlockRegistry.Validate refuses a broken BlockRef field the way it refuses any other broken field.
     [Category("Card")]
     public class BlockRefRuleTests
     {
         private const string Lamp = "lamp";
-        // The Lamp's blocks the card draws OUTSIDE what scrolls, or hides until the card is read (config.json, checked below)
         private const string Header = "block_1";
         private const string StickyFooter = "block_19";
         private const string WaitsForReading = "block_44";
@@ -65,7 +63,6 @@ namespace TileStories.Editor.Tests
         {
             var config = Shipped();
             var poi = LampOf(config);
-            // - a block the card leaves out: a Rich Text with no words (its required Text is empty)
             poi.card.blocks.Add(new BlockInstanceData { key = "block_63", kind = BuiltInBlocks.RichTextKind, variant = "", display = CardOptions.DisplayInline });
             var built = Built(config);
             var holder = Block(config, "block_18");
@@ -95,8 +92,6 @@ namespace TileStories.Editor.Tests
                 "a required BlockRef left blank makes its row incomplete");
             Assert.IsTrue(BlockFieldReader.ItemIsComplete(new BlockItemData { fields = new List<BlockItemFieldValue> { new() { key = "t", value = "block_3" } } }, new[] { sub }));
         }
-
-        // ---------------- the definition (BlockRegistry.Validate) ----------------
 
         private static BlockKindDefinition KindWith(params BlockFieldDefinition[] fields) => new()
         {
@@ -133,7 +128,6 @@ namespace TileStories.Editor.Tests
                 new BlockFieldDefinition { Key = "target", Type = BlockFieldType.BlockRef, LibraryDefault = true })));
         }
 
-        // BlankIsFine (step 10: a hotspot spot's optional Opens Block) belongs to a BlockRef, top level or in a row, and to nothing else
         [Test]
         public void Validate_AcceptsBlankIsFineOnABlockRef_AndRefusesItOnAnyOtherType()
         {
@@ -142,16 +136,11 @@ namespace TileStories.Editor.Tests
             {
                 Key = "rows", Type = BlockFieldType.Items,
                 ItemFields = new[] { new BlockFieldDefinition { Key = "target", Type = BlockFieldType.BlockRef, BlankIsFine = true } },
-            })), "inside a row, where a hotspot spot has it");
+            })), "inside a row");
             StringAssert.Contains("a blank pick is fine", BlockRegistry.Validate(KindWith(
                 new BlockFieldDefinition { Key = "words", Type = BlockFieldType.LocalizedText, BlankIsFine = true })));
             StringAssert.Contains("a blank pick is fine", BlockRegistry.Validate(KindWith(
                 new BlockFieldDefinition { Key = "who", Type = BlockFieldType.PoiRef, BlankIsFine = true })), "a PoiRef is not a BlockRef");
-            var opens = BuiltInBlocks.HotspotImage.Field(BuiltInBlocks.HotspotItemsField).ItemFields.Single(f => f.Key == BuiltInBlocks.HotspotOpensBlockField);
-            Assert.AreEqual(BlockFieldType.BlockRef, opens.Type, "the spot's jump reuses the BlockRef type and its drawer");
-            Assert.IsTrue(opens.BlankIsFine, "optional: a spot with nothing picked is the normal spot");
-            Assert.IsFalse(opens.Required, "and never required: a spot with no pick is still shown");
-            Assert.AreEqual("Opens Block", opens.Label, "the same Editor words as an Open Block action's field");
         }
 
         [Test]

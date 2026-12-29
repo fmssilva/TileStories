@@ -47,26 +47,26 @@ namespace TileStories.Editor.Tests
             var media = new ResourcesMediaSource(wall.card_settings.media_resources_path);
             var sheet = Sheet();
             ShowCard(sheet, wall, media);
-            var cards = sheet.Stack.ViewOfBlock("block_29");
-            int cardFiles = sheet.Stack.HeldMediaOf("block_29");
-            Assert.IsInstanceOf<GalleryBlockView>(cards, "precondition: The Lamp's carousel gallery, inline");
-            Assert.Greater(cardFiles, 0, "precondition: the card's gallery holds its pictures");
+            var cards = sheet.Stack.ViewOfBlock("block_40");
+            int cardFiles = sheet.Stack.HeldMediaOf("block_40");
+            Assert.IsInstanceOf<TodayMapBlockView>(cards, "precondition: The Lamp's today map, inline");
+            Assert.Greater(cardFiles, 0, "precondition: the card's map holds its picture");
             int loaded = media.LoadedCount;
 
-            sheet.OpenFullView("block_29");
+            sheet.OpenFullView("block_40");
             Assert.IsTrue(sheet.FullView.IsOpen);
-            Assert.AreEqual("block_29", sheet.FullView.BlockKey);
+            Assert.AreEqual("block_40", sheet.FullView.BlockKey);
             var full = sheet.FullView.View;
-            Assert.IsInstanceOf<GalleryBlockView>(full, "a view of the same kind");
+            Assert.IsInstanceOf<TodayMapBlockView>(full, "a view of the same kind");
             Assert.AreNotSame(cards, full, "a SECOND view: the card's own is not moved");
-            Assert.AreSame(cards, sheet.Stack.ViewOfBlock("block_29"), "the card's view is still bound in its slot");
+            Assert.AreSame(cards, sheet.Stack.ViewOfBlock("block_40"), "the card's view is still bound in its slot");
             Assert.AreSame(sheet.FullView.Scroll, full.Root.parent, "drawn in the full view's own scroll...");
             Assert.AreSame(sheet.FullView.Scroll.contentContainer, full.Root.hierarchy.parent);
             Assert.AreSame(sheet.Takeover.Page, sheet.FullView.Scroll.parent, "...on the takeover's page");
             Assert.IsTrue(full.Root.ClassListContains(BlockFullView.BlockClass), "growing to the page's height");
-            Assert.AreEqual(cardFiles, sheet.Stack.HeldMediaOf("block_29"), "the card's files are untouched");
+            Assert.AreEqual(cardFiles, sheet.Stack.HeldMediaOf("block_40"), "the card's files are untouched");
             Assert.Greater(sheet.Takeover.HeldMedia, 0, "the full view loads its own through its own scope");
-            Assert.AreEqual("In pictures", sheet.Takeover.TitleText, "the head's title: the words its row would show");
+            Assert.AreEqual("From the panel to today", sheet.Takeover.TitleText, "the head's title: the words its row would show");
 
             Assert.IsTrue(sheet.Sheet.Back(true), "Back closes the full view first");
             Assert.IsFalse(sheet.FullView.IsOpen);
@@ -75,11 +75,11 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(full.Root.ClassListContains(BlockFullView.BlockClass), "and the full view's class with it (the pool hands it to the card next)");
             Assert.AreEqual(0, sheet.Takeover.HeldMedia, "every file of the full view given back");
             Assert.AreEqual(loaded, media.LoadedCount, "the card holds exactly what it held before");
-            Assert.AreSame(cards, sheet.Stack.ViewOfBlock("block_29"), "and its view is still bound");
+            Assert.AreSame(cards, sheet.Stack.ViewOfBlock("block_40"), "and its view is still bound");
             Assert.AreEqual(SheetStopRule.Stop.Full, sheet.Stop, "the card did not move");
 
             int created = sheet.Stack.CreatedViewCount;
-            sheet.OpenFullView("block_29");
+            sheet.OpenFullView("block_40");
             Assert.AreSame(full, sheet.FullView.View, "opened again: the pooled second view");
             Assert.AreEqual(created, sheet.Stack.CreatedViewCount, "nothing new built");
             sheet.Hide();
@@ -92,7 +92,7 @@ namespace TileStories.Editor.Tests
             var wall = Shipped();
             var media = new ResourcesMediaSource(wall.card_settings.media_resources_path);
             var poi = wall.pois.Single(p => p.id == Lamp);
-            string picture = new BlockFieldReader(poi.card.blocks.Single(b => b.key == "block_33"), new WordAt("en", "expert")).ValidAsset(BuiltInBlocks.BeforeAfterBeforeField, MediaKind.Image);
+            string picture = new BlockFieldReader(poi.card.blocks.Single(b => b.key == "block_40"), new WordAt("en", "expert")).ValidAsset(BuiltInBlocks.TodayMapImageField, MediaKind.Image);
             Assert.Greater(picture.Length, 0, "precondition: a real picture of The Lamp");
             var takeover = new TakeoverView(new VisualElement());
             int heldWhenLeaving = -1, shown = 0;
@@ -163,25 +163,5 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(0, media.LoadedCount);
         }
 
-        [Test]
-        public void AVideoInTheFullView_IsTheWholePlayer_WithNoFullScreenOfItsOwnToOffer()
-        {
-            var wall = Shipped();
-            var sheet = Sheet();
-            ShowCard(sheet, wall, new ResourcesMediaSource(wall.card_settings.media_resources_path));
-            var cards = (VideoBlockView)sheet.Stack.ViewOfBlock("block_57");
-            Assert.AreEqual(CardOptions.DisplayTakeover, cards.Display, "precondition: The Lamp's chapters video is a teaser on the card");
-
-            sheet.OpenFullView("block_57");
-            var full = (VideoBlockView)sheet.FullView.View;
-            Assert.AreEqual(CardOptions.DisplayInline, full.Display, "the whole player, not a second teaser");
-            Assert.AreEqual(DisplayStyle.Flex, full.Panel.Root.style.display.value);
-            Assert.AreEqual(DisplayStyle.None, full.Panel.FullScreenButton.style.display.value, "full screen already: no button to open one again");
-            Assert.AreEqual(DisplayStyle.None, full.Teaser.style.display.value, "no teaser");
-            Assert.IsTrue(full.Panel.Root.ClassListContains("card-video--full"), "the player takes the page's height");
-            Assert.IsFalse(cards.Panel.Root.ClassListContains("card-video--full"), "the card's own does not");
-            Assert.AreEqual(DisplayStyle.Flex, cards.Teaser.style.display.value, "the card keeps its own teaser");
-            sheet.Hide();
-        }
     }
 }

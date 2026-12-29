@@ -2,18 +2,7 @@
 # <file>: <function> = <hits> | <round that removes it> (proj_guides/domains/detail-card/_detail-card.md S3.4: R2 U-CARD-MEDIA-PREVIEW, R3 U-CARD-AUDIO-MINI, R4 U-CARD-ELEMENT-TAPS, R6 U-CARD-FULLVIEW-PAGE, R7 U-CL-CARD-3-C)
 Assets/Framework/Card/Runtime/Audio/Screen/CardAudioCoordinator.cs: Mini / audio held = 1 | U-CARD-AUDIO-MINI
 Assets/Framework/Card/Runtime/Blocks/Guides/AudioGuideBlockView.cs: video / audio player and controls = 3 | U-CARD-AUDIO-MINI
-Assets/Framework/Card/Runtime/Blocks/Media/BeforeAfterBlockView.cs: then/now slider = 1 | U-CARD-MEDIA-PREVIEW
-Assets/Framework/Card/Runtime/Blocks/Media/GalleryBlockView.cs: gallery = 1 | U-CARD-MEDIA-PREVIEW
-Assets/Framework/Card/Runtime/Blocks/Media/GalleryBlockView.cs: picture full screen / zoom-pan = 3 | U-CARD-MEDIA-PREVIEW
-Assets/Framework/Card/Runtime/Blocks/Media/HotspotImageBlockView.cs: points on a picture = 1 | U-CARD-MEDIA-PREVIEW
-Assets/Framework/Card/Runtime/Blocks/Media/ModelTurntableBlockView.cs: 3D / 360 viewer = 5 | U-CARD-MEDIA-PREVIEW
-Assets/Framework/Card/Runtime/Blocks/Media/PanoramaBlockView.cs: 3D / 360 viewer = 5 | U-CARD-MEDIA-PREVIEW
-Assets/Framework/Card/Runtime/Blocks/Media/PreviewBlockView.cs: 3D / 360 viewer = 4 | U-CARD-MEDIA-PREVIEW
-Assets/Framework/Card/Runtime/Blocks/Media/PreviewBlockView.cs: picture full screen / zoom-pan = 2 | U-CARD-MEDIA-PREVIEW
-Assets/Framework/Card/Runtime/Blocks/Media/VideoBlockView.cs: picture full screen / zoom-pan = 1 | U-CARD-MEDIA-PREVIEW
-Assets/Framework/Card/Runtime/Blocks/Media/VideoBlockView.cs: video / audio player and controls = 5 | U-CARD-MEDIA-PREVIEW
-Assets/Framework/Card/Runtime/Blocks/Media/VideoPanel.cs: video / audio player and controls = 6 | U-CARD-MEDIA-PREVIEW
-Assets/Framework/Card/Runtime/Blocks/Media/ZoomImageBlockView.cs: picture full screen / zoom-pan = 1 | U-CARD-MEDIA-PREVIEW
+Assets/Framework/Card/Runtime/Blocks/Media/VideoPanel.cs: video / audio player and controls = 6 | U-CARD-ELEMENT-TAPS
 Assets/Framework/Card/Runtime/Elements/PictureElement.cs: picture full screen / zoom-pan = 3 | U-CARD-ELEMENT-TAPS
 Assets/Framework/Card/Runtime/Elements/PicturePairElement.cs: picture full screen / zoom-pan = 3 | U-CARD-ELEMENT-TAPS
 Assets/Framework/Card/Runtime/Elements/PictureViewer.cs: picture full screen / zoom-pan = 3 | U-CARD-ELEMENT-TAPS
@@ -27,4 +16,4 @@ Assets/Framework/Card/Runtime/Sheet/Screen/CardFullViewOpener.cs: picture full s
 Assets/Framework/Card/Runtime/Sheet/Screen/IBlockView.cs: picture full screen / zoom-pan = 1 | U-CARD-FULLVIEW-PAGE
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardSheetView.cs: picture full screen / zoom-pan = 2 | U-CARD-FULLVIEW-PAGE
 Assets/Framework/Card/Runtime/Sheet/Screen/TakeoverView.cs: page skeleton = 1 | U-CARD-FULLVIEW-PAGE
-Assets/Framework/Card/Runtime/Sheet/Screen/ZoomPanSurface.cs: picture full screen / zoom-pan = 3 | U-CARD-MEDIA-PREVIEW
+Assets/Framework/Card/Runtime/Sheet/Screen/ZoomPanSurface.cs: picture full screen / zoom-pan = 3 | U-CARD-ELEMENT-TAPS

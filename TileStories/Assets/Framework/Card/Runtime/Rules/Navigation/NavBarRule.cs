@@ -8,22 +8,14 @@ namespace TileStories.Card
     // The Navigation Bar (_3.3 S4 third round, v5), pure: what NavBarView draws from card_settings.navigation.bar and the card's map.
     //   - Items: the wall's Bar Groups rows, or -- with none -- the framework's six groups (DefaultRows: one per navigable family, in the
     //     families' effective order, AR inside Media and Community inside Play), each with its first family's words, icon and colour
-    //   - Entries: the groups ONE card shows -- a shown row with at least one target of its families on this card, in the table's order (a
-    //     bar is a fixed map, like an app's tab bar: its order never follows the scroll); each lands on its first target in the stack
-    //   - EntryOf: the group a block belongs to (its family's first shown row), -1 for none
-    //   - the option readers: an unknown value reads as the first of its CardOptions list (the default), so the Editor and the card agree
-    // The bar shows only on a card the wall gives navigation (NavOntologyRule.ShowsNavigation) and with two groups at least: one is no choice.
     public static class NavBarRule
     {
-        // The least groups a bar needs to be drawn
         public const int MinEntries = 2;
 
-        // One group of the bar as the card reads it
         public readonly struct Item
         {
             public readonly string Key;
             public readonly IReadOnlyList<ScopeCell> Label;
-            // The CardStrings key of its first family's word (null when none): the words when the row has none of its own
             public readonly string LabelKey;
             public readonly string Icon;
             public readonly string SelectedIcon;
@@ -43,7 +35,6 @@ namespace TileStories.Card
             }
         }
 
-        // One group ONE card shows: its item and the targets of its families on the card, in the stack's order
         public readonly struct Entry
         {
             public readonly Item Item;
@@ -59,7 +50,6 @@ namespace TileStories.Card
 
         public static bool Enabled(CardNavigationSettings nav) => nav?.bar != null && nav.bar.enabled;
 
-        // The bar's groups for this wall: its rows when it has any (the hidden ones left out), else the families' defaults
         public static List<Item> Items(CardNavigationSettings nav, BlockRegistry registry)
         {
             var rows = nav?.bar?.items;
@@ -70,18 +60,13 @@ namespace TileStories.Card
             return items;
         }
 
-        // The families a default group takes in beside its own (the joiner -> the family whose group it joins): five groups and the Guide
-        // item (DC-16), so each keeps a phone's comfortable width -- AR's blocks show the point and the audio guide is heard there (Media,
-        // DC-15: no Listen section), Community's ask the visitor something (Play, read "Games")
         public static readonly IReadOnlyDictionary<string, string> DefaultJoins = new Dictionary<string, string>
         {
-            { BuiltInFamilies.Ar, BuiltInFamilies.Media },
+            { BuiltInFamilies.Ar, BuiltInFamilies.Visit },
             { BuiltInFamilies.Guides, BuiltInFamilies.Media },
             { BuiltInFamilies.Community, BuiltInFamilies.Play },
         };
 
-        // The family a family's section reads as (DC-16): the first family of the group holding it (its host), else itself -- one map for the
-        // nav model's sections and the scroll's sheets, so a joined family is a part of its host's chapter, never a chapter of its own
         public static Dictionary<string, string> SectionFamilies(CardNavigationSettings nav, BlockRegistry registry)
         {
             var map = new Dictionary<string, string>();
@@ -94,8 +79,6 @@ namespace TileStories.Card
             return map;
         }
 
-        // The rows a wall with no table of its own reads (and the table's first edit writes): one per navigable family in their order, a
-        // joiner (DefaultJoins) inside its host's row when the host is navigable too -- an app's own family gets a row of its own
         public static List<CardNavBarItem> DefaultRows(CardNavigationSettings nav, BlockRegistry registry)
         {
             var rows = new List<CardNavBarItem>();
@@ -118,7 +101,6 @@ namespace TileStories.Card
             return items;
         }
 
-        // A row as the card reads it: a blank icon, selected icon or colour takes its first family's (the selected icon: the icon)
         public static Item ItemOf(CardNavBarItem row, BlockRegistry registry)
         {
             var families = row.families ?? new List<string>();
@@ -131,8 +113,8 @@ namespace TileStories.Card
             return new Item(row.key, row.label, string.IsNullOrEmpty(first?.LabelKey) ? null : first.LabelKey, icon, selected, colour, families);
         }
 
-        // The groups this card shows: each item with its targets here, in the table's order; an item with none is left out
-        public static List<Entry> Entries(IReadOnlyList<Item> items, IReadOnlyList<string> targets, System.Func<string, string> familyOf)
+        public static List<Entry> Entries(IReadOnlyList<Item> items, IReadOnlyList<string> targets, System.Func<string, string> familyOf,
+            ICollection<string> present = null)
         {
             var entries = new List<Entry>();
             if (items == null || targets == null || familyOf == null) return entries;
@@ -144,11 +126,11 @@ namespace TileStories.Card
                 if (at >= 0) ofItem[at].Add(target);
             }
             for (int i = 0; i < items.Count; i++)
-                if (ofItem[i].Count > 0) entries.Add(new Entry(items[i], ofItem[i]));
+                if (ofItem[i].Count > 0 || present != null && items[i].Families != null && items[i].Families.Count > 0 && present.Contains(items[i].Families[0]))
+                    entries.Add(new Entry(items[i], ofItem[i]));
             return entries;
         }
 
-        // The index of the entry a block belongs to, -1 for none
         public static int EntryOf(IReadOnlyList<Entry> entries, string block)
         {
             if (entries == null || block == null) return -1;
@@ -158,7 +140,6 @@ namespace TileStories.Card
             return -1;
         }
 
-        // The first item that holds this family (a family in two rows belongs to the first), -1 for none
         public static int ItemOfFamily(IReadOnlyList<Item> items, string family)
         {
             if (items == null || family == null) return -1;
@@ -169,12 +150,9 @@ namespace TileStories.Card
             return -1;
         }
 
-        // Whether the bar is drawn on this card
         public static bool Shows(CardNavigationSettings nav, bool cardShowsNavigation, int entries) =>
             Enabled(nav) && cardShowsNavigation && entries >= MinEntries;
 
-        // The words a visitor reads for a group: the row's own at the card's language and audience (no other language), else its first family's
-        // word, else its key
         public static string Words(Item item, CardStrings strings)
         {
             if (item.Label != null && item.Label.Count > 0)
@@ -190,9 +168,6 @@ namespace TileStories.Card
             return item.Key;
         }
 
-        // ---- the options, each read with its default ----
-
-        // Position: a pre-v5 "under_title" is Top
         public static string Position(CardNavBarSettings bar) =>
             bar?.position == CardOptions.NavBarUnderTitle ? CardOptions.NavBarTop : Pick(bar?.position, CardOptions.NavBarPositions, CardOptions.NavBarBottom);
         public static bool AtBottom(CardNavBarSettings bar) => Position(bar) == CardOptions.NavBarBottom;
@@ -213,9 +188,6 @@ namespace TileStories.Card
         public static bool HidesWhileScrolling(CardNavBarSettings bar) => HideOnScroll(bar) == CardOptions.NavBarHideDown;
         public static string StickyAction(CardNavBarSettings bar) => Pick(bar?.sticky_action, CardOptions.NavBarStickyActions, CardOptions.NavBarStickyAuto);
 
-        // Whether the card draws its sticky call to action (an Actions block in its footer look) -- in the hero and in the footer: Shown /
-        // Hidden as picked; Automatic leaves it out while the bar floats at the bottom (the bar stands where the footer would). With the bar
-        // off it is drawn, as before the bar
         public static bool StickyActionShown(CardNavigationSettings nav)
         {
             if (!Enabled(nav)) return true;
@@ -223,16 +195,12 @@ namespace TileStories.Card
             return sticky == CardOptions.NavBarStickyShown || sticky == CardOptions.NavBarStickyAuto && !AtBottom(nav.bar);
         }
 
-        // Whether the bar lies on the hero's picture (v5): at the bottom while the hero reaches `margin` below the bar's top edge, at Top while
-        // it reaches that far below the bar's foot -- all in one frame; a card with no picture hero (NaN) never
         public static bool OverHero(bool atBottom, float barTop, float barBottom, float heroBottom, float margin) =>
             !float.IsNaN(heroBottom) && (atBottom ? barTop : barBottom) < heroBottom - margin;
 
-        // Whether the hero's words rise clear of the bar: it floats at the bottom from the very start (Always), over the hero's foot
         public static bool ClearsHeroFoot(CardNavigationSettings nav) =>
             Enabled(nav) && AtBottom(nav.bar) && Show(nav.bar) == CardOptions.NavBarShowAlways;
 
-        // The chosen group wears a disc: the raised bump's, or Filled's at the icon's own place -- never on a bar of words alone (v5)
         public static bool ChosenDisc(CardNavBarSettings bar) =>
             NavBarLookRule.ChosenDisc(Raised(bar), ChosenIcon(bar) == CardOptions.NavBarChosenIconFilled, Labels(bar));
 
@@ -243,7 +211,6 @@ namespace TileStories.Card
             return fallback;
         }
 
-        // Every registered family in its effective order (the wall's Families row when it has one, else the registered default), stable
         private static List<FamilyDefinition> FamiliesInOrder(CardNavigationSettings nav, BlockRegistry registry)
         {
             var families = registry != null ? new List<FamilyDefinition>(registry.Families) : new List<FamilyDefinition>();

@@ -158,76 +158,6 @@ namespace TileStories.Tests
 
         private List<string> Siblings(string key) => FullViewSiblingRule.Siblings(Nav.Model, BlockRegistry.Shared, key).ToList();
 
-        [Category("Core")]
-        [UnityTest]
-        public IEnumerator Video_PlayedInTheFullView_ARealSwipeToTheNextVideo_PausesTheFirst_AndTheOwnerFollowsTheSecond()
-        {
-            yield return OpenFull(Residential);
-            var siblings = Siblings("block_4");
-            Assert.AreEqual(siblings.IndexOf("block_4") + 1, siblings.IndexOf("block_7"), "precondition: the second video is the next sibling");
-            yield return InViewAndStill(Stack.SlotOfBlock("block_4"));
-            float cardOffset = Scroll.scrollOffset.y;
-            yield return OpenFullViewOf("block_4");
-
-            var first = (VideoBlockView)Sheet.FullView.View;
-            var firstTrack = first.Track;
-            yield return CardTestInput.Tap(first.Panel.PlayOverlay.panel, first.Panel.PlayOverlay.worldBound.center);
-            yield return null;
-            Assert.AreEqual(CardVideoState.Playing, _video.State, "a real tap played the first video in the full view");
-            Assert.IsTrue(_video.IsCurrent(firstTrack));
-
-            yield return SwipeThePage(+1);
-            Assert.AreEqual("block_7", Sheet.FullView.BlockKey, "a real swipe brought the next video");
-            Assert.AreEqual(Nav.RowOf("block_7").Words, Takeover.TitleText, "the head's title follows");
-            Assert.AreEqual(CardVideoState.Paused, _video.State, "the first PAUSED: the next sibling covers it, nothing would show or stop it");
-            Assert.IsTrue(_video.IsCurrent(firstTrack), "the one owner holds the one paused clip (section 7.1), nothing new");
-            var second = (VideoBlockView)Sheet.FullView.View;
-            var secondTrack = second.Track;
-            Assert.IsNotNull(secondTrack, "the second video's view is bound");
-            Assert.IsFalse(firstTrack.SameVideo(secondTrack), "precondition: two different clips (the castle, the framework's tile pattern)");
-
-            yield return CardTestInput.Tap(second.Panel.PlayOverlay.panel, second.Panel.PlayOverlay.worldBound.center);
-            yield return null;
-            Assert.AreEqual(CardVideoState.Playing, _video.State, "a real tap played the second video");
-            Assert.IsTrue(_video.IsCurrent(secondTrack), "the owner FOLLOWED: the second is current");
-            Assert.IsFalse(_video.IsCurrent(firstTrack), "and the first released");
-
-            yield return PressEscape();
-            Assert.IsFalse(Takeover.IsOpen, "a real Escape closed the full view");
-            Assert.AreEqual(SheetStopRule.Stop.Full, Sheet.Stop, "the card did not move down");
-            Assert.AreEqual(cardOffset, Scroll.scrollOffset.y, OnePixel, "the card's scroll is where it was");
-            Assert.IsTrue(Scroll.contentViewport.worldBound.Contains(Stack.SlotOfBlock("block_4").worldBound.center),
-                "the block the visitor came from is still in view");
-        }
-
-        [UnityTest]
-        public IEnumerator Preview_ARealChipTapHandsTheFullViewSlotToTheNextModel_AndOnToThePanorama_TheCardsOwnSlotsUntouched()
-        {
-            yield return OpenFull(Lamp);
-            var siblings = Siblings("block_58");
-            var held = Card.PreviewService.HeldKeys.ToList();
-            Assert.IsFalse(held.Any(k => k.EndsWith("::takeover")), "precondition: no full-view slot yet");
-            yield return OpenFullViewOf("block_58");
-            CollectionAssert.AreEquivalent(held.Append("block_58::takeover"), Card.PreviewService.HeldKeys, "the model's own full-view slot");
-
-            int next = siblings.IndexOf("block_59");
-            Assert.AreEqual(siblings.IndexOf("block_58") + 1, next, "precondition: the second model is the next sibling");
-            yield return TapChip(next);
-            Assert.AreEqual("block_59", Sheet.FullView.BlockKey, "a real tap on its chip");
-            CollectionAssert.AreEquivalent(held.Append("block_59::takeover"), Card.PreviewService.HeldKeys,
-                "the slot handed on: the next model's own, the first given back, the card's slots untouched");
-            Assert.IsTrue(Takeover.Chips[next].ClassListContains(TakeoverView.CurrentChipClass), "its chip marked");
-
-            int panorama = siblings.IndexOf("block_60");
-            yield return TapChip(panorama);
-            Assert.AreEqual("block_60", Sheet.FullView.BlockKey);
-            CollectionAssert.AreEquivalent(held.Append("block_60::takeover"), Card.PreviewService.HeldKeys, "and on to the panorama's own slot");
-
-            yield return PressEscape();
-            Assert.IsFalse(Takeover.IsOpen);
-            CollectionAssert.AreEquivalent(held, Card.PreviewService.HeldKeys, "Back gave back ONLY the full view's slot");
-        }
-
         [Ignore("redesign: a contact sheet of the card's icons, no behaviour asserted; the card onto the global tokens G1-G43, M2b")]
         [UnityTest]
         public IEnumerator TheCardsIcons_RenderAsOneSheet_OnAnUnreadChipAndOnTheChipBeingRead()
@@ -278,20 +208,20 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator AFamilyOfOne_DrawsNoChips_AndARealSwipeThereTurnsNothing_AndTheMediaFullViewRendersInBothLanguages()
+        public IEnumerator AFamilyOfOne_DrawsNoChips_AndARealSwipeThereTurnsNothing_AndAFullViewWithSiblingsRendersInBothLanguages()
         {
             foreach (string language in new[] { "en", "pt" })
             {
                 yield return UseLanguage(language);
                 yield return OpenFull(Lamp);
-                yield return OpenFullViewOf("block_58");
-                Assert.Greater(Takeover.PageCount, 1, "precondition: Media has siblings");
+                yield return OpenFullViewOf("block_22");
+                Assert.Greater(Takeover.PageCount, 1, "precondition: the timeline has siblings");
                 var strip = Takeover.ChipStrip.worldBound;
                 int at = Takeover.PageIndex;
-                foreach (int i in new[] { at - 1, at, at + 1 })
+                foreach (int i in new[] { at - 1, at, at + 1 }.Where(i => i >= 0 && i < Takeover.PageCount))
                     Assert.IsTrue(strip.Contains(Takeover.Chips[i].worldBound.center), language + ": chip " + i + " in view around the current " + at
                         + " (" + Takeover.Chips[i].worldBound + " in " + strip + ")");
-                var siblingKeys = Siblings("block_58");
+                var siblingKeys = Siblings("block_22");
                 for (int i = 0; i < Takeover.PageCount; i++)
                 {
                     var chip = Takeover.Chips[i];
@@ -310,7 +240,7 @@ namespace TileStories.Tests
                     + " px of text in a " + words.layout.width + " px label)");
                 Assert.IsTrue(strip.Contains(Takeover.Chips[at].worldBound.min) && strip.Contains(Takeover.Chips[at].worldBound.max),
                     language + ": the whole current chip is inside the strip at 390 px (" + Takeover.Chips[at].worldBound + " in " + strip + ")");
-                yield return CardGalleryChecks.Render("FullView_Lamp_media_" + language + "_390");
+                yield return CardGalleryChecks.Render("FullView_Lamp_stories_" + language + "_390");
                 Assert.IsTrue(Sheet.Sheet.Back(true));
                 yield return CardTestInput.Settle(0.2f);
             }
