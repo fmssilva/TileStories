@@ -1,0 +1,33 @@
+/* Markers v7: the On tap piece (TsPlaceFloat Panel, ot5 Premium) inside the Closer look row; Map key with «Place category» / «Place state». Same tokens as v4-v6. */
+.otp7{position:relative;border-radius:20px;overflow:hidden;background:var(--glass);box-shadow:var(--rim),var(--sh2);color:var(--ink)}
+.otp7 .otph{position:absolute;left:0;top:0;right:0;width:auto;height:100%;border-radius:0;box-shadow:none}
+.otp7 .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(244,240,232,.10) 0%,rgba(244,240,232,.70) 40%,rgba(244,240,232,.93) 62%)}
+.lk-pd .otp7 .veil,.lk-qd .otp7 .veil{background:linear-gradient(180deg,rgba(12,12,14,.10) 0%,rgba(12,12,14,.72) 40%,rgba(12,12,14,.92) 62%)}
+.otp7 .otc{position:relative;padding:70px 14px 12px}
+.otp7 small{display:flex;align-items:center;gap:5px;font:700 10.5px Atk;letter-spacing:.08em;text-transform:uppercase;opacity:.78}
+.otp7 small .ico{width:13px;height:13px}
+.otp7 b{display:block;font:600 21px/1.1 Fraunces;margin:3px 0 3px}
+.otp7 .ln{display:block;font:400 13px/1.3 Atk;opacity:.82}
+.otp7 .tg2{margin-left:6px;vertical-align:2px}
+.otp7 .bt{display:flex;justify-content:space-between;margin-top:12px;padding:0 4px}
+.otp7 .bt span{display:flex;flex-direction:column;align-items:center;gap:4px;font:600 11.5px Atk;min-width:48px}
+.otp7 .bt i{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.78);box-shadow:0 0 0 1px rgba(20,17,13,.35),0 3px 6px -2px rgba(20,17,13,.35);display:flex;align-items:center;justify-content:center;color:#1d1a16}
+.lk-pd .otp7 .bt i{background:rgba(20,20,22,.9);color:#f4efe6;box-shadow:0 0 0 1px rgba(255,255,255,.45)}
+.otp7 .bt i .ico{width:18px;height:18px}
+.otp7 .bt .g i{box-shadow:0 0 0 2.5px #E3BD72,0 3px 6px -2px rgba(20,17,13,.35)}
+.otw7{position:absolute;z-index:8}
+.lrb7{padding:0 14px 12px 64px}
+.lr6 .lrh .sub7{font:400 12.5px Atk;opacity:.68}
+.step7{position:absolute;left:12px;right:12px;z-index:13;font:600 12.5px/1.3 Atk;color:#fff;background:rgba(20,17,13,.80);padding:8px 10px;border-radius:10px}
+.step7 b{color:#F3D9A8}
+/* Map key v7 */
+.mk7 .rem{margin:4px 14px 10px;padding:10px 12px;border-radius:16px;background:rgba(127,127,127,.10)}
+.mk7 .rem h4{margin:0 0 6px;font:700 12px Atk;letter-spacing:.07em;text-transform:uppercase;opacity:.7}
+.mk7 .rem .remr{display:flex;gap:12px;align-items:center}
+.mk7 .sec2{font:700 17px Atk}
+.mk7 .sec2 span{font:400 12.5px Atk}
+.mk7 .kc small b{font:700 12px Atk}
+.mk7 .kc small{opacity:.9}
+.mk7 .cdot{width:12px;height:12px}
+.mk7 .rulel b{font-weight:700}
+.mk7 .amk>span{font:600 13px Atk}

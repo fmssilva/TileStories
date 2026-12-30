@@ -1,4 +1,9 @@
 # Marcadores v6 · progresso (mais recente em cima)
+- 02:21 · feito: página v7 atualizada no mesmo link (1798597292-a1f7), vista; nada commitado · a seguir: relatório · folha: study/v7/index.html
+- 02:19 · feito: _markers.md v7 escrito (rondas 0-8, decisões debaixo dos prints, apêndices A inventário, B v2, C histórico) · a seguir: página v7 e publicar · folha: study/v7/index.html
+- 02:17 · feito: prints v4 decididos copiados de scratchpad para study/v4/img (eram só da página v4); todas as imagens a publicar vistas · a seguir: escrever _markers.md v7 · folha: study/v7/
+- 02:15 · feito: 3 maquetas novas vistas e corrigidas (v7_closer_e2e, v7_row_ontap, v7_key) · a seguir: _markers.md por rondas, depois a página · folha: study/v7/img/
+- 02:11 · começo: reorganizar _markers.md e a página por rondas (decidido azul / aberto vermelho / rec. verde) + maquetas novas (Closer look de ponta a ponta, On tap na linha, legenda) · a seguir: ler página v6 e fontes das maquetas · folha: study/v7/
 - 01:22 · feito: página v6 revista pela auditoria atualizada no mesmo link (1798593767-02a7), Temp/ts_markers_v6 apagado · a seguir: relatório · folha: study/v6/index.html
 - 01:20 · feito: prints da lupa do Lab (cópia do build em Temp/ts_markers_v6, servidor 8691 fechado) · a seguir: página v6 revista · folha: study/v6/img/lab_loupe_*.jpg
 - 01:15 · feito: §2.1 (A/B/C/D: 38 linhas novas, 14 estados corrigidos), §2.2, achados, §3, §7 (U-MARK-SIZE = L), §8 (D16 a partir da lupa do Lab, D16d, D17b-c, D18), §10 consequências, §11/§12 · a seguir: página · folha: study/v6/index.html

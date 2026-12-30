@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Marcadores · plano, interfaces e decisões (v7)</title>
+<meta name="claude:search" content="Página de plano do domínio Marcadores de uma app de realidade aumentada para paredes de azulejos, organizada por rondas de trabalho. Em cada ronda, as maquetas e logo por baixo as decisões, a azul as decididas, a vermelho as abertas e a verde as recomendações. Inclui o fluxo completo de um painel para escolher lugares pequenos e juntos e a legenda do mapa.">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{font:15px/1.45 system-ui,Segoe UI,sans-serif;margin:0;background:#f4f1ea;color:#1d1b18;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:24px 20px 60px}
+h1{font-size:30px;line-height:1.1;margin:0 0 6px}
+h2{font-size:21px;margin:36px 0 8px;padding-top:10px;border-top:3px solid #1d1b18}
+h2 small{font-size:14px;font-weight:500;color:#6b655c}
+h3{font-size:16px;margin:16px 0 6px}
+.sub{color:#4d473f;margin:0 0 12px}
+ul{margin:4px 0 8px 20px;padding:0}li{margin:2px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px;background:#fff}td,th{border:1px solid #d8d2c6;padding:5px 7px;text-align:left;vertical-align:top}th{background:#ece6da}
+.grid{display:grid;gap:14px;align-items:start}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0 0 12px;background:#fff;border:1px solid #d8d2c6;border-radius:8px;overflow:hidden}figure img{width:100%;display:block;background:#efeae0}
+figcaption{padding:6px 9px;font-size:13px}
+.tag{display:inline-block;font:700 11px/1 system-ui;padding:3px 6px;border-radius:4px;color:#fff;margin-right:5px}
+.app{background:#1f6f43}.demo{background:#2457a6}.ed{background:#5b4a8a}.lab{background:#8a5a1f}.mq{background:#c0392b}.rec{background:#18864b}
+.d{border-left:5px solid;border-radius:6px;padding:7px 12px;margin:6px 0;background:#fff}
+.d b.k{font-size:12px;letter-spacing:.02em;margin-right:6px}
+.blue{border-color:#2457a6}.blue b.k{color:#2457a6}
+.red{border-color:#c0392b;background:#fdf1ef}.red b.k{color:#c0392b}
+.green{color:#18864b;font-weight:600}
+.what{color:#4d473f;margin:2px 0 10px}
+.dims{font-size:13.5px;color:#3d372f;margin:8px 0 0}
+.small{font-size:13px;color:#6b655c}
+nav.scroll{display:flex;gap:14px;font-size:14px;margin:8px 0 4px;white-space:nowrap}nav a{color:#1d1b18}
+code{font-size:12.5px;overflow-wrap:anywhere}
+.flow{display:flex;gap:0;overflow-x:auto;margin:8px 0 12px;padding-bottom:4px}
+.flow .s{flex:0 0 150px;background:#fff;border:1px solid #d8d2c6;border-radius:8px;padding:8px 10px;font-size:13px;position:relative;margin-right:22px}
+.flow .s:not(:last-child)::after{content:"→";position:absolute;right:-18px;top:40%;font-weight:700;color:#6b655c}
+.flow .s b{display:block;font-size:12px;color:#2457a6;margin-bottom:2px}
+.flow .s i{display:block;font-style:normal;color:#c0392b;font-size:12px;margin-top:3px}
+.legend span{display:inline-block;margin-right:12px}
+</style></head><body><main>
+<h1>Marcadores · plano por rondas (v7)</h1>
+<p class="sub">Tudo decidido: disseste sim a todas as recomendações da v6 (30 Dez 02h30). Esta versão reorganiza o plano por rondas, põe cada decisão debaixo das suas maquetas e aplica os teus 3 comentários: a maqueta do «Closer look» de ponta a ponta, o On tap dentro da linha (é a mesma peça Premium) e a legenda «Categoria do lugar» / «Estado do lugar». Fica <b>1 ponto em aberto</b> (ronda 2). Leitura: cerca de 8 min. Doc: <code>proj_guides/domains/markers/_markers.md</code> (o inventário está no Apêndice A).</p>
+<p class="small legend"><span class="d blue" style="display:inline-block;padding:2px 8px"><b class="k">DECIDIDO</b>por ti, com id e data</span><span class="d red" style="display:inline-block;padding:2px 8px"><b class="k">ABERTO</b>falta decidires</span><span class="green">Recomendado: …</span> · Etiquetas: <span class="tag app">UNITY</span><span class="tag ed">UNITY EDITOR</span><span class="tag demo">UNITY DEMO</span><span class="tag lab">LAB</span><span class="tag mq">MAQUETA</span></p>
+<nav class="scroll"><a href="#r0">0 · Hoje</a><a href="#r1">1 · DOCS</a><a href="#r2">2 · LOOK</a><a href="#r3">3 · SIZE</a><a href="#r4">4 · STATES</a><a href="#r5">5 · GUIDE</a><a href="#r6">6 · MAP-KEY</a><a href="#r6b">6b · CLOSER</a><a href="#r7">7 · REGION</a><a href="#r8">8 · Fecho</a></nav>
+
+<h2 id="r0">Ronda 0 · Ponto de partida <small>o que já está construído</small></h2>
+<p class="what">O marcador é uma peça uGUI no mundo (<code>POI_Marker</code>). O aspeto vem de <code>markers.json</code> por parede: forma, cores, PNG, rácios, efeitos por nível. Tocar abre o On tap. O toque no +N não faz nada. No ecrã só existem o aro (<code>TsRingMark</code>) e o disco numerado (<code>TsPointMarker</code>).</p>
+<div class="grid g4">
+<figure><img src="img/hoje/app_home.jpg" alt="App real com marcadores"><figcaption><span class="tag app">UNITY</span>App real: 5 níveis, ícones PNG, halo e pulso por nível</figcaption></figure>
+<figure><img src="img/hoje/ed_categories.jpg" alt="Editor 2.1"><figcaption><span class="tag ed">UNITY EDITOR</span>2.1 Categorias: cor e PNG por parede</figcaption></figure>
+<figure><img src="img/hoje/ed_markers24.jpg" alt="Editor 2.2 e 2.4"><figcaption><span class="tag ed">UNITY EDITOR</span>2.2 Níveis · 2.4 Effects, Badge, Outline, Through time</figcaption></figure>
+<figure><img src="img/hoje/demo_ringmarks.jpg" alt="TsRingMark"><figcaption><span class="tag demo">UNITY DEMO</span><code>TsRingMark</code>: o aro de 5 traços</figcaption></figure>
+</div>
+<div class="d blue"><b class="k">DECIDIDO · plano · 30 Dez 00h</b>A ordem das rondas: DOCS → LOOK → SIZE → STATES → GUIDE → MAP-KEY → CLOSER → REGION-1 → fecho. Os números finais afinam-se na sessão de tablet (20 Jan).</div>
+
+<h2 id="r1">Ronda 1 · U-MARK-DOCS <small>S · só escrita</small></h2>
+<p class="what">O plano escrito passa a dizer o que decidiste. Os 10 docs antigos e o plano de dados ganham uma linha «substituído». O índice do Editor fica igual ao Unity (13 linhas divergem). A secção Zoom sai do Lab. Abertos herdados que passam a tarefas: a passagem visual da MarkerGallery e a volta no aparelho.</p>
+
+<h2 id="r2">Ronda 2 · U-MARK-LOOK <small>M · o aspeto vai para o kit</small></h2>
+<p class="what">Cores, símbolos, linha e selo passam a tokens e peças do kit, com uma página demo «Marcador da parede» sem argumentos. A marca do ecrã passa a ser o <code>TsPointMarker</code>.</p>
+<figure><img src="img/d/v4_final.jpg" alt="Parede em 1756 nos 4 looks"><figcaption><span class="tag mq">MAQUETA</span><span class="tag rec">RECOMENDADO</span>Parede em 1756, 4 looks: o look muda só a face, a placa e o traço; as cores e as linhas não mudam</figcaption></figure>
+<div class="grid g2">
+<figure><img src="img/d/v4_scale.jpg" alt="Escala real"><figcaption><span class="tag mq">MAQUETA</span><span class="tag rec">RECOMENDADO</span>Painel «Escala real» da página demo: N1 ≥ N2 ≥ N3 a todas as distâncias; o ponto N3 nunca passa de 20 pt</figcaption></figure>
+<figure><img src="img/d/v4_small_thresh.jpg" alt="Limiar ícone para ponto"><figcaption><span class="tag mq">MAQUETA</span><span class="tag rec">RECOMENDADO</span>Abaixo de 24 pt o ícone passa a ponto; o estado fica na linha</figcaption></figure>
+<figure><img src="img/d/v4_icons.jpg" alt="PNG vs vetor"><figcaption><span class="tag mq">MAQUETA</span>1.ª linha: os PNG de hoje (a âncora some nos looks claros) · 2.ª e 3.ª: o vetor do registo (recomendado)</figcaption></figure>
+<figure><img src="img/v6_d18.jpg" alt="As duas casas da marca"><figcaption><span class="tag mq">MAQUETA</span><span class="tag rec">RECOMENDADO</span>Na parede, o contentor que já existe (vira, mas ainda não dimensiona). No ecrã, o <code>TsPointMarker</code> com símbolo e linha, em 5 usos</figcaption></figure>
+</div>
+<div class="d blue"><b class="k">DECIDIDO · D3 · 29 Dez</b>O aspeto do marcador vive no kit, com a página demo «Marcador da parede»: níveis × condição × categorias, «Escala real», 4 looks. Um ícone-bola nunca é mais visível que um marcador de nível acima.</div>
+<div class="d blue"><b class="k">DECIDIDO · D13 · 29 Dez 23h</b>Os símbolos passam a vetor do registo <code>TsIcons</code> em todos os looks e os PNG saem. O símbolo próprio de um lugar passa a ser uma chave <code>TsIcons</code>; <code>KnownIcons</code> sai.</div>
+<div class="d blue"><b class="k">DECIDIDO · D14 · 29 Dez 23h</b>As cores vêm da paleta do kit (1-8) e a categoria guarda só o número. A 9.ª categoria repete uma cor, com aviso no Editor; a cor por hash sai.</div>
+<div class="d blue"><b class="k">DECIDIDO · D15 · 29 Dez 23h</b>O limiar entre ícone e ponto é 24 pt. N1 e N2 têm sempre ícone (chão 28 e 24 pt); N3 é sempre ponto (teto 20 pt). O selo mede 0,36 da marca e só aparece com ícone.</div>
+<div class="d blue"><b class="k">DECIDIDO · D9 · 29 Dez 23h</b>Resultado de pesquisa ou período = aro dourado por fora; o halo é só do Guia. O aro dourado da condição sai: o dourado passa a querer dizer «a app mostra-te».</div>
+<div class="d blue"><b class="k">DECIDIDO · D18 · 30 Dez 02h30</b>Na parede, o contentor <code>POI_Marker</code> fica como está e a ronda 3 dá-lhe o tamanho. No ecrã, o <code>TsPointMarker</code> ganha o símbolo, a linha, o selo e uma entrada de categoria separada do número. Nenhuma peça é nova.</div>
+<div class="d blue"><b class="k">DECIDIDO · 30 Dez 02h30</b>O aro é sempre um círculo e está sempre ligado, com teste, antes de a chave <code>marker_outline_mode</code> sair. A migração do <code>markers.json</code> faz-se por um só método: o Save do Editor.</div>
+<div class="d red"><b class="k">ABERTO · also[]</b>Um lugar pode ter até 2 categorias extra (<code>also[]</code>). O marcador mostra uma cor ou várias?<p class="green" style="margin:4px 0 0">Recomendado: só a cor da categoria principal, porque cada cor diz uma coisa só. As extra contam nos filtros, na pesquisa e no cartão.</p></div>
+<p class="dims"><b>Editor:</b> 2.1 fica com o nome, o símbolo e o nº da cor; as linhas de aspeto vão para a tab App · <b>Dados:</b> <code>markers.json</code> v6 · <b>Código:</b> uma regra do traço (<code>RingMarkRule</code>) para o mundo e o ecrã, com a linha ondulada e a «sem linha»; cada valor escrito uma só vez · Tarefa: contraste do dourado em paredes claras, provado na página demo.</p>
+
+<h2 id="r3">Ronda 3 · U-MARK-SIZE <small>L · tamanho, 3 níveis, toque</small></h2>
+<p class="what">O marcador ganha tamanho real na parede, com teto e chão no ecrã. Os 5 níveis passam a 3, e o toque passa a ter um só número.</p>
+<figure><img src="img/d/size_D_phone.jpg" alt="Tamanho D a 1, 2, 4 e 8 m"><figcaption><span class="tag mq">MAQUETA</span><span class="tag rec">RECOMENDADO</span>Opção D a 1, 2, 4 e 8 m: perto vale o tamanho real, longe vale o chão; toque de 44 pt sempre</figcaption></figure>
+<div class="d blue"><b class="k">DECIDIDO · D1 · 29 Dez</b>Tamanho real na parede, por nível, com um teto e um chão no ecrã. São campos do Editor, na secção da hierarquia. Os cm são parâmetros por parede.</div>
+<div class="d blue"><b class="k">DECIDIDO · D2 + D17 · 29 Dez / 29 Dez 23h</b>3 níveis fixos e globais, iguais em todo o lado; o developer não acrescenta níveis. Não se confundem com os níveis dos blocos de conteúdo.</div>
+<div class="d blue"><b class="k">DECIDIDO · D17b · 30 Dez 02h30</b>Colunas que ficam: nome, prioridade, detalhes, cm, teto/chão, Facing Override, Reveal e palavras. Saem os efeitos, o Spin e o «Aa»; o «Show label» passa ao LOD.</div>
+<div class="d blue"><b class="k">DECIDIDO · D17c · 30 Dez 02h30</b>Os níveis, os nomes, a prioridade e as colunas de comportamento são globais (tab App). Os cm e o teto/chão são por parede (2.2).</div>
+<div class="d blue"><b class="k">DECIDIDO · D16d · 30 Dez 02h30</b>O toque tem um só número: 44 pt, no token <code>--ts-touch-target</code>, que o <code>MinTapTarget</code> passa a ler. No mundo, px = pt × dpi / 160. O nome conta como área de toque. Base: Apple 44 pt e WCAG 2.5.5.</div>
+<div class="d blue"><b class="k">DECIDIDO · D4 · 29 Dez 23h</b>O marcador fica uGUI, dentro do grupo do lugar. A camada vem do <code>WorldStackRule</code>, e o LOD fala com o grupo.</div>
+<p class="dims"><b>Código:</b> um passo escreve o diâmetro do símbolo e refaz os 7 leitores (aro, selo, nome, efeitos, cluster, raio, painel); a escala da raiz fica para o Reveal e o LOD; usa o FOV real e a lente da parede plana · <b>Editor:</b> o teto/chão tem um só dono, a 2.2; a 1.2.8 fica só de leitura.</p>
+
+<h2 id="r4">Ronda 4 · U-MARK-STATES <small>M · uma escala de condição, estados da app</small></h2>
+<p class="what">Uma só tabela de condição alimenta a linha do marcador, o selo, o cartão e o mapa da cidade. Os efeitos passam a depender do estado e já não do nível.</p>
+<figure><img src="img/d/v4_states_pl.jpg" alt="Símbolos × categorias × estados"><figcaption><span class="tag mq">MAQUETA</span><span class="tag rec">RECOMENDADO</span>Em cima, «no tempo»: quanto do lugar está de pé. Em baixo, «atenção»: o que a app te mostra agora</figcaption></figure>
+<div class="grid g2">
+<figure><img src="img/d/v4_states_opts.jpg" alt="Opções da linha"><figcaption><span class="tag mq">MAQUETA</span>A (recomendada): contorno cheio = de pé · B (v3): de pé sem aro</figcaption></figure>
+<figure><img src="img/d/mq_attention.jpg" alt="Estados de atenção"><figcaption><span class="tag mq">MAQUETA</span><span class="tag rec">RECOMENDADO</span>Escolhido · destaque do Guia · pesquisa · alvo de jogo · filtro</figcaption></figure>
+</div>
+<div class="d blue"><b class="k">DECIDIDO · D10 · 29 Dez 23h</b>Uma linha na cor da categoria; o padrão diz quanto está de pé: cheio (de pé), traço longo (danificado), médio (ruína), curto (perdido), nenhum (em obra, ainda por vir).</div>
+<div class="d blue"><b class="k">DECIDIDO · D11 · 29 Dez 23h</b>«Sem data» e «dano não avaliado» são um só estado, «Não se sabe»: linha fina ondulada + «?», com uma chave fixa na tabela.</div>
+<div class="d blue"><b class="k">DECIDIDO · D12 · 29 Dez 23h</b>«Planeado» = «a construir no futuro»: meio transparente, selo relógio e ano. «Ainda não existe» é o valor Hide, que é a omissão.</div>
+<div class="d blue"><b class="k">DECIDIDO · D6 · 29 Dez 23h</b>Os efeitos vão por estado: em repouso nada mexe; escolhido = face cheia + 1 ondulação; o destaque do Guia é o único ciclo; resultado = aro dourado; filtro = esbatido. Reduce Motion para os ciclos.</div>
+<div class="d blue"><b class="k">DECIDIDO · 29 Dez / 30 Dez 02h30</b>O escolhido quase não tem véu e nunca tapa a parede. O giro do aro sai. O Reveal e os fades seguem o Reduce Motion. No máximo 3 ciclos à vista. Esbatido pelo filtro continua tocável.</div>
+<p class="dims"><b>Contentor do mundo:</b> o estado do lugar decide o marcador por uma regra pura; os clientes só pedem <code>Place(id).Enter(estado)</code> · <b>Editor:</b> 2.4 fica só com Condição + Through time; o «Status %» sai · <b>Tempo:</b> o <code>TsPlaceMark</code> pedido pelo Tempo sai (é a marca D18); o Ghost fica.</p>
+
+<h2 id="r5">Ronda 5 · U-MARK-GUIDE <small>S · uma porta para o Guia</small></h2>
+<p class="what">O Guia aponta, destaca, escolhe e lê o estado de um lugar pelo resolvedor Show (<code>w:&lt;id&gt;</code>, região, área). Nunca mexe no marcador. Fora do ecrã usa o indicador de borda que já existe. O print é o 2.º quadro de «estados de atenção», na ronda 4.</p>
+
+<h2 id="r6">Ronda 6 · U-MAP-KEY <small>M · a legenda única</small></h2>
+<p class="what">Uma página do kit com caminho próprio, que substitui as 4 legendas parciais. Os Filtros abrem-na na secção 1 e o Tempo na 2.</p>
+<div class="grid g2">
+<figure><img src="img/v7_key.jpg" alt="Map key v7"><figcaption><span class="tag mq">MAQUETA</span><span class="tag rec">RECOMENDADO</span><b>Novo:</b> em cima as 2 coisas a decorar; <b>1 · Categoria do lugar</b>, em que cada cor tem nome e nunca muda; <b>2 · Estado do lugar</b>, em que a linha tem a cor da categoria e só o padrão diz o estado; no fim, o que a app junta: cheio, dourado e esbatido</figcaption></figure>
+<div><figure><img src="img/v5_key.jpg" alt="Map key A e B"><figcaption><span class="tag mq">MAQUETA</span>v5: A (escolhida) · A aberta pelo Tempo · B duas abas (esconde metade)</figcaption></figure>
+<figure><img src="img/v5_key_tablet.jpg" alt="Map key tablet"><figcaption><span class="tag mq">MAQUETA</span>Tablet: painel lateral com 2 colunas</figcaption></figure></div>
+</div>
+<div class="d blue"><b class="k">DECIDIDO · D8 · 30 Dez 02h30</b>A: uma folha com o «como se lê», as duas secções e as 3 marcas da app. Back volta a quem a abriu.</div>
+<div class="d blue"><b class="k">DECIDIDO · nomes · 30 Dez 02h30</b>As secções chamam-se «Categoria do lugar» (Place category) e «Estado do lugar» (Place state). A página foca o que o visitante tem de decorar e diz para que serve cada cor: a cor diz a categoria; o padrão da linha diz o estado; o dourado e o esbatido são a app, não o lugar.</div>
+<p class="dims">Sem linhas no Editor e sem dados: lê as categorias (2.1) e a escala de estados · o texto segue o <code>LookText</code>.</p>
+
+<h2 id="r6b">Ronda 6b · U-MARK-CLOSER <small>M · pontos pequenos e juntos</small></h2>
+<p class="what">A 5 m, os 12 lugares da zona cabem em cerca de 110 pt, e o dedo apanha 4. Um toque ambíguo abre a folha «Closer look». Dentro dela está a lupa que o Lab já tem (zoom calculado, cada par a ≥ 44 pt), com a lista por baixo.</p>
+<h3>O fluxo do visitante</h3>
+<div class="flow">
+<div class="s"><b>1 · parede</b>toque com 2+ pontos debaixo do dedo, ou no +N<i>1 só ponto: On tap direto</i></div>
+<div class="s"><b>2 · Half</b>imagem da zona; moldura Show na parede</div>
+<div class="s"><b>3 · Full</b>toque numa marca ou numa linha: a lista rola e a linha abre com o On tap</div>
+<div class="s"><b>4 · página</b>About, Media ou Guide abre a página do dono; ‹ diz «Closer look»</div>
+<div class="s"><b>5 · ‹</b>volta à folha como a deixaste</div>
+<div class="s"><b>6 · ‹</b>a linha fecha</div>
+<div class="s"><b>7 · ‹ ou ✕</b>volta à parede; a moldura sai<i>✕ fecha tudo em qualquer passo</i></div>
+</div>
+<figure><img src="img/v7_closer_e2e.jpg" alt="Closer look de ponta a ponta"><figcaption><span class="tag mq">MAQUETA</span><span class="tag rec">RECOMENDADO</span><b>Novo · maqueta final de ponta a ponta</b>: os 7 passos acima, com o toque de cada um na faixa escura</figcaption></figure>
+<figure><img src="img/v7_row_ontap.jpg" alt="On tap na linha = a mesma peça"><figcaption><span class="tag mq">MAQUETA</span><span class="tag rec">RECOMENDADO</span><b>Novo:</b> a · o On tap na parede, que é a peça do kit <code>TsPlaceFloat</code> · b · a mesma peça dentro da linha aberta, recuada debaixo do chevron (imagem por trás, título à frente, botões redondos em baixo), sem linha ao marcador · c · outro lugar, com o estado do ano no sobretítulo</figcaption></figure>
+<div class="d blue"><b class="k">DECIDIDO · On tap na linha · 30 Dez 02h30</b>A linha aberta mostra a MESMA peça On tap Premium (<code>TsPlaceFloat</code>, forma Panel), recuada dentro do chevron. Não há um 2.º painel: o <code>OnTapView</code> só a enche.</div>
+<div class="d blue"><b class="k">DECIDIDO · D16e · 30 Dez 02h30</b>Tocar num lugar abre-o dentro da folha (B). A lista rola, a linha fica escolhida, o lugar fica Selected na imagem e na parede, e só há um aberto de cada vez. A lupa do mapa da pesquisa mantém o seu fluxo.</div>
+<div class="d blue"><b class="k">DECIDIDO · D16a-c · 30 Dez 02h30</b>V3: a lupa do Lab numa folha, com uma peça <code>WallLoupeView</code> para os dois anfitriões. Abre com 2+ pontos ou no +N. A imagem é a da parede quando existe, senão o fotograma parado.</div>
+<h3>Também analisado (prints anteriores)</h3>
+<div class="grid g2">
+<figure><img src="img/v5_d16_versions.jpg" alt="Versões D16"><figcaption><span class="tag mq">MAQUETA</span>Hoje · V1 lista · V2 lupa no sítio · <b>V3 Closer look (escolhida)</b> · V4 lupa + lista</figcaption></figure>
+<figure><img src="img/v6_tap_options.jpg" alt="Opções do toque"><figcaption><span class="tag mq">MAQUETA</span>B (escolhida) · A, On tap na parede · C, On tap por cima. O corpo da linha em B é agora o da maqueta nova</figcaption></figure>
+</div>
+<div class="grid g3">
+<figure><img src="img/lab_loupe_open.jpg" alt="Lupa do Lab"><figcaption><span class="tag lab">LAB</span>A lupa da pesquisa segue o dedo, com zoom calculado</figcaption></figure>
+<figure><img src="img/lab_loupe_zoom.jpg" alt="Lupa ampliada"><figcaption><span class="tag lab">LAB</span>3×, 5,3× ou 8×; abaixo de 44 pt os lugares juntam-se num cluster «2»</figcaption></figure>
+<figure><img src="img/lab_loupe_pick.jpg" alt="Escolha na lupa"><figcaption><span class="tag lab">LAB</span>Na pesquisa, escolher abre o cartão-resumo na doca</figcaption></figure>
+</div>
+<div class="grid g2">
+<figure><img src="img/v6_tap_cases.jpg" alt="Casos"><figcaption><span class="tag mq">MAQUETA</span>a · 1 ponto: On tap direto · b · com filtro, os de fora esbatidos e tocáveis · c · sem receita: › abre o cartão · d · toque de 44 pt · e · tablet</figcaption></figure>
+<div><figure><img src="img/v5_d16_tablet.jpg" alt="Tablet"><figcaption><span class="tag mq">MAQUETA</span>Tablet: folha lateral, com a parede à vista</figcaption></figure>
+<figure><img src="img/v5_d16_looks.jpg" alt="4 looks"><figcaption><span class="tag mq">MAQUETA</span>A folha nos 4 looks</figcaption></figure></div>
+</div>
+<p class="dims"><b>Outros casos</b> (tabela completa no doc): Save fica na folha; se a câmara perde a parede, a folha continua (a imagem está parada) e a moldura esconde-se; com Reduce Motion nada se mexe; para o leitor de ecrã, a lista é a ordem de leitura; o Guia pode abrir uma zona · <b>Código:</b> o toque ambíguo passa a ser tratado em runtime e o +N ganha quem o ouça (hoje está morto) · sem linha nova no Editor e sem dados.</p>
+
+<h2 id="r7">Ronda 7 · U-REGION-1 <small>L · a região desenhada no Unity</small></h2>
+<div class="grid g2">
+<figure><img src="img/d/mq_regions.jpg" alt="Regiões"><figcaption><span class="tag mq">MAQUETA</span><span class="tag rec">RECOMENDADO</span>Repouso Quiet · escolhido Soft glow · destaque Spotlight</figcaption></figure>
+<div><div class="d blue"><b class="k">DECIDIDO · D7 · 29 Dez 23h</b>Regiões: Quiet em repouso, Soft glow no escolhido, Spotlight no destaque.</div>
+<p class="what">O marcador é o ponto que se toca. A região é a forma do lugar e não se toca em repouso. Cada lugar mostra ponto, região ou os dois. Tocar na região passa pela mesma porta do On tap.</p></div>
+</div>
+
+<h2 id="r8">Ronda 8 · U-MARK-CLOSE <small>S · fecho do domínio</small></h2>
+<p class="what">Faz-se pela skill <code>domain-review</code>: junta tudo no plano, arquiva o <code>study/</code>, escreve o <code>_todo.md</code> e limpa as fontes antigas.</p>
+<p class="small" style="margin-top:24px">Fonte das maquetas novas: <code>study/v7/_src</code> (motor das versões v2 a v6). Os prints da v4 foram copiados para <code>study/v4/img</code>. Os prints do Unity são de 29 Dez; esta ronda não usou o Unity.</p>
+</main></body></html>

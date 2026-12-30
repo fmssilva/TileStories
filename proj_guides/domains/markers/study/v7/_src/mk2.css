@@ -1,0 +1,138 @@
+/* Markers study v2: the place mark (TsPlaceMark, kit novo), its states, the off-screen chip, the legend sheet.
+   Builds on ../../mockups/_src/kit.css (look tokens of valores.md, dc-12 shapes). Page-only: no look of its own beyond the kit tokens. */
+.frame-wrap{display:flex;flex-direction:column}
+.flabel{font:700 13px Atk;color:#1d1a16;background:#F2B544;padding:5px 9px;border-radius:6px 6px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flabel b.mq{background:#B3261E;color:#fff;padding:1px 6px;border-radius:4px;margin-right:6px;letter-spacing:.06em}
+.flabel b.rec{background:#1a7f37;color:#fff;padding:1px 6px;border-radius:4px;margin-left:6px;letter-spacing:.04em}
+.frule{font:500 12px/1.35 Atk;color:#eee;background:#1b1c20;padding:7px 9px;border-radius:0 0 6px 6px}
+.frule b{color:#F2B544}
+#stage .row{align-items:flex-start}
+
+/* ---------- TsPlaceMark ---------- */
+.mk{position:absolute;transform:translate(-50%,-50%);width:var(--d);height:var(--d)}
+.mk .mface{position:absolute;inset:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--hubface);color:var(--cattok);box-shadow:var(--rim),var(--sh2)}
+.lk-pd .mk .mface,.lk-qd .mk .mface{color:var(--catdot)}
+.lk-ql .mk .mface,.lk-qd .mk .mface{border:1.6px solid var(--hink);box-shadow:var(--sh3)}
+.mk .mface .ico{width:56%;height:56%;stroke-width:1.7}
+.mk.l3 .mface{background:var(--cattok);border:2px solid #fff;box-shadow:var(--sh3)}
+.lk-pd .mk.l3 .mface,.lk-qd .mk.l3 .mface{background:var(--catdot);border-color:#141414}
+.lk-ql .mk.l3 .mface{border:2px solid var(--hink)}
+.mk svg.ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-90deg);overflow:visible;pointer-events:none}
+.mk svg.ring circle{fill:none}
+.mk .hit{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:1.5px dashed #E8463A;background:rgba(232,70,58,.08);border-radius:8px}
+/* labels: fixed pt, never scale with the mark */
+.mk .plate{position:absolute;left:50%;top:calc(100% + 5px);transform:translateX(-50%);padding:3px 9px 4px;border-radius:5px;font:600 15px/1.15 Fraunces;color:var(--plate-ink);background:var(--plate);box-shadow:var(--rim),var(--sh3);white-space:nowrap}
+.lk-ql .mk .plate,.lk-qd .mk .plate{font:600 15px/1.15 Fredoka;border:1.7px solid var(--plate-line);border-radius:6px 4px 6px 5px}
+.mk .lchip{position:absolute;left:calc(100% + 5px);top:50%;transform:translateY(-50%);height:28px;border-radius:14px;padding:0 4px 0 10px;display:flex;align-items:center;gap:6px;font:500 13px Atk;color:var(--ink);white-space:nowrap;background:var(--glass);box-shadow:var(--rim),var(--sh2)}
+.lk-ql .mk .lchip,.lk-qd .mk .lchip{font:500 14px Fredoka;border:1.6px solid var(--hink);box-shadow:var(--sh3)}
+.mk .lchip .chev{width:20px;height:20px;border-radius:50%;background:#1d1a16;display:flex;align-items:center;justify-content:center;color:#F2B544}
+.lk-pd .mk .lchip .chev,.lk-qd .mk .lchip .chev{background:#f4efe6;color:#1d1a16}
+.mk .lchip .chev .ico{width:14px;height:14px;stroke-width:2.6}
+.mk .lchip.left{left:auto;right:calc(100% + 5px)}
+.mk .lchip.noch{padding-right:10px}
+/* badge (TsBadge on the mark's corner) and year tag (TsBadge text) */
+.mk .badge{position:absolute;right:-5px;top:-5px;width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 11px/1 Atk;box-shadow:0 0 0 1.5px #fff,0 2px 4px rgba(0,0,0,.35)}
+.mk .badge .ico{width:12px;height:12px;stroke-width:2.4}
+.mk .badge.q{background:#71717A;color:#fff}
+.mk .badge.build{background:#E0A43A;color:#1d1a16}
+.mk .badge.flag{background:#F2B544;color:#1d1a16}
+.mk .ytag{position:absolute;left:calc(100% - 6px);bottom:-9px;padding:1px 5px;border-radius:8px;font:700 10.5px/14px Atk;white-space:nowrap;background:#1d1a16;color:#fff;box-shadow:0 0 0 1.2px #fff}
+.lk-pd .mk .ytag,.lk-qd .mk .ytag{background:#f4efe6;color:#1d1a16;box-shadow:0 0 0 1.2px #000}
+.mk .ytag.after{background:#1E3A8A;color:#fff}
+.mk .ytag.plan{background:#fff;color:#1E3A8A;box-shadow:0 0 0 1.5px #1E3A8A}
+/* time faces */
+.mk.t-lost .mface,.mk.t-planned .mface{background:rgba(244,240,232,.45)}
+.lk-pd .mk.t-lost .mface,.lk-qd .mk.t-lost .mface,.lk-pd .mk.t-planned .mface,.lk-qd .mk.t-planned .mface{background:rgba(0,0,0,.45)}
+.mk.t-lost .mface .ico,.mk.t-planned .mface .ico{opacity:.55}
+.mk.l3.t-lost .mface,.mk.l3.t-planned .mface{background:transparent;border-style:solid;opacity:.75}
+/* attention states */
+.mk.a-sel .mface{background:var(--cattok);color:#fff;box-shadow:0 0 0 2px #fff,0 10px 18px -6px rgba(0,0,0,.55)}
+.mk.a-sel{z-index:5}
+.mk.a-feat .mface{box-shadow:0 0 0 2.5px #F2B544,0 0 18px 7px rgba(242,181,68,.65)}
+.mk.a-hit .mface,.mk.a-target .mface{outline:2.5px solid #F2B544;outline-offset:3px}
+.mk.a-off{opacity:.36;filter:saturate(.25)}
+.mk.a-off .plate,.mk.a-off .lchip{display:none}
+/* option B (Time's own outlines) and option C (colour-only badges) */
+.mk.ob-lost .mface{outline:2px dashed var(--ink);outline-offset:2px}
+.mk.ob-nodate .mface{outline:2px dotted var(--ink);outline-offset:2px}
+.mk.ob-planned .mface{outline:2px dotted #1E3A8A;outline-offset:2px}
+.mk .sdot{position:absolute;right:-4px;top:-4px;width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 1.5px #fff,0 2px 4px rgba(0,0,0,.35)}
+
+/* ---------- off-screen chip (TsChip, variant «edge», kit novo), sits at the end of the EdgeIndicatorView run ---------- */
+.oc{position:absolute;height:40px;border-radius:20px;display:flex;align-items:center;gap:7px;padding:0 10px 0 6px;font:600 13px Atk;color:var(--ink);white-space:nowrap;z-index:8}
+.oc.right{flex-direction:row-reverse;padding:0 6px 0 10px}
+.oc .arr{width:18px;height:18px;color:#F2B544;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}
+.oc .arr .ico{width:18px;height:18px;stroke-width:2.8}
+.oc .mini{position:relative;width:26px;height:26px;flex:none}
+.oc .mini .mk{left:13px;top:13px}
+.oc .dist{font:500 12px Atk;opacity:.7}
+.oc .tg{font:700 10.5px Atk;padding:1px 5px;border-radius:8px;background:#1d1a16;color:#fff}
+.oc .tg.after{background:#1E3A8A}
+.oc .tg.plan{background:#fff;color:#1E3A8A;box-shadow:0 0 0 1.2px #1E3A8A}
+.oc.a-hit,.oc.a-target{box-shadow:0 0 0 2.5px #F2B544,var(--sh2)}
+.oc.a-feat{box-shadow:0 0 0 2.5px #F2B544,0 0 16px 5px rgba(242,181,68,.6)}
+.oc.a-sel{background:var(--cattok);color:#fff}
+.oc.count{padding:0 12px;gap:6px}
+.edgerun{position:absolute;display:flex;gap:2px;color:#F2B544;filter:drop-shadow(0 1px 1px rgba(0,0,0,.7));z-index:7}
+.edgerun .ico{width:20px;height:20px;stroke-width:3}
+
+/* ---------- time strip (closed) and panels ---------- */
+.tstrip{position:absolute;left:50%;transform:translateX(-50%);height:44px;display:flex;align-items:center;gap:10px;padding:0 6px 0 14px;border-radius:22px;z-index:6}
+.tstrip .line{position:relative;width:190px;height:44px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+.tstrip .line i{position:absolute;top:21px;left:0;right:0;height:2px;background:var(--ink);opacity:.5}
+.tstrip .line s{position:absolute;top:17px;width:2px;height:10px;background:var(--ink);opacity:.55}
+.tstrip .yr{position:absolute;left:50%;top:7px;transform:translateX(-50%);height:30px;padding:0 10px;border-radius:15px;background:#F2B544;color:#1d1a16;font:700 15px/30px Atk}
+.tstrip .up{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(127,127,127,.18)}
+.sheet2{position:absolute;left:0;right:0;bottom:0;background:var(--paper);color:var(--paper-ink);border-radius:22px 22px 0 0;box-shadow:0 -12px 32px rgba(0,0,0,.35);z-index:9;overflow:hidden}
+.sheet2.side{left:auto;top:16px;right:16px;bottom:16px;border-radius:22px}
+.sheet2 .grab{width:40px;height:5px;border-radius:3px;background:currentColor;opacity:.3;margin:8px auto 4px}
+.sheet2 .hd{display:flex;align-items:center;gap:10px;padding:6px 18px 6px}
+.sheet2 .hd h3{margin:0;flex:1;font:600 21px Fraunces}
+.lk-ql .sheet2 .hd h3,.lk-qd .sheet2 .hd h3{font:600 21px Fredoka}
+.sheet2 .sec{font:700 11.5px Atk;letter-spacing:.07em;text-transform:uppercase;opacity:.62;padding:12px 18px 4px}
+.sheet2 .lr{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 18px;border-top:1px solid var(--div);font:500 15px Atk}
+.sheet2 .lr .sw{position:relative;width:34px;height:34px;flex:none}
+.sheet2 .lr .sw .mk{left:17px;top:17px}
+.sheet2 .lr .tx{flex:1}
+.sheet2 .lr .tx small{display:block;font:400 12px Atk;opacity:.65}
+.sheet2 .lr .go{opacity:.6}
+.sheet2 .link{display:flex;align-items:center;gap:10px;margin:10px 16px;padding:0 14px;height:46px;border-radius:14px;background:rgba(127,127,127,.12);font:600 15px Atk}
+.sheet2 .link .ico{width:20px;height:20px}
+.sheet2 .cols{display:grid;grid-template-columns:1fr 1fr;column-gap:0}
+.eras{display:flex;gap:6px;padding:4px 16px 8px;flex-wrap:nowrap;overflow:hidden}
+.eras span{height:32px;border-radius:16px;padding:0 11px;display:flex;align-items:center;font:600 13px Atk;background:rgba(127,127,127,.14);white-space:nowrap}
+.eras span.on{background:#1E3A8A;color:#fff}
+.ruler{position:relative;height:54px;margin:2px 16px 4px}
+.ruler i{position:absolute;left:0;right:0;top:24px;height:2px;background:currentColor;opacity:.4}
+.ruler s{position:absolute;top:18px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--paper);border:2px solid currentColor;opacity:.8}
+.ruler s.now{background:#F2B544;border-color:#1d1a16;width:20px;height:20px;margin-left:-10px;top:15px;opacity:1}
+.ruler em{position:absolute;top:38px;font:600 11px Atk;font-style:normal;transform:translateX(-50%);opacity:.75}
+.fchips{display:flex;flex-wrap:wrap;gap:8px;padding:4px 16px 8px}
+.fchips span{height:36px;border-radius:18px;padding:0 12px 0 6px;display:flex;align-items:center;gap:7px;font:500 14px Atk;background:rgba(127,127,127,.13)}
+.fchips span.on{background:#1E3A8A;color:#fff}
+.fchips span .sw{position:relative;width:26px;height:26px}
+.fchips span .sw .mk{left:13px;top:13px}
+.tip{position:absolute;z-index:9;max-width:220px;padding:9px 12px;border-radius:14px;font:500 13.5px/1.3 Atk;color:var(--ink)}
+.tip b{display:block;font:700 14px Atk}
+
+/* ---------- size ruler (under each size print) ---------- */
+.szr{display:grid;grid-template-columns:auto 1fr;gap:3px 8px;align-items:center;margin-top:4px}
+.szr .bar{position:relative;height:12px;background:rgba(255,255,255,.08);border-radius:2px}
+.szr .bar u{position:absolute;left:0;top:2px;height:8px;border-radius:2px;background:#9ab}
+.szr .bar u.real{background:#5fb37a}.szr .bar u.cap{background:#E8463A}.szr .bar u.floor{background:#5b8def}.szr .bar u.const{background:#bbb}
+.szr .bar em{position:absolute;top:-1px;width:2px;height:14px;background:#fff;opacity:.55}
+.szr .bar em.t{background:#E8463A;opacity:.9}
+.lgd{display:flex;gap:10px;margin-top:4px;font:500 11px Atk;color:#ccc}
+.lgd i{display:inline-block;width:10px;height:8px;border-radius:2px;margin-right:4px}
+
+/* chart */
+.chart{background:#fff;color:#1d1a16;font:500 13px Atk}
+
+.mk .plate .yt,.mk .lchip .yt{font:700 10.5px/14px Atk;padding:1px 5px;border-radius:8px;background:#1d1a16;color:#fff;margin-left:6px}
+.lk-pd .mk .plate .yt,.lk-pd .mk .lchip .yt,.lk-qd .mk .plate .yt,.lk-qd .mk .lchip .yt{background:#f4efe6;color:#1d1a16}
+.mk .yt.after{background:#1E3A8A!important;color:#fff!important}.mk .yt.plan{background:#fff!important;color:#1E3A8A!important;box-shadow:0 0 0 1.2px #1E3A8A}
+.mk.a-sel .lchip{background:var(--cattok);color:#fff}
+
+.tg2{font:700 10.5px/14px Atk;padding:1px 5px;border-radius:8px;background:#1d1a16;color:#fff;margin-left:4px;vertical-align:1px}
+.lk-pd .tg2,.lk-qd .tg2{background:#f4efe6;color:#1d1a16}
+.tg2.after{background:#1E3A8A;color:#fff}.tg2.plan{background:#fff;color:#1E3A8A;box-shadow:0 0 0 1.2px #1E3A8A}

@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="pt-PT"><head><meta charset="utf-8"><title>Markers v7 render</title>
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="mk2.css"><link rel="stylesheet" href="mk4.css"><link rel="stylesheet" href="mk5.css"><link rel="stylesheet" href="mk6.css"><link rel="stylesheet" href="mk7.css">
+<script src="places.js"></script><script src="mk2.js"></script><script src="mk4.js"></script><script src="mk5.js"></script><script src="mk6.js"></script><script src="mk7.js"></script><script src="sheets7.js"></script></head>
+<body><div id="stage"></div>
+<script>
+window.renderSheet = async function (id) {
+  for (const f of ['15px Fraunces','15px Fredoka','500 15px Atk','700 15px Atk','400 15px Atk']) await document.fonts.load(f);
+  const S = SHEETS7[id], st = document.getElementById('stage'); st.innerHTML = '';
+  st.insertAdjacentHTML('beforeend', `<div class="sheet-title">MAQUETA · ${S.t}</div><div class="sheet-sub">parede: Panorama, zona Castelo e Sé (foto real) · câmara 64° (WorldSizeRule) · regra D (cm por nível + teto/chão) · tokens do kit (valores.md, vidro único) · estudo Marcadores v7, 30 Dez</div>`);
+  const row = document.createElement('div'); row.className = 'row'; st.appendChild(row);
+  const jobs = [];
+  for (const fr of S.frames) {
+    const f = typeof fr.fmt === 'string' ? MK2.FMT[fr.fmt] : fr.fmt;
+    const w = document.createElement('div'); w.className = 'frame-wrap'; w.style.width = f.W + 'px';
+    w.innerHTML = `<div class="flabel"><b class="mq">MAQUETA</b>${fr.label}${fr.rec ? '<b class="rec">RECOMENDADO</b>' : ''}</div>`;
+    let scr;
+    if (fr.spec) scr = fr.spec();
+    else { const o = MK2.screen(fr.sc, fr.look, fr.fmt); scr = o.scr; jobs.push(() => { MK2.place(o); if (fr.post) fr.post(o); }); }
+    w.appendChild(scr);
+    if (fr.rule) w.insertAdjacentHTML('beforeend', `<div class="frule">${fr.rule}</div>`);
+    row.appendChild(w);
+  }
+  jobs.forEach(j => j());
+  await new Promise(r => setTimeout(r, 200));
+  return true;
+};
+</script></body></html>
