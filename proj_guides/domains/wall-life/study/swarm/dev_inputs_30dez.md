@@ -51,3 +51,8 @@ Lê-se tal como está; o líder e o 2.º arquiteto partem daqui, não do resumo 
 - **F1-F3:** «a ideia parece bem... mas a implementação tem de ser muito melhor e mais realista, com boa integração entre fogo e fumo... não mancha cinza a fazer de fumo… wow e premium, como o a dos frames ou melhor, mas leve para correr no telemóvel em AR.»
 - **5b:** «fazer os vários níveis de cinemático sobre a parede desde o início e depois animações em cima disso.»
 - **GR1:** «nem sempre vou querer transformar imagens no azul da parede… também posso dar vida e iluminar a parede para ficar igual às imagens… na Média, quando vemos imagem sobre a parede e temos a barra de transparência… essa barra podia também ser a barra de "direção de merge" entre foto e parede.»
+
+## 30 Dez, 15:30 — no chat (palavras dele)
+- **SP2 (emenda):** «it might be able to place "components maybe"?? example some tree or horse or something else...??»
+- **Imersivo:** «sobre a "animação 3D e imersive" será que uma espécie de parallax ajuda também a fazer wow barato??»
+- **Vidro (c), teto 0,92:** «ok. confirmar este "cap" para realmente ser bom, e meter isto a ser um "config no editor"??»
