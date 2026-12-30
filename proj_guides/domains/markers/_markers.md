@@ -172,3 +172,9 @@ Tamanhos e números finais afinam-se na sessão de tablet (20 Jan); até lá as 
 - **2 · Estado do lugar (a linha):** de pé = linha cheia · danificado = traço longo · ruína = traço médio · perdido = traço curto, meio transparente, ano em que se perdeu · em obra/reparação = sem linha + grua · ainda por vir = meio transparente + relógio + ano · não se sabe = linha fina ondulada + ?; «ainda não construído nesse ano» não se mostra. **Partilhada com o Tempo:** os mesmos 7 estados do `PlaceTimeRule` (+ «planeado» = «ainda por vir»).
 - **Também na parede:** escolhido (face cheia) · dourado (a app mostra-te: Guia, pesquisa, jogo) · esbatido (fora do teu filtro).
 - Dimensões: kit (página + marca D18) · código (lê categorias e a escala de estados; sem dados próprios) · Editor (nenhuma linha: nomes de categoria e cores vêm da 2.1) · dados (nenhum) · settings (`LookText`) · navegação (caminho próprio; Tempo → secção 2, Filtros → secção 1, Back volta).
+
+### 30 Dez 00h — comentários dele na página v5
+- **Plano inicial parece bem**, mas a análise do que já existe continua incompleta: v6 com inventário obrigatório e um auditor que confirma a completude.
+- **Closer look:** tocar num lugar dentro da lupa — abre o On tap por cima, ou rola a lista até esse lugar, marca-o e abre o seu chevron com o painel On tap (Premium) lá dentro (Guide, About…)? Estudar o fluxo completo.
+- **Toque mínimo:** um só token; 44 pt como default global se as boas práticas o confirmarem.
+- **D18 não percebido:** provavelmente já existe o contentor exterior do marcador (resize, orientação parede vs câmara). Análise funda do código Unity e dos docs antigos `_1.2_Marker_Positioning`, `_2.0_Labels_And_Fonts_Design`, `_2.1_Marker_Orientation`, `_2.2.1`-`_2.2.4`, `_2.3_Marker_Hierarchy`, `_2.4_Marker_LOD`, `_2.5_Marker_Displacement`.

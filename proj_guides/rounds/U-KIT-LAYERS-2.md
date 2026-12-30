@@ -10,3 +10,8 @@ Base: U-KIT-LAYERS (closed). Same acceptance, ownership and checklist as `U-KIT-
    - YD nav bar: the risen disc never touches its neighbours' labels, for any chosen item.
 2. **Demo = app structure:** card gallery shows the app's guide panel, map/⌄ keys and ✦ (not Azu); dock_head pair is the same part; demo_choose is the app's page version. (Overlaps U-KIT-DEMO-DEDUP: do it here, DEDUP keeps only removing duplicate demos.)
 3. **His glass picks** from https://claude.ai/artifact/UU8JuiqhWFR7qGHwqw5Axi (chrome over content a/b/c/d; chosen in a well 1/2/3), each as ONE token/kit default, no page arguments. Until he answers, the recommendations (c, 3) are NOT applied.
+
+## His decisions 30 Dec 00h
+- **Chosen in a well = option 3** (accent fill with its own on-accent ink), one kit default.
+- **Sunk bar with buttons (kit part):** the buttons sit flush inside the bar; their shadow never falls outside the bar onto the surface around it.
+- Chrome over content (a/b/c/d): still open.

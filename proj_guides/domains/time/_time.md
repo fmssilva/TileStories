@@ -118,3 +118,7 @@ Ordem do BOARD: Kit + Navegação → Cartão → Média → Contentor + On tap 
 - Aspeto de marcadores, categorias e estados → Marcadores (v5 refaz a legenda); aqui só o contrato §3.1.
 - Filtros da Média vs tempo → §3.3 + D2.
 - D2 do v3 → saiu (§2.4). D4 do v3 → saiu; o dia é da Vida da parede (§2.4, §4).
+
+### 30 Dez — decisões dele (página v4)
+- **Aceita as recomendações:** D1 = A (período → lugares que intersetam, cada um no 1.º ano dentro do período; ano-capa do Editor só depois de 20 Jan), D2 = uma só regra de sobreposição (parede, galeria, Pesquisa), D3 = as 9 eras.
+- **Próximo:** plano final nas 6 dimensões com rondas, depois do estudo Pesquisa + Filtros (há sobreposição forte: o tempo é um filtro); os dois ficam sincronizados.
