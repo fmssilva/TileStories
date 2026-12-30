@@ -123,9 +123,9 @@ A casa única do domínio: tudo o que ele decidiu e tudo o que ainda decide, por
 - **Portões:** 5 Jan (fatia no tablet) · 11 Jan (fecho A) · 14 Jan (B1) · 19 Jan (B2) · 20 Jan (sessão).
 | # | Ronda | Tam. | Unity | Alvo | Depende |
 |---|---|---|---|---|---|
-| 0 | BF-1..5 · os beauty frames do dia | S | não | **30 Dez** | — |
+| 0 | BF-1..5 · os beauty frames do dia | S | não | ✓ 8d765be (escolha dele pendente) | — |
 | 1 | U-LIFE-KIT-1 · o kit | L | sim | ✓ d5761c4 | — |
-| 2 | U-AR-PKG · ARCore 6.4 + tablet (Contentor) | S | sim + tablet | 30-31 Dez | 1 |
+| 2 | U-AR-PKG · ARCore 6.4 + tablet (Contentor) | S | sim + tablet | ✓ d35b83d (6.4.3) | 1 |
 | 3 | U-WL-DOCS-2 · contrato + tempo em cada uso | S | não | 31 Dez | — |
 | 4 | U-DATA-LFS · LFS, uma raiz, uma casa por registo (backup depois de P6) | S | não | 31 Dez-2 Jan | — |
 | 5 | **U-WL-SLICE-QUAKE · a batida do sismo de ponta a ponta** | M | **sim + tablet** | 1-5 Jan | 0 (BF-2), 2 |
@@ -185,23 +185,23 @@ A casa única do domínio: tudo o que ele decidiu e tudo o que ainda decide, por
 ## 3. U-WL-DOCS-2 · o contrato e o tempo em cada uso · S · sem Unity · 31 Dez
 ![agora](study/img/v4/ed_kit.jpg)
 **Faz:**
-- **(a) O contrato do registo** (os campos da ronda 8), escrito para a arte, o registo e os elementos lerem o mesmo.
+- **(a) O contrato do registo** (os campos da ronda 8), escrito uma vez no dono, `../media/record_contract.md`, para a arte, o conversor e os elementos lerem o mesmo.
 - **(b) O tempo em cada uso:**
   - cada uso e registo leva o `TimeTag` que já existe (`when`): anos ou `{axis, era}` com as chaves das eras do Tempo (`eras.json`). As épocas deste plano são paragens nessa lista, nunca uma 3.ª lista;
   - o validador ganha a regra «uso sem `when`» (aviso) e `always` passa a ser uma forma explícita;
   - a época escolhe o registo por `Overlaps`. Essa regra nasce na U-TIME-PERIOD do Tempo; até lá usa-se o `WhenFits` do `WallLifePlayer`.
 - **(c)** As linhas WL-21+ no ficheiro de decisões.
-- **(d)** Sai do índice a Timeline (`EditorIndex.json` l.16969-16970) e o «Portal · Before 1755».
+- **(d)** Sai do índice a Timeline (`EditorIndex.json` «WallMoment (Timeline)») e o «Portal · Before 1755». A regra do validador e o índice são Unity: constrói-os a ronda 5.
 - 🟢 Os momentos são uma regra de dados lida pelo diretor; Timeline nunca.
 - 🟢 VAT: o OpenVAT (GPL) só como ferramenta; o descodificador é nosso (`VatBaker`, MIT).
-- **7 dim.:** Código: a regra do validador (`WallLifeDocumentRules.cs`) · Editor: índice 3.1.5, 6.3 · Dados: o contrato, `when` · Tempo: é o assunto · o resto —.
+- **7 dim.:** Código: a regra do validador (na ronda 5) · Editor: índice 3.1.5, 6.3 (na ronda 5) · Dados: o contrato, `when`, WL-21..38 · Tempo: é o assunto · o resto —. Ficheiro: `rounds/U-WL-DOCS-2.md`.
 
 ## 4. U-DATA-LFS · onde mora cada média · S · sem Unity (Dados, `data-homes.md`) · 31 Dez-2 Jan
 **Faz já** (🔵 DH-01..15 + 🟢 líder):
 - as regras LFS (`.glb`, `.gltf`, `.ktx2`, `.webm`, `.m4a`, `Tracking/*.bytes`) antes do 1.º `.glb`;
 - uma só raiz `TileStories/SourceMedia/`;
 - `tools/wall_content/sources.json` com os hashes;
-- os registos mudam para uma só casa.
+- o `_media.md` passa a dizer a casa única (a mudança dos ficheiros é da U-PANO-READY, Unity, DH-23).
 
 **Espera por P6:** só o backup.
 
@@ -211,7 +211,7 @@ A casa única do domínio: tudo o que ele decidiu e tudo o que ainda decide, por
 - a DH-16;
 - os ficheiros soltos no disco.
 
-🟢 **Fica uma, a DH-16** (pasta por dono, alargada a parede, zona e app). A ronda move os ficheiros e corrige a linha do `_media.md`.
+🟢 **Fica uma, a DH-16** (pasta por dono, alargada a parede, zona e app). Esta ronda escreve-a; a U-PANO-READY move os ficheiros. Ficheiro: `rounds/U-DATA-LFS.md`.
 | Nível (o dono mais baixo que a usa sozinho) | Exemplos | Registo (git) | Binário (LFS) | Fonte (backup) |
 |---|---|---|---|---|
 | **App** | sons comuns, flipbooks genéricos, multidões genéricas | `Apps/AppData/Data/media/` | `Apps/AppData/Content/Media/app/` | `SourceMedia/AppData/` |
@@ -240,6 +240,7 @@ A casa única do domínio: tudo o que ele decidiu e tudo o que ainda decide, por
 - o abalo (`quake_rumble`) e um padrão háptico.
 
 Leitores e componentes só se generalizam (rondas 9-10) depois de ele a ver.
+- **Alvo por omissão: BF-2 c** (`study/img/bf/bf2_c.jpg`) até ele escolher; outra toma troca só a linha 1 da ronda. Leva também a parte Unity da ronda 3 (a regra do validador, as linhas do índice). Ficheiro: `rounds/U-WL-SLICE-QUAKE.md`.
 - **7 dim.:** Design: tokens `on-wall`/`breakout`, háptico `quake-rumble` · Código: só o necessário em `Kit/` (um leitor de flipbook, um de clip, o háptico) · Editor: 1.2.7 › Animações › «Sismo (fatia)» ▶ · Dados: fixture · Definições: `sound.vibration`, `sound.haptic_strength`, `motion.reduce` · Navegação — · Tempo: 1 Nov 1755, 9h40.
 - **Prova:** um clip `.webp`, prints Premium claro + Calm, e ms no tablet. Se passar do orçamento, o fumo fica a 1 camada antes da ronda 9.
 
@@ -258,6 +259,7 @@ Leitores e componentes só se generalizam (rondas 9-10) depois de ele a ver.
 | Multidões | recortes do painel, 2-4 fotogramas | 6-10 variantes | 1 atlas, 30-60 figuras | gente a andar e a fugir |
 | Luz | Blender ortho ($0) | 256-512 px | 1 atlas 1024 | janela, candeeiro, raio |
 | Som | Lab + CC0; ElevenLabs 5-6 s | comprimento total | Vorbis | sinos, abalo, mar, fogo, obra |
+- Ficheiro: `rounds/U-WL-ART-1755.md`; as peças da fatia até 2 Jan.
 - 🔵 **P2** (30 Dez): Meshy grátis primeiro, depois o fal; modelos **prontos a rigar**, com braços e pernas afastados do corpo (T/A).
 - 🟢 O Meshy não serve para edifícios, árvores do azulejo, água, fogo nem multidões.
 - 🔵 **D10** (30 Dez): o fogo e o fumo entram já, dentro do sismo.
