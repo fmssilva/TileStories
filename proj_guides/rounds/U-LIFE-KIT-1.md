@@ -106,3 +106,15 @@ Test names are proposals; the plan sheet confirms them.
 2. `EffectUse.intensity` dropped; look values only in tokens.
 3. Quake haptic in Reduced motion: 1 pulse.
 Plan accepted; builds after U-KIT-LAYERS-2.
+
+## Close 2 (30 Dec) — fresh review: cannot close. Fix all blockers, then re-shoot and re-run only the affected tests
+Review findings (worst first; file:line in the reviewer's report, copied here):
+1. Broken looks: R2 photo/art (ragged muddy fragments in a 3-tile strip instead of the place as photo/painting); R5 joints bend into waves + square pixel blocks (flow applied to joints, LifeSurface.shader:111; flow-cm 2 vs plan 0.35; the grout check measures luminance only → add a joint-geometry check); R9 grid of grey rectangles (LifeCrack.shader:65 chips), cracks don't follow joints, no dust/shards vs e9_sismo_premium; R7 crude polygon halo, dithered edges, black corner ticks.
+2. Regions become rectangles: WallLife.cs:222-226 Clip and :165-170 Inside replace the outline by its bounding box across pieces; R6 lifts a box frame instead of the tower silhouette (e6_destaque_premium) — the shape must be the region's own outline (RegionMaskRule).
+3. Frames: WallLife.cs:23 parents to MarkerSpawnRoot, LifePieces.cs:36-38, 81-85, 168 write face-frame coords as local positions, ReliefPiece (LifePieces.cs:94) keeps root rotation → wrong on a turned face (WallFaces.cs:39-43). Draw in the face's frame; add a test on a turned face.
+4. Look values outside tokens: LifeSurface.shader:111-125, LifeCrack.shader:58-68, LifeRelief.shader:64-67, LifeLight.shader:52-64, LifeCommon.hlsl:52-60, LifePieces.cs:183,214,285,357-360, WallLife.cs:73,141-143 → each to a --ts-mat-life-* token (or a named physical constant with a reason).
+5. Proofs: cost.txt with ms (CPU at least) and overdraw per recipe; R4/day halos overlap (halo-cm 4 → quads 8 cm, windows ~2 cm apart) vs «≤ 2 additive layers» — fix the effect or the claim; GLES3 compile: state honestly as unverified until the Android target (row 7 stays open, named).
+6. Options sheet must show visible differences per option (particles 12/24/40, lift, rhythm) at sheet size.
+7. Editor: a Stop/Close row for the stage; closing restores the fixture, motion.reduce override, row and scroll — with a test.
+8. Later (do if cheap): WallLifeKitDemo.cs:194 Inside duplicates WallShapeRule.Inside (WallShapeRule.cs:312); LifeRecipeRule.cs:109 Length unused; TileCm only from the dev fixture; Play's cue argument unused.
+Also: rewrite your own acceptance proof cells so round_check can run them (rows 1, 4, 12, 13); add `Base: 526a46b`. Move life_frames.py to tools/. Never switch off a tool's safety check (CLAUDE.md #6).
