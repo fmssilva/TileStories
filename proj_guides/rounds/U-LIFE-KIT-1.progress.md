@@ -1,0 +1,3 @@
+# U-LIFE-KIT-1 progress (newest on top)
+- 07:25 · gate cleared (78e5d84); plan sheet written: 3x3 options + 2 new questions (hand-written shaders, wall light colour), tokens list, steps, thresholds, tests · next: wait for the L plan go, then slice 1 Stage · sheet: proj_guides/rounds/U-LIFE-KIT-1.plan.md
+- 06:45 · stopped at the gate: EditorIndex.json has no 1.2.7 › «Wall life kit» part (U-WL-DOCS not run; round file «Absent at the go → stop, ask»); pack fresh, Wall compiles 0 errors, v4 prints + research on disk · next: the Architect runs U-WL-DOCS (or waives the gate), then slice 1 Stage · sheet: none yet
