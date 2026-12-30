@@ -40,3 +40,4 @@ description: Plan a new TileStories domain or prototype - explore, prototype eac
 3. Both in the plan; no clear winner → also a question (recommendation taken).
 
 **Result:** guide, Lab links, decisions file, patched files, citations, questions + recommendations, first brief. Never hand over a guide that failed a pass.
+- **Doc and page shape:** sections = rounds, decisions under their prints, blue decided / red open / green recommendation (`design-study` §2). Every plan has an independent completeness auditor before it reaches the developer.

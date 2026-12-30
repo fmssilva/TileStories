@@ -18,6 +18,7 @@ It comes before every Lab build of a new feature or redesign. Small fixes skip i
 ## 2. The page (PT-PT, `design_review/<round>_<name>.html`), exactly this shape
 - **The decision doc is `domains/<d>/_<d>.md`** (`00` §6). This HTML page only generates the mockups; the chosen print goes into the doc, the rest is not kept as a source.
 - **The developer's comments are applied in place (dev 18 Dec):** page and doc are rewritten to stay the final plan; a correction is never a new section or a new round.
+- **Organised by rounds (dev 30 Dec), one block per screen/feature inside its round:** `## Ronda <id> · <name>` → per feature: title · 2-4 lines of what is being decided · prints (recommended first) · the decision RIGHT UNDER its prints. Colours: **blue = already decided by the developer** (id + date), **red = open**, **green = the recommendation**. Never a separate decision list far from its prints; never the same text twice; the user's flow (steps and taps) shown as a strip where a feature has one. Same shape for the domain doc `_<d>.md`: sections = rounds.
 ```
 # <Título do estudo>   (one line: what is decided, ~N min to read)
 ## <Ecrã ou feature X> · Versão recomendada
