@@ -1,5 +1,5 @@
 # Vida da parede: o kit de efeitos, as receitas, as decisões D1-D8 (WL)
-Limites: o que mexe na parede (parede, zona, região, lugar) e num item da Média, as simulações e o motor do Compose. Fora: estados da região no lugar (Marcadores), o ano (Tempo), páginas da Média e do Álbum. Casa do domínio (em vigor): `proj_guides/domains/wall-life/_wall-life.md` (v7, 30 dez; v5 e v6 em `arquivo/`; as linhas WL-21+ para D9-D12, R12-R14, C1-C14, P1-P6 entram na U-WL-DOCS-2); os estudos v1 (`study/study.md`, `study/unified_study.md`) estão substituídos e são só fonte.
+Limites: o que mexe na parede (parede, zona, região, lugar) e num item da Média, as simulações e o motor do Compose. Fora: estados da região no lugar (Marcadores), o ano (Tempo), páginas da Média e do Álbum. Casa do domínio (em vigor): `proj_guides/domains/wall-life/_wall-life.md` (v8, 30 dez; v5 e v6 em `arquivo/`, v7 no git; as linhas WL-21+ para D9-D12, R12-R14, C1-C14, P1-P6, ER1-ER5 entram na U-WL-DOCS-2); os estudos v1 (`study/study.md`, `study/unified_study.md`) estão substituídos e são só fonte.
 Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. Fonte `WL5 §…` = secção do `_wall-life.md` v5; `v4` = página de validação v4 (29 dez). Estado: «Dev ✅ data» (dele) · «rec.» (recomendação tomada até ele responder) · «aberto, rec.».
 
 ## Decisões
