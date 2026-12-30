@@ -1,0 +1,42 @@
+/* Markers v5: D16 loupe/zoom panel + Map key v5. Same tokens as v4 (valores.md, one glass). */
+.finger{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 2px rgba(20,17,13,.55),0 4px 10px rgba(0,0,0,.35);z-index:12}
+.sqloupe{position:absolute;z-index:10;border-radius:18px;overflow:hidden;box-shadow:var(--rim),0 0 0 1px rgba(20,17,13,.2),0 18px 36px -10px rgba(0,0,0,.6)}
+.lk-ql .sqloupe,.lk-qd .sqloupe{border:1.7px solid var(--hink)}
+.sqloupe .lx{position:absolute;right:8px;top:8px;width:30px;height:30px;border-radius:50%;background:var(--glass);box-shadow:var(--rim),var(--sh3);display:flex;align-items:center;justify-content:center;color:var(--ink);z-index:3}
+.sqloupe .lx .ico{width:16px;height:16px}
+.lstem{position:absolute;width:0;border-left:2px dashed rgba(255,255,255,.85);z-index:9;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
+.sheet2 .cnt{font:600 13px Atk;opacity:.65}
+.zphoto{position:relative;margin:2px 12px 0;border-radius:16px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(20,17,13,.15)}
+.zcap{font:500 12.5px Atk;opacity:.65;padding:6px 18px 10px}
+.sheet2 .lr.on{background:rgba(30,58,138,.08)}
+.sheet2 .lr .ico{width:18px;height:18px;opacity:.55;flex:none}
+/* Map key v5 */
+.mk5 .anat{display:flex;gap:14px;align-items:center;padding:6px 18px 12px}
+.mk5 .am{position:relative;width:78px;height:72px;flex:none}.mk5 .am .mk{left:39px;top:36px}
+.mk5 .al{display:flex;flex-direction:column;gap:6px;font:400 14px/1.25 Atk}
+.mk5 .al>div{display:flex;gap:8px;align-items:flex-start}
+.mk5 .al .dim{font-size:12px;opacity:.65;padding-left:2px}
+.mk5 b.n1,.mk5 b.n2{flex:none;display:inline-flex;width:20px;height:20px;border-radius:50%;align-items:center;justify-content:center;font:700 12px Atk;color:#fff;background:#1d1a16}
+.lk-pd .mk5 b.n1,.lk-pd .mk5 b.n2,.lk-qd .mk5 b.n1,.lk-qd .mk5 b.n2{background:#F6F2EA;color:#1d1a16}
+.mk5 .sec2{display:flex;align-items:center;gap:8px;padding:12px 18px 6px;font:700 15.5px Atk;border-top:1px solid var(--div)}
+.mk5 .sec2 span{font:400 13px Atk;opacity:.65}
+.mk5 .kgrid{display:grid;grid-template-columns:1fr 1fr;padding:0 12px}
+.mk5 .kc{display:flex;align-items:center;gap:9px;min-height:46px;padding:0 6px;font:500 14px/1.15 Atk}
+.mk5 .kc .sw{position:relative;width:34px;height:34px;flex:none}.mk5 .kc .sw .mk{left:17px;top:17px}
+.mk5 .kc small{display:flex;align-items:center;gap:5px;font:400 12px Atk;opacity:.75}
+.mk5 .cdot{display:inline-block;width:10px;height:10px;border-radius:50%}
+.mk5 .rulel{font:500 12px/1.3 Atk;opacity:.7;padding:4px 18px 8px}
+.mk5 .lr{min-height:42px}
+.mk5 .amk{display:flex;gap:6px;padding:2px 12px 14px}
+.mk5 .amk>span{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;font:600 13px Atk;gap:3px}
+.mk5 .amk small{font:400 11.5px/1.2 Atk;opacity:.65}
+.mk5 .amk .sw{position:relative;width:40px;height:36px}.mk5 .amk .sw .mk{left:20px;top:18px}
+.mk5 .seg{display:flex;margin:4px 16px 8px;padding:3px;border-radius:12px;background:rgba(127,127,127,.14)}
+.mk5 .seg span{flex:1;text-align:center;font:600 13.5px Atk;padding:8px 0;border-radius:10px;opacity:.7}
+.mk5 .seg span.on{background:var(--hubface);opacity:1;box-shadow:var(--sh3)}
+.mk5.side .cols>div{min-width:0}
+/* panels over content (wall, marks): the kit's more opaque surface (value decided in U-KIT-LAYERS; here 97 %) */
+.sheet2{background:color-mix(in srgb,var(--paper) 97%,transparent)}
+.mk5 .seg span{color:var(--paper-ink)}
+.mk5.side .kgrid{grid-template-columns:1fr}
+.mk5.side .sec2 span{display:none}

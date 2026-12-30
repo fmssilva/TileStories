@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Marcadores · plano, interfaces e decisões (v6)</title>
+<meta name="claude:search" content="Página de decisão do domínio Marcadores de uma app de realidade aumentada para paredes de azulejos. Mostra o plano pelas seis dimensões, o inventário do que já existe, maquetas de um painel para escolher lugares pequenos e juntos e do toque dentro dele, e a marca do lugar na parede e no ecrã. Termina nas decisões abertas com a recomendação.">
+<style>
+:root{color-scheme:light}
+body{font:15px/1.45 system-ui,Segoe UI,sans-serif;margin:0;background:#f4f1ea;color:#1d1b18}
+main{max-width:1240px;margin:0 auto;padding:24px 20px 60px}
+h1{font-size:28px;line-height:1.1;margin:0 0 6px}h2{font-size:21px;margin:34px 0 10px;padding-top:10px;border-top:3px solid #1d1b18}
+h3{font-size:16px;margin:18px 0 6px}.sub{color:#6b655c;margin:0 0 14px}
+ul{margin:4px 0 8px 20px;padding:0}li{margin:2px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px;background:#fff}td,th{border:1px solid #d8d2c6;padding:5px 7px;text-align:left;vertical-align:top}th{background:#ece6da}
+td.name{font-weight:700;white-space:nowrap}
+.grid{display:grid;gap:14px;align-items:start}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.g2,.g4{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0 0 14px;background:#fff;border:1px solid #d8d2c6;border-radius:8px;overflow:hidden}figure img{width:100%;display:block;background:#efeae0}
+figcaption{padding:6px 9px;font-size:13px}
+.tag{display:inline-block;font:700 11px/1 system-ui;padding:3px 6px;border-radius:4px;color:#fff;margin-right:5px}
+.app{background:#1f6f43}.demo{background:#2457a6}.ed{background:#5b4a8a}.mq{background:#c0392b}.rec{background:#18864b}
+.dec{border:2px solid #c0392b;border-radius:10px;padding:8px 14px 10px;margin:12px 0;background:#fff}
+.dec h3{color:#c0392b;margin:2px 0 4px}.recline{color:#18864b;font-weight:700;margin:4px 0}
+.small{font-size:13px;color:#6b655c}
+nav.scroll{display:flex;gap:14px;font-size:14px;margin:6px 0 4px;white-space:nowrap}nav a{color:#1d1b18}
+code{font-size:12.5px;overflow-wrap:anywhere}
+.new{background:#fff6d6}
+</style></head><body><main>
+<h1>Marcadores · plano v6</h1>
+<p class="sub">Os teus comentários das 00h aplicados: o inventário de tudo o que já existe, lido fonte a fonte; a D18 respondida a partir dele; o toque dentro do «Closer look» com todos os casos; o número do toque. ~8 min. Doc: <code>proj_guides/domains/markers/_markers.md</code> (§2.1 inventário, §8 abertas, §12 este estudo). Etiquetas: <span class="tag app">UNITY</span> app real · <span class="tag ed">UNITY EDITOR</span> · <span class="tag demo">UNITY DEMO</span> tab App · <span class="tag mq">MAQUETA</span>.</p>
+<nav class="scroll"><a href="#plano">A · Plano</a><a href="#inv">Inventário</a><a href="#prints">B · Prints</a><a href="#abertas">C · Decisões abertas</a></nav>
+<p class="small">Já decidido (não volta): D1-D3 · D10-D15 · e, aceites no geral, D4 (uGUI dentro do grupo), D6 (efeitos por estado), D7 (regiões), D9 (aro dourado por fora), D17 (3 níveis fixos). O plano de rondas teve o teu «parece bem». O conteúdo de cada uma está no doc, §10.</p>
+
+<h2 id="plano">A · Plano: as 6 dimensões, de hoje ao alvo</h2>
+<div class="scroll"><table>
+<tr><th>Dimensão</th><th>Hoje (construído)</th><th>Alvo</th><th>Ronda</th></tr>
+<tr><td class="name">Design / kit</td><td>Aspeto no domínio (<code>markers.json</code> + <code>MarkerVisualSettings</code>); PNG por categoria e por traço; 3 conjuntos de cores; no ecrã só <code>TsRingMark</code> (aro) e <code>TsPointMarker</code> (disco numerado)</td><td>Aspeto só no kit: tokens, símbolos <code>TsIcons</code>, cores 1-8; a marca de ecrã = <code>TsPointMarker</code> com símbolo e linha (D18); página demo «Marcador da parede» sem argumentos</td><td>U-MARK-LOOK</td></tr>
+<tr class="new"><td class="name">Código</td><td>Contentor <code>POI_Marker</code> vira (<code>MarkerBillboard</code>) mas <b>não dimensiona</b> (<code>SizeCm/100</code> fixo; escala da raiz = Reveal + LOD); <code>PxForCm</code>, <code>PlacePresenceRule</code>, <code>OnTapRule.Hit</code> sem chamador; o toque no +N não faz nada</td><td>Uma regra do traço (<code>RingMarkRule</code>) no mundo e no ecrã; o tamanho escreve o diâmetro do símbolo (teto/chão), nunca a escala da raiz; toque em pt × dpi; toque ambíguo e +N → «Closer look»</td><td>U-MARK-LOOK · SIZE · STATES · CLOSER</td></tr>
+<tr><td class="name">Editor</td><td>2.1 cor + PNG por parede · 2.2 cinco níveis com efeitos, Spin, Reveal, Facing · 2.4 forma, ícone, selo, contorno, Through time · 1.2.8 Marker «Planned W5»; o índice tem 4 linhas que o Unity não tem, e o Unity 9 que o índice não tem</td><td>2.1 nome, símbolo, nº da cor · 2.2 três níveis: nome, prioridade, cm, teto/chão · 2.4 só Condição + Through time · 1.2.8 Marker ≥ toque · «Closer look» e legenda <b>sem linhas novas</b></td><td>U-MARK-DOCS + cada ronda</td></tr>
+<tr><td class="name">Dados</td><td><code>markers.json</code> v4, metade de aspeto; nenhuma parede tem <code>time_markers</code></td><td>v6: <code>category_styles</code> (nome, símbolo, nº da cor), <code>condition</code> (uma tabela), <code>hierarchy_levels</code> (3), <code>time_markers</code>; legenda e «Closer look» sem dados</td><td>migração na U-MARK-LOOK</td></tr>
+<tr><td class="name">Settings</td><td><code>MotionReduce</code>, <code>LookText</code>; os efeitos não leem o Reduce Motion</td><td>Nenhuma chave nova; ciclos leem <code>MotionReduce</code>; texto segue <code>LookText</code></td><td>U-MARK-STATES</td></tr>
+<tr class="new"><td class="name">Navegação</td><td>toque → <code>OnTapHost.Tap</code> → painel/cartão; sem legenda; o +N não leva a lado nenhum</td><td>Map key com caminho próprio; «Closer look» = folha do kit; <b>o lugar tocado abre dentro da folha</b>; About/Media/Guide → página do dono, Back volta à folha como a deixaste; Back fecha a linha, depois a folha</td><td>U-MAP-KEY · U-MARK-CLOSER</td></tr>
+</table></div>
+<p class="small"><b>Ordem das rondas:</b> U-MARK-DOCS (agora também marca os 10 docs antigos como substituídos) → U-MARK-LOOK → U-MARK-SIZE → U-MARK-STATES → U-MARK-GUIDE → U-MAP-KEY → U-MARK-CLOSER → U-REGION-1 → fecho.</p>
+
+<h3 id="inv">Inventário v6: cada fonte lida inteira (detalhe linha a linha no doc, §2.1)</h3>
+<div class="scroll"><table>
+<tr><th>Fontes</th><th>O que lá está</th><th>Estado face às decisões de hoje</th></tr>
+<tr><td class="name">10 docs antigos</td><td><code>_1.2</code> posição · <code>_2.0</code> nomes e fontes · <code>_2.1</code> orientação · <code>_2.2.1</code> desenho · <code>_2.2.2</code> selo · <code>_2.2.3</code> contorno · <code>_2.2.4</code> efeitos · <code>_2.3</code> hierarquia · <code>_2.4</code> LOD · <code>_2.5</code> deslocamento</td><td>Posição, orientação, LOD e deslocamento ficam como estão. Desenho, selo, contorno, efeitos e hierarquia dizem «aspeto por parede», «cor = dados do domínio, não token», «sem compensar o tamanho»: são substituídos por D1, D3, D6, D10-D14 e D17. Nenhum se diz substituído; passam a dizer na U-MARK-DOCS. O <code>_2.4</code> deixou «expandir o +N e a lupa» a um domínio futuro: é a D16.</td></tr>
+<tr><td class="name">Código Unity</td><td>~40 ficheiros: o marcador, o contentor, os efeitos, o LOD, as regras, e as peças do kit <code>TsRingMark</code> e <code>TsPointMarker</code></td><td>Por ligar: o tamanho, a presença no tempo, o toque por regra, a classe Marker. Mortos: <code>InitialiseMarker</code> e o ouvinte do +N. Duplicados: os rácios (4 vezes), os traços (3), a tinta (2), o union-find (2) e o fade (2).</td></tr>
+<tr><td class="name">Linhas do Editor</td><td>2.1 Categorias · 2.2 Níveis · 2.3 Nomes · 2.4 Badge, Outline, Effects, Through time · 2.5 Orientação, LOD, Deslocamento · 1.2.8 Marker</td><td>Badge e Outline ainda são 2 tabelas (decidido: uma Condição). As linhas de aspeto saem para a tab App. O índice e o Unity divergem em 13 linhas (corrigido na U-MARK-DOCS).</td></tr>
+<tr><td class="name">Lab</td><td><code>places.js</code>, <code>world.js</code>, <code>effects.js</code>, <code>markers.js</code>, <code>time-wall.js</code>, <code>world-rows.js</code>…</td><td>Tem uma escala de condição de 5 passos, níveis Hub/Landmark/Detail e presença ponto/região. A secção Zoom (<code>g:8</code>) não existe no Unity e sai.</td></tr>
+</table></div>
+
+<h2 id="prints">B · Prints das interfaces</h2>
+<h3>Hoje no Unity (o ponto de partida)</h3>
+<div class="grid g4">
+<figure><img src="img/hoje/app_home.jpg" alt="App real com marcadores na parede"><figcaption><span class="tag app">UNITY</span>App real: 5 níveis, ícones PNG, halo e pulso por nível</figcaption></figure>
+<figure><img src="img/hoje/ed_categories.jpg" alt="Editor 2.1 Categorias"><figcaption><span class="tag ed">UNITY EDITOR</span>2.1 Categorias: cor e PNG por parede (saem, D3/D13/D14)</figcaption></figure>
+<figure><img src="img/hoje/ed_markers24.jpg" alt="Editor 2.2 e 2.4"><figcaption><span class="tag ed">UNITY EDITOR</span>2.2 Níveis · 2.4 Effects, Badge, Outline, Through time</figcaption></figure>
+<figure><img src="img/hoje/demo_ringmarks.jpg" alt="Demo TsRingMark"><figcaption><span class="tag demo">UNITY DEMO</span><code>TsRingMark</code>: o aro de 5 traços que a marca de ecrã reusa (D18)</figcaption></figure>
+</div>
+
+<h3 id="p-tap">Closer look · tocar num lugar dentro da folha (novo)</h3>
+<figure><img src="img/v6_tap_options.jpg" alt="Três opções para o toque dentro do Closer look"><figcaption><span class="tag mq">MAQUETA</span><b>B abre dentro da folha (recomendada)</b>: a lista rola até ao lugar, a linha fica escolhida e abre o conteúdo do On tap (Guide · About · Media · Save) · A fecha a folha e abre o On tap na parede (v5) · C põe o On tap por cima da folha</figcaption></figure>
+<figure><img src="img/v6_tap_flow.jpg" alt="Caminho completo da opção B"><figcaption><span class="tag mq">MAQUETA</span><span class="tag rec">RECOMENDADO</span>1 toque na foto → 2 a folha sobe e a linha abre → 3 outro lugar muda o aberto (o estado do ano vem com ele) → 4 About abre o cartão, com «‹ Closer look» → 5 Back volta à folha como a deixaste; mais Backs fecham a linha e depois a folha</figcaption></figure>
+<figure><img src="img/v6_tap_cases.jpg" alt="Outros casos da opção B"><figcaption><span class="tag mq">MAQUETA</span><span class="tag rec">RECOMENDADO</span>a: só 1 ponto → On tap direto na parede · b: com filtro, os de fora ficam esbatidos e no fim da lista · c: sem receita On tap → › abre o cartão · d: cada marca da foto tem 44 pt de toque · e: tablet com folha lateral. Os outros casos (leitor de ecrã, perda da parede, Reduce Motion, Guia) estão no doc, §12.</figcaption></figure>
+<figure><img src="img/v6_tap_looks.jpg" alt="Opção B nos 4 looks"><figcaption><span class="tag mq">MAQUETA</span><span class="tag rec">RECOMENDADO</span>B nos 4 looks: o conteúdo aberto é a peça do kit <code>TsPlaceFloat</code> (a mesma do On tap), sem argumentos de aspeto</figcaption></figure>
+
+<h3 id="p-d18">D18 · A marca na parede e no ecrã</h3>
+<figure><img src="img/v6_d18.jpg" alt="As duas casas da marca"><figcaption><span class="tag mq">MAQUETA</span><span class="tag rec">RECOMENDADO</span>À esquerda, o contentor que já existe na parede: a raiz <code>POI_Marker</code> com <code>MarkerBillboard</code> vira (parede ou câmara, por nível), mas não dimensiona (a vermelho). À direita, a marca do ecrã em 5 usos: <code>TsPointMarker</code> com o símbolo e a linha do <code>TsRingMark</code>.</figcaption></figure>
+
+<h3 id="p-d16">D16 · Visitante longe: as versões e o painel (v5, ainda aberto)</h3>
+<figure><img src="img/v5_d16_versions.jpg" alt="Cinco versões para tocar em pontos pequenos"><figcaption><span class="tag mq">MAQUETA</span>Hoje (o dedo apanha 4 pontos) · V1 lista · V2 lupa quadrada · <b>V3 folha «Closer look» com a foto da zona (recomendada)</b> · V4 lupa + lista</figcaption></figure>
+<div class="grid g2">
+<figure><img src="img/v5_d16_looks.jpg" alt="Closer look nos 4 looks"><figcaption><span class="tag mq">MAQUETA</span><span class="tag rec">RECOMENDADO</span>V3 nos 4 looks</figcaption></figure>
+<figure><img src="img/v5_d16_tablet.jpg" alt="Closer look no tablet"><figcaption><span class="tag mq">MAQUETA</span><span class="tag rec">RECOMENDADO</span>Tablet: folha lateral</figcaption></figure>
+</div>
+
+<h3 id="p-key">Legenda «Map key» (v5, ainda aberta)</h3>
+<figure><img src="img/v5_key.jpg" alt="Map key A e B"><figcaption><span class="tag mq">MAQUETA</span>A (recomendada): «como se lê», depois <b>1 · Tipo de lugar = cor + símbolo</b> e <b>2 · Estado = a linha</b>, e as 3 marcas da app · A aberta pelo Tempo começa no 2 · B duas abas</figcaption></figure>
+<div class="grid g2">
+<figure><img src="img/v5_key_looks.jpg" alt="Map key nos 4 looks"><figcaption><span class="tag mq">MAQUETA</span><span class="tag rec">RECOMENDADO</span>A nos 4 looks</figcaption></figure>
+<figure><img src="img/v5_key_tablet.jpg" alt="Map key no tablet"><figcaption><span class="tag mq">MAQUETA</span><span class="tag rec">RECOMENDADO</span>Tablet: painel lateral</figcaption></figure>
+</div>
+
+<h2 id="abertas">C · Decisões abertas (a recomendação está a verde)</h2>
+<div class="dec"><h3>D16e · Tocar num lugar dentro do «Closer look»</h3>
+<ul><li>A: fecha a folha e abre o On tap na parede. Perdes a zona e os vizinhos, e a 5 m o balão nasce de um ponto de 12 pt.</li>
+<li>B: abre dentro da folha. A lista rola até ao lugar, a linha fica escolhida e abre o conteúdo do On tap. O lugar fica «Selected» na foto e na parede. Um lugar aberto de cada vez; Back fecha por passos.</li>
+<li>C: o On tap por cima da folha. São duas folhas e tapa a foto que serve para escolher.</li>
+<li>Custo de B: o <code>OnTapView</code> enche a mesma peça do kit (<code>TsPlaceFloat</code>) numa linha da folha, sem linha ao marcador. Não há linha nova no Editor nem dados novos.</li></ul>
+<p class="recline">Recomendado: B. A zona fica à vista, é uma superfície só, lê-se bem de longe, e o leitor de ecrã segue a lista.</p><p class="small"><a href="#p-tap">ver prints</a></p></div>
+<div class="dec"><h3>D18 · A marca: o contentor da parede já existe; e no ecrã?</h3>
+<ul><li>Na parede, já existe o contentor exterior: a raiz <code>POI_Marker</code> dentro do grupo do lugar. Vira para a parede ou para a câmara (<code>MarkerBillboard</code>, por nível); Label e Badge têm o seu «para cima». <b>Não dimensiona</b>: o tamanho é fixo em cm, e a escala da raiz é usada pelo Reveal e pelo LOD.</li>
+<li>No ecrã, esse contentor não serve (trabalha em metros, com a câmara). Hoje há o <code>TsPointMarker</code> (o disco na cor, que o «Closer look» desenha) e o <code>TsRingMark</code> (só o aro).</li></ul>
+<p class="recline">Recomendado: na parede, o contentor fica como está e a U-MARK-SIZE dá-lhe o tamanho (o diâmetro do símbolo, com teto e chão). No ecrã, o <code>TsPointMarker</code> ganha o símbolo, a linha do <code>TsRingMark</code> e o selo. Recebe só conteúdo e nenhuma peça é nova.</p><p class="small"><a href="#p-d18">ver print</a></p></div>
+<div class="dec"><h3>D16d · O número do toque</h3>
+<ul><li>Hoje há 4 valores: <code>UIAccessibility.MinTapTarget</code> = 44 «dp», o token <code>--ts-touch-target</code> = 48, <code>WorldSizeRule.MinMarkerPx</code> = 44 <b>px</b> (num telemóvel de 460 dpi são ~2,4 mm) e o Lab, que usa 44 e 48.</li>
+<li>Boas práticas: <a href="https://developer.apple.com/design/human-interface-guidelines/accessibility">Apple HIG</a> 44 × 44 pt · <a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html">WCAG 2.2 · 2.5.5</a> (AAA) 44 × 44 · <a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html">2.5.8</a> (AA) 24 × 24 com espaçamento · <a href="https://m3.material.io/foundations/designing/structure">Material</a> 48 × 48 dp, como recomendação · Parhi, Karlson &amp; Bederson (MobileHCI 2006): 9,2-9,6 mm para o polegar numa mão.</li>
+<li>44 pt são ~7 mm: cumprem Apple e WCAG AAA. A margem até ~9 mm vem do toque, que é mais largo que a marca (meio alvo à volta), e do «Closer look» nas zonas densas.</li></ul>
+<p class="recline">Recomendado: um só token, <code>--ts-touch-target</code> = 44 pt, como default global. O código lê o token, e no mundo converte pt → px pelo dpi, nunca em px crus.</p></div>
+<div class="dec"><h3>D16a-c · Versão, quando abre, a foto</h3>
+<p class="recline">Recomendado: V3, a folha «Closer look». Abre com 2+ pontos debaixo do dedo ou no +N; com 1 ponto vai direto ao On tap. A foto é congelada, com as marcas redesenhadas por cima.</p><p class="small"><a href="#p-d16">ver prints</a></p></div>
+<div class="dec"><h3>D8 · A forma da legenda «Map key»</h3>
+<ul><li>A: uma folha com «como se lê», 1 · tipo (cor + símbolo, com o nome da cor), 2 · estado (a linha) e as 3 marcas da app. B: duas abas, mais curta, mas esconde metade.</li></ul>
+<p class="recline">Recomendado: A. O visitante vê juntas as duas coisas que tem de decorar.</p><p class="small"><a href="#p-key">ver prints</a></p></div>
+<p class="small" style="margin-top:24px">Fonte das maquetas: <code>proj_guides/domains/markers/study/v6/_src</code> (motor v2 + linguagem v4 + mk5 + mk6). Os prints do Unity são de 29 Dez; esta ronda não usou o Unity.</p>
+</main></body></html>

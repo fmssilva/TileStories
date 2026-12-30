@@ -1,5 +1,5 @@
-# Marcadores · plano do domínio (v5, 29 Dez)
-Estado: v5 = passagem funda pelas 6 dimensões a partir do que está construído (§3) + D16 com 5 versões (§11) + legenda em duas dimensões com nome (§11). Decididas: D1-D3, D10-D15 e, no geral, D4, D6, D7, D9, D17 (§10). Abertas só: D8 (forma da legenda), D16 (alvos pequenos, 4 pontos), D18 (a marca no ecrã) (§8). Casa única do domínio. Página de decisão v5: https://claude.ai/artifact/LPLLNtAirroyD4NPGyqqqg (fonte e prints: `study/v5/`, `index.html`).
+# Marcadores · plano do domínio (v6, 30 Dez)
+Estado: v6 = inventário por fonte (§2.1: os 10 docs antigos, o código Unity, as linhas do Editor e o Lab, cada um lido inteiro) + D18 respondida a partir dele + fluxo do toque dentro do «Closer look» (§12) + o número do toque (D16d). Decididas: D1-D3, D10-D15 e, no geral, D4, D6, D7, D9, D17 (§10). Abertas: D8, D16 (a-e), D18 (§8). Casa única do domínio. Página de decisão v6 (versão 1798592320-e372): https://claude.ai/artifact/LPLLNtAirroyD4NPGyqqqg (fonte e prints: `study/v6/`; v5 em `study/v5/`).
 
 **Limites.** Marcadores = o ponto de cada lugar na parede (disco, símbolo, aro da condição, selo, nome do nível), o seu tamanho, os seus estados, a legenda («Map key») e as regiões no que tocam ao lugar. **Não é deste domínio:** quantos se veem, nomes/etiquetas, clusters, «Places here», linhas guia → **LOD** (`domains/lod/study/`); filtros e pesquisa → `search-games`; o ano do relógio → **Tempo**; o painel aberto → **On tap**; pôr/ordenar no mundo → **World container**.
 
@@ -11,7 +11,120 @@ Estado: v5 = passagem funda pelas 6 dimensões a partir do que está construído
 5. **Toque:** `MarkerSelectable.OnPointerClick` → (inerte? sai) → `OnTapHost.Tap` → `PlaceWorldGroup.Open(PanelAsk)` → `WallPanelView`; sem receita → `SelectionEventBus.Select` → cartão (`PoiCardHost`), seleção, Wall Life, minimapa, lista.
 6. **Guia:** `WallShowTargets` resolve `w:<placeId>` = o marcador (moldura Show em `group.Spot()`, fora do ecrã → `EdgeIndicatorView`); `ChosenPlaceGuide` desenha os cantos.
 
-## 2. Inventário (DECIDIDO · CONSTRUÍDO · CONFLITO · ABERTO)
+## 2. Inventário
+### 2.1 Por fonte (v6, 30 Dez · cada fonte lida inteira) · estado: CONSTRUÍDO · DECIDIDO · CONFLITO (com a regra de hoje) · ABERTO · MORTO (sem chamador)
+Regra de hoje = §10 (D1-D17) + a regra do aspeto de 29 Dez (aspeto só no kit, sem linhas de aspeto por parede). Nenhum dos 10 docs antigos se diz substituído; todos descrevem aspeto por parede. Caminhos de código nos docs são da estrutura antiga (`Assets/Framework/Runtime/UI/World/Markers/…`); hoje: `Framework/Wall/Runtime/Markers/World/`, `Wall/Runtime/Rules/`, `PoiEditor/Editor/MarkerConfig/`.
+
+**A · Docs antigos (`proj_guides/`)**
+| Fonte | O que diz / decide / constrói | Estado |
+|---|---|---|
+| `_1.2_Marker_Positioning` §2-3 | uma posição `POIData.position` (nula → origem); `position_verified` só no Editor; `POIPositionResolver.TryResolvePosition` | CONSTRUÍDO (`Wall/Runtime/Rules/POIPositionResolver.cs`) |
+| `_1.2` §4-6 | Editor: tranca do verificado volta à última posição aceite (`_lastVerifiedPositions`); ordem Rotação → XYZ → Verificado; `CapturePositions`, `IsRigInSyncWithConfig`, Clear Rig seguro, apagar POI com confirmação | CONSTRUÍDO |
+| `_1.2` §7 | saem `x_norm/y_norm`, rascunho/preciso, âncoras de calibração | DECIDIDO |
+| `_2.0_Labels_And_Fonts` :23-34 | por parede `label_gap_ratio`, `label_font_size_ratio`, `label_font_key`; por nível `override_label_style` (botão «Aa») | CONSTRUÍDO; CONFLITO (aspeto por parede/nível) |
+| `_2.0` :35-59, 79-85 | `FontKeyLibrary` por parede (substitui a do framework); «Add font»; 7 chaves (Liberation, Roboto, Oswald, Fraunces, Atkinson ×3); omissão `liberation_sans` | CONSTRUÍDO; CONFLITO (fontes = kit) |
+| `_2.0` :93-103, 232-238 | espaço e letra = rácios do diâmetro do símbolo; letra = `SizeCm/100 × rácio` | CONSTRUÍDO |
+| `_2.0` :3-12 | ecrã (UI Toolkit) só «amanhã» e só para o cartão; nada de marca no ecrã | DECIDIDO (velho) → D18 |
+| `_2.0` :177, 336-343 | «5 níveis» no config; adiados: rostos por parede, .ttf no Editor, etiqueta por POI | CONFLITO (D17: 3 níveis) |
+| `_2.2.1_Marker_Design` :25-36, 120-152 | `marker_shape` por parede (círculo, quadrado arred., hexágono, losango, estrela, nenhum); `category_styles` opcional, sem lista = cor por hash; símbolo próprio por POI | CONSTRUÍDO; CONFLITO (D3, D14) |
+| `_2.2.1` :42-49 | anel e selo `raycastTarget=false`; `MarkerSelectable` na **raiz** recebe o toque; o símbolo é a âncora de oclusão | CONSTRUÍDO |
+| `_2.2.1` :56-60, 91-95, 172-182 | espessura do aro nos PNG; `icon_color_hex` #F2ECD3, `icon_size_ratio` 0,56; `MarkerVisualResolver` puro → `MarkerVisualState`; `SpriteKeyLibrary` para ícones, formas e traços | CONSTRUÍDO; CONFLITO (D13: vetor, PNG saem) |
+| `_2.2.1` :240-244, 377-378 | adiado: `AppTheme`/`DesignTokens.cs` («cores dos marcadores são dados do domínio, não token») | CONFLITO direto com D3/D14 → substituído |
+| `_2.2.1` :326-371 | tabelas com chave gerada + rótulo (`category_N`, `outline_N`, `badge_N`); `TaxonomyRowKeys.RepairKeys` | CONSTRUÍDO; fica |
+| `_2.2.2_Badge_Design` :3-42 | selo = 2.º eixo; `marker_use_badge`, `badge_shape`, `badge_corner` (4 cantos, omissão top_right), `badge_size_ratio` 0,20-0,50 (0,36); tabela `badge_categories`; 4 regras de precedência (oculto → «?» → categoria → cor do estado) | CONSTRUÍDO; CONFLITO (P14: uma Condição; aspeto no kit) |
+| `_2.2.2` :88-94, 205-206 | selo e símbolo usam `MarkerCircleGlyphView`; «cores do selo = dados do domínio, nunca token» | CONSTRUÍDO; CONFLITO (D14) |
+| `_2.2.3_Outline_Design` :37-51, 152-171 | 3 modos de cor do aro: `uniform` (#E3BD72), `same_hue` (escurece a face e esbate o ícone), `per_type` | CONSTRUÍDO; CONFLITO (D10: linha na cor da categoria) |
+| `_2.2.3` :111-131 | `outline_levels` sem limite de linhas; 5 traços (solid, dash_long, dash_medium, dash_short, dotted) em PNG; `ring_size_ratio` 1,00-1,35 (1,18); giro 0-360°/s (60) | CONSTRUÍDO; CONFLITO (escala fixa, D10/D11; aspeto no kit) |
+| `_2.2.3` :116-119, 147-150 | «estado desconhecido» = selo «?» cinza + aro pontilhado cinza; `StatusRamp` = a paleta única da condição (6 passos) | CONSTRUÍDO; CONFLITO (D11: linha ondulada na cor) |
+| `_2.2.4_Markers_Effects` :25-26, 71-91 | 6 efeitos (Pulse, Ripple Rings/Discs, Halo Ring/Disc, Beacon) **por nível**, empilháveis; `effects_enabled` (chamado «reduce motion», não lê o do sistema) | CONSTRUÍDO; CONFLITO (D6: por estado; Reduce Motion) |
+| `_2.2.4` :125-141, 274 | matemática dos efeitos; tamanhos em diâmetros do símbolo (logo seguem um teto/chão do símbolo); limites medidos 1,17-1,83 raios | CONSTRUÍDO |
+| `_2.2.4` :148-149, 170-186 | Reveal (fade + escala da raiz 0→1); Rotate por nível; `effect_defaults` com `tint_color_hex` #F2CA71 por bloco; LivingRoom: todos os 5 níveis em ciclo | CONSTRUÍDO; CONFLITO (D6, D17, aspeto no kit) |
+| `_2.2.4` :307-309 | halo dourado mal se vê em paredes claras; adiados: shimmer, bob, multiplicador de velocidade | ABERTO (velho) |
+| `_2.3_Marker_Hierarchy` :3-6, 46-68 | níveis livres («quantos quiser»): chave, nome, prioridade, `size_cm`, label, efeitos, rotate, reveal, `facing_mode_override`, palavras | CONSTRUÍDO; CONFLITO (D17) |
+| `_2.3` :32-33, 557 | **fora do âmbito:** compensar o tamanho no ecrã pela distância; «`size_cm` é o tamanho real, ponto» | DECIDIDO (velho) → substituído por D1 |
+| `_2.3` :169-186, 529-551 | Reveal escreve `localScale` da **raiz**; contrato «acaba em 1 e larga»; «a escala da raiz é o único multiplicador e fica 1» | CONSTRUÍDO; restrição para o tamanho (§12) |
+| `_2.3` :250-260, 297-319 | Facing por nível (o topo vira para a câmara, os outros deitados na parede); grelha de demonstração só pan/zoom porque `MarkerBillboard` segue `Camera.main` | CONSTRUÍDO |
+| `_2.3` :388-402 | LivingRoom 30/20/15/10/7 cm, pulso + rotate em todos | CONSTRUÍDO (dados); CONFLITO (D6, D17) |
+| `_2.4_Marker_LOD` :5, 182-195 | zoom da câmara AR **retirado 23 Dez** (U-AR-NOZOOM); parede plana mantém pinça 1-6× e os marcadores mantêm o tamanho no ecrã | DECIDIDO; :308, 383, 392, 448-449 ainda falam do zoom (velho) |
+| `_2.4` :38-45, 495 | «expandir o cluster ao toque e a lupa local = futuro domínio seleção/zoom» | ABERTO → é a D16 (Closer look) |
+| `_2.4` :62-140 | pipeline cada 0,2 s; bandas 2/7 m; aglomerado 40 px; 5 respostas (Shrink & Fade escreve escala + alfa da **raiz**, chão 0,4) | CONSTRUÍDO (domínio LOD) |
+| `_2.4` :147-174 | clusters Pie/Dominante/Contagem «+N», cores fixas; tamanho em metros; **≥ 44 px** medido em teste, sem chão em runtime; sempre virados à câmara; o raycast segue o estado final do fade | CONSTRUÍDO; CONFLITO (aspeto no kit; 44 sem chão) |
+| `_2.5_Marker_Displacement` :3-36 | afasta sobreposições depois do LOD; fora do âmbito: toque/lupa, pesquisa | CONSTRUÍDO |
+| `_2.5` :27, 293-297 | limiar fixo 40 px cego ao tamanho; proposta: limiar por par a partir das pegadas projetadas | ABERTO (velho; muda com o teto/chão da D1) |
+| `_2.5` :59-60, 81-87, 109-122 | Marker/Both movem a **posição da raiz**; Label only compensa o roll e `lossyScale`; linhas guia (reta/tracejada/cotovelo) na cor da categoria × opacidade | CONSTRUÍDO |
+| `_2.1_Marker_Orientation` §2, §4 | duas perguntas independentes: «para cima» (`world_up` · `screen_up`, + `up_reference`) e Facing (`wall_fixed` · `yaw_only` · `always_facing_camera`, `facing_basis`); pitch 80° fixo; suavização 0,12 s fixa | CONSTRUÍDO |
+| `_2.1` §4.3, §6.3-6.4 | Facing por nível; Label e Badge com «para cima» próprio (`MarkerChildOrientation`, só roda Z); clusters sempre à câmara | CONSTRUÍDO |
+| `_2.1` §4.4, §10 | `update_mode` every_frame (omissão); escrita só em `LateUpdate`; o deslocamento da etiqueta compensa o roll da raiz | CONSTRUÍDO |
+| `_2.1` §8, §9, §13.5 | Editor 2.5 Orientation (4 sub-secções), Facing X/Y/Z por POI com tranca; pré-visualização em Scene; tudo ao vivo em Play | CONSTRUÍDO |
+| `_2.1` §12, :811 | fora: tamanho pela distância (→ LOD), gestor central, override por POI; referência WCAG 2.5.5 «44 px» | DECIDIDO (velho) |
+| `_2.1` §13.4 | teste no aparelho (rodar para paisagem) | ABERTO |
+
+**B · Código Unity (`Framework/`)**
+| Fonte | O que faz | Estado |
+|---|---|---|
+| `Wall/.../World/POI_Marker.prefab` | raiz = Canvas uGUI no mundo + `MarkerView`, `MarkerBillboard`, `MarkerRevealEffect`, `CanvasGroup`, `MarkerSelectable`, `LineRenderer` + `MarkerLeaderLine`; filhos Label (+`MarkerChildOrientation`), Symbol, Ring, Badge (+`MarkerChildOrientation`); efeitos e Halo/Ripple/Icon criados em runtime | CONSTRUÍDO = **o contentor exterior** (vira; não dimensiona) |
+| `POI_Cluster.prefab` · `MarkerClusterView` · `MarkerClusterSelectable` | disco +N (pie/dominante/contagem), diâmetro = maior membro × rácio; toque → `SelectionEventBus.SelectCluster` | CONSTRUÍDO; toque MORTO (ninguém subscreve) |
+| `MarkerView.cs` | `Initialise`, `ApplyVisuals` (símbolo = `SizeCm/100` m, :181), efeitos, deslocamentos, `Face/StandOn/StackOn/SinkUnder`, `SetDensityFactor` → escala da raiz; comentário «prefab sem efeitos não anima» é falso | CONSTRUÍDO; `LabelWords`, `HasLabelOffset`, `LabelRect`, `LabelTextEnabled` sem chamador |
+| `MarkerBillboard.cs` · `MarkerChildOrientation.cs` · `Rules/MarkerOrientationResolver.cs` | virar a raiz em `LateUpdate` (3 modos + por nível), filhos por nome «Label»/«Badge» | CONSTRUÍDO (só mundo) |
+| `MarkerLayout.cs` | rácios aro 1,18 · selo 0,36 em (0,7, 0,7) · espaço 0,075; `ScreenPixelsToWorld` | CONSTRUÍDO; rácios repetidos 4× (prefab, `MarkerVisualSettings`, `MarkerView.GetVisualRadiusWorld`) |
+| `MarkerRingView.cs` · `MarkerCircleGlyphView.cs` · `MarkerCircleSpriteFactory.cs` | aro por PNG (5 chaves) + giro; forma + ícone; sprites gerados | CONSTRUÍDO; chaves do traço repetidas em `MarkerVisualsParser` e `RingMarkRule` |
+| `Marker{Pulse,Ripple,Halo,Reveal}Effect.cs` · `MarkerEffect.cs` | efeitos; tinta #F2CA71 repetida em `EffectDefaults` | CONSTRUÍDO; CONFLITO (D6) |
+| `MarkerLeaderLine.cs` | linha guia do deslocado | CONSTRUÍDO |
+| `LODController.cs` | bandas, aglomerado, respostas, clusters, displacement | CONSTRUÍDO (LOD); `GetNeighborCount` só testes |
+| `MarkerVisualSettings.cs` · `WallMarkerStyle.cs` · `WallSymbolLibraries.cs` | aspeto da parede a partir de `markers.json`; paletas; bibliotecas Addressables por parede | CONSTRUÍDO; CONFLITO (D3) |
+| `Rules/MarkerVisualResolver` · `StatusRamp` · `MarkerHierarchyResolver` · `CategoryPalette` · `BadgeCategoryPalette` · `MarkerVisualsParser` | estado visual puro; rampa da condição; níveis (omissão 12 cm); cor por hash | CONSTRUÍDO; `ParseShape`, `ParseOutlineMode`, `StatusRamp.ActiveLevels` só testes |
+| `Rules/ClusterGrouping` · `MarkerOverlapResolver` | union-find duplicado (`<` vs `<=`) | CONSTRUÍDO; duplicação |
+| `Rules/World/WorldSizeRule.cs` | `Frac`, `PxForCm` (cm a d m → px com limites da classe), `MinMarkerPx = 44` (**px**, não pt) | CONSTRUÍDO; para marcadores só testes |
+| `Records/WorldRecords.cs:83-84` (`WorldClasses.Marker`) | Up, mín. 44 px, esconde sob controlos; Editor «Planned W5» | DECIDIDO; MORTO no runtime (só `lift_cm`) |
+| `Rules/World/WorldDepth` · `Panel/World/WorldLayers` · `WorldStackRule` | 5 cm à frente, `MarkRank 1` | CONSTRUÍDO |
+| `Rules/OnTap/OnTapRule.cs` · `OnTapRecords.TapCandidate` | `Hit` (ponto mais perto em meio toque, senão região menor); `PlacementOf` Docked/Anchored | só testes; o toque real é uGUI `MarkerSelectable` |
+| `OnTap/World/OnTapHost.cs` · `Panel/World/PlaceWorldGroup.cs` | `Tap` → `Open(PanelAsk)`; o painel pode ir à doca (`PlaceSeen.Dock`) | CONSTRUÍDO |
+| `Session/WallSession.cs` | `SpawnPlace` (instancia sob `MarkerSpawnRoot`), `ConfigureBillboard`, `ReconcileMarkers`; `InitialiseMarker` sem chamador | CONSTRUÍDO; 1 MORTO |
+| `WallTime/.../PlacePresenceRule.cs` · `Data/TimeMarkersSettings.cs` | alfa/ghost/hollow/ano no marcador | só testes + linha do Editor (MORTO no runtime) |
+| `Services/.../Messages/TsRingMark.cs` + `RingMarkRule.cs` | aro UI Toolkit (5 traços, Painter2D) no cartão (Status, Collect, Compare Points) | CONSTRUÍDO (kit L3) |
+| `Services/.../Page/TsPointMarker.cs` | disco numerado na cor da categoria, escolhido, brilho, modo caminho; usado por `TsPointLayer`/`TsPointList`, média, onboarding | CONSTRUÍDO (kit) |
+| `Services/Runtime/Ui/Shared/UIAccessibility.cs:57-60` | `MinTapTarget = 44` («dp, nenhum token o move») | CONSTRUÍDO; CONFLITO com `--ts-touch-target` 48 |
+| `Wall/Dev/*Gallery*`, `*PreviewSpawner*`, `DemoField*`, `DisplacementDemo*` | galerias e grelhas de demonstração (só Editor) | CONSTRUÍDO (dev) |
+| Testes | 26 EditMode + 25 PlayMode em `Wall/Tests`, + `WallTimePresenceTests`, `MarkerDesignAuthoringTests` | CONSTRUÍDO |
+
+**C · Linhas do POI Editor (Unity) · `PoiEditor/Editor/MarkerConfig/`**
+| Fonte | Linha · colunas → `markers.json ›` | Estado |
+|---|---|---|
+| `MarkerDesign.cs:46-63` (part `cat:table`, nó 2.1) | Background shape · Icon color · Icon size · biblioteca de ícones → `marker_shape`, `icon_color_hex`, `icon_size_ratio` | CONSTRUÍDO; sem linha no índice; CONFLITO (aspeto) |
+| `MarkerDesign.cs:74-102` + `Kit/DefaultCategoryStyles.cs` | Categorias: rótulo, notas, Symbol (PNG), Color (hex), Line symbol, palavras; nomes por língua; sementes 6 (#D97706…) → `category_styles` | CONSTRUÍDO; CONFLITO (D13/D14) |
+| `GlobalScene.cs:83-323` (`g:6`, nó 2.2) | Níveis: nome, prioridade (≥ 1), detalhes, cm, label, Aa, Ripple/Halo/Pulse, Spin, Reveal, Facing, palavras; + Add (12 cm); grelha de teste → `hierarchy_levels` | CONSTRUÍDO; CONFLITO (D6, D17) |
+| `LabelsAndFonts.cs` (`g:0`, nó 2.3) | espaço, tamanho, fonte, Add font, override por nível → `label_*` | CONSTRUÍDO; CONFLITO (aspeto) |
+| `MarkerDesign.cs:145-199` + `DefaultBadgeCategories.cs` (`cond:table`, 2.4) | Badge: ligar, forma, canto, tamanho, tabela (4: intact, partial_damage, destroyed, unknown_damage) | CONSTRUÍDO; CONFLITO (P14) |
+| `MarkerDesign.cs:223-414` + `DefaultOutlineLevels.cs` (`cond:table`, 2.4) | Outline: modo de cor, cor, tamanho do aro, giro, tabela (4: intact solid · partial_damage dash_long · destroyed dash_short · unknown dotted) | CONSTRUÍDO; CONFLITO (P14, D10, D11) |
+| `Effects.cs` + `EffectsTest.cs` + `EffectUsageSummary.cs` (`mk:looks`, 2.4) | Enable effects + 6 blocos (período, amplitude, alfas, tinta), «Used by» → `effect_defaults` | CONSTRUÍDO; CONFLITO (D6) |
+| `WallTime/Editor/MarkerTimeRow.cs` (`mk:time`, 2.4) | Before built Hide/Ghost/Always · Gone Hollow/Faded · ano Short/Full/On focus → `time_markers` | CONSTRUÍDO (Editor); sem leitor |
+| `Wall/Editor/WorldRows.cs:659-660` (`wc:labels`, `wc:markers`) | «Planned W5» | ABERTO |
+| `Orientation.cs` (`g:2`, 2.5) | Vertical Alignment, Facing, Update Cost, Test → `orientation_settings` | CONSTRUÍDO |
+| `LodZoom.cs` + `LodEditorRules.cs` (`g:7`, 2.5) | LOD (sem secção Zoom, apesar do nome) → `lod_settings`, `demo_field` | CONSTRUÍDO |
+| `Displacement.cs` (`g:9`, 2.5) | deslocamento + linhas guia → `displacement_settings` | CONSTRUÍDO |
+| `SearchFilter.cs` (`g:10`) | facetas Categoria/Badge/Status/Nível → `select_filter_search` | CONSTRUÍDO (domínio Pesquisa) |
+| `*Help.cs`, `DemoGridExclusivity.cs` | ajudas (i) e uma grelha de cada vez | CONSTRUÍDO |
+| `EDITOR_INDEX.md` 2.1-2.5, 1.2.8 | índice: 2.2 Hub/Landmark/Detail + camadas + receita On tap (o Unity não tem); 2.3 Shown/chip/halo/posição (o Unity só tem espaço/tamanho/fonte); 2.4 `default_label_look` (não existe), «Through time lido por `PlacePresenceRule`» (não é); sem linhas para aro/selo/forma | CONFLITO → U-MARK-DOCS |
+
+**D · Páginas de marcadores do Lab (`lab_src/src/`)**
+| Fonte | O que mostra / decide | Estado |
+|---|---|---|
+| `world/places.js:21-60` | 6 categorias `category_1..6` (Color32, ícone UI); `also` (até 2 extra); traços full/dashed/short/dotted/broken; cores = `--ts-status-0..5`; **uma** escala de 5 (intact, altered, damaged, ruin, lost); `placeFate` | Lab; CONFLITO com as 2 tabelas do Unity (→ P14, D11) |
+| `world/places.js:85-93` | níveis Hub/Landmark/Detail (camadas ponto/região/label, aspetos, receita On tap, reveal); prioridade 0 = posição | Lab; CONFLITO (Unity ≥ 1, outras colunas) |
+| `world/world.js:25-105` | presença ponto/região/ambos; esbatidos (foco 0,55, filtro 0,3); alfa do tempo; interesse ×1,3/×0,8 | Lab só |
+| `world/world.js:201-281` | `drawWallPoint` (forma, anel = linha da condição, selo, efeitos, perdido, escolhido); etiquetas placa/chip/halo | Lab só |
+| `world/world.js:297-326, 407, 452-467` | classe Marker (up, ≥ 44 px, esconde); toque: ponto em meio alvo, senão região menor; alfa < 0,5 não toca; arrasto ≥ 10 px não é toque | DECIDIDO; Unity por ligar |
+| `core/effects.js:198-224, 292` | aspetos de ponto (Glass chip, Pin dot, Medallion, Tile, Tile disc), 9 de região, 6 efeitos mk_*; omissão pt_glass/rg_soft/mk_pin | Lab só; «Classic» do índice não existe |
+| `world/markers.js` | marcadores da Ribeira, Pin/Found, esconder sob controlo, teste do arrasto | Lab |
+| `world/time-wall.js:23-81` | `timeMarkers` hide/hollow/short; ghost 0,3, faded 0,45; linha `mk:time`; «Lost in» 3.3.1 | espelha o Unity (ordem das linhas e o traço «-»/«–» diferem) |
+| `world/place-numbers.js` · `world/labels.js` | números (off), interesse `mk:rank`; deslocamento com os nomes do Unity | Lab; `mk:rank` sem Unity |
+| `editor/world-rows.js:17-145, 390` | `cat:table` (sem palavras nem notas), `cond:table` (Nome, Traço 1-5, Selo, Cor), `lv:looks`, `mk:looks`, `wc:*` | DECIDIDO no Lab; CONFLITO com as colunas do Unity |
+| `editor/global-tab.js`, `editor/tree.js:126-130` | secções `g:0..g:10` vazias como no Unity + `g:8` Zoom (não existe no Unity) | CONFLITO (Zoom sai) |
+| `world/city-screen.js:97-99` | legenda da cidade a partir da escala de condição | Lab só (→ Map key, D8) |
+
+**Achados do inventário v6 (entram nas rondas; §7):** (1) o contentor exterior **existe** e vira (raiz `POI_Marker` + `MarkerBillboard`), mas **não dimensiona**: a escala da raiz é do Reveal e do LOD, o tamanho é `SizeCm/100` fixo; o teto/chão (`PxForCm`) nunca é chamado → U-MARK-SIZE escreve o diâmetro do símbolo (não a escala da raiz). (2) `MinMarkerPx = 44` está em **px** e o `UIAccessibility.MinTapTarget = 44` diz «dp»: num telemóvel de 460 dpi, 44 px ≈ 2,4 mm → o toque tem de ser em pt/dp convertido (D16d). (3) Os 10 docs antigos continuam a dizer «cor = dados do domínio» (`_2.2.1:240`, `_2.2.2:205`) e «sem compensar tamanho» (`_2.3:32`): ficam marcados «substituído por `_markers.md`» na U-MARK-DOCS e arquivados na U-MARK-CLOSE. (4) Duplicações: rácios 4×, traços 3×, tinta 2×, union-find 2×, fade 2× (`MarkerClusterView` copia `MarkerView`). (5) Mortos: `InitialiseMarker`, `PlacePresenceRule.At/Alpha`, `OnTapRule.Hit`, `WorldClasses.Marker`, `ParseShape/ParseOutlineMode`, `SelectCluster` sem ouvinte. (6) O índice tem 4 linhas que o Unity não tem e o Unity 9 que o índice não tem (C, última linha).
+
+### 2.2 Por tema (v5, mantido)
 | Tema | Estado | Onde |
 |---|---|---|
 | 6 categorias (rótulo por língua, cor, símbolo, «Line symbol», palavras) | CONSTRUÍDO | Editor 2.1 `cat:table` (`MarkerDesign.cs`), `markers.json › category_styles`, seeds `Kit/DefaultCategoryStyles.cs`; DC-311/317 |
@@ -61,19 +174,19 @@ Estado: v5 = passagem funda pelas 6 dimensões a partir do que está construído
 | **Valores de aspeto escritos mais de uma vez** (regra «uma vez, no token»): tinta do aro #E3BD72, tinta dos efeitos #F2CA71, rácios 0.36/1.18/0.56, giro 60°/s, cor do ícone #F2ECD3, pulso/ripple/halo, cinza #71717A (4×), alfas do tempo 0.3/0.45, cm de omissão 12 | ERRO (bug) → U-MARK-LOOK | `WallConfigData.cs:27-49`; `MarkerVisualSettings.cs:48-60`; `StatusRamp.cs:32,41`; `MarkerRingView.cs:66`; `MarkerCircleGlyphView.cs:14`; `WallRuntimeSettings.cs:58-108`; `Marker{Pulse,Ripple,Halo}Effect.cs`; `PlacePresenceRule.cs:51-52`; `MarkerHierarchyResolver.cs:56`; Lab `world.js:18-19`, `time-wall.js:28` |
 | `soon: true` em 35/36 lugares do Panorama: só o Editor lê | CONSTRUÍDO (dados), sem leitor | `LiveSyncFieldMatrixTests.cs:351`; `places.js:162` |
 
-## 3. As 6 dimensões · hoje → alvo → o que falta (passagem v5)
+## 3. As 6 dimensões · hoje → alvo → o que falta (passagem v5, revista v6)
 Ponto de partida = o construído no Unity e no Editor (§2). Nada decidido volta a perguntar-se.
 
 | Dim. | Hoje (construído) | Alvo | Falta · ronda |
 |---|---|---|---|
 | **Design / kit** | Aspeto no domínio: `MarkerVisualSettings` + `markers.json` (forma, cores, rácios, giro, efeitos); PNG por `icon_key`; 3 conjuntos de cores; marca do ecrã inexistente (só `TsRingMark` aro, `TsPointMarker` número) | Aspeto só no kit: tokens (cores de categoria 1-8, linha, selo, halo, opacidade do perdido), símbolos do registo `TsIcons`, uma marca de ecrã (D18) usada por Map key, «Closer look», chips, filtros, cartão; página demo «Marcador da parede» (níveis × estados × categorias, «Escala real») sem argumentos | U-MARK-LOOK (D3, D10, D13-D15, D18); painéis sobre a parede usam a superfície «sobre conteúdo» do kit (valor: U-KIT-LAYERS) |
-| **Código** | `MarkerView` (uGUI) + `MarkerVisualResolver` + `StatusRamp` (duplica `RingMarkRule`); `PlacePresenceRule` sem chamador; `WorldSizeRule.PxForCm` sem chamador; toque no +N morto; `TapCandidate` só em testes | Uma regra do traço (`RingMarkRule`) para as duas vistas: mundo (`MarkerView`, uGUI, D4) e ecrã (D18, UI Toolkit); tamanho por `PxForCm` + teto/chão; estado por `PlaceMarkState` (tempo + condição + atenção); `SelectCluster` e o toque ambíguo → «Closer look» (D16) | U-MARK-LOOK · U-MARK-SIZE · U-MARK-STATES · U-MARK-CLOSER (nova, D16) |
+| **Código** | `MarkerView` (uGUI) + `MarkerVisualResolver` + `StatusRamp` (duplica `RingMarkRule`); `PlacePresenceRule` sem chamador; `WorldSizeRule.PxForCm` sem chamador; toque no +N morto; `TapCandidate` só em testes | Uma regra do traço (`RingMarkRule`) para as duas vistas: mundo (`MarkerRingView` deixa os PNG e o `StatusRamp`, D4) e ecrã (`TsPointMarker` + `TsRingMark`, D18); tamanho: o `MarkerView` escreve o **diâmetro do símbolo** a partir de `PxForCm` + teto/chão (nunca a escala da raiz, que é do Reveal e do LOD); toque em pt convertido pelo dpi (D16d); estado por `PlaceMarkState` (tempo + condição + atenção); `SelectCluster` e o toque ambíguo → «Closer look» (D16) | U-MARK-LOOK · U-MARK-SIZE · U-MARK-STATES · U-MARK-CLOSER (nova, D16) |
 | **Editor** | 2.1 `global.categories` (cor, PNG, símbolo por parede) · 2.2 `global.hierarchy-levels` (nome, prioridade, label, Ripple/Halo/Pulse/Spin/Reveal/Facing, keywords; 5 níveis) · 2.4 `global.markers` (forma, cor/tam. do ícone, selo, contorno, Through time) · 1.2.8 Classe Marker (W5 «Planned») · LOD: «Crowding Radius (px)» | 2.1 = nome por língua, símbolo (do registo), **nº da cor 1-8** · 2.2 = 3 níveis: nome, prioridade, cm, teto/chão (D1, D15, D17) · 2.4 = só Condição (uma tabela) + Through time · 1.2.8 Marker = ≥ toque, à frente da parede; **D16 sem linha nova** (o zoom do painel calcula-se: a zona tal que cada ponto ≥ toque) · aspeto só na tab App | U-MARK-DOCS (índice) + cada ronda as suas linhas (skill `editor-rows`) |
 | **Dados** | `markers.json` v4 (format, version, badge_categories, badge_shape, category_styles, effect_defaults, hierarchy_levels, label_font_*, label_gap_ratio, marker_outline_mode, orientation_settings, outline_levels); nenhum `time_markers` | v6: ficam `category_styles` (nome, símbolo, nº da cor), `condition` (= badge_categories + outline_levels numa tabela), `hierarchy_levels` (3: nome, prio, cm, teto/chão), `time_markers`; saem `badge_shape`, `effect_defaults`, `label_font_*`, `label_gap_ratio`, `marker_outline_mode`, cores e PNG; legenda e «Closer look» **sem dados** (leem categorias + estados) | migração v4→v6 na U-MARK-LOOK |
 | **Settings** | registo `WallRegistrations`: `wall.labels` (leitor «later»), `wall.pointers`, `wall.life`, `wall.minimap`, `wall.photo`, `wall.hints`; `MotionReduce`, `LookText`; nenhuma chave de densidade/toque | Nenhuma chave nova: «Closer look» é comportamento fixo; os efeitos em ciclo leem `MotionReduce` (D6); o tamanho do texto da legenda e do painel segue `LookText` | ligar `MotionReduce` aos efeitos na U-MARK-STATES |
-| **Navegação** | toque → `OnTapHost.Tap` → painel/cartão (`PathPage`, `Services/Runtime/Ui/Screens/PathPage.cs:68`); nenhuma página «Map key»; +N sem destino | Map key = página do kit com caminho próprio (aberta pelo Tempo na secção 2, pelos Filtros na 1; Back volta a quem a abriu); «Closer look» = folha do kit (`TsSheet` Half/Full; Side no tablet) no caminho: toque num lugar → On tap; **Back → volta ao «Closer look» como o deixaste**; ✕/Back no painel → parede | U-MAP-KEY · U-MARK-CLOSER |
+| **Navegação** | toque → `OnTapHost.Tap` → painel/cartão (`PathPage`, `Services/Runtime/Ui/Screens/PathPage.cs:68`); nenhuma página «Map key»; +N sem destino | Map key = página do kit com caminho próprio (aberta pelo Tempo na secção 2, pelos Filtros na 1; Back volta a quem a abriu); «Closer look» = folha do kit (`TsSheet` Half/Full; Side no tablet) no caminho: toque num lugar → **abre dentro da folha** (D16e B: a linha abre o conteúdo On tap); About/Media/Guide → página do dono, Back volta à folha como a deixaste; Back fecha a linha, depois a folha; ✕ fecha tudo | U-MAP-KEY · U-MARK-CLOSER |
 
-**Achados novos da passagem (entram nas rondas):** (1) o toque no +N não faz nada hoje (sem subscritor) — corrige-se com D16; (2) não há marca de ecrã: a legenda, as listas e os chips precisam de uma (D18); (3) dois tetos de zoom (`FlatWallRule` 6, `ShowFrameRule` 4) — o «Closer look» não cria um 3.º (o zoom calcula-se); (4) as folhas sobre a parede (Map key, «Closer look», Places here) mostram a parede por trás com o vidro de 0,70: pedem a superfície «sobre conteúdo» do kit (U-KIT-LAYERS), nunca um valor do domínio.
+**Achados novos da passagem (entram nas rondas):** (1) o toque no +N não faz nada hoje (sem subscritor) — corrige-se com D16; (2) não há marca de ecrã: a legenda, as listas e os chips precisam de uma (D18); (3) dois tetos de zoom (`FlatWallRule` 6, `ShowFrameRule` 4) — o «Closer look» não cria um 3.º (o zoom calcula-se); (4) as folhas sobre a parede (Map key, «Closer look», Places here) mostram a parede por trás com o vidro de 0,70: pedem a superfície «sobre conteúdo» do kit (U-KIT-LAYERS), nunca um valor do domínio. (5) v6: os achados do inventário por fonte estão no fim do §2.1 (contentor que vira mas não dimensiona, 44 em px, docs antigos a substituir, duplicações, mortos).
 
 ## 4. No contentor do mundo (nunca desenhado por clientes)
 - Cada lugar tem um `PlaceWorldGroup` (`WorldLayer.Of(session).Place(id)`); o marcador é a **identidade** desse grupo (MD-188: marcador + nome · região · modelo). Hoje nasce no `WallSession`; passa a ser registado no grupo, que o põe por `WorldLayers.Seat` na camada **Markers** (região: camada **Surface**, reservada).
@@ -93,26 +206,29 @@ Ponto de partida = o construído no Unity e no Editor (§2). Nada decidido volta
 ## 7. Plano de ação (rondas, por ordem)
 | # | Ronda | Tam. | O quê | Depende |
 |---|---|---|---|---|
-| 1 | U-MARK-DOCS | S | Este doc → linhas MK no `decisions/wall-markers.md`; índice 2.2/2.4/1.2.8 corrigido; BOARD + DOMAINS; v2 marcado «substituído em parte» | respostas §8 |
-| 2 | U-MARK-LOOK | M | Aspeto → kit: tokens + página demo «Marcador da parede» (níveis × condição × categorias, «Escala real», 4 looks, sem args); `StatusRamp` usa `RingMarkRule`; a marca de ecrã (D18); símbolos `TsIcons` (D13), cores 1-8 (D14), limiar ícone→ponto (D15); `markers.json` v6 tira as chaves de aspeto; 2.1/2.3/2.4 ficam só com significado | D3, D4, D10, D13-D15, D18 |
-| 3 | U-MARK-SIZE | M | = WC W5 + W9: `MarkerView` lê `WorldSizeRule.PxForCm` (cm do nível + limites da classe), toque ≥ 44 pt, esconde sob controlos; níveis 5→3 (com U-LOD-DATA); cm→m numa regra | D1, D2; LOD |
+| 1 | U-MARK-DOCS | S | Este doc → linhas MK no `decisions/wall-markers.md`; índice 2.1-2.5/1.2.8 corrigido (as 4 linhas que o Unity não tem, as 9 que o índice não tem, `g:8` Zoom sai do Lab; §2.1 C); BOARD + DOMAINS; v2 e os 10 docs antigos (`_1.2`, `_2.0`, `_2.1`, `_2.2.1`-`_2.2.4`, `_2.3`-`_2.5`) com uma linha no topo «substituído por `domains/markers/_markers.md` nos pontos de §2.1» | respostas §8 |
+| 2 | U-MARK-LOOK | M | Aspeto → kit: tokens + página demo «Marcador da parede» (níveis × condição × categorias, «Escala real», 4 looks, sem args); `MarkerRingView`/`StatusRamp` usam `RingMarkRule` (os PNG do traço saem); a marca de ecrã = `TsPointMarker` com símbolo e a linha do `TsRingMark` (D18); rácios, traços e tinta escritos uma vez (§2.1 achado 4); símbolos `TsIcons` (D13), cores 1-8 (D14), limiar ícone→ponto (D15); `markers.json` v6 tira as chaves de aspeto; 2.1/2.3/2.4 ficam só com significado | D3, D4, D10, D13-D15, D18 |
+| 3 | U-MARK-SIZE | M | = WC W5 + W9: `MarkerView` lê `WorldSizeRule.PxForCm` (cm do nível + limites da classe) e escreve o diâmetro do símbolo (a raiz fica com o Reveal e o LOD; `_2.3:169-186`), toque ≥ o token em pt × dpi (`MinMarkerPx` deixa de ser px), esconde sob controlos; o `MarkerBillboard` (Facing) fica como está; níveis 5→3 (com U-LOD-DATA); cm→m numa regra | D1, D2; LOD |
 | 4 | U-MARK-STATES | M | = U-TIME-MARK: tabela Condição única (P14); `PlacePresenceRule` ligado ao marcador; estados de atenção (escolhido, destaque, resultado, alvo, esbatido) e efeitos por estado | D5, D6; Tempo |
 | 5 | U-MARK-GUIDE | S | `Enter(Featured)` + endereço de região + estado legível pelo Guia | 4; rondas do Guia 6-13 Jan |
 | 6 | U-MAP-KEY | M | Legenda única (página do kit, 2 dimensões com nome, §11), substitui as 4 parciais e a do Localizador; caminho próprio | D8, D18, 4 |
-| 6b | U-MARK-CLOSER | M | D16: toque ambíguo (2+ pontos no toque) e +N (`SelectCluster`) → folha «Closer look» (foto da zona + LOD denso + nomes; lista em Full; Side no tablet); moldura Show na zona; toque → `OnTapHost.Tap`; Back volta à folha | D16, D18, LOD (Places here) |
+| 6b | U-MARK-CLOSER | M | D16: toque ambíguo (2+ pontos no toque: `OnTapRule.Hit` ligado ao runtime) e +N (subscritor de `SelectCluster`) → folha «Closer look» (foto congelada da zona + `TsPointLayer` com as marcas D18 + nomes; lista em Full; Side no tablet); moldura Show na zona; toque num lugar → a linha abre o conteúdo On tap (`TsPlaceFloat` Panel pelo `OnTapView`, sem linha nem âncora no mundo) e o lugar fica Selected na parede; sem receita → cartão; Back por passos (§12) | D16, D18, LOD (Places here) |
 | 7 | U-REGION-1 | L | `WorldRegionView` na camada Surface; presença ponto/região/ambos; toque na região ligado | D7; tablet 20 Jan |
 | 8 | U-MARK-CLOSE | S | skill `domain-review` | todas |
 Tamanhos e números finais afinam-se na sessão de tablet (20 Jan); até lá as rondas usam a recomendação.
 
-## 8. Decisões abertas (rec. tomada até ele responder; prints na página v5, §11)
-- **Decididas, não voltam:** D1-D3, D10-D15; aceites no geral (29 Dez 23h): D4 (uGUI no grupo), D6 (efeitos por estado), D7 (regiões Quiet/Soft glow/Spotlight), D9 (aro dourado por fora), D17 (3 níveis fixos). D5 = D10 + D11. Ver §10.
+## 8. Decisões abertas (rec. tomada até ele responder; prints na página v6, §12)
+- **Decididas, não voltam:** D1-D3, D10-D15; aceites no geral (29 Dez 23h): D4 (uGUI no grupo), D6 (efeitos por estado), D7 (regiões Quiet/Soft glow/Spotlight), D9 (aro dourado por fora), D17 (3 níveis fixos). D5 = D10 + D11. Ver §10. O plano inicial (§7) teve o «parece bem» dele (30 Dez 00h).
 - **D8 Forma da legenda «Map key»:** A = uma folha com o «como se lê» em cima e duas secções numeradas (1 · tipo de lugar = cor + símbolo, com o nome da cor; 2 · estado = a linha), mais 3 marcas da app (escolhido, dourado, esbatido); o Tempo abre-a na secção 2, os Filtros na 1 · B = duas abas. → **Rec.: A** (o visitante vê as duas dimensões juntas; B esconde metade).
 - **D16 Pontos pequenos e juntos (visitante longe):**
-  - (a) versão: V1 «Places here» (lista) · V2 lupa quadrada no sítio · **V3 folha «Closer look» com a foto da zona** · V4 lupa no sítio + lista. → **Rec.: V3** (uma superfície do kit; foto + nomes dizem qual é qual; a lista em Full serve o leitor de ecrã).
-  - (b) quando abre: toque com 2+ pontos debaixo do dedo, ou toque no +N do LOD; com 1 ponto vai direto ao On tap. → **Rec.: sim** (sem gesto novo).
-  - (c) a foto: congelada (o fotograma da câmara no momento do toque, recortado à zona) vs ao vivo (treme 3,5×) vs a imagem da parede (só onde existe: Panorama). → **Rec.: congelada**, com as marcas redesenhadas por cima (nítidas a qualquer distância).
-  - (d) o número do toque: `UIAccessibility.MinTapTarget` 44 vs token `--ts-touch-target` 48. → **Rec.: um só número, no token; o valor é teu (fica 48 até decidires).**
-- **D18 A marca no ecrã (legenda, «Closer look», chips, filtros, cartão):** fazer crescer o `TsRingMark` do kit (L3) para face + símbolo + linha + selo, desenhado pela mesma `RingMarkRule` que o `MarkerView` usa no mundo · ou uma peça nova `TsPlaceMark`. → **Rec.: crescer o `TsRingMark`** (já existe, já tem os 5 traços; uma regra, duas vistas; nenhuma peça nova).
+  - (a) versão: V1 «Places here» · V2 lupa quadrada no sítio · **V3 folha «Closer look» com a foto da zona** · V4 lupa + lista. → **Rec.: V3.**
+  - (b) quando abre: 2+ pontos debaixo do dedo, ou o +N do LOD; com 1 ponto vai direto ao On tap na parede. → **Rec.: sim.**
+  - (c) a foto: congelada (fotograma recortado à zona) vs ao vivo vs imagem da parede. → **Rec.: congelada**, marcas redesenhadas por cima.
+  - (d) **o número do toque.** Hoje: `UIAccessibility.MinTapTarget` 44 («dp»), token `--ts-touch-target` 48, `WorldSizeRule.MinMarkerPx` 44 **px**, Lab 44 e 48. Boas práticas: Apple HIG 44 × 44 pt (mínimo de um controlo); WCAG 2.2 SC 2.5.5 (AAA) 44 × 44 px CSS (= pt/dp) e SC 2.5.8 (AA) 24 × 24 com espaçamento; Material 48 × 48 dp (≈ 9 mm); estudo de polegar numa mão: 9,2-9,6 mm (Parhi, Karlson & Bederson, MobileHCI 2006). 44 pt ≈ 7 mm cumpre Apple e WCAG AAA; os 48 dp do Material são recomendação, não mínimo, e o +2 mm vem pelo «toque mais largo que a marca» (`OnTapRule.Hit`: meio alvo à volta do centro) e pela D16 (zonas densas). → **Rec.: um só token `--ts-touch-target` = 44 pt** (default global); `UIAccessibility.MinTapTarget` lê o token; no mundo, pt → px pelo dpi do ecrã (`WorldSizeRule.DpPerCm` já existe), nunca px crus.
+  - (e) **tocar num lugar dentro do «Closer look»** (§12, `v6_tap_*`): A fecha a folha e abre o On tap na parede (v5) · **B abre dentro da folha: a lista rola até ele, a linha fica escolhida e abre o conteúdo On tap (Guide · About · Media · Save)** · C On tap por cima da folha. → **Rec.: B** (a zona e os vizinhos ficam à vista; uma superfície; a 5 m o painel no ecrã lê-se melhor que um balão nascido de um ponto de 12 pt; o leitor de ecrã segue a lista; a peça é a do kit `TsPlaceFloat`, o `OnTapView` só a enche).
+- **D18 A marca: tem duas casas** (inventário §2.1 B; `v6_d18.jpg`).
+  - **Na parede já existe o contentor exterior:** a raiz `POI_Marker` (Canvas uGUI no mundo) com `MarkerBillboard` = virar (wall_fixed · yaw_only · always_facing_camera, por nível; Label e Badge com «para cima» próprio), dentro do `PlaceWorldGroup` (camada, 5 cm). **Falta-lhe dimensionar:** o tamanho é `SizeCm/100` fixo e a escala da raiz é do Reveal e do LOD. → **Rec.: fica como está; a U-MARK-SIZE dá-lhe o tamanho (diâmetro do símbolo por `PxForCm` + teto/chão), sem peça nova.**
+  - **No ecrã (Map key, «Closer look», chips, cartão) o contentor do mundo não serve** (Transform, `Camera.main`, metros). Hoje: `TsPointMarker` (disco na cor da categoria, escolhido, brilho; usado nas páginas de média) e `TsRingMark` (só o aro, 5 traços). → **Rec.: `TsPointMarker` ganha o símbolo (`TsIcons`) e a linha do `TsRingMark` (mesma `RingMarkRule` que o mundo passa a usar) e o selo; conteúdo só (lugar, número ou símbolo, estado), sem argumentos de aspeto. Nenhuma peça nova.** (Muda a rec. da v5, que fazia crescer o `TsRingMark`: o `TsPointMarker` já é o disco que o `TsPointLayer` do «Closer look» desenha.)
 
 ## 9. Do estudo v2 (MK-1..10): o que fica, o que sai
 - Fica (como opção a decidir): MK-1/2 (→ D1), MK-7 (→ D9), MK-8 (fora do ecrã: estende o `EdgeIndicatorView`, não um chip novo), MK-9 (→ D8), MK-10 (→ D7).
@@ -178,3 +294,34 @@ Tamanhos e números finais afinam-se na sessão de tablet (20 Jan); até lá as 
 - **Closer look:** tocar num lugar dentro da lupa — abre o On tap por cima, ou rola a lista até esse lugar, marca-o e abre o seu chevron com o painel On tap (Premium) lá dentro (Guide, About…)? Estudar o fluxo completo.
 - **Toque mínimo:** um só token; 44 pt como default global se as boas práticas o confirmarem.
 - **D18 não percebido:** provavelmente já existe o contentor exterior do marcador (resize, orientação parede vs câmara). Análise funda do código Unity e dos docs antigos `_1.2_Marker_Positioning`, `_2.0_Labels_And_Fonts_Design`, `_2.1_Marker_Orientation`, `_2.2.1`-`_2.2.4`, `_2.3_Marker_Hierarchy`, `_2.4_Marker_LOD`, `_2.5_Marker_Displacement`.
+- **Tratado na v6 (30 Dez, 01h):** inventário por fonte §2.1 (auditável: cada linha nomeia a fonte e a linha); D18 §8; fluxo do toque no «Closer look» §12; toque 44 pt §8 D16d.
+
+## 12. Estudo v6 (30 Dez, 01h) · o toque dentro do «Closer look» · prints em `study/v6/img/`
+**Pergunta dele:** tocar num lugar dentro da lupa abre o On tap por cima, ou rola a lista até ele, marca-o e abre o seu chevron com o painel On tap lá dentro? Prints: `v6_tap_options.jpg` (A, B, C), `v6_tap_flow.jpg` (B, 5 passos), `v6_tap_cases.jpg` (casos a-e), `v6_tap_looks.jpg` (B nos 4 looks), `v6_d18.jpg`.
+
+**B recomendada · todos os casos**
+| Caso | O que acontece |
+|---|---|
+| Toque na parede com 0 pontos | nada (fecha o que estiver aberto, como hoje) |
+| 1 ponto debaixo do dedo | sem folha: On tap na parede, direto (hoje) |
+| 2+ pontos ou o +N | folha «Closer look» em Half: foto congelada da zona, moldura Show na parede |
+| Toque numa marca da foto (Half) | a folha sobe a Full; a lista rola até ao lugar; a linha fica escolhida e abre o conteúdo On tap (foto, linha, Guide · About · Media · Save); o lugar fica Selected na foto e na parede |
+| Toque numa linha da lista (Full) | o mesmo |
+| Toque noutro lugar | o aberto fecha, o novo abre (um de cada vez = «um painel por lugar» do On tap) |
+| Toque na cabeça da linha aberta | fecha-a; o lugar volta ao repouso |
+| Lugar com estado no ano (perdido, em obra, por vir, não se sabe) | a marca da linha e da foto mostram o estado e o ano (mesma marca D18) |
+| Filtro ligado | fora do filtro: esbatidos na foto e no fim da lista («Outside your filter · N»); continuam tocáveis |
+| Lugar sem receita On tap | a linha mostra › em vez de ⌄ e abre o cartão (`SelectionEventBus.Select`, o caminho de hoje) |
+| About · Media · Guide | abrem a página do dono no caminho (cartão, média, Guia); o ‹ diz «Closer look»; Back volta à folha como a deixaste (linha aberta, posição da lista) |
+| Save | fica na folha (aviso curto do kit) |
+| Back (‹ do sistema) | um passo de cada vez: página → folha com a linha aberta → linha fechada → parede (a moldura sai) |
+| ✕ | fecha tudo; o lugar volta ao repouso |
+| Câmara perde a parede com a folha aberta | a foto é congelada: a folha continua a servir; a moldura esconde-se; ao fechar volta a regra «Lost» do On tap |
+| Reduce Motion | a folha e a linha abrem sem movimento (presets do kit) |
+| Leitor de ecrã | a lista é a ordem de leitura; cada marca da foto é um botão com o nome; as mesmas ações |
+| Tablet | folha lateral (`TsSheet` Side); a parede e o lugar escolhido ficam à vista |
+| Guia abre uma zona (`w:@x,y,w,h`) | a mesma folha, sem toque |
+| Alvo de cada marca na foto | ≥ o token do toque (44 pt); a zona escolhe-se para nenhum alvo se sobrepor (zoom calculado, sem linha no Editor) |
+
+**Porque não A e C:** A perde a zona e os vizinhos, e a 5 m o balão nasce de um ponto de 12 pt (duas superfícies que se revezam). C empilha duas folhas e tapa a foto que serve para escolher.
+**Dimensões:** kit = `TsSheet`, `TsMediaFrame`, `TsPointLayer` + a marca D18, `TsList`/`TsListRow` (linha que abre), `TsPlaceFloat` (Panel) · código = `OnTapView` enche o `TsPlaceFloat` numa linha da folha (sem linha ao marcador nem âncora no mundo; o lugar entra em Chosen pelo `PlaceWorldGroup`), subscritor de `SelectCluster`, `OnTapRule.Hit` com o caso 2+ · Editor = nenhuma linha nova (a receita On tap do nível diz os botões) · dados = nenhum · settings = `MotionReduce`, `LookText` · navegação = folha no caminho (`PathPage`), Back por passos como acima.
