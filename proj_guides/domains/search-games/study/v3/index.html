@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pesquisa + Filtros · plano, interfaces e decisões (v2)</title>
+<meta name="claude:search" content="Página de decisão do domínio Pesquisa e Filtros de uma app de realidade aumentada sobre um painel de azulejos. Junta as decisões e maquetas anteriores com o plano nas seis dimensões, a sincronia com o domínio Tempo, as rondas e as poucas decisões abertas com a recomendação. Parecido com um documento de revisão de design.">
+<style>
+:root{color-scheme:light;--ink:#1d2433;--mut:#5b6475;--line:#e3e6ec;--red:#b3261e;--grn:#1a7f37;--bg:#fafbfc}
+*{box-sizing:border-box;min-width:0}body{margin:0;font:15px/1.5 system-ui,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);overflow-x:clip}
+main{max-width:1180px;margin:0 auto;padding:24px 20px 60px}
+h1{font-size:28px;margin:0 0 4px;line-height:1.1}h2{font-size:21px;margin:34px 0 10px;padding-top:12px;border-top:2px solid var(--ink)}
+h3{font-size:16px;margin:20px 0 8px}.sub{color:var(--mut);margin:0 0 14px}
+ul{margin:6px 0 10px 20px;padding:0}li{margin:3px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:#f0f2f6}
+code{font:12.5px Consolas,monospace;background:#eef0f4;padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}
+.box{border:1px solid var(--line);background:#fff;border-radius:10px;padding:12px 16px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:10px 0}
+.grid.w{grid-template-columns:repeat(auto-fill,minmax(420px,1fr))}
+figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+figure img{width:100%;display:block;background:#ddd}
+figcaption{padding:7px 9px;font-size:13px}
+.t{display:inline-block;font:700 10.5px system-ui;padding:2px 6px;border-radius:4px;color:#fff;margin-right:4px;vertical-align:1px}
+.rec{background:var(--grn)}.dec{background:#1E3A8A}.lab{background:#6b3fa0}.old{background:#8a5a00}.new{background:#0b6e4f}.no{background:#777}
+.r{color:var(--grn);font-weight:700}
+.q{border:2px solid var(--red);border-radius:10px;padding:12px 16px;margin:16px 0;background:#fff}
+.q h3{margin-top:0;color:var(--red)}
+.S{color:#0b6e4f;font-weight:700}.M{color:#a76b00;font-weight:700}.L{color:var(--red);font-weight:700}
+.nav{display:flex;gap:14px;overflow-x:auto;white-space:nowrap;font-size:14px;margin:10px 0 0}.nav a{color:var(--ink)}
+</style></head><body><main>
+
+<h1>Pesquisa + Filtros · plano geral, interfaces e decisões</h1>
+<p class="sub">v3 (30 Dez) · ~8 min · refeito a partir do que já decidiste: chamadas 137 e, 141, 143 k, 145 B4, 147, 150; <code>_4.6</code>, <code>_4.6.1</code> B5, <code>_4.7</code> W5; V7g; o Lab P10.7b-e; Marcadores, Tempo, Média, Navegação. A auditoria de completude está em <code>study/audit_v2.md</code> · casa do domínio: <code>proj_guides/domains/search-games/_search-games.md</code></p>
+<div class="nav"><a href="#plano">A · Plano</a><a href="#ecras">B · Interfaces</a><a href="#tempo">C · Tempo</a><a href="#seis">D · 6 dimensões</a><a href="#rondas">E · Rondas</a><a href="#inventario">F · Já decidido</a><a href="#decisoes">G · Decisões abertas</a></div>
+
+<h2 id="plano">A · Plano geral (o que já decidiste, junto)</h2>
+<div class="box"><ul>
+<li><b>Uma pesquisa para a app toda.</b> O mesmo campo «Search or ask» e o mesmo motor servem o ecrã RA, o Explorar e o Guia. O micro abre o Guia (DC-314); o envio é o avião (DC-93).</li>
+<li><b>Aberta</b>, de cima para baixo:
+<ul>
+<li>campo + «Cancel»;</li>
+<li><b>linha de chips sob o campo</b> (categorias com contagem e secções; «⚙ More»);</li>
+<li>≤ 5 linhas <b>agrupadas por tipo</b>, com «Ask Azu» por último;</li>
+<li><b>faixa da parede no pé</b>, com a <b>lupa quadrada</b> sobre o dedo (137 e, 141, 145 B4).</li>
+</ul></li>
+<li><b>Vazia:</b> chips › Recentes (Expert) › For you › Perto de ti › Destaques (S10 + W5).</li>
+<li><b>A parede responde:</b> os achados ganham aro dourado e os outros esbatem-se. O mesmo estado vai para o plano da parede e para as <b>marcas na borda</b> dos achados fora do ecrã (Marcadores D6/D9, MK-8).</li>
+<li><b>Fechada com filtro:</b> uma pílula «Religious ✕» no campo (S4).</li>
+<li><b>«More»</b> abre o painel com todos os grupos, a ligação «What the marks mean ›» (que abre a Map key) e «Show N places».</li>
+<li><b>A lista é a página «results»</b> (22 Dez), na camada de páginas da app, com caminho. Tem:
+<ul>
+<li>uma linha direta com os filtros e a ordem;</li>
+<li>uma contagem;</li>
+<li>os grupos «este tempo», «outros tempos», média e «Outside your filter · N».</li>
+</ul></li>
+<li><b>Superfície:</b> o vidro c (+0,25 nas barras e nos painéis sobre conteúdo, sem blur), escolhido por ti hoje.</li>
+</ul></div>
+
+<h2 id="ecras">B · Interfaces</h2>
+<p class="sub">Etiquetas: <span class="t dec">DECIDIDO</span> maqueta já decidida · <span class="t lab">LAB</span> construído no Lab (prova do funcionamento, não do aspeto) · <span class="t old">MAQUETA ANTERIOR</span> · <span class="t new">NOVA v3</span> só onde não havia nenhuma · <span class="t rec">RECOMENDADO</span></p>
+
+<h3>1 · Aberta, a escrever</h3>
+<div class="grid">
+<figure><img src="img/v3_01_typing.jpg" alt="A escrever: chips, linhas por tipo, faixa"><figcaption><span class="t new">NOVA v3</span><span class="t rec">RECOMENDADO</span>A composição das peças decididas: chips sob o campo · linhas por tipo (PLACES · SECTIONS · MEDIA) · Ask · faixa no pé. Vidro c.</figcaption></figure>
+<figure><img src="img/r_v7g_findType.jpg" alt="V7g a escrever, agrupado"><figcaption><span class="t old">MAQUETA ANTERIOR</span>V7g: a escrever «pal», com as linhas agrupadas por tipo (PLACES · TOURS · MOMENTS).</figcaption></figure>
+<figure><img src="img/r_lab_typed.jpg" alt="Lab a escrever"><figcaption><span class="t lab">LAB</span>P10.7c: chips, linha de lugar, linha de secção e faixa no pé.</figcaption></figure>
+</div>
+
+<h3>2 · A faixa da parede e a lupa (145 B4)</h3>
+<div class="grid">
+<figure><img src="img/r_lab_loupe.jpg" alt="Lab lupa"><figcaption><span class="t lab">LAB</span><span class="t dec">DECIDIDO</span>Arrastar na faixa abre a lupa quadrada 28 pt acima do dedo; ao largar fica; tem − / +; os lugares dentro dela tocam-se. O Lab mostra a faixa a colidir com as linhas: no Unity ficam no máx. 3 linhas com a faixa aberta. A lupa é a mesma peça da «Closer look» dos Marcadores.</figcaption></figure>
+</div>
+
+<h3>3 · Aberta, vazia</h3>
+<div class="grid">
+<figure><img src="img/v3_02_empty.jpg" alt="Vazio recomendado"><figcaption><span class="t new">NOVA v3</span><span class="t rec">RECOMENDADO</span>Chips · Recentes (Expert) · For you · Perto de ti · Destaques · Ask · faixa (S10 + W5).</figcaption></figure>
+<figure><img src="img/r_v7g_findOpen.jpg" alt="V7g aberto"><figcaption><span class="t old">MAQUETA ANTERIOR</span>V7g: folha sólida, parede escurecida, «Cancel» (ver D4).</figcaption></figure>
+<figure><img src="img/r_lab_open.jpg" alt="Lab aberto"><figcaption><span class="t lab">LAB</span>Construído: chips, Recentes vazios, Perto de ti, faixa.</figcaption></figure>
+</div>
+
+<h3>4 · A parede como resultado · fechada com filtro</h3>
+<div class="grid">
+<figure><img src="img/v3_03_closed.jpg" alt="Fechada com pílula"><figcaption><span class="t new">NOVA v3</span><span class="t rec">RECOMENDADO</span>A pílula «Religious ✕» no campo, os outros esbatidos e os achados fora do ecrã na borda. A linha do Tempo fica.</figcaption></figure>
+<figure><img src="img/r_mk_offchip.jpg" alt="Marcas na borda"><figcaption><span class="t dec">DECIDIDO</span>Marcadores v2: marcas na borda com distância e estado, ≤ 3 por borda (MK-8).</figcaption></figure>
+</div>
+<div class="grid w">
+<figure><img src="img/r_mk_m3_search.jpg" alt="Aro dourado"><figcaption><span class="t dec">DECIDIDO</span>Marcadores: resultado com aro dourado, nunca escondido (D6/D9), nos 4 looks.</figcaption></figure>
+</div>
+
+<h3>5 · O painel «More» e a Map key</h3>
+<div class="grid">
+<figure><img src="img/v3_04_panel.jpg" alt="Painel completo"><figcaption><span class="t new">NOVA v3</span><span class="t rec">RECOMENDADO</span>Grupos: tipo (+Also) · secção · no ano mostrado (D2) · WHEN (peça do Tempo) · interesses · «What the marks mean ›» · Show 3 places.</figcaption></figure>
+<figure><img src="img/r_md22_filters.jpg" alt="Painel da galeria"><figcaption><span class="t dec">DECIDIDO</span>A galeria hoje: o mesmo <code>TsFilterPanel</code> com os seus tipos e períodos, «Story order» e «12 shown».</figcaption></figure>
+</div>
+<div class="grid w">
+<figure><img src="img/r_mk_legend_filters.jpg" alt="Filtros para Map key"><figcaption><span class="t old">MAQUETA ANTERIOR</span><span class="t rec">RECOMENDADO</span>Marcadores v2: ícone de filtros → painel → «What the marks mean ›» → Map key na secção 1 (o teu pedido de 29 Dez).</figcaption></figure>
+</div>
+
+<h3>6 · A lista «results»</h3>
+<div class="grid">
+<figure><img src="img/v3_05_dock.jpg" alt="Results na doca"><figcaption><span class="t new">NOVA v3</span><span class="t rec">RECOMENDADO</span>A meia altura, com a parede à vista: linha direta (filtro ✕, ⇅ Nearest) · contagem · este tempo · outros tempos (o relógio vai a 1890) · «Outside your filter · 9».</figcaption></figure>
+<figure><img src="img/r_time_search_period.jpg" alt="Tempo pesquisa"><figcaption><span class="t old">MAQUETA ANTERIOR</span>Estudo do Tempo: a mesma linha direta com o período, a contagem «7 places stood in…» e a ordem Oldest. É a forma do ecrã inteiro.</figcaption></figure>
+</div>
+
+<h3>7 · Sem resultados</h3>
+<div class="grid">
+<figure><img src="img/r_v7g_findNone.jpg" alt="Sem resultados"><figcaption><span class="t old">MAQUETA ANTERIOR</span>V7g: a linha do Azu, um «Did you mean», Ask. Com filtro vazio: «No religious places by the river. Clear a filter?»</figcaption></figure>
+</div>
+
+<h3>Opções que saem</h3>
+<div class="grid">
+<figure><img src="img/r_unity_today.jpg" alt="Unity hoje"><figcaption><span class="t no">SAI</span>O Unity hoje: List / Map / Highlight sobre a câmara, com documento próprio.</figcaption></figure>
+<figure><img src="img/r_v7g_findC.jpg" alt="Página inteira"><figcaption><span class="t no">SAI</span>V7g C: página de pesquisa inteira, que perde a parede. A «results» só vai a ecrã inteiro depois da meia altura.</figcaption></figure>
+<figure><img src="img/opt_owntime.jpg" alt="Tempo próprio"><figcaption><span class="t no">SAI</span>A pesquisa com o seu próprio tempo, que põe dois tempos no ecrã (D3).</figcaption></figure>
+</div>
+
+<h2 id="tempo">C · Sincronia com o Tempo · uma regra, uma superfície</h2>
+<div class="scroll"><table>
+<tr><th>Peça</th><th>Dono</th><th>O outro</th></tr>
+<tr><td>A leitura (ano ou período)</td><td>Tempo · <code>TimeState</code></td><td>a Pesquisa e a galeria escrevem-na pelo WHEN</td></tr>
+<tr><td>Quem entra</td><td>Tempo · <code>TimeSpanRule.Overlaps</code></td><td>o filtro e a lista chamam-na; sai <code>InEra</code></td></tr>
+<tr><td>Estado no ano mostrado</td><td>Tempo · <code>PlaceTimeRule</code></td><td>o grupo «In the year shown» lê-o (D2)</td></tr>
+<tr><td>Teclas de época</td><td>Tempo · <code>eras.json</code>, <code>EraRule</code></td><td>WHEN usa <code>TsPeriodKey</code></td></tr>
+<tr><td>Ordem por data</td><td>Tempo · <code>GalleryOrderRule</code></td><td>a lista e a galeria usam a mesma</td></tr>
+<tr><td>Facetas, contagens</td><td>Pesquisa · <code>FacetRule</code></td><td>o Tempo não filtra</td></tr>
+</table></div>
+<div class="box"><ul><li>Só há uma leitura no ecrã: a linha do Tempo. A pílula mostra só os filtros que não são tempo.</li><li>«Clear» não mexe no relógio; o ⌂ da linha do Tempo volta a c. 1700.</li><li>A pesquisa encontra todos os tempos. A lista separa «este tempo» de «outros tempos», e tocar num de outro tempo leva o relógio ao seu ano.</li></ul></div>
+
+<h2 id="seis">D · As 6 dimensões</h2>
+<div class="scroll"><table>
+<tr><th>Dimensão</th><th>O que tem</th></tr>
+<tr><td><b>Design / kit</b></td><td>Nenhum aspeto no domínio. O kit ganha:
+<ul>
+<li>a forma aberta do <code>TsTopBar.Search</code> (chips sob o campo, Cancel, pílula);</li>
+<li>as sugestões agrupadas, com região viva;</li>
+<li>os grupos do <code>TsFilterPanel</code>, com Map key e «Show N»;</li>
+<li>a forma Search do <code>TsMiniPlan</code> (a faixa);</li>
+<li>a lupa <code>WallLoupeView</code>, a mesma da «Closer look»;</li>
+<li>o grupo recolhido da lista.</li>
+</ul>
+Demo em 4 looks; os clientes não passam argumentos de aspeto.</td></tr>
+<tr><td><b>Código</b></td><td><code>Services/Runtime/Filter/</code>: <code>FilterState</code>, <code>FacetRule</code>, <code>IFacetSource</code> (Parede · Tempo · Média). O Find guarda:
+<ul>
+<li>o motor, agora com secções, detalhes e média, e o desempate perto de ti → nível;</li>
+<li>a <code>FindSession</code>;</li>
+<li>a página «results».</li>
+</ul>
+O conjunto de achados vai para os Marcadores, o <code>TsMiniPlan</code> e o <code>EdgeIndicatorView</code>. Saem cerca de 1 110 linhas: o ecrã próprio, a bandeja, a lista, as vistas, o minimapa e a voz.</td></tr>
+<tr><td><b>Editor</b></td><td>App › Find (1.3.7):
+<ul>
+<li>Search box: What it finds (por omissão Everything), Recent, For you, as frases;</li>
+<li>Filters: Category filter (por omissão Under the field) e os grupos que o visitante vê;</li>
+<li>Wall mini-map: Opens with the search, as a strip / Off;</li>
+<li>Keywords &amp; Synonyms;</li>
+<li>Test.</li>
+</ul>
+Saem Selection → On tap, Voice → Guia e Views. Em 3.3.1, Category ganha «Also». Ficam cerca de 18 campos, cada um com o seu teste.</td></tr>
+<tr><td><b>Dados</b></td><td>Em <code>places/&lt;id&gt;.json</code>: <code>category</code> + <b><code>also_categories</code></b>, <code>section</code> e as palavras. Interesses: os 7 Terms. Também <code>search_fields[].filterable</code>. As datas do Tempo e da Média só se leem. Recentes no aparelho. Emblema, contorno e nível não são filtros do visitante.</td></tr>
+<tr><td><b>Definições</b></td><td>Nenhuma linha. Sai <code>find.view</code>. Os filtros são só da visita; os recentes ficam no aparelho e Forget limpa-os.</td></tr>
+<tr><td><b>Navegação</b></td><td>
+<ul>
+<li>Cancel e ‹ fecham e o filtro fica na pílula.</li>
+<li>Linha → On tap, com o guia da borda se o lugar está fora do ecrã.</li>
+<li>Lugar de outro tempo → o relógio vai ao seu ano, depois On tap.</li>
+<li>Lupa → On tap.</li>
+<li>«See all» → «results», no caminho; ‹ volta à parede com tudo ligado.</li>
+<li>Média → página do item; ‹ volta como deixaste.</li>
+<li>«More» → painel; Map key → ‹ volta ao painel.</li>
+</ul></td></tr>
+</table></div>
+
+<h2 id="rondas">E · Rondas (por ordem)</h2>
+<div class="scroll"><table>
+<tr><th>#</th><th>Ronda</th><th>Tam.</th><th>Faz</th><th>Depende</th></tr>
+<tr><td>0</td><td>U-TIME-PERIOD (Tempo)</td><td class="M">M</td><td>leitura ano/período, <code>Overlaps</code>, ordem em WT</td><td>Tempo D1-D2 ✓</td></tr>
+<tr><td>1</td><td><b>U-FILTER-CORE</b></td><td class="M">M</td><td><code>FilterState</code> + <code>FacetRule</code> com todos os grupos; Find e galeria passam a clientes; sem mudança visível</td><td>0, D1-D2</td></tr>
+<tr><td>2</td><td><b>U-KIT-FILTERS</b></td><td class="L">L</td><td>forma aberta + chips + pílula, sugestões agrupadas, grupos do painel + Map key, faixa (<code>TsMiniPlan</code> Search) + lupa (com a U-MARK-CLOSER); demo 4 looks → prints para ti</td><td>1; U-KIT-ONE-LOOK</td></tr>
+<tr><td>3</td><td><b>U-FIND-1</b></td><td class="L">L</td><td>pesquisa no RA e no Explorar; motor completo; vazio; faixa + lupa; estados na parede, no plano e na borda; sem resultados; perfis; voz → Guia; o que sai</td><td>2; U-MARK-STATES</td></tr>
+<tr><td>4</td><td><b>U-FIND-2</b></td><td class="M">M</td><td>página «results» com linha direta, grupos e «Outside your filter»; ordem; WHEN; outros tempos</td><td>3, 0</td></tr>
+<tr><td>5</td><td><b>U-FIND-EDITOR</b></td><td class="S">S/M</td><td>linhas do 1.3.7; «Also»; omissões e testes</td><td>3</td></tr>
+</table></div>
+
+<h2 id="inventario">F · O que já estava decidido (o plano parte daqui)</h2>
+<div class="scroll"><table>
+<tr><th>Tema</th><th>Fonte</th><th>No plano</th></tr>
+<tr><td>Chips sob o campo, várias categorias, contagens, secção = chip, pílula fechada</td><td>137 e, 141 a, <code>_4.6</code> S4, Lab P10.7c</td><td>§1, telas 1, 3, 4</td></tr>
+<tr><td>Faixa no pé + lupa quadrada</td><td>141 b, 143 k, 145 B4, <code>_4.6.1</code> B5</td><td>tela 2; a V7g propunha uma linha «The wall's map» que só abria ao tocar: não entra, fica a tua B5</td></tr>
+<tr><td>Everything: lugares, secções, detalhes, visitas, momentos</td><td>150 b, V7g</td><td>linhas por tipo</td></tr>
+<tr><td>Vazio: Recentes › For you › Perto de ti › Destaques</td><td>S10, W5</td><td>tela 3</td></tr>
+<tr><td>Azu lê as linhas uma vez; região viva</td><td>150 a, S1</td><td>U-FIND-1</td></tr>
+<tr><td>Interesses = Terms (7); Category + Also</td><td>147 Q1-Q2</td><td>painel, dados</td></tr>
+<tr><td>Aro dourado / esbatido tocável / «Outside your filter · N»</td><td>Marcadores D6/D9, §12</td><td>telas 4, 6</td></tr>
+<tr><td>Marcas na borda para achados</td><td>MK-8</td><td>tela 4</td></tr>
+<tr><td>Filtros → Map key</td><td>tu (29 Dez), Marcadores D8</td><td>tela 5</td></tr>
+<tr><td>Micro → Guia; envio = avião</td><td>DC-314, DC-93</td><td>U-FIND-1</td></tr>
+<tr><td>«results» como página no caminho</td><td>navbar 22 Dez (reverte <code>_4.6</code> §6 e V7g C)</td><td>tela 6</td></tr>
+<tr><td>Vidro c</td><td>tu, 30 Dez</td><td>todas as telas novas</td></tr>
+<tr><td>Regra Unity dos erros de escrita (testada) acima da do Lab; o desempate do Lab (perto de ti) entra</td><td><code>_2.6</code>, S1</td><td>U-FIND-1</td></tr>
+<tr><td>Emblema, contorno e nível saem da UI do visitante; tamanho ×1.3/×0.8 não entra</td><td>Lab P10.7e; Marcadores D6/D9</td><td>dados</td></tr>
+<tr><td>Lista pessoal, Go · respostas escondidas · navegação até ao marcador (AT-40)</td><td><code>_4.6</code> S5-S8</td><td>Percursos · Jogos</td></tr>
+</table></div>
+
+<h2 id="decisoes">G · Decisões abertas (só estas)</h2>
+<div class="q"><h3>D1 · Um só modelo de filtro para a parede, a galeria e a lista?</h3><p class="r">Recomendado: sim. <code>FilterState</code> + <code>FacetRule</code> em <code>Services/Runtime/Filter/</code>; hoje há 2 modelos no Unity e 1 no Lab.</p></div>
+<div class="q"><h3>D2 · Um só grupo de estado em vez de «1755 fate» + «Today» (os dois do Lab)?</h3><p class="r">Recomendado: «In the year shown» (de pé · danificado · perdido), lido do Tempo na leitura atual. Com o relógio em 1756 é o destino em 1755; em «Today» é o hoje. É a forma da maqueta dos Marcadores (tela 5).</p></div>
+<div class="q"><h3>D3 · O tempo na pesquisa</h3><p class="r">Recomendado: um só tempo, o da parede. O WHEN escreve a leitura; a lista separa «este tempo» de «outros tempos»; «Clear» não mexe no relógio.</p></div>
+<div class="q"><h3>D4 · A forma aberta sobre a câmara</h3><p class="r">Recomendado: o painel no vidro c, até ao teclado, sem escurecer a parede, com «Cancel» à direita; a roda e o botão RA saem enquanto procuras. Com a parede escurecida (a folha sólida da V7g) perdem-se os achados acesos ao escrever, e o vidro c já dá a leitura que o sólido dava.</p></div>
+<div class="q"><h3>D5 · A ordem</h3><p class="r">Recomendado: só nas listas, como na galeria (MD-639): Nearest (por omissão, com câmara) · Story order · Oldest · Newest. As sugestões seguem o desempate fixo; a parede não tem ordem.</p></div>
+
+</main></body></html>
