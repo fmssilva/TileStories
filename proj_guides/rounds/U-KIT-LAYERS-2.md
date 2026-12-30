@@ -53,3 +53,5 @@ Then ONE Unity close (builder): one compile, defects of §1, the walk prints in 
 - Client slices C2/C3 fixed what they own; the rest waits on kit roles. Wave 2: K0/K1/K2 add the roles listed in `.C1/.C2/.C3.md` (each new role names the client lines it replaces), then the client slices are resumed to swap those lines. «K5» in the findings = K2 (skeletons).
 - Domain USS blocks `time-control*`, `guide-cap`, `guide-root`: allowed (they only place kit parts); K0 adds the baseline rows.
 - C3 changed the Media time-row «on» pill from outline (md-03, his decision) to the kit's checked state. Look change → print md-03 before/after at close; he decides, the kit toggle default carries his pick.
+- Chip ellipsis (K1 wave 2): kept as the kit default only for a chip given a max width (it was already on screen in the Guide panel); the «drop whole parts» rule still governs rows.
+- Not code-only: TsLight line/shadow materials (C3 Wall 12-13) → a later round with prints; WallPanel.uss line/halo into the kit sheet → K2 (twin in PlaceFloat.uss).
