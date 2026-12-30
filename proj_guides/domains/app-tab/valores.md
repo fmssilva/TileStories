@@ -7,22 +7,17 @@ KIT-FIX (19 Dec): os valores das palavras do developer nesse dia (forma do pince
 | Token | Nível | O que é | Premium claro | Premium escuro | Playful claro | Playful escuro |
 |---|---|---|---|---|---|---|
 | `--ts-surf-glass-tint` | 1 | o vidro único (ONE GLASS, 21 Dec): a cor de todas as faces (barras, pesquisa, painéis, placas, poços, discos, fichas); célula `glass` = esta cor a `--ts-surf-glass-a` | `rgb(244,240,232)` | `rgb(0,0,0)` | `rgb(244,240,232)` | `rgb(2,4,20)` |
-| `--ts-surf-glass-a` | 1 | o vidro único: a opacidade de todas as faces, uma por look; nenhum passo nem componente tem a sua (21 Dec, por look: o mais transparente em que todo o texto lê, contraste de leitura por palavra: PL .70, PD .88, PlL .60, PlD .88; proposta à espera do developer) | `0.7` | `0.88` | `0.6` | `0.88` |
+| `--ts-surf-glass-a` | 1 | o vidro único: a opacidade de todas as faces, uma por look; nenhum passo nem componente tem a sua (21 Dec, por look: o mais transparente em que todo o texto lê, contraste de leitura por palavra: PL .70, PD .88, PlL .60, PlD .88; 29 Dec, decisão dele: o valor que o TsTextPanel mostra, visto no painel de texto sobre a parede, looks escuros +0.02 → .74 / .69 / .64 / .75, decisão A dele) | `0.74` | `0.69` | `0.64` | `0.75` |
+| `--ts-surf-glass-chrome` | 1 | o vidro das barras e painéis sobre conteúdo: o passo somado a `--ts-surf-glass-a` (máx. 1), um papel do kit (`TsSurface.ChromeClass`: barra de topo, barra de navegação, painéis sobre conteúdo), nunca de uma página; sobre a câmara ou o mundo o vidro fica como está (decisão dele 30 Dec 01h: c, sem desfoque) | `0.25` | `0.25` | `0.25` | `0.25` |
 | `--ts-surf-glass-blur` | 1 | o vidro único: o desfoque; 0 = a parede nítida por trás (D, 21 Dec: o desfoque quebra o «câmara por trás») | `0px` | `0px` | `0px` | `0px` |
 | `--ts-surf-glass-solid` | 1 | vidro opaco (célula `solid` = a cor do vidro sem transparência): só nos usos listados em `_app-tab.md` | `solid` | `solid` | `solid` | `solid` |
 | `--ts-surf-photo-plate` | 1 | a placa sobre fotografia (etiquetas dos mosaicos e miniaturas, legenda sobre a imagem): a cor do vidro, opaca, para o texto ler sobre qualquer foto | `solid` | `solid` | `solid` | `solid` |
-| `--ts-surf-raised-n1-face` | 1 | face elevada, nível 1 (sobre a parede): o vidro único (ONE GLASS, 21 Dec); o passo muda só luz, aro e sombra | `glass` | `glass` | `glass` | `glass` |
-| `--ts-surf-raised-n2-face` | 1 | face elevada, nível 2: o vidro único | `glass` | `glass` | `glass` | `glass` |
-| `--ts-surf-raised-n3-face` | 1 | face elevada, nível 3 (dentro do afundado): o vidro único | `glass` | `glass` | `glass` | `glass` |
-| `--ts-surf-raised-light-face` | 1 | disco leve: o vidro único | `glass` | `glass` | `glass` | `glass` |
-| `--ts-surf-flat-face` | 1 | plano: o vidro único | `glass` | `glass` | `glass` | `glass` |
 | `--ts-surf-gradient` | 1 | branco no topo da face (0 → 70 %) | `.30` | `.04` | `.30` | `.04` |
 | `--ts-surf-saturate` | 1 | saturação do desfoque | `1.5` | `1.3` | `1.5` | `1.3` |
 | `--ts-surf-raised-relief` | 1 | relevo: luz em cima, sombra em baixo (dentro) | `inset 0 1.5px 0 rgba(255,255,255,.85), inset 0 -1.5px 0 rgba(20,17,13,.10)` | `inset 0 1.5px 0 rgba(255,255,255,.26), inset 0 -1.5px 0 rgba(0,0,0,.35)` | `inset 0 1.5px 0 rgba(255,255,255,.85), inset 0 -1.5px 0 rgba(20,17,13,.10)` | `inset 0 1.5px 0 rgba(214,226,255,.40), inset 0 -1.5px 0 rgba(0,0,0,.35)` |
 | `--ts-surf-raised-n1-shadow` | 1 | sombra n1 | `0 0 0 .75px rgba(20,17,13,.14), 0 14px 26px -12px rgba(20,17,13,.42)` | `0 0 0 1px rgba(0,0,0,.45), 0 14px 26px -10px rgba(0,0,0,.65)` | `0 0 0 .75px rgba(20,17,13,.14), 0 14px 26px -12px rgba(20,17,13,.42)` | `0 6px 14px -4px rgba(0,0,0,.55)` |
 | `--ts-surf-raised-n2-shadow` | 1 | sombra n2 | `0 0 0 .75px rgba(20,17,13,.12), 0 10px 18px -8px rgba(20,17,13,.36)` | `0 0 0 1px rgba(0,0,0,.5), 0 12px 22px -8px rgba(0,0,0,.7)` | `0 0 0 .75px rgba(20,17,13,.12), 0 10px 18px -8px rgba(20,17,13,.36)` | `0 12px 22px -8px rgba(0,0,0,.7)` |
 | `--ts-surf-raised-n3-shadow` | 1 | sombra n3 e discos | `0 0 0 .75px rgba(20,17,13,.12), 0 3px 6px -1px rgba(20,17,13,.30)` | `0 4px 8px -2px rgba(0,0,0,.75)` | `0 0 0 .75px rgba(20,17,13,.12), 0 3px 6px -1px rgba(20,17,13,.30)` | `0 4px 8px -2px rgba(0,0,0,.75)` |
-| `--ts-surf-sunk-face` | 1 | fundo do afundado: o vidro único sobre a parede; dentro de outra superfície nenhum (o vidro de baixo, escurecido pela sombra interior, a aresta e o lábio: nunca dois vidros) | `glass` | `glass` | `glass` | `glass` |
 | `--ts-surf-sunk-shadow-y` | 1 | sombra interior: deslocamento | `9px` | `9px` | `9px` | `9px` |
 | `--ts-surf-sunk-shadow-blur` | 1 | sombra interior: desfoque (spread −3 px) | `12px` | `12px` | `12px` | `12px` |
 | `--ts-surf-sunk-shadow` | 1 | sombra interior: cor | `rgba(20,17,13,.40)` | `rgba(0,0,0,.95)` | `rgba(20,17,13,.40)` | `rgba(0,0,0,.85)` |
@@ -30,8 +25,7 @@ KIT-FIX (19 Dec): os valores das palavras do developer nesse dia (forma do pince
 | `--ts-surf-sunk-ring` | 1 | anel interior 0,75 px | `rgba(20,17,13,.16)` | `rgba(0,0,0,.5)` | `rgba(20,17,13,.16)` | `rgba(0,0,0,.4)` |
 | `--ts-surf-sunk-lip` | 1 | lábio de baixo (2 px, dentro) | `rgba(255,255,255,.90)` | `rgba(255,255,255,.36)` | `rgba(255,255,255,.90)` | `rgba(214,226,255,.45)` |
 | `--ts-surf-sunk-lip-out` | 1 | lábio de baixo (1,5 px, fora) | `rgba(255,255,255,.70)` | `rgba(255,255,255,.18)` | `rgba(255,255,255,.70)` | `rgba(214,226,255,.22)` |
-| `--ts-surf-tone-inverse` | 1 | tom invertido (aviso): o vidro único (21 Dec, developer: nenhum painel opaco) | `glass` | `glass` | `glass` | `glass` |
-| `--ts-surf-tone-cta-frost` | 1 | tom CTA: o vidro único sobre as luzes do Guia | `glass` | `glass` | `glass` | `glass` |
+| `--ts-surf-tone-inverse` | 1 | tom invertido (aviso, b4): a tinta do vidro único no tom do modo contrário; célula `inverse` = a cor do vidro do outro modo, opaca; a face é esta tinta a `--ts-surf-glass-a` deste look (SurfaceRule.TryGlass; U-KIT-ONE-LOOK, 29 Dec: a opacidade só no seu token; tinta `--ts-system-ink`) | `inverse` | `inverse` | `inverse` | `inverse` |
 | `--ts-surf-disabled-alpha` | 1 | elemento desativado: tudo a esta opacidade (kit_types §2 «desativado») | `0.42` | `0.42` | `0.42` | `0.42` |
 | `--ts-line-outline` | 2 | contorno normal (1,5 px, luz em cima → sombra em baixo) | `linear-gradient(180deg, #fff 0%, rgba(255,255,255,.55) 35%, rgba(20,17,13,.38) 100%)` | `linear-gradient(180deg, rgba(255,255,255,.60) 0%, rgba(255,255,255,.12) 40%, rgba(0,0,0,.55) 100%)` | `linear-gradient(180deg, #fff 0%, rgba(255,255,255,.55) 35%, rgba(20,17,13,.38) 100%)` | `linear-gradient(180deg, rgba(214,226,255,.70) 0%, rgba(214,226,255,.14) 40%, rgba(0,0,0,.5) 100%)` |
 | `--ts-line-outline-fine` | 2 | contorno fino (1 px; n2, n3) | `linear-gradient(180deg, rgba(255,255,255,.95), rgba(20,17,13,.26))` | `linear-gradient(180deg, rgba(255,255,255,.45), rgba(0,0,0,.4))` | `linear-gradient(180deg, rgba(255,255,255,.95), rgba(20,17,13,.26))` | `linear-gradient(180deg, rgba(214,226,255,.5), rgba(0,0,0,.4))` |
@@ -146,7 +140,7 @@ Cada elemento só escolhe uma superfície (profundidade · passo · tom) e marca
 | `--ts-el-badge` | 3 | selo | `raised n3 chosen` | `raised n3 chosen` | `raised n3 chosen` | `raised n3 chosen` |
 | `--ts-el-progress-track` | 3 | progresso: poço | `sunk` | `sunk` | `sunk` | `sunk` |
 | `--ts-el-progress-fill` | 3 | progresso: parte cheia | `flat chosen` | `flat chosen` | `flat chosen` | `flat chosen` |
-| `--ts-el-segmented-key` | 3 | segmentado: tecla escolhida (Premium levantada n2 com relevo, face no vidro opaco: o escolhido é cor cheia; Playful tom colorido + ✓) | `raised n2` | `raised n2` | `raised n3 chosen` | `raised n3 chosen` |
+| `--ts-el-segmented-key` | 3 | segmentado: tecla escolhida dentro do poço = cor de destaque cheia com a sua tinta (`--ts-on-accent`), nos 4 looks (decisão dele 30 Dec 00h: «escolhido no poço» opção 3; o Playful já o fazia, + ✓) | `raised n3 chosen` | `raised n3 chosen` | `raised n3 chosen` | `raised n3 chosen` |
 
 ## Escolhas (nível 4)
 Cada parte de uma barra ou linha escolhe uma superfície do nível 1 (com as linhas do nível 2); os elementos dentro dela usam as escolhas do nível 3 (KIT-U4A; avisos, Guia e peças pequenas: KIT-U4B).
@@ -166,7 +160,7 @@ Cada parte de uma barra ou linha escolhe uma superfície do nível 1 (com as lin
 | `--ts-cmp-subrow-well` | 4 | sub-row e filtros: poço dos períodos | `sunk` | `sunk` | `sunk` | `sunk` |
 | `--ts-cmp-subrow-day` | 4 | sub-row e filtros: a segunda linha (o dia, debaixo da tecla escolhida) | `raised auto` | `raised auto` | `raised auto` | `raised auto` |
 | `--ts-cmp-commands-item` | 4 | linhas de comando: andar de cima (os comandos do item) | `sunk` | `sunk` | `sunk` | `sunk` |
-| `--ts-cmp-topbar-disc` | 4 | barra de topo: os discos em repouso (fechar, voltar, mapa, os da direita), glass (KIT-FIX); escolhido, CTA e com cor ficam nos do nível 3 | `raised n1` | `raised n1` | `raised n1` | `raised n1` |
+| `--ts-cmp-topbar-disc` | 4 | barra de topo: os discos em repouso (fechar, voltar, mapa, os da direita); desde U-KIT-ONE-LOOK (29 Dec) já não é lido: em repouso não têm face, a banda é a sua superfície (`ButtonStateRule.NoFace`); escolhido, CTA e com cor ficam nos do nível 3 | `raised n1` | `raised n1` | `raised n1` | `raised n1` |
 | `--ts-cmp-search` | 4 | barra de pesquisa sobre a câmara, glass (KIT-FIX; era `--ts-el-field-search`) | `raised n1` | `raised n1` | `raised n1` | `raised n1` |
 | `--ts-cmp-search-disc` | 4 | discos ao lado da pesquisa em repouso, glass (KIT-FIX) | `raised n1` | `raised n1` | `raised n1` | `raised n1` |
 | `--ts-cmp-notice-plate` | 4 | aviso do sistema: placa no tom contrário ao modo (a cor do estado só no disco e no halo de baixo, AT-268) | `raised n1 inverse` | `raised n1 inverse` | `raised n1 inverse` | `raised n1 inverse` |
@@ -232,7 +226,7 @@ Uma paleta global de 8 cores para numerar e distinguir coisas (`_app-tab.md`, re
 | `--ts-surf-category-glow-size` | 1 | o brilho branco do ponto escolhido: desfoque | `3px` | `3px` | `3px` | `3px` |
 | `--ts-surf-category-glow-down` | 1 | o brilho branco do ponto escolhido: descida | `2px` | `2px` | `2px` | `2px` |
 | `--ts-surf-category-tint` | 1 | parte 3D do ponto escolhido: a cor do ponto misturada com branco nesta parte (suave, a textura vê-se; nunca cor cheia) | `0.45` | `0.45` | `0.45` | `0.45` |
-| `--ts-surf-top-max` | 1 | barra de topo: a opacidade máxima do degradê, plana do topo até ao ponto de segurar (U-KIT-TOPBAR-D, 25 Dez: claro 93 %, escuro 94 %; o Playful = o Premium do mesmo modo; um cliente pode passar a sua, `TsTopBar.MaxOpacity`) | `0.93` | `0.94` | `0.93` | `0.94` |
+| `--ts-surf-top-max` | 1 | barra de topo: era a opacidade máxima do degradê (U-KIT-TOPBAR-D); desde U-KIT-ONE-LOOK (29 Dec) já não é lido: a banda é o vidro único, `--ts-surf-glass-tint` a `--ts-surf-glass-a`, plana até ao ponto de segurar | `0.93` | `0.94` | `0.93` | `0.94` |
 | `--ts-surf-top-hold` | 1 | barra de topo: o ponto de segurar; 0 = automático, o meio do elemento mais baixo da barra (filtros, senão caminho, senão título / título grande / pesquisa; um título em 2 linhas: o elemento inteiro); um número 0,1-0,9 = fixo, essa parte da altura (U-KIT-TOPBAR-D; um cliente: `TsTopBar.HoldPoint`) | `0` | `0` | `0` | `0` |
 | `--ts-surf-top-line-gap` | 1 | barra de topo: o espaço acima e abaixo da linha A (caminho → linha = linha → filtros, um só token dos dois lados; U-KIT-TOPBAR-D) | `8px` | `8px` | `8px` | `8px` |
 
@@ -246,7 +240,7 @@ Duas células do tema que não vêm da maqueta: escolhidas no tema na KIT-FIX (1
 ## Medidas
 | Medida | Valor | Onde |
 |---|---|---|
-| --ts-surf-top-fade-height · --ts-surf-top-blur-mask | 132 px; um só degradê do topo do contentor-pai ao pé da barra (regra dele, 24 Dez): plano a `--ts-surf-top-max` até ao ponto `--ts-surf-top-hold`, depois suave a 0 no pé (`TopBarRule`, U-KIT-TOPBAR-D, 25 Dez); na barra de topo a altura vai do topo do contentor-pai ao pé do conteúdo (com filtros, ao pé dos filtros) + `--ts-topbar-fade-tail` (D, 21 Dec: sem desfoque o caminho escuro caía para 3.3:1 sobre a parede nítida); desfoque esvanece com máscara 45 % → 0 | barra de topo (a toda a largura) |
+| --ts-surf-top-fade-height · --ts-surf-top-blur-mask | 132 px; um só degradê do topo do contentor-pai ao pé da barra (regra dele, 24 Dez): plano no vidro único (`--ts-surf-glass-a`) até ao ponto `--ts-surf-top-hold`, depois suave a 0 no pé (`TopBarRule`, U-KIT-TOPBAR-D, 25 Dez); na barra de topo a altura vai do topo do contentor-pai ao pé do conteúdo (com filtros, ao pé dos filtros) + `--ts-topbar-fade-tail` (D, 21 Dec: sem desfoque o caminho escuro caía para 3.3:1 sobre a parede nítida); desfoque esvanece com máscara 45 % → 0 | barra de topo (a toda a largura) |
 | --ts-surf-tone-cta-lights | as 3 luzes do Live (V11) por baixo do vidro CTA | painel do Guia |
 | --ts-line-outline-width · -fine · -chosen · -cta | 1,5 · 1 · 2,5 · 2 px | contorno |
 | --ts-glint-fade | 0 → 22 % → 78 % → 0 (horizontal), 1,5 px, a 2,5 px do topo | linha de luz |
@@ -271,14 +265,15 @@ Duas células do tema que não vêm da maqueta: escolhidas no tema na KIT-FIX (1
 Os nomes de «Hoje» já não existem (U-KIT-CLEAN): `tools/token_lint.py` fica vermelho se um voltar. Entre parênteses, o nome de nível que guardou o valor de hoje até o desenho passar para o «Novo».
 | Hoje | Novo |
 |---|---|
-| --ts-glass-panel · --ts-navbar-glass · --ts-glass-bar · --ts-glass-narrow · glass-plate · app-glass | --ts-surf-raised-n1-face (U-KIT-CLEAN, value kept: --ts-surf-glass-panel, --ts-surf-glass-bar) |
-| --ts-glass-nested · --ts-chip-face · stack-1/2-face · --ts-button-glass · --ts-glass-over · chrome-glass · glass-read · glass-firm | --ts-surf-raised-n2-face (U-KIT-CLEAN: the old ones deleted) |
-| lvS (sub-painel) · --ts-period-key-face · subrow-key-face | --ts-surf-raised-n3-face (U-KIT-CLEAN: --ts-period-key-face deleted) |
-| --ts-chevron-light-face/-alpha · TsChevron face | --ts-surf-raised-light-face (U-KIT-CLEAN: -face deleted) |
-| --ts-well-face · commands-item-face · stack-well-face · track-floor | --ts-surf-sunk-face (+ -shadow*, -edge, -ring, -lip*) (U-KIT-CLEAN: --ts-well-face deleted) |
+| --ts-glass-panel · --ts-navbar-glass · --ts-glass-bar · --ts-glass-narrow · glass-plate · app-glass | --ts-surf-glass-tint (U-KIT-CLEAN, value kept: --ts-surf-glass-panel, --ts-surf-glass-bar) |
+| --ts-glass-nested · --ts-chip-face · stack-1/2-face · --ts-button-glass · --ts-glass-over · chrome-glass · glass-read · glass-firm | --ts-surf-glass-tint (U-KIT-CLEAN: the old ones deleted) |
+| lvS (sub-painel) · --ts-period-key-face · subrow-key-face | --ts-surf-glass-tint (U-KIT-CLEAN: --ts-period-key-face deleted) |
+| --ts-chevron-light-face/-alpha · TsChevron face | --ts-surf-glass-tint (U-KIT-CLEAN: -face deleted) |
+| --ts-well-face · commands-item-face · stack-well-face · track-floor | --ts-surf-glass-tint (+ --ts-surf-sunk-shadow*, -edge, -ring, -lip*) (U-KIT-CLEAN: --ts-well-face deleted) |
 | --ts-glass-volume · --ts-nested-volume · --ts-control-drop · --ts-glass-drop · --vol raised/stack-*/control/chosen | --ts-surf-raised-relief + --ts-surf-raised-n1/n2/n3-shadow (U-KIT-CLEAN, value kept: every `--vol` kind's shadows are --ts-surf-<kind>-volume / -drop) |
 | --ts-panel · --ts-solid-* · notice plate · chrome-band | --ts-surf-tone-inverse (U-KIT-CLEAN, value kept: --ts-surf-panel) |
-| Live frost (V11 --fLive) | --ts-surf-tone-cta-frost |
+| Live frost (V11 --fLive) | --ts-surf-glass-tint |
+| --ts-surf-raised-n1-face · --ts-surf-raised-n2-face · --ts-surf-raised-n3-face · --ts-surf-raised-light-face · --ts-surf-flat-face · --ts-surf-sunk-face · --ts-surf-tone-cta-frost | --ts-surf-glass-tint at --ts-surf-glass-a, read by SurfaceRule.TryGlass (U-KIT-ONE-LOOK, 29 Dec: the glass opacity written once, in its token) |
 | --ts-outline (Premium rim) · --ts-nested-line · --ts-cta-line · --ts-chosen-border | --ts-line-outline · -fine · (cor CTA / escolhido nas larguras de 9.2) (U-KIT-CLEAN, value kept: --ts-line-ink, --ts-line-cta-ink, --ts-line-mark-width; --ts-nested-line deleted) |
 | --ts-glint-* (AT-258 banda) | --ts-glint-line + --ts-glint-fade (U-KIT-CLEAN, value kept: --ts-glint → --ts-line-glint) |
 | --ts-cta-halo · --ts-halo-rim · topbar-glow · notice-light-* | --ts-halo-cta · --ts-halo-state (U-KIT-CLEAN, value kept: --ts-line-cta-halo, --ts-line-halo-rim) |

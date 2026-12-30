@@ -94,3 +94,26 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [x] NB-99 · Barra do cartão: ícones e etiquetas na cor da secção (tokens base, não -text; contraste ≥ 7:1 nos dois modos); o item aceso (Guia) com etiqueta em negrito no acento (LY2 s01..s08) · U-DC23
 - [x] NB-100 · Barra principal: o ✦ leva a etiqueta «Guide» (LY2 s11/s12) · U-DC23
 - [x] NB-101 · Barra principal: mantém a forma que deforma no grupo escolhido (TsNavBar, profundidade −1..1); fica −1 = berço: a barra afunda por baixo do disco e deixa um anel de espaço entre a barra e o botão (já é o DepthDefault = −1 no Unity) · dev 14 dez.
+
+
+# Apêndice · histórico movido de `_navbar.md` (30 Dez, reorganização por rondas)
+Texto tal como estava em 4b62bedfd; o que está em vigor é o `_navbar.md`. A nota «Auditoria 29 Dez» abaixo está errada (validação 29 Dez: a NB-101 vale para as duas barras).
+
+> PERGUNTA: a NB-99 pede 7:1 nas palavras da barra. Com o vidro novo, nos dois looks claros, medi cerca de 4 a 5,5:1 nos prints (estimativa; o pior é na parede escura). Recomendo baixar o mínimo para 4,5:1 e escurecer só as cores que não chegam lá: 7:1 obrigava a barra a ser quase opaca.
+
+## 2. Barra principal
+### Notas
+> DECIDIDO (Arquiteto, noite 19 dez): segue a maqueta medida: disco ✦ de 48 que sobe 16 pt acima da barra de 56, com a palavra «Guide» visível por baixo. 29 pt empurrava o painel do Guia e o Mini para cima. Confirma de manhã.
+
+- **Decidido por ele (22 Dez, noite):** painel = o vidro normal, como os outros painéis (não opaco); título «Path history» e por baixo 2 subtítulos ao mesmo nível, «Current page» (a linha da página atual, sem o prefixo «You are here:») e «Previous pages» (muda as palavras de NB-77/93); miniatura 56 pt, cantos `--ts-radius-m`, ícone do tipo num quadrado do mesmo tamanho; a página atual mostra a miniatura; lista longa rola e desvanece em cima e em baixo onde corta. Constrói: ronda U-NAV-LIST (depois da U-GLOBALS-S), que também atualiza o texto da linha 1.2.4 «The path» do Editor (ainda diz raiz ≤ 30 %).
+- **U-NAV-LIST ✓ (22 Dez):** vidro, «Path history» + «Current page»/«Previous pages», `TsListRow` opção `IconWell` + token `--ts-size-row-thumb` 56 (também nas linhas do painel da Média), `TsScroll` com desvanecer nas pontas. Em aberto: (1) no vidro normal o texto da página por baixo vê-se através das linhas e do Cancel (Playful sobretudo) → **23 Dez, depois de ver o print: ele não quer o véu opaco; o véu fica em vidro, como antes da U-GLOBALS-S (reverter a forma «panel» do `TsVeil` na lista do caminho e no painel de filtros; ronda U-VEIL-GLASS). Histórico: véu mais escuro por baixo, no dono do kit (vale para todos os painéis com véu); feito na U-GLOBALS-S (878e60b): `TsVeil` forma «panel», token `--ts-surf-veil-panel`, opaco na cor do fundo do modo (Playful escuro azul-marinho); o vidro em 97 % ainda deixava ler o texto**; (2) o desvanecer do `TsScroll` é por linha inteira, uma linha cortada a meio fica opaca → ronda do kit no `TsScroll`; (3) Playful escuro: a linha Chosen do `TsListRow` é azul cheio, a maqueta tem cartão escuro com borda azul → folha de opções do `TsListRow`; (4) `AppShellRegistrations` ainda chama à sobreposição «Your path history» (1 linha, próxima ronda que toque o ficheiro).
+
+**Auditoria 29 Dez:** a barra principal sem deformação cumpre NB-18/55/56 (o ✦ deforma só a barra do cartão). O ar fraco e transparente vem da falha do vidro (U-KIT-GLASS-SEEN). ❓ Ele disse que devia ser opaca e deformar: pergunta aberta.
+
+**Validação final (29 Dez, `validation/validation.md`, página https://claude.ai/artifact/1ZTcQBtKjebAD9BEpRzHmf):** a barra do cartão na app real é uma pílula plana: a R8 (`1fcac25d5`, `NavBarRule.cs:176`) mudou a omissão de `raised` para `pill` antes da resposta dele, contra a AT-250. Correção: a NB-101 e a NB-06 valem para as **duas** barras (a escolhida afunda em berço); só o ✦ aceso não deforma (NB-18). A nota de cima («a barra principal sem deformação cumpre…») está errada. Rondas novas propostas: U-NAV-CRADLE (S), U-NAV-PATH (S). Perguntas P1-P7 para ele.
+
+**Decisões dele (29 Dez, comentários na página de validação):**
+- **Barra do cartão = a da demo** («mete a app igual à demo»): berço (AT-250/NB-101); a pílula fica só como opção do kit. Ronda U-KIT-ONE-LOOK.
+- **Botão do Guia, regra de uma mascote:** há sempre uma só imagem da mascote no ecrã. Mascote no ecrã (painel, Azu a andar) → o botão mostra o símbolo IA ✦; sem mascote no ecrã → o botão mostra a cara da mascote. Vale para as duas barras.
+- **Barra principal:** «aqui o Unity já parece bem».
+
