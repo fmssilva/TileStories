@@ -265,3 +265,5 @@ Construído: **5.1 › Animation** (Effect preset, «New look…» escreve `life
 - «Spotlight» da região (`_markers.md` D7) = a receita R6 (o estado continua dos Marcadores; ver Em falta, 2).
 - v3 §3 Código «um Shader Graph com 4 modos» cresce para 5 materiais: a profundidade (Relevo), a luz (Luz), o balanço e as fendas não cabem num só shader de superfície.
 - Pedido dele de 29 Dez 15:10 (página v3: pacote wow, fasquia cinema/jogos, kit com maquetas, Editor e aplicação) → respondido no v4 (kit, U-WL-EDITOR, rondas, D1).
+
+- **Architect, 30 Dez:** o aspeto do lugar destacado é dos Marcadores (D7 «Spotlight»); a receita R6 da Vida da parede pede esse estado e só junta o efeito na imagem da parede. Compose v0 «PNG» vs D3 «sem partilha»: pergunta ao developer (recomendado: o PNG fica só gravado no aparelho, sem botão de partilhar, até ele decidir a partilha).

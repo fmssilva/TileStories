@@ -187,3 +187,5 @@ Marcas: **D** decidido (onde) · **C** construído (ficheiro) · **⚠** conflit
 - v2 T5 fantasma, T7 esbatido sem etiqueta → saem (ronda U-TIME-WALL).
 - D2 do v3 (chip «This era») e D4 do v3 (zoom e dia no painel) → saem (rondas U-FIND-2 e U-TIME-BAR).
 - Comentários dele de 29 Dez 23h (página v3): período vs ano → D1; aspeto dos marcadores → Marcadores; filtros da Média vs tempo → D2; dia → Vida da parede. De 30 Dez (página v4): aceita D1-D3; próximo = plano final por rondas em sincronia com a Pesquisa (este doc).
+
+- **Architect, 30 Dez:** `GalleryFilterBar` e `InEra` têm um só dono: a ronda U-FILTER-CORE da Pesquisa (o Tempo só aponta). As 9 maquetas v4 que faltam no disco: refazer só se a página voltar a ser precisa.
