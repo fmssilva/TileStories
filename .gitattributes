@@ -171,5 +171,13 @@ TileStories/**/*.rns    lfs
 # Spine export file for Unity
 TileStories/**/*.skel.bytes lfs
 
+# Data homes DH-18 (U-DATA-LFS): the app-ready binaries of Content/ and the wall's tracking maps
+TileStories/**/*.glb    lfs
+TileStories/**/*.gltf   lfs
+TileStories/**/*.ktx2   lfs
+TileStories/**/*.webm   lfs
+TileStories/**/*.m4a    lfs
+TileStories/Assets/Apps/*/Content/Tracking/*.bytes lfs
+
 # Exceptions for .asset files such as lightning pre-baking
 TileStories/**/LightingData.asset binary

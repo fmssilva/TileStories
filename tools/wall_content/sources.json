@@ -1,0 +1,3565 @@
+{
+ "root": "TileStories/SourceMedia",
+ "files": {
+  "LivingRoom/Images/ribeira-palace-lisbon-no_background.png": {
+   "bytes": 367290,
+   "sha256": "659e18d1cad8ecf8f935f7785d7930effcdbd4385f7a5598eb037e0221958e3b"
+  },
+  "LivingRoom/Images/ribeira-palace-lisbon.jpg": {
+   "bytes": 105485,
+   "sha256": "01e87fd0bba1624553a545c8ee9a601610423927e1bbab7178ba556407cc5e14"
+  },
+  "LivingRoom/Videos/castelo_s_jorge_video.mp4": {
+   "bytes": 17203156,
+   "sha256": "c434e18eed8caf5d9d813207ce7b11b59a3bdaab81fb2f2a2e76c0a52543018d"
+  },
+  "LivingRoom/Videos/PT_Tourism_video.mp4": {
+   "bytes": 14613590,
+   "sha256": "22d41be7d0bd7ac5eac35ca40f82c9b74e1026c4bf2ba0700f066927342c7fbb"
+  },
+  "Panorama/places/torre_de_belem/index.html": {
+   "bytes": 25948,
+   "sha256": "412b96f2bc82533894c62579496e9adfbf2b5248d7026995d5f936091d6f80fb"
+  },
+  "Panorama/places/torre_de_belem/media/casemate.jpg": {
+   "bytes": 185904,
+   "sha256": "5d87ec50fdd1343c8cefd790405593b1173d7133dcf5b6412b29f56bc395160e"
+  },
+  "Panorama/places/torre_de_belem/media/credits.json": {
+   "bytes": 11038,
+   "sha256": "5ab5a3fce08fb43ff62a00b5aaeea3e67808c6965fb474feabd73d42b882416e"
+  },
+  "Panorama/places/torre_de_belem/media/gameiro_1917.jpg": {
+   "bytes": 285415,
+   "sha256": "447b82d8ebb597393e286913fcff61437297c3cc7d6db37fb0f0865d232b12fa"
+  },
+  "Panorama/places/torre_de_belem/media/hero.jpg": {
+   "bytes": 240986,
+   "sha256": "2feaae924d49c1c2af7cdb8fd6745a06096dfbeef756095cd04de2b5b725e74e"
+  },
+  "Panorama/places/torre_de_belem/media/landward_2026.jpg": {
+   "bytes": 164857,
+   "sha256": "c71308ec4dfea7fac2351806be93c8077cbd510b9f3950126a6b70a672e14d72"
+  },
+  "Panorama/places/torre_de_belem/media/loggia.jpg": {
+   "bytes": 271412,
+   "sha256": "c537661bc1953c0d192ad19d56a8145b8f6b87dbf47b89c07573d87b55dee8c2"
+  },
+  "Panorama/places/torre_de_belem/media/niagara_1865.jpg": {
+   "bytes": 179550,
+   "sha256": "ecef6d862e5ad46a220e45912d8a0a8c32af2ddc87c5894540977138dab5ae17"
+  },
+  "Panorama/places/torre_de_belem/media/now_bw.jpg": {
+   "bytes": 221016,
+   "sha256": "a0e3be90bb6b49018ea6c4386a3aa075e88f368973d5b58ba9dee85725aeea6a"
+  },
+  "Panorama/places/torre_de_belem/media/panel.jpg": {
+   "bytes": 150007,
+   "sha256": "e7c37043dec2564554a7032f0984c4cb8ec17ecb2a42075e90c8adcfdb984d31"
+  },
+  "Panorama/places/torre_de_belem/media/pano360.jpg": {
+   "bytes": 2152951,
+   "sha256": "93f74740e86c21b2172ac5a4ba82ef930779368c0b91fe2ace3df51c9fedbee5"
+  },
+  "Panorama/places/torre_de_belem/media/plan.jpg": {
+   "bytes": 93088,
+   "sha256": "747ff30471b3bb2b28112fc7cb5c73c6e1d42c38671c2325a9bd3c3f90f0b8dc"
+  },
+  "Panorama/places/torre_de_belem/media/rhino.jpg": {
+   "bytes": 113871,
+   "sha256": "733b3b6f586adf39cfafce31f414dff40bb6373fe7bab92f46095c3159ae4295"
+  },
+  "Panorama/places/torre_de_belem/media/statue.jpg": {
+   "bytes": 257105,
+   "sha256": "998b0c55474dc0a23be234f72c8ea0cf457f63708a7f56f2c64ac645f26e4003"
+  },
+  "Panorama/places/torre_de_belem/media/then_1694.jpg": {
+   "bytes": 249981,
+   "sha256": "5a10fb3057b7d372fb13d48b97906adec43aaf8fd9548a16aa9d982fc004bb47"
+  },
+  "Panorama/places/torre_de_belem/media/then_1850.jpg": {
+   "bytes": 197508,
+   "sha256": "6993ecae2364096e55e7c001a011c2ab2b82f7f7df5bd4e43928e002eee2b653"
+  },
+  "Panorama/places/torre_de_belem/media/then_1892.jpg": {
+   "bytes": 149785,
+   "sha256": "cfb0e126fe406d392547583b21917013e791d47791adc9e68cf4df4ee09066f3"
+  },
+  "Panorama/places/torre_de_belem/media/then_1892_aligned.jpg": {
+   "bytes": 138393,
+   "sha256": "3d04c5637278ca276f7ce62ea866746beb1943de4b675d564f364f1ab798d023"
+  },
+  "Panorama/places/torre_de_belem/media/wall_v2a_crop.jpg": {
+   "bytes": 334418,
+   "sha256": "2d1381d4608e3c03cf1d18a765d672819bb314249bda355a129f7f6af531407a"
+  },
+  "Panorama/places/torre_de_belem/model_3d/model_3d.glb": {
+   "bytes": 2016980,
+   "sha256": "a4dfbedd59b621c6c902f869146924c48889dbae1d95d9c5949250527318e627"
+  },
+  "Panorama/places/torre_de_belem/model_3d/source_export.zip": {
+   "bytes": 1425211,
+   "sha256": "7012088a387c51d7540ca32eafa8ddcb280a2423663f25eb0d5ec488718008e9"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_001.jpg": {
+   "bytes": 2090081,
+   "sha256": "205b3e8946dfe545f72aebf3ed2483c70cd35661178cafa7bc01f3a54607f8a2"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_002.jpg": {
+   "bytes": 4491163,
+   "sha256": "8335e1dc32be36283b03d393e99502c023a7c847ec46f6eeb43e50dfeb1269da"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_003.jpg": {
+   "bytes": 2904156,
+   "sha256": "8babb35973576e5528954f59e2808bd4c908a63f761af75b39d9c6a6f885239c"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_004.jpg": {
+   "bytes": 2142017,
+   "sha256": "70339da596269e56132c38d9126ffd4c15d62bb8df0b3b8b905833d577ce37f1"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_005.jpg": {
+   "bytes": 7675815,
+   "sha256": "af65e834f596d93dfc4b31594e5aa3274616f554b424bbd60e2d6fdb05c4463b"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_006.jpg": {
+   "bytes": 2054661,
+   "sha256": "451483ce6dd1370226f76d673ddc2a50f648b69a77ac1531051c861b5e2d701d"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_007.jpg": {
+   "bytes": 8248727,
+   "sha256": "28a57d18300b8926206a31bc0c2bc3d19932c0bd497e85b5956af4b63c86d76c"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_008.jpg": {
+   "bytes": 7684090,
+   "sha256": "8c58a3e3ed84dc7b7f9d5fd7070454de0f9f1379dae127d328f187ee04737e24"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_009.jpg": {
+   "bytes": 3748853,
+   "sha256": "2e9210b23f34335ecfbe3a6fdd2aca793d042bc0a256671ca4d06237e8055f23"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_010.jpg": {
+   "bytes": 2280693,
+   "sha256": "ec2117446df7edbe259a7d38de875fc62348967817a9ec7ea34a6c1759a2d0ab"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_011.jpg": {
+   "bytes": 2009771,
+   "sha256": "91e4bd513a87a23c874a6de6d08b46db5dd08494318a218ac7d75973f51cb608"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_012.jpg": {
+   "bytes": 9241474,
+   "sha256": "ceaa7d9ab2ee03c0c5e5efbbb46c24fbffb47695142fe192dd2cd12478712b59"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_013.jpg": {
+   "bytes": 1497511,
+   "sha256": "58e0071a3846399ef27ef0f2dec1e13a80e6aaf44a7e972b61eec4fbb8e37bee"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_014.jpg": {
+   "bytes": 2019523,
+   "sha256": "45bca470fe4024aae401c3751688e0be5a24de29a221a6d6734d219464f8dc27"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_015.jpg": {
+   "bytes": 1824365,
+   "sha256": "e432bc5300095925e6d93764cb77f77ba581b9c54176a4d4226adb5f22584642"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_016.jpg": {
+   "bytes": 1661883,
+   "sha256": "bc27f2dfe5734bd7690bf0642845b5dad8bfde1c64a1d7ee205490f6ff7d84b1"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_017.jpg": {
+   "bytes": 3821121,
+   "sha256": "51df6757d86fed84cdc49d4416643aba352512ab33ed657fc449d9bca55e673b"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_018.jpg": {
+   "bytes": 7903892,
+   "sha256": "e9d15b6e129b3b673c281a7e006828dfacfd230a83988b60634f0fc533c843cd"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_019.jpg": {
+   "bytes": 1394745,
+   "sha256": "95d6f74c7400672411fd649d06100f27649ca2d47289ca7971110914da43830d"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_020.jpg": {
+   "bytes": 3888977,
+   "sha256": "a65f2502f6eca30a641c8afc44ae9ac09f937d51723e769505a1c9f7667a54ec"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_021.jpg": {
+   "bytes": 2863742,
+   "sha256": "a023729099331fd8340cd9f8da63b64f897622e1094e92b135a0e3e19e45b957"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_022.jpg": {
+   "bytes": 2725641,
+   "sha256": "a40dc9bcc434696d2a69523ee932f12bb40b6ec7b3ea410c4e8692ecf3764730"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_023.jpg": {
+   "bytes": 3038049,
+   "sha256": "18ebac9a63e28ee65176adbddf3ae783304526837ccee72c72440c4b990d7d4b"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_024.jpg": {
+   "bytes": 2270790,
+   "sha256": "78c14accb1635b798d52dbb6ff71e4c908747c929b1960611ec8797334f96f6b"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_026.jpg": {
+   "bytes": 2270690,
+   "sha256": "b740592ac33a1b6dde54e9916ae18034c260a139a1cd0deb3bab6725b071710d"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_027.jpg": {
+   "bytes": 3367726,
+   "sha256": "7b28270aa8882c1e2124419006316a4665e0189d1156b5b1d5778c103ba7f9de"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_028.jpg": {
+   "bytes": 1705604,
+   "sha256": "09f1a616a445ab7890a6d0cc9a7117252ec98c272b1f1a7029d44ad9a1aa76ff"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_029.jpg": {
+   "bytes": 3004904,
+   "sha256": "4810cfda16d9adc3219526dc92a6199e0763fc38c315831d319ceb1071d011d7"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_030.jpg": {
+   "bytes": 1715349,
+   "sha256": "25870d65739fc683cb54e5e7f31dd2d53743e5ccabe7f70b5f0b14ddfbaf1652"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_031.jpg": {
+   "bytes": 1805761,
+   "sha256": "65dbe59a315226c7a01b3fd7be4cc9941dd9c8768d03d5550ab9d012d48e91b3"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_032.jpg": {
+   "bytes": 3087925,
+   "sha256": "953c2ae6412c24ac4edd945eec805eaf7f515f886a77225a016bc185a813e346"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_033.jpg": {
+   "bytes": 1433178,
+   "sha256": "fc5cc6a9bef33e1f30049bf148e4c1bdf64980ab047552317efd1b57745a52fe"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_034.jpg": {
+   "bytes": 1359745,
+   "sha256": "8b274e2804eb290f027c9880842790923f1a5146b7f703f22442594044eefeef"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_035.jpg": {
+   "bytes": 1308725,
+   "sha256": "d41102c2411b1c89a12eb5e63b3739b92cefad1db18ce03447c61d50a849a798"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_036.jpg": {
+   "bytes": 1849079,
+   "sha256": "0db8d7493d3a4aaa125b069a0e0bc0c07186d3f1aaa6dbb0cf17429dbfd5a839"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_037.jpg": {
+   "bytes": 1583658,
+   "sha256": "33c39580a39ef35f1cfc2cad7cda7082ccbb8f960acc0aefdb670d29f663ca2f"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_038.jpg": {
+   "bytes": 1308955,
+   "sha256": "3c0c9c11e9e1376d47dbf16af5a737fbb8b8d39b174d9481c051d64135eb30c2"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_039.jpg": {
+   "bytes": 1752392,
+   "sha256": "3e04b55149831e24f5c70cccc2fe2a1e82b4fa5a5ce0739e9e2d57dd335b18a5"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_040.jpg": {
+   "bytes": 2035722,
+   "sha256": "ba5cf319ddbfe0672c881cd72bd688e01ef3c5ca7b5fd6f61d198b70b0a64c66"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_041.jpg": {
+   "bytes": 2103177,
+   "sha256": "adb03f99a09829a8135bcdc4e0fa3a339915a0221b512d4990223ce450290456"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_042.jpg": {
+   "bytes": 3328355,
+   "sha256": "7b939aaaac21d4a71b07682b341eb716b58874887b7152bbf4830607f0ec7918"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_043.jpg": {
+   "bytes": 2095627,
+   "sha256": "b695b1f0fe35a1e8736e5fc0b8226da43761297b3b8c950327392ae5cfde51d9"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_044.jpg": {
+   "bytes": 2209971,
+   "sha256": "4da2003575feaaeab7142f0aa882f84f13a9453cac8e0719d540d43ce6917071"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_045.jpg": {
+   "bytes": 2519972,
+   "sha256": "f56f498d57c8ff3a26514ce98c570afcbc44c6bb441a6986fb74dd0ec1470356"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_046.jpg": {
+   "bytes": 2423276,
+   "sha256": "30f5cc74be3665eab14ea10b5a5c4d54a6c6c1b38b86d402a27b388d0d19c5ba"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_047.jpg": {
+   "bytes": 1785110,
+   "sha256": "d8d00e67018088591b0824f4b3be750dbd1e564f526801f8510de974f6a7ced4"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_048.jpg": {
+   "bytes": 3187347,
+   "sha256": "b3eb8b85edbf6b759f1fc3d50def668043db65d0fec0f954d2ca7b264f84a451"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_049.jpg": {
+   "bytes": 1674628,
+   "sha256": "04faca0cb06c7027a6cac118f9281d0ef0c787ef79874790b859f532f99b6297"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_050.jpg": {
+   "bytes": 1902245,
+   "sha256": "55aef8248a2a6c03b3c74276ecb5defcc35337463814c3bfa3fb4d2c97a9638a"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_051.jpg": {
+   "bytes": 2096977,
+   "sha256": "90f1d67c6291d05f6be6975f1c8fad1c80489134030d46ee8ae29ae687de4df5"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_052.jpg": {
+   "bytes": 1653245,
+   "sha256": "e0b8cf5a1e598f9f077bae84cd35404aa1a11295e2184248abc945d0e461626d"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_053.jpg": {
+   "bytes": 5005898,
+   "sha256": "81ac101e37194ea79c330b6b28b882d99a2a4435a435fa826314d8ec277dda80"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_054.jpg": {
+   "bytes": 2059470,
+   "sha256": "25f1bc2e8fa36873dd0bef28897ef88560853826d1ad6b9037f7f6c6fe4071d3"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_055.jpg": {
+   "bytes": 4028082,
+   "sha256": "d15c443d985be5a8c6baf95267fca49620a51e88fcce0d65d3f0d5760f60e19d"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_056.jpg": {
+   "bytes": 3041478,
+   "sha256": "7044461ecd35c871989bb6aa471914a1b958f99b3d993c09887dd542fb09ee89"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_057.jpg": {
+   "bytes": 4099996,
+   "sha256": "4b7b9a69794dd46981678ef379500899cf2c00c49f26a851f52afe08a4219719"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_058.jpg": {
+   "bytes": 3408996,
+   "sha256": "9778a5a63d6dbf31b249dfb4989f3f0de5e5cd2feee360059bea01b503ccbc40"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_059.jpg": {
+   "bytes": 5377533,
+   "sha256": "3b85455f2fa2df471ceb1f732ccddd51913e5634a3ad7ab6e9005c5cd347a8d2"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_060.jpg": {
+   "bytes": 6599177,
+   "sha256": "dcfcd498aeef832bc572001bf7f95846f489b851540cfefd285d84055cfece7c"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_061.jpg": {
+   "bytes": 5690172,
+   "sha256": "bf4fb46574a184ff278439cb9d1c1630bfff37c1496c2f50c8f1301f62a74ba0"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_062.jpg": {
+   "bytes": 3878436,
+   "sha256": "244324659bc196b99bc67168c43b6acee5a3a45d356ed5bbd8a7cb0ead2885e9"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_063.jpg": {
+   "bytes": 4023492,
+   "sha256": "59a0047c050e9f2210305e8ca6e3d63824e69696c807096c9a95d91bf15c8657"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_064.jpg": {
+   "bytes": 2371223,
+   "sha256": "016c3b42292b1b221217956f0dcf6e9aa4ad8dea730b146d09dae9e77e1423c7"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_065.jpg": {
+   "bytes": 2301271,
+   "sha256": "6f6686c1a1050a2a01737b589a53f2a0390de74cf5e0363f19066dd58f7a56f2"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_066.jpg": {
+   "bytes": 1833425,
+   "sha256": "ad2224aa38972ddfbd8c7b34a5ef04bcc78c152db517722f5e23e80a0fdb0979"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_067.jpg": {
+   "bytes": 4352919,
+   "sha256": "7c18edbb54af468c4af61d688e739217f956ea4b0be9350f49ec5fcf2179fc1a"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_068.jpg": {
+   "bytes": 2875246,
+   "sha256": "911e7d63cc592319025016cccd312e99f6e0b2ae595655ee17ef3a6dd22cf397"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_069.jpg": {
+   "bytes": 2624327,
+   "sha256": "5226c53470f29c45aa584d57535872561264f10f9306ca932fa94418fdc9f2eb"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_070.jpg": {
+   "bytes": 2443798,
+   "sha256": "374d09f637c94a94e834488097950b3d080d759de34e16299d4832c049324c86"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_071.jpg": {
+   "bytes": 2981362,
+   "sha256": "db08004143745f58d645bbe211b13ff72988c6990aa434aab6081d246b2da3fb"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_072.jpg": {
+   "bytes": 2970156,
+   "sha256": "bbf09668fdd995fb1db8055729ee036b7fe598bbb07550e174b0ed543f17f09e"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_073.jpg": {
+   "bytes": 2501848,
+   "sha256": "46d0f25fa00cae5fed4521f79593284da6ca5b63174b0b0b3f7928f6c975d639"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_074.jpg": {
+   "bytes": 3297800,
+   "sha256": "c7639056b125608191a486544331c0ff3417156fef2e7ac6015d100308586cdf"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_075.jpg": {
+   "bytes": 3831274,
+   "sha256": "080c912d02dac1e0861ff38fd0fe57ecd48edaa8af21fe417747988c527da054"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_076.jpg": {
+   "bytes": 4283456,
+   "sha256": "2f262010a81555e46998d651e8436ffd8253540cd64962b672a459c31e32ce95"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_077.jpg": {
+   "bytes": 3004386,
+   "sha256": "fb92fe8da688740612cae1f0e9977e80f0e10e986e718ee1b2cd2f1095b749aa"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_078.jpg": {
+   "bytes": 5317211,
+   "sha256": "6b21103668d5b4179c8ad1444d20dc3be5de50314bd09017de0822e3f089f1b7"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_079.jpg": {
+   "bytes": 2537439,
+   "sha256": "e5bbd9f77c3a3a290324bdee3382a9d4a5b0e7fd5a2e1dbb57dd6b6da8555f85"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_080.jpg": {
+   "bytes": 1554725,
+   "sha256": "2f9a4fb8fd0ffd5b8f661e2ace99b0a7602d865373b24c080cbf51653655fe38"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_081.jpg": {
+   "bytes": 1645258,
+   "sha256": "bdd46afc02a0bb429a2c39dc881045d10728fa50bd62b5c319c2762ce9fb6580"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_082.jpg": {
+   "bytes": 1512523,
+   "sha256": "3427c64e27a09ab8830c78005fe72145e1ef461f08f7d9640f16650fc45c4c9a"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_083.jpg": {
+   "bytes": 1541599,
+   "sha256": "bad49c64321293868176a3cc71c582b70756453eb0701470a09459d9c9dca55d"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_084.jpg": {
+   "bytes": 1824585,
+   "sha256": "2624dc6ab2e2f622c0978ea075746abd10eeb69011996f215142fbb3a3d91609"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_085.jpg": {
+   "bytes": 1174035,
+   "sha256": "9e9cb07b2f3da5cbb7bf89beef95c42becc6703adcdd2f6935e23cdea96b8b2b"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_086.jpg": {
+   "bytes": 1762334,
+   "sha256": "1f6ec913fb4af9c11507d9e6195cde767e1942d4eeef9b5db6b01e0bc3a42087"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_087.jpg": {
+   "bytes": 1494233,
+   "sha256": "aa3cc144a7cefe597f880bf6fb6f40d49dd3a9f6bf8bf8b2ebf6cf08ebae9fc7"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_089.jpg": {
+   "bytes": 1649602,
+   "sha256": "4bb83afdc2d091c549d74bb49a4decfcea72e71d824ec9b5388ed8ba19ce171c"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_091.jpg": {
+   "bytes": 1801303,
+   "sha256": "067ab64beb35b0593d22f954f3e7f194a193297aafc88e85767f5bf783c74852"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_092.jpg": {
+   "bytes": 1665361,
+   "sha256": "657fea28d304d818745f9a7efa7fa1ab374261e911476101b3de5fdf72b9d63a"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_093.jpg": {
+   "bytes": 2063338,
+   "sha256": "16e864471e9eeedb565494c977032e13ea1574eb02a658c372119b8db42721bd"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_094.jpg": {
+   "bytes": 1402640,
+   "sha256": "a4287a983cd2f88d070a663adb452fd79fbf45bfad60c366aec25d0a5568dca0"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_095.jpg": {
+   "bytes": 1772435,
+   "sha256": "82d34e7805025d0ee44cf2fd8f9f7e41372b029cfcc97c4e4a0ce4da00d0bcf7"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_096.jpg": {
+   "bytes": 1009763,
+   "sha256": "9c57e95b7a31e325018ce7f104f03ebdfbc081533edcc6337e3b50b56d387b5f"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_097.jpg": {
+   "bytes": 2016700,
+   "sha256": "e45c5d4b31e5dad6329d94be86d356ebdd5bcdc63fe652cfd0075d153df5acf8"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_098.jpg": {
+   "bytes": 2153737,
+   "sha256": "371f3a592292eb28ff3424822bf27a4cc8caabd0297ca362818809487dfd7ca3"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_099.jpg": {
+   "bytes": 643205,
+   "sha256": "f537739e30c52c7aacfd0e4c2ae006f063447cb99e89559fe2fe6e4a0716783a"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_100.jpg": {
+   "bytes": 679112,
+   "sha256": "440895f8cc7ca356f04343c3eef67a4d859f3b2e3cfc951b13c89906c87381ee"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_101.jpg": {
+   "bytes": 554041,
+   "sha256": "4fde932e43424c45458e9c8604e3848a51968a3c9301007bf7f4d956af78037a"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_102.jpg": {
+   "bytes": 2065937,
+   "sha256": "4148996e14ea0fb82c9831f662d814968f40c51125eb8e0132dd9e2feba09046"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_103.jpg": {
+   "bytes": 580992,
+   "sha256": "e1cb4b2e021089d8d6b3ca24eb07df18dba2f3736b838dce433a9a7c69e8aae6"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_104.jpg": {
+   "bytes": 2066152,
+   "sha256": "ae17e7a20fe1630ce7470e5447682a5cd3fd45fb54f2c24b0968544c807fb77b"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_105.jpg": {
+   "bytes": 515551,
+   "sha256": "854c79b8239dfd6ed8f47293a4aa1afb417c33b86805c63b1e0aa780b4c2d1a2"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_106.jpg": {
+   "bytes": 1985435,
+   "sha256": "fa26559be9b349282d8a621d20d065d4c7dea49d665f05f3769344f4d58fe4b7"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_107.jpg": {
+   "bytes": 3151455,
+   "sha256": "0d50c0a50955569019203e2bddc9d012996147e1cb8c9463fdcc9e7c858c0531"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_108.jpg": {
+   "bytes": 4188080,
+   "sha256": "3fa0dd41fdccdc7230eb988045219f90fc332a38dfc4b543e1b5515755965d1f"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_109.jpg": {
+   "bytes": 2181077,
+   "sha256": "9cecd1c02b114b77d7b2106badc6095d7a7902861b828b7b3593ad67a7a34d55"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_110.jpg": {
+   "bytes": 2539972,
+   "sha256": "20b727223707dd468ed1c5167971548d7b47e6adb0f45fffffb7b4388a9bddc5"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_111.jpg": {
+   "bytes": 2115525,
+   "sha256": "0ca0289118beae1971bb68c03e06b4b4b9cb062f75b6bc03db3ffd950171e26f"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_112.jpg": {
+   "bytes": 1482258,
+   "sha256": "8e61768abcfd5ab4afbfb3d4069d4d593355f7963ad3f0a4a2c3c67e3bb97b12"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_114.jpg": {
+   "bytes": 1498439,
+   "sha256": "652ce875d203fdca4e2f83f5e4e6cd0a0447213ce6da8b050e5b6c13bbb9e6ad"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_116.jpg": {
+   "bytes": 1964361,
+   "sha256": "ebca43fa883f207390bdc22dfeac75538dae1ea9023810b03e29a1ec55dd95ce"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_117.jpg": {
+   "bytes": 1142912,
+   "sha256": "c4ef40380bfb9b1941de864c82000b511a990c0b92e613adfb1c28efe867d263"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_118.jpg": {
+   "bytes": 1436872,
+   "sha256": "cfc5f40141a10bbb809fd58b7b054428b631c6e63b3634b389d983a2d75d5744"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_119.jpg": {
+   "bytes": 1182736,
+   "sha256": "e963f0a7063c13f9955d10f9aa4f9d01e0f79d1045c97ff6bdc9ae1efd6ee534"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_121.jpg": {
+   "bytes": 3980326,
+   "sha256": "1d32b8f8187ba3f7d8ce6a77c2602e75d1d050a40b24dd187eff710852894c35"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_130.jpg": {
+   "bytes": 1711665,
+   "sha256": "fd51304ed41b335aa18c52cedbefe4c16e89a6b91647b1f2503a5892cf373aaa"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_131.jpg": {
+   "bytes": 3454242,
+   "sha256": "f2eb54d1ed4972b917197df3d65046e9761b9c19ce02cb22ebe1a134fe6d664d"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_132.jpg": {
+   "bytes": 2592993,
+   "sha256": "e724337168b252586bd44a06d67cd1eae9036ab7587679d9791d139c43ed059b"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_135.jpg": {
+   "bytes": 1103936,
+   "sha256": "8d489497dd49c147106ab0ae0aba59af81d4267afd7c346ad8015e18106ab3cc"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_137.jpg": {
+   "bytes": 1658935,
+   "sha256": "a219955f7ec616af269002abbdb9288748f6f746e366b7c5cc81e74443fa48bf"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_138.jpg": {
+   "bytes": 1327666,
+   "sha256": "0f3a9b17a89b1b93816e5dcf783da9633df1a88cf6e1d95f97005b8c4ac1a8ce"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_139.jpg": {
+   "bytes": 4957073,
+   "sha256": "99da0cee0a73c07c60283acd864436884c5d2b9212e1659912cd662f48f2b38a"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_140.jpg": {
+   "bytes": 4304672,
+   "sha256": "33f0a2b88ba379861d5e1353237d53d73081e130ac487d8a95c5bc0607257a91"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_141.jpg": {
+   "bytes": 3959651,
+   "sha256": "dd8cbbe71119499f5c4aafb0f348a0afc09db72bb4ce0ed344a36302130ddb46"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_142.jpg": {
+   "bytes": 4201090,
+   "sha256": "e00b685da576714380b4ee382e0bc9920bb675d7d9f03ac6b4140122066c924d"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_143.jpg": {
+   "bytes": 5651610,
+   "sha256": "61f545479a9a0ff8c66bcf1f465118d0fc2b67d94bcfe13d2c1feed4f03a4a07"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_144.jpg": {
+   "bytes": 4386877,
+   "sha256": "58422879d9601af4b6d4cff2d7dd9276d5fb1c51d95220b6e37822d4fd28ba6e"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_145.jpg": {
+   "bytes": 3221338,
+   "sha256": "7a5f191dcf70c86464ad70b78c95bcab496e84027f4a46badb3d8a09da0d5c1b"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_146.jpg": {
+   "bytes": 3392319,
+   "sha256": "887361f89b77b6216596e33267534a7707fb5cf285db70290df02bd2316f1663"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_147.jpg": {
+   "bytes": 4978894,
+   "sha256": "dc192357c5bc659af82c21498a3cd440345151fb82dd88a11ce9805425615c5d"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_148.jpg": {
+   "bytes": 4250142,
+   "sha256": "530d9b78dda17ad214d11258d9685252075cf933dd942215eec03e51b4c87764"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_150.jpg": {
+   "bytes": 1953576,
+   "sha256": "a3afb62e8624d97e5ff2b7239c606918f2934bfdca821541273678a0b628e03d"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_151.jpg": {
+   "bytes": 1208916,
+   "sha256": "8472443e20d670e941116fff227be4fecdb5e5aaa6e6592b3fb46e3fbea901c2"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_152.jpg": {
+   "bytes": 1220406,
+   "sha256": "072ad54334fe6c4a3178b6840f0f1caaadfcfbc189efd7922d7d2de9efe3dcea"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_163.jpg": {
+   "bytes": 3535121,
+   "sha256": "684a1b0db478d3adeda718cbcf165c6d0bd3eb908028dce7c52491dcde160003"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_164.jpg": {
+   "bytes": 1602475,
+   "sha256": "8575c0417b58ac6713d2b96834cc53df7971eb9afd9589abc7d2bb287724b914"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_167.jpg": {
+   "bytes": 8904691,
+   "sha256": "cefc7ab8b95aeeefbcf04620ddedf9a705febce12f39f32caf416f13ef259158"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_169.jpg": {
+   "bytes": 1159941,
+   "sha256": "c042ac0f657dcc37e789d6bb95fe69649a49b847fab8de41723d4b428cf07daf"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_170.jpg": {
+   "bytes": 2101027,
+   "sha256": "c5d7ac5324849b576b1912eed41e3ffaf5f5ba39b56bc47b8fe9b699cf3dc459"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_171.jpg": {
+   "bytes": 2691255,
+   "sha256": "beb3bc4b7c320b7bb345035f7e8c3e15552b13f39adb34d144638c688809a5b4"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_172.jpg": {
+   "bytes": 2508682,
+   "sha256": "6d384bf3e555357ac407fa98a8314bc523b9808d285edbd4166f0373f62eed92"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_173.jpg": {
+   "bytes": 2473738,
+   "sha256": "5ee95e434d7a2ee6ce2dfb7017a2cf4d7eb9e6462354b0f232828b880d31ecd9"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_175.jpg": {
+   "bytes": 1980127,
+   "sha256": "d7a2ceec6e0c5ae0efb0e824ec0a7c2159909ca5a75018473f3ea2a2d98e1236"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_177.jpg": {
+   "bytes": 2054108,
+   "sha256": "59fcaa0161593b16a627915c8b31ca8a7ab483bd4244876adb331eb90b418eb5"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_181.jpg": {
+   "bytes": 2219651,
+   "sha256": "bb0507ad07b9d90ffed9caec8ee4f4b850ab17725bfffbbb63f3e80c7a408083"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_184.jpg": {
+   "bytes": 1278005,
+   "sha256": "02075e26e887316ad427cc8989b381d46c5fbee7fc374c2c97d2bea5cd1474f2"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_186.jpg": {
+   "bytes": 2005738,
+   "sha256": "13932b0b8ad76c1ffb9e7886c548ef6ce971e7e135080f0569645c807328a655"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_187.jpg": {
+   "bytes": 1165904,
+   "sha256": "978fb6f489072f9da00b74d1b7e76bb3e9831cfe78ecc8279ca28e749ab19fdb"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_188.jpg": {
+   "bytes": 1006706,
+   "sha256": "d2bc6be64c9a12da2cdcef937e10ebee45798287b40e0ea593ca6eb6d9158fb3"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_189.jpg": {
+   "bytes": 1155909,
+   "sha256": "2cf66df01ce057a8e18c2cd4cf0fa4e797b768f1551f3d5a82f196a98ccd8024"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_190.jpg": {
+   "bytes": 4168573,
+   "sha256": "a97b57d97bb397e01bbaffb691093e62e9b474dea154f4def3f3fe736b2db156"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_191.jpg": {
+   "bytes": 2823314,
+   "sha256": "9b82c014c87cdc5f1c482739a1745eee88788463b397cfdbbb60b5fc200392bd"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_commons/commons_192.jpg": {
+   "bytes": 2538314,
+   "sha256": "7c253544ba3e69b35eb614a24bf049ea7ca8574c8d400a32dce0161e36e9899e"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0001.jpg": {
+   "bytes": 314184,
+   "sha256": "7ae9e55592be51753a9661087bad9321c90809acab394eac0b91de12c907f99a"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0002.jpg": {
+   "bytes": 274052,
+   "sha256": "2a6e782ed48244afd4c2ec15ea318d81bee3da8a8a1936b6c203535ebf26143e"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0011.jpg": {
+   "bytes": 240574,
+   "sha256": "f544d7f852efe69608389eb0474e3cf59fa21184f013207fb5f58527540ec16a"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0012.jpg": {
+   "bytes": 306588,
+   "sha256": "a5b8a3acabaacbf4f4aa7525aaffa8a8763e975f817435b73e92875285ac106c"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0013.jpg": {
+   "bytes": 275747,
+   "sha256": "e273e51a28059167a769d39222d3eda52ccaae8a1f7fb2c2a465e688653de8e5"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0014.jpg": {
+   "bytes": 259010,
+   "sha256": "a509ec276463113b4dda6a42b1827b92b2e9aa83998bf61bc02d02773a3d4484"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0015.jpg": {
+   "bytes": 253082,
+   "sha256": "df9b90c1c2732d3b18b734c1e9a92130c7630bdc1be0086b2607e6ab273b11b7"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0016.jpg": {
+   "bytes": 258943,
+   "sha256": "71f2250326f1f5d445151e05b95852d2e7f847af6587724e97db63edf8481cbe"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0017.jpg": {
+   "bytes": 254202,
+   "sha256": "d3ac288ff289b84e7661a7cd7eb2c79a85bd67ed83dd2e628ec47e8f6261176e"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0018.jpg": {
+   "bytes": 248551,
+   "sha256": "c57837277d83ca0e24cd9cf162eedf3b3e99ad150c054b2e99c3dd51b34ecf70"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0019.jpg": {
+   "bytes": 249015,
+   "sha256": "c1ec98bf5a80337ba101046262c9634315ea314268421572308c799b7f3de4b9"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0020.jpg": {
+   "bytes": 259646,
+   "sha256": "0c1126b1340d8e9d6daad5edc2729af3995da09f6190cbfc2569cf5a6f873ad0"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0021.jpg": {
+   "bytes": 259620,
+   "sha256": "45dc5b678a214ad2f58eb977a16f45dfc8be35e867267596ac91916d8d9f35d2"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0022.jpg": {
+   "bytes": 333734,
+   "sha256": "c728d33fede69bff242e9902f4236c3decc8e71939ec8286bbe698124be69f81"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0023.jpg": {
+   "bytes": 296021,
+   "sha256": "185e348a618cd501a48bf3a598e0cce96608f99f4a1669c8578d1550844455ca"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0024.jpg": {
+   "bytes": 292396,
+   "sha256": "84f1d2df169564cceed203ee4946934fe7a8696655f3e37548628747095e3b4e"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0025.jpg": {
+   "bytes": 277962,
+   "sha256": "fa255d4890288d3ecbc046ccbe8d00b33eb8dbbc74c50fb9697327e81af8d73f"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0026.jpg": {
+   "bytes": 272331,
+   "sha256": "7e5ea901b6e20346801161b81c1134da272e36828190c59417609789b89e9010"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0027.jpg": {
+   "bytes": 271561,
+   "sha256": "03b43db452770a01fba3137da84b11224ef47a14a36dfd019cd4af784692fb0a"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0028.jpg": {
+   "bytes": 281314,
+   "sha256": "b2942f19b08fa6e286bd27f928b64230d5dec1d8341954a559f3646d4f95288a"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0029.jpg": {
+   "bytes": 274323,
+   "sha256": "8fbd8f3869953fc562dcc7e0e42d32d3b0bd3c583e525b0a60fbc8231cc1e670"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0030.jpg": {
+   "bytes": 269203,
+   "sha256": "2b73783307045f14c8a7234ee0e5b48c9fd39e7f902310fa3e0be7c0f2d0e5cc"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0031.jpg": {
+   "bytes": 274863,
+   "sha256": "b7c2c2a066a9cc5d4b21fccb4b09c91ebd770dd60e3445f2c0d4a036a8b57759"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0032.jpg": {
+   "bytes": 285356,
+   "sha256": "86e90b78e0b0e3c0856416a3ed1a1fd696b0589a0fbb047a5aa1136177f562a1"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0033.jpg": {
+   "bytes": 336674,
+   "sha256": "d7cb246abfce288d217a8d7a8fda44ed999aedcbd4bfa64764c3d7c1e1387954"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0034.jpg": {
+   "bytes": 302741,
+   "sha256": "4d94725304d9ef6ecf3276547290de96556450529cc87f2a83496eeb68d60919"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0035.jpg": {
+   "bytes": 305123,
+   "sha256": "271ade268b8824e175d5885799b3ab2a64461959c15456024638fbe51e8c6fac"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0036.jpg": {
+   "bytes": 293326,
+   "sha256": "79409c1234d96ac9ffbdb179c4dc2780b6cc266891ce0d569218343b5f5c8fc5"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0037.jpg": {
+   "bytes": 281825,
+   "sha256": "7019a70d39d9f2fdb52cd7a0ad3ea39dbcfea9fd208a679d4be3bb305f0efed9"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0038.jpg": {
+   "bytes": 283474,
+   "sha256": "74da14880b52dddfdfdd767add28ebb1c4803d74acb1e1f8483f826b11f2be87"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0039.jpg": {
+   "bytes": 286242,
+   "sha256": "25b4419519e22b9068e482aaa1de3b18c5b3a341e20b73f792a59ce082143e97"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0040.jpg": {
+   "bytes": 278666,
+   "sha256": "5b658104caf90ec787e48a3a1be83feab2adbf84b24173f99cf86d3a86ebc332"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0041.jpg": {
+   "bytes": 273305,
+   "sha256": "f1ed1cc58d122801f741bf5a4abf4ac2c83722bfb3f79353445f5a7a099c88b1"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0042.jpg": {
+   "bytes": 273670,
+   "sha256": "6aef120c1c00ea144cc63a6d97d3ce59bf5b8d84024302dcd5aff9dd523729d5"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0044.jpg": {
+   "bytes": 366928,
+   "sha256": "f6ea04cce74a1cdd28c2f54cfa88e679bff78096f04bf9c09e02407990de2617"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0045.jpg": {
+   "bytes": 420570,
+   "sha256": "8e7bf442a472cefef8a29686f48e805368ae876c60def96bbe2038f4caa6f085"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0046.jpg": {
+   "bytes": 420444,
+   "sha256": "99ca11a8e8bc15fe04c66512bbead0ddabf394e889752889c6a1df08bc3c2254"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0047.jpg": {
+   "bytes": 416825,
+   "sha256": "de710f7e322168dea3f0b1944acb70fcd252e865ea567aa44fde979b8f689f23"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0048.jpg": {
+   "bytes": 433319,
+   "sha256": "c348f6856c5f12bac6972f588592aca7c9968f3aed7647f72908d73a940a2c04"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0049.jpg": {
+   "bytes": 450940,
+   "sha256": "0fc32f19e6ad816839fe15d788cf2abbd15f1c6c95721bc3a69af827348202e0"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0050.jpg": {
+   "bytes": 454220,
+   "sha256": "d16c8d5d9ff283e45379f12eef2977d658e10555761b3bb4e3538b3a1920f968"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0051.jpg": {
+   "bytes": 453247,
+   "sha256": "fd4bd3a13356df79bad20552b7bc03280c27bd68455c27e83cd9b1c755b28f9f"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0052.jpg": {
+   "bytes": 447099,
+   "sha256": "4ba000f4ad61cdb5412f84fbd7ac60cf99c1b9d3144cd42ef7bc4365a0fe74a8"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0053.jpg": {
+   "bytes": 445078,
+   "sha256": "4d284e10c526974e7620a2758a476a82d94079329b203debb9e83fb9c0a97892"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0054.jpg": {
+   "bytes": 527789,
+   "sha256": "53a0f5859610d3425be5fb6db06a8a8de2d0faaf8444b71c7f4e9a46d264d646"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0055.jpg": {
+   "bytes": 482553,
+   "sha256": "2bfdbdbc8ee8f4a74d639cf305983862b06cbb46e03b2253151448b15241478a"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0056.jpg": {
+   "bytes": 479702,
+   "sha256": "e3e03ad94c2d791dee1e718e10e312577b80aa7ba75b9fc29d73365be762ff6e"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0057.jpg": {
+   "bytes": 472967,
+   "sha256": "1fc8cf17e5756bec52a67e1ea306d5a19e9c0aa900bf1fa08a6e254e1c9f6f3d"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0058.jpg": {
+   "bytes": 467411,
+   "sha256": "a6eaffe6d3f3b3ebbde9a72932525265aa7688dc3a10c19394af49e811f3f291"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0059.jpg": {
+   "bytes": 464188,
+   "sha256": "27cf7a31e976898cee0641fb1fe3a663248ab274fb233ee1fca6ff0ef3e70cc7"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0060.jpg": {
+   "bytes": 475154,
+   "sha256": "759e313c96c402d05334520fe1e68d6e5642b82e82eed92d2d1aaa118e6b01d5"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0061.jpg": {
+   "bytes": 471936,
+   "sha256": "e5e89f36a0054e102f8efaf56a22497498cfef1d577d8e37f5cc3ee08f3d1ae0"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0062.jpg": {
+   "bytes": 481344,
+   "sha256": "90edde7ddb7fcb07482d304c7d2db24b2db39a2b8d7613968bcff6d478b3e855"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0063.jpg": {
+   "bytes": 458870,
+   "sha256": "6438c6831ed61de4f94319efada3b81a64ef53fda4507f32d7b3bd331ef5f640"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0064.jpg": {
+   "bytes": 454753,
+   "sha256": "c50bd14ecb739f0002b6891e7b09d859c853daffcc6f58e6c9077c9aa17cedec"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0065.jpg": {
+   "bytes": 476082,
+   "sha256": "119b7f9eedd5ead22b4c96482e4f31e0d1a79cfe490517c9382257ac3db880d5"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0066.jpg": {
+   "bytes": 435673,
+   "sha256": "d1e19d71eaceeb97e8ec031f4df243bc5f021e3f88b4c9fbdb488d309494d718"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0067.jpg": {
+   "bytes": 446280,
+   "sha256": "e7520bb9fef48b6fccdeeef23bce347c0fe20185c46e8366472c67963f77b18c"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0068.jpg": {
+   "bytes": 426940,
+   "sha256": "f1b1e16f1ae10978ce493e6598ab3ade76c50b1123fb1ac7e4c08c3f969e0283"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0077.jpg": {
+   "bytes": 344512,
+   "sha256": "4b4620e7b75ce9fb1b363f6207aba0ed089a510a69cf356fbd75363d769d1e24"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0078.jpg": {
+   "bytes": 350409,
+   "sha256": "5d70e5a33bcdf532d9cba260c71a71c9a87904a362909617d735ce70526d7f49"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0079.jpg": {
+   "bytes": 358067,
+   "sha256": "54d381b82e425610679a5f0f43c1048d1dcf48bfcb7453d73fc44d2b17c4c171"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0080.jpg": {
+   "bytes": 364891,
+   "sha256": "0765a42a238f7d8891528c8895de2505aa2ac3375554ba059b8ed3f4f3185efe"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0081.jpg": {
+   "bytes": 362756,
+   "sha256": "e3895299d0a7a63b0150d163b4548588d2d10ab3642eb7caa89872be4d0129f8"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0082.jpg": {
+   "bytes": 345585,
+   "sha256": "8f98806d0c1713bc04a032594c9f4aa7129aa076c10161216bc0d15e02259c32"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0083.jpg": {
+   "bytes": 335128,
+   "sha256": "755921e4776644810acaa7a6ac377dec7affc4d484546b3bf64c4340b05c58c4"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0084.jpg": {
+   "bytes": 334874,
+   "sha256": "e788095bdb00e12a2d7cf55161258ef4aaad2baedecebece7b9c7b8df3bf9573"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0085.jpg": {
+   "bytes": 340058,
+   "sha256": "d5ae053684a1942bc0be8051e5c0498a4e1cb23c09e20fcac34e5669a013736b"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0086.jpg": {
+   "bytes": 405412,
+   "sha256": "638d3b31aeb17966b7195a122a1519c13e671449719667a5052aee9a703efdfa"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0087.jpg": {
+   "bytes": 365629,
+   "sha256": "b86890c56b56ce2cc3cea8cafdb259e09f68958ae19433608bb01154b6ee9686"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0088.jpg": {
+   "bytes": 368570,
+   "sha256": "431413bf552c84525472896995779b93957ff6c19c7c5b722b187bdd0738cef8"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0089.jpg": {
+   "bytes": 355129,
+   "sha256": "d070d74cce1d5e3c6969a21349ae0d743266823c264b6eebc6a5d7ad54404914"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0090.jpg": {
+   "bytes": 348543,
+   "sha256": "249531e2af5d925ffbebd99bd733c559f9d4cf00ab4f6484921c1441784e1b31"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0091.jpg": {
+   "bytes": 341815,
+   "sha256": "08ad889b98f4b587ccacfbf2436a8de37305783acc36124650bb79008c2329b6"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0092.jpg": {
+   "bytes": 342161,
+   "sha256": "c1b0aac2f43ff4b359933ca2e53fb5171fc87d15e9b7180cbbb31458d656a3c7"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0093.jpg": {
+   "bytes": 346673,
+   "sha256": "304ce59f285910f50290b1cc6242c9265e3217e69c20bdeea93f27438b65266f"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0094.jpg": {
+   "bytes": 345193,
+   "sha256": "a4f9dc93f1271812b12b3b9f38a52e5e1c8db858541b208325a99a238ab609be"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0095.jpg": {
+   "bytes": 332700,
+   "sha256": "4e385bd429952c1b85fab9640651a8033e7c68f2ff9cee5ba7082dd09cafac32"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0096.jpg": {
+   "bytes": 329221,
+   "sha256": "e5878613ffa295c93c72cf8c57e8129205b6ef35c1c34745a26196e4516d2676"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0097.jpg": {
+   "bytes": 374655,
+   "sha256": "da5393c6de2ace8bd25af043427e3e0b7714deb0eb294fe19992af9d53b914ba"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0098.jpg": {
+   "bytes": 354283,
+   "sha256": "05bb25ccfdefc27cc03815d971a040b29f6607c12c13abafd3717489f36ab3bf"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0099.jpg": {
+   "bytes": 360544,
+   "sha256": "943d6cd323c455f8474191b20ef85e4c09a7981db1453fbe6c829c559faba75b"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0100.jpg": {
+   "bytes": 347133,
+   "sha256": "dd8d9bdc15652488a9a132656829d26398b507d984ec763a9460548c418fc366"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0101.jpg": {
+   "bytes": 333177,
+   "sha256": "138575881839528de269f3bad892864651a4a49ee6035848149e71c4d4850156"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0102.jpg": {
+   "bytes": 324720,
+   "sha256": "046ab97023c18d2c375acdc9f0b54efc7db8ad3a56f3e8b83b0e365b5c55e72b"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0103.jpg": {
+   "bytes": 326880,
+   "sha256": "a74bfa51067597f1db801ba91e7a6ffb5d33a3afc23bac46d51ab47e31845c0f"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0104.jpg": {
+   "bytes": 336555,
+   "sha256": "7781c4056b0189d18db88b4e5eff71f782e5ad00d70efbd0de8b019aa0ecf433"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0105.jpg": {
+   "bytes": 335411,
+   "sha256": "3487989d70b26097b5a3163646e2cc0ce257d8140b5d7bb6dad6f07bdbb68d47"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0106.jpg": {
+   "bytes": 329805,
+   "sha256": "7162f4bb230775d6466c6a4903c58ce4f2a3410728cdc4bca5f2a81881b1621f"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0107.jpg": {
+   "bytes": 335082,
+   "sha256": "75374986ce8cf70c11f27685fb5a836cb30b0862caf67792df3d6904f626a1d4"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0108.jpg": {
+   "bytes": 380879,
+   "sha256": "09200070793df7059cacf5f0c092a4f207f29cfe44d98281779bee08eec616ea"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0109.jpg": {
+   "bytes": 358393,
+   "sha256": "3cafe5441b8056d3a00d13f670c95cc18a268be852e0fb55e5e8c30f3ba85d4e"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0110.jpg": {
+   "bytes": 347505,
+   "sha256": "078978b8ac136d7cee8b2d5176bc2c5d557b25f6c5e1cb1fa54b338b0aacde60"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0111.jpg": {
+   "bytes": 346050,
+   "sha256": "d885b0654f0b2942cfba97af1cfe9b5127b011cd330b2874e9f3795905053f50"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0112.jpg": {
+   "bytes": 358732,
+   "sha256": "c27c40e897b743896117f010969c30d89b98f65a488c896a15a1156429ea0953"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0113.jpg": {
+   "bytes": 352352,
+   "sha256": "181d5e54f989dc03ba31b8999e54352070a65704ecb00992fd20d80d4c05b685"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0114.jpg": {
+   "bytes": 348867,
+   "sha256": "4cd78e18a40d68302fa4dde607ec3c14fe7407659732a282911af92d5a8f4ee9"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0115.jpg": {
+   "bytes": 354637,
+   "sha256": "0ce03f58c595fc9de4e21013484168421fb2c56fa3f232bba33fe0088cd47305"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0116.jpg": {
+   "bytes": 374112,
+   "sha256": "0ab72ff06c2e67933ea604b65958096c42e166a3d4541e78ee5a65eb887123f5"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0117.jpg": {
+   "bytes": 375633,
+   "sha256": "1a336ea783277c585791daf6ccc90fc34d52bb33244062ab4e7eff20154cefa2"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0118.jpg": {
+   "bytes": 495994,
+   "sha256": "71d408577c47e527e9bf3cea5b1d08f70a603d0135cca1ec30f1310b465261e9"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0119.jpg": {
+   "bytes": 410176,
+   "sha256": "9d857b8d94e8dd47caa5ddd257809cf86628cdf5712b545edd02b929f8080bcf"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0120.jpg": {
+   "bytes": 398248,
+   "sha256": "f4a9e66ea21265650ad9cf4d1bebdf4d4980c67bac80b959bd570ad19e8b0482"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0121.jpg": {
+   "bytes": 408049,
+   "sha256": "0f6a722c19eee3c879127d8c384f639035c5b9fd5d641338328abfecd522f612"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0122.jpg": {
+   "bytes": 417625,
+   "sha256": "3e9c883a39074b3b86ab119e5d331d623c9701b1aa35049507edc4a7fb7e1672"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0123.jpg": {
+   "bytes": 408394,
+   "sha256": "c5d23ac7d007291e6dbab9fc47785599a6993b61c36c1a97b615a572b628911f"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0124.jpg": {
+   "bytes": 400981,
+   "sha256": "154aa63b619f51ae40ae68e080822e638469ded6ccfcf5e406d859237452daaf"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0125.jpg": {
+   "bytes": 404587,
+   "sha256": "beb5f4456d6a977c9fd7ea9f3fe39fe832a9e465cce21ccd686e2fe056a76f86"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0126.jpg": {
+   "bytes": 415387,
+   "sha256": "0a410c5e55dfc0185cc4e747bb8107c0ce1ebcfb2d0ca115a87682cca735a349"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0127.jpg": {
+   "bytes": 402793,
+   "sha256": "14d8afcc16b29de422b05b1323e90417494b01c6c5acf2f0fd9bafcbc14fb0f8"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0128.jpg": {
+   "bytes": 412297,
+   "sha256": "8bc93be0d43b376ce935b43653a794e939e68243e67cedd9cf0cf3d49e1bee80"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0129.jpg": {
+   "bytes": 458658,
+   "sha256": "8799d8c5dc46cd05625effccbda25ae2ff036b4b046106ee8b60b00fe85a924c"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0130.jpg": {
+   "bytes": 450186,
+   "sha256": "00d2ea3421ef5fb8155294ff6ed414bc605ad14a12dfd88f42d0523a7b4337cf"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0131.jpg": {
+   "bytes": 429154,
+   "sha256": "b20685b828672fa554fc10a48a8c3d046d67e476454d595002e5ea781dc4e58d"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0132.jpg": {
+   "bytes": 420565,
+   "sha256": "736268490ef5623ec28cba4e340952b6249d773d38f369715d8c8273bd002c81"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0133.jpg": {
+   "bytes": 425534,
+   "sha256": "d0efd03cb256b63d7fc557e048b0455981276e0a5e4347d39ec918bc29401e7b"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0134.jpg": {
+   "bytes": 444182,
+   "sha256": "852a75c45802a37966b9d7e10da020d88d3d52554159d1285681130498f842c8"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0135.jpg": {
+   "bytes": 437541,
+   "sha256": "6cd96863b8c975c978aefbf3a72e45c26b0cd578569a9390276353f2c039a499"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0136.jpg": {
+   "bytes": 433101,
+   "sha256": "d08fa3ade3fd7398a006f1721dc56617cde28e0819611022a90bb52de267562b"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0137.jpg": {
+   "bytes": 437325,
+   "sha256": "3d29eef02eaa6563cae9d525c40c752d231ca526a1b3b51c0ec176035de8f199"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0138.jpg": {
+   "bytes": 429047,
+   "sha256": "2a537b80ff5ef047f62b3f968f688f384157f22530f75a01aea5d6fe357f21c2"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0139.jpg": {
+   "bytes": 430536,
+   "sha256": "1e2f531815111694e93ca491cea72be919d83f10b349c93fb5d5ba510fdbf23b"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0140.jpg": {
+   "bytes": 458072,
+   "sha256": "a2d43f0542c0137c5724414c88d308349f46426849bbce0dc604bd376df8542c"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0141.jpg": {
+   "bytes": 442618,
+   "sha256": "f9582fa5829ae78485b76ca1716ea6891bc60319c48c4eacebab72db9ab2b547"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0142.jpg": {
+   "bytes": 457199,
+   "sha256": "f091da83db6532e4170ebe8b83fb83de78effd927ec4633d3aa7e7bd84f2daac"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0143.jpg": {
+   "bytes": 437315,
+   "sha256": "5adef79554a7ae10feefa18cddc2530dfab6fda84a2472d1de9fd0f71122a90a"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0144.jpg": {
+   "bytes": 424827,
+   "sha256": "20ec819ef96c8c8ca8c9af736489aa188574777eda97140d58f6c8c23c5885f1"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0145.jpg": {
+   "bytes": 424282,
+   "sha256": "d84eb8007ad4e1c797aa1a37c71bb22d4cbd05cb872416a2bf557b0504ef61f9"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0146.jpg": {
+   "bytes": 438427,
+   "sha256": "0916f9a17afbcb73c41231307ef89b0fd9517debc8e284b1d8f6b3740f346355"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0147.jpg": {
+   "bytes": 423217,
+   "sha256": "00d3cd7ff511ba61a7d8a47e610d819332fea12f740ad6d19d422c01f5996927"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0148.jpg": {
+   "bytes": 418819,
+   "sha256": "31d45018b19abf7289c77328d188f22ec1c91c0325db7a04318506a120182112"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0149.jpg": {
+   "bytes": 418775,
+   "sha256": "bbfc8bdcd8dae8153a38a85aebe82f6be979fe47f4088ce52107168162bd325b"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0150.jpg": {
+   "bytes": 531097,
+   "sha256": "865d0fb7cefa2ea69252408fc21110ceb8e5275edce6330509dfd71f9a25cdb3"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0151.jpg": {
+   "bytes": 446785,
+   "sha256": "d8b4d0663ad5d0064666dd8088fb6edf8199bf45465505158aebb404f663a9ed"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0152.jpg": {
+   "bytes": 425809,
+   "sha256": "eca4a6597c3a4e088628581bfcea8d873f758416b174cc1f5120ce1c82116e3f"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0153.jpg": {
+   "bytes": 427796,
+   "sha256": "8f733f90adbb090ef94d27de5fd1bf342739ea7f293a3c67ad33bb181ef87b15"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0154.jpg": {
+   "bytes": 415456,
+   "sha256": "045f51af786922b38fc8c4776d68833ab77f6d192ad19c39c031ee9d3bcb6ac9"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0155.jpg": {
+   "bytes": 410046,
+   "sha256": "b5c8df13fdca8dfa9323031c2abdad4abc0d5395e737e9b9c8e40a3905d2a4ad"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0156.jpg": {
+   "bytes": 408914,
+   "sha256": "a71088a6aa35c8edf97987e97031bf390050cbedc6d3eb764ad2be6a3f142df2"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0157.jpg": {
+   "bytes": 406834,
+   "sha256": "7f8e4e14d6531693892ee4b7d9391f61dbac24fdd7abc9988c1ac5324da0ebe3"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0158.jpg": {
+   "bytes": 406190,
+   "sha256": "7f5e5ebaa35b71d8aed25d14ee4c7b29f21a60d1c416c184b53215c1e395870e"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0159.jpg": {
+   "bytes": 403859,
+   "sha256": "f55b43e26f86f948d1cfc04a7fa05b6207e9bbf5ba34f3ac27b38efa8945c2c5"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0160.jpg": {
+   "bytes": 404450,
+   "sha256": "1c566b2cc833d71a4596c2978c234c782580845508ca6e50f7ea9fe008ced9c2"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0161.jpg": {
+   "bytes": 441566,
+   "sha256": "63de22ecc363436d47add63c98a21ee246b9c709b97325b317dfca5632f33e5e"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0162.jpg": {
+   "bytes": 415381,
+   "sha256": "6fe969c9ece88f7dce338d2effc1040095f9bd1dc215d1c9f47fb9e219639b8c"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0163.jpg": {
+   "bytes": 407435,
+   "sha256": "2c707eb4d2255c35f381e8246b010a95e03e13716ef4a3dec6396fcd544ffddb"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0164.jpg": {
+   "bytes": 407066,
+   "sha256": "a10e0162df633267049f0f18d8e566e90d852a502678c2ea93a92169fafee70c"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0165.jpg": {
+   "bytes": 406522,
+   "sha256": "b4b0b03a2443e188cb91cf496e7fd2c181a24eda393dfa6f431d794611aa6aef"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0166.jpg": {
+   "bytes": 423718,
+   "sha256": "0c7bcbc23398616868cd4ac51c3d91cb1a804e8367c2b3813de867e683284aa0"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0167.jpg": {
+   "bytes": 416026,
+   "sha256": "45b76632d60dcdc335036c5ede8780a55258ea754098ff908741161f7f1a43f8"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0168.jpg": {
+   "bytes": 402807,
+   "sha256": "d54fe84726f8019b00eaa5ebc2f750e734ff03b3bcf744e073eed18e6c240b0d"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0169.jpg": {
+   "bytes": 421702,
+   "sha256": "fbeb4ef7126f9f6e2ced583f32e515b2659023e67f2f604c545dae20843d6a85"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0170.jpg": {
+   "bytes": 414143,
+   "sha256": "fcc780753c5d43d605a11d3e8190c3b79715f01e5cf028932dd690d2b5ce7121"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0171.jpg": {
+   "bytes": 405716,
+   "sha256": "6847a5ee3e7e5aeba8917c6972a09537a0a706b3a42fb2b0c3d54c4dd194f77c"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0172.jpg": {
+   "bytes": 436208,
+   "sha256": "7880452fe4173f1b2978f16006e634a2e68f3753d7a15533d04a9e395f3538b9"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0173.jpg": {
+   "bytes": 433130,
+   "sha256": "25bab00acc79dcad196548c736a847832d79b4489d04f4a07bc936b18cc67253"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0174.jpg": {
+   "bytes": 418353,
+   "sha256": "3dec72755955d00cb33bac4557e1805829833698f94b5d66ae093b9f64cae272"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0175.jpg": {
+   "bytes": 401734,
+   "sha256": "4a7431ffe3d77ef2dee6d49266a1cc952b1439973df8f2dff9df88a7d0d41f2d"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0176.jpg": {
+   "bytes": 398370,
+   "sha256": "0a3ff3010e70c026aa4d3050bc05749123d05bb7efae438f30a386dad65f2fbd"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0177.jpg": {
+   "bytes": 412698,
+   "sha256": "2fd7c8b5d4cc71b97fd7764015f82cf3172ef709fea56462eeeaa7fed62ab7a7"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0178.jpg": {
+   "bytes": 403719,
+   "sha256": "99d8decb3b0249a25bbe690243688052df8492709b60164658985620d9fe3801"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0179.jpg": {
+   "bytes": 389373,
+   "sha256": "187c3c5cff1eddb12eb2a223cb1465bd8be1d3c988bdc0894d24b890df2cf03b"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0180.jpg": {
+   "bytes": 354691,
+   "sha256": "42c6635181f750025b1002d7802e4f069ea31cbc19e41ad7c96d625e2068b44e"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0182.jpg": {
+   "bytes": 238472,
+   "sha256": "cc3b3fa9bb9bee85fa72e80a8026424d7738d4980f4589bd754a83246d0e7a57"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0183.jpg": {
+   "bytes": 317050,
+   "sha256": "f1e5bb430492ef1cc7bc91f62f46433e7f1dbc4d468770fe34069b5c6682e55d"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0184.jpg": {
+   "bytes": 298873,
+   "sha256": "f7d6e3b69adf8760191f8cfd812221c10c90fd48c0dd2e8a4da308f549af0eae"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0185.jpg": {
+   "bytes": 295964,
+   "sha256": "84c0e964addd7c637af48597973f00a12014207f72b8a018a02369c4467782a0"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0186.jpg": {
+   "bytes": 288526,
+   "sha256": "ab6e06ec1a3a836f75d1c15348bf2d2020470b818e1df5739d3f8a07d45354a3"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0187.jpg": {
+   "bytes": 282032,
+   "sha256": "619376e986e59bd1a0504ab39b8206b63ac5f37532c5b65930afe0c6461a1a2c"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0188.jpg": {
+   "bytes": 274039,
+   "sha256": "664f4d91400117a67ec25f78c58089a3a0b87ffb5ed189862173c2bffb04aa33"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0189.jpg": {
+   "bytes": 278570,
+   "sha256": "e8d2d54a2a8ed78e8ef4fcc08889dd1df66671fff737b4a23bc1f1efa518e060"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0190.jpg": {
+   "bytes": 274075,
+   "sha256": "2d6e975815cff9ab1f26cb90d68eab25e11c9c109159eb8d22a0de4539feef85"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0191.jpg": {
+   "bytes": 272263,
+   "sha256": "d44310cfe4e933a59fc033aa5aaaa57a52fc3c28264bc3b2129c221dc84914ad"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0192.jpg": {
+   "bytes": 269910,
+   "sha256": "bfc3237178831a6068838ecdbbb2abf775238f4e7d5f8829f07d4c4d97b27e2d"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0193.jpg": {
+   "bytes": 348029,
+   "sha256": "e09a463ec5b6f15e50d2dfb01679a5f991be552697140871051ae44c3c041f01"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0194.jpg": {
+   "bytes": 308194,
+   "sha256": "34a646dbd4557a5c63ba08af41043db0d367de69872c553674dfd6ad24c1e97a"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0195.jpg": {
+   "bytes": 291891,
+   "sha256": "7f0320d9a5287a732345347ff73d64195536de727f298dd04e1087bece2bc4c9"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0196.jpg": {
+   "bytes": 286513,
+   "sha256": "7a4d73d0fbd278a5f4d829b188f2a8394be3228089b6d9bf9626e62da580d68d"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0197.jpg": {
+   "bytes": 292213,
+   "sha256": "69aed72d18474e269d7cf15cee9efadcf506a1716b09b577c3f1887b6c14adba"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0198.jpg": {
+   "bytes": 285099,
+   "sha256": "2f0156a493346c64a37d547c1059fa9824102a0f8198bb310820399841a9c65e"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0199.jpg": {
+   "bytes": 279079,
+   "sha256": "bdf44885b804d36c2dca9ddfa8607d4fc7bbcd8daf6fa2d2178bda41a58b4063"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0200.jpg": {
+   "bytes": 273796,
+   "sha256": "88d713a0d099a8288c180375d9e38835576a8111ab371ccf09b4f892f9bd7df2"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0201.jpg": {
+   "bytes": 275165,
+   "sha256": "9be059b25a963b4318057e7fa57bbdeae5515eaf2421fe1878307071e7dfd6f4"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0202.jpg": {
+   "bytes": 270504,
+   "sha256": "5681fb3297c58944fe13fad9c9aa58a8158771e78113e2306beb2c1d12b163de"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0203.jpg": {
+   "bytes": 263992,
+   "sha256": "21d7bc16ccbf657ab5e60fe78a9aebad22e54b8962f603d70a87b1ff117d37f8"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0204.jpg": {
+   "bytes": 310550,
+   "sha256": "978b58843bf8fc2695935dbe5c70a302ab3e20790c83e1ba7f945a0ce705bd91"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0205.jpg": {
+   "bytes": 289593,
+   "sha256": "5fe74b4c991d892dd205b84e7aff0671c6e6c76f3a002bd3bb78b4315c4ecbdb"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0206.jpg": {
+   "bytes": 268189,
+   "sha256": "fcebc1534f26d221535205ff266721d4644761867b5cd1824dce0695cbaf65ff"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0207.jpg": {
+   "bytes": 258250,
+   "sha256": "a50acdba08aaa9e4dbc4dcdae7fc5a998dd17c5270683767f714bb77645a39b2"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0208.jpg": {
+   "bytes": 244862,
+   "sha256": "8329e07993f704397f1ed227bb5831231532e751f2f92c8103e741dd832ffffc"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0209.jpg": {
+   "bytes": 244010,
+   "sha256": "9e8e469a57319c8c0af5418151c6fbd66aae01b4b3a8a5757c0722d88ab0496f"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0210.jpg": {
+   "bytes": 250625,
+   "sha256": "719a28d9577669e09ae3cfcf82ee80451f3ebafb5b6f98639abaacd3497d97c6"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0211.jpg": {
+   "bytes": 248342,
+   "sha256": "8f32f19caf20dee0159feadb92c7b6cd83cfd4f49677d6b75019f613056041f7"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0212.jpg": {
+   "bytes": 256649,
+   "sha256": "f388f3c47d1959a7d6089f70b80e19f04aa34df9b4831fca31710e8bbecff9f2"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0213.jpg": {
+   "bytes": 277312,
+   "sha256": "bc583f68f29ad7b120fc83df5588b62fa8b3046cba36186c6771d674808daa3f"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0214.jpg": {
+   "bytes": 288453,
+   "sha256": "1fa707ec32ddf6573331a8a4bc19d0bc023b2d4c76eee4fc14cfdac3f93c67f1"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0215.jpg": {
+   "bytes": 326146,
+   "sha256": "ca2b88981d16dff7e7e11930ef1d885dc732cad0c7b49e5026bce479dbd29ca9"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0216.jpg": {
+   "bytes": 309993,
+   "sha256": "5e1ce4f6036cd038b692706e5d1fbd06daea6122666bea6726ac29e8e975be14"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0217.jpg": {
+   "bytes": 318113,
+   "sha256": "633a7ba73c530c2de5fb7d74f70720f72751ce2f9746f2854b7b9e6652e55ac1"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0218.jpg": {
+   "bytes": 298272,
+   "sha256": "fcf5280e2fb6c56e64b93dd7524a3a27eae0726963a692cd3ba97903a80ad077"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0219.jpg": {
+   "bytes": 282653,
+   "sha256": "72ff838e6118b14bbaff4001dfdcf0cf0ed97763f2a1c0e876a86a878c17ddb4"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0220.jpg": {
+   "bytes": 271743,
+   "sha256": "56a6647208e73bcf332b272968c5db66e8e1743978c2337847f9d880d71476b9"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0221.jpg": {
+   "bytes": 282362,
+   "sha256": "77adfb8249ba79c9d14e996ed0e25962d0db3cdf6b8c51efbcdde91e07ff64e2"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0222.jpg": {
+   "bytes": 289057,
+   "sha256": "86010cd86083f5490dfc5efe2dfc08752ef1d53a4ed46743a1756c8029149cba"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0223.jpg": {
+   "bytes": 287755,
+   "sha256": "5bc18ef6746746b430c049f7c8054b24ef0bf9dec42b4dfc3491b5822d584c29"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0224.jpg": {
+   "bytes": 282853,
+   "sha256": "1fe6feb2f0766ff933648e218456f6a5fcada9edd7e246ad8494220ab1a381a2"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0225.jpg": {
+   "bytes": 353390,
+   "sha256": "17271eed439a7533ae1097257c275ff1eb5f475e123cad412bada6bf3dfc52c2"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0226.jpg": {
+   "bytes": 304559,
+   "sha256": "bb295a51012f2074dd811a6b4ddff087b821a1d40bfebd085eddb971ac0714e3"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0227.jpg": {
+   "bytes": 275075,
+   "sha256": "bbc10e873118d8896f172b9a91eed64e9344a4f5307d48ee666f4ba132530b42"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0228.jpg": {
+   "bytes": 263645,
+   "sha256": "52034fb678e8e732224a9e3e8399f2827531a912dad5aa577eb519f7e381ed46"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0229.jpg": {
+   "bytes": 247897,
+   "sha256": "377f88dcebed3f24a9a77746a719039f28f87b1e13c62c4d533d9fe828c71484"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0230.jpg": {
+   "bytes": 236127,
+   "sha256": "fb8e44291f9f8f2902612b0afbac06ac34f5e283ee6f2dc978b4ef4081710b0b"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0231.jpg": {
+   "bytes": 239249,
+   "sha256": "d859e2cb33cef53bb345a2053e96ae2ec0c87d40cadadbf8dfda67dc77c660f3"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0232.jpg": {
+   "bytes": 223032,
+   "sha256": "751754e8d9b3d201531871eae55dd8a969b842429292aebce51cc8fad937e16b"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0246.jpg": {
+   "bytes": 274864,
+   "sha256": "a189f8dd92289f40faf704058587441c7ee2c0e095ac111a97686e5455a09dfe"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0247.jpg": {
+   "bytes": 352492,
+   "sha256": "144314618198c0f9c71d0457e44a1d5d52b6c7e93de5f6cce1237e9a9c277b4a"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0248.jpg": {
+   "bytes": 341754,
+   "sha256": "cf4e74547b9c8f1131f7c71d355c4c36d7de89e4282778f3f4422ee63fe0e900"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0249.jpg": {
+   "bytes": 337837,
+   "sha256": "b47e4a5fa71add7b713da48b583fdeceaf8b71a5471a6b45e34fa4feb6e170d4"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0250.jpg": {
+   "bytes": 307547,
+   "sha256": "de8c33311809286b35b69c6b649512667918cca598c612dcd7b516499d63802e"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0251.jpg": {
+   "bytes": 310081,
+   "sha256": "6a0f30bca853be8612e184c6a9a03c983957285b2bf3d18d150501693e3b3d56"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0252.jpg": {
+   "bytes": 332346,
+   "sha256": "a2fbb3630d2714e036219ca11245f866bc47b95c44a10f8c8a542e1fda672b54"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0253.jpg": {
+   "bytes": 325294,
+   "sha256": "1b16dc8d3543f12cabfd94f729ce7a47c40ee42ec472373bb998c87e99d1ed53"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0254.jpg": {
+   "bytes": 310512,
+   "sha256": "7699dae028646099680fbe3dd02736da1a31dffaa01549712d516888c8e58561"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0255.jpg": {
+   "bytes": 319991,
+   "sha256": "f05e92f4ec491edf365a5d1d2ebdda68fcee51960acc1017aa3481f3d6f3a10b"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0256.jpg": {
+   "bytes": 317633,
+   "sha256": "1e0d0ce14cd60853928358e3b23fd8687d64b77629348877fc42265a0b5098b6"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0257.jpg": {
+   "bytes": 372626,
+   "sha256": "a26a918bc9b1ca6ca9adbdd5fd2e287cb09f52d9fad373f64a50c04e5cdfd92d"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0258.jpg": {
+   "bytes": 321810,
+   "sha256": "23aed8bb0fcf67ed198463afb496b4549f1fb45cf2e7c0b584b437acbf3beba8"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0259.jpg": {
+   "bytes": 322923,
+   "sha256": "cf836c98d89da578f953788c4333183afa8898fcce0d2fa15a9a18aa3f62fc0f"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0260.jpg": {
+   "bytes": 331940,
+   "sha256": "931579a7bc413f5c0a945b98c87b46a90b6c12d45a63dc1abc236717fe8cdb56"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0261.jpg": {
+   "bytes": 322798,
+   "sha256": "ab9b2037de54833e76c7e987320c36441e8b8930c47d7a02938083abaffc7e76"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0262.jpg": {
+   "bytes": 300057,
+   "sha256": "9c28da1231b920e263d88f2319c5c862e412cc1540d6bc0c8b0d34496668abd9"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0263.jpg": {
+   "bytes": 294292,
+   "sha256": "174545fc0881598896ca6536cd6a23faf5e85e234f5468ffeba468f65f4e8a12"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0264.jpg": {
+   "bytes": 304253,
+   "sha256": "ac33bc6486ec194d0f3c3b93075c663f0c97fd8ac0270cd33000c7eb56c5c509"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0265.jpg": {
+   "bytes": 301589,
+   "sha256": "d91b1fad66b8b1ff128fa5d8e3411049fe5a2b3522bcc4ca3eea560b0c1335c1"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0266.jpg": {
+   "bytes": 308690,
+   "sha256": "a4aa3ca8c26995b49e71ff76e907c69ec4e9ac923eedc28af962f1796ccac833"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0267.jpg": {
+   "bytes": 324092,
+   "sha256": "cd598bb00c64eeed68bc266af6d6dce536eb0144b6cb85c5e4a9e109cbfc5160"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0268.jpg": {
+   "bytes": 308558,
+   "sha256": "bbb768d5974c6cbf33549a7cb40fcfee12f331bfeefb639634fa40b47ad4e4a7"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0269.jpg": {
+   "bytes": 308848,
+   "sha256": "5010194edf527764535e7c48c10636f6e5e10ddd4b8c4b8b9e5214bfcea19b4a"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0270.jpg": {
+   "bytes": 268443,
+   "sha256": "0b363881d20fd6d5a8fcc722c213cfce193ce3786f20997d705ad8d39cfce3f4"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0271.jpg": {
+   "bytes": 287410,
+   "sha256": "92eb6a49fbf46e666905c9453618a84eede808adf8554c72df92cf3b9f9260d2"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0272.jpg": {
+   "bytes": 273959,
+   "sha256": "c2c682b5724a2f971caca5ba9ec83ead8d6f9061c6772a83207718e7d0bb9b59"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0280.jpg": {
+   "bytes": 406559,
+   "sha256": "22b76ae8e786c15078aa0245ad758e8d212c3968f8078be1865571976618c6a5"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0281.jpg": {
+   "bytes": 413648,
+   "sha256": "41e27c790fbe5c14c53237b825c43c2335e90cb123002f2e10683d2f4250ecb6"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0282.jpg": {
+   "bytes": 435800,
+   "sha256": "765bf929615f1714ea0276ed33fec4d769ceb081f0c2ab66dc9ec399b90e5044"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0283.jpg": {
+   "bytes": 416842,
+   "sha256": "1572553c80df8476b53011bca49b151ff794961c4006d5a5fb05d6fb945a566c"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0284.jpg": {
+   "bytes": 424860,
+   "sha256": "64fb1be0c4a66534ad0998c2a4bd629b126e098f0f479d3d111efce564534247"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0285.jpg": {
+   "bytes": 399059,
+   "sha256": "bf53e2752733316509a03949520930aa836f15b7d019105b72b361825ec0624a"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0286.jpg": {
+   "bytes": 426550,
+   "sha256": "48cab8ea11e92c70b001f2bc489519009b7b2ede5f6c5be782393e71faffb78b"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0287.jpg": {
+   "bytes": 421692,
+   "sha256": "2f6cdf895626122f0a11afd4193592dcef8d5e9891929a1fc2e8115172658960"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0288.jpg": {
+   "bytes": 446250,
+   "sha256": "6727b5b517d742a0b64f4cbda4887aa6569988f810f6a7abeaad62780e2aeedb"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0289.jpg": {
+   "bytes": 527189,
+   "sha256": "eb192172f1053bcd7e2983fdf13edb58cf5c1870eef161e609c2f01793da9021"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0290.jpg": {
+   "bytes": 497951,
+   "sha256": "cd93a9f152eef73f92301774fb504f85bbcbe75f8e3cdaf9c1e72e58a3ff2a9b"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0291.jpg": {
+   "bytes": 476005,
+   "sha256": "05ff65a7c715dfc1d94460fe005d6e56db0cb5085b9db1c1f33b8688d09a19b4"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0292.jpg": {
+   "bytes": 491185,
+   "sha256": "ad34112bec569e55c6bbf3d98004dc8683dda50d2618747d020adeae4c856d13"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0293.jpg": {
+   "bytes": 471225,
+   "sha256": "72fdeb37090c3167756f48ee6de8ae9e10ba6402d1e342685b9381bee85444e9"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0294.jpg": {
+   "bytes": 482726,
+   "sha256": "78119b4598d8005b23b14d747279332643d9552d72f0a0ad348e3e4bb5c1a491"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0295.jpg": {
+   "bytes": 485217,
+   "sha256": "be5b5be6005cb16dacd00f836f1b42fb1682c26ad0d885ed1d4458a87fd5bd1d"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0296.jpg": {
+   "bytes": 473599,
+   "sha256": "2867d68d28c109a7e33c966724e6591728118fdafe6662c391626b0bcd43fb29"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0297.jpg": {
+   "bytes": 465061,
+   "sha256": "4cde7db7d2311f02e2988e349c4a8b34c367ba7d22bbbba9489d58a7d9fcb3ac"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0298.jpg": {
+   "bytes": 427324,
+   "sha256": "4fe7e2f33bf863465d77fb28df151188392d0862e146be4fafa39bdd7757bf60"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0299.jpg": {
+   "bytes": 425730,
+   "sha256": "bb7ca1dc8972b8a4bb5d78f37c599194a4b49281b5e3cf3987a015400e9aea53"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0300.jpg": {
+   "bytes": 510244,
+   "sha256": "fef553e4d73219d3dfb0441af2b4737fef61a004b207337261ffd467a9eb2f8d"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0301.jpg": {
+   "bytes": 445477,
+   "sha256": "72555edb43cba81cd5bcc31f65a029a770a80c80ee32cada9114ab074a55dcc8"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0302.jpg": {
+   "bytes": 433676,
+   "sha256": "44db44b722d9ba355e7d1f64575424232ea479246361043296677cc20a601e3b"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0303.jpg": {
+   "bytes": 399165,
+   "sha256": "ece144a252de3948d34e31f161e2dccf2036ffc7969aec6537769ef6cb5a2d81"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0304.jpg": {
+   "bytes": 392628,
+   "sha256": "860b0daec24b50156a3c4f12086f0a7aac61bcad4f222f733c95523a83a0aa19"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0305.jpg": {
+   "bytes": 364581,
+   "sha256": "a87d63a42cee1d0b3c51499ed42fa09baff8a6d03e2843164689be7c41f00eaf"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0306.jpg": {
+   "bytes": 354067,
+   "sha256": "10e1a1edd9c2e877f555ccafee7d29e29669eef6efc752d45c4e1032b640c0c8"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0307.jpg": {
+   "bytes": 357795,
+   "sha256": "9b0e5d7968d0f8648d24e29bfe03e2334778730981ce1b63625b210049129640"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0308.jpg": {
+   "bytes": 326177,
+   "sha256": "df12d82deaa76f8e92c50ae6e0a7cc5afea7222aecbb6463e74eb56a62f078df"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0309.jpg": {
+   "bytes": 326674,
+   "sha256": "11d561ee0dff1dab9d9f63eae0ca2ea95b97b52bfa8c0eeefa21f69072e28a36"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0310.jpg": {
+   "bytes": 302340,
+   "sha256": "e6b2527df6acb6b12f4130ddfd0713b1286cfe66c4d0621f08c9f4800e22362c"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0311.jpg": {
+   "bytes": 338883,
+   "sha256": "99b5106afbcfd0496ac14c06ec4a768b38842ab670cddb8fee33336dad5eefcf"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0312.jpg": {
+   "bytes": 302071,
+   "sha256": "c96a4d1cc179866dbfc304b562d2fdbee370406c0b266670666afe8dadd70446"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0313.jpg": {
+   "bytes": 299053,
+   "sha256": "0d775a1b97527403503c0907f846dde2c4036fa4ef48f45cc9f2763f3034ba22"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0314.jpg": {
+   "bytes": 275506,
+   "sha256": "6bce5d3a9af9697da56152784332ed49c4d06beab562fc1fafe88435767b76bd"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0315.jpg": {
+   "bytes": 281209,
+   "sha256": "aaf1d19668fc5db17ce2f724d1ddaf96e5b82bbf81f4faf3df61cc013075f2be"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0316.jpg": {
+   "bytes": 267616,
+   "sha256": "662bc06cf562b03e1169bd900399f0254f4b987e6e21613cb3118e43a414b3f7"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0317.jpg": {
+   "bytes": 270156,
+   "sha256": "2adee27562b9cdd945e6925afa159deea46ba2b475d3fd771401939c5cd0d09c"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0318.jpg": {
+   "bytes": 245324,
+   "sha256": "8e64aadf37d3cc223e8610acebb34ad018fd98f2fa62d281cf4357f0885579c9"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0319.jpg": {
+   "bytes": 245571,
+   "sha256": "fa533f38c4f5b99941238542668edae2ebe2490343c61f69557d7ea5fd837eee"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0320.jpg": {
+   "bytes": 226988,
+   "sha256": "134e0a744d82e33adf1f9812c3772835dab5007d108d379de498d71bd5041225"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0321.jpg": {
+   "bytes": 299607,
+   "sha256": "829aae5b07f6eac97cf0e15ab2b45fd59ae520ffc2cc9cb4bb58b268d4206e2c"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0322.jpg": {
+   "bytes": 242253,
+   "sha256": "ba71a37474f5b8386a016e53bc9fb90e37e7549938f2e4d750b2791584dac2ea"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0323.jpg": {
+   "bytes": 225257,
+   "sha256": "f2e310e3b8e9df1f852a0756ec9b56c896e70b09bee5073d1c96c1aafa60d380"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0324.jpg": {
+   "bytes": 227641,
+   "sha256": "33c88cec9978ab873382329b28b6960b724f8bf261e129090e9e051a632c97ed"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0325.jpg": {
+   "bytes": 213557,
+   "sha256": "16d7c52c63d97ba14b72bbad28d06109d370ad1c895c4beb55511bbb2b18c11c"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0326.jpg": {
+   "bytes": 212606,
+   "sha256": "541736306e570a01fac3208521c91cb85b8714a1a6a88a0f33c4f03457f77a68"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0327.jpg": {
+   "bytes": 201878,
+   "sha256": "e3b47be64a3de20d5042cdeba125c7814264d453bb08fe21a05944d95b0a9917"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0328.jpg": {
+   "bytes": 207261,
+   "sha256": "4b81fa6c22f44912691f03cbd84cceb2126187a62c3129bac7ee3c3176c44182"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0329.jpg": {
+   "bytes": 205570,
+   "sha256": "0d8b7ac9ae7c761ce6b196a1f31294b14d339aa541fd0d97e2a32b16c884df97"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0330.jpg": {
+   "bytes": 202475,
+   "sha256": "b283c19c9274b9b87a8a3e6705a74fadf052ea4e8011a6fd88ad7b5dcdaa1491"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0331.jpg": {
+   "bytes": 200290,
+   "sha256": "4737b08b1cdc073b267e0ff7d99f568986780958419535b110eef4175a5cf219"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0333.jpg": {
+   "bytes": 495016,
+   "sha256": "663f134f9a1bf21f9714452caac88ede609e8318a81cbab5e3d202bbd4154d03"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0334.jpg": {
+   "bytes": 485706,
+   "sha256": "71cb5525292fb5d65c4458bbfbc0a1cad7e33d67216e0e8780ad060a7bb8e7b7"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0335.jpg": {
+   "bytes": 490042,
+   "sha256": "291a7da811a19c431ca0f30377246af7c84e71498d7c9cb03cbebaa87395dff3"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0336.jpg": {
+   "bytes": 515810,
+   "sha256": "77cbfa1ea70b12d0d03775b022b61928f2689303d4b0a03e3cf002ba12abb2f3"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0337.jpg": {
+   "bytes": 498974,
+   "sha256": "2d887e0894544af7fc3b1b51c828b21be013eeefc5927342ec9652fff28e3872"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0338.jpg": {
+   "bytes": 495117,
+   "sha256": "9f640fcadd6d67399aed4c77cee4058d0397e88b3826a2bfe4dada11c880a8ff"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0339.jpg": {
+   "bytes": 505867,
+   "sha256": "c1582f4a8411cf297547526a6d19b665c161889692764096df63513960a75ca1"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0340.jpg": {
+   "bytes": 522256,
+   "sha256": "33618f9ce3af5f7a69249a78f031740ac99945be01b2fc8525ab195c75a7da36"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0341.jpg": {
+   "bytes": 525006,
+   "sha256": "ddd29678670c109817869b8f77cd6f6703dcb2ed61e30b835dc5cdb197a7c07d"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0342.jpg": {
+   "bytes": 526170,
+   "sha256": "55fd962d39672a387e9b0744d41e9efb1145810c67a6dfc722304c92156c0418"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0343.jpg": {
+   "bytes": 582304,
+   "sha256": "78d29b12e0d8eda43452ca05fb0a74ce33a93dafe59fe214db93ddc36c74afdf"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0344.jpg": {
+   "bytes": 556934,
+   "sha256": "9c3196992d5e33c16eb4c3b25dcd4ec0051513cf43fee24f40aaa98e435bdccb"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0345.jpg": {
+   "bytes": 559637,
+   "sha256": "baf37c12012a375a3ca4523c8cf4f0f4315e0eacfd900f89d0a68cafdf561fcc"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0346.jpg": {
+   "bytes": 561205,
+   "sha256": "934decfd61254528888857fd3d38285901aef4d24d9e25c4c96d6f3d79f7c41e"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0347.jpg": {
+   "bytes": 582356,
+   "sha256": "760acb8b640fbf8c7fa41d206e365e16aa26348c50df108763f57c98a61fbd3b"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0348.jpg": {
+   "bytes": 573475,
+   "sha256": "a912694531ccc4fdbb204276642e06872171888ab6c19ac61e6adecd274e9884"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0349.jpg": {
+   "bytes": 569513,
+   "sha256": "e8bfbbc719baebdc9c2e637d81814c8aa713337bc538c13da3e804d134ebd0a7"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0350.jpg": {
+   "bytes": 571995,
+   "sha256": "0a29b18859fedb89400e2afc0ff3a603e58b78c4395d47ceff448f58337af332"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0351.jpg": {
+   "bytes": 602993,
+   "sha256": "e325f76fed69b347cbfbd0ef3369e08b4909ab5940962d80c9613c9d9e2b2b6d"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0352.jpg": {
+   "bytes": 595686,
+   "sha256": "bd681c55ca98e19030cc74f6941d9c25f4cd7d97a3f291a8392e9e9479473b1c"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0353.jpg": {
+   "bytes": 652271,
+   "sha256": "0499798506641f0869d52970ad1f60e74eb25b3d6416eb873181b2086ddbdf09"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0354.jpg": {
+   "bytes": 616401,
+   "sha256": "b1723bd343d8121eac429e0f6c2f6c682c490f8b10aa3d4ce590acc51d2a6301"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0355.jpg": {
+   "bytes": 603901,
+   "sha256": "5af02d482e7b8c6d6fbcab1ab9385ba1857bea22612925d8f38f4d661be78082"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0356.jpg": {
+   "bytes": 619484,
+   "sha256": "588e92793579aa6218935e68d53d26172d8fae90986f829a9242170e008e533c"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0357.jpg": {
+   "bytes": 594924,
+   "sha256": "9d6a46b524ec15e1c2f4ca9f7129453e906b079e1f5110cc3d9c8432ebf4ca2a"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0358.jpg": {
+   "bytes": 582995,
+   "sha256": "f895bff57554495d6108bd032e2e0146420f2824fbad6360503c75905a4c757a"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0359.jpg": {
+   "bytes": 575394,
+   "sha256": "f7b251ec888625d4f938e12ce86e5befb032b93030b988d3acc5ec03ff1126dc"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0360.jpg": {
+   "bytes": 565109,
+   "sha256": "4db3198c09cfc1fe2cee707eb61677bc3f7ae1b197619ca21845a2315628f1c6"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0361.jpg": {
+   "bytes": 536064,
+   "sha256": "f22c7485b7c8b44d41bc224ff62673e67b667a6a7687b631c8dece4e8e691a80"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0362.jpg": {
+   "bytes": 516490,
+   "sha256": "5d26e7fcbca6eedc60ac70dd0a45a06ad66ff70f61af3438ac3077d0ad79a8a6"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0363.jpg": {
+   "bytes": 507730,
+   "sha256": "a62ea98ec9e92170419d0842c4999f31236e05e178f111b17c0cf2605ebf9c1f"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0364.jpg": {
+   "bytes": 567842,
+   "sha256": "fa7f12a7ff2dd9d6949fef4fdf1a06a241408dc77ea32cce1e4ead9464481bb0"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0365.jpg": {
+   "bytes": 533310,
+   "sha256": "9b22273e9e94eec1d5593bbcd13cd6afd957dc079343efd1d22d60bfe6e72e94"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0373.jpg": {
+   "bytes": 314977,
+   "sha256": "e6df81226b116c995ce8876f9bca46971e883920803fc9c52727b5c8107aed14"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0374.jpg": {
+   "bytes": 316755,
+   "sha256": "ccc1789e32af68aeabe0eb8b1ef422c070ae6467584621e3b951499116c2b04a"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0375.jpg": {
+   "bytes": 368113,
+   "sha256": "1d726f27e27c4613e86d070df61f43bde2744f189d8dcdab4150afdbcf743f79"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0376.jpg": {
+   "bytes": 354357,
+   "sha256": "45f1392ed86da16fcfeff41e65b8bd6cd9599c228c28c930f2ba1da846946924"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0377.jpg": {
+   "bytes": 354159,
+   "sha256": "06596a17334314f9d854aa54c95698076970bc0ed30669e33d7dd08d63ff31b5"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0378.jpg": {
+   "bytes": 352468,
+   "sha256": "c25048f92ba0013d481e344c9f76fd3c224012ba83f05ca89883a2b92f0debe4"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0379.jpg": {
+   "bytes": 360370,
+   "sha256": "ce86e0393e916ee7d97347a5d5a61f000697fadd2aff3141dd15f2954cec84f6"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0380.jpg": {
+   "bytes": 344917,
+   "sha256": "843797ff1edc2d1de09b74f6ef76d4bcdb515b935f0c06e15cbcd9af5f17ad18"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0381.jpg": {
+   "bytes": 341766,
+   "sha256": "afffdc22db90c11c0760a7ea1e38af96d989415c3b31343342673d800dc3d28e"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0382.jpg": {
+   "bytes": 343541,
+   "sha256": "1b2c469ec7448dd9a96f322f6ceeeddf173ef8b61714bc9790ebd7e53fd2aa81"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0383.jpg": {
+   "bytes": 348721,
+   "sha256": "3109d74d80faafcc9abaa0dbd092748135fc3117669eb4dcc5d6332fa81e2a21"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0384.jpg": {
+   "bytes": 341274,
+   "sha256": "8855866ddb6f3640b0a7e624f0f8af5aadd3f7048590990c5c886162b36dffec"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0385.jpg": {
+   "bytes": 412304,
+   "sha256": "dff36b15823c70453d8c61d08b51cdb6859b815629b52427e8103455fa465c52"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0386.jpg": {
+   "bytes": 379362,
+   "sha256": "fc3e1c221500af19c8d63cf191b5f24aaad22dd80e4f2d90437cb522497921d7"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0388.jpg": {
+   "bytes": 300197,
+   "sha256": "e3dac82feb58e605685b0c38259d905b1356ca783f5d652b61732a78ef24401a"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0389.jpg": {
+   "bytes": 329405,
+   "sha256": "6fceada2af3a24d21cb456500a4600593c5b426341980fb35f196bbc62a75dc4"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0390.jpg": {
+   "bytes": 321715,
+   "sha256": "94414cce4a41a5b609d05c1cfe2b4a1cf3ff7690d35eabc24a4033dce3d99749"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0391.jpg": {
+   "bytes": 317676,
+   "sha256": "e5b91047bfd59de039c0950217ea3eedbb5807448d1229f6730a265a068e90c6"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0392.jpg": {
+   "bytes": 322784,
+   "sha256": "f805f5a82ab86d8034d1e1804effbd5b81f1bb7f29f8529ed3ec62ba35235313"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0393.jpg": {
+   "bytes": 335599,
+   "sha256": "05a55a338832d8c642db8730d0692da7fd95292c7d5678ac5e11deeb41bcc66b"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0394.jpg": {
+   "bytes": 325670,
+   "sha256": "734ba7fc2162bb5332c4304b72f1b228aff29c2c43769ea0c43ef78a90cee712"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0395.jpg": {
+   "bytes": 327971,
+   "sha256": "ba03a1366b03ecf3898d130be5cc239c660d81a7492bd3a233470143509e757d"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0396.jpg": {
+   "bytes": 373712,
+   "sha256": "2cf5a7f88b878c68da3bdbe8066d14038d7c612c939a09c4dbf96937420a1fda"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0397.jpg": {
+   "bytes": 362397,
+   "sha256": "0d8dcd4cd27da20583f0e66d5388f52b8a8bf6b47da8bef80e4d27ee413ba7a8"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0398.jpg": {
+   "bytes": 378666,
+   "sha256": "2197eb9b652121562d59138be871cc8f74a4286b6c21430287ad620669a9f594"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0399.jpg": {
+   "bytes": 368113,
+   "sha256": "057f4b7113ac20889cef413fcc5a145b6b5af3d354096f24568727836284260a"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0400.jpg": {
+   "bytes": 365887,
+   "sha256": "043d74b37cee1ae53a925cc53f041f3f8bcb3a598093e37b2e479f587479861e"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0401.jpg": {
+   "bytes": 364440,
+   "sha256": "737ccc21e255651ee07b2e7f9660b361a12572adfe8a272f33fba180e9df8ca6"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0402.jpg": {
+   "bytes": 390899,
+   "sha256": "ac629a10b2f7732cfffff1cbcef2c046140ce3958b8f552d35ca33b7bd63c68b"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0403.jpg": {
+   "bytes": 375739,
+   "sha256": "02fb4194004d191ca121107a5de6da633c95ad7b2a9e407641f2f95b04c882ef"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0404.jpg": {
+   "bytes": 376570,
+   "sha256": "262ecefaca15ead5d982e5ad5fe2352afe8f1792687be96ef4eb88e326cd7a1a"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0405.jpg": {
+   "bytes": 361047,
+   "sha256": "f9b09d04bee4209bb1569edaf59e54e0f1d779529db036e39dbb8afe0f9dbe78"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0406.jpg": {
+   "bytes": 347877,
+   "sha256": "567429bffc1fc92661dba962dedfa77b6ebfdf0d76538fda7d953cb1306065c5"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0407.jpg": {
+   "bytes": 399164,
+   "sha256": "992c1ff3cb495f536dc0a4cffe6f99e4abe5d82e211874d1ff3db079b7503a7f"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0408.jpg": {
+   "bytes": 369829,
+   "sha256": "87416968b3eb075357ab1e9ce65d9c0df172e2371e923bbb2724cee0e8e1bb8c"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0409.jpg": {
+   "bytes": 348967,
+   "sha256": "866352f08780215774ecffec82007569448f9d98df01650a4a42a1830667700b"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0410.jpg": {
+   "bytes": 336674,
+   "sha256": "43bc471f67b055ec668ffc3e4f1b1728fb9379648b2008fca9d3cf510c88f40a"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0411.jpg": {
+   "bytes": 327967,
+   "sha256": "1d20b17548bf368686b070cbde45b3004df69405175d39a42198b42f14e89784"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0412.jpg": {
+   "bytes": 327071,
+   "sha256": "f36b154c9faf8fdb5ac272bb8ea073f2f768623c1195188eab727933c580a4e9"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0413.jpg": {
+   "bytes": 332167,
+   "sha256": "92558e634f5a242d16998debb8a215483dca16de631884b700cfd9f803b0fa1e"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0414.jpg": {
+   "bytes": 310907,
+   "sha256": "faa5bc96aedcb362d60d82acd6f5ba2b75fb840a770fd50e99334cbe5d32b8f2"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0446.jpg": {
+   "bytes": 248226,
+   "sha256": "db0220decb41752be9308768422c47f9022c99dc289fb864b980400bfb28e620"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0447.jpg": {
+   "bytes": 248372,
+   "sha256": "669ff1255d1be33f42a7aa9748b85fb54b27e7bb6a5362fa32469afe9db6ce58"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0448.jpg": {
+   "bytes": 229206,
+   "sha256": "700fd465dc054d7501b4e84c30fcdb96fbf657289f24e8b416a5f9d47cf14436"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0449.jpg": {
+   "bytes": 360482,
+   "sha256": "25126084374fc2c04d91ed2609205b35fbfca038b0716f0dd649ab8341c66ffd"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0450.jpg": {
+   "bytes": 244314,
+   "sha256": "e1087f9beacbda2925955e074a8f482dd08d36ccfe98a344f6fd3e0c5bff2ecd"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0451.jpg": {
+   "bytes": 235712,
+   "sha256": "c7aeec74d40012510c0dda574e60db1bd6b16703a999d58c7a324e175daa97f2"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0452.jpg": {
+   "bytes": 218462,
+   "sha256": "11ed5ee82c10158456ac2458d51a3d2d6dee5384f05f1f3c631a36eaa0d68922"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0453.jpg": {
+   "bytes": 232951,
+   "sha256": "a3e194f92198653941a44fae8a9a272f1bd732e36b73419506ed4db6c605badf"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0454.jpg": {
+   "bytes": 227395,
+   "sha256": "b59e26b987c3bc8da1b53ca1283bc83600f1042f06b94d138298b84ebb5ddde8"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0455.jpg": {
+   "bytes": 246979,
+   "sha256": "89978d006c1882882c0716595b0eb762fb531830788077422839f5c0e4fc79d4"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0456.jpg": {
+   "bytes": 246732,
+   "sha256": "cbfc2a62997ef890c096e501be913115f2db2fff24a080f74b36fb64aa7cf6f0"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0457.jpg": {
+   "bytes": 265714,
+   "sha256": "447e9d8479a941ddf0e59e3c1925953ae84be0de24c35f178dfceda67c1abfe9"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0458.jpg": {
+   "bytes": 260578,
+   "sha256": "5bfd310fdff546ff8a83cc83fc3d5788a11cfdf76caf9d28a252f666e1681aa0"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0459.jpg": {
+   "bytes": 276355,
+   "sha256": "c685dcebe40cdf6f94b08791959113037419be040cb6bbe04479f98e938c5847"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0460.jpg": {
+   "bytes": 329286,
+   "sha256": "13387c3d51a7d489ee3d6d50d14d96a6403de1929b3ad0a2d805669d9ef6de5a"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0461.jpg": {
+   "bytes": 310566,
+   "sha256": "2fe56e52616ffa0589aca978236525932ca90fb96dc995be706183b948409182"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0462.jpg": {
+   "bytes": 292984,
+   "sha256": "b4b86e40504bed22635468fd433ae9907496a3cd181c761f0e2df46c6d3bf4ab"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0463.jpg": {
+   "bytes": 305407,
+   "sha256": "cb056c16706c081be45f0aa16962d6437af3a85320faad25339eeb18c3c1ee14"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0464.jpg": {
+   "bytes": 296813,
+   "sha256": "5f14254520c2a79c356c290b58313e3c2fc03334903c4586bf9611543cf38907"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0465.jpg": {
+   "bytes": 309884,
+   "sha256": "9c82e0945a1fe166a0bc0fd960ff17890345fea35b5d176ebf05fd88e5eb0cc2"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0467.jpg": {
+   "bytes": 359122,
+   "sha256": "e994a0a6ffbe3e3c1461e0c5074a2d142976f8f564f21883d6393af2c6a9c64c"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0468.jpg": {
+   "bytes": 358716,
+   "sha256": "6682fbb7782e5b74cfdb91957df4954d73a676c4d3dd7421670b33731c16c84c"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0469.jpg": {
+   "bytes": 339901,
+   "sha256": "6faf45fcf3def175e51324224ccf4c5afb16cb53d20288fb356130d2d37d7415"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0470.jpg": {
+   "bytes": 352204,
+   "sha256": "d99a6eeefa558640b0890b6ecaeb9e3b28959c997171ae041cc373dbc90ad45e"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0471.jpg": {
+   "bytes": 400037,
+   "sha256": "193aac1a7b06245322e3f24d251a618ecee94512518832ffcae4ddde40149f1b"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0472.jpg": {
+   "bytes": 372663,
+   "sha256": "87c718fb4332b6ba453b028af769e8ceb06eff4930eef9251a195f3422b9acd4"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0473.jpg": {
+   "bytes": 383648,
+   "sha256": "1997b22627002c008c16a8953ab654e61591f6e3a9b399b474be79307c24b98a"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0474.jpg": {
+   "bytes": 363132,
+   "sha256": "0a2a88d7620ef55701ad70a31032037abe84712dbaa5a1e65318128f4019296f"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0475.jpg": {
+   "bytes": 358611,
+   "sha256": "33045c7d67b70bfb52f4bbeb620514fefeec72f960786374dae253ed975abb4b"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0476.jpg": {
+   "bytes": 345224,
+   "sha256": "b59333d94802a95dc843500e04a772fb0d853bdd41a749a91bd13c9239655a8f"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0477.jpg": {
+   "bytes": 364580,
+   "sha256": "5b594654d9137f73025a6b7a9259d0de19995c15ac785b0604dfb6a7a5c9c7a1"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0478.jpg": {
+   "bytes": 342137,
+   "sha256": "4e8c1d9120ede7927b651b9511f46e3359f6772dd35dc73d98a2d69cb69738bc"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0479.jpg": {
+   "bytes": 337234,
+   "sha256": "704812fc9df18fb11e575324ef1649746d5b39dda2ab25a92ecc3f4204a31955"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0480.jpg": {
+   "bytes": 335436,
+   "sha256": "61681404826620ab34772e0939cb7eae280b05dcb4e7b15e74de768e32b4f604"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0481.jpg": {
+   "bytes": 472015,
+   "sha256": "da790005611dbcd428c7f5361b45bf9cb134e4f22bf5f687c34c15174bbbdc0f"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0482.jpg": {
+   "bytes": 385359,
+   "sha256": "bf13dd2bee798dae6350516c1a9210503d1deb60d17ad8aec347c768992dc56d"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0483.jpg": {
+   "bytes": 356706,
+   "sha256": "fb58439e808f75eb4149aa6850b7422b9929d8f4901b7ee9df1821fe1b86fd87"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0484.jpg": {
+   "bytes": 355738,
+   "sha256": "b80f8704f78c92b8203f1239cd9656c044d1fbb30b0f3023c76b94873334824d"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0485.jpg": {
+   "bytes": 366397,
+   "sha256": "31e1861891972f3a22f24c37380a9d2edd7b1fbbe60d3ca488e3b9dc876f7dd1"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0486.jpg": {
+   "bytes": 350539,
+   "sha256": "7e2bfca1a8f4bcaa97dd44dae1d48414ff2d5e9014aacf2c8266a525d59de24f"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0487.jpg": {
+   "bytes": 338571,
+   "sha256": "8ce136db9f73b71a7d68a2ea224b70c981972963c46d8f9a0e53d45dcc8f1db1"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0488.jpg": {
+   "bytes": 334303,
+   "sha256": "8f1e2146a9055b9a0a279a8a8d6709dc2f8971fc16e4a7b831b730f633ae42a0"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0489.jpg": {
+   "bytes": 342788,
+   "sha256": "f3f1c535540d7dcf1e6801223750539fcc3ed3533373e818066c2283f1f30148"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0490.jpg": {
+   "bytes": 333663,
+   "sha256": "e59821bcbaf92f09fbb0f38e067bcef7d3e10c2e7d840ffe9ff8acda024bebaa"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0491.jpg": {
+   "bytes": 326555,
+   "sha256": "6a56afcdb8270e623f3c47606fe41589eac8568f6be5044d01c03850d470bb56"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0492.jpg": {
+   "bytes": 406378,
+   "sha256": "f67557db840e929db8a12d5fa87bc24ff03a7cd672be8e4d1b313f78a73efe24"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0493.jpg": {
+   "bytes": 383233,
+   "sha256": "c07309a97e73710c21436d2abc4b909d8f0636be811437a8b9ace1e67fdcf0af"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0494.jpg": {
+   "bytes": 367518,
+   "sha256": "69258599e18aaa70bf3094fe58fa25f1fdb5b64d8cef93ed2a4b681a651b47eb"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0495.jpg": {
+   "bytes": 337715,
+   "sha256": "4349a17620aa9677bee8e3996baf44bad64deb5b00504c2b110593a91ef30d13"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/images_video/v5_0496.jpg": {
+   "bytes": 315952,
+   "sha256": "38b505c77eeaa0864199f000ae4c8860ec46ff954017db93fd3bd152d2518151"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/README.md": {
+   "bytes": 2073,
+   "sha256": "0fb861b460f049c33c567b8413a8fa8bfec06086242695a4178b77bb0fb1a250"
+  },
+  "Panorama/places/torre_de_belem/photogrammetry/sources.json": {
+   "bytes": 43707,
+   "sha256": "4269c5dca45ade2db006a1293ae9f4b3736d042d116701f5767e4b17a245b057"
+  },
+  "Panorama/places/torre_de_belem/README.md": {
+   "bytes": 1361,
+   "sha256": "729ccfb43349a44e25478d9c99739ce7b71535c51f97e22f6fb976dfc461c23a"
+  },
+  "Panorama/places/torre_de_belem/tour_360/_test/cap.jpg": {
+   "bytes": 751007,
+   "sha256": "20dff63d33c0337422882fc576e8681bbe2924cce3436126e337875d1ec7ab6a"
+  },
+  "Panorama/places/torre_de_belem/tour_360/_test/convert.log": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "Panorama/places/torre_de_belem/tour_360/_test/t00.jpg": {
+   "bytes": 515832,
+   "sha256": "d6277e53a982efef4f8456fc3dcca92d04eccd281ab37bc921c601ddf0e07604"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_0A915F48_2FDB_8B3E_41C1_C2D852EEAE36.jpg": {
+   "bytes": 4255520,
+   "sha256": "a2dc15817b53b9f4b9b6edb42e5100f87cf2aa71d3aaa12323a04477e0d39be8"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_0A917372_2FDB_7BD2_41A8_FC0852A2B7EF.jpg": {
+   "bytes": 4537739,
+   "sha256": "8835aece5e96d2843856fa8e8baadc4d6e819083e51068f4409ae95ef327bbb1"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_0A92CAA5_2FD8_B577_41A5_5F84BC5FEF96.jpg": {
+   "bytes": 4169036,
+   "sha256": "efcb449edc3b08b19ab4c9f43a6e96bd20b175bd7b87c99707e244fd4d137e18"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_0A92D6AF_2FD8_9D72_41C5_DDDC759C3EFD.jpg": {
+   "bytes": 4301596,
+   "sha256": "9b75b100def8dba7012ab77955d52f034d0a5ca1f01732ce81fd201d3e3c45b9"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_0A92DE29_2FD8_8D7E_41C4_36925687B090.jpg": {
+   "bytes": 4115256,
+   "sha256": "cda9bd2a42f19e812e48cf80ac74e5af3646fc692ebcab7b976186b13794fe9f"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_22010345_32EA_4CD9_41AB_7DBE3BAFFCFC.jpg": {
+   "bytes": 4125013,
+   "sha256": "2a9567a484f35ec5c995d0c69b3ca3837d168ec49de171e9b2cf3f3032969538"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_220126A6_32EA_3458_41C4_F1DFE8D012B0.jpg": {
+   "bytes": 4501492,
+   "sha256": "65695b752f54b4df81faae92efe1f04841367f7c8b87363e93d679730e625707"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_220176D5_32EA_55F9_41C5_4E85960FFDA6.jpg": {
+   "bytes": 3561922,
+   "sha256": "25217776967720cf6e92e376a9e21f392ac8e11ad1e16114e191390283e09ebe"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_22017A81_32EA_5C59_418C_019B617EBE9D.jpg": {
+   "bytes": 3049799,
+   "sha256": "9c506eab3a8ffc01e818c2a200f358d813d261e18934da4d0d15bd138b6554fc"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_22019EEE_32EB_D5A7_41BE_1A4D11C20757.jpg": {
+   "bytes": 3170829,
+   "sha256": "df7b67ba6cb2367c2103990f4f52f360886949a0c88ae4f5a4a16c47e5656378"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_2201A9DD_32EA_FFEB_41BB_F3532F27A740.jpg": {
+   "bytes": 3108032,
+   "sha256": "c3bc5860c49ad5ddf9e6fade63bb56f1a3b1499ef84ec3f768bafad9034d8398"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_2206387C_32EA_5CAA_41C5_9A4CB2FDAFA5.jpg": {
+   "bytes": 4069269,
+   "sha256": "005795bca423ee9eafa10bdc69fa6278f6f3e42f9de0d2345fb4d605577720ef"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_22069D41_32EA_74DB_41C2_6C14A70068E6.jpg": {
+   "bytes": 3467137,
+   "sha256": "3706fd6e6454a5081bb394cb0523021ce0dda2af1a3b245f30dffedb4bacaf0b"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_2206DE65_32EA_34DA_41C8_861990D7AC04.jpg": {
+   "bytes": 2879471,
+   "sha256": "6368cd15d3e6dcbde8c48210fd5b216ce25eef969df9951b395faa1f4b351999"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_226445CC_32C1_0EB0_41B3_203F914BC680.jpg": {
+   "bytes": 4400010,
+   "sha256": "0329456dba94afaa86d43f38717731fa83e6228b2634676ff8f6bda179b27977"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_2266CC08_32C1_3DBF_41C5_393DC9A7EDEB.jpg": {
+   "bytes": 4498897,
+   "sha256": "540da354e0d32c9d992c954d048e331da9f85e38ec39c02a7dd578a5410a684d"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_2267EEC7_32C1_1AB0_4171_1D2C32BB37E4.jpg": {
+   "bytes": 4197959,
+   "sha256": "eeada6d3eb0a50832d0425f507d9cc745fc3c5531b71a19fa5ceed2da2d91b4c"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_227495C5_2E39_BDCE_41B9_3BBFF1F83D47.jpg": {
+   "bytes": 4221647,
+   "sha256": "21bcca46469f12efd12f0d3c43d48d77cf4b95931ee35f921cae8d86a8d5652e"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_2274BA86_2E39_964A_41C4_FB68270A5AD0.jpg": {
+   "bytes": 4394294,
+   "sha256": "e0e773f193680fc65af9fb8a2437000289131ea81a9b8448c2532bcb9bd2614d"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_2274EB27_2E39_964A_4177_DF421256DF0A.jpg": {
+   "bytes": 3871810,
+   "sha256": "36ed76c1e1e405879d1ae9a1d0ff3032b229e3a2a89f87300ec1abb32476d791"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_2276BAD5_2E38_97CF_41A2_BFDC704949BD.jpg": {
+   "bytes": 3236780,
+   "sha256": "40060378d6117eb1913e84c745dc7f5a6bb56d7b9da33eddd17b87a938faf640"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_22771F1B_2E39_8E79_41B5_11703FFE459C.jpg": {
+   "bytes": 3702502,
+   "sha256": "7c63eb38a99d62c4db7fcd92c5370d9bdbed7e391f0a3f37e0be77bfe0717dae"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_227724AA_2E38_9258_41A4_923E819A28DA.jpg": {
+   "bytes": 2980950,
+   "sha256": "05ad456bdc5d927c347ba17642accca47aff660f944091bcc9bbb70fdc180ed0"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_22776254_2E39_96CE_41B7_0CCAB6C8BC9A.jpg": {
+   "bytes": 3161880,
+   "sha256": "6fd1863c9761cb0c53545d5228512a19c6adf6c3ecea3efeae4dc5b02ec790f2"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_2277682E_2E38_B258_41B2_F6599CE1F7BF.jpg": {
+   "bytes": 4660939,
+   "sha256": "ba6e63536127e2f91d49a87f85bb96fc4a23c13aee759c72c031a9ede101eb5b"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_26A6350C_7B8F_FFA6_41C3_687FA371639E.jpg": {
+   "bytes": 3137564,
+   "sha256": "df4be787a2da5ed77bca6460ab42d39b486d1d4971d2b41ac2ad9fc90b9ec7a6"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_26D769C3_7A8C_9731_41B9_0D69F5217A26.jpg": {
+   "bytes": 4344585,
+   "sha256": "974611b27fd56a97060d72bee331797fbaafad824e090a1b029eb5ec1b572357"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_274BE3F3_7AB7_9B0E_419A_C637FDD87E07.jpg": {
+   "bytes": 3782549,
+   "sha256": "2a69b42317791788f0b2e8a8b31d62c88da1314dd6be009a86a1d486b33b27ab"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_2A4DCF88_7A8B_6BF6_41CC_2B9253E1A2D0.jpg": {
+   "bytes": 5441158,
+   "sha256": "0953f4b057bc805f3bfb4371cc3f1480a981f514bbf6090fae2d40d650e8ff19"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_2B2C39A7_7A95_974C_41BC_E3CD6EFFFE5F.jpg": {
+   "bytes": 3630939,
+   "sha256": "68050614e6522a949700e88d8f5bb6575b4e4e7f7dfbe92853170ae1b180a0f5"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_2B6CE1DB_7A95_96EE_41C8_B51E00814FB2.jpg": {
+   "bytes": 4028727,
+   "sha256": "6f12789816b76728cbe766df52105baa35952c853120f130ecfee4ec5699c4e2"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_2C7019BB_0BB1_733C_4165_9363CF9199ED.jpg": {
+   "bytes": 4265651,
+   "sha256": "120775955869835434a15d21b74ba7dd712b99ed79749494cdeb18cb85a5aed8"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_2C7024A0_0BB1_51CC_419E_BAFB8C5E94EA.jpg": {
+   "bytes": 3198156,
+   "sha256": "216282f2c582a2f12c57864c0fa422e9ee626c0b208e2f852778139dd5340937"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_2C704EBA_0BB1_513C_4191_F0E355AF63FB.jpg": {
+   "bytes": 4207381,
+   "sha256": "8ed3e2e98f0a336f7276fb70813f57d003b365831e00ea4d7ff878b07357f372"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_2C705A06_0BB0_B0D4_4198_2637EA345BF1.jpg": {
+   "bytes": 3426838,
+   "sha256": "2af97326fa7cfc1e99ae995cc276a4769747b11a7464dbe4a839b4c9adf6d048"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_2C705FCF_0BB0_CF55_4183_C35C9BC0DE98.jpg": {
+   "bytes": 3336196,
+   "sha256": "0c091d63c023c67ef16dc94a3503ccd00e6af0bca998c23e1c616550199b90dd"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_2C70F960_0BB3_D34A_41A1_D56B55866D97.jpg": {
+   "bytes": 3218478,
+   "sha256": "587dba24969bc659e81bce536ef1338af919257627ea1a618561f288d0a9f235"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_2C73B478_0BB3_F139_4197_C09729A381DA.jpg": {
+   "bytes": 3336355,
+   "sha256": "d536a010d3e9ad6652ba24d74792e739f6d4e680f2c8c2fd8b8ddaf837f3aa03"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_2C73BBB9_0BB0_B73A_4155_F0AF7E9D68F2.jpg": {
+   "bytes": 3030227,
+   "sha256": "61dee1dce6e0881d1242734414f7d0222870ecf7d2385d21e218ca275dc5f684"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_2C73F090_0BB0_F1CB_419E_159BDCFD8966.jpg": {
+   "bytes": 3118587,
+   "sha256": "1d0ec1d18c927be1a67dcb561b4ac85dd624a2b10fecc11f4342a3a600d86cd8"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_2C73FE6A_0BB3_B158_4182_3BA7B2342F02.jpg": {
+   "bytes": 4245703,
+   "sha256": "c97bb6ae0e1cab728eafde9e5aaa3b201e24c2417afdae1b2725fc0f5b520bf4"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_2D4D1720_0BB0_BFBA_4194_3127B30C2180.jpg": {
+   "bytes": 3400948,
+   "sha256": "4b0ec21708b55b873cb0f1c7408b68a4dad27c3bdab04da79505069299891a1d"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_2D4D217A_0BB1_538F_417C_225B3A6D428A.jpg": {
+   "bytes": 4221659,
+   "sha256": "e9d3a2b71a9fd3102b3810b0ad6028673052ab565e4aab3c0f1b86f1165e6f76"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_2D4D3254_0BB0_D19A_41A1_6192B4181C4E.jpg": {
+   "bytes": 3232561,
+   "sha256": "e206ef3513553726acc3e8776b265b7d9c8a3c16fafe3b455889aa9e8f258ade"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_2D4D4B80_0BB0_B779_416D_AA7DE2D3F640.jpg": {
+   "bytes": 3886044,
+   "sha256": "4bdf3483fdfe902d56db2a84c8f6b56b56e505b943b294a3f0e1cb8ff8b85062"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_2D4DB6F7_0BB1_7E85_4170_D812EC341D39.jpg": {
+   "bytes": 4003618,
+   "sha256": "409b421ba2e101c7472be9a3541f097598673667da47b7e3fada9e577f2a8377"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_2D4DBC8D_0BB0_D28A_41A0_8796F2574C3E.jpg": {
+   "bytes": 3373227,
+   "sha256": "6694d2f1028c8765f72861d9ef7f64e7749329a8dcf8014fd97f9166fb1f3713"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_2D4EDFFF_0BB3_4E87_4162_71B0A24A9C5B.jpg": {
+   "bytes": 3447889,
+   "sha256": "5d64040218c0864cfbd20365fbfbf1a49cc9d2d6405631c36f98b88becf8c30f"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_2D4F11BE_0BB3_7288_4187_59786CDC7600.jpg": {
+   "bytes": 3545895,
+   "sha256": "7216b3392864d3b4ef8f68884a638e2d0947e81e72e0eb5be8ee7ec68e2faad7"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_2D4F3BF6_0BB3_7698_41A2_4A46ACADD8BD.jpg": {
+   "bytes": 3480860,
+   "sha256": "e815fb161b2a1eab7b6c402ec7e32b640e4a55ac960b8abcb9757a0bc48a7178"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_2D4F71F8_0BB3_B288_41A4_BF43A5AB0529.jpg": {
+   "bytes": 3574166,
+   "sha256": "e14c4ebecb57cc83ae343c04d1d861495ad41298bb098d22086be4eb7250050a"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_2D4F7753_0BB3_5F98_417E_4AAE6C7B6936.jpg": {
+   "bytes": 3206598,
+   "sha256": "845daabc1d38b7578c5f6753ee58824461ab927c9eb543631229182a30569a19"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_2F2F71AB_5DED_947E_41CC_A10FB854954B.jpg": {
+   "bytes": 4059677,
+   "sha256": "66012cf783a28043d9db7d31bd01df719f9746e0c29be63c3d7e15144d871b97"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_2FB9DE8A_0AF1_7084_4190_282AA9F93056.jpg": {
+   "bytes": 2760693,
+   "sha256": "eaea1f89d76fd46dd8856168dd1133e9b564f9613c09f09ffa4cd94bdba7bcba"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_2FBE6892_0AF1_D085_41A2_364FC83E1F82.jpg": {
+   "bytes": 3527072,
+   "sha256": "73d4b6e0f31410d7c031a3ca6dce8a449dc80026b0c100b09f2da1b018cded86"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_2FBF5417_0AF1_B78B_4162_268235A161E9.jpg": {
+   "bytes": 2876300,
+   "sha256": "e851965cac3fc0162c1122246a3fded27524ad146208ade03917f603ad6639be"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_2FBF82BC_0AF1_F0FD_416B_A0BD0CFFD2AA.jpg": {
+   "bytes": 4085194,
+   "sha256": "ef552adc3c6881545dccdd6fdece078b2b3e79752984c422109a0bdfb268ee86"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_3F890DD5_2E48_8C3F_4197_9A9D56D17633.jpg": {
+   "bytes": 4451244,
+   "sha256": "066acfaf2867435240cff90bc7718c7656b49036b25dfc2872296ad66a1efaf8"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_3F894814_2E48_943E_41C3_79954401EB17.jpg": {
+   "bytes": 4573878,
+   "sha256": "2ae94cc790c3a78f0f099ccfc0f5938b2d0aaeb79a12f7223ff9e7421fca0783"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_3F89C38D_2E48_B42F_41C1_C317226A07AC.jpg": {
+   "bytes": 4209994,
+   "sha256": "7fb6043e365cfb5c34a4d2d40df349478be4c47260a7b30266112ea22fa997a0"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_3F8B21EE_2E4B_B7EB_4198_98448CA3133B.jpg": {
+   "bytes": 3938246,
+   "sha256": "dc3397b531df103b75c1b16570ca4a86cdb3aa3cb31e0f51f574534291f9549b"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_3F8B371D_2E4B_9C2E_41AB_864C6A3AD7A8.jpg": {
+   "bytes": 3920692,
+   "sha256": "3f1a9580f0d174d1bab4149396ccb4aadd09fec33de64137dc47e3ff562325cc"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_8E917606_8110_A4A8_41D6_C62C9C7ED7E9.jpg": {
+   "bytes": 3470167,
+   "sha256": "52fb1b8d53a5b2f61f59f6bfe9a1eb1469187a62c2819b95b2603435579db519"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_92A3DF2A_83B0_44D1_41A3_70594CAA32F5.jpg": {
+   "bytes": 2606094,
+   "sha256": "3a89cda5164e7019c8f2c8de78633d6514da34733c957f101b6bddf4d6eae9d6"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_92DABA83_8111_ADA9_41C2_C90FA20FDBFB.jpg": {
+   "bytes": 3343422,
+   "sha256": "a7b6903b8e53cc2a709e083656a8da72f5aac94b6d50fb1e98d2a45fb104e9b5"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_A133848C_8C9F_BB68_41E0_0C3E976B4E6E.jpg": {
+   "bytes": 3430295,
+   "sha256": "50bf293bd404781fd82117260b70105a225159538640e6e34721251da543ec30"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_A7AFA41C_8CA1_DB63_41D2_8C6C42BD8CFC.jpg": {
+   "bytes": 4700189,
+   "sha256": "09ca4f11da0bea8059433c2a2b329d788791f4331e10458d28d765fa03efc494"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_A91EE967_8DA1_6B36_41DC_74DD9BDC7D2F.jpg": {
+   "bytes": 3233485,
+   "sha256": "df9154b367575bde07902bc563ff7bcc9b11e607cf7482054956e88b12e9cb77"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_A99BB175_8DE6_BB7B_41C8_E2211985F634.jpg": {
+   "bytes": 3309740,
+   "sha256": "5a84d1ac2e04e6da216930ba33e58dd0f58738a88973c3883c72b8957ade2252"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_A9C19F1D_8DA1_A8C9_41D2_9B2A895CFB15.jpg": {
+   "bytes": 3148976,
+   "sha256": "a1d16294f9b9dbc91e39fc44d7fddaa53f05c33cb721e69dfc1dd192c8342c9b"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_A9E9A08C_8DBF_7923_41D4_3E0F31A05695.jpg": {
+   "bytes": 3367100,
+   "sha256": "05c3643e75d39147a853cd0c44c2d0297eb34ca9087f0640be0cb02e34505a38"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_ABA6150F_8D62_BA4B_41C8_07EAF37A25E0.jpg": {
+   "bytes": 4012944,
+   "sha256": "6528ce4f280ac9af8d1f19d12445450fbb9894049357b4c034e083880e8b345b"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_AC7D90DA_8DA2_F988_41C6_90DD82987D64.jpg": {
+   "bytes": 3120677,
+   "sha256": "1580567ce915b12d00c6cfec779fbac9eea8deb8d14d13e9ae9b44012996c690"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_AC818343_8DE3_B881_41CD_5E168ED43B5D.jpg": {
+   "bytes": 2736049,
+   "sha256": "fb83fa35425bae7027dfacbf79a97f2f40b8c54191d6ec0641ff0d51dcf2fa9c"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_AD187A73_8D61_A8CA_41E0_11F712A76728.jpg": {
+   "bytes": 3672707,
+   "sha256": "89e88816fad57361ac97eddb22c04d001641ef0abab8efcf1d3eaa2ff870c83a"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_AD2BB447_8D6E_B8D7_41B1_4DB0DEC84469.jpg": {
+   "bytes": 3460242,
+   "sha256": "40bfebc6db0de64d67cc10b8256208f135b1e5dba38a61a544044d5681798328"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_AF14F51C_8DA1_78A5_41E0_0D0DCA573824.jpg": {
+   "bytes": 3629456,
+   "sha256": "7cfbb84f41049b5270d24e06969966af9f447d3cf3092f01754777f7de1cf6a0"
+  },
+  "Panorama/places/torre_de_belem/tour_360/cubes/panorama_AF95F744_8DE7_588A_41E1_43ABD6B08B57.jpg": {
+   "bytes": 3818440,
+   "sha256": "003d5d3c27fef231c692ba4001be8cb280257cfcb972e0cf01375bd831294735"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/baluarte.jpg": {
+   "bytes": 1773477,
+   "sha256": "7e16f9a744600fb575f8389122355e9d46889b7e9ac06fe79685f9b249c0c7d8"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/baluarte_002.jpg": {
+   "bytes": 2252769,
+   "sha256": "c9c0f1342cfcd67422148e970bb49bcf3da0262e49234e9e72ebff153defea6d"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/baluarte_006.jpg": {
+   "bytes": 1696226,
+   "sha256": "3c1af895e2d6b8599c22a8e3aa2a096e41ac39f4f67c6219d787b58560e312ed"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/baluarte_008.jpg": {
+   "bytes": 1711656,
+   "sha256": "113086aaa6999482183cb5a0c5626e35eb6e0950276e95dff15dcf6ec0a12e28"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/baluarte_010.jpg": {
+   "bytes": 1821046,
+   "sha256": "6d35780f49eb894c1cd5bdb1b531fa4330ebfbc4ed9ac755451443fc6893332e"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/baluarte_012.jpg": {
+   "bytes": 1876609,
+   "sha256": "6fc18b7f9001c65c3363d997dbad5fb76ac3969e955ad74c8c1cc906e9454f06"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/baluarte_014.jpg": {
+   "bytes": 1624549,
+   "sha256": "3437f69131365b6b680f30712d2a143698374c4d0650b2ea5c20c05a19c59d8d"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/baluarte_016.jpg": {
+   "bytes": 1659001,
+   "sha256": "f7ab1d245be2457b1adc15bee850bcc90b3d9662899cdc584fcaceaaa3b0f2e2"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/baluarte_019.jpg": {
+   "bytes": 1776225,
+   "sha256": "771b5149408139bdc9add327ebe2ae5a2e5bda7255d85a6deeaf92b4f85c0fb3"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/baluarte_020.jpg": {
+   "bytes": 1857130,
+   "sha256": "5f4ff46ef925c82e54b4c23f087e9c6138a46a95ccf240008c2ccadeab9ed7f1"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/baluarte_022.jpg": {
+   "bytes": 2133045,
+   "sha256": "c6b744e36daa14d8a26efcc3f3b58539f7b9750f9d69d7ec3485604cd488fc12"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/baluarte_023.jpg": {
+   "bytes": 2207596,
+   "sha256": "52e673491ffcd2f29154e4768db8f01df0ed835ba9332ec2c50b325565c87593"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/baluarte_024.jpg": {
+   "bytes": 1724399,
+   "sha256": "61a801403b8e41b1fb2ad6df40e589e6c9b88b169c7872b6d6a134bf15185e14"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/baluarte_patio.jpg": {
+   "bytes": 2063373,
+   "sha256": "ad6e71bb4d5b4687af6cc2aaad60dd16273c97b0dbb209e6b6933ffab148c4dc"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/capela.jpg": {
+   "bytes": 2369910,
+   "sha256": "8633b1402ec1d2cf0f688ff5f7ff380f4c14489a13f41e3131a19682162478a0"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/capela_002.jpg": {
+   "bytes": 2398332,
+   "sha256": "9e3b837764664f2c538023043ef12bec8a2a491fde22bc9cc3b7ab434a33674b"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/capela_004.jpg": {
+   "bytes": 2237322,
+   "sha256": "4f9703b6f6ce84f8bc77ab0b0d5b8cf83576bdff9344d50b83daacab82506905"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/capela_005.jpg": {
+   "bytes": 2323195,
+   "sha256": "ce5932602dab2bb4a35c03216df4697cf9ce79074b1755fe0a06d5350542333a"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/entrada.jpg": {
+   "bytes": 2132087,
+   "sha256": "37a0964c2360b48f471ed3957b1caf0a509f57819b688080952640c849acbe03"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/entrada_002.jpg": {
+   "bytes": 1492715,
+   "sha256": "1cd5eae7f48a3cc597b8041508b325cfee0c5ceb538aafe3017f5df68b5315df"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/entrada_004.jpg": {
+   "bytes": 1521653,
+   "sha256": "27dd2f7cb55fcfc1b6f37e7a7d3c270cc5538591cdf48b378c3ae31f4ef614ec"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/entrada_006.jpg": {
+   "bytes": 1796211,
+   "sha256": "efd564e16ad80a1140a433e84116a029d6725337fe2771856e9e9fd5aea0e15b"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/entrada_008.jpg": {
+   "bytes": 2102949,
+   "sha256": "4e8091e232f6a9a4aed4cce9e678672b49f1c5494afdd7acaba066d8fc0b1c5b"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/sala_de_audiencias.jpg": {
+   "bytes": 1440506,
+   "sha256": "a2c52cf1aca5247889495111bda57d8ceb8b4bd85ba3223effbfdf289fcb2cc6"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/sala_do_governador.jpg": {
+   "bytes": 1366124,
+   "sha256": "a6b90044746bc449c3aa1331ea071bfaa4f19bbf8994bc4e578472d8c95b531d"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/sala_dos_reis.jpg": {
+   "bytes": 1653262,
+   "sha256": "7b71f6e629bc8a43baf5419292a6fb9f914a861f989503d095858f7c5dd43ad0"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/salaaudiencias_002.jpg": {
+   "bytes": 1749949,
+   "sha256": "b186bf53722a3b0f85bf037cfe89fbd7ef83a7c7c20f2f594bcd4d2fa29ab940"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/salaaudiencias_004.jpg": {
+   "bytes": 2152477,
+   "sha256": "530a7c86aa05b8217a5c5ef89ad531cb363b9a617ca730b9de8e9c4191ebac38"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/salaaudiencias_005.jpg": {
+   "bytes": 2211489,
+   "sha256": "e934a6fab07873fafcd28f70fca2af4e5e772c96cc345b63dd3152dff8522856"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/salaaudiencias_006.jpg": {
+   "bytes": 2303198,
+   "sha256": "5c8ae0cba1fcb6a874109f0370126304daa651ff3a7c02b3a37e24b697ebbd71"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/salaaudiencias_007.jpg": {
+   "bytes": 2392251,
+   "sha256": "3d929048d2891c30d09460b5508e0052aa1a544c5b11b992a333d0235ee86fa5"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/salaaudiencias_008.jpg": {
+   "bytes": 2259344,
+   "sha256": "b627d960f34fd315cb8b156cfb538da551734fc2c7e86dfd8bd17f1e351ccd3e"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/salagovernador_004.jpg": {
+   "bytes": 1727842,
+   "sha256": "595518af3b208367053cd71beca910f330109a1a9ffc54f404dcd45a604e2658"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/salagovernador_007.jpg": {
+   "bytes": 2258797,
+   "sha256": "00740931b4609add4ac27166dc1516ae06ddbe1b4abc42fa60c561ef6fbc0014"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/salagovernador_008.jpg": {
+   "bytes": 2189920,
+   "sha256": "a6f1dab94e32a344f1cbacf2ccb798d40cac2b25a075d3b02c28ab4f17d293e7"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/salagovernador_010.jpg": {
+   "bytes": 1923867,
+   "sha256": "a57a5ecbdd885c4cadadb6c861bbc80a66b4b18f2d7dfe6111572111cfa632af"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/salagovernador_012.jpg": {
+   "bytes": 1693348,
+   "sha256": "7b4c7ba8c191515b94b08323053684e335aeb7bb94c8143d9c61053c59f79557"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/salagovernador_014.jpg": {
+   "bytes": 2378706,
+   "sha256": "731f00a2bab418ce43e668d79a69a4bd11167cd90c0cf428bf7fdd7281164394"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/salagovernador_016.jpg": {
+   "bytes": 1898730,
+   "sha256": "f60e0ddf22c5a97e05f55ad6aa20b4250366d7d216e8816ac58734312fcf93b4"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/salagovernador_018.jpg": {
+   "bytes": 1609476,
+   "sha256": "93a8b0158a6bc26ebb327a418fffc0970e86ea19c352ce658971e05ba0cbb35c"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/salagovernador_020.jpg": {
+   "bytes": 2377688,
+   "sha256": "631d72af7bdfa55a8cbba0d2e8ac11c5380167996e82fd655710af5f94c2660a"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/salareis_003.jpg": {
+   "bytes": 1826733,
+   "sha256": "f3bf4e4d7d7ce12575889378866c8d1ba1596c2d4b51b1fce772949abb84ac8c"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/salareis_005.jpg": {
+   "bytes": 2218504,
+   "sha256": "e6d57e4a9c7cb34aa6c24213f9d506164e8cd721156164e35cc0530d6dc8d8b5"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/salareis_006.jpg": {
+   "bytes": 2408587,
+   "sha256": "86ab9d4aa194105bfffa55a090f10451d37d58d9ea557be6cf4c72d67be34fcd"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/salareis_007.jpg": {
+   "bytes": 2431089,
+   "sha256": "8810baf1641ab7caae7a35273e24486ff526383626900d279d8ef34d466924e7"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/salareis_008.jpg": {
+   "bytes": 2964777,
+   "sha256": "29b0c02a0a4b035f491f40f0f1ef4c10a53dcdfccffc8f522d5cd42387c10e24"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/salareis_010.jpg": {
+   "bytes": 2057627,
+   "sha256": "8098d3fb685e70c82a6221147ee5a32f5cfb636b2a49614349167a210f6aff4d"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/salareis_011.jpg": {
+   "bytes": 2078392,
+   "sha256": "271c1609faf5ca2864e015e9266cbb777aed70f6489b1eecc0cc521c73c1d262"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/terraco_da_torre.jpg": {
+   "bytes": 1532481,
+   "sha256": "3ae981b54208a41f41a719cd04f1adabc067379690545942850220e49c10324c"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/terraco_do_baluarte.jpg": {
+   "bytes": 1802963,
+   "sha256": "2c006cae69381b65449031f332d5f5dfe78120a7c278def1d3fcc524e3779758"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/terracobaluarte_005.jpg": {
+   "bytes": 1886029,
+   "sha256": "2100db9bd02f22495cf84220943e50450855bebd35aeae036d3d6e67591f0a22"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/terracobaluarte_007.jpg": {
+   "bytes": 1640234,
+   "sha256": "fa3aa33f822dbec29b2b714ceca7b37b8289735b15b295a1156b301a3cae4f29"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/terracobaluarte_008.jpg": {
+   "bytes": 1832841,
+   "sha256": "1a3d1e6b698756e42687ff869c77d67be00a4f5cc47af159063ddeaeac5ca115"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/terracobaluarte_009.jpg": {
+   "bytes": 1778807,
+   "sha256": "cc7284b1335387f12c0b7f2eca94e7c72525bac0f2623e197ea61b09ca83062a"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/terracobaluarte_010.jpg": {
+   "bytes": 1659216,
+   "sha256": "2b93044adae9772cf795a857c7b41307929b16dbfaf39decafc513b800a8ba4d"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/terracobaluarte_011.jpg": {
+   "bytes": 1724159,
+   "sha256": "a811f2385a25dd63342de934a51ea33a435e5e51b73b656ceae3fd3e9652aee8"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/terracobaluarte_012.jpg": {
+   "bytes": 1989488,
+   "sha256": "637908e069e749ee680fb6f2a6277133d31a04ce6756cfeb64d64e13a3b3ea8a"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/terracobaluarte_013.jpg": {
+   "bytes": 1798555,
+   "sha256": "3e4b0677cf7c3edc3964606150c1017fda670032ed044934ca8a8537b17c135d"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/terracobaluarte_015.jpg": {
+   "bytes": 1712930,
+   "sha256": "6e05e2b7ab21a6e53c2f33c17e988c79f35b8a450593c5966e18bf9a69bdb51c"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/terracobaluarte_016.jpg": {
+   "bytes": 1763149,
+   "sha256": "786b2d21e7611e043404e804d4aa5c89160ada82ea563ec5224560d40c607aec"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/terracobaluarte_017.jpg": {
+   "bytes": 1691555,
+   "sha256": "82c7fa7ef97c70717b84e81252c229b1b9b583d5cb2f55ba33192c165a32a2fd"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/terracobaluarte_018.jpg": {
+   "bytes": 2056535,
+   "sha256": "a173effc3b95fd84d2c49260cd6b51167107e60cca3ccaac66fcc360b3f0fb53"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/terracobaluarte_019.jpg": {
+   "bytes": 1769542,
+   "sha256": "fbbe66e46371e4e1589c8e73b8c53672814d32aecdc008477c59654b7a363114"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/terracobaluarte_020.jpg": {
+   "bytes": 1988158,
+   "sha256": "d5bacc87495e6f441b04159e996292ae3442489ff0a098b18f33b4605b0802b8"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/terracotorre_002.jpg": {
+   "bytes": 1621506,
+   "sha256": "b08ee67f33ad7c11e15d3f4023752ad356deb99a4062aaf00c162aeff29d51fc"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/terracotorre_004.jpg": {
+   "bytes": 2116055,
+   "sha256": "500bdccb3152c5ceb427c28b2ed10d005696e0beb16f55b3c2514ca71e9daad7"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/terracotorre_005.jpg": {
+   "bytes": 2053095,
+   "sha256": "10389ccdfdd3c3a7a3f3c8db78f951234ba8a8f56143b31089ab1ae4e924ef18"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/terracotorre_006.jpg": {
+   "bytes": 1821441,
+   "sha256": "4204aaaafb703488aff2adca04a28c2356ca51f5e363807e6b51bd56bb931bbb"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/terracotorre_009.jpg": {
+   "bytes": 1864928,
+   "sha256": "e892a59afe2fb141bf2a5dc7425fce8c5d7eecc3578c596ca2440b49c1f60e9a"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/terracotorre_010.jpg": {
+   "bytes": 2103910,
+   "sha256": "245c917defb3c5a9fce7e3b33a0e75a3cd86226f977152e1fa4358f557be7c7b"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/terracotorre_012.jpg": {
+   "bytes": 1632090,
+   "sha256": "6e4e7c5d233b7f5b3b0001b54db2c42bbf0ab4fa4f67cc2977b2f064c612ecd6"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/terracotorre_014.jpg": {
+   "bytes": 1859375,
+   "sha256": "bb63f96d0140d84a41e3e884d3429ae7c219da1b921325fe302180c18ad76172"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/terracotorre_015.jpg": {
+   "bytes": 2338884,
+   "sha256": "83f60f0e5f0fca9e3c80f2c4faf3e1f4a5cebe18101aa9311d36ed6c9d1d4624"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/terracotorre_017.jpg": {
+   "bytes": 1616602,
+   "sha256": "7372abd77a3a284ecce37c24004625920d1fe1625dce6e2a9157858788cd78c7"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/terracotorre_019.jpg": {
+   "bytes": 1822883,
+   "sha256": "4bc6700d9b5d86693ac2702baf145395cd8070cff0e452e962cfa976f2620e08"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/terracotorre_020.jpg": {
+   "bytes": 2203499,
+   "sha256": "fefc536e9605de1957be2c5d2f1ea958f61a4733068c045432a9497615679d35"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/terracotorre_022.jpg": {
+   "bytes": 1697257,
+   "sha256": "f10d4892a0c6627bda2a4353166250483a3bd57e8438a5571b6f8a4c04ea8c61"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect/varanda.jpg": {
+   "bytes": 1989108,
+   "sha256": "c8cd41097b60683b37dd78ca73f46fb96887ca4f7df45a5ff16f08ed9a8629ab"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/baluarte.jpg": {
+   "bytes": 565664,
+   "sha256": "514c445eabee5cf66060df332e5574500372898e8b02daecde20ecd8e2a56df3"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/baluarte_002.jpg": {
+   "bytes": 703568,
+   "sha256": "4145e12aa5c04bab2b8c6ef2e84ad114db8fc29e77bfee78a2b305c5d17f2778"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/baluarte_006.jpg": {
+   "bytes": 545082,
+   "sha256": "e8bf76d5435f231a664fb3bcfbf3f88461bfa4bc42613b316df36753733e8743"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/baluarte_008.jpg": {
+   "bytes": 546757,
+   "sha256": "027c851f20ac35fe8049eee0cc18f624324ca266d2d0232a7ad3a424c03956b5"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/baluarte_010.jpg": {
+   "bytes": 582260,
+   "sha256": "32a2ce648462d265664e0da8e3b8d26dcd4c9e71e16b0f2fb4504d7920c14783"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/baluarte_012.jpg": {
+   "bytes": 599511,
+   "sha256": "44160b030ae7318c5869d2bf884719b7640087a8005961112065ea7aa62a323d"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/baluarte_014.jpg": {
+   "bytes": 520045,
+   "sha256": "b5ac3784b3dc34b9b8ba94d7ae942cf275851f359b87a1642f8152e5022fa591"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/baluarte_016.jpg": {
+   "bytes": 534777,
+   "sha256": "d419306761367373efac6380d1477deb6b12f59aa002e8f350f938bfad5d2a2f"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/baluarte_019.jpg": {
+   "bytes": 560749,
+   "sha256": "7d932d3372cae4c97d753b350232634606277deb53a2f46321d939cda22bfab6"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/baluarte_020.jpg": {
+   "bytes": 585971,
+   "sha256": "803bfec5a489418db26e7e10e14f658a829a1b3a4b50ce2e3304505a4e7e7bb5"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/baluarte_022.jpg": {
+   "bytes": 684181,
+   "sha256": "7137d23be18127f4af17a94ca177ab1cde2438dbb45033634db3946adcaf093d"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/baluarte_023.jpg": {
+   "bytes": 704381,
+   "sha256": "6d36138dff23d420c3c0d0044174152952ebeb590c792d07333934c171143696"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/baluarte_024.jpg": {
+   "bytes": 553266,
+   "sha256": "6749cff66e94cee210f7281e9b9cbc0d496bca877de75dcdcca35b978d28ca18"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/baluarte_patio.jpg": {
+   "bytes": 659269,
+   "sha256": "81a77a9e6f9ebe3a2e5d1ec0f6674c9dd77c159370a188ca56e654f4c395a997"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/capela.jpg": {
+   "bytes": 751007,
+   "sha256": "20dff63d33c0337422882fc576e8681bbe2924cce3436126e337875d1ec7ab6a"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/capela_002.jpg": {
+   "bytes": 751673,
+   "sha256": "fdb75d736a8773b12b099232cecf2285593d0df52aef16d498f6df3706a4742b"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/capela_004.jpg": {
+   "bytes": 692752,
+   "sha256": "857c978cc83d79d57c01c3543ad1b3a257607eb63fc5b198b9698ab942425b5b"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/capela_005.jpg": {
+   "bytes": 726816,
+   "sha256": "23ba45f9d7b5feee88a858272a3dc3db198d5cbfe1c887104b0a9f2df7457653"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/entrada.jpg": {
+   "bytes": 679377,
+   "sha256": "9be74efa9e57c3b4d7b008866aa916c7837cd7239091add6bb8bb28f686a484f"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/entrada_002.jpg": {
+   "bytes": 494048,
+   "sha256": "18a159327362f08a1ac531581fc6513098cb1970338aee1214b34117b1a4a03a"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/entrada_004.jpg": {
+   "bytes": 505304,
+   "sha256": "c18a19ff0148973d76adcb4b82edfafc22c01813b9ee13f1838d34108249669e"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/entrada_006.jpg": {
+   "bytes": 581670,
+   "sha256": "0cf6183894a486d16d2c2808420a2dd3b227f578b1371e9a2f462f13f181b628"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/entrada_008.jpg": {
+   "bytes": 681682,
+   "sha256": "a8a2be99e3032c17d372a381fcf53d49050eb17f738ed3baf059eadbcdeebf7e"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/sala_de_audiencias.jpg": {
+   "bytes": 452597,
+   "sha256": "a281e3293ab46916baad941aa7bac78e7e9529b2f7f9771fa8f5076b30209b99"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/sala_do_governador.jpg": {
+   "bytes": 424768,
+   "sha256": "516b1842243ab925b5f8efc40d41ca459d9585543bc5cefdc65e686cf23d4fef"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/sala_dos_reis.jpg": {
+   "bytes": 515832,
+   "sha256": "d6277e53a982efef4f8456fc3dcca92d04eccd281ab37bc921c601ddf0e07604"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/salaaudiencias_002.jpg": {
+   "bytes": 539549,
+   "sha256": "abe623aabeec0f5a92b2e1b1c8eee6ed4925607de93d17af92f2f7c66809664c"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/salaaudiencias_004.jpg": {
+   "bytes": 665777,
+   "sha256": "3272d0c1cbc7a4b1a139469d2cabf44e0a84258410a5b1f8b66ff21acec0a9b6"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/salaaudiencias_005.jpg": {
+   "bytes": 684193,
+   "sha256": "46fd4f64b23458b897b1ae6447606fc8f75f267d07fc190a6134abf8a224422d"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/salaaudiencias_006.jpg": {
+   "bytes": 711964,
+   "sha256": "c052d0270159361bb90094ac8b79fe998f5f4a9901de30368f8b86b8e181e7ff"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/salaaudiencias_007.jpg": {
+   "bytes": 731169,
+   "sha256": "ef90a7c9e5cc37c622d2dd53efbcca10a4d5f32844cf3ce5dd2f9ac121a9b206"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/salaaudiencias_008.jpg": {
+   "bytes": 701322,
+   "sha256": "5add075bd76ede5ad27ad104a05550eaf0864b4135929a11a165647700985f1c"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/salagovernador_004.jpg": {
+   "bytes": 536340,
+   "sha256": "a754c98d109006d4e7bbfed105e89d4ac7862dda01c5d0fd993b4e1ecb0f192a"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/salagovernador_007.jpg": {
+   "bytes": 693046,
+   "sha256": "1fa5ae840072bb22207c64ae1a1f206a0ac48798fd6cd7231a6410fccfac29c3"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/salagovernador_008.jpg": {
+   "bytes": 678768,
+   "sha256": "055ce6a75ba285e5486aedd04a0f33b5f3033afc8bf480cdda9b57503a6307e6"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/salagovernador_010.jpg": {
+   "bytes": 582327,
+   "sha256": "2cc49a28831577681fe449be3960fdeb979e85a807192207ad8c564cfeb9028b"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/salagovernador_012.jpg": {
+   "bytes": 554428,
+   "sha256": "b59c9b62dfa616274d9d38ecb5d3772e388da6c726fd5d54e77000dc159196d7"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/salagovernador_014.jpg": {
+   "bytes": 749072,
+   "sha256": "230cd83b490415ad229b1e0c4826ec70914a0442cf7ab3d55561179a0656607f"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/salagovernador_016.jpg": {
+   "bytes": 585657,
+   "sha256": "85132ce96d62943e570c30a4b1da81757b793c315d10b110b32a28e5573ef1ab"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/salagovernador_018.jpg": {
+   "bytes": 529573,
+   "sha256": "32d17fd6db76c21f64fdd1e68c65580b6c69273e4b0a46ce274c58a0c14222db"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/salagovernador_020.jpg": {
+   "bytes": 750909,
+   "sha256": "87bc46a393410cbeae386774ba6bf13908c92a8773fa89e4fde5292a537aefff"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/salareis_003.jpg": {
+   "bytes": 558565,
+   "sha256": "d7ebb1d77ab59f1d2e39fb57912c364559558fa5c2c6b9bbca423243eefa083b"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/salareis_005.jpg": {
+   "bytes": 689971,
+   "sha256": "272a10bd505edbbfa91e7289f8edbe701e8a0a5247aae55ed999e3d51442dec9"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/salareis_006.jpg": {
+   "bytes": 753202,
+   "sha256": "41008e965567e369bb2bd7567806ef4cabef010a0026e0ee30728878276276ec"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/salareis_007.jpg": {
+   "bytes": 753009,
+   "sha256": "e799fdb30db06a91d774026e348c0a4a6bfc70f9b07b662fad594371e7cb7675"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/salareis_008.jpg": {
+   "bytes": 895031,
+   "sha256": "8a7ae2ad290ea0de8ab729c1fcbaf11fad73f2659e97cb7f719e0eed0937b835"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/salareis_010.jpg": {
+   "bytes": 653942,
+   "sha256": "c3ff8161d881b7724db1489d0998cd51542d2d148cd6b4d2121304e54b81e105"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/salareis_011.jpg": {
+   "bytes": 657860,
+   "sha256": "b29f6acf7ab145e89eb3073a88b82370061fbacd749b94e680bd97d1282752ef"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/terraco_da_torre.jpg": {
+   "bytes": 497386,
+   "sha256": "caac00e74d5fcdebdca8602c648d7aeed5035d231731577b187068d95bd6a4f3"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/terraco_do_baluarte.jpg": {
+   "bytes": 563599,
+   "sha256": "d0b67b82374a2b4fdd6aeed0959d25f82514994bdafb4aac1df24844ecb1a138"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/terracobaluarte_005.jpg": {
+   "bytes": 598322,
+   "sha256": "6e0bc0d245c34db7166b48ddafc8986ff1ab1e129537bc5408c5a47bd7199b84"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/terracobaluarte_007.jpg": {
+   "bytes": 520685,
+   "sha256": "0fd27cb540c0866c5f04f6736d0db53acf99a21b120c6e349112dfe4c5a66feb"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/terracobaluarte_008.jpg": {
+   "bytes": 583337,
+   "sha256": "85503c53165273c070845308256d2d3077df53ee8bdcd53dd40abe27c9ac0715"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/terracobaluarte_009.jpg": {
+   "bytes": 556662,
+   "sha256": "b76a3962f2ca9eee20c3908ca0c74540b1e50844e43de2bdf8d89952cd6c3bc3"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/terracobaluarte_010.jpg": {
+   "bytes": 528053,
+   "sha256": "1cd1f3cfdc098efa6e2062365ececcbc69d5b84011e3659fa2d8971c552625d7"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/terracobaluarte_011.jpg": {
+   "bytes": 543520,
+   "sha256": "ceb361e8e780d2264f01d3709de7d06c0eceee9acedc2097e5224a650899b1e9"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/terracobaluarte_012.jpg": {
+   "bytes": 605696,
+   "sha256": "cde079c1e2473240409e033eb8a01dfd11908245901f8ddecd43379c57bd241b"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/terracobaluarte_013.jpg": {
+   "bytes": 576267,
+   "sha256": "c3190ab9aacce4babffc9694772b8e93b7a35e127a9513be008562e58cdafbf7"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/terracobaluarte_015.jpg": {
+   "bytes": 544450,
+   "sha256": "8933706c8f37190dbf0501ebc5d15ba07976e19cdea457578be101c0c84a99eb"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/terracobaluarte_016.jpg": {
+   "bytes": 561360,
+   "sha256": "13a8ce87d2a623643a88920406887a48cac7be6e41e1ef980c72bf5f93adedab"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/terracobaluarte_017.jpg": {
+   "bytes": 533690,
+   "sha256": "2b37c3716e8538a1e734fe7dc41db306e5d1bc32302c5deaebb0da847ccbcbb1"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/terracobaluarte_018.jpg": {
+   "bytes": 630044,
+   "sha256": "20b639a7ff55c2202b8fb7a4db7db9e6cc580360a934014462784db1efca5a4f"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/terracobaluarte_019.jpg": {
+   "bytes": 553376,
+   "sha256": "ef92a2d0b517e0c1a1c285a8b7742a0d210a6bc1a97e63f4cd04e7925777af14"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/terracobaluarte_020.jpg": {
+   "bytes": 622592,
+   "sha256": "757d94cf56456ab769660416e52c4c1464006e7f66dff49f926286c872a77d10"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/terracotorre_002.jpg": {
+   "bytes": 518840,
+   "sha256": "ea596c86e22e8c249c3316cb482148f0d031f0e5da4a3e551186b8f656114306"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/terracotorre_004.jpg": {
+   "bytes": 61952,
+   "sha256": "4724bfa64fd774c15e10e66857c6f0f2bf46392eb152954cfe57a05fe2f0cbe5"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/terracotorre_005.jpg": {
+   "bytes": 647570,
+   "sha256": "37253b9dccdccf9c81c2fd21a9532681405685ecd8a2aa5e58f1e7cf79fe5bd8"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/terracotorre_006.jpg": {
+   "bytes": 580018,
+   "sha256": "a8018d6a7c114f18546b41485198fc65a8c47ec1a6a6a512a9cd39ecb777c5e0"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/terracotorre_009.jpg": {
+   "bytes": 594204,
+   "sha256": "f0235541b9b16fe078a984dd8813ffad505061f52b9739bac5e3d7627fd8e413"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/terracotorre_010.jpg": {
+   "bytes": 665634,
+   "sha256": "dcea53d163c5ff1070aeeaf0ec410e09513534cc7987a56d0946ba6e3396a6d3"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/terracotorre_012.jpg": {
+   "bytes": 524013,
+   "sha256": "c9e0afe6beb48ba8a664d651bb4e1c1c01334c9876f1803f1cb36c076e6b485d"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/terracotorre_014.jpg": {
+   "bytes": 596656,
+   "sha256": "5fe58b5d51428a9a2a0a5d629f784f5a2172a80a60de660de8174d1b26b514d9"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/terracotorre_015.jpg": {
+   "bytes": 726658,
+   "sha256": "71b97022474250423f3461910d0e82ca5e9548396296f69f81680e773796e065"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/terracotorre_017.jpg": {
+   "bytes": 519779,
+   "sha256": "ee3c9c26f43892efcbee7b321684270500d40f35d93cb6dd7dc64d44125f01b6"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/terracotorre_019.jpg": {
+   "bytes": 580252,
+   "sha256": "fa08f0f23d596c77c8a48ce22182099106b243b4b21548a84b4b0981f3be70fc"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/terracotorre_020.jpg": {
+   "bytes": 679647,
+   "sha256": "f3141bab9e2c45d24c9842d7c3627f4c6a56b414ba3397fa64a041627c53a0e9"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/terracotorre_022.jpg": {
+   "bytes": 536407,
+   "sha256": "31fa3aa13d377197a787dceeb8ab35b8a5c664ca7d475f8ee29b2da6713667be"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_2048/varanda.jpg": {
+   "bytes": 636394,
+   "sha256": "64fa7b76326c40ff7e3b3a9347f3c1ec1674b4d84b7ffc7f369a694496ef3901"
+  },
+  "Panorama/places/torre_de_belem/tour_360/equirect_names.json": {
+   "bytes": 5459,
+   "sha256": "76ac07f405e3890d164ae0c7581e73a0d7f176d0c2014235f313fce136911bbc"
+  },
+  "Panorama/places/torre_de_belem/tour_360/maps/map_25064061_3369_CDA3_41B6_5EFA6F4DBFE2.png": {
+   "bytes": 11662,
+   "sha256": "82a6f3a1ecfaf83f1ea80ee62f62b89bb137c8a44d681ab6f35849e70539ea5b"
+  },
+  "Panorama/places/torre_de_belem/tour_360/maps/map_27F86D76_337E_77C8_41C9_D7C07A2763B0.png": {
+   "bytes": 2754,
+   "sha256": "edfc62bd385619b0993274c50ac3b3767b3f7c67e422950cd1a5a5b5c3724edc"
+  },
+  "Panorama/places/torre_de_belem/tour_360/maps/map_27F966E5_337E_72C8_418C_7A669B427D93.png": {
+   "bytes": 1976,
+   "sha256": "1ce937206e888733de003b543963effe114ae46f1acdce3c61679abe91132433"
+  },
+  "Panorama/places/torre_de_belem/tour_360/maps/map_27F97904_337E_7F48_419C_14E8D54CCE01.png": {
+   "bytes": 3303,
+   "sha256": "15d54acedff40548425a7aa20021e2795ed2a9d8b6e98a680671854e0f859f70"
+  },
+  "Panorama/places/torre_de_belem/tour_360/maps/map_27F99C0A_337E_7559_41C1_004A4B484E9B.png": {
+   "bytes": 4304,
+   "sha256": "7fe741c31ccd3ecb50a7b3dc61234c35404f92d87182f2937cbe14b0a2640400"
+  },
+  "Panorama/places/torre_de_belem/tour_360/maps/map_27F9FAAE_337E_7D59_4193_E30CD124EE6A.png": {
+   "bytes": 2598,
+   "sha256": "57fe56babb7abb63a7de92138091d84f4f9e8154d74c5452c5eeab99f87d1e88"
+  },
+  "Panorama/places/torre_de_belem/tour_360/maps/map_27F9FF10_337E_7349_413D_50E56B1A7980.png": {
+   "bytes": 5517,
+   "sha256": "3be64be31738fdcd355a20cf7c0d4dfa31b121e00ef5774e2f8ae263dc92542a"
+  },
+  "Panorama/places/torre_de_belem/tour_360/maps/map_3DB54A53_33DA_BC7D_41C2_18664822FF74.png": {
+   "bytes": 11984,
+   "sha256": "91c502574b6cc59d5d4862603f491528518819b29eb7c6daae56b7b22ea16b57"
+  },
+  "Panorama/places/torre_de_belem/tour_360/tools/convert_all.py": {
+   "bytes": 1095,
+   "sha256": "fb5a6c136b37281758c62c19a983ecf1b67d939927db07f13420f5ae7c9d6bd6"
+  },
+  "Panorama/places/torre_de_belem/tour_360/tools/cube_to_equirect.py": {
+   "bytes": 1721,
+   "sha256": "0c082a71b882694ff41ce8dab1cb9e0a2228bd2f4fa7598c3ee02c2d304c17a6"
+  },
+  "Panorama/places/torre_de_belem/tour_360/tour_graph.json": {
+   "bytes": 95112,
+   "sha256": "ef8b2eaba4207ed492b881e3db6e4cea686aadbec60b2c9694fd36c1bb6fc510"
+  },
+  "Panorama/printed_faces/face_print_v1_c.png": {
+   "bytes": 12885955,
+   "sha256": "2134fad744ed5f7d93ee87c0cec6057484905a156274062c8ab7394496ca68c2"
+  },
+  "Panorama/printed_faces/face_print_v2_a.png": {
+   "bytes": 24285040,
+   "sha256": "9217950e7949f5ceaebafd26743f4ae3bea0044106f5f08a8980ded2c3afc456"
+  },
+  "Panorama/printed_faces/face_print_v2_b.png": {
+   "bytes": 24925009,
+   "sha256": "d0fbe05ba8da3c3f146dc59634478444bff295dafff20bf22e97f950cef0700a"
+  },
+  "Panorama/wall_full/panorama_manifest.json": {
+   "bytes": 1957,
+   "sha256": "6d753775bf3a0fdcdcd367b9b760566c85d2708f9d041ef60ce050f2d1f44016"
+  },
+  "Panorama/wall_full/panorama_overview_16384.png": {
+   "bytes": 28476445,
+   "sha256": "795f4cc7cedd30dc781b0d9caa8bd8f5e8a1d7113f6c2bf9f800c8c45fc8a66a"
+  },
+  "Panorama/wall_full/panorama_site_hotspots_panelframe.json": {
+   "bytes": 200652,
+   "sha256": "b1f797e9f3da78260419b09ebb67b40d435fd038af50ea637010cff41a4fe6ed"
+  },
+  "Panorama/wall_full/preview_1-8.jpg": {
+   "bytes": 1086442,
+   "sha256": "9a9194f5a3b017cc44b07f1d7ae67329594212d0261318c9671a41a36a78cacb"
+  },
+  "Panorama/wall_full/raw/panorama_raw_51500x2603.png": {
+   "bytes": 239812687,
+   "sha256": "c27b159785db4763365f67ea5c208af0956e205f92a490be9ea6483254f2585f"
+  },
+  "Panorama/wall_full/README.md": {
+   "bytes": 3522,
+   "sha256": "13a354574378c0870f97238febdabb6b284d9e615a80ae1aebb187682bae5885"
+  },
+  "Panorama/wall_full/tiles/panorama_panel_01_x0.0-372.4cm.png": {
+   "bytes": 38765228,
+   "sha256": "93b10173159b3138b9728bea2163ac18df5ab531da3886924a634429cc9bddf9"
+  },
+  "Panorama/wall_full/tiles/panorama_panel_02_x372.4-744.7cm.png": {
+   "bytes": 37039352,
+   "sha256": "beafefd3fe00759d1e0cc398c325c8451f5348d299df883a2bce71ee0b1f9b7f"
+  },
+  "Panorama/wall_full/tiles/panorama_panel_03_x744.7-1117.1cm.png": {
+   "bytes": 38397520,
+   "sha256": "e8a307b76f6a93309453e255a9a629005d299faeade2b278e428b7e27243dce0"
+  },
+  "Panorama/wall_full/tiles/panorama_panel_04_x1117.1-1489.5cm.png": {
+   "bytes": 38968403,
+   "sha256": "7c95c684a4e1de8a1ee6fceb818723fcededeb03111a3b9a87617a3e879bfed7"
+  },
+  "Panorama/wall_full/tiles/panorama_panel_05_x1489.5-1861.8cm.png": {
+   "bytes": 39184237,
+   "sha256": "0a2ec9025104a322995f0b66ad2e6764153d17c1a9121a3686b21afa75b424a8"
+  },
+  "Panorama/wall_full/tiles/panorama_panel_06_x1861.8-2234.2cm.png": {
+   "bytes": 39381186,
+   "sha256": "e36de9683837776cec8e799fb30b1e262d317b18edd5dc7c86ccecb1f8ea4a04"
+  },
+  "Panorama/wall_full/tiles/panorama_panel_07_x2234.2-2391.5cm.png": {
+   "bytes": 16836938,
+   "sha256": "202eccac53b11976da91c9712ca9c5c3ef2ee94919f38327ac0de735ff21b6a2"
+  },
+  "Panorama/wall_full/tools/rectify_full.py": {
+   "bytes": 2071,
+   "sha256": "c06388da51ed9b9297385c5a035e52ef5e5bf9738cf7df808b35c034dd08c228"
+  },
+  "Panorama/wall_photos/TileStories_impressao/hotspots_cm.csv": {
+   "bytes": 10226,
+   "sha256": "58db2665c9e33ee606d19005065ad12afa108f91a800bad20b334a8e9f458b27"
+  },
+  "Panorama/wall_photos/TileStories_impressao/make_a3.py": {
+   "bytes": 6991,
+   "sha256": "3430a323853129627318120fa26dc1e46283d858c032e21ec59df5cbc319de51"
+  },
+  "Panorama/wall_photos/TileStories_impressao/TileStories_ZonaA_A3_16folhas.pdf": {
+   "bytes": 14357627,
+   "sha256": "0ee2adde8ad6bf93efdfd5c11addcd5e2ec6b42871d1825f9c6575ba36bce68e"
+  },
+  "Panorama/wall_photos/TileStories_impressao/TileStories_ZonaB_A3_12folhas.pdf": {
+   "bytes": 11366343,
+   "sha256": "7ec4b1dda2fa67c5c9c1a5273d4dcf2b9850ed1829476994ae6eec9cb81dc7f5"
+  },
+  "Panorama/wall_photos/TileStories_impressao/TileStories_ZonaC_A3_12folhas.pdf": {
+   "bytes": 11928830,
+   "sha256": "c7dbc0913e5bb9785317a7dc82b087569ec55f63ccd81c6800f53cf9245456c9"
+  },
+  "Panorama/wall_photos/TileStories_impressao/v2/make_a3_v2.py": {
+   "bytes": 1217,
+   "sha256": "98d4352ba23f6616a0b8a635f493b2ea63aead1b775f8fc501eadea93c43b567"
+  },
+  "Panorama/wall_photos/TileStories_impressao/v2/rectify.py": {
+   "bytes": 2558,
+   "sha256": "6b45e78c3f6f6800e6b52113cb5ec364613f156dbbdff555bb5b9c28aae8651b"
+  },
+  "Panorama/wall_photos/TileStories_impressao/v2/TileStories_v2_monumentos_por_zona.csv": {
+   "bytes": 5317,
+   "sha256": "14457e4b488a678a14ad9051be09d3c9afeb02f59cb49ecb9d8684f43c7d7fbc"
+  },
+  "Panorama/wall_photos/TileStories_impressao/v2/TileStories_v2_ZonaA_A3_24folhas.pdf": {
+   "bytes": 21291349,
+   "sha256": "1af55fa73e56dd2f360a7670215147e4c52503dbb7532ca2a8580f8c179b3080"
+  },
+  "Panorama/wall_photos/TileStories_impressao/v2/TileStories_v2_ZonaB_A3_24folhas.pdf": {
+   "bytes": 22395501,
+   "sha256": "e0a9cd06a8232fe7f6455757bf107ff697507aef43ac86bb87562a597854ee9b"
+  },
+  "Panorama/wall_photos/TileStories_impressao/v2/TileStories_v2_ZonaC_A3_24folhas.pdf": {
+   "bytes": 22911093,
+   "sha256": "ccbd7a0f30fc8c170bac7e7ce9e870ea454e8af76e34ea99e96c8a9c076d2f5a"
+  },
+  "Panorama/wall_photos/TileStories_impressao/v3/make_a3_v3.py": {
+   "bytes": 7179,
+   "sha256": "c5600fb8a822ff7d2bdedce8bfbfc820efef6c546851e179c5c289dd42eaad02"
+  },
+  "Panorama/wall_photos/TileStories_impressao/v3/TileStories_v3_monumentos_por_zona.csv": {
+   "bytes": 6230,
+   "sha256": "f53d7bfa181ff3cf13bbc66dbff9bcc7fc16a2c5a3428e35cd7b6aed279b6a3d"
+  },
+  "Panorama/wall_photos/TileStories_impressao/v3/TileStories_v3_Zona1_A3_36folhas.pdf": {
+   "bytes": 34700899,
+   "sha256": "a7e2eb5d70f64ccd2d1be7a397c67cd0d7b6c9e50f17e39b6d0ecf33e8de88fd"
+  },
+  "Panorama/wall_photos/TileStories_impressao/v3/TileStories_v3_Zona2_A3_28folhas.pdf": {
+   "bytes": 24810630,
+   "sha256": "89c00313b7678cdd12705dccbedf054bc056b533dbc19d060bbf72f9fffcd8c1"
+  },
+  "Panorama/wall_photos/TileStories_impressao/v3/TileStories_v3_Zona3_A3_32folhas.pdf": {
+   "bytes": 29812633,
+   "sha256": "a27a7f8da506d48f3e5beaea72192ae36d816565cda142ce765b32aaa8c781bb"
+  },
+  "Panorama/wall_photos/tilestories_overview_L6_12875x651.png": {
+   "bytes": 24435588,
+   "sha256": "f76b0654507224b0aaf9fed45e532d37c731e5032ef25d0c0a2dd1e594b3a8f6"
+  },
+  "Panorama/wall_photos/tilestories_v2_zonaA_x230-530cm_px5271-12147.png": {
+   "bytes": 41001863,
+   "sha256": "df6c66b447675ea26a9685297220c12e754f8f654adff177d26764f7cfdafb68"
+  },
+  "Panorama/wall_photos/tilestories_v2_zonaB_x800-1100cm_px18336-25211.png": {
+   "bytes": 43089970,
+   "sha256": "c3ddf60ba04bd99afee2b2251c2a21e5ffb6d3831e76fc898b9fabc934db9c3e"
+  },
+  "Panorama/wall_photos/tilestories_v2_zonaC_x1740-2040cm_px39880-46756.png": {
+   "bytes": 44522909,
+   "sha256": "4d98da0e0ec153d8667d31e98ac1b3cdf36d89bde9ae8d08e9120fbec4b65ec0"
+  },
+  "Panorama/wall_photos/tilestories_v3_zona1_x1580-2040cm_px36213-46756.png": {
+   "bytes": 68074581,
+   "sha256": "09ff28014046bd0ab69ef07dca2b50ddf6a8edcfdafa32da5b20b824871cd355"
+  },
+  "Panorama/wall_photos/tilestories_v3_zona2_x170-550cm_px3896-12606.png": {
+   "bytes": 51650724,
+   "sha256": "718c36d15aa8c69cb7c9fba66d4ad7bba43316c8f4b15455fe52c67d28456f28"
+  },
+  "Panorama/wall_photos/tilestories_v3_zona3_x850-1280cm_px19482-29337.png": {
+   "bytes": 62164097,
+   "sha256": "6fe3dbc90108c4dbd66a2ec28e699d2e307c62dc1b0d648943d9edfef5667157"
+  },
+  "Panorama/wall_photos/tilestories_zonaA_x280-440cm_px6417-10085.png": {
+   "bytes": 21985109,
+   "sha256": "c6ece41fd1c059ea8e08d369851d45837dc44c7ff36c554bd4684d0b9a1062a8"
+  },
+  "Panorama/wall_photos/tilestories_zonaB_x920-1040cm_px21086-23836.png": {
+   "bytes": 17190003,
+   "sha256": "4400c83b4d069fc6134325b2e36bb25489a8e339cba33b93b3d36d702724e54a"
+  },
+  "Panorama/wall_photos/tilestories_zonaC_x1795-1915cm_px41140-43891.png": {
+   "bytes": 17989151,
+   "sha256": "97ccc8dc127fd9b45e537b72a76df278992f87a028134bafb7d13b20c78aaab7"
+  }
+ }
+}

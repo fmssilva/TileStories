@@ -413,7 +413,7 @@ Uma secção por ecrã (§1xx = o §xx antigo). Tabela: funcionalidade · Unity 
 | Ecrã inteiro: comandos escondem-se e um toque traz de volta; ⌃ | ✓ | do kit: `TsItemPage` + `ItemFullRule` (U-KIT-ITEM); IP `Full_ShowsItsCommands_HidesThem_AndATouchBringsThemBack`, `ItemSkeletonSceneTests` | MD-595, 523 |
 | Palavras do item num ficheiro próprio | ✓ | `Media/Runtime/Words/Media.words.json` (90 chaves `md_*`) | MD-584 |
 | Editor 1.2.9 › Item page: Leaving · 3D stage · Point label · Full controls · Captions · Speeds · Invitations | ✓ | `MediaKitRows` + `EditorIndex.json`: Invitations (App e parede), Captions at start e Speeds também na parede; ET `MediaKitRowsTests.Invitations_AndTheWallsCaptionsAndSpeeds_WriteOnlyTheirField_ResetInherits` (B1). Fica de fora: 1.2 Buttons › Labels «When they fit» (MD-585, kit) e 1.2.6 › Item page por conferir | MD-591, 614 |
-| Dados `places/<id>.json › media` (`MediaRecord`) | ~ | `PlaceMediaSetDataTests`, `MediaRecordDataTests`; não existe `media/<id>.json` | MD-109 |
+| Dados `places/<id>.json › media` (o conjunto) + o registo `MediaRecord` em `Data/media/` (hoje solto, um por ficheiro; casa única DH-16 `Data/media/<dono>/…`, a mudança é da U-PANO-READY) | ~ | `PlaceMediaSetDataTests`, `MediaRecordDataTests` | MD-109 |
 | Peças `TsPanelBar` (via `PageView.Bar`), `TsMediaFrame`, `TsCommandRows`, `TsPanel("glass")`, `TsItemBar` | ~ | `MediaItemPage`; o nome antigo era `TsTopBar` | MD-570 |
 | Código `Framework/Media/Runtime/Page/` (`MediaItemPage` 798 linhas, `MediaItemPanel` 541) | ✓ | ficheiros existem; `MediaItemPage.cs` é grande: a ver na revisão de saúde do código; juntar `ElementMediaRule.FrameAspect` do Cartão com `ItemFrameRule` (mesma regra) | — |
 | Look: vidro único, sem cor nem alfa próprios na Média | ✓ | prints nos 4 looks; `KitUseGuardTests` (Media) | dev 21 Dez |
@@ -641,7 +641,7 @@ Uma secção por ecrã (§1xx = o §xx antigo). Tabela: funcionalidade · Unity 
 - **Decidido 28 Dez** (Cartão só com pré-visualizações) e **30 Dez** (U-CARD-PAGES, toque no herói): movidos para `_detail-card.md`.
 
 # Em falta ou contraditório (30 Dez, reorganização)
-1. **Onde vivem os registos:** §101/§106 dizem `places/<id>.json › media` e «não existe `media/<id>.json`»; o Cartão (DC-241, `_detail-card.md` A4) e a skill `design-study` dizem `Data/media/<home>.json`. A R1 escreveu 11 registos: conferir onde, e alinhar uma frase.
+1. **Onde vivem os registos:** resolvido (30 Dez, U-DATA-LFS, Q-DH16 tomado pelo líder da Vida da parede): `places/<id>.json › media` guarda só o conjunto do lugar; o registo vive numa só casa, a DH-16, `Apps/<Wall>/Data/media/<dono>/` (app, wall, zones/<id>, places/<id>). Os registos soltos de hoje mudam na U-PANO-READY. Campos novos: `record_contract.md`.
 2. **Moldura do ponto:** o texto antigo do §13 («cor do ponto quando o visitante toca; dourada só com o Guia», MD-667/671) e a linha «moldura de câmara por parte» do 3D contradiziam o 🔵 21 Dez (sempre dourada): ficou o 21 Dez.
 3. **Pontos no tempo:** a tabela do §13 dizia «ronda própria (U-MD7b)», a B1 (21 Dez) passou-os à U-MD-B2: ficou a B2 (§7.5).
 4. **Galeria fora do caminho** (MD-567/638/677, testes `TheGallery_IsTheCardsOwnPage_NoPathLine…`, `TheGalleryPage_PutsTheCardsHead…`) vs 🔵 30 Dez (no caminho): os testes mudam na U-CARD-PAGES.
