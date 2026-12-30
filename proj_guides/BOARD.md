@@ -6,7 +6,7 @@ Só o que está aberto: a ordem dos ramos, as perguntas a ele, o feito há pouco
 Formato: id · tamanho · estado · o quê · → onde. Estados: ▶ a correr · ⏭ a seguir · 🔴 por fazer · ⏸ espera por ele/data · ✓ feito.
 
 **A. Fila do Unity (um dono, uma ronda de cada vez; plano e go antes de M/L)**
-1. U-KIT-LAYERS-2 · M · ▶ a fechar: 7 fatias de código feitas (K0-K3, C1-C3), falta o fecho único no Unity (compile, prints W4b nos 4 looks, DemoEqualsApp, PlayMode final); fecha também U-KIT-LAYERS, o resto da U-KIT-ONE-LOOK(-CLIENTS) e a U-KIT-GLASS-SEEN; aplica vidro c (+0,25 sobre conteúdo) e poço 3 · → `app-tab/_app-tab.md` «Ronda U-KIT-LAYERS-2», `rounds/U-KIT-LAYERS-2.md`
+1. U-KIT-LAYERS-2 · M · ✅ fechada (632c9fe + 623002b): EM 367/367, PM final 224/15 (reds herdados: ComponentKitView, GlassSeen, OneGlassCensus → U-ONE-SURFACE; LivePanel; MediaGallery order; PoiCardNav dados → U-CARD-MEDIA-PREVIEW). Caudas: AzuOnCard Playful senta-se → dono do herói; barra fixa corta as linhas a direito (3d) → U-KIT-TOPBAR-E; `--ts-recorder-blur` sem uso → U-THEME-RENAME; IconColourPixel: refazer as imagens de referência (eu vejo antes); véu do gravador deixa ver o painel → pergunta a ele
 2. U-LIFE-KIT-1 · L · ⏭ plano revisto (3b309ef), espera o go · kit de animações da parede na 1.2.7 «Wall life kit» · → `wall-life/_wall-life.md` «Ronda U-LIFE-KIT-1», `rounds/U-LIFE-KIT-1.md`
 3. U-CARD-PAGES · M · 🔴 decidido 30 Dez, sem ficheiro de ronda · galeria e vista cheia na camada de páginas da app (no caminho); tocar no herói abre o item da Média · → `detail-card/_detail-card.md` §12, `navbar/_navbar.md` «Ronda U-CARD-PAGES»
 4. U-KIT-SKELETONS · M/L · 🔴 sem ficheiro de ronda (escrever quando a LAYERS-2 fechar) · peças do kit que as fatias listaram + elementos do Cartão no kit · → `app-tab/_app-tab.md` «Ronda U-KIT-SKELETONS»
@@ -59,6 +59,7 @@ Formato: id · tamanho · estado · o quê · → onde. Estados: ▶ a correr ·
 ### 10.2 Feito há pouco
 - a23b99d · a91508a · 7b2ccdb · 0717f78 · da1b2fb · a06692e: docs de domínio reorganizados por rondas (Contentor; tab App, Nav, On tap, Definições, Guia; Média + Cartão; Tempo + Vida da parede; Marcadores v7; Pesquisa v4)
 - 0b0e6cb … 1613f8a: U-KIT-LAYERS-2, 7 fatias de código e caudas do fecho; b523899 + d6d049c auditorias (~110 kit+demo, 89 clientes)
+- 632c9fe + 623002b: U-KIT-LAYERS-2 fechada (revisão em `rounds/U-KIT-LAYERS-2.review.md` resolvida)
 - 1f634db: U-KIT-LAYERS W4 (checkpoint; o PlayMode final passou para a LAYERS-2); f72e008 GLASS-SEEN absorvida
 - 3b309ef: plano U-LIFE-KIT-1 revisto · 9668d74: revisão Cartão ↔ Média · 79a9860: decisões dele 30 Dez (cromo c, páginas do cartão na camada da app + toque no herói)
 - 6d29392 U-KIT-REAL-VS-DEMO · c90fc3b U-KIT-DEMO-SHEET · 4e62723 U-KIT-ONE-LOOK-CLIENTS (absorvida pela LAYERS)
