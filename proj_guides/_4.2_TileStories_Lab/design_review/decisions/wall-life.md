@@ -1,5 +1,5 @@
 # Vida da parede: o kit de efeitos, as receitas, as decisões D1-D8 (WL)
-Limites: o que mexe na parede (parede, zona, região, lugar) e num item da Média, as simulações e o motor do Compose. Fora: estados da região no lugar (Marcadores), o ano (Tempo), páginas da Média e do Álbum. Casa do domínio (em vigor): `proj_guides/domains/wall-life/_wall-life.md` (v5, 30 dez); os estudos v1 (`study/study.md`, `study/unified_study.md`) estão substituídos e são só fonte.
+Limites: o que mexe na parede (parede, zona, região, lugar) e num item da Média, as simulações e o motor do Compose. Fora: estados da região no lugar (Marcadores), o ano (Tempo), páginas da Média e do Álbum. Casa do domínio (em vigor): `proj_guides/domains/wall-life/_wall-life.md` (v7, 30 dez; v5 e v6 em `arquivo/`; as linhas WL-21+ para D9-D12, R12-R14, C1-C14, P1-P6 entram na U-WL-DOCS-2); os estudos v1 (`study/study.md`, `study/unified_study.md`) estão substituídos e são só fonte.
 Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. Fonte `WL5 §…` = secção do `_wall-life.md` v5; `v4` = página de validação v4 (29 dez). Estado: «Dev ✅ data» (dele) · «rec.» (recomendação tomada até ele responder) · «aberto, rec.».
 
 ## Decisões
@@ -28,4 +28,4 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. Fonte `WL5 §…` 
 - [ ] WL-80 · Os estudos v1 (`study/study.md`, `study/unified_study.md`, 29 dez) e o v4 (página de 29 dez) como plano: ❌ substituídos pelo `_wall-life.md` v5 (30 dez); ficam só como fonte · substituído · WL5 cabeçalho · —
 
 ## Conflitos / por confirmar
-- Lista viva: `_wall-life.md` «Em falta ou contraditório» (nomes dos tokens, `EffectUse.intensity`, quem desenha a região em destaque, partilha do Compose v0).
+- Lista viva: `_wall-life.md` «Em falta» (v7); quem desenha a região em destaque ficou resolvido (aspeto = Marcadores D7, a R6 só o efeito na imagem da parede).

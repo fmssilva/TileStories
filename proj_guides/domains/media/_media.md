@@ -40,6 +40,7 @@ A galeria de um lugar, a página de cada item (7 tipos) e as suas versões na pa
 | 10 | Bloco E · entradas e Guia | §20 pílula (S), leitura sozinha (M); §22, 23, 25 ✓ | 🔴 em parte |
 | 11 | Parede inteira | §26 | 🔴 no fim do domínio |
 | 12 | Cartão ↔ Média | U-CARD-PAGES, U-CARD-AR-3D, U-CARD-TIDY | → `_detail-card.md` |
+| 13 | Pedidas pela Vida da parede | **U-MD-RECORD-2** (L, antes de 20 Jan: campos `still, fallback, make, evidence, review, tier`, tipos novos, `world.blend`, verificações) · **U-MD-THENNOW-WALL** (S, print do então-e-agora ON) · **U-MD-360-THENNOW** (S, depois de 20 Jan) | → `wall-life/_wall-life.md` rondas 4, 9 e «Depois» |
 
 Auditorias só de leitura feitas: C (`TestEvidence/rounds/U-MD-C-AUDIT/gaps.md`, 7 perguntas), D (`U-MD-D-AUDIT/gaps.md`, G-D1-D7), E (`U-MD-E-AUDIT/gaps.md`, G-E1-E6).
 
@@ -52,7 +53,7 @@ Grade de mosaicos com sobrelinha «MEDIA», Grid ‖ Timeline em palavras e um s
 - 🔵 21 Dez: vídeo alto e áudio no print final dos 4 looks (M3, feito).
 - 🔵 22 Dez (confirma MD-681/141/244): o mosaico grande é o 1.º item com estrela (Editor 5.1 › Highlight ☆), de qualquer tipo; sem estrela, o 1.º da lista. O Best of do cartão lê **a mesma regra** (`MediaHighlightsRule`), 1 grande + 2: uma regra, duas vistas (§10.6).
 - 🔵 MD-638/677: vive dentro do cartão com ⌄, sem caminho. **Muda com 🔵 30 Dez:** a galeria passa à camada de páginas da app, no caminho (U-CARD-PAGES, `_detail-card.md`).
-- 🟢 (29 Dez, tomada, U-MD10/3D-WORLD): 360 e áudio ficam no ecrã; foto, vídeo, então-e-agora, animação e 3D vão à parede. `TestEvidence/review_29dez/img/media-12.jpg`, `media-14.jpg`.
+- 🟢 (29 Dez, tomada, U-MD10/3D-WORLD): 360 e áudio ficam no ecrã; foto, vídeo, então-e-agora, animação e 3D vão à parede. O 360 na parede = a peça janela de 🔵 MD-216 (`_world-container.md` l.241) só com a U-WL-PORTAL-1, depois de 20 Jan (`wall-life/_wall-life.md` C1); até lá fica no ecrã. `TestEvidence/review_29dez/img/media-12.jpg`, `media-14.jpg`.
 
 ### 1.2 Painel de filtros
 Um só painel no vidro único, com a linha de cima como cabeça («All · 12»); tipos em fila (All · 3D · 360° · Animations · Then & Now · Photos · Videos · Audio, MD-683); períodos como teclas elevadas com pontos e a 2.ª linha por baixo da tecla escolhida; ordem ⇅ Story → Oldest → Newest (MD-639). Tocar num período filtra e move o relógio da parede; outra vez = All. Fechado, a barra fica nua.

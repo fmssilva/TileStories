@@ -192,6 +192,7 @@ A região desenhada no Unity (hoje só o Lab a desenha).
 - **DECIDIDO** D7 · 29 Dez 23h: regiões Quiet em repouso · Soft glow no escolhido · Spotlight no destaque.
 - **Marcador** = o ponto tocável (sempre ≥ o token do toque). **Região** = a forma do lugar no painel (`WallShape`), sem toque próprio em repouso. Presença por lugar: ponto / região / ambos (o Lab já faz; no Unity entra com a 1.ª região desenhada; LivingRoom 0/26 com região, Panorama 36/36). Toque na região → mesma porta `OnTapHost.Tap` (`OnTapRule` já escolhe «ponto mais perto, senão região menor»; falta o `TapCandidate` em runtime).
 - Código: `WorldRegionView` na camada Surface; presença ponto/região/ambos; toque na região ligado.
+- **Vida da parede** (`wall-life/_wall-life.md` ronda 6): a U-WL-STAGE não espera por esta ronda (usa `WallShape` + `RegionMaskRule`) e só **lê** `regions[].role`; os papéis escreve-os esta ronda. O aspeto do Spotlight é daqui; a R6 só junta o efeito na imagem da parede.
 
 ## Ronda 8 · U-MARK-CLOSE (S · depois de todas)
 Skill `domain-review`: merge no plano, arquivo dos docs de trabalho (`study/`), `_todo.md`, apagar a informação do domínio das fontes velhas.
