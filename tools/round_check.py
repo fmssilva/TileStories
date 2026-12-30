@@ -13,7 +13,7 @@ Proof cell, one kind per row:
   run: python tools/x.py args    exit 0 (only python scripts of this repo)
   file: path                     exists
   n/a: reason
-Every round needs a row per dimension: design, code, editor, data, settings, navigation (a proof, or `n/a: <reason>`).
+Every round needs a row per dimension: design, code, editor, data, settings, navigation, time (a proof, or `n/a: <reason>`).
 Every run also runs the fast checks (tools/kit_lint.py, token_lint.py, theme_values.py, kit_catalog.py --check, settings_lint.py,
 owner_lint.py: seconds, no Unity)
 and the structure checks (ctx.py --round <id> --verify: context.md fresh, its owners resolve; ctx.py --links --since <Base>
@@ -45,7 +45,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = "TileStories/Assets"
 CODE = (".cs", ".uss", ".uxml")
-DIMENSIONS = ("design", "code", "editor", "data", "settings", "navigation")
+DIMENSIONS = ("design", "code", "editor", "data", "settings", "navigation", "time")
+# Rounds written before the time dimension (30 Dec) need only the first six.
+BEFORE_TIME = frozenset(['U-CARD-AUDIO-MINI', 'U-CARD-ELEMENT-TAPS', 'U-CL-CARD-3', 'U-KIT-GLASS-SEEN', 'U-KIT-LAYERS', 'U-KIT-ONE-LOOK-CLIENTS', 'U-KIT-ONE-LOOK', 'U-LIFE-KIT-1', 'U-ONE-SURFACE', 'U-TIME-CONTROL', '_TEMPLATE'])
 KINDS = ("img", "test", "run", "file", "n/a")
 TIMEOUT = 600
 
@@ -538,7 +540,7 @@ def main(argv=None, root=ROOT):
         lambda: fast_checks(root, a.compile), lambda: structure_checks(root, a.id, base, owner)])
     problems = [] if rows else ["no acceptance rows"]
     present = {c[1].lower() for _, c, _ in rows}
-    problems += [f"no row for {d} (use n/a: reason)" for d in DIMENSIONS if d not in present]
+    problems += [f"no row for {d} (use n/a: reason)" for d in DIMENSIONS if d not in present and not (d == "time" and a.id in BEFORE_TIME)]
     if files and not globs:
         problems.append("no `Paths:` line")
     outside = [f for f in files if globs and not f.endswith(".meta") and not any(fnmatch.fnmatch(f, g) for g in globs)]

@@ -14,9 +14,11 @@ SHOT = ("Screenshots through the MCP open the Game/Scene view and bring Unity to
 WINDOW = ("This opens or focuses an Editor window and brings Unity to the front. "
           "Use TileStories.Editor.UnityBehind (OpenUtility / ShowUtility) to open windows unfocused, "
           "or work without the window.")
+PLAY = ("manage_editor play enters Play Mode outside the test runner and brings Unity to the front. "
+        "Take captures inside a PlayMode test run through run_tests (visual-check §4), which keeps the Game view Play Unfocused.")
 CODE_PATTERNS = [
     r"\bGetWindow\s*[<(]", r"\.Focus\s*\(\s*\)", r"FocusWindowIfItsOpen", r"ExecuteMenuItem\s*\(\s*\"Window/",
-    r"SetForegroundWindow", r"\.ShowModal\w*\s*\(", r"DisplayDialog\s*\(", r"ScreenCapture\.",
+    r"SetForegroundWindow", r"EditorApplication\.(EnterPlaymode\s*\(|isPlaying\s*=\s*true)", r"\.ShowModal\w*\s*\(", r"DisplayDialog\s*\(", r"ScreenCapture\.",
 ]
 
 
@@ -44,6 +46,8 @@ def main():
     if tool.endswith("manage_camera") or tool.endswith("manage_scene"):
         if action.startswith("screenshot"):
             deny(SHOT)
+    elif tool.endswith("manage_editor") and action in ("play", "enter_play_mode", "enterplaymode"):
+        deny(PLAY)
     elif tool.endswith("execute_menu_item"):
         path = str(args.get("menu_path") or args.get("menuPath") or "")
         if path.startswith("Window/"):

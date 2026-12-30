@@ -18,7 +18,8 @@ GUARD = HERE.parents[2] / ".claude" / "hooks" / "round_guard.py"
 HEAD = "| # | Dimension | Acceptance | Proof | Expected | State |\n|---|---|---|---|---|---|\n"
 REST = "| 2 | code | c | n/a: nothing changed here | - | open |\n| 3 | editor | e | n/a: no Editor row touched | - | open |\n" \
        "| 4 | data | d | n/a: no data touched | - | open |\n| 5 | settings | s | n/a: no visitor choice | - | open |\n" \
-       "| 6 | navigation | n | n/a: no path touched | - | open |\n"
+       "| 6 | navigation | n | n/a: no path touched | - | open |\n" \
+       "| 6b | time | t | n/a: no year shown | - | open |\n"
 
 
 class RoundCheck(unittest.TestCase):
@@ -279,7 +280,7 @@ class RoundCheck(unittest.TestCase):
 
     def test_settings_and_navigation_rows_are_required(self):
         self.put("p.jpg", "x")
-        for dim in ("settings", "navigation"):
+        for dim in ("settings", "navigation", "time"):
             rest = "".join(x + "\n" for x in REST.splitlines() if f"| {dim} |" not in x)
             code, out, _ = self.round(self.row("file: p.jpg"), rest=rest)
             self.assertEqual(code, 1, out)
@@ -299,7 +300,7 @@ class RoundCheck(unittest.TestCase):
         self.assertEqual([x.split("fast check ")[1].split()[0] for x in lines], ["kit_lint", "token_lint", "theme_values", "kit_catalog"])
         for x in lines:
             self.assertRegex(x, r"  \[1\.\d s\]$")
-        self.assertRegex(out.splitlines()[-1], r"^round_check R1: 6 done, 0 open.*  \[\d+\.\d s\]$")
+        self.assertRegex(out.splitlines()[-1], r"^round_check R1: 7 done, 0 open.*  \[\d+\.\d s\]$")
 
     def test_blocked_is_reported_and_does_not_hold_the_round(self):
         code, out, _ = self.round(self.row("img: p.jpg", "blocked: the camera cannot be captured here"))
