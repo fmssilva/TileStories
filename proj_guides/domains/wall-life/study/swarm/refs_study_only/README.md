@@ -25,3 +25,11 @@ Small JPGs (≤ 1280 px). Steam images are the publishers' own store screenshots
 | `x_quake_lisbon_centre_01` | Quake – Lisbon Earthquake Centre (Jora Vision) | the museum's staging of 1755 (room, light, sound) |
 
 Not copied (no clean still found in the time box): Puss in Boots: The Last Wish, the Snap lenses, the Lisboa Story Centre film (its room is already in `../refs/q12`, `q13`).
+
+## dev_cinema_30dez_01..07 (30 Dez, from the developer in chat)
+AI-painted "Lisbon 1700 / 1755 / 1756 rebuild / 1850s" stills (YouTube-style thumbnails, source unknown). His words: the target finish for the **cinematic canvas** of the wall — "não ser só animações sobre mosaicos… espectro (mosaicos ↔ tela cinemática da parede)". Study only, never in the app.
+- 01 Pombal + architects over the plan, rebuild with cranes and scaffolds, river behind (golden light).
+- 02 rebuild street, scaffolds, carts, banner 1756.
+- 03 Terreiro do Paço court life, carriages. 04 riverside 1755, ships, crowds.
+- 05 1700s street, warm haze, market. 06 Sé after the quake, dust, rubble (vertical).
+- 07 aerial 1850s riverfront, sails, warm low sun.
