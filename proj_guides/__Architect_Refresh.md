@@ -74,7 +74,7 @@ Ler depois de cada compactação e sempre que o developer pedir. §0-§7 = resum
 - Nunca Fable. Opus para o difícil e o design; Sonnet para padrões; Haiku para pesquisas. Trabalho pequeno (ex.: arrumar este doc) faço eu.
 - Paralelo só se for seguro: um dono do Unity; um builder do Lab em `src/`; briefs, maquetas e páginas ao lado. E só com condições para acertar à primeira.
 - Sem orçamento de tokens: o worker acaba a tarefa mesmo com compactações e reporta bem; eu audito (ou lanço um auditor). Rondas planeadas pequenas o bastante para um plano revisível.
-- **A cada 24 h:** `python tools/rules_check.py`; se acusar, corro a skill `guidelines-review`. Frases proibidas novas: uma linha em `tools/rules_banned.txt`.
+- **A cada 24 h:** push do ramo de trabalho para o GitHub (`git push origin <ramo>`; autorizado por ele a 30 Dez, só este push de backup, nunca force) e `python tools/rules_check.py`; se acusar, corro a skill `guidelines-review`. Frases proibidas novas: uma linha em `tools/rules_banned.txt`.
 - Máquina e lock: `.clinerules/00` §3 (resumo: `CLAUDE.md` regra 4); nunca apagar o lock de outro.
 - Unity aberto há mais de 12 h → o dono do Unity reinicia-o antes de uma ronda ou de testes pesados (receita: skill `unity-test-run` §7); nunca pedir ao developer.
 
