@@ -48,3 +48,8 @@ Then ONE Unity close (builder): one compile, defects of §1, the walk prints in 
 - From U-KIT-ONE-LOOK: CardGalleryTests (actions_pill_row_long, actions_sticky_cta_long, HeaderSpotlightCrop, PullQuote, RichText); ComponentKitView Panel_ANestedPanel.
 - New: ComponentKitView (Generator Playful face, MediaFrame motif, ProgressTime, Segmented thumb alpha); CardStoryGallery ATallPreview (light, dark); GlassSeenScene 164 parts (mostly demo pages, sunk/off); LivePanelView veil; MediaGallery order button (glass vs outline); OneGlassCensus 59 faces (notice, inverse, positive, screen ground, tag badge).
 - Also: walk items still open — pagebars pinned bar without edge fade; topbarspage scrolled row peeks under the title; Hello PD inactive dots dark on dark; on_tap demo has no crown.
+
+## Architect notes, wave 2 (30 Dec 02h)
+- Client slices C2/C3 fixed what they own; the rest waits on kit roles. Wave 2: K0/K1/K2 add the roles listed in `.C1/.C2/.C3.md` (each new role names the client lines it replaces), then the client slices are resumed to swap those lines. «K5» in the findings = K2 (skeletons).
+- Domain USS blocks `time-control*`, `guide-cap`, `guide-root`: allowed (they only place kit parts); K0 adds the baseline rows.
+- C3 changed the Media time-row «on» pill from outline (md-03, his decision) to the kit's checked state. Look change → print md-03 before/after at close; he decides, the kit toggle default carries his pick.
