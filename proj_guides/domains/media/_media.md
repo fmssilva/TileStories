@@ -651,3 +651,4 @@ Uma secção por ecrã (§1xx = o §xx antigo). Tabela: funcionalidade · Unity 
 8. As 7 perguntas da auditoria C (`U-MD-C-AUDIT/gaps.md`) não estão aqui uma a uma; o estado de cada uma está por trazer.
 9. Prints em falta: planta do 360 (maqueta), `md-02-gallery-wall.jpg` sem «● N», então-e-agora e animação na parede, reprint dos 7 tipos, §26 parede inteira, galeria e herói da U-CARD-PAGES.
 10. `feature_check.py`: as tabelas são agora §101-§126 (`media 101-105` = a antiga `media 1-5`); contextos antigos que citam `_media.md S6` etc. apontam para os números velhos.
+- **P6 · cópia das fontes (decidido 30 Dez):** `TileStories/SourceMedia` copiada para o OneDrive pessoal › `TileStories_backup/SourceMedia` (951 ficheiros, hashes iguais ao `sources.json`); cópia manual `robocopy /E` depois de média nova; nunca o projeto inteiro no OneDrive (Unity e `.git` não suportam pastas sincronizadas).
