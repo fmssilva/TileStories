@@ -24,3 +24,7 @@ Base: U-KIT-LAYERS (closed). Same acceptance, ownership and checklist as `U-KIT-
 - Close the hole for good: `kit_lint` gains a rule per category the audit found (button kind strings passed by callers, TsText Weight/Caps/Gold per instance, `--ts-surface*` under pictures, demo page without the glass source, look by code branch), each with a test that fails on a planted case. Done = the audit's sites all red before the fix, all green after.
 - For the developer (prints, recommendation): `ts-media-stage--solid`, TsTopBar disc size (`SetDiscs`).
 
+
+## From the no-argument audit, client pages (30 Dec)
+- Fix every line of `proj_guides/rounds/U-KIT-LAYERS.audit-clients.md` (89 breaks: Card 32, AppShell 15, Media 10, Wall 14, Guide 8, Find 6, WallTime 3, Apps 1) at its owner. The 6 doubtful cases: a written decision id, or back to the kit default.
+- Shape: code slices in parallel by folder with no Unity (kit + demo first, then clients), then one compile, the print walk in 4 looks, and the round check. The new kit_lint rules must catch every audited site before the fix.
