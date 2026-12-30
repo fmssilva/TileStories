@@ -1,5 +1,5 @@
 # U-KIT-LAYERS-2 — the walk items left open + his glass picks (size M)
-Base: U-KIT-LAYERS (closed). Same acceptance, ownership and checklist as `U-KIT-LAYERS.md`; proof = the W4b walk prints of the touched screens + DemoEqualsApp + the critics' worst items gone.
+Base: 1f634db (U-KIT-LAYERS checkpoint; its PlayMode final runs here, closing both rounds). Same acceptance, ownership and checklist as `U-KIT-LAYERS.md`; proof = the W4b walk prints of the touched screens + DemoEqualsApp + the critics' worst items gone.
 
 ## What must be true at the end
 1. **Defects (not look questions; the decided look says how they read):**
@@ -33,3 +33,13 @@ Base: U-KIT-LAYERS (closed). Same acceptance, ownership and checklist as `U-KIT-
 - Chrome over content = **c**: the one glass stays; only bars and panels over content get +0.25 opacity, as one kit role (a token of the glass), never per page. Prints in 4 looks, over content and over the camera.
 - Clean everything before moving on: kit + demo + clients, parallel slices with no Unity, then one compile.
 
+## Slices (30 Dec 01h40) — code only, no Unity, in parallel
+Each slice: every line of the two audit files in its folders, plus the items above that live there; fix at the owner; replace, never delete a name others use; touch only its folders. Shared files (`tools/kit_lint.py` + baseline + tests, `kit.md`, generated theme) belong to slice K0 only. Findings + changed paths in `U-KIT-LAYERS-2.<slice>.md`; status line every 25 min there.
+- **K0** — `kit_lint` rules for every audited category (planted case red → green), baseline, kit catalogue; the chrome «over content» role (c, +0.25) and the chosen-in-well option 3 as kit defaults; flush sunk-bar buttons.
+- **K1** — kit L1-L3: surfaces, lines/type, elements (`Services/Runtime/Ui/` Theme, Surfaces, Text, Buttons, Icons).
+- **K2** — kit L4-L5: components, skeletons, TsTopBar, sheets, lists, media frames.
+- **K3** — App tab demo pages (ComponentGallery, V-pages, Templates, Card/Dev harness incl. Best of through the app's owner); every demo page on the glass source.
+- **C1** — Card.
+- **C2** — AppShell + Find + Guide.
+- **C3** — Media + Wall + WallTime + Apps.
+Then ONE Unity close (builder): one compile, defects of §1, the walk prints in 4 looks of every touched screen, DemoEqualsApp, the PlayMode final selection (incl. the reds listed in the U-KIT-LAYERS W4 report §6), round_check.
