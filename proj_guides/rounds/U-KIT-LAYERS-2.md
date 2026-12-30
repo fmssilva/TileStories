@@ -82,3 +82,16 @@ Then ONE Unity close (builder): one compile, defects of §1, the walk prints in 
 | 8 | settings | no visitor choice changed | n/a: no settings key added or read | n/a | done |
 | 9 | navigation | no path change | n/a: no page path, Back or state change | n/a | done |
 
+
+## Close 2 (30 Dec, base 632c9fe) — what is still owed before the round closes
+Last report: TestEvidence/rounds/U-KIT-LAYERS-2/{playmode_final,playmode_reds,editmode_final,editmode_reds}.xml.
+1. **PlayMode reds new in this round** (each must pass): MediaEntriesSceneTests 8 (a tap on a card media tile, the strip or «Explore all» must open the Media page — decided 28 Dec: the card shows media previews and opens the Media page); AppPath capsule glass 0; ItemSkeleton 2 (panel height, drag room); IconColourPixel 1; CardStoryGallery short story NaN.
+2. **EditMode reds from the slices** (5): Chips.uss type line (chip ellipsis); retired `--ts-line-halo-rim-ink` still in TsHalo; inverse face re-declaring `--ts-ink`/`--ts-ink-2` (Surfaces.uss:37); SearchUiRules 2.
+3. **Look defects against decisions in force:**
+   - Recorder / guide-panel veil: no blur (developer, 29 Dec: «sobre blur, não vale a pena porque sai mais caro no Unity»; use the veil token / smooth gradient).
+   - demo_pagebars pinned bar cuts rows with a hard edge; topbarspage scrolled row peeks under the title → top bar decision 3d (bar at 90 % to the end of title and path, short fading tail, page text never under bar text).
+   - R4 residue: Playful hand frame line shows through the held mic; avatar cut at the top in the Tap state.
+4. **Prints to re-take:** card hero (Half) and Hello after the hero role, in the 4 looks; the touched pages.
+5. **round_check green** (owed baseline lines, stray comments, context.md, links).
+Carried reds from earlier rounds stay with their rounds (ComponentKitView, CardStoryGallery tall preview, GlassSeen, OneGlassCensus → U-ONE-SURFACE; LivePanel; MediaGallery order button) — listed in the report, not fixed here.
+Out of this round: On tap demo built from LivingRoom place data (later demo round).
