@@ -18,3 +18,9 @@ Base: U-KIT-LAYERS (closed). Same acceptance, ownership and checklist as `U-KIT-
 
 ## From the Card ↔ Media review (30 Dec)
 - The App tab card demo builds the Best of by hand (`Card/Dev/CardGalleryHarness.cs`) and the demo = app test has no part for it: the demo uses the app's owner, and the test covers it. See `proj_guides/domains/media/review_card_media.md` §4.
+
+## From the no-argument audit, kit + demo pages (30 Dec)
+- Fix every line of `proj_guides/rounds/U-KIT-LAYERS.audit-kit.md` (~110 sites kit_lint does not catch) at its owner; clients' list (`U-KIT-LAYERS.audit-clients.md`) joins when it lands.
+- Close the hole for good: `kit_lint` gains a rule per category the audit found (button kind strings passed by callers, TsText Weight/Caps/Gold per instance, `--ts-surface*` under pictures, demo page without the glass source, look by code branch), each with a test that fails on a planted case. Done = the audit's sites all red before the fix, all green after.
+- For the developer (prints, recommendation): `ts-media-stage--solid`, TsTopBar disc size (`SetDiscs`).
+
