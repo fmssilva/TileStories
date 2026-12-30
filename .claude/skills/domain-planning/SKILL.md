@@ -41,3 +41,4 @@ description: Plan a new TileStories domain or prototype - explore, prototype eac
 
 **Result:** guide, Lab links, decisions file, patched files, citations, questions + recommendations, first brief. Never hand over a guide that failed a pass.
 - **Doc and page shape:** sections = rounds, decisions under their prints, blue decided / red open / green recommendation (`design-study` §2). Every plan has an independent completeness auditor before it reaches the developer.
+- **Big (L) domain:** run it as the swarm in `__AI_Architect.md` §6b (plan lanes → domain lead → critic + auditor → parallel slices → one Unity close → parallel print reviewers → final tests).

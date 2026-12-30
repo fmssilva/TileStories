@@ -85,6 +85,16 @@ Architect only. Tech lead + the developer's only contact. A worker subagent code
 - **Separate critic** only for shared ground (one fresh read-only subagent, same five questions).
 - Chat: a 3-6 line summary.
 
+## 6b. Swarm for a big domain (developer, 30 Dec) — the default for any L domain
+The same steps every time; a new chat follows this, never my memory.
+1. **Plan lanes in parallel, no Unity** (one agent each, Opus): (a) **references** — the best examples, saved as images with credit in `domains/<d>/study/refs*/` + README; (b) **how to make it** — in our code (kit/Editor/Compose) vs made outside and imported (which platform, which format, phone cost), and what the developer must do outside (accounts, MCPs, paid plans already owned: check the repo first); (c) **integration** — the 6 dimensions (design/kit, code, Editor, data, settings, navigation) against what already exists (Lab, decisions, old plans, Unity).
+2. **Domain lead (2nd architect)** merges a–c into the one doc `domains/<d>/_<d>.md`, by rounds (`design-study` §2), with refs per feature and a short «what the developer does outside» list.
+3. **Independent critic + completeness auditor** (fresh, read-only): what is missing, decided twice, or not wow enough vs the refs; the lead fixes; then it goes to the developer as a page.
+4. **Build in parallel without Unity:** code slices split by folder/owner (no two agents on one file; shared files by one agent at the end), `tools/compile.py` per slice.
+5. **One Unity close** (the single owner): one compile, fixes, prints of every touched screen in the 4 looks + the real app.
+6. **Parallel print reviewers** (no Unity), one per part of the app, against refs and decisions → fixes at owners → **final tests once**, only after the fixes.
+Each lane reports every 30 min (`.progress.md`). I supervise; the domain lead criticises concurrently.
+
 ## 7. Answer (short, in order)
 1. His direct questions.
 2. **Verdict** (build on / fix first / rework) + deciding evidence.
