@@ -186,6 +186,50 @@ namespace TileStories.Services
         private static float Arc(VisualElement element) =>
             ThemeController.TryResolverFor(element, out var theme) && theme.TryNumber(SweepArcToken, out float arc) ? arc : 0f;
 
+        public const string WorldMaterialPath = "TileStories/Ui/Light/LifeLight", WindowMaterialPath = "TileStories/Ui/Light/LifeWindowLight";
+
+        public enum WorldShape { Halo = 0, Pool = 1, Sweep = 2, Mote = 3 }
+
+        public static readonly int WorldColourId = Shader.PropertyToID("_Colour");
+        public static readonly int WorldPeakId = Shader.PropertyToID("_Peak");
+        public static readonly int WorldShapeId = Shader.PropertyToID("_Shape");
+        public static readonly int WorldPhaseId = Shader.PropertyToID("_Phase");
+
+        public static Material WorldMaterial => Resources.Load<Material>(WorldMaterialPath);
+
+        public static Material WindowMaterial => Resources.Load<Material>(WindowMaterialPath);
+
+        public static MeshRenderer World(Transform parent, WorldShape shape, string name)
+        {
+            var go = GameObject.CreatePrimitive(PrimitiveType.Quad);
+            go.name = name;
+            var collider = go.GetComponent<Collider>();
+            if (Application.isPlaying) UnityEngine.Object.Destroy(collider);
+            else UnityEngine.Object.DestroyImmediate(collider);
+            go.transform.SetParent(parent, false);
+            go.layer = parent != null ? parent.gameObject.layer : go.layer;
+            var r = go.GetComponent<MeshRenderer>();
+            r.sharedMaterial = shape == WorldShape.Halo ? WindowMaterial : WorldMaterial;
+            r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            r.receiveShadows = false;
+            WorldPaint(r, shape, default, 0f);
+            return r;
+        }
+
+        public static void WorldPaint(Renderer r, WorldShape shape, float peak) => WorldPaint(r, shape, default, peak);
+
+        public static void WorldPaint(Renderer r, WorldShape shape, Color colour, float peak, float phase = 0f)
+        {
+            if (r == null) return;
+            var block = new MaterialPropertyBlock();
+            r.GetPropertyBlock(block);
+            block.SetColor(WorldColourId, colour);
+            block.SetFloat(WorldPeakId, peak);
+            block.SetFloat(WorldShapeId, (float)shape);
+            block.SetFloat(WorldPhaseId, phase);
+            r.SetPropertyBlock(block);
+        }
+
         public const string LiveLight1 = "--ts-live-light-1", LiveLight2 = "--ts-live-light-2", LiveLight3 = "--ts-live-light-3";
         public const string CometToken = "--ts-wall-mark", CometWidthToken = "--ts-live-comet-width", CometReachToken = "--ts-live-comet-reach";
         public const string LiveClass = "ts-live", LightsClass = "ts-live__lights", RimClass = "ts-live__rim", StarClass = "ts-live__star";

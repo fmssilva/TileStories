@@ -127,7 +127,7 @@ TileStories/Assets/Framework/Services/Runtime/Haptics	the haptics port: IHaptics
 TileStories/Assets/Framework/Services/Runtime/Rules/Cues	pure rules: what a UI cue plays (sound, haptic) under the switches
 TileStories/Assets/Framework/Services/Runtime/Rules/Gestures	pure rules: every gesture on every media surface and what it does, one table (GestureMap; the Editor lists it read only)
 TileStories/Assets/Framework/Services/Runtime/Ui/Cues	UiCueService: the six UI cues' sounds and haptics, the visitor's two switches
-TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Cues	the UI cues' draft sounds (the Lab's sfx/ui wavs), loaded by UiCueService
+TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Cues	the UI cues' draft sounds (the Lab's sfx/ui wavs), loaded by UiCueService; quake.mp3 = the Lab's sfx/quake/quake_rumble.mp3 (ElevenLabs Sound Effects, 2026-11-26, call 113; record sfx/quake/sfx.json)
 TileStories/Assets/Framework/Services/Editor/Design	the POI Editor's App > 1.2 Design system and 1.3.1 Actions drawers
 TileStories/Assets/Framework/Services/Runtime/Ui/Components/Media	the Media frame and TsMaskedImage (its UI Shader Graph), their family USS
 TileStories/Assets/Framework/Services/Runtime/Ui/Components/Media/TsMaskedImage.shadergraph	UI Shader Graph: a cover-fit picture clipped to the motif, scrim, dim, reveal
@@ -163,6 +163,7 @@ TileStories/Assets/Framework/Services/Runtime/Libraries	the shared key -> asset 
 TileStories/Assets/Framework/Services/Runtime/Navigation	where a page stands and how it opens: the router port, the screen registries, page place (screen or wall). Not the router itself (AppShell) nor any page
 TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Ui/Glass	the glass blur shader loaded by name at run time. Its plan and source live in Ui/Components/Surfaces/Glass
 TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Ui/Light	the moving light's materials loaded by name at run time. The shader graphs and TsLight live in Ui/Components/Surfaces/Light
+TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/WallLife	the Wall life kit's materials (LifeSurface, LifeRelief, LifeCrack, LifeSway), loaded by name; shader defaults only
 TileStories/Assets/Framework/Services/Runtime/Show	the address of anything showable (ShowTarget). Not the registry (Ui/Show) nor a domain's resolver (its own Show/ folder)
 TileStories/Assets/Framework/Services/Runtime/Ui/Components/Balloon	the kit's Full balloon (L4): view, pure geometry rule, sheet. Not the place's On tap content (Wall/Runtime/OnTap)
 TileStories/Assets/Framework/Services/Runtime/Ui/Components/Edge	the kit's edge indicator (L4): the screen edge a wall line leaves by. Not the rule that picks the edge (Wall's EdgeGuideRule)

@@ -1,6 +1,6 @@
 // The effect director: Wall Life's host on a wall session.
 // One per WallSession (Of): reads wall-life.json and the places' on_wall into WallLifePlayer, then each frame its facts: frame time, motion, tier, heat, policy, focus.
-// Every use waits while the wall is lost (Lost/Relocalising, U-WC2-8d) or its content hidden (WallArSessionHost.ContentShown); templates by part (Templates).
+// Every use waits while the wall is lost (Lost/Relocalising, U-WC2-8d) or its content hidden; templates by part (Templates); the kit's handles (Life) on the same clock.
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -21,6 +21,8 @@ namespace TileStories.Wall
         public WallLifePlayer Player { get; } = new WallLifePlayer();
 
         public LifeTemplateRegistry Templates { get; } = new LifeTemplateRegistry();
+
+        public LifeClock Life { get; } = new LifeClock();
 
         public EffectPolicy Policy { get; set; } = new EffectPolicy();
 
@@ -57,6 +59,7 @@ namespace TileStories.Wall
 
         private void OnDestroy()
         {
+            Life.StopAll();
             if (_session != null) _session.Spawned -= Reload;
             SelectionEventBus.OnMarkerSelected -= OnSelected;
             SelectionEventBus.OnSelectionCleared -= OnCleared;
@@ -110,6 +113,7 @@ namespace TileStories.Wall
         public void Step(WallLifeFrame frame)
         {
             LastFrame = frame;
+            Life.Step(frame);
             var states = Player.Step(frame);
             AppDevice.GuardSteps = Player.Guard.Steps;
             if (Templates.Count > 0)

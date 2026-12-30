@@ -1,0 +1,432 @@
+# Context: U-LIFE-KIT-1 (generated: `python tools/ctx.py --round U-LIFE-KIT-1`; never edit by hand)
+<!-- ctx-fingerprint {"card:code:TileStories/Assets/Framework/Services/Editor/Design": "cf6840ebc3b3", "card:code:TileStories/Assets/Framework/Services/Runtime/Resources/TileStories": "13954731ef0d", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Components/Surfaces/Light": "b60224cee64f", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Effects": "183954afd910", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Theme": "bcadcce976c5", "card:code:TileStories/Assets/Framework/Wall/Runtime/Rules/WallLife": "d4935a0c427b", "card:code:TileStories/Assets/Framework/Wall/Runtime/WallLife": "2cb8a4db0f7b", "card:kit parts": "6edbb29d1964", "pack": "84de575dd831", "proj_guides/__AI_worker.md#3": "4a998e8d7f80", "proj_guides/__AI_worker.md#4": "e63beee980e5", "proj_guides/domains/wall-life/_wall-life.md#3": "0b2e0f3c63fa", "proj_guides/domains/wall-life/_wall-life.md#4": "bf178fd41e81", "proj_guides/domains/wall-life/_wall-life.md#7": "79dd8bc9ca7a", "proj_guides/domains/wall-life/research/reactions_unity_build.md#2": "e6069ae0b430", "proj_guides/domains/wall-life/research/reactions_unity_build.md#3": "be57508c5249", "proj_guides/domains/wall-life/research/reactions_unity_build.md#4": "e2940f599599", "proj_guides/domains/wall-life/research/reactions_unity_build.md#5": "d1d3f97532e5"} -->
+
+- The floor, not the ceiling: plan from these cards, and descend with `ctx.py --level L2 <id>` (or L1 of any domain) wherever the plan needs more. The plan lists the nodes it read and any owner missing here (= a question).
+- Sources: proj_guides/__AI_worker.md S3; proj_guides/__AI_worker.md S4; proj_guides/domains/wall-life/research/reactions_unity_build.md S3; proj_guides/domains/wall-life/research/reactions_unity_build.md S5; proj_guides/domains/wall-life/research/reactions_unity_build.md S2; proj_guides/domains/wall-life/research/reactions_unity_build.md S4; proj_guides/domains/wall-life/_wall-life.md S3; proj_guides/domains/wall-life/_wall-life.md S4; proj_guides/domains/wall-life/_wall-life.md S7.
+- Owners named: 1; names that resolve to nothing: 0.
+- Bytes per card: L0 4576, rules 1918, L1 Wall 6677, L1 TestKit 1843, kit 5007, app-tab rules 14490, code:Framework/Wall/Runtime/WallLife 480, code:Framework/Wall/Runtime/Rules/WallLife 930, code:Framework/Services/Editor/Design 1502, code:Framework/Services/Runtime/Ui/Components/Surfaces/Light 752, code:Framework/Services/Runtime/Ui/Effects 725, code:Framework/Services/Runtime/Resources/TileStories 925, code:Framework/Services/Runtime/Ui/Theme 1111, kit parts 233, kit parts in Paths 2350, test fixtures 1586
+
+# L0 project (always; 5 dimensions, one line a node; descend: `ctx.py --level L1 <Domain>`, `--level L2 <id>`)
+
+## code `TileStories/Assets/Framework/<Domain>` (.cs files; ids `code:<path>`)
+- Album (0; no asm) the album, keepsakes and What next (M11): today only its interface words
+- AppShell (146; AppShell L15) the composition root: what names every owner
+- Card (374; Card L8) the card: sheet, blocks, elements, navigation, the Mini face, AR placement
+- DevTools (27; DevTools) assembly TileStories.DevTools (Editor and development builds only, namespace TileStories.DevTools): the...
+- Feedback (24; Feedback L14) consent, opinion and corrections, the study's surveys (M13): the questionnaire engine, its rules and words
+- Find (40; Find L7) the one finder: the search index, query state, filter, results and the minimap
+- Games (0; no asm) the wall's games (M7): today only its interface words
+- Geo (4; Geo L6) the city and its map layers (M9); since M4 the wall's georeference record (geo.json) and its site handed...
+- Guide (89; Guide L9) the guide (_6.10_Guide_Kit; born in M1 with one tour step): the tour, its voice packs; later the dock, the...
+- Media (177; Media L7) the media of a place and of the wall: the record (picture, video, audio, 3D, 360, animation), the place's...
+- PoiEditor (254; Editor) the POI Editor: the Editor assembly's home
+- Routes (0; no asm) routes, My list and suggestions (M10): today only its interface words
+- Services (668; Services L1) the shared ground every domain reads (words, media, audio, saves, metrics, speech, paths, the theme)...
+- SharedPlay (0; no asm) several phones (M8): today only its interface words
+- Stories (0; no asm) stories, moments and the wall's scenes (M6): today only its interface words
+- TestKit (91; Editor.Tests) the test assemblies' homes: shared fixtures and the architecture guards
+- Wall (415; Wall L4) the painted wall in AR: config, session, tracking, markers, selection
+- WallTime (79; WallTime L5) the wall's time (`_6.6_M1_WallTime_Kit`): the axes and stops, the one TimeState, the time control, the...
+- Apps/: LivingRoom the only wall with real content; the dev... . Panorama the printed Panorama dev wall (PW1, _6.5_Panorama_Dev_Wall/printed_dev_wall/HANDOFF.md): three...
+
+## editor tabs (ids `ed:<number>`; EditorIndex.json, rules: skill editor-rows)
+- 0 Editor tools: Outside the tabs: Undo and Redo, the wall picker and...
+- 1 App: The app around every wall: profiles, the design system, the...
+- 2 Marker Config: How markers look and behave: the looks every wall shares...
+- 3 Places: The wall, its zones and its POIs, one list each,...
+- 4 Detail Card: The design every card and page follows. A place's blocks...
+- 5 Library: All the wall's media, one record each, the media looks,...
+- 6 Experiences: Routes, games, moments and stories across places, in an order...
+- 7 Guide: The mascot and everything it says or does on its...
+- 8 Languages & Terms: The wall's languages and its shared words. Every other word...
+- 9 Publish: Is this wall ready, and what stops a build: every...
+
+## design: the App tab kit (ids `kit:<Part>` or `kit:L<n>`; kit.md; Editor 1.2.2-1.2.6 = L1-L5)
+- L5 page skeletons 5 . L4 components 61 . L3 elements 19 . L2 lines and type 11 . L1 surfaces 16
+- a page = an L5 skeleton + the largest parts + data; only L1-L2 hold look values (tokens); a missing part goes into the kit first
+
+## data families (ids `data:<family>`; one JSON a document under `Apps/<Wall>/Data/`; [owner])
+- app.design=app/design.json [Services] . app.feedback=app/feedback.json [Feedback] . app.helpers=app/helpers.json [Services] . app.icons=app/icons.json [Services] . app.media=app/media.json [Media] . app.on-tap=app/on-tap.json [Wall] . app.policy=app/policy.json [Services] . app.profiles=app/profiles.json [Services] . app.screens=app/screens.json [AppShell] . app.world=app/world.json [Wall] . card=card.json [Wall] . card-library=card-library.json [Wall] . eras=eras.json [WallTime] . feedback=feedback.json [Feedback] . geo=geo.json [Geo] . guide=guide.json [Wall] . markers=markers.json [Wall] . media-kit=media-kit.json [Media] . place=places/<id>.json [Wall] . terms=terms.json [Wall] . time=time.json [WallTime] . wall=wall.json [Wall] . wall-life=wall-life.json [Wall] . words=words/card.json [Wall] . world=world.json [Wall]
+
+## settings (ids `set:<key>`; the registry)
+- 1 Look and reading [Services]
+- 2 The guide [Guide, Services]
+- 3 The wall [Wall]
+- 4 Sound and motion [Services]
+- 5 Media (remembered on their screen) [Media]
+- 6 Your visit [Find, Services]
+
+# Rules you will be checked on (round_check, on every file the round changes; generated from its checks)
+
+- paths: every file changed since Base sits inside the round's Paths (a .meta is free; a file another open round's Paths own is a note)
+- links: a code file (.cs, .uss, .uxml) added or changed since Base: a header comment, its line 1 at most 12 words (its line in the map)
+- links: a new folder with files: its row in tools/notes/<Domain>.tsv (what it holds + what does not go there), at most 40 words (80 for a domain or wall root); a deleted folder: its row deleted
+- comments_check: a .cs file changed since Base: comments only in its header (at most 3 lines, before the first type); none after code on a line; `// EXTERNAL:` lines are the one exception
+- kit_lint: Kit-use lint without Unity: no colour/alpha/look literal in the kit's components, the demo pages and the domain pages.
+- token_lint: Token-name lint without Unity: every `--ts-*` defined once, only allowed prefixes, the old (pre-level) names still in use.
+- theme_values: Theme values check without Unity: the theme asset and its generated USS equal valores.md, cell by cell, in the 4 looks.
+- settings_lint: Settings lint without Unity: a visitor's value is stored only by its owner, every key asked is declared, keys.md is fresh.
+- owner_lint: Owner lint: one owner per function (tools/owners.json); code outside it that re-implements the function is red.
+- baseline: a file the round changes that tools/kit_lint.baseline, owner_lint.baseline or token_lint.baseline still holds: its lines go, or the round file says `Baseline: kept <file> -- <reason>`
+- kit_catalog: kit.md is what the code gives: after changing a kit part run `python tools/kit_catalog.py`
+- img: an `img:` proof: each print newer than the round's last .cs/.uss change
+- test: a `test:` fixture proof: its TestResults .xml in TestEvidence/rounds/<id>/, newer than the code
+
+# L1 Wall (`Framework/Wall`; asm Wall L4 -> Data, Services, Services.Ui, Immersal.Core)
+
+the painted wall in AR: config, session, tracking, markers, selection
+
+## code folders (.cs files; line = what it holds, what does not go there; ids `code:Wall/<folder>`)
+- Dev/ (31) the wall's dev code and galleries (TileStories.DevTools by .asmref): the demo stages and preview grids (WallDemoHost), marker, cluster and orientation harnesses and scenes
+- Dev/ClusterGallery/ (0) ClusterGalleryScene.unity: the Phase A cluster gallery
+- Dev/MarkerGallery/ (0) MarkerGalleryScene.unity: the Phase A marker gallery, its backdrop and a reference screenshot [sub: Backdrops, Screenshots]
+- Dev/OrientationGallery/ (0) OrientationGalleryScene.unity: the Phase A orientation gallery
+- Dev/WallLifeKit/ (0) the 1.2.7 Wall life kit stage's fixture: zones, role shapes and uses on the Panorama, laid in memory (dev only)
+- Editor/ (18) the wall's Editor tools (TileStories.Editor by .asmref): the cluster prefab wiring
+- Runtime/ (196) assembly TileStories.Wall (L4, namespace TileStories.Wall)
+- Runtime/Data/ (20) assembly TileStories.Data (L3, namespace TileStories.Data): the wall's config records, WallConfigData (the root) and the marker system's enums and flags; Find's and the card's Data/ join it by .asmref
+- Runtime/FlatWall/ (1) the flat wall without AR (a phone without AR): its view [sub: World]
+- Runtime/Lines/ (1) the wall's drawn lines: one line from a panel to its place (WorldLineView) [sub: World]
+- Runtime/Markers/ (21) the marker pipeline: LODController and MarkerVisualSettings; World/ holds the uGUI marker views [sub: World]
+- Runtime/OnTap/ (2) On tap: the float a tap on a place's marker opens on the wall. Not the card (Card) nor the Sub-row part (the kit's SubRowView) [sub: World]
+- Runtime/Panel/ (28) the wall panel: any content put on the wall beside a place (world container) [sub: World]
+- Runtime/Records/ (11) the Wall kit's plain records the rules read and answer (On tap, AR session, faces, sections, Wall Life); RulePurityTests scans them
+- Runtime/Rules/ (77) pure: positions, palettes, hierarchy, orientation, overlap and displacement, visuals, clusters, selection alpha, status ramps, taxonomy names, the wall languages record read (WallLanguageRule) [sub: Copy, Faces, Geometry, OnTap, Sections, Session, Units, WallLife, World]
+- Runtime/Selection/ (2) the tap selection: the event bus, the highlight controller
+- Runtime/Session/ (7) WallSession (loads, localises and spawns a wall, raises its lifecycle events), its dev hook and its config loader [sub: Screen]
+- Runtime/Show/ (1) the wall's show-target resolver (w: a place's marker). Not the registry (Services/Runtime/Ui/Show) nor the player (Guide/Runtime/Show)
+- Runtime/Tracking/ (7) localisation (IWallTracker, Immersal, the Editor's mock tracker), the AR wall surface
+- Runtime/WallData/ (7) the wall's data files in memory (`_6.3_M1_Data_Kit` steps 1-2): pure
+- Runtime/WallLife/ (10) Wall Life: the effect director (EffectDirector) and its player over the rules [sub: Kit]
+- Runtime/Words/ (0) the domain's interface words, written by the words importer
+- Tests/ (170) the wall's tests
+- Tests/EditMode/ (107) EditMode (TileStories.Editor.Tests by .asmref): config, markers, LOD, displacement, the LivingRoom scene wiring
+- Tests/PlayMode/ (63) PlayMode (TileStories.Tests.Runtime by .asmref): real markers, LOD, displacement, clusters, selection, tracking
+
+## editor nodes it owns (`ed:<number>`)
+- 1.2.8 In the world (34 rows, decided): every piece placed on the wall: the general rules, the classes, guiding to its...
+- 2.1 Categories (1 rows, decided): the category table: words, colour, symbol
+- 2.2 Hierarchy Levels (1 rows, decided): what shows at each level of the wall, and the looks each level picks
+- 2.3 Labels and tags (4 rows, decided): the marker label looks and the tag looks
+- 2.4 Markers (8 rows, decided): the marker looks, the condition scale and the marker's time
+- 2.5 In the world (30 rows, decided): what this wall changes of the App tab's In the world (1.2.8): the same...
+- 2.7 On tap (19 rows, decided): what a tap on a place shows: its looks, its buttons, where it stands
+- 3.1 The wall (0 rows, decided): the wall's own: identity and theme, tracking, standing, time, on the wall, questions
+- 3.1.1 Identity and theme (7 rows, decided): name and config, its media, its theme over the app's default, rights, sources, a...
+- 3.1.2 Tracking (3 rows, decided): the wall's scale and its place in the world, beside the Immersal map
+- 3.1.3 Standing (5 rows, decided): where the visitor stands: safe standing spots, the spot to watch the show, the...
+- 3.1.5 On the wall (6 rows, decided): the wall's Media here: uses, scenes and acts, map uses, caption anchors, under the...
+- 3.2 A zone (4 rows, decided): a shape with no card: a section of the wall or a find
+- 3.3 A POI (0 rows, decided): one place: its identity, position, marker look, media, on the wall, card and guide...
+- 3.3.1 Identity (13 rows, decided): what the place is, its facts, its interests and its linked places
+- 3.3.2 Position and shape (3 rows, decided): position, facing, the Verified lock, region shapes, its painted spot
+- 3.3.3 Marker look (4 rows, decided): its picks: layers, point, region and label looks, badge, symbol, On-tap layout
+- 3.3.5 On the wall (3 rows, decided): this place's Media here on the wall
+- 9.6 Data checks (0 rows, decided): the validator's findings by name, errors then warnings; the config checks
+
+## data families (`data:<family>`)
+- owns app.on-tap = app/on-tap.json (OnTapSettings, App)
+- owns app.world = app/world.json (AppWorldDocument, App)
+- owns card = card.json (WallConfigData node, Wall)
+- owns card-library = card-library.json (WallConfigData node, Wall)
+- owns guide = guide.json (WallConfigData node, Wall)
+- owns markers = markers.json (WallConfigData node, Wall)
+- owns place = places/<id>.json (WallConfigData place item, Wall)
+- owns terms = terms.json (WallConfigData node, Wall)
+- owns wall = wall.json (WallConfigData node, Wall)
+- owns wall-life = wall-life.json (WallLifeDocument, Wall)
+- owns words = words/card.json (WallConfigData node, Wall)
+- owns world = world.json (WorldDocument, Wall)
+
+## settings (`set:<key>`)
+- 3 The wall [Wall]
+
+## kit parts its code uses (`kit:<Part>`)
+- EdgeIndicatorView, FullBalloonView, PathPage, SubRowView, TsButton, TsChevron, TsChip, TsComet, TsCommandRows, TsHalo, TsIconButton, TsIcons, TsItemPage, TsLight, TsList, TsListRow, TsMaskedImage, TsMaterial, TsMediaFrame, TsMiniPlan, TsNotice, TsPanel, TsPictureLink, TsPlaceFloat, TsPressable, TsScroll, TsShowFrame, TsStatusDot, TsText, TsTextPanel
+
+# L1 TestKit (`Framework/TestKit`; asm Editor.Tests -> Editor, Tests.Runtime, Card, WallTime, Media, Geo, Guide, Feedback, Find, Wall, Data, Services.Ui, Services, LookKit, AppShell, DevTools)
+
+the test assemblies' homes: shared fixtures and the architecture guards
+
+## code folders (.cs files; line = what it holds, what does not go there; ids `code:TestKit/<folder>`)
+- EditMode/ (66) assembly TileStories.Editor.Tests: the shared EditMode fixtures and the source-scanning guards
+- EditMode/Guards/ (36) the architecture and kit-use guards over the whole project (domain shape, composition root, kit use, skins) and their allowances. Not a domain's own tests (its Tests/ folder)
+- PlayMode/ (25) assembly TileStories.Tests.Runtime: the shared PlayMode fixtures (TestPaths, TestEvidence, FixedFrameForTheRun, ReferenceCard)
+
+## editor nodes it owns (`ed:<number>`)
+
+## data families (`data:<family>`)
+- owns none
+
+## settings (`set:<key>`)
+- none owned
+
+## kit parts its code uses (`kit:<Part>`)
+- EdgeIndicatorView, FullBalloonView, PathLineView, PathListView, ScrollPaper, SubRowArc, SubRowView, TsAnimatedIcon, TsAvatarButton, TsBackdrop, TsBadge, TsBubble, TsButton, TsChevron, TsChip, TsChoice, TsComet, TsCommandRows, TsDemoArc, TsDemoHand, TsDivider, TsDots, TsFade, TsField, TsFilterPanel, TsGlassSource, TsGlint, TsGrid, TsHalo, TsIcon, TsIconButton, TsIcons, TsIllustration, TsItemPage, TsLight, TsLiveGround, TsMaskedImage, TsMaterial, TsMediaFrame, TsMini, TsMiniPlan, TsNavBar, TsNotice, TsOpenRow, TsPanel, TsPanelBar, TsPeriodKey, TsPlaceFloat, TsPressable, TsProgress, TsReadAlong, TsRingMark, TsRoughFrame, TsScreen, TsScrollPage, TsSegmented, TsSheet, TsShowFrame, TsSlider, TsStars, TsStatusDot, TsSurface, TsSwitch, TsTap, TsText, TsTiles, TsTimeline, TsTopBar, TsTransport, TsVoiceRecorder, TsVoiceWave, TsVolume, TsWash
+
+# Kit card (visible work): L5 + L4 name -- what, L3 names (`kit:<Part>` for a full row; L2/L1: `kit:L2`, `kit:L1`)
+
+## L5 page skeletons (5)
+- PageView -- A page over its host: head, page area, path...
+- PathPage -- One page on the app's path: every page skeleton...
+- TsItemPage -- The item page skeleton (U-KIT-ITEM, level 5): one item...
+- TsScreen -- The page frame: one full screen of one form.
+- TsScrollPage -- The scroll page: a page body that scrolls inside...
+## L4 components (61)
+- DownloadsView -- Settings' Downloads area: the visit pack's size, state and...
+- EdgeIndicatorView -- The screen's edge a line leaves by, drawn for...
+- FullBalloonView -- The App tab's Full balloon: a balloon, its line...
+- PathLineView -- The app's path line under a page title, from...
+- PathListView -- "Path history": the path's pages in a glass panel.
+- ScrollPaper -- The Sub-row's Scroll layout's paper: a parchment sheet between...
+- SubRowArc -- The Sub-row's one top line (SubRowEdgeRule): straight between the...
+- SubRowView -- The Sub-row: the second row a client's open button...
+- TsAnimatedIcon -- An animated UI icon: its function's frames in a...
+- TsAxis -- The Axis: a line with marks placed along it...
+- TsBadge -- The Badge: a tag, a photo caption, or a...
+- TsBeside -- The Beside: a mark (ring, number, sample, bar) beside...
+- TsBubble -- The Bubble: the guide's signed tip, a tail down,...
+- TsChevron -- The Chevron: Primary opens a panel or page, Secondary...
+- TsChoice -- The Choice: a list or grid of options, the...
+- TsComet -- The App tab effect "Comet": a gold trail along...
+- TsCommandRows -- The Command rows: an item's two floors of commands...
+- TsCompare -- The compare frame: then over now, cut at a...
+- TsDemoArc -- The demo ring's dashed arc: the turn path drawn...
+- TsDemoHand -- The App tab's "Demo hand" (1.2.7, DC-218): one layer...
+- TsDemoRing -- The Demo hand's drag form (MD-156): a 40 pt...
+- TsDots -- Progress as dots, the kit's one dots part (U-CL...
+- TsEmptyState -- States > Empty: a target not there yet, with...
+- TsFilterPanel -- The Filters panel (KIT-U4A, D2): an eyebrow, then one...
+- TsFloatPlayer -- The Float player: a playing video left small at...
+- TsGrid -- The Grid: equal-width cells in rows that wrap (one...
+- TsIllustration -- The kit's pictures: empty-state grid, audio disc, camera-off disc.
+- TsItemBar -- The Item bar: a bar panel holding the Guide,...
+- TsItemPanel -- The item panel: an item page's description under the...
+- TsList -- A list: rows with dividers between them, framed in...
+- TsListPoint -- The List point: one reading-list line, its bullet or...
+- TsListRow -- A list row: icon, words, line, value and a...
+- TsMaskedImage -- A picture clipped to the look's content motif by...
+- TsMediaFrame -- The Media frame: every block picture's frame.
+- TsMediaGrid -- The media grid (U-CL C7): rows of media tiles,...
+- TsMediaTile -- The media tile: one picture tile for every grid...
+- TsMini -- The Mini: the card's small sheet at the screen's...
+- TsMiniPlan -- A mini-plan: a 360's compass tile or a wall...
+- TsNavBar -- The Navigation bar: one painted bar of items, one...
+- TsNotice -- A system notice or toast: the app speaking about...
+- TsOpenRow -- The Open Row: a preview's last line that opens...
+- TsPageLink -- The Page link: a neighbour page's card, label over...
+- TsPager -- The Pager: side-by-side pages in a clipped row, tallest...
+- TsPeriodHead -- The period section header: date key, name, count, line...
+- TsPictureLink -- The Picture link: a link to a media item,...
+- TsPlaceFloat -- The place float: what a place opens on the...
+- TsPlayList -- The Play list: an in-page list of things that...
+- TsPointLayer -- The Point layer: numbered points over a picture, model...
+- TsPointList -- The Point list: an item's numbered points in its...
+- TsPointMarker -- The Point marker: a numbered disc in its number's...
+- TsScroll -- The page scroller: no bars; glides, pages, reveals, drags.
+- TsShowFrame -- The App tab's "Show frame": camera corners round what...
+- TsStage -- The Stage: what stands in an item's frame, its...
+- TsStatusRow -- The status row: a state told on its own...
+- TsTimeline -- The Timeline: Media's lanes, period grid, or dated story...
+- TsTopBar -- The Top bar (AT-65/136/204/214): every page head's one skeleton,...
+- TsTransfer -- The Transfer: a download's plate with its state and...
+- TsTransport -- The transport: one owner of the play, pause, seek...
+- TsVoiceRecorder -- The Voice recorder: veil, tap plate, hold pill and...
+- TsVoiceWave -- The voice wave: rounded bars following a voice or...
+- TsWorldCard -- The world card: a card page laid on the...
+## L3 elements (19)
+- TsAvatarButton, TsButton, TsButtonStack, TsChip, TsChipRow, TsField, TsIcon, TsIconButton, TsIcons, TsPeriodKey, TsPressable, TsProgress, TsRingMark, TsSegmented, TsSlider, TsStars, TsStatusDot, TsSwitch, TsTap
+- L2 11, L1 16: lines, type and surfaces (look values live only there)
+
+## Regras de todos os ecras
+- **Receita para planear uma pagina, uma funcionalidade ou um dominio** (22 Dez; vai em todos os pacotes):
+  1. **Esqueleto:** procura no `kit.md` o esqueleto (nivel 5) que serve; a pagina e esse esqueleto + dados. Nao serve -> compoe um esqueleto novo no kit a partir das maiores pecas, com tudo de origem: `PathPage` (abre do botao, fecha para ele, caminho, <, volta como deixaste), movimento pela porta `UiMotion.Of`, toques pelo `TsTap`, rolar pelo `TsScroll`; so depois o usa a pagina.
+  2. **Pecas:** dentro do esqueleto, a maior peca do kit que serve (nivel 4 antes de 3, 3 antes de 2); nunca a copia de uma peca numa pagina. Falta uma peca -> entra no kit primeiro, com a sua folha de opcoes.
+  2b. **Icones:** uma funcao mostra o icone do registo (`TsIcons`, por id de funcao); falta uma funcao ou um desenho -> entra primeiro no kit; uma pagina nunca nomeia um desenho (guardas `kit_lint` S15/S16 a partir da U-ICONS-1).
+  3. **Aspeto:** so tokens; nenhuma cor, alfa ou tamanho na pagina; o grupo que so agrupa nao pinta. Pormenores por decidir -> folha de opcoes no Unity (so para escolher o default do kit), nao valores inventados. Pagina cliente e demo sem argumentos de aspeto (`__AI_worker.md` S3).
+  4. **Mundo:** o que vai a parede ou ao mundo passa pelo contentor no mundo (`PlaceWorldGroup`, `group.Lay`, pagina do item em `PagePlace.World`).
+  4b. **Camadas do mundo** (U-WC2-DEPTH, 24 Dez; um so dono em codigo: `WorldStackRule`, lida so para ler na 1.2.8 > World layers, sem dados nem definicoes). O que esta no mundo desenha-se pela **distancia real a parede** (certa de qualquer angulo); faixas fixas so onde a profundidade empata ou mente. O ecra fica sempre por cima do mundo. Uma so porta: `WorldLayers.Seat(coisa, camada)` poe a ordem (e a marca da camada, `WorldLayerTag`, que o censo `WorldLayerCensusTests` le); `WorldLayers.Root` da o anfitriao as linhas de ecra; `WorldLayers.Place` poe a distancia. As linhas sao a lista com tipo `WorldLayerId` (U-WORLD-LAYERS-1). Um cliente nunca escreve uma ordem nem um desvio ao longo da normal da parede (`WorldStackGuardTests`, `WorldDepthGuardTests` ficam vermelhas); a distancia vem de `WorldDepth`; os documentos de ecra leem `ScreenStack`.
+
+     | Camada (da frente para tras) | Por | Quem desenha | O numero que se muda | Definicao que a esconde | Parede perdida | Cede o lugar |
+     |---|---|---|---|---|---|---|
+     | Sobreposicoes de dev (`Dev overlays`) | ecra (`ScreenStack.Dev` 10000) | `FrameTimeReadout` | -- | -- (so dev) | -- | -- |
+     | Avisos do sistema (`System notices`: uma camada do documento das paginas) | ecra | `TsNotice` / `ArPopHost` | -- | -- | ficam | -- |
+     | Paginas, takeovers, folhas (`Pages, takeovers, sheets`) | ecra (`ScreenStack.Pages` 10) | `AppScreensHost` | -- | -- | ficam | -- |
+     | UI de ecra (`Screen UI`: barra de topo, doca, navegacao, barra do item, controlo do tempo, passo do tour, Azu) | ecra (`ScreenStack.Ui` 1, `Card` 2) | as paginas; `ScreenSeat` nas cenas | -- | -- | ficam | -- |
+     | Camada de ecra do mundo (`World's screen layer`: chevrons, brilho da borda, ajudas de colocar, controlos da peca x escala mover repor, moldura do lugar escolhido, chevron de guia do painel) | ecra (`ScreenStack.World` -1, `WorldLayer.WorldRoot`) | `WorldLayers.Root`: `PlacingAidsView`, `PieceControlsView`, `ChosenPlaceGuide`, `WallPanelView` | -- | `wall.pointers`, `wall.hints`, `wall.minimap` | as ajudas escondem; cantos de procura | -- |
+     | Setas da peca no mundo (`Piece controls`: as setas de mover H6, `TsMoveArrows`) | faixa (7200) | `PieceGizmoView` (pede `Helpers.Show(Move)`; nao desenha) | -- | -- | escondem | -- |
+     | Ajudas 3D (`3D helpers`: seta 3D H3 `TsHelperArrow`, boneco H4-D + chevrons no chao `TsHelperFigure`; U-KIT-HELPERS-2) | faixa (7150) | `Helpers` (pedidas por `PlacingAidsView`; demo `HelpersWorldDemo`); sem distancia a parede no censo | -- | `wall.hints` | escondem | -- |
+     | Painel na parede (`Wall panel`: On tap, cartao) | faixa (7100) | `WallPanelView` | 1.2.8 > Classes > Wall panel > In front of the wall (10 cm; o On tap para aos 12) | -- | congela no vidro | passo 0 (o foco) |
+     | Peca segurada (`Held piece`) | faixa (7000...7009) | `WorldPiece` | -- | -- | congela | -- |
+     | Pecas a flutuar (`Floating pieces`: e mais tarde os agentes e particulas do Wall Life) | profundidade (10 cm em diante) | `WorldPiece` | 1.2.8 > At once > In front by | `wall.life` (Wall Life) | as outras desvanecem, a ativa congela | -- |
+     | Peca encaixada (`Laid piece (snapped)`: 1 cm, ordena a 5,5 cm, pele da parede) | profundidade* | `WorldPiece` | -- | -- | desvanece (nao a ativa) | -- |
+     | Marcadores, clusters, etiquetas (`Markers, clusters, labels`: 5 cm numa parede plana; numa sala 3D o ponto dos dados; a linha guia logo abaixo do seu marcador) | profundidade | `MarkerView`, `MarkerClusterView`, `MarkerLeaderLine` | 1.2.8 > Classes > Marker > In front of the wall (5 cm) | `wall.labels` (etiquetas) | desvanecem | passos 2-3 |
+     | Linhas (`Lines`) | faixa (-20 / -19) | `WorldLineView` | -- | -- | desvanecem | fora da escada |
+     | Superficie (`Surface (flush on the wall)`: ordem interna fixa mapa < entao e agora < hora do dia < repintar < remendo < animacao plana < moldura de destaque < See through; reservada) | superficie (-60...-32, passo 4) | `SeeThroughView` (`PictureQuadContent`, U-WC2-6b); a chegar: Wall Life K1/K2, `WallHighlightView` | -- | `wall.life` | desvanece | fora da escada |
+     | Fantasma (`Ghost (behind the wall)`: parte atras da parede) | faixa (na malha da peca) | `PictureQuadContent` | -- | -- | -- | -- |
+     | Foto da parede (`Wall photo (flat wall)`: parede plana) | faixa (-100) | `FlatWallView` | -- | `wall.photo` | -- | -- |
+     | 3D opaco (`Opaque 3D`: modelos (U-MD-3D-WORLD), pecas com dobradica a chegar) | opaco (buffer de profundidade) | `Object3DContent` | -- | `wall.life` (dobradicas) | desvanece | fora da escada |
+
+     Cada linha nomeia entre plicas a sua linha de `WorldStackRule.Layers`, pela mesma ordem e com o mesmo "Por" (`python tools/doc_check.py` fica vermelho se a tabela e o codigo divergirem). Guardas rapidas sem Unity: `kit_lint` S18 (ordem escrita fora de `WorldStackRule`), S19 (desvio ao longo da normal da parede fora de `WorldDepth`), S20 (ordem guardada em cenas e prefabs); cada uma com baseline que so encolhe, cada linha com a ronda que a tira.
+
+     Peca a flutuar empurrada para menos de 5 cm vai para baixo dos marcadores. Entre coisas transparentes nao ha buffer de profundidade; o 3D opaco escreve-o e liga com o 1.o cliente 3D. As linhas reservadas tem um marcador de lugar no > da 1.2.8 > World layers.
+  5. **Escolhas do visitante:** chaves declaradas no `<Dominio>Registrations` e lidas pelo `AppSettings`; memoria de pagina nao e definicao (vai no `PathPage`).
+  6. **Editor e dados:** cada escolha do autor tem a sua linha (skill `editor-rows`); dados no esquema de `places/<id>.json` / `app/*.json`.
+  7. **Prova:** prints nos 4 looks; as guardas verdes: `kit_lint` (S10 caminho e Back fora do router, S11 controlos crus do Unity, S12 movimento fora da porta, S13 rolar a mao, S14 mundo a mao, S18-20 ordem e profundidade do mundo a mao, S22 divisor, ecra inteiro ou Back interno de uma pagina de item fora de `TsItemPage`), `kit_catalog --check` (esqueleto sem `PathPage`), `settings_lint` (chaves, `PlayerPrefs`), `token_lint`, `MotionGateGuardTests`; um ficheiro que a ronda toca sai da baseline (`round_check`). O plano escreve uma linha por passo: "do esqueleto" / "feito aqui" / "n/a + porque".
+- **Cinco niveis:** 1 superficies . 2 linhas e luz . 3 elementos . 4 componentes . 5 paginas. So os niveis 1 e 2 tem valores de aspeto; os outros escolhem-nos dentro do kit, nunca uma pagina cliente ou demo (AT-272; `__AI_worker.md` S3).
+- **Dourado** so em tres sitios: CTA, Guia e a indicacao do caminho para um lugar (AT-217). Excecoes escritas: a moldura do escolhido (abaixo), a festa do encaixe (Rim: brilho, luz a volta da peca, onda, faiscas e ok dourados, 1,2 s) e o painel do objetivo de jogo (estrelas, raios, CTA dourado) (U-KIT-HELPERS-3).
+- **Festas (U-KIT-HELPERS-3):** um so dono, `Helpers.Celebrate(kind, target, owner)` (Snap . Resnap . Goal . Route); formas em `app/helpers.json > celebrate{snap, goal}` (Rim/Seal/Burst/Off; Stars/Medal/Confetti), editaveis na 1.2.7 Celebration com > por forma; peca nova `TsStars` (L3, 0-3); Reduzir movimento = formas paradas; orcamento <= 4 draw calls, <= 40 particulas, sem flash de ecra inteiro (`TestEvidence/rounds/U-KIT-HELPERS-3/cost.txt`). O painel do objetivo nao e um aviso: fica na linha Screen UI do cliente, na placa do kit (`ComponentPicks.Search`, texto >= 5:1 sobre a parede nos 4 looks); toda forma de objetivo (Stars, Medal, Confetti) leva a acao do jogo no CTA, apanha os toques e fecha no CTA ou no < (`Helpers.Back`, primeiro passo do Back da app). Valores de aspeto em `--ts-cmp-celebrate-*`; a medalha usa o par estavel `--ts-wall-mark` / `--ts-on-wall-mark`.
+- **Acento** (o que esta escolhido): azul nos dois claros; marfim `#E2D8C6` no Premium escuro; azul-ceu `#93B5EE` no Playful escuro (AT-253).
+- **Cores dos grupos** (About, Media, Stories...) tem uma so casa, no tema; iguais na barra, no balao e nos botoes (AT-269).
+- **Cores de categoria** (21 Dez): uma paleta global de 8 cores com a maior distancia de cor entre elas, para numerar e distinguir coisas (primeiro uso: os pontos da Media); os valores do modo claro valem nos 4 looks; texto sempre branco; cada cor o mais clara e suave que o contraste do texto deixa. Casa: nivel 1 do tema (`--ts-surf-category-1..8`, valores em `valores.md`); escolhida a paleta B (21 Dez). O numero e a identidade (para daltonicos a cor so ajuda). Disco com aro branco nos 4 looks.
+- **Moldura do escolhido** (21 Dez): os cantos dourados suaves da maqueta sao a moldura universal do que esta escolhido numa imagem, foto ou 3D (4.o uso do dourado). Na parede (`WallHighlightView`) usa os seus tracos: `--ts-cmp-show-frame-wall-stroke` 5 pt, `-wall-under` 1,5 pt, `-wall-glow-width` 14 pt (o ecra fica nos 3 / 1 / 7); a respiracao na parede nunca desce abaixo de `--ts-cmp-show-frame-wall-breath-low` 0,85 (cantos dourados firmes, H13) (U-KIT-HELPERS-5).
+- **Moldura das pecas no mundo** (U-WC2-7, frame A): foto e video levam aro de vidro de cantos redondos (`--ts-cmp-piece-frame-rim` 3 pt, raio `--ts-radius-s`), linha escura por fora (`-under` 0,75 pt), o contorno do kit e a sombra `--ts-shadow-raised`, com uma luz fraca a correr sobre o aro e a linha, com halo (`--ts-cmp-piece-frame-run-alpha`, `-halo` 2 aros, uma volta em `--ts-duration-piece-frame-lap` 12 s, cada peca na sua fase); a escolhida: aro dourado (`-rim-gold` 0,85), contorno CTA, brilho dourado e luz dourada de cabeca branca (`-run-alpha-chosen` 0,9, `-lap-chosen` 6 s); 3D sem moldura; as tintas do Premium claro nos 4 looks (`ShowFrameRule.Piece`); Reduzir movimento = luz parada. Desenho: `PieceFrameView` (contentor), na malha da peca.
+- **Luz suave** (U-KIT-HELPERS-5): o brilho da borda (elipse ou contorno), os raios do objetivo e os brilhos do vidro sao uma so malha com alfa por vertice (`SoftFill`): sem bandas; a elipse fica centrada na corrida, a corrida colada a borda da area da camara; a luz e o dourado da corrida (`--ts-cmp-edge-glow-light` -> `--ts-wall-mark`, pico 0,5), a corrida do Toward nunca abaixo de `--ts-cmp-helper-toward-low` 0,85 (>= 3:1 sobre a parede), o contorno (Rim) numa faixa por dentro da area (`--ts-cmp-edge-rim-spread`); raios a 0,4.
+- **Playful** tem o mesmo vidro e relevo do Premium, com linha a mao a pincel fino em todos os elementos (AT-275). Playful escuro e azul-marinho, nunca roxo.
+- **Azu** e sempre o explorador 3D, tambem onde um print mostra o azulejo antigo (AT-262).
+- **Texto** a 5:1 ou mais contra o seu proprio fundo, botoes, icones e formas a 3:1, nos 4 looks e nas duas paredes de teste: normal e interior escuro (AT-264, KIT-FIX).
+- **Uma peca por funcao.** Variante sem uso sai (AT-261).
+- **Combinacao repetida = peca do kit** (21 Dez): pecas do kit combinadas da mesma maneira em 2 sitios ou mais (ex.: o ponto escolhido = numero + moldura + numero ao lado, na foto, 3D e 360) passam a ser uma peca do nivel 4, com a regra de posicao no kit; o dominio so a chama.
+- **Texto que nao cabe num botao** (22 Dez): perde partes inteiras, da menos importante para a mais importante (ex.: "All . N . 1755 " -> "All . N " -> "All "); nunca corta uma palavra nem sai do ecra. Regra do kit, para todos os botoes com resumo.
+- **Ponto escolhido: moldura por omissao, o cliente pode pedir a sua** (22 Dez; argumento decidido por ele, a excecao que a regra do aspeto permite, `__AI_worker.md` S3): `TsPointLayer` mostra a moldura dourada por omissao; o cliente passa uma opcao (sem moldura) e recebe o ponto escolhido para o realcar ele mesmo. No 3D o realce e pintar a sub-parte do modelo com uma cor suave e transparente, que vem de um token do kit (nunca um valor do dominio). Uma so opcao na peca e um so token; a peca nunca sabe o que e um modelo 3D.
+- **Esqueleto novo de pagina** (22 Dez): compoe um `PathPage` (U-KIT-PAGE). Abre a partir do botao que o abriu, fecha para ele, e o caminho, o < e o regresso "como deixaste" vem de graca; a pagina cliente so junta o seu estado proprio (`Capture`/`Restore`). O `PageView` ja o faz por omissao. Guarda: `kit_lint` S10. O caminho em si (cabeca, lista, router) e do dominio Nav bar (`navbar/_navbar.md` S3).
+- **Peca nova do kit** (22 Dez): se mexe, pergunta a porta unica `UiMotion.Of(elemento, tipo)` (nunca um "reduzir movimento" seu); se se toca, responde pelo `TsPressable`/`TsTap` (pressao + som + vibracao); se rola sozinha, usa `TsScroll.GlideTo`. A guarda `MotionGateGuardTests` fica vermelha se nao. A pagina cliente nao faz nada disto: vem com as pecas.
+- **Pagina nova ou esqueleto novo:** segue a skill `page-build` (esqueleto do kit primeiro, maiores pecas, movimento/som/vibracao do kit, caminho e estado pelo router, settings, Editor, dados, prints).
+- **Desfazer / refazer** (21 Dez): so onde se edita: no runtime, as paginas que criam (Compose e afins), com um padrao partilhado do kit; no Editor offline, o do Editor (`DocumentHistory`). Nunca nas paginas de ver.
+- Codigo das pecas: `Framework/Services/Runtime/Ui/Components/`. Valores: `Theme.default.asset`. O Editor passa a 1.2.1 a 1.2.10 pela ordem dos niveis (AT-270); os numeros aqui ja sao os novos.
+
+# L2 code: Framework/Wall/Runtime/WallLife/ (10 .cs; TileStories.Wall)
+Wall Life: the effect director (EffectDirector) and its player over the rules
+
+- EffectDirector.cs -- The effect director: Wall Life's host on a wall session.
+- Kit/ (8) the Wall life kit: WallLife.Play(recipe, target, cue), its handle, pieces and clock; looks only from the --ts-mat-life-* tokens (LifeLook)
+- WallLifePlayer.cs -- Wall Life on one wall (plain C#, testable with new; EffectDirector drives...
+
+# L2 code: Framework/Wall/Runtime/Rules/WallLife/ (8 .cs; TileStories.Wall)
+pure rules of Wall Life: the director, looks, triggers, the flash cap and the frame guard. No views
+
+- EffectGuardRule.cs -- The frame guard: loops drop a form over budget and come back
+- LifeRecipeRule.cs -- The Wall life kit's recipes, the gate's form and the timing curves.
+- RegionMaskRule.cs -- A wall shape as a soft-edged mesh in wall cm.
+- WallLifeDirector.cs -- The Wall Life director (the Lab's src/world/wall-life.js lifeStates, lifeFire; Unity: EffectDirector, the...
+- WallLifeFlashRule.cs -- The flash cap (WCAG 2.3.1 "three flashes or below"; _4.3, _4.5: the...
+- WallLifeLookRule.cs -- Wall Life's looks as data: facts, knobs, checks, the director's use.
+- WallLifeLooks.cs -- The app library's Wall Life looks: the Lab's wl_* seed.
+- WallLifeTriggerRule.cs -- When and how long a Wall Life use plays (the Lab's src/world/wall-life.js...
+
+# L2 code: Framework/Services/Editor/Design/ (16 .cs; TileStories.Editor)
+the POI Editor's App > 1.2 Design system and 1.3.1 Actions drawers
+
+- BarRows.cs -- App > 1.2.5 Level 4: Components > Bars and rows (KIT-U4A).
+- CelebrationRows.cs -- App > 1.2.7 Effects and motion > Celebration (U-KIT-HELPERS-3).
+- ColourRows.cs -- App > 1.2.1 Base > Global colours (U-CL KIT-U5, AT-269): the one...
+- DesignRows.cs -- App > 1.2 read-only rows: fonts, icons by function, comet, steps.
+- EffectRoleRows.cs -- App > 1.2.7 Effects and motion > Effect defaults (U-FX3, AT-07).
+- ElementRows.cs -- App > 1.2.4 Level 3: the Icons part, then the Buttons.
+- GestureRows.cs -- App 1.2.7 Gestures: the > that opens the Gestures page.
+- GlassRows.cs -- The old panels' glass rows of App > 1.2.2 Level 1 ....
+- GlassSeenRecord.cs -- The glass as last measured on the real app, beside its token.
+- HelperRows.cs -- App > 1.2.5 Level 4: Components > Helpers (U-KIT-HELPERS-1, -2).
+- ItemPageRows.cs -- App > 1.2.6 Level 5: Pages and templates > Item page (U-KIT-ITEM).
+- LineRows.cs -- App > 1.2.3 Lines and light, and its Separators group.
+- MessageRows.cs -- App > 1.2.5 Messages and Guide rows: surface picks and demo pages.
+- POIEditorToolWindow.DesignSystem.cs -- The design system's hand parts: 1.2.1 Base's token table, 1.3.1 Actions (with...
+- SurfaceRows.cs -- App > 1.2.2 Surfaces: level-1 sliders, top bar max and hold point.
+- WallLifeKitRows.cs -- App > 1.2.7 Effects and motion > Wall life kit (U-LIFE-KIT-1).
+
+# L2 code: Framework/Services/Runtime/Ui/Components/Surfaces/Light/ (5 .cs; TileStories.Services.Ui)
+the moving light and the Live ground: TsLight, its shader graphs, the Live state and ground rules. Not their run-time materials (Resources/TileStories/Ui/Light)
+
+- LiveGroundRule.cs -- The Guide panel's Live ground (AT-242/245/247, V11 `design_review/at1/v11/v11_mock.html`), pure: the soft shapes...
+- LiveStateRule.cs -- What the guide is doing now, as its Live panels show it...
+- TsLight.cs -- The App tab's moving light: the one owner of the light shader.
+- TsLiveGround.cs -- The Live ground's layer (AT-247, V11): LiveGroundRule's soft blobs drawn as baked...
+- TsReadingLight.cs -- The Reading light (Level 2): a light on the read part's rim.
+
+# L2 code: Framework/Services/Runtime/Ui/Effects/ (6 .cs; TileStories.Services.Ui)
+the effects' player: UiEffectDriver, EffectHandle, the UiEffects facade
+
+- Celebrate/ (1) The Celebration's layer (CelebrateEffect): Premium's gold seal, Playful's confetti, the still form; played through UiEffects.Play's Celebrate role (U-MD2b).
+- Comet/ (2) the Comet effect: the guide light's sharp head and fading tail, rule and trail. Not who plays it (the Live panel, the guide)
+- EffectHandle.cs -- One playing effect on one element and slot: its time, pose and...
+- UiEffectDriver.cs -- The effects' player: pose functions on UI Toolkit elements, on its own...
+- UiEffects.cs -- The one call a screen makes to play an effect by role.
+
+# L2 code: Framework/Services/Runtime/Resources/TileStories/ (0 .cs; TileStories.Services)
+the Resources root the framework loads from: the stock media library, its media and the default theme
+
+- CardMedia/ (0) the generated default media itself, all CC0 (README.txt says so)
+- Cues/ (0) the UI cues' draft sounds (the Lab's sfx/ui wavs), loaded by UiCueService; quake.mp3 = the Lab's sfx/quake/quake_rumble.mp3 (ElevenLabs Sound Effects, 2026-11-26, call 113; record sfx/quake/sfx.json)
+- Themes/ (0) Theme.default.asset: the shipped theme (ThemeController loads TileStories/Themes/Theme.default)
+- Ui/ (0) the kit's runtime materials: TsMaskedImage.mat (TsMaskedImage loads it)
+- WallLife/ (0) the Wall life kit's materials (LifeSurface, LifeRelief, LifeCrack, LifeSway), loaded by name; shader defaults only
+- Words/ (0) the list asset of the framework's word files, loaded by name at boot (rebuilt by the words importer)
+
+# L2 code: Framework/Services/Runtime/Ui/Theme/ (15 .cs; TileStories.Services.Ui)
+the theme: ThemeAsset, ThemeController, the generated USS and the .tss every panel loads
+
+- Fonts/ (0) the app's two faces as static TMP + UI Toolkit (+ halo) font assets; README.txt says how they are built
+- Generated/ (0) Theme.default.uss: GENERATED from the theme asset by ThemeUssGenerator; never edited by hand
+- KitTheme.cs -- A pure kit rule's theme read: sizes, alphas, shares and times.
+- Rules/ (8) the theme table's pure rules: resolve, design cells, the one generated sheet
+- ThemeAsset.cs -- The app's look as DATA (_3.3 R12.1, M2.0): the ONE source of...
+- ThemeAssetTable.cs -- The ThemeAsset read as the kit's ThemeTable, values written the Lab's way.
+- ThemeColour.cs -- The theme's colour reading and arithmetic (U-KIT-CLEAN): CSS colour text to a...
+- ThemeController.cs -- Marks a screen's root with the app's look: the sheet's root classes.
+- ThemeResolver.cs -- A theme's values for one look, for C# (_3.3 R12.1): the card's...
+- ThemeTable.cs -- The kinds of a theme token, in the order every set lays...
+
+# L2 design: the pack's kit parts (kit.md rows)
+
+- TsLight: file ``Ui/Components/Surfaces/Light/TsLight.cs`` . block -
+- The App tab's moving light: the one owner of the light shader.
+- options: -
+- demo pages: Marks, Study, V11Page
+
+# L2 design: kit parts the Paths files use (77, most used first; reuse them, never copy)
+
+- EdgeIndicatorView, TsIconButton, TsIcon, TsHalo, TsDivider, TsIcons, TsPanelBar, TsPlaceFloat, TsItemPage, TsNavBar, TsText, TsAvatarButton, TsButton, TsSurface, TsTopBar, TsVolume, TsNotice, TsPanel, SubRowView, TsRoughFrame, TsMiniPlan, TsPictureLink, TsMaterial, TsReadAlong (+53 more); the full rows of the first 8 below, the rest `--level L2 kit:<Part>`
+- EdgeIndicatorView: file ``Ui/Components/Edge/EdgeIndicatorView.cs`` . block .ts-edge-indicator
+- The screen's edge a line leaves by, drawn for Helpers.
+- options: Icon; Angle; RunLength; EdgeLight
+- demo pages: Helpers, TapLooks, V12Page
+- TsIconButton: file ``Ui/Components/Buttons/TsIconButton.cs`` . block .ts-ibtn
+- The Icon button: the kit's disc in a 48 pt target.
+- options: Icon; Kind; Size; Act; Context; OverMedia; Label; Named; Kinds: glass, solid, main, plain; Sizes: s, m, l; Contexts: chrome, field, head; Faces: balloon
+- demo pages: Gestures, Icons, ItemPage, Level4, Levels
+- TsIcon: file ``Ui/Components/Icons/TsIcon.cs`` . block -
+- One UI line icon, drawn with Painter2D at the look's icon stroke.
+- options: Function; Bold; Filled
+- demo pages: Icons, Level4, Marks, MediaControls, Pages
+- TsHalo: file ``Ui/Components/Surfaces/TsHalo.cs`` . block .ts-halo
+- The CTA light round a lit part's shape, painted only outside it.
+- options: Shape; Radius; Sparks; Edged
+- demo pages: V12Page
+- TsDivider: file ``Ui/Components/Lists/TsDivider.cs`` . block .ts-divider
+- The Divider: the kit's one separator, five levels from plain to artistic.
+- options: Form; Down; Fine; Strong; FormNames: Base line, Light line, Line with symbol, Tile line, Important line
+- demo pages: Levels, Pages, Separators, V12Page
+- TsIcons: file ``Ui/Components/Icons/TsIcons.cs`` . block -
+- The kit's icons by function: drawing, family, state pair, frames, mood.
+- options: -
+- demo pages: Gestures, Icons, ItemPage, Level4, Levels
+- TsPanelBar: file ``Ui/Components/Surfaces/TsPanelBar.cs`` . block .ts-panelbar
+- The Panel bar (1.2.6, MD-482): a page's top or bottom bar surface.
+- options: Surface; Side
+- demo pages: Pages
+- TsPlaceFloat: file ``Ui/Components/Balloon/TsPlaceFloat.cs`` . block .ts-place-float
+- The place float: what a place opens on the wall (On tap).
+- options: -
+- demo pages: -
+
+# L2 test fixtures of Wall, TestKit: print harnesses and helpers (reuse them, never copy)
+
+- LabComposeExpected (Wall), LabSpotExpected (Wall), LabWallFixture (Wall), LabWorldExpected (Wall), PanoramaFixture (Wall), WorldSceneStage (Wall)
+- LabComposeExpected.cs (Wall/Tests/EditMode) -- GENERATED by _compile_check/export_lab_compose.js from the committed Lab at b6799de: src/world/on-tap-compose.js (sha1 6bc017786646), src/world/on-tap.js; members: Parts, Bunches, Scrims, Arcs
+- LabSpotExpected.cs (Wall/Tests/EditMode) -- GENERATED by _compile_check/export_lab_spot.js: what the Lab's own tapSpotSolve answers on fixed scenes (a 390 x 844; members: Scenes
+- LabWallFixture.cs (Wall/Tests/EditMode) -- The Lab's own wall, as its Node tests read it (test13e reads src/world/places.js and src/world/zones.js; test11w,; members: Plane, Units, Places, Finds, Find, Section, T, Look
+- LabWorldExpected.cs (Wall/Tests/EditMode) -- GENERATED by _compile_check/export_lab_world.js: what the Lab's own world container functions answer (world.js, wall-panel.js, labels.js) on fixed; members: Sizes, Turns, Bands, Spots, Fits, Lines, Scales
+- PanoramaFixture.cs (Wall/Tests/EditMode) -- The Panorama dev wall (proj_guides/_6.5_Panorama_Dev_Wall: wall.json, zones/*.json, places/*.json) and the panel's facts (_6.0 section 9: about; members: Plane, Units, Sections, Faces, Face, Places, PlaceOrder, PacoOutline
+- WorldSceneStage.cs (Wall/Tests/PlayMode) -- The flat-wall stage for the world container's scene tests and prints; members: Flat, Drag, Fingers, Turn, Hold, Touches, Calm, DoubleTap
+
+- Total 47834 bytes (budget 43918: one section 22000, each more 2500, + the rules block): WARNING over budget by 3916, nothing cut; biggest cards: app-tab rules 14490, L1 Wall 6677, kit 5007

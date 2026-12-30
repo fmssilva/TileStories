@@ -1,4 +1,6 @@
-// Tests for WallLifeDirector: counts, slots, spotlight and Calm
+// Tests for WallLifeDirector: counts, slots, spotlight and Calm.
+// wall-life.js lifeStates, lifeFire: test11w, test12r, test12q, WallTime's When. The policy holds: never more loops than it allows, then a use waits; Calm and Reduced still every loop; the Lab's resting uses: 3 loops, 3 runs.
+// The kit's clock (LifeClock): the wall lost, a wall-bound recipe waits and an item's plays on; a hitch steps at most LifeHandle.MaxStepS.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,9 +11,6 @@ using TileStories.WallTime;
 
 namespace TileStories.Editor.Tests
 {
-    // The Wall Life director (src/world/wall-life.js lifeStates, lifeFire): test11w [life] (App policy holds: never more loops than
-    // the policy, at 3 and at 1, then a use waits; Calm and Reduced still every loop), test12r [spot] (the told place's spotlight),
-    // test12q [onwall] (a step's moment through the director), and the When through WallTime's TimeTagRule
     [Category("Wall")]
     public class WallLifeDirectorTests
     {
@@ -21,8 +20,6 @@ namespace TileStories.Editor.Tests
             Id = id, Trigger = trig, RunS = run, Place = place, Showcase = showcase, EveryMinS = min, EveryMaxS = max, WipeS = wipe, DurS = dur, Still = still, StartS = start,
         };
 
-        // The Lab wall's resting uses: three continuous hosts (the sky's flow, the curtain, the river's living panel) and three occasional
-        // runs (the birds, the guest, the tram)
         private static List<LifeUse> Resting() => new List<LifeUse>
         {
             U("sky", LifeTrigger.Loop, 2), U("curtain", LifeTrigger.Loop, 4), U("river", LifeTrigger.Loop, 2),
@@ -248,6 +245,36 @@ namespace TileStories.Editor.Tests
             }
             Assert.IsTrue(TimeTagRule.FitsHome(time, when), "at home the carriage counts in the resting budget");
             Assert.AreEqual("until 1755", carriage.WhenWords);
+        }
+
+        [Test]
+        public void TheKitsClock_TheWallLost_AWallBoundRecipeWaits_AnItemsPlaysOn_AHitchStepsAtMostMaxStepS()
+        {
+            var full = new TileStories.Services.MotionResolved(false, false, TileStories.Services.MotionReason.None);
+            var recipe = LifeRecipeRule.Of(LifeRecipeRule.Highlight);
+            var item = new LifeHandle(recipe, LifeTarget.Item(null, null, null, UnityEngine.Vector2.one * 20), "", null) { Length = 9 };
+            var place = new LifeHandle(recipe, LifeTarget.Place(null, "p"), "", null) { Length = 9 };
+            var clock = new LifeClock();
+            try
+            {
+                clock.Add(item, full, null);
+                clock.Add(place, full, null);
+                Assert.IsTrue(place.WallBound && !item.WallBound, "precondition: a place waits for the wall, an item does not");
+                for (int i = 0; i < 4; i++) clock.Step(new WallLifeFrame { Dt = 0.05, Motion = full, Suspend = "the wall is out of view" });
+                Assert.AreEqual(0.2, item.T, 1e-9, "the item's effect keeps playing while the wall is lost");
+                Assert.AreEqual(0, place.T, "the place's effect waits for the wall");
+                clock.Step(new WallLifeFrame { Dt = 2, Motion = full });
+                Assert.AreEqual(LifeHandle.MaxStepS, place.T, 1e-9, "the wall found: it plays on, a 2 s hitch steps at most MaxStepS");
+                Assert.AreEqual(0.2 + LifeHandle.MaxStepS, item.T, 1e-9);
+                place.Stop();
+                clock.Step(new WallLifeFrame { Dt = 0.05, Motion = full });
+                Assert.AreEqual(1, clock.Handles.Count, "a stopped handle leaves the clock");
+            }
+            finally
+            {
+                clock.StopAll();
+            }
+            Assert.IsTrue(item.Root == null && place.Root == null, "no object left behind");
         }
     }
 }

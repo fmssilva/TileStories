@@ -5,7 +5,8 @@ python tools/theme_values.py        exit 0 green, 1 red (one line per difference
 
 Mirrors ThemeValuesMatchTests (Services/Tests/EditMode) and SurfaceValues (Editor/Theme): the same rows, the same readings of a cell
 (colour, length, number, shadow, line gradient, fade stops, pick). «—» = the look has none, not compared.
-Extra, asset-only table (Nivel = `asset`): cells the Unity reader leaves alone; compared here the same way.
+Extra, asset-only table (Nivel = `asset`): cells the Unity reader leaves alone; compared here the same way, in the look's set or else in the
+asset's shared set (one value in 4 looks, KitTheme's; U-LIFE-KIT-1).
 The asset is read by a tiny reader of the Unity YAML subset the theme uses (no PyYAML: stdlib only).
 The USS is compared for a literal colour/length/number; a `var(...)` value is followed one hop.
 """
@@ -133,8 +134,8 @@ def read_yaml(path):
 
 # ---------- valores.md ----------
 class Cell:
-    def __init__(self, token, look, text, kind, where):
-        self.token, self.look, self.text, self.kind, self.where = token, look, text, kind, where
+    def __init__(self, token, look, text, kind, where, level=""):
+        self.token, self.look, self.text, self.kind, self.where, self.level = token, look, text, kind, where, level
 
 
 def kind_of(v):
@@ -195,7 +196,7 @@ def read_valores(text):
         m = ROW.match(line)
         where = f"valores.md:{lineno}"
         if m:
-            token, about = m.group(1), m.group(3)
+            token, level, about = m.group(1), m.group(2), m.group(3)
             values = [v.strip().strip("`") for v in m.group(4).split("|")]
             if len(values) != 4:
                 raise SystemExit(f"{where}: {token}: {len(values)} looks, not 4")
@@ -213,7 +214,7 @@ def read_valores(text):
                         cells.append(Cell(token + "-mid-at", look, num(stops[1][1] if stops[1][1] is not None else 0.5), "number", where))
                     cells.append(Cell(token + "-bottom", look, stops[-1][0], "colour", where))
                 else:
-                    cells.append(Cell(token, look, v, kind_of(v), where))
+                    cells.append(Cell(token, look, v, kind_of(v), where, level))
             each = lambda t, v, k: [cells.append(Cell(t, lk, v, k, where)) for lk in LOOKS]
             if token == "--ts-surf-sunk-shadow-blur":
                 each("--ts-surf-sunk-shadow-spread", "-" + re.search(r"spread\s*[\u2212-]\s*([\d,]+)\s*px", about).group(1).replace(",", ".") + "px", "length")
@@ -338,6 +339,15 @@ def shadow_layers(text):
     return out
 
 
+def compare_cell(cell, tokens, shared):
+    """An asset-level row may live once in the asset's shared set (one value in the 4 looks, read by KitTheme): its look's set first, then
+    shared; a token in neither is still «asset missing». Other rows: the look's set only."""
+    why = compare_asset(cell, tokens)
+    if why == "asset missing" and cell.level == "asset":
+        return compare_asset(cell, shared or {})
+    return why
+
+
 def compare_asset(cell, tokens):
     """Returns '' when equal, else a words difference."""
     kind, t = cell.kind, cell.text
@@ -456,7 +466,7 @@ def main():
             problems.append(f"{c.where}: no {c.look[0]}/{c.look[1]} set in the theme asset")
             continue
         label = f"{NAMES[c.look[0]]} {c.look[1]} {c.token}"
-        why = compare_asset(c, tokens)
+        why = compare_cell(c, tokens, doc.get("shared"))
         if why:
             problems.append(f"{c.where}: {label}: {why}")
         why = compare_uss(c, uss[c.look])

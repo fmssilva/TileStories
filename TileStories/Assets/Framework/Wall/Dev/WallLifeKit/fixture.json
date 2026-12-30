@@ -1,0 +1,638 @@
+{
+  "wall": "Panorama",
+  "about": "Dev-only fixture of the 1.2.7 Wall life kit stage (U-LIFE-KIT-1): roles and points laid in memory over the Panorama's shapes (WallShape.role), uses in the EffectUse shape. Never Apps/. Coordinates: wall cm, x right, y down (the panel frame).",
+  "place_shapes": [
+    {
+      "place": "torre_de_belem",
+      "shape": {
+        "key": "tower",
+        "type": "polygon",
+        "role": "outline",
+        "knots": [
+          {
+            "x": 343.7,
+            "y": 65.5
+          },
+          {
+            "x": 351.6,
+            "y": 65.5
+          },
+          {
+            "x": 351.6,
+            "y": 76.4
+          },
+          {
+            "x": 356.3,
+            "y": 76.4
+          },
+          {
+            "x": 356.6,
+            "y": 84.9
+          },
+          {
+            "x": 362.1,
+            "y": 85.2
+          },
+          {
+            "x": 370.6,
+            "y": 98.2
+          },
+          {
+            "x": 326.8,
+            "y": 98.5
+          },
+          {
+            "x": 330.5,
+            "y": 85.2
+          },
+          {
+            "x": 339.2,
+            "y": 84.9
+          },
+          {
+            "x": 339.5,
+            "y": 77.5
+          },
+          {
+            "x": 343.4,
+            "y": 77.0
+          }
+        ]
+      }
+    },
+    {
+      "place": "mosteiro_dos_jeronimos",
+      "shape": {
+        "key": "windows",
+        "type": "points",
+        "role": "window",
+        "knots": [
+          {
+            "x": 447.2,
+            "y": 48.2
+          },
+          {
+            "x": 449.0,
+            "y": 48.2
+          },
+          {
+            "x": 450.8,
+            "y": 48.2
+          },
+          {
+            "x": 452.6,
+            "y": 48.2
+          },
+          {
+            "x": 454.4,
+            "y": 48.2
+          },
+          {
+            "x": 456.2,
+            "y": 48.2
+          },
+          {
+            "x": 458.0,
+            "y": 48.2
+          },
+          {
+            "x": 462.3,
+            "y": 47.6
+          },
+          {
+            "x": 464.4,
+            "y": 47.6
+          },
+          {
+            "x": 477.6,
+            "y": 46.8
+          },
+          {
+            "x": 480.2,
+            "y": 46.8
+          },
+          {
+            "x": 482.6,
+            "y": 46.8
+          }
+        ]
+      }
+    },
+    {
+      "place": "mosteiro_dos_jeronimos",
+      "shape": {
+        "key": "lamps",
+        "type": "points",
+        "role": "lamp",
+        "knots": [
+          {
+            "x": 449.5,
+            "y": 53.8
+          },
+          {
+            "x": 455.5,
+            "y": 53.8
+          },
+          {
+            "x": 466.5,
+            "y": 53.8
+          },
+          {
+            "x": 472.5,
+            "y": 53.8
+          }
+        ]
+      }
+    }
+  ],
+  "zones": [
+    {
+      "key": "belem",
+      "type": "polygon",
+      "role": "zone",
+      "knots": [
+        {
+          "x": 290,
+          "y": 0
+        },
+        {
+          "x": 560,
+          "y": 0
+        },
+        {
+          "x": 560,
+          "y": 114
+        },
+        {
+          "x": 290,
+          "y": 114
+        }
+      ]
+    },
+    {
+      "key": "belem_river",
+      "type": "polygon",
+      "role": "river",
+      "knots": [
+        {
+          "x": 378,
+          "y": 79
+        },
+        {
+          "x": 560,
+          "y": 79
+        },
+        {
+          "x": 560,
+          "y": 112
+        },
+        {
+          "x": 378,
+          "y": 112
+        }
+      ]
+    },
+    {
+      "key": "belem_sky",
+      "type": "polygon",
+      "role": "sky",
+      "knots": [
+        {
+          "x": 290,
+          "y": 1
+        },
+        {
+          "x": 560,
+          "y": 1
+        },
+        {
+          "x": 560,
+          "y": 22
+        },
+        {
+          "x": 290,
+          "y": 22
+        }
+      ]
+    },
+    {
+      "key": "cypresses",
+      "type": "polygon",
+      "role": "tree",
+      "knots": [
+        {
+          "x": 417.5,
+          "y": 13.5
+        },
+        {
+          "x": 432.5,
+          "y": 13.5
+        },
+        {
+          "x": 432.5,
+          "y": 30
+        },
+        {
+          "x": 417.5,
+          "y": 30
+        }
+      ]
+    },
+    {
+      "key": "duke_trees",
+      "type": "polygon",
+      "role": "tree",
+      "knots": [
+        {
+          "x": 296,
+          "y": 43
+        },
+        {
+          "x": 322,
+          "y": 43
+        },
+        {
+          "x": 322,
+          "y": 62
+        },
+        {
+          "x": 296,
+          "y": 62
+        }
+      ]
+    },
+    {
+      "key": "boat_sail",
+      "type": "polygon",
+      "role": "sail",
+      "knots": [
+        {
+          "x": 379,
+          "y": 83
+        },
+        {
+          "x": 392,
+          "y": 83
+        },
+        {
+          "x": 392,
+          "y": 104
+        },
+        {
+          "x": 379,
+          "y": 104
+        }
+      ]
+    },
+    {
+      "key": "boat",
+      "type": "polygon",
+      "role": "piece",
+      "knots": [
+        {
+          "x": 447.0,
+          "y": 72.5
+        },
+        {
+          "x": 451.0,
+          "y": 73.5
+        },
+        {
+          "x": 458.0,
+          "y": 83.0
+        },
+        {
+          "x": 464.0,
+          "y": 79.0
+        },
+        {
+          "x": 465.5,
+          "y": 82.5
+        },
+        {
+          "x": 462.0,
+          "y": 87.0
+        },
+        {
+          "x": 461.0,
+          "y": 93.0
+        },
+        {
+          "x": 447.5,
+          "y": 93.0
+        },
+        {
+          "x": 446.5,
+          "y": 88.5
+        },
+        {
+          "x": 451.5,
+          "y": 87.0
+        }
+      ]
+    }
+  ],
+  "item": {
+    "picture": "Panorama/CardMedia/images/castle_hero",
+    "size_cm": [
+      48,
+      32
+    ],
+    "at_cm": [
+      470,
+      57
+    ]
+  },
+  "photo": {
+    "picture": "Panorama/CardMedia/images/castle_now",
+    "size_cm": [
+      30,
+      40
+    ],
+    "at_cm": [
+      520,
+      57
+    ]
+  },
+  "plates": {
+    "paint_photo": "Panorama/CardMedia/images/castle_now",
+    "paint_art": "Panorama/CardMedia/images/castle_then"
+  },
+  "uses": [
+    {
+      "place": "",
+      "target": "",
+      "use": {
+        "id": "kit_r1_zone",
+        "name": "R1 A cor volta · zone",
+        "look": "colour",
+        "placement": {
+          "anchor": "belem"
+        },
+        "cue": "button"
+      },
+      "view_cm": [
+        380,
+        30,
+        500,
+        86
+      ]
+    },
+    {
+      "place": "torre_de_belem",
+      "target": "",
+      "use": {
+        "id": "kit_r1_place",
+        "name": "R1 A cor volta · place",
+        "look": "colour",
+        "placement": {
+          "anchor": ""
+        },
+        "cue": "button"
+      }
+    },
+    {
+      "place": "torre_de_belem",
+      "target": "",
+      "use": {
+        "id": "kit_r2_vivid",
+        "name": "R2 Pintar cor viva · place",
+        "look": "paint_vivid",
+        "placement": {
+          "anchor": ""
+        },
+        "cue": "button"
+      }
+    },
+    {
+      "place": "castelo_de_sao_jorge",
+      "target": "",
+      "use": {
+        "id": "kit_r2_photo",
+        "name": "R2 Pintar imagem real · place",
+        "look": "paint_photo",
+        "placement": {
+          "anchor": ""
+        },
+        "cue": "button"
+      },
+      "view_cm": [
+        1932,
+        9,
+        1966,
+        25
+      ]
+    },
+    {
+      "place": "castelo_de_sao_jorge",
+      "target": "",
+      "use": {
+        "id": "kit_r2_art",
+        "name": "R2 Pintar estilo · place",
+        "look": "paint_art",
+        "placement": {
+          "anchor": ""
+        },
+        "cue": "button"
+      },
+      "view_cm": [
+        1932,
+        9,
+        1966,
+        25
+      ]
+    },
+    {
+      "place": "",
+      "target": "item",
+      "use": {
+        "id": "kit_r2_item",
+        "name": "R2 Pintar cor viva · item",
+        "look": "paint_vivid",
+        "placement": {
+          "anchor": ""
+        },
+        "cue": "button"
+      }
+    },
+    {
+      "place": "",
+      "target": "",
+      "use": {
+        "id": "kit_r3",
+        "name": "R3 Vento · zone",
+        "look": "wind",
+        "placement": {
+          "anchor": "belem"
+        },
+        "cue": "view"
+      },
+      "view_cm": [
+        395,
+        12,
+        455,
+        40
+      ]
+    },
+    {
+      "place": "mosteiro_dos_jeronimos",
+      "target": "",
+      "use": {
+        "id": "kit_r4",
+        "name": "R4 Luzes acendem · place",
+        "look": "lights",
+        "placement": {
+          "anchor": ""
+        },
+        "cue": "time"
+      }
+    },
+    {
+      "place": "",
+      "target": "",
+      "use": {
+        "id": "kit_r5",
+        "name": "R5 Rio e céu · zone",
+        "look": "river",
+        "placement": {
+          "anchor": "belem"
+        },
+        "cue": "view"
+      },
+      "view_cm": [
+        380,
+        76,
+        460,
+        114
+      ]
+    },
+    {
+      "place": "torre_de_belem",
+      "target": "",
+      "use": {
+        "id": "kit_r6_place",
+        "name": "R6 Destaque · place",
+        "look": "highlight",
+        "placement": {
+          "anchor": ""
+        },
+        "cue": "focus"
+      }
+    },
+    {
+      "place": "",
+      "target": "item",
+      "use": {
+        "id": "kit_r6_item",
+        "name": "R6 Destaque · item",
+        "look": "highlight",
+        "placement": {
+          "anchor": ""
+        },
+        "cue": "focus"
+      }
+    },
+    {
+      "place": "",
+      "target": "",
+      "use": {
+        "id": "kit_r7",
+        "name": "R7 Sai da parede · zone",
+        "look": "out",
+        "placement": {
+          "anchor": "boat"
+        },
+        "cue": "button"
+      }
+    },
+    {
+      "place": "",
+      "target": "",
+      "use": {
+        "id": "kit_r9_zone",
+        "name": "R9 Sismo · zone",
+        "look": "quake",
+        "placement": {
+          "anchor": "belem"
+        },
+        "cue": "moment"
+      },
+      "view_cm": [
+        420,
+        48,
+        480,
+        78
+      ]
+    },
+    {
+      "place": "",
+      "target": "",
+      "use": {
+        "id": "kit_r9_wall",
+        "name": "R9 Sismo · wall",
+        "look": "quake",
+        "placement": {
+          "anchor": ""
+        },
+        "cue": "moment"
+      },
+      "view_cm": [
+        330,
+        40,
+        390,
+        70
+      ]
+    },
+    {
+      "place": "",
+      "target": "",
+      "use": {
+        "id": "kit_r10",
+        "name": "R10 Entardecer · wall",
+        "look": "dusk",
+        "placement": {
+          "anchor": ""
+        },
+        "cue": "time"
+      },
+      "view_cm": [
+        400,
+        30,
+        520,
+        86
+      ]
+    },
+    {
+      "place": "",
+      "target": "",
+      "use": {
+        "id": "kit_day",
+        "name": "R10+R4 Um dia · wall",
+        "look": "day",
+        "placement": {
+          "anchor": ""
+        },
+        "cue": "time"
+      },
+      "view_cm": [
+        420,
+        30,
+        520,
+        76
+      ]
+    },
+    {
+      "place": "",
+      "target": "photo",
+      "use": {
+        "id": "kit_r11",
+        "name": "R11 Celebrar · photo",
+        "look": "celebrate",
+        "placement": {
+          "anchor": ""
+        },
+        "cue": "button"
+      }
+    }
+  ]
+}

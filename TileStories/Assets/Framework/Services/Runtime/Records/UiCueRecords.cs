@@ -46,6 +46,7 @@ namespace TileStories.Services
             new UiCue("snapped", "success", "reward", 0.6f),
             new UiCue("snap_hint", "selection", "none", 1f),
             new UiCue("wall_found", "light", "none", 1f),
+            new UiCue("quake", "rumble", "quake", 0.8f),
         };
     }
 }

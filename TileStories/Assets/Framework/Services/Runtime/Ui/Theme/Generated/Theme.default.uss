@@ -62,6 +62,28 @@
 }
 
 .ts-app.ts-theme-default.ts-mode-light {
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-light: rgb(255, 179, 71);
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-dust: rgb(255, 226, 176);
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-dusk-shade: rgb(47, 62, 107);
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-dusk-warm: rgb(242, 160, 110);
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-crack: rgb(42, 33, 24);
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-ink: rgb(90, 58, 30);
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-ground: rgb(241, 227, 188);
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-paint: rgb(169, 182, 90);
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-water: rgb(62, 157, 176);
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-leaf: rgb(76, 138, 52);
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-sky: rgb(227, 224, 166);
     /* U-KIT-LAYERS W3 (K1): the ink on an inverse plate or an ink disc; was --ts-surface read as an ink (TsTones,
        NavBarLookRule) */
     --ts-ink-inverse: var(--ts-surface);
@@ -893,6 +915,88 @@
     --ts-page-card-gap: 10px;
     /* U-KIT-LAYERS-2 K0 wave 2: the demo stage S (was ComponentGallery.uss alias) */
     --ts-demo-stage-s: var(--ts-pill-min-width);
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-light-peak: 0.9;
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-halo-cm: 4;
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-pool-cm: 5;
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-sweep-s: 2.2;
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-edge-cm: 1.5;
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-edge-light: 0.7;
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-edge-grain: 0.35;
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-lift-cm: 0.6;
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-shadow: 0.6;
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-shadow-cm: 1.5;
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-rim: 1.5;
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-reveal-s: 3.2;
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-enter-s: 1.2;
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-settle: 0.3;
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-breath-s: 6;
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-breath: 0.12;
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-gust-s: 4;
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-flow-s: 4;
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-lamp-step-s: 0.35;
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-dust-count: 24;
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-dust-cm: 0.6;
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-leaf-count: 24;
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-shard-count: 12;
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-shard-cm: 1.6;
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-leaf-cm: 1.8;
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-drift-cm: 4;
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-colour: 1;
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-fill: 0.45;
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-paint-light: 0.75;
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-dusk-dark: 0.5;
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-dusk-mid: 0.5;
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-dusk-tint: 0.6;
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-quake-cm: 0.6;
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-quake-hz: 7;
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-crack-s: 2.5;
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-joint-cm: 0.4;
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-crack-cm: 0.35;
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-chip-cm: 1.2;
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-crack-share: 0.45;
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-sway-cm: 2;
+    /* wall-side, one value in 4 looks, U-LIFE-KIT-1 */
+    --ts-mat-life-flow-cm: 0.5;
     /* U-CL-CARD-3: the ring mark's line, a share of its side (the markers' ring pictures) */
     --ts-el-ring-mark-stroke: 0.1;
     /* U-CL-CARD-3: the ring's outer edge, a share of its side */
@@ -2015,6 +2119,17 @@
 }
 
 .ts-app.ts-theme-default.ts-mode-dark {
+    --ts-mat-life-light: rgb(255, 179, 71);
+    --ts-mat-life-dust: rgb(255, 226, 176);
+    --ts-mat-life-dusk-shade: rgb(47, 62, 107);
+    --ts-mat-life-dusk-warm: rgb(242, 160, 110);
+    --ts-mat-life-crack: rgb(42, 33, 24);
+    --ts-mat-life-ink: rgb(90, 58, 30);
+    --ts-mat-life-ground: rgb(241, 227, 188);
+    --ts-mat-life-paint: rgb(169, 182, 90);
+    --ts-mat-life-water: rgb(62, 157, 176);
+    --ts-mat-life-leaf: rgb(76, 138, 52);
+    --ts-mat-life-sky: rgb(227, 224, 166);
     --ts-ink-inverse: var(--ts-surface);
     --ts-progress-track: var(--ts-hair);
     --ts-control-edge: var(--ts-line);
@@ -2499,6 +2614,47 @@
     --ts-el-carousel-gap: 10px;
     --ts-page-card-gap: 10px;
     --ts-demo-stage-s: var(--ts-pill-min-width);
+    --ts-mat-life-light-peak: 0.9;
+    --ts-mat-life-halo-cm: 4;
+    --ts-mat-life-pool-cm: 5;
+    --ts-mat-life-sweep-s: 2.2;
+    --ts-mat-life-edge-cm: 1.5;
+    --ts-mat-life-edge-light: 0.7;
+    --ts-mat-life-edge-grain: 0.35;
+    --ts-mat-life-lift-cm: 0.6;
+    --ts-mat-life-shadow: 0.6;
+    --ts-mat-life-shadow-cm: 1.5;
+    --ts-mat-life-rim: 1.5;
+    --ts-mat-life-reveal-s: 3.2;
+    --ts-mat-life-enter-s: 1.2;
+    --ts-mat-life-settle: 0.3;
+    --ts-mat-life-breath-s: 6;
+    --ts-mat-life-breath: 0.12;
+    --ts-mat-life-gust-s: 4;
+    --ts-mat-life-flow-s: 4;
+    --ts-mat-life-lamp-step-s: 0.35;
+    --ts-mat-life-dust-count: 24;
+    --ts-mat-life-dust-cm: 0.6;
+    --ts-mat-life-leaf-count: 24;
+    --ts-mat-life-shard-count: 12;
+    --ts-mat-life-shard-cm: 1.6;
+    --ts-mat-life-leaf-cm: 1.8;
+    --ts-mat-life-drift-cm: 4;
+    --ts-mat-life-colour: 1;
+    --ts-mat-life-fill: 0.45;
+    --ts-mat-life-paint-light: 0.75;
+    --ts-mat-life-dusk-dark: 0.5;
+    --ts-mat-life-dusk-mid: 0.5;
+    --ts-mat-life-dusk-tint: 0.6;
+    --ts-mat-life-quake-cm: 0.6;
+    --ts-mat-life-quake-hz: 7;
+    --ts-mat-life-crack-s: 2.5;
+    --ts-mat-life-joint-cm: 0.4;
+    --ts-mat-life-crack-cm: 0.35;
+    --ts-mat-life-chip-cm: 1.2;
+    --ts-mat-life-crack-share: 0.45;
+    --ts-mat-life-sway-cm: 2;
+    --ts-mat-life-flow-cm: 0.5;
     --ts-el-ring-mark-stroke: 0.1;
     --ts-el-ring-mark-reach: 0.9;
     --ts-arch-rise: 0.32;

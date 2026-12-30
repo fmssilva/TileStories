@@ -1,6 +1,6 @@
 // Dev-only backdrop: the wall's printed faces and whole picture
 // The printed dev wall in the Editor (fake AR; _6.5_Panorama_Dev_Wall/printed_dev_wall/HANDOFF.md section 5): on a plane wall's session, under the markers' root, one unlit quad per face (<content>/Faces/face_<id>.png) and behind them the whole wall (<content>/panorama_manifest.json tiles), PrintDepthM / WallDepthM behind the markers; a face (x0, w, h) cm has its top-left at (x0 / 100, 0, 0) (Quad, FaceCentre: the places' own mapping). Textures load only in the Editor, by path: no scene, Resources or Addressables entry or device build carries one (PanoramaDeviceBuildTests).
-// BuildInEditMode lays the same quads, never saved, under the Scene view's «Place it» (WorldSpotScene, U-WC2-6); ClearEditMode takes them away. Stand puts the main camera before a face's centre, far enough (FitMargin) for the whole face; an unknown face moves nothing. On a wall whose faces turn (WallFaces: the U, a round wall) each quad is cut at the faces' edges and stands on its own face (Piece); a faces edit rebuilds it (U-WORLD-FACES).
+// BuildInEditMode lays the same quads, never saved, under the Scene view's «Place it» (WorldSpotScene, U-WC2-6); ClearEditMode takes them away. Stand puts the main camera before a face's centre, far enough (FitMargin) for the whole face; an unknown face moves nothing. On a wall whose faces turn (WallFaces: the U, a round wall) each quad is cut at the faces' edges and stands on its own face (Piece); a faces edit rebuilds it (U-WORLD-FACES). Each picture registers in LifePictures (the Wall life kit's copies).
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -91,6 +91,7 @@ namespace TileStories.Wall
 
         private void Build(WallPlaneData plane)
         {
+            if (Application.isPlaying) LifePictures.Of(session)?.Clear();
             _root = new GameObject("WallPrintsBackdrop").transform;
             _root.SetParent(session.MarkerSpawnRoot, false);
 #if UNITY_EDITOR
@@ -139,6 +140,7 @@ namespace TileStories.Wall
             go.transform.localScale = new Vector3(size.x, size.y, 1f);
             var material = new Material(Shader.Find("Universal Render Pipeline/Unlit")) { mainTexture = texture, mainTextureOffset = new Vector2((float)u0, 0f), mainTextureScale = new Vector2((float)du, 1f) };
             go.GetComponent<MeshRenderer>().sharedMaterial = material;
+            if (Application.isPlaying) LifePictures.Of(session)?.Add(texture, x0Cm, 0, wCm, hCm, u0, du, depthM < WallDepthM ? 1 : 0);
         }
 #endif
     }

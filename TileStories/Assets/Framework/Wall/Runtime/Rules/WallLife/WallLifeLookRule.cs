@@ -1,4 +1,6 @@
-// Wall Life's looks as data: facts, knobs, checks, a use for the director
+// Wall Life's looks as data: facts, knobs, checks, the director's use.
+// Knobs: the "wall life" kind's knobs once (one Editor row serves every look); LookKnobs: those that are a look, which the kit's tokens own on a kit part (KitParts), so a wall's look never sets one (Problems names it); roles: the shapes a look plays on.
+// Facts/UseFacts feed M2's gate and budget; Problems: undeclared knobs, ranges, no template, an unreachable Calm (decision 11, DropUnreachableCalm); LifeUseOf: what the director reads.
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -8,25 +10,12 @@ using TileStories.Services;
 
 namespace TileStories.Wall
 {
-    // Wall Life's looks as data (wall-life.json; Editor nodes 5.2 library.media-looks.looks-by-kind, 3.1.5 and 3.3.5): the records read
-    // into M2's effect rules, the knobs the "wall life" kind declares once, and the checks the build runs beside M2's EffectBudgetRule.
-    //   - Facts / UseFacts: an EffectDefinition and an EffectUse as M2's EffectLookFacts and EffectUseFacts (M2's gate, resolver and
-    //     budget read nothing else);
-    //   - Knobs: the kind's knobs (key, word, type, range, the templates that read them): one generic Editor row serves every look;
-    //   - Problems: a knob the kind does not declare, a number out of its range, no template, and a Calm form that never plays (M2
-    //     decision 11: Calm stills every Wall Life loop, so a loop's Calm values are unreachable: its Calm form is "still");
-    //   - LifeUseOf: what the director reads of one use, from the use, its look and M2's gate.
-    // Lab origin: D.effects.looks and EFFECT_KINDS["wall life"].knobs (src/core/effects.js), EFFECT_LABELS, LOOKS_RANGE
-    // (src/editor/looks.js), lifeUses and the reads inside lifeStates (src/world/wall-life.js).
     public static class WallLifeLookRule
     {
         public const string Kind = "wall life";
 
         public static readonly IReadOnlyList<string> Parts = new[] { "repaint", "flat", "hinged", "agent", "particles", "guest", "video", "flow", "layers", "sound", "glow" };
 
-        // The "wall life" kind's knobs, declared once (the Lab's knob list, words and ranges). Kit changes, named in PORT_MAP section 9:
-        // speed_cm_s from 0.5 (the Lab's range starts at 5, under its own ships, carriage and walkers); flicker and flicker_hz added (the
-        // lanterns use them, the Lab's list lacks them); words for the knobs the Lab left unlabelled
         public static readonly IReadOnlyList<LookKnob> Knobs = new[]
         {
             new LookKnob("part", "Template", KnobType.Word),
@@ -63,12 +52,21 @@ namespace TileStories.Wall
             new LookKnob("vol", "Volume (%)", KnobType.Number, 0, 100, 5, "sound"),
             new LookKnob("flicker", "Flicker", KnobType.Number, 0, 1, 0.02, "glow"),
             new LookKnob("flicker_hz", "Flicker rate (Hz)", KnobType.Number, 0, 3, 0.1, "glow"),
+            new LookKnob("roles", "Plays on (roles)", KnobType.Word, parts: new[] { "repaint", "flat", "hinged", "flow", "glow" }),
         };
+
+        public static readonly IReadOnlyList<string> LookKnobs = new[]
+        {
+            "color", "feather_cm", "strength", "wipe_s", "flicker", "flicker_hz", "size_cm", "speed_cm_s", "amp_cm", "speed", "period_s", "flow_cm",
+            "palette_lock", "angle_deg", "dur_s", "cross_s",
+        };
+
+        public static readonly IReadOnlyList<string> KitParts = new[] { "repaint", "flat", "hinged", "flow", "glow" };
+
+        public static bool IsLook(string part, string knob) => KitParts.Contains(part ?? "") && LookKnobs.Contains(knob ?? "");
 
         public static LookKnob KnobOf(string key) => Knobs.FirstOrDefault(k => k.Key == key);
 
-        // A kind's form on a phone's tier (Lab L3f lifeTierForm; EffectPolicy.life_kinds): Full plays it, Still its still form, Off
-        // leaves it out. A part that is no kind (a file-played one: video, flow, layers, sound): Full
         public const string TierFull = "full", TierStill = "still", TierOff = "off";
 
         public static string TierForm(IReadOnlyList<WallLifeKindRecord> kinds, string part, DeviceTier tier)
@@ -79,7 +77,6 @@ namespace TileStories.Wall
             return f == TierStill || f == TierOff ? f : TierFull;
         }
 
-        // A look record as M2's EffectLookFacts (knobs as a flat map; each form's declaration)
         public static EffectLookFacts Facts(EffectDefinition look)
         {
             var f = new EffectLookFacts
@@ -92,7 +89,6 @@ namespace TileStories.Wall
             return f;
         }
 
-        // A form record as M2's declaration ("" = missing; "changes" with no change reads as the knobs as they are)
         public static EffectFormDecl FormOf(LookForm form)
         {
             switch (form?.kind ?? "")
@@ -106,19 +102,15 @@ namespace TileStories.Wall
             }
         }
 
-        // A use record as M2's EffectUseFacts; whenFitsHome from WallTime's TimeTagRule.FitsHome(time, use.when) (the host's)
         public static EffectUseFacts UseFacts(EffectUse use, bool whenFitsHome) => new EffectUseFacts
         {
             Id = use.id ?? "", Look = use.look ?? "", Intensity = use.intensity ?? "", Cue = use.cue ?? "",
             Placement = use.placement?.anchor ?? "", WhenFitsHome = whenFitsHome,
         };
 
-        // Does a look's declared Calm ever play: at Calm the gate gives the look's Calm form only when its motion kind keeps playing.
-        // A loop's motion kind ("ambient loop") is off at Calm, so the gate stills it whatever its Calm form says
         public static bool CalmReachable(EffectLookFacts look) =>
             EffectGateRule.Gate(look, new MotionResolved(false, true, MotionReason.Wall), ReducedTransition.Fade).Form == EffectForm.Calm;
 
-        // The checks of the wall's looks of kind "wall life" (English, naming the look; empty = none)
         public static List<string> Problems(IReadOnlyList<EffectDefinition> looks)
         {
             var result = new List<string>();
@@ -138,6 +130,11 @@ namespace TileStories.Wall
                         result.Add(n + ": the knob " + kv.Key + " is not a Wall Life knob");
                         continue;
                     }
+                    if (IsLook(part, kv.Key))
+                    {
+                        result.Add(n + ": " + decl.Word + " is a look: the Wall life kit's tokens own it (App > 1.2.7 Wall life kit)");
+                        continue;
+                    }
                     if (decl.Type != KnobType.Number) continue;
                     if (!double.TryParse(kv.Value, NumberStyles.Float, CultureInfo.InvariantCulture, out var v)) result.Add(n + ": " + decl.Word + " is not a number");
                     else if (v < decl.Min || v > decl.Max)
@@ -149,7 +146,6 @@ namespace TileStories.Wall
             return result;
         }
 
-        // The Editor's migration for decision 11: a look whose Calm values never play gets Calm "still". True when it changed
         public static bool DropUnreachableCalm(EffectDefinition look)
         {
             if (look == null || look.calm == null || look.calm.kind != LookForms.Changes || CalmReachable(Facts(look))) return false;
@@ -157,8 +153,6 @@ namespace TileStories.Wall
             return true;
         }
 
-        // What the director reads of one use: its trigger and run from its look's template and cue, the gate's still, its knobs.
-        // pathCm: an agent's path length; spanCm: what particles cross (the use's box, else its section)
         public static LifeUse LifeUseOf(EffectUse use, EffectLookFacts look, EffectGate gate, string place, double startS, double pathCm, double spanCm)
         {
             var k = look.Knobs ?? new Dictionary<string, string>();

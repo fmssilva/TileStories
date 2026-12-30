@@ -9,6 +9,10 @@ namespace TileStories.Wall
     {
         public const float MarkerCm = 5f, SkinCm = 5.5f, FrontCm = 10f, LiftCm = 1f, PanelCm = 10f, MaxCm = 200f;
 
+        public const string LifeLiftToken = "--ts-mat-life-lift-cm";
+
+        public static float LifeLiftCm => TileStories.Services.KitTheme.Number(LifeLiftToken);
+
         public static float Cm(Vector3 point, Vector3 wallAt, Vector3 wallForward) =>
             -Vector3.Dot(point - wallAt, wallForward.normalized) * 100f;
 

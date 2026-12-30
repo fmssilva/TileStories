@@ -113,7 +113,8 @@
   "U-CL-U5",
   "U-ICONS-1",
   "U-KIT-HELPERS-1",
-  "U-KIT-HELPERS-3"
+  "U-KIT-HELPERS-3",
+  "U-LIFE-KIT-1"
  ],
  "indexParts": [
   "ap:look",
@@ -155,7 +156,8 @@
   "ap:media",
   "wall:media",
   "ap:colours",
-  "ap:surf-old"
+  "ap:surf-old",
+  "ap:wall-life-kit"
  ],
  "tabs": [
   {
@@ -1766,7 +1768,7 @@
      "sub": "Glass and Balloons, each from its tokens to its templates (light and dark), then the materials and the effects they share",
      "help": "A style is a whole look; each Theme (1.1) picks one. Its rows are design cells (Theme · Mode): an empty cell shows the style's own value; the scope bar's Theme and Mode decide the cell edited (a style's tab moves the bar to the Theme using it). A wall's own pick is 3.1.1 › Theme. The chain: tokens, elements, components, panels, page templates; materials and effects shared.",
      "block": "M2.0",
-     "shown": "built (part)",
+     "shown": "built",
      "data": [
       "D.theme",
       "D.app.theme",
@@ -8241,7 +8243,7 @@
        "sub": "the shared library: motion, sound and haptic presets with their Reduce Motion forms, each role's default effect, and the moving kit parts (Azu, the show frame, the demo hand)",
        "help": "",
        "block": "M2.0",
-       "shown": "built (part)",
+       "shown": "built",
        "unity": "UiMotion.Enter/Exit(el, preset); MotionService; UiCueService + IHaptics over app/design.json cues (UiCueSettings)",
        "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
        "lab": {
@@ -8550,6 +8552,1063 @@
          "mark": "new (round U-DC17)",
          "help": "Read only: the see-through hand that shows the visitor's own way to something: it glides in from about 1.4 cm away from the side that covers no words being read, presses, leaves a soft grey ring and taps the real control; a scroll shows a small pill that bobs the way the page moves. Under Reduce Motion only the ring and the tap. Who uses it: tours, the live guide's shows, Show me, the Lay it on the wall game's hints. On or off: 7.2 The hand shows the way.",
          "unity": "TsDemoHand + DemoHandRule (Services/Ui/Components/Show)"
+        },
+        {
+         "id": "app.design-system.wall-life.light",
+         "name": "Light",
+         "kind": "group",
+         "status": "decided",
+         "part": "ap:wall-life-kit",
+         "block": "U-LIFE-KIT-1",
+         "mark": "new (round U-LIFE-KIT-1)",
+         "help": "The wall's own light: lamps, windows and the highlight's sweep. One value in the four looks.",
+         "rows": [
+          {
+           "id": "app.design-system.wall-life.light.light",
+           "name": "Light colour",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "help": "The colour of every light on the wall (lamps, windows, the sweep, the reveal front): additive, so it reads on the darker tiles. One value in the four looks (--ts-mat-life-light).",
+           "unity": "--ts-mat-life-light (Theme.default shared) > LifeLook; WallLifeKitRows"
+          },
+          {
+           "id": "app.design-system.wall-life.light.light-peak",
+           "name": "Light strength",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "range": {
+            "min": 0,
+            "max": 1,
+            "step": 0.05
+           },
+           "help": "How bright a light is at its peak (0 off, 1 full); lamps breathe below it. One value in the four looks (--ts-mat-life-light-peak).",
+           "unity": "--ts-mat-life-light-peak (Theme.default shared) > LifeLook; WallLifeKitRows"
+          },
+          {
+           "id": "app.design-system.wall-life.light.halo-cm",
+           "name": "Halo size",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "range": {
+            "min": 0.5,
+            "max": 10,
+            "step": 0.1,
+            "unit": "cm"
+           },
+           "help": "A lamp's or a window's glow radius, in cm on the wall. One value in the four looks (--ts-mat-life-halo-cm).",
+           "unity": "--ts-mat-life-halo-cm (Theme.default shared) > LifeLook; WallLifeKitRows"
+          },
+          {
+           "id": "app.design-system.wall-life.light.pool-cm",
+           "name": "Light pool",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "range": {
+            "min": 1,
+            "max": 15,
+            "step": 0.5,
+            "unit": "cm"
+           },
+           "help": "The width of the pool a lamp throws on the wall below it, in cm. One value in the four looks (--ts-mat-life-pool-cm).",
+           "unity": "--ts-mat-life-pool-cm (Theme.default shared) > LifeLook; WallLifeKitRows"
+          },
+          {
+           "id": "app.design-system.wall-life.light.sweep-s",
+           "name": "Sweep time",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "range": {
+            "min": 0.5,
+            "max": 6,
+            "step": 0.1,
+            "unit": "s"
+           },
+           "help": "How long the light takes to run once across a highlighted or painted part. One value in the four looks (--ts-mat-life-sweep-s).",
+           "unity": "--ts-mat-life-sweep-s (Theme.default shared) > LifeLook; WallLifeKitRows"
+          },
+          {
+           "id": "app.design-system.wall-life.light.lamp-step-s",
+           "name": "Lamp step",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "range": {
+            "min": 0.1,
+            "max": 1.5,
+            "step": 0.05,
+            "unit": "s"
+           },
+           "help": "The pause between one lamp lighting and the next (never faster than 3 a second). One value in the four looks (--ts-mat-life-lamp-step-s).",
+           "unity": "--ts-mat-life-lamp-step-s (Theme.default shared) > LifeLook; WallLifeKitRows"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.wall-life.colour",
+         "name": "Colour and edge",
+         "kind": "group",
+         "status": "decided",
+         "part": "ap:wall-life-kit",
+         "block": "U-LIFE-KIT-1",
+         "mark": "new (round U-LIFE-KIT-1)",
+         "help": "How colour comes back to the tiles (A cor volta, Pintar): the palette by role and the front that carries it.",
+         "rows": [
+          {
+           "id": "app.design-system.wall-life.colour.colour",
+           "name": "Colour strength",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "range": {
+            "min": 0,
+            "max": 1,
+            "step": 0.05
+           },
+           "help": "How far the colour comes back (0 the tiles as they are, 1 full colour). One value in the four looks (--ts-mat-life-colour).",
+           "unity": "--ts-mat-life-colour (Theme.default shared) > LifeLook; WallLifeKitRows"
+          },
+          {
+           "id": "app.design-system.wall-life.colour.fill",
+           "name": "Role fill",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "range": {
+            "min": 0,
+            "max": 1,
+            "step": 0.05
+           },
+           "help": "How much a role's colour (water, trees, sky) fills the light glaze, not only the painted strokes. One value in the four looks (--ts-mat-life-fill).",
+           "unity": "--ts-mat-life-fill (Theme.default shared) > LifeLook; WallLifeKitRows"
+          },
+          {
+           "id": "app.design-system.wall-life.colour.paint-light",
+           "name": "Picture light kept",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "range": {
+            "min": 0,
+            "max": 1,
+            "step": 0.05
+           },
+           "help": "How much of the picture's own light the colour keeps, so the brush marks still read (0 = flat colour). One value in the four looks (--ts-mat-life-paint-light).",
+           "unity": "--ts-mat-life-paint-light (Theme.default shared) > LifeLook; WallLifeKitRows"
+          },
+          {
+           "id": "app.design-system.wall-life.colour.ground",
+           "name": "Light glaze",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "help": "The colour the light glaze turns to. One value in the four looks (--ts-mat-life-ground).",
+           "unity": "--ts-mat-life-ground (Theme.default shared) > LifeLook; WallLifeKitRows"
+          },
+          {
+           "id": "app.design-system.wall-life.colour.paint",
+           "name": "Land",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "help": "The mid colour of strokes outside any role (land, hills, buildings). One value in the four looks (--ts-mat-life-paint).",
+           "unity": "--ts-mat-life-paint (Theme.default shared) > LifeLook; WallLifeKitRows"
+          },
+          {
+           "id": "app.design-system.wall-life.colour.water",
+           "name": "Water",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "help": "The mid colour inside a shape whose role is river. One value in the four looks (--ts-mat-life-water).",
+           "unity": "--ts-mat-life-water (Theme.default shared) > LifeLook; WallLifeKitRows"
+          },
+          {
+           "id": "app.design-system.wall-life.colour.leaf",
+           "name": "Trees",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "help": "The mid colour inside a shape whose role is tree, and the falling leaves. One value in the four looks (--ts-mat-life-leaf).",
+           "unity": "--ts-mat-life-leaf (Theme.default shared) > LifeLook; WallLifeKitRows"
+          },
+          {
+           "id": "app.design-system.wall-life.colour.sky",
+           "name": "Sky",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "help": "The mid colour inside a shape whose role is sky. One value in the four looks (--ts-mat-life-sky).",
+           "unity": "--ts-mat-life-sky (Theme.default shared) > LifeLook; WallLifeKitRows"
+          },
+          {
+           "id": "app.design-system.wall-life.colour.ink",
+           "name": "Ink",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "help": "The colour the darkest strokes turn to. One value in the four looks (--ts-mat-life-ink).",
+           "unity": "--ts-mat-life-ink (Theme.default shared) > LifeLook; WallLifeKitRows"
+          },
+          {
+           "id": "app.design-system.wall-life.colour.edge-cm",
+           "name": "Front width",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "range": {
+            "min": 0.2,
+            "max": 5,
+            "step": 0.1,
+            "unit": "cm"
+           },
+           "help": "The width of the reveal's moving front, and the soft edge of every effect's shape, in cm. One value in the four looks (--ts-mat-life-edge-cm).",
+           "unity": "--ts-mat-life-edge-cm (Theme.default shared) > LifeLook; WallLifeKitRows"
+          },
+          {
+           "id": "app.design-system.wall-life.colour.edge-light",
+           "name": "Front light",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "range": {
+            "min": 0,
+            "max": 1,
+            "step": 0.05
+           },
+           "help": "How bright the front glows as it passes; also the river's glints and the highlight's warmth. One value in the four looks (--ts-mat-life-edge-light).",
+           "unity": "--ts-mat-life-edge-light (Theme.default shared) > LifeLook; WallLifeKitRows"
+          },
+          {
+           "id": "app.design-system.wall-life.colour.edge-grain",
+           "name": "Front grain",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "range": {
+            "min": 0,
+            "max": 1,
+            "step": 0.05
+           },
+           "help": "How irregular the front is (0 a clean circle, 1 ragged like wet paint). One value in the four looks (--ts-mat-life-edge-grain).",
+           "unity": "--ts-mat-life-edge-grain (Theme.default shared) > LifeLook; WallLifeKitRows"
+          },
+          {
+           "id": "app.design-system.wall-life.colour.reveal-s",
+           "name": "Reveal time",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "range": {
+            "min": 0.5,
+            "max": 8,
+            "step": 0.1,
+            "unit": "s"
+           },
+           "help": "How long the colour takes to cover the whole shape. One value in the four looks (--ts-mat-life-reveal-s).",
+           "unity": "--ts-mat-life-reveal-s (Theme.default shared) > LifeLook; WallLifeKitRows"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.wall-life.relief",
+         "name": "Relief",
+         "kind": "group",
+         "status": "decided",
+         "part": "ap:wall-life-kit",
+         "block": "U-LIFE-KIT-1",
+         "mark": "new (round U-LIFE-KIT-1)",
+         "help": "A part that stands out of the wall (Destaque, Sai da parede): its lift, its shadow and its rim.",
+         "rows": [
+          {
+           "id": "app.design-system.wall-life.relief.lift-cm",
+           "name": "Lift",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "range": {
+            "min": 0,
+            "max": 3,
+            "step": 0.1,
+            "unit": "cm"
+           },
+           "help": "How far the part comes off the wall, in cm (the one value WorldDepth reads for a life piece). One value in the four looks (--ts-mat-life-lift-cm).",
+           "unity": "--ts-mat-life-lift-cm (Theme.default shared) > LifeLook / WorldDepth.LifeLiftCm; WallLifeKitRows"
+          },
+          {
+           "id": "app.design-system.wall-life.relief.shadow",
+           "name": "Shadow",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "range": {
+            "min": 0,
+            "max": 1,
+            "step": 0.05
+           },
+           "help": "How dark the part's shadow on the wall is. One value in the four looks (--ts-mat-life-shadow).",
+           "unity": "--ts-mat-life-shadow (Theme.default shared) > LifeLook; WallLifeKitRows"
+          },
+          {
+           "id": "app.design-system.wall-life.relief.shadow-cm",
+           "name": "Shadow offset",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "range": {
+            "min": 0,
+            "max": 3,
+            "step": 0.1,
+            "unit": "cm"
+           },
+           "help": "How far down the shadow falls, in cm, when the part is fully out. One value in the four looks (--ts-mat-life-shadow-cm).",
+           "unity": "--ts-mat-life-shadow-cm (Theme.default shared) > LifeLook; WallLifeKitRows"
+          },
+          {
+           "id": "app.design-system.wall-life.relief.rim",
+           "name": "Rim light",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "range": {
+            "min": 0,
+            "max": 1,
+            "step": 0.05
+           },
+           "help": "How bright the light on the part's edge is. One value in the four looks (--ts-mat-life-rim).",
+           "unity": "--ts-mat-life-rim (Theme.default shared) > LifeLook; WallLifeKitRows"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.wall-life.rhythm",
+         "name": "Rhythm",
+         "kind": "group",
+         "status": "decided",
+         "part": "ap:wall-life-kit",
+         "block": "U-LIFE-KIT-1",
+         "mark": "new (round U-LIFE-KIT-1)",
+         "help": "How every effect moves in time: its entrance, its breathing loop, the wind and the river.",
+         "rows": [
+          {
+           "id": "app.design-system.wall-life.rhythm.enter-s",
+           "name": "Entrance",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "range": {
+            "min": 0.2,
+            "max": 4,
+            "step": 0.1,
+            "unit": "s"
+           },
+           "help": "How long an effect takes to arrive. One value in the four looks (--ts-mat-life-enter-s).",
+           "unity": "--ts-mat-life-enter-s (Theme.default shared) > LifeLook; WallLifeKitRows"
+          },
+          {
+           "id": "app.design-system.wall-life.rhythm.settle",
+           "name": "Settle",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "range": {
+            "min": 0,
+            "max": 1,
+            "step": 0.05
+           },
+           "help": "How much an arriving part overshoots before it settles (0 none). One value in the four looks (--ts-mat-life-settle).",
+           "unity": "--ts-mat-life-settle (Theme.default shared) > LifeLook; WallLifeKitRows"
+          },
+          {
+           "id": "app.design-system.wall-life.rhythm.breath-s",
+           "name": "Breath cycle",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "range": {
+            "min": 1,
+            "max": 15,
+            "step": 0.5,
+            "unit": "s"
+           },
+           "help": "One slow breath of a looping effect (lamps, a highlight). One value in the four looks (--ts-mat-life-breath-s).",
+           "unity": "--ts-mat-life-breath-s (Theme.default shared) > LifeLook; WallLifeKitRows"
+          },
+          {
+           "id": "app.design-system.wall-life.rhythm.breath",
+           "name": "Breath depth",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "range": {
+            "min": 0,
+            "max": 0.5,
+            "step": 0.01
+           },
+           "help": "How much a looping effect dims at the bottom of its breath. One value in the four looks (--ts-mat-life-breath).",
+           "unity": "--ts-mat-life-breath (Theme.default shared) > LifeLook; WallLifeKitRows"
+          },
+          {
+           "id": "app.design-system.wall-life.rhythm.gust-s",
+           "name": "Gust cycle",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "range": {
+            "min": 1,
+            "max": 10,
+            "step": 0.5,
+            "unit": "s"
+           },
+           "help": "One gust of wind (trees, sails, a rocking boat). One value in the four looks (--ts-mat-life-gust-s).",
+           "unity": "--ts-mat-life-gust-s (Theme.default shared) > LifeLook; WallLifeKitRows"
+          },
+          {
+           "id": "app.design-system.wall-life.rhythm.sway-cm",
+           "name": "Sway",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "range": {
+            "min": 0,
+            "max": 5,
+            "step": 0.1,
+            "unit": "cm"
+           },
+           "help": "How far a tree's top or a sail moves in a gust, in cm; also the leaves' drift. One value in the four looks (--ts-mat-life-sway-cm).",
+           "unity": "--ts-mat-life-sway-cm (Theme.default shared) > LifeLook; WallLifeKitRows"
+          },
+          {
+           "id": "app.design-system.wall-life.rhythm.flow-s",
+           "name": "Flow cycle",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "range": {
+            "min": 1,
+            "max": 10,
+            "step": 0.5,
+            "unit": "s"
+           },
+           "help": "One cycle of the river's flow. One value in the four looks (--ts-mat-life-flow-s).",
+           "unity": "--ts-mat-life-flow-s (Theme.default shared) > LifeLook; WallLifeKitRows"
+          },
+          {
+           "id": "app.design-system.wall-life.rhythm.flow-cm",
+           "name": "Flow reach",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "range": {
+            "min": 0,
+            "max": 3,
+            "step": 0.05,
+            "unit": "cm"
+           },
+           "help": "How far the water moves in one cycle, in cm. One value in the four looks (--ts-mat-life-flow-cm).",
+           "unity": "--ts-mat-life-flow-cm (Theme.default shared) > LifeLook; WallLifeKitRows"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.wall-life.particles",
+         "name": "Particles",
+         "kind": "group",
+         "status": "decided",
+         "part": "ap:wall-life-kit",
+         "block": "U-LIFE-KIT-1",
+         "mark": "new (round U-LIFE-KIT-1)",
+         "help": "Dust, leaves and tile shards. At most 40 particles on the wall at once (the celebration budget).",
+         "rows": [
+          {
+           "id": "app.design-system.wall-life.particles.dust",
+           "name": "Dust colour",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "help": "The colour of the backlit dust motes. One value in the four looks (--ts-mat-life-dust).",
+           "unity": "--ts-mat-life-dust (Theme.default shared) > LifeLook; WallLifeKitRows"
+          },
+          {
+           "id": "app.design-system.wall-life.particles.dust-count",
+           "name": "Dust",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "range": {
+            "min": 0,
+            "max": 40,
+            "step": 1
+           },
+           "help": "How many motes one effect lets float. One value in the four looks (--ts-mat-life-dust-count).",
+           "unity": "--ts-mat-life-dust-count (Theme.default shared) > LifeLook; WallLifeKitRows"
+          },
+          {
+           "id": "app.design-system.wall-life.particles.dust-cm",
+           "name": "Mote size",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "range": {
+            "min": 0.1,
+            "max": 2,
+            "step": 0.05,
+            "unit": "cm"
+           },
+           "help": "A mote's size in cm (a leaf is twice it). One value in the four looks (--ts-mat-life-dust-cm).",
+           "unity": "--ts-mat-life-dust-cm (Theme.default shared) > LifeLook; WallLifeKitRows"
+          },
+          {
+           "id": "app.design-system.wall-life.particles.leaf-count",
+           "name": "Leaves",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "range": {
+            "min": 0,
+            "max": 40,
+            "step": 1
+           },
+           "help": "How many leaves one gust carries. One value in the four looks (--ts-mat-life-leaf-count).",
+           "unity": "--ts-mat-life-leaf-count (Theme.default shared) > LifeLook; WallLifeKitRows"
+          },
+          {
+           "id": "app.design-system.wall-life.particles.shard-count",
+           "name": "Shards",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "range": {
+            "min": 0,
+            "max": 40,
+            "step": 1
+           },
+           "help": "How many tile shards fall in an earthquake. One value in the four looks (--ts-mat-life-shard-count).",
+           "unity": "--ts-mat-life-shard-count (Theme.default shared) > LifeLook; WallLifeKitRows"
+          },
+          {
+           "id": "app.design-system.wall-life.particles.shard-cm",
+           "name": "Shard size",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "range": {
+            "min": 0.3,
+            "max": 4,
+            "step": 0.1,
+            "unit": "cm"
+           },
+           "help": "How big a falling shard or a gold flake is. One value in the four looks (--ts-mat-life-shard-cm).",
+           "unity": "--ts-mat-life-shard-cm (Theme.default shared) > LifeLook; WallLifeKitRows"
+          },
+          {
+           "id": "app.design-system.wall-life.particles.leaf-cm",
+           "name": "Leaf size",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "range": {
+            "min": 0.3,
+            "max": 4,
+            "step": 0.1,
+            "unit": "cm"
+           },
+           "help": "How big a blowing leaf is. One value in the four looks (--ts-mat-life-leaf-cm).",
+           "unity": "--ts-mat-life-leaf-cm (Theme.default shared) > LifeLook; WallLifeKitRows"
+          },
+          {
+           "id": "app.design-system.wall-life.particles.drift-cm",
+           "name": "Drift",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "range": {
+            "min": 0,
+            "max": 15,
+            "step": 0.5,
+            "unit": "cm"
+           },
+           "help": "How far dust and flakes drift in one entry time. One value in the four looks (--ts-mat-life-drift-cm).",
+           "unity": "--ts-mat-life-drift-cm (Theme.default shared) > LifeLook; WallLifeKitRows"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.wall-life.strength",
+         "name": "Dusk and earthquake",
+         "kind": "group",
+         "status": "decided",
+         "part": "ap:wall-life-kit",
+         "block": "U-LIFE-KIT-1",
+         "mark": "new (round U-LIFE-KIT-1)",
+         "help": "The two effects that change the whole wall's mood: dusk and the earthquake.",
+         "rows": [
+          {
+           "id": "app.design-system.wall-life.strength.dusk-shade",
+           "name": "Dusk shade",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "help": "The cool colour the shadows take at dusk. One value in the four looks (--ts-mat-life-dusk-shade).",
+           "unity": "--ts-mat-life-dusk-shade (Theme.default shared) > LifeLook; WallLifeKitRows"
+          },
+          {
+           "id": "app.design-system.wall-life.strength.dusk-warm",
+           "name": "Dusk warmth",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "help": "The warm colour the light parts and the sky take at dusk. One value in the four looks (--ts-mat-life-dusk-warm).",
+           "unity": "--ts-mat-life-dusk-warm (Theme.default shared) > LifeLook; WallLifeKitRows"
+          },
+          {
+           "id": "app.design-system.wall-life.strength.dusk-dark",
+           "name": "Dusk darkness",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "range": {
+            "min": 0,
+            "max": 1,
+            "step": 0.05
+           },
+           "help": "How dark the wall gets at dusk. One value in the four looks (--ts-mat-life-dusk-dark).",
+           "unity": "--ts-mat-life-dusk-dark (Theme.default shared) > LifeLook; WallLifeKitRows"
+          },
+          {
+           "id": "app.design-system.wall-life.strength.dusk-mid",
+           "name": "Dusk turn",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "range": {
+            "min": 0.1,
+            "max": 0.9,
+            "step": 0.05
+           },
+           "help": "At dusk the colour runs from the dusk shade to the warm light by the picture's brightness and its height (the light glaze high up warms); this brightness is the middle of the ramp. One value in the four looks (--ts-mat-life-dusk-mid).",
+           "unity": "--ts-mat-life-dusk-mid (Theme.default shared) > LifeLook; WallLifeKitRows"
+          },
+          {
+           "id": "app.design-system.wall-life.strength.dusk-tint",
+           "name": "Dusk tint",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "range": {
+            "min": 0,
+            "max": 1,
+            "step": 0.05
+           },
+           "help": "How much the dusk colours tint the picture; the rest keeps the picture's own colour, so the drawing stays readable. One value in the four looks (--ts-mat-life-dusk-tint).",
+           "unity": "--ts-mat-life-dusk-tint (Theme.default shared) > LifeLook; WallLifeKitRows"
+          },
+          {
+           "id": "app.design-system.wall-life.strength.crack",
+           "name": "Crack ink",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "help": "The colour of the cracks. One value in the four looks (--ts-mat-life-crack).",
+           "unity": "--ts-mat-life-crack (Theme.default shared) > LifeLook; WallLifeKitRows"
+          },
+          {
+           "id": "app.design-system.wall-life.strength.quake-cm",
+           "name": "Shake",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "range": {
+            "min": 0,
+            "max": 3,
+            "step": 0.1,
+            "unit": "cm"
+           },
+           "help": "How far the wall shakes, in cm. One value in the four looks (--ts-mat-life-quake-cm).",
+           "unity": "--ts-mat-life-quake-cm (Theme.default shared) > LifeLook; WallLifeKitRows"
+          },
+          {
+           "id": "app.design-system.wall-life.strength.quake-hz",
+           "name": "Shake speed",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "range": {
+            "min": 1,
+            "max": 15,
+            "step": 0.5,
+            "unit": "Hz"
+           },
+           "help": "How fast it shakes. One value in the four looks (--ts-mat-life-quake-hz).",
+           "unity": "--ts-mat-life-quake-hz (Theme.default shared) > LifeLook; WallLifeKitRows"
+          },
+          {
+           "id": "app.design-system.wall-life.strength.crack-s",
+           "name": "Crack time",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "range": {
+            "min": 0.5,
+            "max": 6,
+            "step": 0.1,
+            "unit": "s"
+           },
+           "help": "How long the cracks take to grow; the shaking fades over the same time. One value in the four looks (--ts-mat-life-crack-s).",
+           "unity": "--ts-mat-life-crack-s (Theme.default shared) > LifeLook; WallLifeKitRows"
+          },
+          {
+           "id": "app.design-system.wall-life.strength.joint-cm",
+           "name": "Joint width",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "range": {
+            "min": 0.1,
+            "max": 1.5,
+            "step": 0.05,
+            "unit": "cm"
+           },
+           "help": "How wide a tile joint is kept as the wall's: no effect paints, bends or shakes it. One value in the four looks (--ts-mat-life-joint-cm).",
+           "unity": "--ts-mat-life-joint-cm (Theme.default shared) > LifeLook; WallLifeKitRows"
+          },
+          {
+           "id": "app.design-system.wall-life.strength.crack-cm",
+           "name": "Crack width",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "range": {
+            "min": 0.05,
+            "max": 1.5,
+            "step": 0.05,
+            "unit": "cm"
+           },
+           "help": "How wide a joint opens into a crack in an earthquake. One value in the four looks (--ts-mat-life-crack-cm).",
+           "unity": "--ts-mat-life-crack-cm (Theme.default shared) > LifeLook; WallLifeKitRows"
+          },
+          {
+           "id": "app.design-system.wall-life.strength.chip-cm",
+           "name": "Chip size",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "range": {
+            "min": 0,
+            "max": 4,
+            "step": 0.1,
+            "unit": "cm"
+           },
+           "help": "How big a chipped tile corner is in an earthquake. One value in the four looks (--ts-mat-life-chip-cm).",
+           "unity": "--ts-mat-life-chip-cm (Theme.default shared) > LifeLook; WallLifeKitRows"
+          },
+          {
+           "id": "app.design-system.wall-life.strength.crack-share",
+           "name": "Tiles that crack",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:wall-life-kit",
+           "block": "U-LIFE-KIT-1",
+           "mark": "new (round U-LIFE-KIT-1)",
+           "cell": "none",
+           "range": {
+            "min": 0,
+            "max": 1,
+            "step": 0.05
+           },
+           "help": "The share of tiles whose joints open in an earthquake (half as many get a fracture or a chipped corner). One value in the four looks (--ts-mat-life-crack-share).",
+           "unity": "--ts-mat-life-crack-share (Theme.default shared) > LifeLook; WallLifeKitRows"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.wall-life.motion",
+         "name": "Motion",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:wall-life-kit",
+         "block": "U-LIFE-KIT-1",
+         "mark": "new (round U-LIFE-KIT-1)",
+         "cell": "none",
+         "options": [
+          {
+           "key": "full",
+           "name": "Full"
+          },
+          {
+           "key": "calm",
+           "name": "Calm"
+          },
+          {
+           "key": "reduced",
+           "name": "Reduced"
+          }
+         ],
+         "default": "full",
+         "help": "The visitor's motion setting while the kit plays (Settings > Motion): Full plays everything; Calm holds the loops still; Reduced shows each effect still, the earthquake as 3 frames and 1 vibration. The setting goes back to the visitor's own when the Game view stops.",
+         "unity": "motion.reduce (AppSettings) > the director gate (LifeRecipeRule.Form); WallLifeKitDemo.Motion"
+        },
+        {
+         "id": "app.design-system.wall-life.play",
+         "name": "Play an effect",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:wall-life-kit",
+         "block": "U-LIFE-KIT-1",
+         "mark": "new (round U-LIFE-KIT-1)",
+         "cell": "none",
+         "options": [
+          {
+           "key": "kit_r1_zone",
+           "name": "R1 A cor volta · zone"
+          },
+          {
+           "key": "kit_r1_place",
+           "name": "R1 A cor volta · place"
+          },
+          {
+           "key": "kit_r2_vivid",
+           "name": "R2 Pintar cor viva · place"
+          },
+          {
+           "key": "kit_r2_photo",
+           "name": "R2 Pintar imagem real · place"
+          },
+          {
+           "key": "kit_r2_art",
+           "name": "R2 Pintar estilo · place"
+          },
+          {
+           "key": "kit_r2_item",
+           "name": "R2 Pintar cor viva · item"
+          },
+          {
+           "key": "kit_r3",
+           "name": "R3 Vento · zone"
+          },
+          {
+           "key": "kit_r4",
+           "name": "R4 Luzes acendem · place"
+          },
+          {
+           "key": "kit_r5",
+           "name": "R5 Rio e céu · zone"
+          },
+          {
+           "key": "kit_r6_place",
+           "name": "R6 Destaque · place"
+          },
+          {
+           "key": "kit_r6_item",
+           "name": "R6 Destaque · item"
+          },
+          {
+           "key": "kit_r7",
+           "name": "R7 Sai da parede · zone"
+          },
+          {
+           "key": "kit_r9_zone",
+           "name": "R9 Sismo · zone"
+          },
+          {
+           "key": "kit_r9_wall",
+           "name": "R9 Sismo · wall"
+          },
+          {
+           "key": "kit_r10",
+           "name": "R10 Entardecer · wall"
+          },
+          {
+           "key": "kit_day",
+           "name": "R10+R4 Um dia · wall"
+          },
+          {
+           "key": "kit_r11",
+           "name": "R11 Celebrar · photo"
+          }
+         ],
+         "default": "kit_r1_zone",
+         "help": "Plays one effect of the kit on the running wall (a zone, a place, the whole wall, an item or a photo), the camera framing it, with its cost beside it: draw calls, particles and the frame time. Every effect is asked with its content only (which effect, where, its sound); how it looks is the rows above.",
+         "unity": "WallLife.Play (Wall/Runtime/WallLife/Kit) via WallLifeKitDemo (Wall/Dev, fixture.json); WallLifeKitRows"
+        },
+        {
+         "id": "app.design-system.wall-life.options",
+         "name": "Option sheet",
+         "kind": "action",
+         "status": "decided",
+         "part": "ap:wall-life-kit",
+         "block": "U-LIFE-KIT-1",
+         "mark": "new (round U-LIFE-KIT-1)",
+         "help": "Plays the picked effect with each row group's value and one or two others side by side and prints them in one sheet (TestEvidence), so the default can be chosen from the prints. It never changes a value.",
+         "unity": "WallLifeKitDemo.Options; WallLifeKitRows"
+        },
+        {
+         "id": "app.design-system.wall-life.close",
+         "name": "Close stage",
+         "kind": "action",
+         "status": "decided",
+         "part": "ap:wall-life-kit",
+         "block": "U-LIFE-KIT-1",
+         "mark": "new (round U-LIFE-KIT-1)",
+         "help": "Stops the effect and gives the wall back as it was: the fixture's shapes taken away, the visitor's motion choice, the camera and the places at rest. The Editor stays on this row.",
+         "unity": "WallLifeKitDemo.Close; WallLifeKitRows"
         }
        ]
       },
@@ -27298,15 +28357,15 @@
  "counts": {
   "tabs": 10,
   "nodes": 105,
-  "rows": 1149,
+  "rows": 1211,
   "rowsAddedFromLog": 96,
-  "decided": 1048,
+  "decided": 1110,
   "unityOnly": 37,
   "later": 64,
   "itemLists": 17,
   "shown": {
-   "built": 35,
-   "built (part)": 29,
+   "built": 37,
+   "built (part)": 27,
    "planned": 32,
    "later": 6,
    "LAB": 3

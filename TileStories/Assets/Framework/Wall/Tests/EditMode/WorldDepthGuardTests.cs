@@ -32,7 +32,7 @@ namespace TileStories.Editor.Tests
         private const string Dev = "Assets/Framework/Wall/Dev";
         public static readonly string[] FrameScopes =
         {
-            Root + "/Markers/", Root + "/Panel/", Root + "/Lines/", Root + "/OnTap/", Root + "/Show/", Root + "/Session/", Dev + "/WorldStatesDemo.cs", Dev + "/WallPrintsBackdrop.cs",
+            Root + "/Markers/", Root + "/Panel/", Root + "/Lines/", Root + "/OnTap/", Root + "/Show/", Root + "/Session/", Root + "/WallLife/", Dev + "/WorldStatesDemo.cs", Dev + "/WallPrintsBackdrop.cs", Dev + "/WallLifeKitDemo.cs",
         };
         private static readonly string[] FrameOwners = { Root + "/Session/WallFaces.cs", Root + "/Rules/World/WorldDepth.cs" };
         private static readonly Dictionary<string, string> FrameAllowed = new()

@@ -16,6 +16,61 @@ MonoBehaviour:
   defaultMode: light
   shared:
     colours:
+    - name: --ts-mat-life-light
+      value: {r: 1, g: 0.7019608, b: 0.27843136, a: 1}
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-dust
+      value: {r: 1, g: 0.8862745, b: 0.6901961, a: 1}
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-dusk-shade
+      value: {r: 0.18431373, g: 0.24313726, b: 0.41960785, a: 1}
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-dusk-warm
+      value: {r: 0.9490196, g: 0.627451, b: 0.43137255, a: 1}
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-crack
+      value: {r: 0.16470589, g: 0.12941176, b: 0.09411765, a: 1}
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-ink
+      value: {r: 0.3529412, g: 0.22745098, b: 0.11764706, a: 1}
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-ground
+      value: {r: 0.94509804, g: 0.8901961, b: 0.7372549, a: 1}
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-paint
+      value: {r: 0.6627451, g: 0.7137255, b: 0.3529412, a: 1}
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-water
+      value: {r: 0.24313726, g: 0.6156863, b: 0.6901961, a: 1}
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-leaf
+      value: {r: 0.29803923, g: 0.5411765, b: 0.20392157, a: 1}
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-sky
+      value: {r: 0.8901961, g: 0.8784314, b: 0.6509804, a: 1}
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
     - name: --ts-ink-inverse
       value: {r: 0, g: 0, b: 0, a: 0}
       role: --ts-surface
@@ -3429,6 +3484,211 @@ MonoBehaviour:
       state: 2
       note: 'U-KIT-LAYERS-2 K0 wave 2: the demo stage S (was ComponentGallery.uss alias)'
     numbers:
+    - name: --ts-mat-life-light-peak
+      value: 0.9
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-halo-cm
+      value: 4
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-pool-cm
+      value: 5
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-sweep-s
+      value: 2.2
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-edge-cm
+      value: 1.5
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-edge-light
+      value: 0.7
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-edge-grain
+      value: 0.35
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-lift-cm
+      value: 0.6
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-shadow
+      value: 0.6
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-shadow-cm
+      value: 1.5
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-rim
+      value: 1.5
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-reveal-s
+      value: 3.2
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-enter-s
+      value: 1.2
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-settle
+      value: 0.3
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-breath-s
+      value: 6
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-breath
+      value: 0.12
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-gust-s
+      value: 4
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-flow-s
+      value: 4
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-lamp-step-s
+      value: 0.35
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-dust-count
+      value: 24
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-dust-cm
+      value: 0.6
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-leaf-count
+      value: 24
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-shard-count
+      value: 12
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-shard-cm
+      value: 1.6
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-leaf-cm
+      value: 1.8
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-drift-cm
+      value: 4
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-colour
+      value: 1
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-fill
+      value: 0.45
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-paint-light
+      value: 0.75
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-dusk-dark
+      value: 0.5
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-dusk-mid
+      value: 0.5
+      role: 
+      state: 0
+      note: 'wall-side, one value in 4 looks, U-LIFE-KIT-1'
+    - name: --ts-mat-life-dusk-tint
+      value: 0.6
+      role: 
+      state: 0
+      note: 'wall-side, one value in 4 looks, U-LIFE-KIT-1'
+    - name: --ts-mat-life-quake-cm
+      value: 0.6
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-quake-hz
+      value: 7
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-crack-s
+      value: 2.5
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-joint-cm
+      value: 0.4
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-crack-cm
+      value: 0.35
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-chip-cm
+      value: 1.2
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-crack-share
+      value: 0.45
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-sway-cm
+      value: 2
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
+    - name: --ts-mat-life-flow-cm
+      value: 0.5
+      role: 
+      state: 0
+      note: wall-side, one value in 4 looks, U-LIFE-KIT-1
     - name: --ts-el-ring-mark-stroke
       value: 0.1
       role: 

@@ -231,11 +231,63 @@ Uma paleta global de 8 cores para numerar e distinguir coisas (`_app-tab.md`, re
 | `--ts-surf-top-line-gap` | 1 | barra de topo: o espaço acima e abaixo da linha A (caminho → linha = linha → filtros, um só token dos dois lados; U-KIT-TOPBAR-D) | `8px` | `8px` | `8px` | `8px` |
 
 ## Células só do tema (KIT-FIX)
-Duas células do tema que não vêm da maqueta: escolhidas no tema na KIT-FIX (19 Dec) e escritas aqui para `tools/theme_values.py` as guardar. O Unity não as lê (nível `asset`). «—» = não guardada aqui.
+Duas células do tema que não vêm da maqueta: escolhidas no tema na KIT-FIX (19 Dec) e escritas aqui para `tools/theme_values.py` as guardar. O Unity não as lê (nível `asset`), exceto as `--ts-mat-life-*` (U-LIFE-KIT-1): um só valor nos 4 looks, no conjunto `shared` do tema, lidas só pelo `KitTheme`. «—» = não guardada aqui.
 | Token | Nível | O que é | Premium claro | Premium escuro | Playful claro | Playful escuro |
 |---|---|---|---|---|---|---|
 | `--ts-ink-2` | asset | tinta 2 (texto secundário) no Premium escuro e no Playful escuro (B+: mais clara no Playful escuro para 5:1 sobre o vidro) | — | `#e6dfd3` | — | `#eeebfb` |
 | `--ts-guide-label` | asset | rótulo do Guia (texto sobre o painel aceso) nos claros (B+: mais escuro para 5:1 sobre o vidro); nos escuros claro (D) | `#3F2E0D` | `#FFE3A8` | `#3F2E0D` | `#FFE3A8` |
+| `--ts-mat-life-light` | asset | luz: a cor da luz de candeeiro (halo, poça, varrimento, orla); âmbar de material, não o dourado da UI (decisão dele com prints) (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `#FFB347` | `#FFB347` | `#FFB347` | `#FFB347` |
+| `--ts-mat-life-light-peak` | asset | luz: o pico aditivo de um halo ou poça (≤ 2 camadas aditivas por pixel) (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `0.9` | `0.9` | `0.9` | `0.9` |
+| `--ts-mat-life-halo-cm` | asset | luz: o raio de um halo de janela ou candeeiro, em cm na parede (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `4` | `4` | `4` | `4` |
+| `--ts-mat-life-pool-cm` | asset | luz: a largura da poça de luz no chão sob um candeeiro, em cm (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `5` | `5` | `5` | `5` |
+| `--ts-mat-life-sweep-s` | asset | luz: a duração de um varrimento de luz sobre o lugar (s) (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `2.2` | `2.2` | `2.2` | `2.2` |
+| `--ts-mat-life-edge-cm` | asset | orla: a largura da frente de uma revelação, em cm (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `1.5` | `1.5` | `1.5` | `1.5` |
+| `--ts-mat-life-edge-light` | asset | orla: o brilho da frente de uma revelação (alfa aditivo) (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `0.7` | `0.7` | `0.7` | `0.7` |
+| `--ts-mat-life-edge-grain` | asset | orla: o irregular da frente (0 = reta; ruído, nunca desfoque) (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `0.35` | `0.35` | `0.35` | `0.35` |
+| `--ts-mat-life-lift-cm` | asset | relevo: quanto a peça sobe da parede (cm); lido só por WorldDepth (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `0.6` | `0.6` | `0.6` | `0.6` |
+| `--ts-mat-life-shadow` | asset | relevo: a escuridão da sombra de contacto sob a peça (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `0.6` | `0.6` | `0.6` | `0.6` |
+| `--ts-mat-life-shadow-cm` | asset | relevo: o desvio da sombra de contacto, em cm (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `1.5` | `1.5` | `1.5` | `1.5` |
+| `--ts-mat-life-rim` | asset | relevo: a luz de contorno na borda da peça (alfa aditivo) (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `1.5` | `1.5` | `1.5` | `1.5` |
+| `--ts-mat-life-reveal-s` | asset | ritmo: o tempo de uma revelação a atravessar a região (s; era o wipe_s da semente) (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `3.2` | `3.2` | `3.2` | `3.2` |
+| `--ts-mat-life-enter-s` | asset | ritmo: a entrada de um efeito (s, ease-out) (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `1.2` | `1.2` | `1.2` | `1.2` |
+| `--ts-mat-life-settle` | asset | ritmo: o assentar no fim da entrada (parte do salto) (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `0.3` | `0.3` | `0.3` | `0.3` |
+| `--ts-mat-life-breath-s` | asset | ritmo: um respirar de um efeito em laço (s) (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `6` | `6` | `6` | `6` |
+| `--ts-mat-life-breath` | asset | ritmo: a amplitude do respirar (parte da luz) (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `0.12` | `0.12` | `0.12` | `0.12` |
+| `--ts-mat-life-gust-s` | asset | ritmo: uma rajada de vento (s) (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `4` | `4` | `4` | `4` |
+| `--ts-mat-life-flow-s` | asset | ritmo: um ciclo do fluxo da água e do céu (s) (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `4` | `4` | `4` | `4` |
+| `--ts-mat-life-lamp-step-s` | asset | ritmo: o passo entre janelas que acendem uma a uma (s) (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `0.35` | `0.35` | `0.35` | `0.35` |
+| `--ts-mat-life-dust` | asset | partículas: a cor da poeira dourada (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `#FFE2B0` | `#FFE2B0` | `#FFE2B0` | `#FFE2B0` |
+| `--ts-mat-life-dust-count` | asset | partículas: grãos de poeira de um efeito (≤ 40 com os outros) (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `24` | `24` | `24` | `24` |
+| `--ts-mat-life-dust-cm` | asset | partículas: o tamanho de um grão de poeira, em cm (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `0.6` | `0.6` | `0.6` | `0.6` |
+| `--ts-mat-life-leaf-count` | asset | partículas: folhas de uma rajada (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `24` | `24` | `24` | `24` |
+| `--ts-mat-life-shard-count` | asset | partículas: cacos de azulejo do Celebrar e do sismo (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `12` | `12` | `12` | `12` |
+| `--ts-mat-life-shard-cm` | asset | partículas: o tamanho de um caco ou de uma folha de ouro a cair, em cm (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `1.6` | `1.6` | `1.6` | `1.6` |
+| `--ts-mat-life-leaf-cm` | asset | partículas: o tamanho de uma folha ao vento, em cm (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `1.8` | `1.8` | `1.8` | `1.8` |
+| `--ts-mat-life-drift-cm` | asset | partículas: quanto o pó e as lascas derivam num tempo de entrada, em cm (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `4` | `4` | `4` | `4` |
+| `--ts-mat-life-colour` | asset | força: o quanto a cor volta (R1, R2) (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `1` | `1` | `1` | `1` |
+| `--ts-mat-life-fill` | asset | cor: quanto a cor de um papel (água, árvores, céu) enche o vidrado claro (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `0.45` | `0.45` | `0.45` | `0.45` |
+| `--ts-mat-life-paint-light` | asset | cor: quanto da luz da própria pintura a cor guarda, para as pinceladas se lerem (0 = cor chapada) (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `0.75` | `0.75` | `0.75` | `0.75` |
+| `--ts-mat-life-dusk-dark` | asset | força: o escurecer do entardecer, só na cópia da parede (até −45 %, D2) (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `0.5` | `0.5` | `0.5` | `0.5` |
+| `--ts-mat-life-dusk-mid` | asset | força: ao entardecer a cor vai da sombra do entardecer à luz quente pelo brilho da imagem e pela altura (o vidrado claro no alto aquece); este brilho é o meio da rampa (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `0.5` | `0.5` | `0.5` | `0.5` |
+| `--ts-mat-life-dusk-tint` | asset | força: quanto as cores do entardecer tingem a imagem; o resto guarda a cor da imagem, para o desenho continuar legível (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `0.6` | `0.6` | `0.6` | `0.6` |
+| `--ts-mat-life-dusk-shade` | asset | força: o azul das sombras ao entardecer (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `#2F3E6B` | `#2F3E6B` | `#2F3E6B` | `#2F3E6B` |
+| `--ts-mat-life-dusk-warm` | asset | força: o tom quente das luzes ao entardecer (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `#F2A06E` | `#F2A06E` | `#F2A06E` | `#F2A06E` |
+| `--ts-mat-life-quake-cm` | asset | força: a amplitude do abanão do sismo nível 1, em cm (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `0.6` | `0.6` | `0.6` | `0.6` |
+| `--ts-mat-life-quake-hz` | asset | força: a frequência do abanão do sismo (Hz) (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `7` | `7` | `7` | `7` |
+| `--ts-mat-life-crack-s` | asset | força: o tempo das fendas a crescer pelas juntas (s) (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `2.5` | `2.5` | `2.5` | `2.5` |
+| `--ts-mat-life-joint-cm` | asset | força: a largura de uma junta que fica sempre a da parede (nenhum efeito a pinta, dobra ou abana), em cm (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `0.4` | `0.4` | `0.4` | `0.4` |
+| `--ts-mat-life-crack-cm` | asset | força: a largura de uma junta aberta em fenda no sismo, em cm (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `0.35` | `0.35` | `0.35` | `0.35` |
+| `--ts-mat-life-chip-cm` | asset | força: o tamanho de um canto de azulejo partido no sismo, em cm (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `1.2` | `1.2` | `1.2` | `1.2` |
+| `--ts-mat-life-crack-share` | asset | força: a parte dos azulejos cujas juntas abrem no sismo (metade leva fratura ou canto partido) (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `0.45` | `0.45` | `0.45` | `0.45` |
+| `--ts-mat-life-crack` | asset | força: a tinta das fendas (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `#2A2118` | `#2A2118` | `#2A2118` | `#2A2118` |
+| `--ts-mat-life-sway-cm` | asset | força: o balanço no topo de uma árvore ou vela, em cm (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `2` | `2` | `2` | `2` |
+| `--ts-mat-life-flow-cm` | asset | força: o alcance do fluxo da água, em cm (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `0.5` | `0.5` | `0.5` | `0.5` |
+| `--ts-mat-life-ink` | asset | pintura: a tinta castanha da placa de cor (rascunho até à U-WL-ART) (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `#5A3A1E` | `#5A3A1E` | `#5A3A1E` | `#5A3A1E` |
+| `--ts-mat-life-ground` | asset | cor: o creme das zonas claras (rascunho até à U-WL-ART) (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `#F1E3BC` | `#F1E3BC` | `#F1E3BC` | `#F1E3BC` |
+| `--ts-mat-life-paint` | asset | cor: o tom médio da terra (verde-ocre) (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `#A9B65A` | `#A9B65A` | `#A9B65A` | `#A9B65A` |
+| `--ts-mat-life-water` | asset | cor: o tom médio da água (papel river) (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `#3E9DB0` | `#3E9DB0` | `#3E9DB0` | `#3E9DB0` |
+| `--ts-mat-life-leaf` | asset | cor: o tom médio das árvores (papel tree) (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `#4C8A34` | `#4C8A34` | `#4C8A34` | `#4C8A34` |
+| `--ts-mat-life-sky` | asset | cor: o tom médio do céu (papel sky) (wall-side, one value in 4 looks, U-LIFE-KIT-1) | `#E3E0A6` | `#E3E0A6` | `#E3E0A6` | `#E3E0A6` |
 
 ## Medidas
 | Medida | Valor | Onde |

@@ -1,4 +1,6 @@
-// Tests for WallLifeLookRule and WallLifeTriggerRule
+// Tests for WallLifeLookRule and WallLifeTriggerRule.
+// Wall Life's looks as data, read into M2's effect rules (the gate, the budget). The kind's knobs, M2 decision 11's unreachable Calm values, when and how long a use plays (wall-life.js lifeTrigger, lifeShowcase, lifeRunLen).
+// U-LIFE-KIT-1: the seed names roles and sets no look on a kit part; a wall's look never overrides a look knob (the Library drops it).
 using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
@@ -8,8 +10,6 @@ using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
-    // Wall Life's looks as data, read into M2's effect rules (the gate, the budget), the kind's knobs, M2 decision 11's unreachable Calm
-    // values, and when and how long a use plays (src/world/wall-life.js lifeTrigger, lifeShowcase, lifeRunLen)
     [Category("Wall")]
     public class WallLifeLookRuleTests
     {
@@ -38,22 +38,63 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void Problems_TheLabsLooks_OnlyTheSixUnreachableCalmValues_Named()
+        public void Problems_TheLabsLooks_TheSixUnreachableCalmValues_AndEveryLookKnobOnAKitPart_Named()
         {
-            var problems = WallLifeLookRule.Problems(LabWallFixture.Looks());
-            Assert.AreEqual(6, problems.Count, string.Join("; ", problems));
-            Assert.Contains("Ships at the quay: its Calm values never play (Calm stills every loop): its Calm form is still", problems);
-            Assert.IsTrue(problems.All(p => p.EndsWith("its Calm form is still")));
+            var looks = LabWallFixture.Looks();
+            var problems = WallLifeLookRule.Problems(looks);
+            var calm = problems.Where(p => p.EndsWith("its Calm form is still")).ToList();
+            Assert.AreEqual(6, calm.Count, string.Join("; ", problems));
+            Assert.Contains("Ships at the quay: its Calm values never play (Calm stills every loop): its Calm form is still", calm);
+            Assert.Contains("Night repaint: Wipe (s) is a look: the Wall life kit's tokens own it (App > 1.2.7 Wall life kit)", problems);
+            int lookKnobs = looks.Sum(l => l.knobs.Count(k => WallLifeLookRule.IsLook(l.knobs.FirstOrDefault(x => x.key == "part")?.value, k.key) && l.kind == WallLifeLookRule.Kind));
+            Assert.Greater(lookKnobs, 10, "precondition: the Lab's looks set their own look");
+            Assert.AreEqual(lookKnobs, problems.Count(p => p.Contains(" is a look: ")), string.Join("; ", problems));
+            Assert.AreEqual(calm.Count + lookKnobs, problems.Count, "nothing else");
+            Assert.IsFalse(problems.Any(p => p.StartsWith("Ships at the quay: ") && p.Contains(" is a look")), "an agent's size and speed are content, not the kit's look");
         }
 
         [Test]
-        public void DropUnreachableCalm_TheSixBecomeStill_ATransitionKeepsItsCalm_ThenNoProblem()
+        public void TheSeed_NamesItsRoles_AndSetsNoLookOnAKitPart()
+        {
+            foreach (var l in WallLifeLooks.Seed)
+            {
+                string part = l.knobs.Single(k => k.key == "part").value;
+                Assert.IsFalse(l.knobs.Any(k => WallLifeLookRule.IsLook(part, k.key)), l.id + ": the kit's tokens own its look");
+            }
+            string Roles(string id) => WallLifeLooks.Seed.Single(l => l.id == id).knobs.Single(k => k.key == "roles").value;
+            Assert.AreEqual(("river,tree,sky", "river,sky", "window,lamp", "tree,sail"), (Roles("wl_colour"), Roles("wl_flow_river"), Roles("wl_lanterns"), Roles("wl_curtain")));
+            Assert.AreEqual(KnobType.Word, WallLifeLookRule.KnobOf("roles").Type);
+            Assert.IsEmpty(WallLifeLookRule.Problems(WallLifeLooks.Seed.ToList()));
+        }
+
+        [Test]
+        public void TheLibrary_AWallsLook_NeverOverridesALookKnob_ButKeepsItsContent()
+        {
+            var own = new List<EffectDefinition>
+            {
+                LabWallFixture.Look("wl_night", "Night repaint", "wall life", "transition", "heavy", "view", "same", "still", "x",
+                    ("part", "repaint"), ("look", "night"), ("reveal", "grid"), ("wipe_s", 9), ("strength", 0.2), ("roles", "sky")),
+                LabWallFixture.Look("wl_tram", "Tram passes", "wall life", "", "medium", "view", "still", "still", "x", ("part", "agent"), ("size_cm", 9)),
+                LabWallFixture.Look("my_glow", "My glow", "wall life", "", "light", "time", "still", "still", "x", ("part", "glow"), ("color", "#FF0000"), ("roles", "lamp")),
+            };
+            var library = WallLifeLooks.Library(own);
+            string Knob(string id, string key) => library.Single(l => l.id == id).knobs.FirstOrDefault(k => k.key == key)?.value;
+            Assert.AreEqual(((string)null, (string)null, "grid", "sky"), (Knob("wl_night", "wipe_s"), Knob("wl_night", "strength"), Knob("wl_night", "reveal"), Knob("wl_night", "roles")),
+                "the wall's repaint keeps its content, the kit keeps its look");
+            Assert.AreEqual("9", Knob("wl_tram", "size_cm"), "an agent is not a kit part: its size is content");
+            Assert.AreEqual(((string)null, "lamp"), (Knob("my_glow", "color"), Knob("my_glow", "roles")), "a wall's own kit look: no colour of its own");
+            Assert.AreEqual("9", own[0].knobs.Single(k => k.key == "wipe_s").value, "the wall's record is not changed");
+            Assert.AreEqual(WallLifeLooks.Seed.Count + 1, library.Count);
+        }
+
+        [Test]
+        public void DropUnreachableCalm_TheSixBecomeStill_ATransitionKeepsItsCalm_ThenTheLibraryHasNoProblem()
         {
             var looks = LabWallFixture.Looks();
             var changed = looks.Where(WallLifeLookRule.DropUnreachableCalm).Select(l => l.id).ToArray();
             CollectionAssert.AreEquivalent(LabWallFixture.UnreachableCalm, changed, "M2 decision 11: the flows, the carriage, the ships, the walkers, the lanterns");
             Assert.IsTrue(looks.Where(l => changed.Contains(l.id)).All(l => l.calm.kind == LookForms.Still));
-            Assert.IsEmpty(WallLifeLookRule.Problems(looks));
+            Assert.IsEmpty(WallLifeLookRule.Problems(WallLifeLooks.Library(looks)), "through the library: the kit owns the look knobs");
             Assert.IsFalse(looks.Any(WallLifeLookRule.DropUnreachableCalm), "once");
             Assert.IsTrue(WallLifeLookRule.CalmReachable(WallLifeLookRule.Facts(looks.Single(l => l.id == "wl_night"))), "a repaint is a transition: it plays at Calm");
             Assert.IsFalse(WallLifeLookRule.CalmReachable(WallLifeLookRule.Facts(LabWallFixture.Looks().Single(l => l.id == "wl_ships"))));

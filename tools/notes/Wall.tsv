@@ -6,6 +6,7 @@ TileStories/Assets/Framework/Wall/Runtime/Panel	the wall panel: any content put 
 TileStories/Assets/Framework/Wall/Runtime/Panel/World	the scene side: WorldLayer (band, rows, world.json, inert, budget), PlaceWorldGroup (a place's state, its one panel), WallPanelView, WallPanel.uss
 TileStories/Assets/Framework/Wall	the painted wall in AR: config, session, tracking, markers, selection
 TileStories/Assets/Framework/Wall/Dev	the wall's dev code and galleries (TileStories.DevTools by .asmref): the demo stages and preview grids (WallDemoHost), marker, cluster and orientation harnesses and scenes
+TileStories/Assets/Framework/Wall/Dev/WallLifeKit	the 1.2.7 Wall life kit stage's fixture: zones, role shapes and uses on the Panorama, laid in memory (dev only)
 TileStories/Assets/Framework/Wall/Dev/ClusterGallery	ClusterGalleryScene.unity: the Phase A cluster gallery
 TileStories/Assets/Framework/Wall/Dev/ClusterGallery/ClusterGalleryScene.unity	grid of cluster-aggregate variants
 TileStories/Assets/Framework/Wall/Dev/ClusterGalleryHarness.cs	spawns cluster variants
@@ -81,6 +82,8 @@ TileStories/Assets/Framework/Wall/Runtime/WallData/WallDataFiles.cs	Split (WallC
 TileStories/Assets/Framework/Wall/Runtime/FlatWall	the flat wall without AR (a phone without AR): its view
 TileStories/Assets/Framework/Wall/Runtime/FlatWall/World	FlatWallView: the wall's photo, its markers, an orthographic camera, pan and pinch
 TileStories/Assets/Framework/Wall/Runtime/WallLife	Wall Life: the effect director (EffectDirector) and its player over the rules
+TileStories/Assets/Framework/Wall/Runtime/WallLife/Kit	the Wall life kit: WallLife.Play(recipe, target, cue), its handle, pieces and clock; looks only from the --ts-mat-life-* tokens (LifeLook)
+TileStories/Assets/Framework/Wall/Runtime/WallLife/Kit/Shaders	the kit's hand-written URP shaders (surface, relief, crack, sway) and their shared maths; neutral defaults, 4 samples at most
 TileStories/Assets/Framework/Wall/Tests	the wall's tests
 TileStories/Assets/Framework/Wall/Tests/EditMode	EditMode (TileStories.Editor.Tests by .asmref): config, markers, LOD, displacement, the LivingRoom scene wiring
 TileStories/Assets/Framework/Wall/Tests/EditMode/CategoryPaletteTests.cs	taxonomy resolution

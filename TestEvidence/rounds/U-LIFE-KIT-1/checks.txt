@@ -1,0 +1,59 @@
+ok   kit_r1_zone (1) grout: joint/face luminance 0.852 -> 0.837 (1.8 %, <= 15 %), pitch 158.8 px
+ok   kit_r1_zone (6) joint geometry: 15 joints: darkest pixel moves 0.04 px (<= 1.5), spread 1.55 -> 1.54 px (<= +1)
+ok   kit_r1_zone (2) no flat tint: std 0.252 at peak (frame 2), frame 0 0.258 (>= 0.08 and >= 60 %)
+ok   kit_r1_place (1) grout: joint/face luminance 0.621 -> 0.610 (1.7 %, <= 15 %), pitch 269.5 px
+ok   kit_r1_place (6) joint geometry: 5 joints: darkest pixel moves 0.17 px (<= 1.5), spread 1.54 -> 1.51 px (<= +1)
+ok   kit_r1_place (2) no flat tint: std 0.249 at peak (frame 3), frame 0 0.249 (>= 0.08 and >= 60 %)
+ok   kit_r2_vivid (1) grout: joint/face luminance 0.621 -> 0.687 (10.7 %, <= 15 %), pitch 269.5 px
+ok   kit_r2_vivid (6) joint geometry: 5 joints: darkest pixel moves 0.18 px (<= 1.5), spread 1.54 -> 1.55 px (<= +1)
+ok   kit_r2_vivid (2) no flat tint: std 0.239 at peak (frame 2), frame 0 0.249 (>= 0.08 and >= 60 %)
+FAIL kit_r2_photo (1) grout: joint/face luminance 0.815 -> 1.100 (34.9 %, <= 15 %), pitch 265.4 px
+FAIL kit_r2_photo (6) joint geometry: 3 joints: darkest pixel moves 3.04 px (<= 1.5), spread 2.06 -> 2.34 px (<= +1)
+ok   kit_r2_photo (2) no flat tint: std 0.267 at peak (frame 2), frame 0 0.206 (>= 0.08 and >= 60 %)
+FAIL kit_r2_art (1) grout: joint/face luminance 0.815 -> 0.949 (16.5 %, <= 15 %), pitch 265.4 px
+FAIL kit_r2_art (6) joint geometry: 3 joints: darkest pixel moves 2.52 px (<= 1.5), spread 2.06 -> 2.33 px (<= +1)
+FAIL kit_r2_art (2) no flat tint: std 0.116 at peak (frame 2), frame 0 0.206 (>= 0.08 and >= 60 %)
+n/a  kit_r2_item (1) grout: no tile grid in this target (item or photo)
+ok   kit_r2_item (2) no flat tint: std 0.171 at peak (frame 2), frame 0 0.163 (>= 0.08 and >= 60 %)
+ok   kit_r3 (1) grout: joint/face luminance 0.732 -> 0.732 (0.0 %, <= 15 %), pitch 275.0 px
+ok   kit_r3 (6) joint geometry: 9 joints: darkest pixel moves 0.01 px (<= 1.5), spread 1.73 -> 1.73 px (<= +1)
+ok   kit_r3 (2) no flat tint: std 0.272 at peak (frame 2), frame 0 0.272 (>= 0.08 and >= 60 %)
+ok   kit_r3 (3) loop seam: one period apart 0.50 % (<= 2 %)
+ok   kit_r4 (1) grout: joint/face luminance 0.693 -> 0.683 (1.4 %, <= 15 %), pitch 275.0 px
+ok   kit_r4 (6) joint geometry: 4 joints: darkest pixel moves 0.18 px (<= 1.5), spread 1.32 -> 1.29 px (<= +1)
+ok   kit_r4 (2) no flat tint: std 0.214 at peak (frame 4), frame 0 0.257 (>= 0.08 and >= 60 %)
+ok   kit_r4 (3) loop seam: one period apart 0.00 % (<= 2 %)
+ok   kit_r5 (1) grout: joint/face luminance 0.776 -> 0.776 (0.0 %, <= 15 %), pitch 234.0 px
+ok   kit_r5 (6) joint geometry: 10 joints: darkest pixel moves 0.21 px (<= 1.5), spread 1.62 -> 1.62 px (<= +1)
+ok   kit_r5 (2) no flat tint: std 0.243 at peak (frame 4), frame 0 0.243 (>= 0.08 and >= 60 %)
+ok   kit_r5 (3) loop seam: one period apart 0.09 % (<= 2 %)
+n/a  kit_r6_place (1) grout, (6) joint geometry: the piece lifts off with its own joints and its shadow falls on the wall's (check 4 holds the band)
+ok   kit_r6_place (2) no flat tint: std 0.249 at peak (frame 4), frame 0 0.247 (>= 0.08 and >= 60 %)
+ok   kit_r6_place (3) loop seam: one period apart 0.51 % (<= 2 %)
+ok   kit_r6_place (4) shadow band: band luminance 0.585 -> 0.360 (38.5 % darker, >= 8 %)
+n/a  kit_r6_item (1) grout: no tile grid in this target (item or photo)
+ok   kit_r6_item (2) no flat tint: std 0.164 at peak (frame 1), frame 0 0.160 (>= 0.08 and >= 60 %)
+ok   kit_r6_item (3) loop seam: one period apart 0.33 % (<= 2 %)
+ok   kit_r6_item (4) shadow band: band luminance 0.738 -> 0.453 (38.7 % darker, >= 8 %)
+ok   kit_r7 (1) grout: joint/face luminance 0.480 -> 0.490 (2.2 %, <= 15 %), pitch 275.1 px
+ok   kit_r7 (6) joint geometry: 2 joints: darkest pixel moves 0.00 px (<= 1.5), spread 0.59 -> 0.59 px (<= +1)
+ok   kit_r7 (2) no flat tint: std 0.285 at peak (frame 4), frame 0 0.284 (>= 0.08 and >= 60 %)
+ok   kit_r7 (4) shadow band: band luminance 0.618 -> 0.455 (26.4 % darker, >= 8 %)
+n/a  kit_r9_zone (1) grout, (6) joint geometry: the quake opens the joints by design (cracks run along them, D2 / e9_sismo)
+ok   kit_r9_zone (2) no flat tint: std 0.278 at peak (frame 1), frame 0 0.272 (>= 0.08 and >= 60 %)
+n/a  kit_r9_wall (1) grout, (6) joint geometry: the quake opens the joints by design (cracks run along them, D2 / e9_sismo)
+ok   kit_r9_wall (2) no flat tint: std 0.269 at peak (frame 1), frame 0 0.268 (>= 0.08 and >= 60 %)
+ok   kit_r10 (1) grout: joint/face luminance 0.825 -> 0.819 (0.7 %, <= 15 %), pitch 158.8 px
+ok   kit_r10 (6) joint geometry: 16 joints: darkest pixel moves 0.01 px (<= 1.5), spread 1.34 -> 1.34 px (<= +1)
+ok   kit_r10 (2) no flat tint: std 0.199 at peak (frame 3), frame 0 0.256 (>= 0.08 and >= 60 %)
+ok   kit_day (1) grout: joint/face luminance 0.831 -> 0.832 (0.1 %, <= 15 %), pitch 192.5 px
+ok   kit_day (6) joint geometry: 13 joints: darkest pixel moves 0.01 px (<= 1.5), spread 1.37 -> 1.37 px (<= +1)
+ok   kit_day (2) no flat tint: std 0.201 at peak (frame 1), frame 0 0.259 (>= 0.08 and >= 60 %)
+n/a  kit_r11 (1) grout: no tile grid in this target (item or photo)
+ok   kit_r11 (2) no flat tint: std 0.253 at peak (frame 1), frame 0 0.256 (>= 0.08 and >= 60 %)
+ok   kit_r1_zone (5) reduced: 1 cuts between the 5 frames (<= 1: one cut to the still), steps 5.36, 0.00, 0.00, 0.00 %
+ok   kit_r3 (5) reduced: 0 cuts between the 5 frames (<= 1: one cut to the still), steps 0.00, 0.00, 0.00, 0.00 %
+ok   kit_r9_zone (5) reduced: 1 cuts between the 5 frames (<= 2: the quake's 3 stills), steps 0.00, 0.00, 0.88, 0.00 %
+ok   kit_r6_place (5) reduced: 0 cuts between the 5 frames (<= 1: one cut to the still), steps 0.02, 0.02, 0.02, 0.02 %
+ok   kit_r4 (5) reduced: 0 cuts between the 5 frames (<= 1: one cut to the still), steps 0.00, 0.00, 0.00, 0.00 %
+ok   kit_r11 (5) reduced: 0 cuts between the 5 frames (<= 1: one cut to the still), steps 0.00, 0.00, 0.00, 0.00 %

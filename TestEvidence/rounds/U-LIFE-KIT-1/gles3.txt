@@ -1,0 +1,16 @@
+U-LIFE-KIT-1 gles3 (Close 2, 30 Dec): the 6 kit materials, hand-written URP shaders (Q1). Budget: <= 4 samples per path, half precision, no clip/discard, SRP Batcher (UnityPerMaterial cbuffer), <= 2 additive layers.
+
+NOT VERIFIED for GLES3: the Editor compiles its own platform only. ShaderUtil.GetShaderMessages reports 0 messages on every kit shader in the Editor,
+which is not a GLES3 compile. A GLES3 variant compile proper needs the Android build target (the device session, 20 Jan). Row 6 stays open on that, named.
+
+Static budget, counted in the sources (Close 2):
+LifeSurface.shader  4 sample calls, <= 3 on any path (picture + joint map + the plate, or + the flowed picture) | half yes | clip/discard 0 | UnityPerMaterial yes | Blend SrcAlpha OneMinusSrcAlpha | multi_compile 0
+LifeCrack.shader    3 samples (picture, joint map, the shaken picture) | half yes | clip/discard 0 | UnityPerMaterial yes | Blend SrcAlpha OneMinusSrcAlpha | multi_compile 0
+LifeSway.shader     2 samples (joint map, the bent picture) | half yes | clip/discard 0 | UnityPerMaterial yes | Blend SrcAlpha OneMinusSrcAlpha | multi_compile 0
+LifeRelief.shader   1 sample | half yes | clip/discard 0 | UnityPerMaterial yes | Blend SrcAlpha OneMinusSrcAlpha | multi_compile 0
+LifeFlake.shader    0 samples | half yes | clip/discard 0 | UnityPerMaterial yes | Blend SrcAlpha OneMinusSrcAlpha | multi_compile 0
+LifeLight.shader    0 samples | half yes | clip/discard 0 | UnityPerMaterial yes | Blend [_SrcBlend] One (LifeLight.mat: One = additive; LifeWindowLight.mat: OneMinusDstColor = light by the wall's darkness)
+
+Additive layers: <= 2 at most in every strip (strips/strips.log, «additive layers max»; kit_day 2, the rest 0-1).
+No package, Bloom, blur, post volume or full-camera LUT (Packages/manifest.json unchanged by the round).
+The joint map (LifeJoints) is one RGBA32 texture per picture at 4 px/cm, made once on the CPU (a read-back of the picture), non-readable afterwards.
