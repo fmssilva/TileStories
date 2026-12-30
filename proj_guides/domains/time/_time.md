@@ -94,7 +94,7 @@ Ordem do BOARD: Kit + Navegação → Cartão → Média → Contentor + On tap 
 | 5 | **U-TIME-BAR** | M | linha no AR (pé do `WorldLayer`), ⌃ → painel doca, ⌂, faixas de época = período, linha «neste ano» + Legend ›, «What changed / In this period»; uma folha de cada vez (`one_control`). **Sem zoom nem dia** | 3; Contentor |
 | 6 | **U-TIME-WALL** | M | `WallTimeHost.Changed` → `Overlaps` + `CoverYearRule` + `PlaceTimeRule` → `PlaceMarkState` por lugar; fade 250 ms (`UiMotion`); entrada do LOD | 1, 4 |
 | 7 | **U-TIME-CARD** | S | pontos de estado em «Its life», os do período acesos; página «Its life» na `TsTimeline` | 1 |
-| 8 | U-FIND-2 (da Pesquisa) | M | grupo WHEN com `Overlaps` e ordem por data | 1 |
+| 8 | U-FIND-2 (da Pesquisa) | M | grupo WHEN com `Overlaps` e ordem por data; sincronia em `search-games/_search-games.md` §4 (uma leitura, WHEN escreve-a, «outros tempos») | 1 |
 | 9 | U-TIME-TODAY | S | `md` nos eventos, «On this day» (oferta existente) | 1; dados |
 | — | 20 Jan: tablet + mapa | | | |
 | 10 | U-TIME-LIFE | L | `lifecycle[]` no lugar, tabela «Life» no Editor, estado «planeado»; coluna «Cover year by era» só se D1 B | depois dos testes |

@@ -1,5 +1,7 @@
 # Search + Filters · study (29 Dec, planning only; built later)
 
+> **Superado (30 Dez):** a casa do domínio é `../_search-games.md` (v2: inventário, 6 dimensões, sincronia com o Tempo, D1-D7). Este ficheiro fica só como fonte.
+
 > ## Tens de decidir (só isto)
 > 1. **One filter model for the whole app (wall, gallery, dock, results)?** → **Rec: yes.** One `FilterState` + one pure `FacetRule` (any value within a group, every group across) + counts. Media's `GalleryFilterRule` and Find's `FilterFacetEvaluator` become clients. Today there are 3 copies (Find, Media, Lab).
 > 2. **Which filter groups does the visitor see on the wall?** → **Rec v1: Category (main + Also) · When (Time's part) · Today (standing / altered / lost) · any Keyword Field ticked «Filter».** The badge, outline-status and hierarchy-level groups leave the visitor UI: they are author words, not visitor questions. Interests come once `_4.7` §6.6 data exists.
