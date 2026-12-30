@@ -22,6 +22,15 @@
             "command": "python -I \"$CLAUDE_PROJECT_DIR/.claude/hooks/unity_focus_guard.py\""
           }
         ]
+      },
+      {
+        "matcher": "mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I \"$CLAUDE_PROJECT_DIR/.claude/hooks/safety_off_guard.py\""
+          }
+        ]
       }
     ],
     "SubagentStop": [
