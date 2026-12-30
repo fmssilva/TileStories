@@ -1,0 +1,70 @@
+# U-AR-PKG Android build (DeviceBuild, menu TileStories/Build/Android Development Build, from the MCP, 30 Dec 12:20-12:43)
+Packages: AR Foundation / ARCore / ARKit 6.4.3, Immersal 2.3.0; Android graphics API [OpenGLES3]
+
+Device build log
+Started: 2026-12-30 12:19:07 (Unity 6000.3.19f1)
+Result: Succeeded
+Build time: 22.5 min
+Package: Builds/Android/TileStories-dev.apk, 141.88 MB
+Identity: TileStories / pt.tilestories.app 1.0.0 (2725)
+Profile: Android development build, debug keystore, IL2CPP ARM64, crash reports on
+Scenes: Assets/Apps/LivingRoom/LivingRoomScene.unity
+Errors: 0, warnings: 29
+  [warning] The following asset(s) located in immutable packages were unexpectedly altered. Making changes to immutable packages isn't recommended because the changes can be lost without any warning during Package Manager operations.
+  [warning] Immersal.ImmersalSDKEditor must be instantiated using the ScriptableObject.CreateInstance method instead of new ImmersalSDKEditor.
+  [warning] [WallData] LivingRoom: Warning: 25. Dev No Hierarchy Level: No Hierarchy Level is assigned. This POI renders at the framework's fallback size, with no label. Specific Marker tab > this POI > Marker Style > Hierarchy Level dropdown: pick one of 'Hub', '2', '3', '4', '5'.
+  [warning] [WallData] LivingRoom: Warning: 7. Ribeira Palace: Use Custom Symbol is ticked but no symbol is assigned. Specific Marker > this POI > Marker Style: assign a symbol under Custom symbol, or untick Use Custom Symbol.
+  [warning] [WallData] LivingRoom: Warning: app/feedback.json: Exit survey: EN is a draft (1 of 4 questions without their words: 1)
+  [warning] [WallData] LivingRoom: Warning: app/feedback.json: Exit survey: PT is a draft (4 of 4 questions without their words: 1, 2, 3, 4)
+  [warning] [WallData] LivingRoom: Warning: app/feedback.json: Context questions: PT is a draft (5 of 5 questions without their words: 1, 2, 3, 4, 5)
+  [warning] [WallData] LivingRoom: Warning: feedback.json: The knowledge check has no knowledge items: it is skipped before and after the visit
+  [warning] Assets\Framework\Services\Runtime\Ui\Components\Buttons\TsIconButton.cs(166,23): warning CS0108: 'TsIconButton.Glyph' hides inherited member 'TextElement.Glyph'. Use the new keyword if hiding was intended.
+  [warning] Assets\Framework\Services\Runtime\Ui\Components\Mini\TsMini.cs(151,21): warning CS0108: 'TsMini.Clear()' hides inherited member 'VisualElement.Clear()'. Use the new keyword if hiding was intended.
+  [warning] Assets\Framework\Services\Runtime\Ui\Effects\Comet\TsComet.cs(77,21): warning CS0108: 'TsComet.Clear()' hides inherited member 'VisualElement.Clear()'. Use the new keyword if hiding was intended.
+  [warning] Assets\Framework\Services\Runtime\Ui\Components\Nav\TsNavBar.cs(165,23): warning CS0108: 'TsNavBar.Blur' hides inherited member 'Focusable.Blur()'. Use the new keyword if hiding was intended.
+  [warning] Assets\Framework\Services\Runtime\Ui\Components\Nav\TsNavBar.cs(244,21): warning CS0108: 'TsNavBar.Clear()' hides inherited member 'VisualElement.Clear()'. Use the new keyword if hiding was intended.
+  [warning] Assets\Framework\Services\Runtime\Ui\Components\Show\TsShowFrame.cs(113,21): warning CS0108: 'TsShowFrame.Clear()' hides inherited member 'VisualElement.Clear()'. Use the new keyword if hiding was intended.
+  [warning] Assets\Framework\Services\Runtime\Ui\Components\Surfaces\Glass\TsGlassSource.cs(117,21): warning CS0108: 'TsGlassSource.Clear()' hides inherited member 'VisualElement.Clear()'. Use the new keyword if hiding was intended.
+  [warning] Assets\Framework\Wall\Runtime\Markers\World\MarkerView.cs(297,42): warning CS0618: 'TMP_Text.enableWordWrapping' is obsolete: 'The enabledWordWrapping property is now obsolete. Please use the textWrappingMode property instead.'
+  [warning] Assets\Framework\Wall\Runtime\Markers\World\MarkerView.cs(316,21): warning CS0618: 'TMP_Text.enableWordWrapping' is obsolete: 'The enabledWordWrapping property is now obsolete. Please use the textWrappingMode property instead.'
+  [warning] Assets\Framework\Wall\Runtime\Markers\World\MarkerView.cs(326,21): warning CS0618: 'TMP_Text.enableWordWrapping' is obsolete: 'The enabledWordWrapping property is now obsolete. Please use the textWrappingMode property instead.'
+  [warning] Assets\Framework\Wall\Runtime\Markers\World\MarkerClusterView.cs(309,17): warning CS0618: 'TMP_Text.enableWordWrapping' is obsolete: 'The enabledWordWrapping property is now obsolete. Please use the textWrappingMode property instead.'
+  [warning] Assets\Framework\Wall\Runtime\Tracking\MockLocalizationProvider.cs(15,40): warning CS0414: The field 'MockLocalizationProvider.moveSpeed' is assigned but its value is never used
+  [warning] Assets\Framework\Wall\Runtime\Tracking\MockLocalizationProvider.cs(18,40): warning CS0414: The field 'MockLocalizationProvider.lookSensitivity' is assigned but its value is never used
+  [warning] Assets\Framework\Wall\Runtime\Tracking\MockLocalizationProvider.cs(21,40): warning CS0414: The field 'MockLocalizationProvider.rollSpeed' is assigned but its value is never used
+  [warning] Assets\Framework\Guide\Runtime\Mascot\Screen\GuideCapsule.cs(10,29): warning CS0108: 'GuideCapsule.Block' hides inherited member 'TsAvatarButton.Block'. Use the new keyword if hiding was intended.
+  [warning] Assets\Framework\Wall\Dev\WallPrintsBackdrop.cs(21,39): warning CS0414: The field 'WallPrintsBackdrop.showWholeWall' is assigned but its value is never used
+  [warning] Assets\Framework\Wall\Dev\WallPrintsBackdrop.cs(24,39): warning CS0414: The field 'WallPrintsBackdrop.showPrints' is assigned but its value is never used
+  [warning] Assets\Framework\Wall\Dev\WallPrintsBackdrop.cs(18,41): warning CS0414: The field 'WallPrintsBackdrop.contentFolder' is assigned but its value is never used
+  [warning] Shader warning in 'Shader Graphs/SectionGlass': 'UNITY_DECLARE_MULTIVIEW': macro redefinition. Previous definition found at C:/Users/franc/Desktop/TileStories/TileStories/Library/PackageCache/com.unity.render-pipelines.universal@8a9b4021522a/ShaderLibrary/UnityInput.hlsl:204. at /Program Files/Unity/Hub/Editor/6000.3.19f1/Editor/Data/Resources/CGIncludes/HLSLSupport.cginc(372)
+  [warning] Shader warning in 'Shader Graphs/TsMaskedImage': 'UNITY_DECLARE_MULTIVIEW': macro redefinition. Previous definition found at C:/Users/franc/Desktop/TileStories/TileStories/Library/PackageCache/com.unity.render-pipelines.universal@8a9b4021522a/ShaderLibrary/UnityInput.hlsl:204. at /Program Files/Unity/Hub/Editor/6000.3.19f1/Editor/Data/Resources/CGIncludes/HLSLSupport.cginc(372)
+  [warning] Shader warning in 'Shader Graphs/RimSweep': 'UNITY_DECLARE_MULTIVIEW': macro redefinition. Previous definition found at C:/Users/franc/Desktop/TileStories/TileStories/Library/PackageCache/com.unity.render-pipelines.universal@8a9b4021522a/ShaderLibrary/UnityInput.hlsl:204. at /Program Files/Unity/Hub/Editor/6000.3.19f1/Editor/Data/Resources/CGIncludes/HLSLSupport.cginc(372)
+
+Steps:
+
+## size report (head)
+Build size report
+Package: Builds/Android/TileStories-dev.apk
+Package size: 141.88 MB (95 % of the store's 150 MB base limit)
+Packed assets: 6061, 122.29 MB before compression
+
+By folder:
+    45.58 MB  Assets/Framework/Services
+    38.16 MB  Assets/Apps/LivingRoom
+    25.83 MB  Assets/Framework/Wall
+     3.84 MB  Packages/com.unity.render-pipelines.universal
+     3.57 MB  Assets/TextMesh Pro
+     2.67 MB  Built-in Texture2D: Splash Screen Unity Logo
+     0.57 MB  Assets/Framework/Guide
+     0.53 MB  Resources
+     0.33 MB  Packages/com.unity.render-pipelines.core
+     0.17 MB  Assets/Framework/Card
+     0.12 MB  (built-in)
+     0.12 MB  Assets/Framework/AppShell
+     0.08 MB  Packages/com.unity.cloud.gltfast
+     0.08 MB  Assets/Framework/Routes
+
+## after the build
+- the build left TileStories/ProjectSettings/ProjectSettings.asset on disk with AndroidBundleVersionCode 2725 and 4 preloadedAssets (the in-memory settings were already back: bundleVersionCode 1, preloaded 0); re-saved the in-memory PlayerSettings -> git diff of ProjectSettings is empty again.
+- temp build files (Assets/Resources/PerformanceTestRun*.json, StreamingAssets/LivingRoom bake) were removed by their own post-build cleanups.
+- install on the tablet: adb install -r TileStories/Builds/Android/TileStories-dev.apk (then tablet_probe.md)

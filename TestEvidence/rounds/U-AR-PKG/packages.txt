@@ -1,0 +1,93 @@
+# U-AR-PKG packages (30 Dec)
+newest 6.4.x in the registry: 6.4.3 (compatible list for all three: 6.3.5 .. 6.4.3, 6.5.x, 6.6.x, 6.7.1)
+
+## manifest.json (after)
+4:    "com.immersal.core": "https://github.com/immersal/imdk-unity.git",
+11:    "com.unity.xr.arcore": "6.4.3",
+12:    "com.unity.xr.arfoundation": "6.4.3",
+13:    "com.unity.xr.arkit": "6.4.3",
+14:    "com.unity.xr.management": "4.5.4",
+
+## packages-lock.json (after)
+20:    "com.immersal.core": {
+21-      "version": "https://github.com/immersal/imdk-unity.git",
+22-      "depth": 0,
+--
+312:    "com.unity.xr.arcore": {
+313-      "version": "6.4.3",
+314-      "depth": 0,
+--
+325:    "com.unity.xr.arfoundation": {
+326-      "version": "6.4.3",
+327-      "depth": 0,
+--
+343:    "com.unity.xr.arkit": {
+344-      "version": "6.4.3",
+345-      "depth": 0,
+18:      "hash": "c14de1e6dc01ab42d2bb358730cff954bce0ce6b"
+36:      "hash": "5b0f144e2350bd3cfd755f551ae4085d25d3ff94"
+
+## git diff manifest + lock
+diff --git a/TileStories/Packages/manifest.json b/TileStories/Packages/manifest.json
+index 42286799e..ef8450cfc 100644
+--- a/TileStories/Packages/manifest.json
++++ b/TileStories/Packages/manifest.json
+@@ -8,9 +8,9 @@
+     "com.unity.mobile.android-logcat": "1.4.7",
+     "com.unity.render-pipelines.universal": "17.3.0",
+     "com.unity.test-framework": "1.6.0",
+-    "com.unity.xr.arcore": "6.3.5",
+-    "com.unity.xr.arfoundation": "6.3.5",
+-    "com.unity.xr.arkit": "6.3.5",
++    "com.unity.xr.arcore": "6.4.3",
++    "com.unity.xr.arfoundation": "6.4.3",
++    "com.unity.xr.arkit": "6.4.3",
+     "com.unity.xr.management": "4.5.4",
+     "com.unity.modules.accessibility": "1.0.0",
+     "com.unity.modules.adaptiveperformance": "1.0.0",
+diff --git a/TileStories/Packages/packages-lock.json b/TileStories/Packages/packages-lock.json
+index ee8528a53..45fafd9e9 100644
+--- a/TileStories/Packages/packages-lock.json
++++ b/TileStories/Packages/packages-lock.json
+@@ -310,20 +310,20 @@
+       }
+     },
+     "com.unity.xr.arcore": {
+-      "version": "6.3.5",
++      "version": "6.4.3",
+       "depth": 0,
+       "source": "registry",
+       "dependencies": {
+         "com.unity.xr.core-utils": "2.2.2",
+         "com.unity.xr.management": "4.4.0",
+-        "com.unity.xr.arfoundation": "6.3.5",
++        "com.unity.xr.arfoundation": "6.4.3",
+         "com.unity.modules.androidjni": "1.0.0",
+         "com.unity.modules.unitywebrequest": "1.0.0"
+       },
+       "url": "https://packages.unity.com"
+     },
+     "com.unity.xr.arfoundation": {
+-      "version": "6.3.5",
++      "version": "6.4.3",
+       "depth": 0,
+       "source": "registry",
+       "dependencies": {
+@@ -341,13 +341,13 @@
+       "url": "https://packages.unity.com"
+     },
+     "com.unity.xr.arkit": {
+-      "version": "6.3.5",
++      "version": "6.4.3",
+       "depth": 0,
+       "source": "registry",
+       "dependencies": {
+         "com.unity.xr.core-utils": "2.2.2",
+         "com.unity.xr.management": "4.4.0",
+-        "com.unity.xr.arfoundation": "6.3.5",
++        "com.unity.xr.arfoundation": "6.4.3",
+         "com.unity.editorcoroutines": "1.0.0"
+       },
+       "url": "https://packages.unity.com"
+
+## console after reload: 0 errors (read_console types=error -> 0 entries); 'Tundra build success (18.82 seconds)' in Editor.log

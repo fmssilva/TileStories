@@ -1,0 +1,26 @@
+# U-AR-PKG validation (execute_code in the Editor, Android active)
+## BEFORE (6.3.5, 30 Dec)
+preflight: [Preflight] ready
+android default graphics APIs (auto): False
+android graphics api: OpenGLES3
+android multithreaded rendering: False
+active build target: Android
+android validation issues (XR Core Utils BuildValidator, all XR rules): 0
+immersal validation (Immersal.ImmersalProjectValidation.CheckIssues) issues: 0
+
+## AFTER (6.4.3, 30 Dec 12:15, after resolve + domain reload)
+preflight: [Preflight] ready
+android default graphics APIs (auto): False
+android graphics api: OpenGLES3
+android multithreaded rendering: False
+active build target: Android
+android validation issues (XR Core Utils BuildValidator, all XR rules): 0
+immersal validation (Immersal.ImmersalProjectValidation.CheckIssues) issues: 0
+registered: com.immersal.core 2.3.0
+registered: com.unity.xr.arcore 6.4.3
+registered: com.unity.xr.arfoundation 6.4.3
+registered: com.unity.xr.arkit 6.4.3
+registered: com.unity.xr.management 4.5.4
+registered: com.unity.xr.core-utils 2.6.0
+
+Verdict: same as before (0 XR issues, 0 Immersal issues, Android exactly [OpenGLES3]).
