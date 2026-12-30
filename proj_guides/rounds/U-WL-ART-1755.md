@@ -1,6 +1,6 @@
 # U-WL-ART-1755 · M · wall life · the art of the 1755 day, by the cheap ladder (v8.1 round 6)
 Size: M
-Stage: plan (M waits for the plan go)
+Stage: build (go 30 Dez)
 Base: da7c44bb9
 Paths: TileStories/SourceMedia/Panorama/wall/**; TileStories/SourceMedia/AppData/**; proj_guides/_4.2_TileStories_Lab/hero/**; proj_guides/domains/wall-life/study/img/**; tools/wall_content/sources.json; proj_guides/rounds/U-WL-ART-1755*; TestEvidence/rounds/U-WL-ART-1755/*
 
@@ -26,3 +26,6 @@ Why: `_wall-life.md` v8.1 round 6 (D9 routes 1+2, D10 fire inside the quake, P2 
 
 Needs the developer: picks on each contact sheet (D10 first, with the slice); his free Meshy models in T/A pose.
 Not in this round: conversion to ASTC/atlas/meshopt (U-TL-CONVERT), records in `Data/media/` (U-MD-RECORD-2 + the converter), the 1755 film (after 20 Jan).
+
+## Go (30 Dez, Architect)
+Plan accepted as written. Build the slice pieces first (crack mask, the 3 fire-sheet takes for D10 on `hero/F1/contact.png`, roof clip check) by 2 Jan, then the acts in order. Paid calls within the pack budget, each with its COSTS row first; stop and report at $6 spent in this round.
