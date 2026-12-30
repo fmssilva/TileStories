@@ -354,3 +354,9 @@ Tamanhos e números finais afinam-se na sessão de tablet (20 Jan); até lá as 
 
 **Porque não A e C:** A perde a zona e os vizinhos, e a 5 m o balão nasce de um ponto de 12 pt (duas superfícies que se revezam). C empilha duas folhas e tapa a foto que serve para escolher.
 **Dimensões:** kit = `TsSheet`, `TsMediaFrame`, `TsPointLayer` + a marca D18, `TsList`/`TsListRow` (linha que abre), `TsPlaceFloat` (Panel) · código = `OnTapView` enche o `TsPlaceFloat` numa linha da folha (sem linha ao marcador nem âncora no mundo; o lugar entra em Chosen pelo `PlaceWorldGroup`), subscritor de `SelectCluster`, `OnTapRule.Hit` com o caso 2+ · Editor = nenhuma linha nova (a receita On tap do nível diz os botões) · dados = nenhum · settings = `MotionReduce`, `LookText` · navegação = folha no caminho (`PathPage`), Back por passos como acima.
+
+## 30 Dez 02h30 — decisões dele (página v6)
+- **Aceites todas as recomendações em aberto:** D8, D16a–e, D17b, D17c, D18 (como recomendadas na v6, 1798593767-02a7).
+- Comentários a aplicar na reorganização: maqueta final de como funciona o «Closer look» de ponta a ponta; o On tap aberto dentro da linha da lista é a MESMA peça On tap Premium (imagem por trás, título à frente, botões em baixo), recuada dentro do chevron — sem painel duplicado; a legenda nomeia as duas dimensões com clareza («Categoria do lugar» e «Estado do lugar») e foca o que o visitante tem de decorar, com o uso das cores.
+- Forma do doc e da página: secções = rondas, decisões debaixo dos prints, azul decidido / vermelho aberto / verde recomendado.
+

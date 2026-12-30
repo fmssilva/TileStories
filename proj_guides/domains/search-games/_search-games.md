@@ -197,3 +197,9 @@ As rondas sem aspeto (0 e 1) podem ir cedo. As com aspeto vão depois de U-KIT-O
 - **D5 · Ordem.** Estende a MD-639 da galeria. Rec.: **só nas listas**: Nearest (por omissão, com câmara) · Story order · Oldest · Newest. As sugestões seguem o desempate fixo. A parede não tem ordem.
 
 ### Notas
+
+## 30 Dez 02h30 — comentários dele (página v3)
+- Agrupar melhor os filtros; decidir o que é igual e o que muda entre os filtros da Pesquisa, do Tempo e da Galeria, e as melhores interfaces para os três.
+- A lista a meia altura («linha direta… contagem…») contradiz a lista de resultados com minimapa mostrada acima: uma só lista de resultados, coerente.
+- Decisões junto do seu domínio, debaixo dos seus prints/maquetas.
+
