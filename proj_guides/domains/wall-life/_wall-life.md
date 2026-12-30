@@ -267,3 +267,6 @@ Construído: **5.1 › Animation** (Effect preset, «New look…» escreve `life
 - Pedido dele de 29 Dez 15:10 (página v3: pacote wow, fasquia cinema/jogos, kit com maquetas, Editor e aplicação) → respondido no v4 (kit, U-WL-EDITOR, rondas, D1).
 
 - **Architect, 30 Dez:** o aspeto do lugar destacado é dos Marcadores (D7 «Spotlight»); a receita R6 da Vida da parede pede esse estado e só junta o efeito na imagem da parede. Compose v0 «PNG» vs D3 «sem partilha»: pergunta ao developer (recomendado: o PNG fica só gravado no aparelho, sem botão de partilhar, até ele decidir a partilha).
+
+- 🔵 **Cor da luz na parede = âmbar de candeeiro `#FFB347`** como token do material da vida (`--ts-mat-life-light`), separado do dourado da UI (ele, 30 Dez).
+- 🔵 **Sons dos efeitos:** usam os sons já feitos no Lab (ElevenLabs, com registo): `_4.2_TileStories_Lab/sfx/quake/*` (sismo), `sfx/time/*` (hora do dia); só se gera um som novo quando não existe (Arquiteto, 30 Dez).

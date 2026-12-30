@@ -380,3 +380,5 @@ Peças que faltam e que as fatias da LAYERS-2 deixaram listadas (as linhas clien
 ![looks](screens/pecas-looks.jpg)
 
 ### Notas
+
+- 🔵 **Véu do gravador de voz:** sobe para ~0.94 no token do véu (`--ts-veil-glass`), o painel fica como está (ele, 30 Dez: «o mais simples»). → U-ONE-SURFACE.
