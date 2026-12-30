@@ -1,22 +1,23 @@
-# Vida da parede · plano do domínio por rondas (v8.1, 30 Dez)
+# Vida da parede · plano do domínio por rondas (v9, 30 Dez)
 Estado: plano · a página de decisão é este doc desenhado tal como está (`wl7/index.html`)
 
-A casa única do domínio: tudo o que ele decidiu e tudo o que ainda decide, por rondas e nas 7 dimensões. Os estudos são só fonte (`study/swarm/`, `study/eras_data.md`, `../world-container/study/device_agnostic.md`, as palavras dele em `study/swarm/dev_inputs_30dez.md`). Onde cada ponto das críticas e auditorias ficou: `study/swarm/rasto_v8.md`. Histórico: v5/v6 em `arquivo/`, v7 e v8 no git. Código relativo a `TileStories/Assets/Framework/`.
+A casa única do domínio: tudo o que ele decidiu e tudo o que ainda decide, por rondas e nas 7 dimensões. Os estudos são só fonte (`study/swarm/`, `study/eras_data.md`, `../world-container/study/device_agnostic.md`, as palavras dele em `study/swarm/dev_inputs_30dez.md`). Onde cada ponto das críticas e auditorias ficou: `study/swarm/rasto_v8.md`. Histórico: v5/v6 em `arquivo/`, v7, v8 e v8.1 no git. Código relativo a `TileStories/Assets/Framework/`.
 
 **Cores:** 🔵 decidido por ele (data) · 🔴 aberto, para ele, com as imagens em que se julga · 🟢 tomado pelo líder (ele pode vetar). **Corrigir:** em `### Notas`, com `> GUARDAR:`, `> MUDAR:` ou `> TIRAR:`.
-**Imagens:** `v4/` = `study/img/v4/` (o chão) · `refs/` = `study/swarm/refs/` (PD/CC) · `devNN` = `study/refs_dev_30dez/refNN` (alvo) · `so/` = `study/swarm/refs_study_only/` (jogos e filmes, só estudo, nunca na app nem numa página publicada) · `kit` = `TestEvidence/rounds/U-LIFE-KIT-1/recipes_sheet.jpg` (Unity hoje) · `H2`…`H7` = `_4.2_TileStories_Lab/hero/` · `tl/` = `_6.5_Panorama_Dev_Wall/time_layer/` · `BF-n` = beauty frames.
+**Imagens:** `v4/` = `study/img/v4/` (o chão) · `refs/` = `study/swarm/refs/` (PD/CC) · `devNN` = `study/refs_dev_30dez/refNN` (alvo) · `so/` = `study/swarm/refs_study_only/` (jogos e filmes, só estudo, nunca na app nem numa página publicada) · `kit` = `TestEvidence/rounds/U-LIFE-KIT-1/recipes_sheet.jpg` (Unity hoje) · `H2`…`H7` = `_4.2_TileStories_Lab/hero/` · `tl/` = `_6.5_Panorama_Dev_Wall/time_layer/` · `BF-n` = beauty frames (`study/img/bf/`) · `cin/` = `study/img/cinema/` · `brk/` = `study/img/break/`.
+**⏳ = à espera de um estudo** (`study/swarm/cinema.md`, `study/swarm/break_fire.md`): o lugar já está, o conteúdo entra quando o estudo chega.
 
 ## Em 10 linhas
-1. 🔵 **O dia de 1755, completo e cinemático, é a espinha** (30 Dez): a vida em 1700 → sismo + maremoto + incêndio → reconstrução → hoje, com imagens, vídeo, 3D, simulações, som e háptico. Outras épocas, 360, panoramas e street view só depois.
-2. 🔵 **Começa hoje, pelo maior risco.** Os beauty frames saem hoje (ronda 0). A batida do sismo corre em Unity no tablet antes de 5 Jan (ronda 5). Só depois se generaliza para leitores e componentes.
-3. 🔵 **O kit tem quatro níveis:** tokens → elementos → componentes → animações. Uma animação colocada é um uso; um momento é uma lista ordenada de usos.
-4. 🔵 **Há dois patamares:** a pré-visualização corre quase sozinha e alimenta o Compose; o cinemático é o dia. 🟢 A pré-visualização deriva do cinemático por uma regra, não é afinada à mão.
-5. 🔵 **Código + arte feita fora** (D9), com coisas a sair da parede. 🟢 O fumo, as brasas e os salpicos podem subir até ~80 cm acima da moldura, só no cinemático.
-6. 🔵 **Licenças até à tese:** a app é académica, por isso nada de frágil trava o wow, desde que fique marcado e com o caminho limpo escrito.
-7. 🔵 **Barato primeiro:** gémeo → rascunho → folha → escolha → final ao tamanho do telemóvel. No Meshy, primeiro os modelos grátis dele, prontos a rigar.
-8. **Unity em 5 passos:** ARCore 6.4 → fatia do sismo (≤ 5 Jan) → fecho A (≤ 11 Jan) → fecho B1 (1700 + sismo, ≤ 14 Jan) → fecho B2 (o dia inteiro, ≤ 19 Jan). 20 Jan: sessão no tablet.
-9. 🔵 **Testes só no tablet:** o código fica pronto para «qualquer aparelho», sem as grades agora.
-10. **Para ele agora:** escolher os BF-1..5 e a folha do fogo (D10), e P6 (para onde vai o backup). **Depois de 20 Jan:** ER2, ER3 e D12.
+1. 🔵 **O dia de 1755, completo e cinemático, é a espinha** (30 Dez): a vida em 1700 → sismo + maremoto + incêndio → reconstrução → hoje, com imagens, vídeo, 3D, simulações, som e háptico. Outras épocas, 360 e street view vêm depois do dia base estar feito e wow.
+2. 🔵 **As animações fecham a 10 Jan, wow e completas** (30 Dez, 13:03). Não há «só depois do dia X»: o plano é a melhor sequência e tudo começa assim que pode.
+3. 🔵 **Duas bases desde o início, em paralelo:** a parede de mosaicos (os BF-1..5) e a **tela cinemática da parede** (a cidade pintada, viva, com emoção, como `so/dev_cinema_30dez_*`). As animações correm em cima de qualquer uma. ⏳ Espectro contínuo ou níveis, e quem o regula: ronda 5b.
+4. 🔵 **O kit tem quatro níveis:** tokens → elementos → componentes → animações. Uma animação colocada é um uso; um momento é uma lista ordenada de usos.
+5. 🔵 **Dois patamares:** a pré-visualização corre quase sozinha e alimenta o Compose; o cinemático é o dia. 🟢 A pré-visualização deriva do cinemático por uma regra.
+6. 🔵 **O sismo parte mesmo a parede:** os edifícios são recortados em peças que caem e ficam em escombros no chão; é o inverso da construção. 🔵 **O fogo é um componente com vida** (D10): nasce, propaga, chega ao pico, dá lugar ao fumo e apaga-se.
+7. 🔵 **Código + arte feita fora** (D9), com coisas a sair da parede. 🟢 Fumo, brasas e salpicos sobem até ~80 cm acima da moldura, só no cinemático.
+8. 🔵 **Licenças até à tese:** nada de frágil trava o wow, desde que fique marcado e com o caminho limpo escrito.
+9. 🔵 **Unity em faixas paralelas** (`__AI_Architect.md` §6b): fatias de código em paralelo → um agente compila e tira prints → correções em paralelo → compila e prints → … → testes finais uma vez. 🔵 **Tablet:** provas curtas (≤ 15 min) quando algo novo corre lá, nunca um dia a confirmar o que ainda não é final.
+10. **Para ele agora:** P6 (o backup: OneDrive). ⏳ O espectro mosaico ↔ tela quando o estudo chegar.
 
 ## Como funciona
 ### Os quatro níveis (🔵 30 Dez, 12:00)
@@ -67,9 +68,23 @@ A casa única do domínio: tudo o que ele decidiu e tudo o que ainda decide, por
 - A arte de IA leva sempre o rótulo «Reconstrução · IA» e uma revisão histórica.
 - Depois da tese, se o museu quiser a app, corre-se o caminho limpo de cada item marcado.
 
+### A tela da parede: mosaico ↔ cinema (🔵 30 Dez, 13:03)
+- **Duas bases**, construídas desde o início e em paralelo:
+  - **mosaico:** a parede de azulejos tal como é, com vida por cima (os BF-1..5, a fatia);
+  - **tela cinemática:** a parede passa a uma pintura viva da cidade (luz, gente, barcos, fumo, emoção), sempre com a parede por trás como base de tudo.
+- 🔵 Os tokens, elementos, componentes e animações servem as duas: uma animação corre em cima de qualquer uma.
+- 🔵 **Espreitar para dentro:** a parede vê-se de frente, mas o visitante pode aproximar-se e olhar de cima para baixo, para dentro da cidade (a reconstrução, os escombros). As simulações começam à face da parede e ganham fundo 2.5D.
+- ⏳ **O que o estudo decide** (`cinema.md`, folhas em `cin/`):
+  - se o espectro é contínuo ou em níveis (por ex. mosaico · mosaico pintado · tela);
+  - quem o regula: um token do developer, a escolha do cliente ou um controlo do visitante;
+  - como se faz a tela por ato (placas pintadas sobre a cópia, camadas com profundidade) e quanto pesa;
+  - como funciona o espreitar (camadas 2.5D, paralaxe, câmara a olhar para baixo) em GLES3, no orçamento.
+- 🔴 **SP1** · O espectro mosaico ↔ tela: contínuo ou níveis, e quem o regula. **Julgar em:** ⏳ `cin/` (as folhas do estudo), ao lado de `bf/bf1_a`, `v4/e5_rio_premium`. 🟢 **Recomendado:** ⏳ (vem com o estudo).
+
 ### Factos que mandam
 - **Android só GLES3, porque o Immersal o exige** (iOS = Metal). A oclusão do ARCore já corre em Vulkan; a razão é o Immersal. Sem VFX Graph, splats nem compute.
-- 🔵 **Testes só no tablet** (30 Dez). Uma receita para Android e iOS (nada só-Metal), oclusão opcional, AS/ON também sobre a foto; as grades de fallback ficam para depois. Testes curtos no tablet até 5 Jan; a sessão a 20 Jan.
+- 🔵 **Testes só no tablet** (30 Dez). Uma receita para Android e iOS (nada só-Metal), oclusão opcional, AS/ON também sobre a foto; as grades de fallback ficam para depois.
+- 🔵 **Provas no tablet curtas** (30 Dez, 13:40): ≤ 15 min, só quando algo novo corre lá pela primeira vez (a fatia; o dia inteiro depois do 2.º fecho). O Multithreaded Rendering liga depois da 1.ª prova (U-AR-PKG). Os testes com utilizadores são de 25 a 31 Jan.
 - **Orçamento:** o tablet é o Mid; no Low corre Calm com 1 loop. ≤ 6 ms GPU para toda a vida da parede.
 - **Peso:** em janeiro vai tudo instalado (teto ≤ 150 MB). A arte do dia ≈ 45 MB:
   - placas ≈ 15 MB;
@@ -90,7 +105,7 @@ A casa única do domínio: tudo o que ele decidiu e tudo o que ainda decide, por
 | **SCREEN** · no telemóvel | página do item, Full, galeria, Compose | Média (+ Álbum) | `Item.OpenIn(PagePlace.Screen)` |
 
 ### Como chega o acabamento
-- 🔵 **D9** · Vias 1 + 2 juntas: o código (o que assenta nos azulejos; é sempre o gémeo) + arte feita fora tocada pelo kit (flipbook, vídeo, clip, camadas, placas, modelos, sprites, som). Via 3 (o filme) só depois de 20 Jan.
+- 🔵 **D9** · Vias 1 + 2 juntas: o código (o que assenta nos azulejos; é sempre o gémeo) + arte feita fora tocada pelo kit (flipbook, vídeo, clip, camadas, placas, modelos, sprites, som). Via 3 (o filme) depois do dia base.
 - **O caminho de um ficheiro:**
   1. `SourceMedia/<Wall>/<casa>/` + `READY.json`;
   2. o conversor `tools/wall_content_build.py`. Faz atlas, ASTC, stacked-alpha, meshopt, Vorbis e hash. A placa sai pré-deformada para unidades da parede, por isso o encaixe `world.match` fica rígido e único;
@@ -108,7 +123,7 @@ A casa única do domínio: tudo o que ele decidiu e tudo o que ainda decide, por
 ## As 7 dimensões
 | Dimensão | O que muda | Rondas |
 |---|---|---|
-| Design/kit | árvore de 4 níveis em 1.2.7; tokens novos (elevação `on-wall`/`breakout`, grão, buraco do caco, rampa, `wall-through`, luz de hoje, padrões hápticos) | 5, 9, 10, 12 |
+| Design/kit | árvore de 4 níveis em 1.2.7; tokens novos (elevação `on-wall`/`breakout`, grão, buraco do caco, rampa, `wall-through`, luz de hoje, padrões hápticos) | 5, 5b, 9, 10, 12 |
 | Código | `Kit/` com um só dono Unity (rondas 5, 12, 15, 21); leitores, componentes, `Templates/`, `MomentRule` (ronda 11), `QuakeRule`; o conversor | 5, 7, 9-11, 14 |
 | Editor | 1.2.7 em árvore + interruptor de patamar; 3.3.5 «+ Add life», importar, e a linha **Momento** | 12, 18 |
 | Dados | contrato do registo; `when` em cada uso; `wall-life.json {uses, moments, budget}`; `scenes[]`; uma só casa por registo; LFS + backup | 3, 4, 8, 11 |
@@ -116,51 +131,49 @@ A casa única do domínio: tudo o que ele decidiu e tudo o que ainda decide, por
 | Navegação | parede a tocar = estado (md-29); o dia = momentos (Explore › Moments, ▶, paragem do relógio) | 17 |
 | **Tempo** | cada uso e registo com `when`; o dia move o relógio (c. 1700 → 1 Nov 1755 → 1758 → hoje); a pré-visualização de 1700 nunca toca depois de 1 Nov 1755, 9h40 | 3, 11, 13-16 |
 
-## Ordem das rondas e calendário
-- **Uma só linha de Unity**, um dono e um trabalho de cada vez: rondas 2 → 5 → 12 → 15 → 21.
-- As rondas sem Unity correm em paralelo por pasta, sem salvar em `Assets/` durante o lock.
-- O `Kit/` só é tocado pelas rondas Unity.
-- **Portões:** 5 Jan (fatia no tablet) · 11 Jan (fecho A) · 14 Jan (B1) · 19 Jan (B2) · 20 Jan (sessão).
-| # | Ronda | Tam. | Unity | Alvo | Depende |
-|---|---|---|---|---|---|
-| 0 | BF-1..5 · os beauty frames do dia | S | não | ✓ 8d765be (escolha dele pendente) | — |
-| 1 | U-LIFE-KIT-1 · o kit | L | sim | ✓ d5761c4 | — |
-| 2 | U-AR-PKG · ARCore 6.4 + tablet (Contentor) | S | sim + tablet | ✓ d35b83d (6.4.3) | 1 |
-| 3 | U-WL-DOCS-2 · contrato + tempo em cada uso | S | não | 31 Dez | — |
-| 4 | U-DATA-LFS · LFS, uma raiz, uma casa por registo (backup depois de P6) | S | não | 31 Dez-2 Jan | — |
-| 5 | **U-WL-SLICE-QUAKE · a batida do sismo de ponta a ponta** | M | **sim + tablet** | 1-5 Jan | 0 (BF-2), 2 |
-| 6 | U-WL-ART-1755 · a arte do dia | M | não | 31 Dez-9 Jan | 0; registos depois de 3 |
-| 7 | U-TL-CONVERT (Tempo) + os tipos da vida da parede | M | não | 2-7 Jan | 3 |
-| 8 | U-MD-RECORD-2 (Média) | L | não | 2-7 Jan | 3 |
-| 9 | U-WL-ELEMENTS · nível 2, generalizado a partir da fatia | L | não | 5-9 Jan | 5 |
-| 10 | U-WL-COMPONENTS · nível 3 (com R8) | M | não | 6-10 Jan | 5, 9, BF |
-| 11 | U-WL-STAGE · desenhadores, assentos, `MomentRule` | M | não | 2-8 Jan | 1 |
-| 12 | U-WL-LOOK · fecho A | L | **sim** | 9-11 Jan | 9, 10, 11 |
-| 13 | U-WL-DAY-1700 · a vida antes | M | não | 9-13 Jan | 10, 11 |
-| 14 | U-WL-QUAKE-1 · sismo, maremoto, incêndio | L | não | 8-13 Jan | 5, 6, 10, 11 |
-| 15 | U-WL-UNITY-B1 · fecho B1 (1700 + sismo) | L | **sim** | 13-14 Jan | 13, 14 |
-| 16 | U-WL-REBUILD · reconstrução → hoje | M | não | 12-16 Jan | 10, 11 |
-| 17 | U-WL-PLAY · o dia a pedido | M | não | 12-15 Jan | 11 |
-| 18 | U-WL-EDITOR-0 · Add life + Momento | S | não | 13-15 Jan | 8, 11 |
-| 19 | U-WL-ITEM · então → agora num item | M | não | se couber, 15-17 Jan | 8, 11 |
-| 20 | U-WL-GUIDE | S | não | se couber, 16-17 Jan | 17 |
-| 21 | U-WL-UNITY-B2 · fecho B2 (o dia inteiro) | L | **sim** | 17-19 Jan | 15-20 |
-- **Se apertar:** 19 e 20 caem. Se o B1 mostrar que o dia não cabe, a reconstrução (16) fica em gémeo até fevereiro e o «hoje» cruza só com a foto.
+## Ordem das rondas
+- 🔵 **Alvo: as animações fechadas a 10 Jan**, wow e completas. A ordem é a melhor sequência; nenhuma ronda espera por uma data.
+- 🔵 **Faixas paralelas** (§6b):
+  - as rondas sem Unity correm todas ao mesmo tempo, uma pasta por agente, cada uma com `tools/compile.py`;
+  - só se grava em `Assets/` entre corridas do Unity (o lock é por corrida);
+  - **um** agente Unity compila, corrige o que parte e tira os prints de tudo o que mudou → correções em paralelo nos donos → compila e prints → … → testes finais uma vez.
+- **Onda 1** começa já; **onda 2** começa logo que o contrato dos leitores sai da fatia (2 Jan); os fechos são ciclos, não portões.
+| # | Ronda | Tam. | Unity | Onda | Alvo | Depende |
+|---|---|---|---|---|---|---|
+| 0 | BF-1..5 · os beauty frames | S | não | feito | ✓ 8d765be | — |
+| 1 | U-LIFE-KIT-1 · o kit | L | sim | feito | ✓ d5761c4 | — |
+| 2 | U-AR-PKG · ARCore 6.4.3 | S | sim | feito | ✓ d35b83d (prova no tablet por fazer) | — |
+| 3 | U-WL-DOCS-2 · contrato + tempo | S | não | feito | ✓ cb5d439 | — |
+| 4 | U-DATA-LFS · LFS, uma raiz, índice das fontes | S | não | feito | ✓ d5f5ac4 (backup: P6) | — |
+| 6 | U-WL-ART-1755 · a arte do dia, 1.ª passagem | M | não | feito | ✓ d38ad74 | 0 |
+| 5 | **U-WL-SLICE-QUAKE · a batida do sismo, a partir a parede** | M | **sim** + prova curta | 1 | 31 Dez-2 Jan | 6 |
+| 5b | **U-WL-CANVAS · a tela da parede** ⏳ | M | não (+ fecho) | 1 | 31 Dez-4 Jan | estudo `cinema.md` |
+| 6b | U-WL-ART-2 · peças a partir, curva do fogo, pó e gente finais, placas da tela | M | não | 1 | 31 Dez-4 Jan | 6, estudos |
+| 7 | U-TL-CONVERT (Tempo) + os tipos da vida da parede | M | não | 1 | 31 Dez-3 Jan | 3 |
+| 8 | U-MD-RECORD-2 (Média) | L | não | 1 | 31 Dez-3 Jan | 3 |
+| 11 | U-WL-STAGE · desenhadores, assentos, `MomentRule` | M | não | 1 | 31 Dez-3 Jan | 1 |
+| 9 | U-WL-ELEMENTS · nível 2, a partir da fatia | L | não | 2 | 2-5 Jan | 5 |
+| 10 | U-WL-COMPONENTS · nível 3 (R8, partir, fogo com vida) | M | não | 2 | 2-5 Jan | 5 |
+| 13 | U-WL-DAY-1700 | M | não | 2 | 2-6 Jan | 10, 11 |
+| 14 | U-WL-QUAKE-1 · sismo, maremoto, incêndio | L | não | 2 | 2-6 Jan | 5, 10 |
+| 16 | U-WL-REBUILD · reconstrução → hoje (+ espreitar) | M | não | 2 | 2-6 Jan | 10, 5b |
+| 17 | U-WL-PLAY | M | não | 2 | 2-5 Jan | 11 |
+| 18 | U-WL-EDITOR-0 · Add life + Momento | S | não | 2 | 2-4 Jan | 8, 11 |
+| 19 | U-WL-ITEM · então → agora num item | M | não | 2 | 3-6 Jan | 8, 11 |
+| 20 | U-WL-GUIDE | S | não | 2 | 3-5 Jan | 17 |
+| 12 | U-WL-LOOK · fecho 1 (onda 1 + o que já houver da 2) | L | **sim** | ciclo | 3-5 Jan | 5, 5b, 9-11 |
+| 15 | U-WL-CLOSE-2 · fecho 2 (o dia inteiro, as duas bases) | L | **sim** + prova curta | ciclo | 6-8 Jan | onda 2 |
+| 21 | U-WL-FINAL · correções, prints, testes finais | L | **sim** | ciclo | 9-10 Jan | 15 |
+- **Se o fogo ou o partir não chegarem ao wow no fecho 1:** a fatia volta ao ciclo seguinte; nada fica para depois de 10 Jan sem ele dizer.
 
 ---
 
-## 0. Os beauty frames do dia · S · sem Unity · hoje
-**Faz:** um still pintado sobre o **recorte real da parede** por ato, com Nano Banana Pro e ≈ 4 tomas cada (≈ $1 no total). Não precisa de registo nem de contrato. Vai numa só folha, `study/img/bf/contact.jpg`.
-- **Os cinco frames:**
-  - **BF-1** · a vida em 1700 ao entardecer: janelas e candeeiros acesos, barcos, gente, cortinas ao vento;
-  - **BF-2** · o pico do sismo, com fumo e pó a subir acima da moldura;
-  - **BF-3** · a frente da onda;
-  - **BF-4** · a igreja a arder + a massa de fumo;
-  - **BF-5** · a reconstrução a subir → hoje, com a ponte na faixa do rio.
-- O que ele escolher passa a maqueta decidida dessas receitas; o `v4/` fica o chão.
-- 🔵 Fazer e começar pelo dia (30 Dez).
-- 🔴 **BF-1..5** · Escolher uma toma por ato. **Julgar em:** a folha `study/img/bf/contact.jpg` (sai hoje), ao lado de `dev04`, `dev06`, `v4/e9_sismo_premium`, `v4/e4_luzes_premium`, `H7/act3_plan_1756`. 🟢 **Recomendado: a toma que mais se parece com `dev04` sem perder o desenho do painel.**
-- **7 dim.:** Design: o alvo de 5 receitas · Código — · Editor — · Dados `SourceMedia/<Wall>/wall/bf/` · Definições — · Navegação — · Tempo: um ano por frame.
+## 0. Os beauty frames do dia · S · sem Unity · ✓ 8d765be
+**Feito:** um still pintado sobre o recorte real da parede (v2-A) por ato, 4 tomas cada, numa só folha `study/img/bf/contact.jpg`.
+- **BF-1** · a vida em 1700 ao entardecer · **BF-2** · o pico do sismo, fumo acima da moldura · **BF-3** · a frente da onda · **BF-4** · a igreja a arder + a massa de fumo · **BF-5** · a reconstrução → hoje.
+- 🔵 **Todos servem** (30 Dez, 13:03): «queremos aquilo tudo para a simulação ao longo do dia… e ainda melhorado depois com componentes». São o alvo da base **mosaico**; a base **tela** tem o seu alvo nas folhas da ronda 5b. O `v4/` fica o chão.
+- 🟢 Onde uma ronda precisa de uma só toma, usa a `c` (a fatia: `bf/bf2_c`).
+- **7 dim.:** Design: o alvo de 5 receitas · Dados `study/img/bf/` · Tempo: um ano por frame · o resto —.
 
 ## 1. U-LIFE-KIT-1 · o kit na tab App · L · ✓ fechada (d5761c4, 30 Dez)
 ![agora](../../../TestEvidence/rounds/U-LIFE-KIT-1/recipes_sheet.jpg)
@@ -173,7 +186,7 @@ A casa única do domínio: tudo o que ele decidiu e tudo o que ainda decide, por
   - 🔵 Os sons do Lab primeiro.
 - 🟢 Limite: guarda de 33 ms, flashes ≤ 3/s; os 25 pontos do Publish passam a aviso.
 
-## 2. U-AR-PKG · ARCore 6.4 · S · Unity + tablet (Contentor) · 30-31 Dez
+## 2. U-AR-PKG · ARCore 6.4 · S · Unity (Contentor) · ✓ d35b83d (6.4.3)
 **Faz:** AR Foundation, ARCore e ARKit passam de 6.3.5 para **6.4.x** (acaba o soluço da câmara em GLES3 + MT). Também:
 - verifica o bloqueio do Immersal no mapa da LivingRoom e a validação do Immersal;
 - confirma que só fica GLES3 e compila o kit em GLES3;
@@ -182,7 +195,7 @@ A casa única do domínio: tudo o que ele decidiu e tudo o que ainda decide, por
 - 🔵 Sim, numa ronda S logo a seguir à do kit, com teste no tablet (30 Dez). Ficheiro: `rounds/U-AR-PKG.md`.
 - **7 dim.:** Código `Packages/` · Tempo n/a · o resto —.
 
-## 3. U-WL-DOCS-2 · o contrato e o tempo em cada uso · S · sem Unity · 31 Dez
+## 3. U-WL-DOCS-2 · o contrato e o tempo em cada uso · S · sem Unity · ✓ cb5d439
 ![agora](study/img/v4/ed_kit.jpg)
 **Faz:**
 - **(a) O contrato do registo** (os campos da ronda 8), escrito uma vez no dono, `../media/record_contract.md`, para a arte, o conversor e os elementos lerem o mesmo.
@@ -196,14 +209,14 @@ A casa única do domínio: tudo o que ele decidiu e tudo o que ainda decide, por
 - 🟢 VAT: o OpenVAT (GPL) só como ferramenta; o descodificador é nosso (`VatBaker`, MIT).
 - **7 dim.:** Código: a regra do validador (na ronda 5) · Editor: índice 3.1.5, 6.3 (na ronda 5) · Dados: o contrato, `when`, WL-21..38 · Tempo: é o assunto · o resto —. Ficheiro: `rounds/U-WL-DOCS-2.md`.
 
-## 4. U-DATA-LFS · onde mora cada média · S · sem Unity (Dados, `data-homes.md`) · 31 Dez-2 Jan
-**Faz já** (🔵 DH-01..15 + 🟢 líder):
+## 4. U-DATA-LFS · onde mora cada média · S · sem Unity (Dados, `data-homes.md`) · ✓ d5f5ac4
+**Feito (d5f5ac4):**
 - as regras LFS (`.glb`, `.gltf`, `.ktx2`, `.webm`, `.m4a`, `Tracking/*.bytes`) antes do 1.º `.glb`;
 - uma só raiz `TileStories/SourceMedia/`;
 - `tools/wall_content/sources.json` com os hashes;
 - o `_media.md` passa a dizer a casa única (a mudança dos ficheiros é da U-PANO-READY, Unity, DH-23).
 
-**Espera por P6:** só o backup.
+**Espera por P6:** só o comando `backup`.
 
 **Hoje há 4 versões** de onde vive um registo:
 - `places/<id>.json › media`;
@@ -226,27 +239,34 @@ A casa única do domínio: tudo o que ele decidiu e tudo o que ainda decide, por
   - 🟢 depois da PUB: `essential` instalado (código, dados, máscaras, cópia; ≤ 60 MB); `full` (a arte do dia), `showcase` (o filme, os 360) e as vozes descarregam-se por parede;
   - 🟢 servidor Cloudflare R2: grátis até 10 GB, download sem custo.
   - Ele pode vetar qualquer um destes três.
-- 🔴 **P6** · Para onde vai o backup da única cópia das fontes (2,2 GB): o disco na nuvem dele, com `rclone sync` depois de cada fonte nova. **Julgar em:** — (é só o destino). 🟢 **Recomendado: sim, já; diz qual é o disco.**
+- 🔴 **P6** · O backup da única cópia das fontes (2,2 GB). Ele tem o OneDrive com 1 TB e pergunta se basta pôr a pasta do projeto inteira em sync. **Julgar em:** — (é só o destino). 🟢 **Recomendado: não a pasta inteira; só `TileStories/SourceMedia/` para `OneDrive/TileStories-SourceMedia/`, com `wall_sources.py backup` (`robocopy /MIR` ou `rclone sync`) depois de cada fonte nova.** Porquê, numa linha: o OneDrive a sincronizar o `.git`, o `Library/` do Unity e os ficheiros LFS tranca ficheiros durante as corridas e pode corromper o repositório; o código já tem casa no git.
 - **7 dim.:** Código `tools/wall_sources.py`, `.gitattributes` · Editor «Pastas do lugar» · Dados: é o assunto · Tempo: `when` no registo, nunca na pasta · o resto —.
 
-## 5. U-WL-SLICE-QUAKE · a batida do sismo de ponta a ponta · M · Unity + tablet · 1-5 Jan
-![agora](study/img/v4/e9_sismo_premium.jpg)
-**Faz:** os 16 s do sismo (ronda 14, ato 1) a correr no Panorama e uma vez no tablet antes de 5 Jan, ao nível do BF-2, para ele ver o maior risco a mexer:
-- as fendas pelas juntas (gémeo, máscara H2c);
+## 5. U-WL-SLICE-QUAKE · a batida do sismo, a partir a parede · M · Unity + prova curta · onda 1
+![agora](study/img/bf/bf2_c.jpg)
+**Faz:** os 16 s do sismo (ronda 14, ato 1) a correr no Panorama, sobre a base mosaico e (quando a 5b tiver uma placa) sobre a tela, ao nível do BF-2 c:
+- as fendas pelas juntas, depois pelo vidrado (máscara v2-A da ronda 6);
+- 🔵 **os edifícios partem mesmo** (30 Dez, 13:03): o recorte de um edifício do painel parte-se em peças que caem com peso, batem e ficam em escombros espalhados no chão, com pó. É o inverso da construção (R8). ⏳ Como: `break_fire.md`, folhas em `brk/` (corte das peças, queda em clip ou física, escombros que ficam, Calm). O clip do telhado é refeito sobre a v2-A com o Cell Fracture do Blender ($0), dentro desse estudo;
 - os cacos com o buraco escuro;
-- o telhado do Carmo a cair (clip H2);
-- um flipbook de fogo e fumo a 2 profundidades + uma coluna de fumo em **`breakout`** acima da moldura;
-- o pó num raio âmbar;
-- o abalo (`quake_rumble`) e um padrão háptico.
+- 🔵 **o fogo com vida** (componente da ronda 10, aqui só a 1.ª versão): pequeno → propaga → pico → 50 % → fumo máximo → apaga; uma coluna de fumo em `breakout`;
+- o pó num raio âmbar; o abalo (`quake_rumble`) e o padrão háptico `quake-rumble`.
+- Leva também a parte Unity da ronda 3 (a regra do validador, as linhas do índice). Ficheiro: `rounds/U-WL-SLICE-QUAKE.md` (por atualizar: partir + fogo com vida).
+- Os leitores e componentes generalizam-se a partir daqui (onda 2), sem esperar pela prova no tablet.
+- **7 dim.:** Design: tokens `on-wall`/`breakout`, `quake-rumble`, a curva do fogo · Código: leitores de flipbook, clip e háptico; a regra do partir ⏳ · Editor: 1.2.7 › Animações › «Sismo (fatia)» ▶ · Dados: fixture · Definições: `sound.vibration`, `sound.haptic_strength`, `motion.reduce` · Navegação — · Tempo: 1 Nov 1755, 9h40.
+- **Prova:** clip `.webp`, prints Premium claro + Calm + Playful, e uma prova curta no tablet (ms, háptico, a parede presa). Se passar do orçamento, o fumo fica a 1 camada.
 
-Leitores e componentes só se generalizam (rondas 9-10) depois de ele a ver.
-- **Alvo por omissão: BF-2 c** (`study/img/bf/bf2_c.jpg`) até ele escolher; outra toma troca só a linha 1 da ronda. Leva também a parte Unity da ronda 3 (a regra do validador, as linhas do índice). Ficheiro: `rounds/U-WL-SLICE-QUAKE.md`.
-- **7 dim.:** Design: tokens `on-wall`/`breakout`, háptico `quake-rumble` · Código: só o necessário em `Kit/` (um leitor de flipbook, um de clip, o háptico) · Editor: 1.2.7 › Animações › «Sismo (fatia)» ▶ · Dados: fixture · Definições: `sound.vibration`, `sound.haptic_strength`, `motion.reduce` · Navegação — · Tempo: 1 Nov 1755, 9h40.
-- **Prova:** um clip `.webp`, prints Premium claro + Calm, e ms no tablet. Se passar do orçamento, o fumo fica a 1 camada antes da ronda 9.
+## 5b. U-WL-CANVAS · a tela da parede · M · sem Unity (+ os fechos) · onda 1 ⏳
+![agora](study/img/v4/e5_rio_premium.jpg)
+**Faz:** a segunda base, desde o início: a parede como pintura viva da cidade, por ato, com a parede sempre por trás. ⏳ O conteúdo sai de `cinema.md` (folhas em `cin/`):
+- a tela por ato (1700 ao entardecer, o sismo, a reconstrução, hoje), ao nível de `so/dev_cinema_30dez_01..07`;
+- o espectro mosaico ↔ tela (a decisão SP1) e onde vive o seu valor (token, cliente ou visitante);
+- o espreitar para dentro: camadas 2.5D com profundidade, a câmara pode subir e olhar para baixo;
+- as animações da onda 2 correm sobre a tela sem mudar uma linha.
+- **7 dim.:** Design: ⏳ tokens do espectro · Código: ⏳ o desenhador da tela (Surface + camadas) · Editor: ⏳ 1.2.7 › «Base: mosaico ↔ tela» · Dados: placas e camadas da tela por ato (registos com `when`) · Definições: ⏳ só se o visitante regular · Navegação — · Tempo: uma tela por paragem do relógio.
 
-## 6. U-WL-ART-1755 · a arte do dia · M · sem Unity · 31 Dez-9 Jan
+## 6. U-WL-ART-1755 · a arte do dia · M · sem Unity · ✓ d38ad74 (1.ª passagem)
 ![agora](../../_4.2_TileStories_Lab/hero/H2/roofline_fall_end_on_wall.png)
-**Faz:** a arte do dia pela escada barata (`pipelines.md`), um agente por tipo, cada um com o seu `READY.json`. As peças da fatia (máscara de fendas, um flipbook de fogo e fumo, o clip H2) saem primeiro.
+**Feito (d38ad74, $0,94):** as peças da fatia sobre a v2-A (máscara de fendas, atlas do fogo), a folha do fogo a-d (`hero/F1/contact.png`), as folhas de rascunho dos atos 1-3 e 51 entradas `READY.json` com o seu `when`. **Falta (ronda 6b):** o pó e os recortes de gente ainda são rascunhos; o clip do telhado refaz-se a partir (Cell Fracture); as placas da tela. A tabela fica como a escada de cada tipo:
 | Tipo | Rascunho | Final (só a escolha) | No telemóvel | Componentes |
 |---|---|---|---|---|
 | Placas e cor | Nano Banana 2.1 1K, 4 tomas ($0,034) | upscale SeedVR2 2048 ($0,004) | 2048 ASTC ≈ 1,9 MB | parede em 1700, reconstrução, remendos |
@@ -259,21 +279,28 @@ Leitores e componentes só se generalizam (rondas 9-10) depois de ele a ver.
 | Multidões | recortes do painel, 2-4 fotogramas | 6-10 variantes | 1 atlas, 30-60 figuras | gente a andar e a fugir |
 | Luz | Blender ortho ($0) | 256-512 px | 1 atlas 1024 | janela, candeeiro, raio |
 | Som | Lab + CC0; ElevenLabs 5-6 s | comprimento total | Vorbis | sinos, abalo, mar, fogo, obra |
-- Ficheiro: `rounds/U-WL-ART-1755.md`; as peças da fatia até 2 Jan.
 - 🔵 **P2** (30 Dez): Meshy grátis primeiro, depois o fal; modelos **prontos a rigar**, com braços e pernas afastados do corpo (T/A).
 - 🟢 O Meshy não serve para edifícios, árvores do azulejo, água, fogo nem multidões.
 - 🔵 **D10** (30 Dez): o fogo e o fumo entram já, dentro do sismo.
-- 🔴 **D10 · a folha** · Escolher a fonte do flipbook entre 3 tomas sobre a parede: (a) CC0 remapeado, (b) Mantaflow posterizado + 12 fps + pincel, (c) fogo pintado por IA. **Julgar em:** `hero/F1/contact.png` (sai com a fatia), ao lado de `dev04`, `refs/a03`, `refs/q05`, `so/f_arcane_01`, `so/g_tsushima_01`. 🟢 **Recomendado: (b) se empatar** (grátis, controlável).
+- 🔵 **D10 · a folha** (30 Dez, 13:03): **d e b juntos, numa curva de vida.** Fogo b pequeno e fumo leve → expande e propaga, mais fumo → pico de fogo, fumo médio → fogo 50 %, fumo máximo → fogo 10 %, fumo médio → só fumo 30 % → nada. Controla-se com **área + momento inicial + momento final**, ou o cliente escolhe um troço da vida (por ex. só a arder). É um componente do kit (ronda 10). ⏳ A curva e as folhas: `break_fire.md`, `brk/`.
 - 🟢 O vídeo final é o upscale do rascunho escolhido (comparado uma vez com a regeneração a 720p).
-- 🟢 As gravuras viram 4-6 registos PD (`when` 1755-1757, prova de época, segurança baixa). Ao lado vai a ciência: Baptista et al. 2019/2022 (linha de inundação, horas da onda; segurança alta).
+- 🟢 As gravuras viram 4-6 registos PD (`when` 1755-1757, prova de época, segurança baixa). Ao lado vai a ciência: Santos et al. 2019 (J. Mar. Sci. Eng.) e Baptista et al. 2011 (NHESS 11:3319) (linha de inundação, horas da onda; segurança alta).
 - **7 dim.:** Código `hero/scripts` · Dados: registos com `make`, `evidence`, `inputRights`, `when`; `COSTS.json` antes de cada chamada paga · Tempo: cada registo nasce com o seu `when` · o resto —.
 
-## 7. U-TL-CONVERT + os tipos da vida da parede · M · sem Unity (dono: Tempo) · 2-7 Jan
+## 6b. U-WL-ART-2 · a arte que falta, para as duas bases · M · sem Unity · onda 1
+**Faz:** pela mesma escada barata:
+- as peças a partir: recortes dos edifícios da v2-A, Cell Fracture no Blender ($0), queda e escombros ⏳ `break_fire.md`;
+- a curva do fogo d + b: uma folha por fase (pequeno, propaga, pico, 50 %, fumo, apaga) ⏳ `break_fire.md`;
+- o pó e os recortes de gente finais;
+- as placas e camadas da tela por ato ⏳ `cinema.md`.
+- **7 dim.:** Código `hero/scripts` · Dados: `READY.json` + `when` + `sources.json` · Tempo: cada ficheiro com o seu `when` · o resto —.
+
+## 7. U-TL-CONVERT + os tipos da vida da parede · M · sem Unity (dono: Tempo) · onda 1
 **Faz:** o conversor `tools/wall_content_build.py`. É a ronda do Tempo (`panorama_strategy.md`, 2-6 Jan), mais um passo S da vida da parede (6-7 Jan): atlas de flipbook, stacked-alpha, glTF meshopt, Vorbis e o LUT de cobalto.
 - Até ele existir, os leitores leem os ficheiros crus de `SourceMedia/` + `READY.json`.
 - **7 dim.:** Código `tools/` · Dados: `Content/` + registos · Tempo: `when` passa da fonte ao registo · o resto —.
 
-## 8. U-MD-RECORD-2 · o registo da Média · L · sem Unity (dono: Média) · 2-7 Jan
+## 8. U-MD-RECORD-2 · o registo da Média · L · sem Unity (dono: Média) · onda 1
 ![agora](study/img/v4/e2_photo_premium.jpg)
 **Faz:** o registo Unity ganha os campos do contrato, as linhas 5.1 e as verificações 9.2.
 - **Campos:**
@@ -285,7 +312,7 @@ Leitores e componentes só se generalizam (rondas 9-10) depois de ele a ver.
 - 🟢 `world.match` é o único «onde fica».
 - **7 dim.:** Código `Media/Runtime/Data/*` · Editor 5.1 (só leitura até à ronda 18) · Dados: é o assunto · Tempo: `when` é o único campo de anos · o resto —.
 
-## 9. U-WL-ELEMENTS · nível 2 · L · sem Unity · 5-9 Jan
+## 9. U-WL-ELEMENTS · nível 2 · L · sem Unity · onda 2
 ![agora](study/img/v4/e7_sai_premium.jpg)
 **Faz:** generaliza os leitores da fatia: um por tipo de arte, todos com o mesmo alvo, deixa, guarda e orçamento, um gémeo e um `still`.
 | Elemento | Toca | Notas |
@@ -302,15 +329,18 @@ Leitores e componentes só se generalizam (rondas 9-10) depois de ele a ver.
 - **Estudo:** `MeatMotion` (para arrastar um momento), `unity-mesh-fracture`, «interior mapping» para os vidros.
 - **7 dim.:** Design: sem argumentos de aspeto; tokens de profundidade e hápticos · Código `Kit/Players/` · Editor 1.2.7 › Elementos · Dados: o contrato (ou ficheiros crus até à ronda 7) · Definições: `sound.*`, `motion.reduce` · Navegação — · Tempo: toca o registo cujo `when` cabe.
 
-## 10. U-WL-COMPONENTS · nível 3 · M · sem Unity · 6-10 Jan
+## 10. U-WL-COMPONENTS · nível 3 · M · sem Unity · onda 2
 ![agora](study/img/v4/e3_vento_premium.jpg)
 **Faz:** os componentes da tabela dos níveis, como dados do kit (`Kit/Components/*.json`: elementos + papéis + tokens).
 - Cada um tem a forma cinemática e a pré-visualização pela regra (só os de 1700 afinados à mão).
 - **A R8 «Construção» entra aqui**: grelha a desenhar-se, arcada a subir por fiadas, andaime, pó.
+- 🔵 **«Partir»**, o inverso da R8: peças recortadas de um edifício caem, batem e ficam em escombros. ⏳ A forma (clip, física simples ou VAT): `break_fire.md`.
+- 🔵 **«Fogo com vida»**: um componente, uma curva (fogo ↔ fumo ao longo da vida), com área + momento inicial + momento final, ou um troço da vida. ⏳ Os pontos da curva: `break_fire.md`.
+- Todos correm sobre as duas bases (mosaico e tela).
 - Construídos ao nível dos BF escolhidos.
 - **7 dim.:** Design: componente = elementos + tokens · Código `Kit/Components/` · Editor 1.2.7 › Componentes · Dados: do kit, nunca por parede · Definições: `motion.reduce` · Navegação — · Tempo: a pré-visualização segue a hora (velas à noite).
 
-## 11. U-WL-STAGE · desenhadores, assentos e momentos · M · sem Unity · 2-8 Jan
+## 11. U-WL-STAGE · desenhadores, assentos e momentos · M · sem Unity · onda 1
 ![agora](study/img/v4/e4_luzes_premium.jpg)
 **Faz:**
 - **Desenhadores:** `Templates/` (Surface, Light, Lift, Sway, Particles, Model), chamadores finos do kit no `EffectDirector`.
@@ -321,7 +351,7 @@ Leitores e componentes só se generalizam (rondas 9-10) depois de ele a ver.
   - **à frente** (Floating, até `on-wall`);
   - **acima** (Floating, `breakout`, só no cinemático: fumo, brasas, salpicos sobre a moldura);
   - **em baixo** (apontar abaixo da linha do rio abre a água: peixes, a quilha do barco da época, destroços depois da onda; porta do `under-river.js` do Lab, agora deste domínio);
-  - depois de 20 Jan: **atrás** (o rio como janela, com o estêncil do portal), **pontas** (oceano a oeste) e **à volta** (360 no ecrã, do Contentor).
+  - depois do dia base: **atrás** (o rio como janela, com o estêncil do portal), **pontas** (oceano a oeste) e **à volta** (360 no ecrã, do Contentor).
 - **Onde assenta cada coisa:** repaint/fluxo/brilho → Surface; partículas/cacos → Floating; clip/modelo → Opaque 3D.
 - **Parede perdida:** pausa e desvanece em 1 s.
 - **Repaint:** um só desenhador (foto de hoje, R2, remendo do Tempo; 🔵 v5); também desenha sobre a foto.
@@ -329,9 +359,9 @@ Leitores e componentes só se generalizam (rondas 9-10) depois de ele a ver.
 - 🟢 O aspeto do lugar destacado é dos Marcadores (Spotlight, 🔵 29 Dez); a R6 só junta o efeito.
 - **7 dim.:** Design — · Código `Templates/`, `MomentRule`, a porta do rio · Editor 3.1 › On the wall › «Under the river» (On · Off) · Dados `wall-life.json`, `regions[].role` · Definições `wall.life`, `motion.reduce` · Navegação: parede a tocar → lugares em `WallAnimating` · Tempo: **a pré-visualização de 1700 nunca toca depois de 1 Nov 1755, 9h40**; cada assento e camada com `when`.
 
-## 12. U-WL-LOOK · fecho A · L · Unity · 9-11 Jan
+## 12. U-WL-LOOK · fecho 1 · L · Unity · ciclo, 3-5 Jan
 ![agora](../../../TestEvidence/rounds/U-LIFE-KIT-1/four_looks.jpg)
-**Faz:** o dono Unity do `Kit/` compila as rondas 9-11 e afina **só o que a fatia não afinou**, componente a componente contra o BF. Também:
+**Faz:** o agente Unity compila tudo o que a onda 1 e a onda 2 já tiverem (5, 5b, 9-11 e o que houver), corrige o que parte, tira os prints de tudo o que mudou e manda as correções para os donos em paralelo. Afina **só o que a fatia não afinou**, componente a componente contra o BF (mosaico) e a folha da 5b (tela). Também:
 - monta a árvore de 4 níveis no 1.2.7, com o interruptor de patamar;
 - acaba numa folha por componente (Unity | BF | v4).
 
@@ -359,7 +389,7 @@ Leitores e componentes só se generalizam (rondas 9-10) depois de ele a ver.
 - 🔵 Os momentos chamam-se **moments** (Lab, índice 6.3).
 - 🔵 Tragédia: sem onomatopeias; em Playful, nuvens e marcas de tremor. 🟢 Em Reduced, o háptico é 1 pulso.
 
-## 13. U-WL-DAY-1700 · a vida antes · M · sem Unity · 9-13 Jan
+## 13. U-WL-DAY-1700 · a vida antes · M · sem Unity · onda 2
 ![agora](study/img/v4/e5_rio_premium.jpg)
 **Faz:** o 1.º ato, ao nível do BF-1: «um dia em 1700».
 - **Na parede:**
@@ -374,25 +404,26 @@ Leitores e componentes só se generalizam (rondas 9-10) depois de ele a ver.
 - **Refs:** `refs/a06`, `refs/a09`, `so/g_pentiment_02`, `so/g_kcd2_02`, `so/g_ghost_of_yotei_01`.
 - **7 dim.:** Design: componentes de 1700 sem argumentos · Código: — (`MomentRule` é da ronda 11) · Editor: a linha Momento (ronda 18) · Dados: `moments[]` «A vida em 1700» + `uses[]` ambiente · Definições: `wall.life`, `sound.*` · Navegação: Explore › Moments, ▶ · Tempo: c. 1700 → 31 Out 1755 ao entardecer.
 
-## 14. U-WL-QUAKE-1 · sismo, maremoto, incêndio · L · sem Unity · 8-13 Jan
-**Faz:** «The earthquake» (registo `w:` de 40 s com transcrição, 🔵 MD-633). A fatia (ronda 5) cresce para três atos sobrepostos que ficam (o fumo nunca acaba), ao nível dos BF-2..4. Se a arte se atrasar, sai com os gémeos.
+## 14. U-WL-QUAKE-1 · sismo, maremoto, incêndio · L · sem Unity · onda 2
+**Faz:** «The earthquake» (registo `w:` de 40 s com transcrição, 🔵 MD-633). A fatia (ronda 5) cresce para três atos sobrepostos que ficam (os escombros e o fumo não acabam), ao nível dos BF-2..4, sobre as duas bases. Se a arte se atrasar, sai com os gémeos.
 | s | Ato | Na parede | Relógio | Refs |
 |---|---|---|---|---|
-| 0-16 | **Sismo:** missa, velas, sinos → abalo, fendas, cacos, o telhado do Carmo cai → pó num raio âmbar; fumo acima da moldura | a fatia (ronda 5) | 9h40 | `dev05`, `dev06`, `refs/q03`, `so/g_ac_rogue_1755_01` |
+| 0-16 | **Sismo:** missa, velas, sinos → abalo, fendas, cacos, **edifícios partem e caem em escombros** → pó num raio âmbar; fumo acima da moldura | a fatia (ronda 5) + «partir» | 9h40 | `dev05`, `dev06`, `refs/q03`, `so/g_ac_rogue_1755_01` |
 | 14-26 | **Água:** o mar recua, a onda entra no Terreiro do Paço, salpicos passam a moldura, barcos inclinam, gente foge; destroços e peixes debaixo do rio | R13 (gémeo: espuma + fluxo; vídeo = melhoria) + multidão + háptico `wave-hit` | ~10h20 | `refs/a01`, `refs/q01`, `refs/q14` |
-| 22-36 | **Fogo:** as velas pegam fogo às igrejas; a massa de fumo cresce, iluminada por baixo, e fica | R14 em camadas + `breakout` + tremura âmbar + brasas | tarde → dias | `dev04`, `refs/q05`, `refs/a03`, `so/g_plague_tale_requiem_01` |
+| 22-36 | **Fogo:** as velas pegam fogo às igrejas; cada fogo vive a sua curva (pequeno → pico → fumo); a massa de fumo cresce, iluminada por baixo, e fica | «fogo com vida» + `breakout` + tremura âmbar + brasas | tarde → dias | `dev04`, `refs/q05`, `refs/a03`, `so/g_plague_tale_requiem_01` |
 | depois | **Como sabemos** (coda, ou toque no chip) | gravuras ao lado, 4-6 s, com o chip «Gravura · 1757 · exagera a onda» e o estudo de 2019 | — | `refs/q08`, `refs/q09`, `refs/a07` |
 - **Calm/Reduced:** 3 fotogramas (velas, onda, ruínas debaixo do fumo). A cena conta sozinha no orçamento; ≤ 1 descodificador.
-- 🟢 **Verdade:** os tempos de Santos et al. 2019 e de Baptista 2019/2022.
+- 🟢 **Verdade:** os tempos de Santos et al. 2019 (J. Mar. Sci. Eng.) e de Baptista et al. 2011 (NHESS 11:3319).
 - **7 dim.:** Design: R4, R9, R13, R14 sem argumentos · Código: `QuakeRule` (abanão, fendas por segundo, fotogramas Calm) · Editor: a linha Momento · Dados: `moments[]`, `scenes[]` · Definições: `motion.reduce`, `sound.*`, `sound.vibration` · Navegação: o relógio anda com os atos · Tempo: 1 Nov 1755, 9h40 → dias.
 
-## 15. U-WL-UNITY-B1 · fecho B1 (1700 + sismo) · L · Unity · 13-14 Jan
-**Faz:** compila 13-14 e corrige. Prints dos dois primeiros atos nos 4 looks + o palco da foto. Um teste no tablet com o pico mais pesado. Ele vê os dois primeiros atos a 14 Jan, com 6 dias ainda para corrigir.
-- **7 dim.:** Código: compilação · Tempo: os dois atos movem o relógio · o resto: prints.
+## 15. U-WL-CLOSE-2 · fecho 2 (o dia inteiro, as duas bases) · L · Unity + prova curta · ciclo, 6-8 Jan
+**Faz:** compila a onda 2 e as correções do fecho 1, corrige o que parte, prints do dia inteiro nos 4 looks, nas duas bases, + o palco da foto. Revisores de prints em paralelo → correções nos donos em paralelo. Uma prova curta no tablet com o pico mais pesado (≤ 15 min).
+- **7 dim.:** Código: compilação · Tempo: os quatro atos movem o relógio · o resto: prints.
 
-## 16. U-WL-REBUILD · reconstrução → hoje · M · sem Unity · 12-16 Jan
+## 16. U-WL-REBUILD · reconstrução → hoje · M · sem Unity · onda 2
 ![agora](../../_4.2_TileStories_Lab/hero/H7/act3_plan_1756.jpg)
-**Faz:** o 3.º e o 4.º atos, ao nível do BF-5.
+**Faz:** o 3.º e o 4.º atos, ao nível do BF-5 e das folhas da tela.
+- 🔵 **Espreitar para dentro** (30 Dez, 13:03): a reconstrução vê-se de frente, mas o visitante aproxima-se e olha de cima para dentro da cidade a crescer. ⏳ Como: `cinema.md` (camadas 2.5D, paralaxe).
 - **Reconstrução:**
   - a grelha das plantas de 1756 desenha-se sobre as ruínas;
   - as arcadas sobem por fiadas (R8, da ronda 10; paragem 1758);
@@ -405,7 +436,7 @@ Leitores e componentes só se generalizam (rondas 9-10) depois de ele a ver.
 - **Refs:** `H7/act3_arrival_statue_1775`, `H7/act4_today_*`, `refs/n04`, `dev07`, `tl/preview_wall_by_year.jpg`.
 - **7 dim.:** Design: R8, R1, R2; o token da luz de hoje · Código: o leitor da luz de hoje (ano → token) · Editor: a linha Momento · Dados: `moments[]` «A reconstrução», registos `H7/act3_*`, `act4_today_*` · Definições: `media.compare` · Navegação: a última paragem fica até ⌂ · Tempo: 1756 → 1758 → 1775 → hoje.
 
-## 17. U-WL-PLAY · o dia a pedido · M · sem Unity · 12-15 Jan
+## 17. U-WL-PLAY · o dia a pedido · M · sem Unity · onda 2
 **Faz:**
 - **O caminho:** Cartão › Animate › Wall (md-14) → ▶ → `WallLifePlayer.Fire` → a parede toca com a doca md-29 (`TsSheet` + `TsReadAlong` + `TsChip`) → ■ ou ‹ devolvem a parede «como a deixaste».
 - Explore › **Moments** abre os 4 atos.
@@ -413,7 +444,7 @@ Leitores e componentes só se generalizam (rondas 9-10) depois de ele a ver.
 - 🔵 Onde se pede o wow: Card › Animate › Wall → ▶ → doca (MD-255/267); a vida ambiente não tem página.
 - **7 dim.:** Design: kit sem argumentos · Código: `WallLifePlayer` · Dados: `uses`, `moments` · Definições: `wall.life` · Navegação: um estado da parede (`PathPage`), nunca uma página; o relógio fica no último ato até ⌂ · Tempo: uma paragem do relógio abre o seu momento · Editor —.
 
-## 18. U-WL-EDITOR-0 · Add life + Momento · S · sem Unity · 13-15 Jan
+## 18. U-WL-EDITOR-0 · Add life + Momento · S · sem Unity · onda 2
 ![agora](study/img/v4/ed_poi.jpg)
 **Faz:**
 - **«+ Add life» (3.3.5):** receita (miniatura) → alvo → deixa → anos → ▶, em 3 cliques.
@@ -422,7 +453,7 @@ Leitores e componentes só se generalizam (rondas 9-10) depois de ele a ver.
 - O aspeto nunca se escolhe aqui (fica no 1.2.7).
 - **7 dim.:** Design: linhas do kit · Código: `Wall/Editor`, `PoiEditor` · Editor: 3.3.5, Momento · Dados: `uses`, `moments`, registo · Tempo: «Anos: 1755 · da paragem» · o resto —.
 
-## 19. U-WL-ITEM · então → agora num item · M · sem Unity · se couber
+## 19. U-WL-ITEM · então → agora num item · M · sem Unity · onda 2
 **Faz:**
 - O pintor do item (`AnimationOverlay.Painter`) é o mesmo desenhador numa RT.
 - `animation.preset` = id de receita; R2 + R7 no item Torre.
@@ -431,7 +462,7 @@ Leitores e componentes só se generalizam (rondas 9-10) depois de ele a ver.
 - 🟢 O print do então-e-agora ON da Média vem antes de se julgar o AS.
 - **7 dim.:** Código: `AnimationOverlay` · Dados: `world.match`, `then_now` · Definições: `media.compare` · Navegação: Card › Animate › Wall «Then & now» · Tempo: o par segue o relógio · o resto —.
 
-## 20. U-WL-GUIDE · o que o Guia dispara · S · sem Unity · se couber
+## 20. U-WL-GUIDE · o que o Guia dispara · S · sem Unity · onda 2
 **Faz:**
 - uma só porta (`w:<lugar>/anim/<id>`, `w:wall/<id>`) → `WallLifePlayer.Fire` com a deixa `step` (forma cinemática);
 - o tour lê `on_wall*`;
@@ -440,14 +471,14 @@ Leitores e componentes só se generalizam (rondas 9-10) depois de ele a ver.
 - 🔵 O Guia mostra, anima e pousa com o mesmo verbo (MD-188/189); 🔵 a voz ganha sempre (MD-506/527).
 - **7 dim.:** Código: `GuideScript.cs` · Dados: `on_wall*` · Navegação: o passo do tour · Tempo: o passo pode mover o relógio · o resto —.
 
-## 21. U-WL-UNITY-B2 · fecho B2 (o dia inteiro) · L · Unity · 17-19 Jan
+## 21. U-WL-FINAL · correções, prints, testes finais · L · Unity · ciclo, 9-10 Jan
 **Faz:**
-1. Compila 16-20 e corrige.
-2. O dia inteiro nos 4 looks + a app real + o palco da foto.
-3. Revisores de prints em paralelo → correções nos donos.
+1. Compila as últimas correções.
+2. O dia inteiro nos 4 looks, nas duas bases + a app real + o palco da foto.
+3. Revisores de prints em paralelo → últimas correções nos donos.
 4. Testes finais, uma vez.
 
-A 20 Jan, no tablet: `ARAnchor` na pose da imagem, várias imagens de referência, `arcoreimg` ≥ 75, ms por componente.
+Para a sessão com utilizadores (tablet): `ARAnchor` na pose da imagem, várias imagens de referência, `arcoreimg` ≥ 75, ms por componente.
 
 ---
 
@@ -461,8 +492,9 @@ A 20 Jan, no tablet: `ARAnchor` na pose da imagem, várias imagens de referênci
 - 🟢 **A forma de uma composição = um momento** (`{show, at_s, for_s}[]`) + os extras do Compose (base, recorte, stickers, música, localização, texto). Assim, dar-lhe o conjunto inteiro sai de graça e nada nas rondas 9-17 muda.
 - 🔵 O Compose fica no Álbum, último nível, nunca na barra; em todos os itens menos o 360. O conteúdo é o de `_4.12`: postal, selfie com Azu, cartão da visita, clip de 10 s, desafio do mês.
 
-## Depois de 20 Jan
-### Outras épocas (🔵 só se houver tempo)
+## Depois do dia base
+🔵 **ER2, ER3 e D12 avaliam-se depois de o dia base estar feito e wow** (30 Dez, 13:03); as recomendações ficam escritas para essa altura.
+### Outras épocas
 - **Uma época muda conteúdo, nunca código:** outro registo pela mesma receita, outros usos ambiente, outra luz e outro som.
 - Cada época é uma paragem nas eras do Tempo. As paragens novas (1807, 1910, 1962-66, 1974) entram no `time.json` do Tempo.
 - **Falta ainda:** 1974-1998.
@@ -472,8 +504,8 @@ A 20 Jan, no tablet: `ARAnchor` na pose da imagem, várias imagens de referênci
 | 1910 | 4 Out: os cruzadores disparam sobre o Palácio das Necessidades | Aterro: vapores e elétrico | Paços do Concelho, 5 Out: a bandeira sobe | fotos de Benoliel (PD) |
 | Estado Novo | 1962-66: a ponte cresce | Belém 1940: a Exposição; o Padrão em pedra em 1960 | Carmo, 25 Abr 1974: cravos | só texto e fotos |
 - 🟢 **Luz e som por época:** chama até 1848 · gás de 1848 a c. 1930 · elétrica depois. São tokens `light-{flame,gas,electric}` e o uso nunca escolhe. O aspeto de cada faixa vê-se em prints na ronda das épocas; até lá, chama, e a luz de hoje no fim do dia.
-- 🔴 **ER2** · Por que ordem entram as épocas novas. **Julgar em:** a folha BF-E1..E3 (por fazer, ≈ $0,60) ao lado de `refs/n03_lisbon_1919_view.jpg`, `refs/n01_aerial_belem.jpg`. 🟢 **Recomendado: 1807 (reusa os navios do painel) → a ponte do Estado Novo → 1910.**
-- 🔴 **ER3** · Os momentos sensíveis (regicídio, guerra colonial, repressão) ficam só ao nível do item: texto, foto, humor solene. O 25 de Abril pode ser festa (cravos; nunca a gravação de «Grândola»). **Julgar em:** `v4/e9_sismo_premium` ao lado de `v4/cmp_celebrar_premium`. 🟢 **Recomendado: sim.**
+- **ER2** · Por que ordem entram as épocas novas. **Julgar em:** a folha BF-E1..E3 (por fazer, ≈ $0,60) ao lado de `refs/n03_lisbon_1919_view.jpg`, `refs/n01_aerial_belem.jpg`. 🟢 **Recomendado: 1807 (reusa os navios do painel) → a ponte do Estado Novo → 1910.**
+- **ER3** · Os momentos sensíveis (regicídio, guerra colonial, repressão) ficam só ao nível do item: texto, foto, humor solene. O 25 de Abril pode ser festa (cravos; nunca a gravação de «Grândola»). **Julgar em:** `v4/e9_sismo_premium` ao lado de `v4/cmp_celebrar_premium`. 🟢 **Recomendado: sim.**
 
 ### O mundo à volta (casa única do Cristo Rei, da cena-base e dos marcos)
 - 🟢 **A cena-base de Lisboa** é o único caminho para «hoje», para as ruas e para «à volta». É uma cena Blender feita com:
@@ -496,7 +528,7 @@ A 20 Jan, no tablet: `ARAnchor` na pose da imagem, várias imagens de referênci
 - O mesmo estêncil serve o assento «atrás».
 - 🟢 O portal é a peça janela de 🔵 MD-216, numa região `window` (Contentor). O acabamento é daqui.
 - 🟢 Street View só ao vivo, nunca guardado. O tour DGPC da Torre (79 nós) precisa de licença (fora 6).
-- 🔴 **D12** · «Então → agora contínuo» no 360: (a) uma viagem pelo relógio (o 360 cruza quando o relógio passa) ou (b) avançar pelos nós do tour. **Julgar em:** `refs/q07_before_after_1755.jpg`, `dev10`, `refs/n04_aerial_praca_comercio_baixa.jpg`. 🟢 **Recomendado: (a); (b) depois, como modo do tour.**
+- **D12** · «Então → agora contínuo» no 360: (a) uma viagem pelo relógio (o 360 cruza quando o relógio passa) ou (b) avançar pelos nós do tour. **Julgar em:** `refs/q07_before_after_1755.jpg`, `dev10`, `refs/n04_aerial_praca_comercio_baixa.jpg`. 🟢 **Recomendado: (a); (b) depois, como modo do tour.**
 
 ### Outras rondas
 - U-WL-DEPTH · M (os assentos atrás, pontas e à volta).
@@ -519,9 +551,9 @@ A 20 Jan, no tablet: `ARAnchor` na pose da imagem, várias imagens de referênci
 ## O que o developer faz fora
 1. **Nada a comprar.** Usa as contas que tem: ElevenLabs Creator, Azure F0, Gemini, fal, Blender 5.2 + MCPs. O Meshy começa pelos modelos grátis dele, em pose T/A.
 2. **Custo estimado:** ≈ $8-12 + ~2.100 créditos ElevenLabs, com teto de $10/mês por fornecedor.
-3. **Escolher:** hoje, a folha BF-1..5; com a fatia, a folha do fogo (D10); depois, placas, onda, modelos e sons.
-4. **Dizer** para que disco na nuvem vai o backup (P6).
-5. **Tablet:** a fatia até 5 Jan, o B1 a 14 Jan, a sessão a 20 Jan. Tirar uma foto do painel no tablet, e as fotos do rio a partir do ferry.
+3. **Ver e corrigir:** os prints de cada fecho (3-5 Jan, 6-8 Jan, 9-10 Jan) e as folhas da tela (5b) e do partir/fogo quando os estudos chegarem.
+4. **P6:** dizer sim ao backup só da `SourceMedia/` para o OneDrive (ou outra coisa).
+5. **Tablet:** ligar para as provas curtas (≤ 15 min): a de U-AR-PKG (`TestEvidence/rounds/U-AR-PKG/tablet_probe.md`), a da fatia e a do fecho 2. Tirar uma foto do painel no tablet, e as fotos do rio a partir do ferry.
 6. **Cartas, em fevereiro:**
    - BNP;
    - Arquivo Municipal/CML (fotos de 1933-60, termos dos mapas);
@@ -536,7 +568,9 @@ A 20 Jan, no tablet: `ARAnchor` na pose da imagem, várias imagens de referênci
 ## Em falta
 1. A fonte da página v4 não está no disco.
 2. `EffectUse.intensity` e o 5.1 «New look…» guardam aspeto por parede até à U-WL-EDITOR.
-3. O Paço não está no Panorama e a Torre não tem registo: dependem da ronda 6.
+3. O Paço não está no Panorama e a Torre não tem registo: dependem da ronda 6b.
+5. ⏳ `cinema.md` e `break_fire.md` a chegar: rondas 5, 5b, 6b, 10, 14 e 16 têm o lugar marcado.
+6. `rounds/U-WL-SLICE-QUAKE.md` ainda tem o fogo `c` e o telhado H2: atualizar para o partir + a curva do fogo antes do go.
 4. O Cristo Rei está na faixa do rio da `tl/`; o dono é o Tempo.
 
 ### Notas
