@@ -189,3 +189,5 @@ Marcas: **D** decidido (onde) · **C** construído (ficheiro) · **⚠** conflit
 - Comentários dele de 29 Dez 23h (página v3): período vs ano → D1; aspeto dos marcadores → Marcadores; filtros da Média vs tempo → D2; dia → Vida da parede. De 30 Dez (página v4): aceita D1-D3; próximo = plano final por rondas em sincronia com a Pesquisa (este doc).
 
 - **Architect, 30 Dez:** `GalleryFilterBar` e `InEra` têm um só dono: a ronda U-FILTER-CORE da Pesquisa (o Tempo só aponta). As 9 maquetas v4 que faltam no disco: refazer só se a página voltar a ser precisa.
+
+- **Seam pedido pela U-WL-STAGE (30 Dez):** a paragem `quake` do `time.json` precisa do instante (1755-11-01 09:40); a Vida da parede lê-o por um seam do Tempo, nunca escreve a data no código da parede.
