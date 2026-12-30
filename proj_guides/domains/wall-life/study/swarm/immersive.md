@@ -1,0 +1,102 @@
+# The wall in depth: immersive animations, parallax, «entering» (study, plan lane, 30 Dec)
+Source of the question: `dev_inputs_30dez.md` «30 Dez, 14:29-15:08» SP4/SP5 + SP6, and «15:30» (parallax = cheap wow?). Builds on `cinema.md` (spectrum S0-S3, peek F4) and `_wall-life.md` «A tela da parede», round 16 (`U-WL-REBUILD.PEEK`).
+Frames: `../img/immersive/` (= `imm/`), sheet `imm/contact.jpg`. All local, **$0** (no paid call; ledger untouched): `hero/scripts/imm_views.py` (re-uses the S-WL-CINEMA plate `cin/r1756_cinema` and its Depth Anything V2 Small map `cin/peek_depth`, the geometry of `cin_peek.py`), `imm_contact.py`. Act: 1756 rebuild, S3, LivingRoom face v2-A (panel 2.40 × 1.14 m, bottom assumed 0.80 m above the floor).
+Web/GitHub facts searched live 30 Dec; URLs at the end.
+
+## In 10 lines
+1. **Yes, 3D and immersive is possible and light on our tablet**, as a **diorama seen through the wall** (depth mesh + 2-6 cards behind a stencil window) **plus a few things in front of the wall** (the river skirt, a boat sailing out, fish below, smoke). Est. ≤ 2 ms of the 6 ms budget; a ≤ 15 min tablet probe decides.
+2. **Parallax is the cheap wow, and in AR it is free-driven:** the device pose *is* the head. No head tracking, no gyro trick in AR; without AR the gyroscope moves the virtual eye the same way.
+3. **Depth mesh (L2) beats layered planes (L1)** at the same cost class: planes tear at their cut edges when you move (`imm/parallax_L1_right`); the mesh stays continuous (`imm/parallax_L2_right`). Planes stay only as **cards** for tall near things.
+4. **Three findings the frames forced** (all red in row 2): a true 14 m panorama (a) zooms ×2 and crops from 5 m, (b) shows nothing painted at 45° and lying down, (c) melts when the eye enters it. → **a compressed 4 m stage** + **depth eased by distance and by angle** + **the window's sky as its clear colour**.
+5. **What the visitor sees:** 5-6 m a painting (depth 0.15) · 2 m full depth, the boat sails out over the joints · 0.5 m looking down onto the quay · 45° the river runs out in front of the wall · lying down façades, a water ceiling and fish · high: the 2.5D limit (no true plan view).
+6. **The real joints stay on the wall plane** at every depth: the city goes *behind* them (they become mullions, the strongest depth cue at 0.5 m), things in front pass *over* them. SP6 confirmed in depth.
+7. **The 4 stops in depth:** S0/S1 always flat (they are the wall); S2 at most 0.5; S3 full. The S3 front runs on the flat plate, **then the wall opens** (depth 0 → 1 in ~1.5 s, `imm/open_*`), and closes before it settles.
+8. **«Entering» the animation:** not by walking into one painting (it melts, `imm/enter_inside`); by a **hand-off** at ≤ 0.7 m or a pinch → that place's 360 (the R12 portal, existing route). True walk-around/plan view waits for the Lisbon base scene.
+9. **Not for us:** Gaussian splats on GLES3 (no proven Unity ES3 path, CPU sort), world models (Marble closes 8 Jan 2027; HunyuanWorld excludes the EU; SHARP research-only), POM over the panel.
+10. **For 10 Jan:** L2 + L3 on two acts (1756 rebuild, 1700 harbour; the 1755 wave crossing the skirt if time), owner the World container (THROUGH + front seats), the PEEK sub-slice pulled to wave 1 so the fecho 1 probe can run it.
+
+## F1 · The ladder (cheapest → richest)
+| Rung | What it is | 5-6 m | 2 m | 0.5 m | 45° side | lying (0.3 m) | high (2.4 m) | GPU est. (Mid) | Build | Risks | Verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| **L0 flat plate** (today's 5b) | the S3 plate on the panel | painting | painting | painting, tiles big | a flat picture at an angle | a flat picture from below | flat | 0 (the < 0.5 ms plate pass) | done in 5b | none | the base; never alone for «wow 3D» |
+| **L1 layered parallax** | 4-6 flat planes parallel to the wall (back 4 m + 2 bands + cards), each with its filled background | painting | pop-up depth | planes visible as planes | **cut edges tear** (`ladder_L1`) | planes, no ground | planes seen edge-on | 0.6-1.2 ms (alpha planes, overdraw ×4-6 over the panel) | S-M (layers.json exists, F8) | edge tears, duplicates in the fills | only as the **cards** of L2 |
+| **L2 diorama window** (SP5 A + this study) | stencil window + one depth mesh (256 × 128, baked offline) + 2-6 cards + eases + 4 m stage + sky clear | painting (eased) | **depth, continuous** | looking down onto the quay (`rec_05m`) | the ground runs in; sky beyond (`rec_side45`) | façades, sky | **smears: 2.5D limit** (`rec_high`) | ≤ 1.5 ms | M (the PEEK sub-slice) + S (eases) | occlusion hides behind-wall content; Immersal drift at the frame | 🟢 **core** |
+| **L3 = L2 + the room in front** | a **river skirt** (water plane at the panel's bottom edge, 45 cm out, fades into the room), 1-3 boat cards sailing out, fish below it, smoke/birds ≤ 80 cm | a strip of water under the painting | **the boat sails out over the joints** (`rec_2m`) | the boat at arm's length | **the river in front of the wall** (`rec_side45`) | **a water ceiling with fish** (`rec_low`) | water seen from above | + 0.3-0.5 ms (1 blended quad ~15 % of the screen, 2-4 cards) | M (one new component) | the skirt floats in the room (no furniture check) | 🟢 **with L2** |
+| **L4 step in** | at ≤ 0.7 m or a pinch the window hands off to the place's 360 (R12 portal, «Step in» → 360 Full) | — | — | **you are there** (street level) | — | — | — | the 360 sphere; the wall stops drawing | M (the portal round, «Depois do dia base») | a 360 per place and era is art work | after the day base |
+| **L5 base scene** | the Blender Lisbon scene (LiDAR, OSM, maps) as low-poly 3D behind the window | true 3D | true 3D | true 3D | true 3D | true 3D | **true plan view** | 2-4 ms (draw calls, LOD) | L (`_wall-life.md` «O mundo à volta») | weight, time | after 10 Jan |
+| L6 splats / world models | radiance fields or generated 3D worlds | — | — | — | — | — | — | no ES3 path proven; CPU sort can dominate (24 of 26.8 ms on desktop) | — | licences (SHARP, HunyuanWorld), Marble ends 8 Jan 2027 | ❌ |
+
+## F2 · Parallax (dev 15:30: «uma espécie de parallax ajuda a fazer wow barato?») — yes
+- **What drives it:** in AR the camera pose from ARCore + Immersal; every step the visitor takes moves the eye, so the city behind the glass shifts against the joints. Nothing to compute per frame beyond drawing the mesh. Without AR: the gyroscope swings a virtual eye ±0.4 m around the painter's eye (same content, same mesh). Head-coupled perspective (tracking the face with the front camera) is not needed.
+- **How much it moves** (geometry; a point 0.5 m behind the glass, a 0.5 m side step): ≈ 4 cm at 6 m, 10 cm at 2 m, 25 cm at 0.5 m. So far viewers get the painting, near viewers get the depth: exactly the developer's «a 5-6 m pintura com menos profundidade; a 2 m maior sensação».
+- **Layers or mesh** (pair `imm/parallax_L1_left|right` vs `imm/parallax_L2_left|right`, eyes 0.8 m apart at 1.8 m): 5 planes give a strong pop but tear at each plane's cut edge and duplicate the quay where the fills overlap; the mesh moves continuously. Same cost class. **Recommendation: the mesh + 2-6 cards** (the cards are the planes where planes are right: the tower, big ships, cranes).
+- **How many layers:** 1 mesh (ground + backdrop + everything without a sharp depth jump) + 2-6 cards per act + 1-3 things in front (L3). More cards add overdraw, not wow.
+- **The tile surface:** the plate is drawn behind the glass of the panel; the joints are drawn on the glass (from `_JointTex`, the LifeSurface pass). Parallax therefore always reads as «a tiled window onto the city», never as a stretched picture (compare `rec_05m` with `joints_off_05m`).
+
+## F3 · What the visitor sees, by distance, angle and height (row 1 of the sheet)
+| Eye | Depth amount | Sees | Frame | Honest note |
+|---|---|---|---|---|
+| **5-6 m**, front | 0.15 (eased) | the painting; a strip of water under it; the boat at the bottom | `imm/rec_5m` | at true depth the backdrop zooms ×2 and crops the hills (`rec_5m_zb14`): the ease is required, not a taste |
+| **2 m** | 1.0 | depth, the tower on its card, the boat leaving the wall over the joints | `imm/rec_2m` | the sweet spot (the painter's eye) |
+| **0.5 m** («encostado») | 1.0 | looking down onto the quay and the rubble; joints as thick mullions | `imm/rec_05m` | it is not street view: the plate has no street-level content. Street level = L4 (360) |
+| **45°** side | ≈ 0.6 (angle ease) | the ground runs in behind the glass; **the river in front of the wall** with the boat | `imm/rec_side45` | without the 4 m stage the far half is empty (`rec_side45_zb14`, purple) |
+| **lying** (0.3 m) | 1.0 | façades (tower card), sky, **a water ceiling with fish** | `imm/rec_low` (red: the weakest frame) | from below, the ground behind the wall is geometrically invisible, so most of the window is sky; the wow here comes only from the skirt and its fish (placeholder ellipses in the mock; real = flipbook cards) and the tall cards. Needs real fish art before it can be judged |
+| **high** (2.4 m, 0.9 m out) | ≈ 0.65 | the quay from above, **smeared** | `imm/rec_high` (red) | a single painting has no roofs/streets from above. «Almost plan view» = L5 base scene, or later a plan plate (the 1756 plan, `H7/act3_plan_1756`) cross-faded above ~55° |
+| **inside** (behind the glass) | — | buildings melt into the ground | `imm/enter_inside` (red) | why «entering» is a hand-off (L4), not a walk |
+
+**Two eases (tokens, not per-use):** depth by distance (full ≤ 2.5 m → 0.15 at ≥ 5 m) and by view angle off the wall's normal (full ≤ 30° → 0.35 at ≥ 65°). **4 m stage:** the backdrop sits 4 m behind the glass, not at its true 14 m; the panorama is a stage set (like any museum diorama). **Sky clear:** where the window looks past the painted area it shows the plate's sky colour, never black. **Outpaint:** each act's plate is generated ×1.4 wider and taller (one $0.04 edit) so side views have content; the mock mirrors the edges instead (visible «mirrored arches» in the frames are this mock, not the method).
+
+## F4 · The real joints (SP6) and the 4 stops, in depth
+- **Joints:** always on the wall plane (z = 0), drawn by the code over everything behind the glass, under everything in front of it. They never move with the city and are never baked into the plate or the depth (the depth map is cleaned of the AI grid first, `cin/peek_depth`). At S3 faint (the token of SP6), at 0.5 m they read as a window's mullions. 🟢 SP6 holds in depth.
+- **S0 tiles, S1 tinted:** flat, always (they are the wall's own surface). Pieces and components may still lift in front (`WorldDepth` 0..200 cm).
+- **S2 painted:** depth ≤ 0.5 (an oil painting with relief), only if the act has a depth map.
+- **S3 cinema:** full depth. Order of a cinematic moment: (1) the S3 front turns the wall tile by tile **on the flat plate** (`cin/ramp_continuous`); (2) **the wall opens**: depth 0 → 1 in ~1.5 s (`imm/open_00`, `open_05`, `open_10`); at 0 the diorama is pixel-identical to the plate, so there is no switch; (3) the animations play in depth; (4) depth 1 → 0, then the front settles back. Depth never moves during the front (it would tear the tiles).
+- **The 4 stops never fade S2↔S3** (unchanged, SP1).
+
+## F5 · How it runs on the tablet (GLES3, no compute)
+- **Window:** URP Render Objects stencil (refs 0-15). The panel quad writes the stencil; the diorama draws where it is set.
+- **Mesh:** depth baked offline into a 257 × 129 grid (33k vertices, 65k triangles, ~1 cm spacing on the panel), opaque, one draw. Vertex texture fetch works on ES 3.0 (≥ 16 vertex units), but baking is cheaper and safer. Cuts at depth jumps (the cards take those pixels).
+- **Cards:** alpha-tested (no blending) quads with trimmed meshes, 2-6 per act; draw opaque first; ≤ 2-3 overlapping.
+- **In front (L3):** the skirt = one blended quad using the existing Surface «flow» element; boats/fish/smoke = existing flipbook and FlatAnimation seats in front (the breakout rung, ≤ 80 cm cinematic only).
+- **Budget:** L2 ≤ 1.5 ms + L3 ≤ 0.5 ms ⇒ ≤ 2 ms of the 6 ms wall-life budget (estimates; no published mobile number for this exact mix). Main risk = alpha overdraw, not vertices.
+- **Occlusion trap (test early):** with ARCore environment occlusion on, everything behind the glass is farther than the real wall and gets hidden. The window content must skip the occlusion test (only things in front of the wall use it). Plus the known «portal turns white with occlusion» bug (`cinema.md` F4).
+- **Tracking:** a few cm of Immersal drift slides the window's edge, not the city; at 0.5 m it shows most. Probe it.
+
+## F6 · Recommended for 10 Jan, and what waits
+**Recommended:** L2 + L3 = the diorama window with cards, eases, 4 m stage and sky clear, + the river skirt with one boat sailing out and fish below, on **two acts: 1756 rebuild and 1700 harbour**; the **1755 wave** crossing the skirt toward the visitor if the slice is ahead (it is the strongest «coming out» moment; tragic, cinematic only). Parallax by the device pose; no head tracking. Pull the `U-WL-REBUILD.PEEK` sub-slice from wave 2 to wave 1 (Paths `Wall/Runtime/Panel/World/` + the skirt component in `Kit/Components/`), no Unity until fecho 1, then **one ≤ 15 min tablet probe**: GPU ms of one act at 2 m and 0.5 m, occlusion on/off, the window edge under drift.
+**Waits:** L4 step-in to the 360 (the portal round, after the day base); L5 base scene (true plan view from above, true walk-around); a plan-plate cross-fade for high views (after the probe); L6 never on GLES3 (at most a one-day spike later, GaussPlatUnity, 50-150k splats, one hero object).
+
+## F7 · The 7 dimensions
+| Dim. | L2 diorama window | L3 room in front | eases / stage |
+|---|---|---|---|
+| **Design/kit** | Element: «Diorama» (mesh + cards) in 1.2.7 › Elements with ▶ on the demo wall; Component «the wall opens» (depth 0 → 1 → 0) | Component «River in front» (skirt + boat + fish) in 1.2.7 › Components with ▶ | tokens only: `--ts-mat-life-depth-near-m` 2.5, `-far-m` 5, `-far-amount` 0.15, `-angle-full` 30, `-angle-min` 65 / 0.35, `-stage-m` 4, `-open-s` 1.5, `-skirt-cm` 45 (names to confirm by `token_lint`); no per-use, per-wall look argument |
+| **Code** | `Wall/Runtime/Panel/World/` (the World container, THROUGH): stencil window, `DioramaContent`, «behind» depth for window content only (`WorldDepth` today 0..200 cm in front) | `Wall/Runtime/WallLife/Kit/Components/` river skirt on existing Surface flow + flipbook cards; seats in front via `WorldLayers.Seat` | one function of the camera pose → depth amount, read by the diorama each frame |
+| **Editor** | 3.3.x the `window` region's content: 360 · **diorama** (as round 16) | «+ Add life» › River in front (target: a zone with water) | none (App tab token rows) |
+| **Data** | `layers` record: `depth` (baked mesh), `eye {dist_m, height_m}`, `stage_m`, cards `{rect, depth_cm < 0}`, the outpainted plate | use `{recipe: river-front, target: zone, when, cue}` in `wall-life.json`; boat/fish flipbook records | none |
+| **Settings** | `wall.life` off → nothing; `motion.reduce` reduced → depth 0 (the flat plate), calm → depth ≤ 0.5, no opening motion (cut) | reduced → no skirt; calm → skirt still, no sailing | no new key |
+| **Navigation** | a wall state, no page; Back unchanged | — | L4 later: Step in → 360 Full via the portal's route, Back returns to the wall as left |
+| **Time** | per act `when` (1756-58 rebuild, c. 1700 harbour); the window content follows the clock (`Overlaps`) | acts with water only (1700, 1755 wave, 1756) | — |
+
+## Open decisions for the developer (each with the frame to judge on)
+- 🔴 **IM1 · Depth eased by distance and angle.** 🟢 **Recommended:** yes, a painting from 5 m (depth 0.15), full depth at ≤ 2.5 m, less at steep angles; values as tokens. **Judge on:** `imm/rec_5m` vs `imm/rec_5m_zb14`, `imm/rec_side45` vs `imm/raw_side45_no_ease`.
+- 🔴 **IM2 · A compressed 4 m stage instead of the true panorama depth.** 🟢 **Recommended:** yes (no empty areas at 45° or lying down; parallax still clear). **Judge on:** `imm/rec_side45` vs `imm/rec_side45_zb14`, `imm/rec_low` vs `imm/rec_low_zb14`.
+- 🔴 **IM3 · Parallax: depth mesh + cards, not layered planes.** 🟢 **Recommended:** the mesh + 2-6 cards; planes only as cards. **Judge on:** `imm/parallax_L1_right` vs `imm/parallax_L2_right`, `imm/ladder_L1` vs `imm/ladder_L2`.
+- 🔴 **IM4 · The room in front: the river skirt with a boat sailing out and fish below.** 🟢 **Recommended:** yes, cinematic only, 45 cm, acts with water. **Judge on:** `imm/rec_2m`, `imm/rec_side45`, `imm/rec_low` (fish are placeholders).
+- 🔴 **IM5 · «Entering» = a hand-off to the place's 360 at ≤ 0.7 m or a pinch, after the day base; no walk into the painting.** 🟢 **Recommended:** yes. **Judge on:** `imm/enter_inside`, `imm/rec_05m`.
+- 🔴 **IM6 · High views stay at the 2.5D limit until the base scene** (no plan view by 10 Jan). 🟢 **Recommended:** yes; the plan-plate cross-fade only after the probe. **Judge on:** `imm/rec_high`.
+- 🔴 **IM7 · The wall opens after the S3 front (depth 0 → 1 in 1.5 s), closes before it settles; S0/S1 flat, S2 ≤ 0.5.** 🟢 **Recommended:** yes. **Judge on:** `imm/open_00`, `imm/open_05`, `imm/open_10`.
+- 🔴 **SP6 in depth · the joints stay on the glass.** 🟢 **Recommended:** keep (faint at S3). **Judge on:** `imm/rec_05m` vs `imm/joints_off_05m`.
+
+## Not verified
+- All GPU numbers are estimates; the tablet probe measures them (fecho 1).
+- The cards' background fill is a mock (a shifted copy, `imm/layers_masks`); the real one is Qwen-Image-Layered or an edit take ($0.05/act). The side/sky outpaint is a mirrored mock. Fish are placeholder shapes.
+- The panel's height above the floor (0.80 m) is assumed; the real one changes the lying and high views a little, not the findings.
+- ARCore occlusion against content behind the wall, the white-portal bug, Immersal drift at 0.5 m: on the tablet only.
+- No museum project found (2024-26) where visitors walk up to a mural and step into a 3D scene: no proven comfort data.
+
+## Sources (searched 30 Dec 2026)
+- Splats without compute: PlayCanvas WebGL2 renderer https://developer.playcanvas.com/user-manual/gaussian-splatting/rendering-architecture/renderers/ · GaussPlatUnity (URP, CPU sort, Sep 2026) https://github.com/denisislamov/GaussPlatUnity · UnitySplats needs ES 3.1 https://github.com/Mekkermb/UnitySplats · aras-p (GLES open issue) https://github.com/aras-p/UnityGaussianSplatting · Spark guidance https://sparkjs.dev/docs/performance/ · sort cost https://arxiv.org/pdf/2611.01534
+- Depth/layers: DA V2 Small Apache-2.0 https://github.com/DepthAnything/Depth-Anything-V2 · DA3 https://huggingface.co/depth-anything/DA3-BASE · Marigold https://huggingface.co/prs-eth/marigold-depth-v1-1 · Qwen-Image-Layered https://arxiv.org/html/2512.15603v1 · 3D photo inpainting https://openaccess.thecvf.com/content_CVPR_2020/papers/Shih_3D_Photography_Using_Context-Aware_Layered_Depth_Inpainting_CVPR_2020_paper.pdf · SHARP licence https://github.com/apple/ml-sharp/blob/main/LICENSE_MODEL · HunyuanWorld licence https://huggingface.co/tencent/HunyuanWorld-1/blob/main/LICENSE · Marble ends 8 Jan 2027 https://docs.worldlabs.ai/discontinuation
+- Portals: Unity portal tutorial https://learn.unity.com/pathway/mobile-ar-development/unit/create-a-plane-detection-ar-app/tutorial/limit-the-visibility-of-the-portal-world · AR Foundation URP portal https://github.com/Tongzhou-Yu/ar-portal-arfoundation-urp · AR Foundation occlusion https://docs.unity3d.com/Packages/com.unity.xr.arfoundation@6.0/manual/features/occlusion.html
+- Mobile cost: POM step count on Adreno 740 https://github.com/puzpuzpuz/ArxLibertatisVR/pull/11 · octahedral impostor sizes https://github.com/hdrsniped/octahedral-impostor-lod-godot · ES 3.0 vertex texture units https://docs.gl/es3/glGet · Arm overdraw guide https://documentation-service.arm.com/static/67a62b17091bfc3e0a947695
+- Heritage AR (2026): Louvre × Snap https://www.netinfluencer.com/louvre-deploys-snapchat-ar-technology-to-reveal-hidden-details-in-six-iconic-works/ · Louvre Abu Dhabi https://newsroom.snap.com/living-legacies-louvre-abu-dhabi · Army Museum portals https://www.stripes.com/branches/army/2026-04-24/army-museum-augmented-reality-exhibit-21475948.html · murals https://bernews.com/2026/10/shanna-hollis-mural-gets-ar-experience/ · visitors overlooking AR https://dl.acm.org/doi/full/10.1145/3772318.3790852
