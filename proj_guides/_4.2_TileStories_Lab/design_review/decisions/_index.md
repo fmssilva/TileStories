@@ -25,7 +25,8 @@ Resto (divisão mecânica do DECISIONS.md; dono Lab por preencher na ronda de ca
 - `card.md` · CA · cartão no ecrã + glossário
 - `detail-card.md` · DC · o conteúdo do cartão: herói, blocos, ordem, «Listen», perguntas sugeridas, fundo, estados vazios (DC1)
 - `media.md` · MD · Média de um lugar: mosaico, Timeline, visualizadores por tipo em vidro, 3D/Rooms/360, zona (MD1)
-- `wall-markers.md` · WM · marcadores, etiquetas, LOD, vida da parede
+- `wall-markers.md` · WM · marcadores, etiquetas, LOD
+- `wall-life.md` · WL · vida da parede: o kit de efeitos (5 níveis), as receitas R1-R11, D1-D8
 - `time.md` · TI · tempo
 - `guide-voice.md` · GV · guia e voz
 - `settings-explore-you.md` · SE · Definições, Explorar, Tu

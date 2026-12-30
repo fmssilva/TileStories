@@ -107,7 +107,7 @@ No tag means every depth and every audience.
 
 ## 4 · The tree
 
-Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 105 nodes, 1149 rows (1049 decided, 37 Unity-only, 63 later; 17 item lists). Nodes shown: 37 built, 27 built (part), 32 planned, 6 later, 3 LAB.
+Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 105 nodes, 1149 rows (1048 decided, 37 Unity-only, 64 later; 17 item lists). Nodes shown: 35 built, 29 built (part), 32 planned, 6 later, 3 LAB.
 Status: **decided** = settled in the Lab (data shape, rows, flow, look, Unity path): build it as written; **Unity-only** = Unity holds it already or builds it its own way (no Lab design: drawn locked or absent in the Lab); **later** = Unity backlog: not designed in the Lab; its block says when. A row's **Part** is the id of the hand-written part that draws it (§5.8).
 Shown: **built** = every part is drawn in Unity (a drawer, or a live row of the index); built (part): some are; **planned** = decided, waits for its milestone; **later** = designed in the Lab round before its milestone; **LAB** = only the Lab draws it; **generated** = a node's and a tab's `shown` is written by render_index.py from the C# sources (the [EditorPart] and [EditorRow] ids, the rows with a `field`), never typed; --check fails on a stale value; EditorShownRule is its twin in C#. The Editor dims every part without a registered drawer and shows its milestone as a chip; EditorPartRegistry fails a part whose block is in BuiltBlocks without a drawer.
 Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2's step 0, the design system; M2a · M2b · M2c = M2's three rounds); LAB = never built; none = no Unity part. A node or tab over several milestones lists them ("M1 · M12"); its parts and rows carry their own.
@@ -115,7 +115,7 @@ Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2
 ### 4.0 · The tree at a glance
 
 - **0 · Editor tools**: 0.1 Editing (M1, built) · 0.2 The scope bar (M2a2, built) · 0.4 Phone preview (M2, built) · 0.6 Editor navigation (M1, built) · 0.3 Profile differences (M14, later) · 0.5 The Scene view (M1, built) · 0.7 Unity's developer chrome (M1, built) · 0.8 The assistant's panel (M14, later) · 0.10 Editor preferences (M1 · M2a2, built)
-- **1 · App**: 1.1 Profiles (M2a2, built) · 1.2 Styles (M2.0, built) [1.2.1 Base (M2.0, built) · 1.2.2 Level 1 · Surfaces (U-CL-U1, built) · 1.2.3 Level 2 · Lines and light (U-CL-U2, built) · 1.2.4 Level 3 · Elements (U-CL-U3, built) · 1.2.5 Level 4 · Components (M2.0, built) · 1.2.6 Level 5 · Pages and templates (M2.1, built) · 1.2.7 Effects and motion (M2.0, built) · 1.2.8 In the world (M3, built) · 1.2.9 Media kit (U-MD1b, built) · 1.2.10 Lab tools (none, LAB)] · 1.3 Screens (M2.0, built (part)) [1.3.1 Actions (M2.0, built) · 1.3.2 Start and first run (M2a, built (part)) · 1.3.3 Settings and You (M2.0 · M2, built (part)) · 1.3.4 Main AR screen (M2, built) · 1.3.6 Explore and Today's city (M2 · M9, planned) · 1.3.7 Find (M10, built (part))] · 1.4 Sound and haptics (M2, built (part)) · 1.5 Policy (M2, built (part)) · 1.6 On every wall (M14, later) · 1.7 Feedback (M2 · M13, built) · 1.8 Together (M8, planned) · 1.9 After the visit (M11, planned) [1.9.1 What next? (M11, planned) · 1.9.2 Capture and share (M11, planned) · 1.9.3 Album (M11, planned)]
+- **1 · App**: 1.1 Profiles (M2a2, built) · 1.2 Styles (M2.0, built (part)) [1.2.1 Base (M2.0, built) · 1.2.2 Level 1 · Surfaces (U-CL-U1, built) · 1.2.3 Level 2 · Lines and light (U-CL-U2, built) · 1.2.4 Level 3 · Elements (U-CL-U3, built) · 1.2.5 Level 4 · Components (M2.0, built) · 1.2.6 Level 5 · Pages and templates (M2.1, built) · 1.2.7 Effects and motion (M2.0, built (part)) · 1.2.8 In the world (M3, built) · 1.2.9 Media kit (U-MD1b, built) · 1.2.10 Lab tools (none, LAB)] · 1.3 Screens (M2.0, built (part)) [1.3.1 Actions (M2.0, built) · 1.3.2 Start and first run (M2a, built (part)) · 1.3.3 Settings and You (M2.0 · M2, built (part)) · 1.3.4 Main AR screen (M2, built) · 1.3.6 Explore and Today's city (M2 · M9, planned) · 1.3.7 Find (M10, built (part))] · 1.4 Sound and haptics (M2, built (part)) · 1.5 Policy (M2, built (part)) · 1.6 On every wall (M14, later) · 1.7 Feedback (M2 · M13, built) · 1.8 Together (M8, planned) · 1.9 After the visit (M11, planned) [1.9.1 What next? (M11, planned) · 1.9.2 Capture and share (M11, planned) · 1.9.3 Album (M11, planned)]
 - **2 · Marker Config**: 2.1 Categories (M3, built) · 2.2 Hierarchy Levels (M3, built (part)) · 2.3 Labels and tags (M3, built (part)) · 2.4 Markers (M3, built (part)) · 2.5 In the world (M3, built) · 2.7 On tap (M3, built)
 - **3 · Places**: 3.1 The wall (M3, built (part)) [3.1.1 Identity and theme (M3, planned) · 3.1.2 Tracking (M3, built) · 3.1.3 Standing (M3, built) · 3.1.4 The wall's time (M4, built) · 3.1.5 On the wall (M3, planned) · 3.1.6 Questions (M7, built (part)) · 3.1.7 Georeference (M9, planned) · 3.1.8 The wall's media (U-MD1b, built)] · 3.2 A zone (M3, built (part)) · 3.3 A POI (M3, built (part)) [3.3.1 Identity (M3, built (part)) · 3.3.2 Position and shape (M3, planned) · 3.3.3 Marker look (M3, planned) · 3.3.4 Media (M3, built (part)) · 3.3.5 On the wall (M3, planned) · 3.3.6 Card (M3 · M6 · M12, planned) · 3.3.7 Guide script (M5, planned)]
 - **4 · Detail Card**: 4.1 Card (M1 · M12, built (part)) · 4.2 Sections (M1 · M12, built) · 4.3 Blocks (M1 · M12, built) · 4.4 Motion and card effects (M12, planned) · 4.5 Templates (M1 · M12, built (part)) · 4.6 Card Controls (M1 · M2.0 · M12, built) · 4.7 See it as (M12, planned) · 4.9 On the wall (M2, built (part)) · 4.8 Test (none, LAB)
@@ -395,9 +395,9 @@ Definition rows, never scoped by the bar ("Defines every audience"). What an aud
 
 A style is a whole look; each Theme (1.1) picks one. Its rows are design cells (Theme · Mode): an empty cell shows the style's own value; the scope bar's Theme and Mode decide the cell edited (a style's tab moves the bar to the Theme using it). A wall's own pick is 3.1.1 › Theme. The chain: tokens, elements, components, panels, page templates; materials and effects shared.
 
-- **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2.0 · **Shown:** built
+- **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2.0 · **Shown:** built (part) 24 of 25
 - **Data:** `D.theme`, `D.app.theme`, `D.app.motion`
-- **Unity:** ThemeAsset, Theme.default.uss, CardTokens.uss, Runtime/UI/Components, FontKeyLibrary
+- **Unity:** ThemeAsset, Theme.default.uss, Runtime/UI/Components, FontKeyLibrary
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 - **Never owns:** a part used on one screen (→ 1.3); card-only parts (→ 4.3, 4.6); the guide's own UI (→ 7.1, 7.2); finding parts (→ 1.3.7); media looks (→ 5.2); marker symbols (→ 2.4); a wall's own theme pick (→ 3.1.1 Theme); a domain's own panel (→ its domain: the AR panel is 1.4's from V7f)
 
@@ -453,14 +453,13 @@ Every knob is a design cell (Style · Mode); a wall's own pick is 3.1.1 › Them
 Each face is a depth, a tone and a step (a face inside another rises a step). Its values live in the theme per style and mode (--ts-surf-*); an edit here restyles every surface at once, the demo screen too.
 
 - **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** U-CL-U1 · **Shown:** built
-- **Parts, in order:** `ap:surf` Surfaces (new; U-CL-U1) · `ap:surf-old` Old panels (until U6) (new; U-CL-U5)
+- **Parts, in order:** `ap:surf` Surfaces (new; U-CL-U1) · `ap:surf-old` Old panels (until U6) (new; U-CL-U5) · `ap:wash` Wash (new; U-CL-CARD-3-D2)
 - **Unity:** TsSurface (depth, tone, step) + TsVolume; theme --ts-surf-* (SurfaceRule)
 - **Test:** SurfaceEditorNodeTests
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
 | Glass: how see-through every face is | decided |  | `ap:surf` | One glass for every face (bars, search, panels, plates, wells, discs, chips): its opacity over the blurred wall, one cell per Theme and Mode. Steps and depths change only light, rim and shade. *cell theme-mode; range 0-1.* |
-| Inverse tone | decided |  | `ap:surf` | The near-solid plate of a notice: its alpha. Text on it keeps 4.5:1. *cell theme-mode; range 0-1.* |
 | Glass blur (px) | decided |  | `ap:surf` | How far the wall behind the glass is blurred, in points: one blurred copy shared by every glass face (step 1, the bars, the top band). *cell theme-mode; range 0-40.* |
 | Glass saturation | decided |  | `ap:surf` | How much colour the blurred wall keeps behind the glass (1 = as it is). *cell theme-mode; range 1-2.* |
 | Top bar max opacity | decided |  | `ap:surf` | How solid the top bar's band is where it is flat: from the top of the screen down to its hold point, then it fades smoothly to nothing at its foot. One cell per Theme and Mode (default 93 % light, 94 % dark). A page may pass its own for one bar. *cell theme-mode; range 0.8-1.* |
@@ -475,6 +474,7 @@ Each face is a depth, a tone and a step (a face inside another rises a step). It
 | Media glass | decided | `D.app.theme.glassMedia` | `ap:surf-old` | The see-through behind media on the camera (the photo, video and then-and-now viewers): the media glass's alpha, one design cell per Theme and Mode, the style's own value in the theme (Premium light 40 %, dark 48 %; Bright light 70 %). A style that draws a solid ground shows it greyed (Playful keeps a solid frame with the camera around it). *cell theme-mode; range 0.2-1.* |
 | Stage glass | decided | `D.app.theme.glassStage` | `ap:surf-old` | The see-through stage behind a 3D model on a page (the camera shows through it): the stage glass's alpha, one design cell per Theme and Mode, 30 % in both styles and both modes. The plate under the controls stays the panel glass. *cell theme-mode; range 0.1-1.* |
 | Panel glass (old panels) | decided | `D.app.theme.glassPanel` | `ap:surf-old` | How solid the panels over the camera are (the guide's panel, the AR status, dialogs, notices, the panels in the world): the panel glass's alpha, one design cell per Theme and Mode, the style's own value in the theme (the scope bar picks the cell; the other mode shown beside it). A style that draws a solid ground shows it greyed. One edit restyles every panel at once; text on it keeps 4.5:1. Moved to 1.2.2 (U-CL KIT-U1): the old panels' face until they wear the level-1 surfaces (U6); the level-1 panels use Raised, step 1. *cell theme-mode; range 0.5-1.* |
+| Wash | decided |  | `ap:wash` | Opens the Marks demo page: a part's ground tinted in its family's colour, deepest at its top and fading to the paper, with its start drawn there (plain, bands, fade, wave, tiles) and its tones (family, accent, neutral). The card's sections wear it; the amount and depth are the card's (4.2 Sections); its option sheet sets today's family colours beside the mockup's. *options Normal wall; default "normal".* |
 
 ##### 1.2.3 · Level 2 · Lines and light [D]
 
@@ -698,8 +698,8 @@ A tab shared by every style, beside Materials and Effects: the structure is the 
 
 *the shared library: motion, sound and haptic presets with their Reduce Motion forms, each role's default effect, and the moving kit parts (Azu, the show frame, the demo hand)*
 
-- **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2.0 · **Shown:** built
-- **Parts, in order:** `ap:motion` Motion · `ap:celebrate` Celebration (new; U-KIT-HELPERS-3) · `ap:gestures` Gestures (new; U-KIT-GESTURE) · `ap:fxdef` Effect defaults (M2.0)
+- **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2.0 · **Shown:** built (part) 4 of 5
+- **Parts, in order:** `ap:motion` Motion · `ap:celebrate` Celebration (new; U-KIT-HELPERS-3) · `ap:gestures` Gestures (new; U-KIT-GESTURE) · `ap:fxdef` Effect defaults (M2.0) · `ap:wall-life-kit` Wall life kit (new; U-LIFE-KIT-1)
 - **Unity:** UiMotion.Enter/Exit(el, preset); MotionService; UiCueService + IHaptics over app/design.json cues (UiCueSettings)
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 
@@ -1937,7 +1937,7 @@ The card's default-look picks (the sheet) are design cells (Style · Mode).
 | All sections | decided | `D.card.secCfg` | `s2` | Open or cards, glass light, rim light, block order, families and group by. |
 | The section style | decided | `D.card.secCfg` | `s2` | Start and divider (picks of 4.4's card effects), motion (a pick of 4.4's motions), colour, intensity, tint depth, replay, vary: design cells (Style · Mode). |
 | Each section (list) | decided | `D.card.sections` | `s2` | Name (every language), icon, colour, start, its tags and On the bar, its families. |
-| Next Up | decided | `D.card.secCfg` | `s2` | The next section's link. |
+| Next Up | later · M1 | `D.card.secCfg` | `s2` | The next section's link (DC-06: off by default; rebuilt from a mockup if wanted). |
 
 #### 4.3 · Blocks [D]
 

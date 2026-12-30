@@ -1766,7 +1766,7 @@
      "sub": "Glass and Balloons, each from its tokens to its templates (light and dark), then the materials and the effects they share",
      "help": "A style is a whole look; each Theme (1.1) picks one. Its rows are design cells (Theme · Mode): an empty cell shows the style's own value; the scope bar's Theme and Mode decide the cell edited (a style's tab moves the bar to the Theme using it). A wall's own pick is 3.1.1 › Theme. The chain: tokens, elements, components, panels, page templates; materials and effects shared.",
      "block": "M2.0",
-     "shown": "built",
+     "shown": "built (part)",
      "data": [
       "D.theme",
       "D.app.theme",
@@ -8241,7 +8241,7 @@
        "sub": "the shared library: motion, sound and haptic presets with their Reduce Motion forms, each role's default effect, and the moving kit parts (Azu, the show frame, the demo hand)",
        "help": "",
        "block": "M2.0",
-       "shown": "built",
+       "shown": "built (part)",
        "unity": "UiMotion.Enter/Exit(el, preset); MotionService; UiCueService + IHaptics over app/design.json cues (UiCueSettings)",
        "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
        "lab": {
@@ -8277,6 +8277,12 @@
          "lab": [
           "ap:fxdef"
          ]
+        },
+        {
+         "id": "ap:wall-life-kit",
+         "name": "Wall life kit",
+         "status": "decided",
+         "block": "U-LIFE-KIT-1"
         }
        ],
        "rows": [
@@ -27294,13 +27300,13 @@
   "nodes": 105,
   "rows": 1149,
   "rowsAddedFromLog": 96,
-  "decided": 1049,
+  "decided": 1048,
   "unityOnly": 37,
-  "later": 63,
+  "later": 64,
   "itemLists": 17,
   "shown": {
-   "built": 37,
-   "built (part)": 27,
+   "built": 35,
+   "built (part)": 29,
    "planned": 32,
    "later": 6,
    "LAB": 3

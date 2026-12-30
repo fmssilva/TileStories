@@ -1,8 +1,10 @@
+// The effects' fixed tables: forms, kinds, cues, cost classes
+// Cost points feed the Publish budget, a warning beside the director's guard (33 ms, 1 showcase, 3 loops).
+// Intensity: the wall life kit never reads it (its look is in tokens); it leaves with U-WL-EDITOR.
 using System.Collections.Generic;
 
 namespace TileStories.Services
 {
-    // A played effect's form, loudest first (the Lab's EFFECT_FORMS): the gate only ever moves right
     public enum EffectForm
     {
         Full,
@@ -11,7 +13,6 @@ namespace TileStories.Services
         Still,
     }
 
-    // Where a kind's looks play
     public enum EffectSurface
     {
         Card,
@@ -20,15 +21,10 @@ namespace TileStories.Services
         Mascot,
     }
 
-    // One kind of look, a shelf of the library (the Lab's EFFECT_KINDS entry): its Editor home, its surface, its motion kind
-    // (MotionRule.Kinds; null = it never moves; a look may name its own), its duration knob (the one a Reduced form sets to "fade") and
-    // its strength knobs (a wall use's intensity scales them). Its full knob list and their words are the Editor's (5.2), not here.
     public sealed class EffectKind
     {
         public readonly string Name;
-        // The Editor's shelf title ("Wall Life looks")
         public readonly string Title;
-        // Its home node's EditorIndex id (library.media-looks; ED-13: nodes by id)
         public readonly string HomeId;
         public readonly EffectSurface Surface;
         public readonly string Motion;
@@ -48,9 +44,6 @@ namespace TileStories.Services
         }
     }
 
-    // The effects' fixed tables (the Lab's core/effects.js EFFECT_KINDS, EFFECT_CUES, EFFECT_COSTS, EFFECT_INTENSITY; Unity's
-    // EffectLibrary kinds and EffectCue). The looks themselves are data (wall-life.json, card-library.json, the guide's gestures: M3 and
-    // M4-M7); the rules read them as EffectLookFacts. The cost and intensity values are PROPOSED (call 18 section 5.14, section 8.4).
     public static class EffectKinds
     {
         private const string CardId = "card.motion-and-card-effects";
@@ -58,7 +51,6 @@ namespace TileStories.Services
 
         public const string MapLayer = "map layer";
 
-        // The 20 kinds, the Lab's names
         public static readonly IReadOnlyList<EffectKind> All = new[]
         {
             new EffectKind("entrance", "Card motions · Entrance", CardId, EffectSurface.Card, "entrance", "dur"),
@@ -83,8 +75,6 @@ namespace TileStories.Services
             new EffectKind("gesture", "Mascot gestures", "guide.the-mascot", EffectSurface.Mascot, "mascot"),
         };
 
-        // When a use plays (the one list; W's Wall Life triggers map onto them: reveal, loop and every -> view; focus and unfocus ->
-        // focus; lapse -> time). "moment": only when a moment fires it, so the wall's budget counts it with its moment, alone
         public static readonly IReadOnlyList<(string Id, string Word)> Cues = new[]
         {
             ("found", "Wall found"), ("view", "In view"), ("focus", "Focus"), ("tap", "Tap"), ("card", "Card open"), ("step", "Tour step"),
@@ -95,13 +85,11 @@ namespace TileStories.Services
         public const string CueTime = "time";
         public const string CueButton = "button";
 
-        // The cost classes and their points against a wall's budget
         public static readonly IReadOnlyDictionary<string, int> CostPoints = new Dictionary<string, int>
         {
             { "none", 0 }, { "light", 1 }, { "medium", 2 }, { "heavy", 4 },
         };
 
-        // A wall use's intensity: the factor on the look's strength knobs (a card use takes none: Normal)
         public static readonly IReadOnlyDictionary<string, double> Intensity = new Dictionary<string, double>
         {
             { "soft", 0.6 }, { "normal", 1 }, { "strong", 1.4 },

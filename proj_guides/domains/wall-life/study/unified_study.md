@@ -1,5 +1,7 @@
 # Wall life · unified study: regions, effects, timeline, Animate and Compose (29 Dec)
 
+> **Substituído** (superseded) by `../_wall-life.md` (v5, 30 Dec) and the WL lines (`_4.2_TileStories_Lab/design_review/decisions/wall-life.md`). Source only: nothing here is in force.
+
 - **What this is:** the one system for everything that moves (region, zone, wall, item, simulation) and for the visitor's Compose, answering his 3 questions (Unity build · developer authoring · visitor authoring).
 - **Builds on `study.md`, never repeats it:** D1-D7 there stand as recommended; its §1 inventory, §4 critic and §5 wow list are not copied here. This file adds the shared model (regions + effects + timeline), the effect catalogue, the Compose design, and the corrected phased plan.
 - **Mockups here:** `img/u0`-`u4` (study prints, Premium light; generated from the real LivingRoom wall photo, not decided). M1 (`mockups/m1/`, another agent) stays the night/colour/flow mockup; nothing here redoes it.

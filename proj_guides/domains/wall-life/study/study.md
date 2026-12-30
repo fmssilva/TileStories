@@ -1,5 +1,7 @@
 # Estudo · Animações, Vida da parede, Animate e Compose (29 Dez)
 
+> **Substituído** pelo `../_wall-life.md` (v5, 30 Dez) e pelas linhas WL (`_4.2_TileStories_Lab/design_review/decisions/wall-life.md`). Só fonte: nada daqui está em vigor.
+
 **Pedido:** um só estudo para tudo o que mexe:
 - animações e simulações num item, num lugar (POI), numa zona e na parede inteira;
 - o bloco Animate da Média;

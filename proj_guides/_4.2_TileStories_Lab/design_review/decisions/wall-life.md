@@ -1,0 +1,31 @@
+# Vida da parede: o kit de efeitos, as receitas, as decisões D1-D8 (WL)
+Limites: o que mexe na parede (parede, zona, região, lugar) e num item da Média, as simulações e o motor do Compose. Fora: estados da região no lugar (Marcadores), o ano (Tempo), páginas da Média e do Álbum. Casa do domínio (em vigor): `proj_guides/domains/wall-life/_wall-life.md` (v5, 30 dez); os estudos v1 (`study/study.md`, `study/unified_study.md`) estão substituídos e são só fonte.
+Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. Fonte `WL5 §…` = secção do `_wall-life.md` v5; `v4` = página de validação v4 (29 dez). Estado: «Dev ✅ data» (dele) · «rec.» (recomendação tomada até ele responder) · «aberto, rec.».
+
+## Decisões
+- [ ] WL-01 · Os 5 níveis do kit, o mesmo desenho do kit da tab App: L1 tokens `--ts-mat-life-*` (orla, luz, relevo, ritmo, partícula, força: um valor por receita, nunca por uso; `KitTheme` o único leitor) · L2 5 materiais (Superfície, Balanço, Relevo, Luz, Fissura; URP unlit, GLES3) · L3 superfícies (parede, zona/região, lugar, item, Compose) · L4 as 11 partes de `WallLifeLookRule.Parts` · L5 receitas = looks na biblioteca central; substitui WM-02 (7 tipos com 3 níveis Baixo/Médio/Alto) · plano aceite (30 dez) · WL5 «Os 5 níveis» · —
+- [ ] WL-02 · R1 A cor volta: Superfície.revelar a partir do lugar, orla dourada + poeira (Playful: tinta com salpicos); placa de cor F/IA; custo M; parede, zona, lugar, Compose · rec. (print por decidir na U-LIFE-KIT-1) · WL5 «As receitas»; v4 · —
+- [ ] WL-03 · R2 Pintar o edifício (cor viva · imagem real · estilo artístico): Superfície.revelar com 3 fontes, varrimento de luz; foto licenciada com crédito (5.6); custo M; lugar, item, Compose · rec. · WL5 «As receitas»; v4 · —
+- [ ] WL-04 · R3 Vento: Balanço a partir do pé + Partículas, juntas paradas; recortes F; custo B; zona (papel `tree`/`sail`), parede · rec. · WL5 «As receitas»; v4 · —
+- [ ] WL-05 · R4 Luzes acendem: Luz por papel `window`/`lamp` (halo + poça) + Superfície.tingir, ao entardecer; custo B; lugar, zona, parede · rec. · WL5 «As receitas»; v4 · —
+- [ ] WL-06 · R5 Rio e céu: Superfície.fluir (mapa de fluxo) + brilhos de Luz; custo B; parede (papéis `river`/`sky`) · rec. · WL5 «As receitas»; v4 · —
+- [ ] WL-07 · R6 Destaque: o lugar sobe 0,6 cm com sombra, luz quente e contorno (Relevo + Luz); custo B; o «em destaque» dos Marcadores e do Guia chama esta receita · rec. · WL5 «As receitas», «U-WL-STAGE»; v4 · —
+- [ ] WL-08 · R7 Sai da parede: figura/barco descola em 2,5D com sombra e salpicos (Relevo + Balanço + Partículas); recorte + placa por baixo F; custo M; lugar, item, peça do Compose · rec. · WL5 «As receitas»; v4 · —
+- [ ] WL-09 · R8 Construção: o edifício sobe por fiadas (Superfície.revelar com máscara de ordem + andaime + Partículas); custo M; lugar, item; fora da U-LIFE-KIT-1 → U-WL-MORE (alternativa ao sismo no D1) · rec. · WL5 «As receitas»; v4 · —
+- [ ] WL-10 · R9 Sismo 1755 (simulação): nível 1 = abanão da cópia da parede, fendas nas juntas, pó, cacos, som grave + vibração (Fissura + Relevo + Partículas); Calm = 3 fotogramas; sem onomatopeias; nível 2 (VAT de Blender) só depois de um teste no tablet; custo A; zona/parede, como momento (6.3) · rec. · WL5 «As receitas», «U-WL-QUAKE-1»; v4 · —
+- [ ] WL-11 · R10 Entardecer: Superfície.tingir + R4; custo B; parede; a simulação de um dia é daqui (R10 + R4 por ordem, sem motor de momentos) · Dev ✅ 29 dez (o dia é daqui); a receita rec. · WL5 «As receitas»; v4 · —
+- [ ] WL-12 · R11 Celebrar (Compose): azulejos-confetes e poeira dourada em 2-3 profundidades, som + vibração; orçamento da Celebration (≤ 4 draw calls, ≤ 40 partículas); custo B · rec. · WL5 «As receitas»; v4 · —
+- [ ] WL-13 · D1 O pacote wow antes de 20 jan conta realce de alguns lugares e itens, um Compose fixe e simulações sobre lugar, zona ou parede; nada de linhas e regiões transparentes tipo «paint». Conteúdo: R6 na Torre + 2 lugares, R1, R5, R4 no Paço, R7 (barco), item Torre com R2, Sismo nível 1 R9, Compose v0 (alternativa: R8 da Torre em vez do sismo) · Dev ✅ 29 dez (o que conta); o conteúdo rec. · WL5 «O pacote wow (D1)» · —
+- [ ] WL-14 · D2 O entardecer pode ficar mais escuro, só na cópia da parede (até −45 %, mais azul nas sombras); câmara e UI intactas; a noite completa é uma pintura (média); substitui o D2 do v3 e o «nunca mais escuro» de `_4.8` #8 · Dev ✅ 29 dez · WL5 «Profundidade do entardecer (D2)» · —
+- [ ] WL-15 · D3 Base do postal: foto da parede + peças do visitante; selfie com Azu opcional; sem partilha na build do estudo · aberto, rec. · WL5 «A base do postal (D3)» · —
+- [ ] WL-16 · D4 Papéis das formas: céu, rio, árvore, janela, candeeiro, edifício, caminho, figura; uma receita por papel enche a parede; o visitante liga/desliga por papel no Compose · aberto, rec. · WL5 «Papéis das formas (D4)» · —
+- [ ] WL-17 · D5 Motor dos momentos: `{use, at_s, for_s}` como dado numa regra pura → diretor; Timeline nunca; o nome fica `moments` · aberto, rec. (o nome `moments`: decidido no Lab, índice 6.3) · WL5 «Motor dos momentos (D5)» · —
+- [ ] WL-18 · D6 Limite: fica a guarda (33 ms, 1 showcase, ≤ 3 loops, flashes ≤ 3/s); os 25 pontos do Publish passam a aviso; alvo a medir no tablet: toda a vida da parede ≤ 6 ms GPU (20 jan) · rec. · WL5 «Limite (D6)» · —
+- [ ] WL-19 · D7 Arte de IA e fotos: permitidas como média offline (placas de cor, estilos, clips pequenos mascarados), rótulo «Reconstrução · IA», revisão histórica item a item, plano pago; fotos de terceiros só com licença e crédito (5.6); direitos do painel para derivados de IA: perguntar ao dono · aberto, rec. · WL5 «Arte de IA e fotos (D7)» · —
+- [ ] WL-20 · D8 Premium vs Playful: a mesma receita nos dois estilos; os tokens são iguais em Premium e Playful por omissão (um valor por token nos 4 looks); um segundo valor só depois da decisão dele com prints · Dev ✅ 29 dez · WL5 «Premium vs Playful (D8)» · —
+
+## Rejeitado / substituído
+- [ ] WL-80 · Os estudos v1 (`study/study.md`, `study/unified_study.md`, 29 dez) e o v4 (página de 29 dez) como plano: ❌ substituídos pelo `_wall-life.md` v5 (30 dez); ficam só como fonte · substituído · WL5 cabeçalho · —
+
+## Conflitos / por confirmar
+- Lista viva: `_wall-life.md` «Em falta ou contraditório» (nomes dos tokens, `EffectUse.intensity`, quem desenha a região em destaque, partilha do Compose v0).

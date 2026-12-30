@@ -18,7 +18,7 @@ namespace TileStories.Editor
         public const string WallChanges = WallPrefix + "changes-";
         public const string SetRow = WallPrefix + "the-wall-s-set";
 
-        private const string AppTab = "the App tab (1.2.12)", Framework = "the framework";
+        private const string AppTab = "the App tab (1.2.9)", Framework = "the framework";
 
         internal static Func<string, bool> PressForTest;
 

@@ -4,7 +4,7 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 
 ## Decisões
 - [ ] WM-01 · Orçamento da Vida da parede passa a valor editável; índice sem linhas repetidas (só em Performance e 7.2); cena «Wall Life · how many at once» no Ask Azu · rec. · V2 B (rec., 04 dez); DEC:186 · —
-- [ ] WM-02 · Vida da parede = 7 tipos como registos (Repintar, Animação plana, Peça com dobradiça, Agente num caminho, Partículas, Pontos de luz, Convidado no ecrã) com 3 níveis Baixo/Médio/Alto · decidido (página) · L3f §4 (03 dez); DEC:187 · —
+- [ ] WM-02 · Vida da parede = 7 tipos como registos (Repintar, Animação plana, Peça com dobradiça, Agente num caminho, Partículas, Pontos de luz, Convidado no ecrã) com 3 níveis Baixo/Médio/Alto → substituída por WL-01 (vida da parede: `wall-life.md`) · decidido (página) · L3f §4 (03 dez); DEC:187 · —
 - [ ] WM-03 · Tamanho do marcador: cm por nível com mínimo 44 px em ambos; desempate «menor prioridade cede» nos dois · rec. · V9 §5 (rec., 05 dez); DEC:214 · —
 - [ ] WM-04 · LOD fica por distância nos marcadores (Unity, sessão 7 dez); sem LOD novo para as outras classes · decidido (página) · V9 (05 dez); DEC:215 · —
 - [ ] WM-05 · Marcadores: nomes de tamanho fixo no ecrã (como no Lab); um nome sob painel aberto esconde-se (V1f4) · decidido (página) · V4 #1, V1f4 (04-05 dez); DEC:219 · —
