@@ -1238,8 +1238,976 @@
     "serviceTier": "standard"
    },
    "bytes": 1039524
+  },
+  {
+   "n": 36,
+   "run": "bf",
+   "hero": "WL-BF-1",
+   "take": "1a",
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.045,
+   "cost_usd": 0.038,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-12-30T12:22:31",
+   "ended": "2026-12-30T12:22:46",
+   "status": "ok",
+   "note": "beauty frame BF-1 take 1a over face_print_v2_a",
+   "seconds_waited": 14.6,
+   "usage": {
+    "promptTokenCount": 1470,
+    "candidatesTokenCount": 1625,
+    "totalTokenCount": 3390,
+    "promptTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     },
+     {
+      "modality": "TEXT",
+      "tokenCount": 350
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 295,
+    "serviceTier": "standard"
+   },
+   "bytes": 843679
+  },
+  {
+   "n": 37,
+   "run": "bf",
+   "hero": "WL-BF-1",
+   "take": "1b",
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.045,
+   "cost_usd": 0.0443,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-12-30T12:22:59",
+   "ended": "2026-12-30T12:23:14",
+   "status": "ok",
+   "note": "beauty frame BF-1 take 1b over face_print_v2_a",
+   "seconds_waited": 14.8,
+   "usage": {
+    "promptTokenCount": 1463,
+    "candidatesTokenCount": 1572,
+    "totalTokenCount": 4167,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 343
+     },
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 1132,
+    "serviceTier": "standard"
+   },
+   "bytes": 860462
+  },
+  {
+   "n": 38,
+   "run": "bf",
+   "hero": "WL-BF-1",
+   "take": "1c",
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.045,
+   "cost_usd": 0.0387,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-12-30T12:23:14",
+   "ended": "2026-12-30T12:23:27",
+   "status": "ok",
+   "note": "beauty frame BF-1 take 1c over face_print_v2_a",
+   "seconds_waited": 12.4,
+   "usage": {
+    "promptTokenCount": 1473,
+    "candidatesTokenCount": 1603,
+    "totalTokenCount": 3463,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 353
+     },
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 387,
+    "serviceTier": "standard"
+   },
+   "bytes": 851960
+  },
+  {
+   "n": 39,
+   "run": "bf",
+   "hero": "WL-BF-1",
+   "take": "1d",
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.045,
+   "cost_usd": 0.044,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-12-30T12:23:28",
+   "ended": "2026-12-30T12:23:46",
+   "status": "ok",
+   "note": "beauty frame BF-1 take 1d over face_print_v2_a",
+   "seconds_waited": 18.4,
+   "usage": {
+    "promptTokenCount": 1487,
+    "candidatesTokenCount": 1577,
+    "totalTokenCount": 4147,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 367
+     },
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 1083,
+    "serviceTier": "standard"
+   },
+   "bytes": 811577
+  },
+  {
+   "n": 40,
+   "run": "bf",
+   "hero": "WL-BF-2",
+   "take": "2a",
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.045,
+   "cost_usd": 0.039,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-12-30T12:23:46",
+   "ended": "2026-12-30T12:24:01",
+   "status": "ok",
+   "note": "beauty frame BF-2 take 2a over face_print_v2_a",
+   "seconds_waited": 14.7,
+   "usage": {
+    "promptTokenCount": 1471,
+    "candidatesTokenCount": 1554,
+    "totalTokenCount": 3447,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 351
+     },
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 422,
+    "serviceTier": "standard"
+   },
+   "bytes": 919665
+  },
+  {
+   "n": 41,
+   "run": "bf",
+   "hero": "WL-BF-2",
+   "take": "2b",
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.045,
+   "cost_usd": 0.0437,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-12-30T12:24:01",
+   "ended": "2026-12-30T12:24:16",
+   "status": "ok",
+   "note": "beauty frame BF-2 take 2b over face_print_v2_a",
+   "seconds_waited": 14.7,
+   "usage": {
+    "promptTokenCount": 1464,
+    "candidatesTokenCount": 1557,
+    "totalTokenCount": 4074,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 344
+     },
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 1053,
+    "serviceTier": "standard"
+   },
+   "bytes": 901625
+  },
+  {
+   "n": 42,
+   "run": "bf",
+   "hero": "WL-BF-2",
+   "take": "2c",
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.045,
+   "cost_usd": 0.0393,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-12-30T12:24:16",
+   "ended": "2026-12-30T12:24:30",
+   "status": "ok",
+   "note": "beauty frame BF-2 take 2c over face_print_v2_a",
+   "seconds_waited": 13.1,
+   "usage": {
+    "promptTokenCount": 1474,
+    "candidatesTokenCount": 1548,
+    "totalTokenCount": 3490,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 354
+     },
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 468,
+    "serviceTier": "standard"
+   },
+   "bytes": 874012
+  },
+  {
+   "n": 43,
+   "run": "bf",
+   "hero": "WL-BF-2",
+   "take": "2d",
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.045,
+   "cost_usd": 0.0401,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-12-30T12:24:30",
+   "ended": "2026-12-30T12:24:45",
+   "status": "ok",
+   "note": "beauty frame BF-2 take 2d over face_print_v2_a",
+   "seconds_waited": 15.1,
+   "usage": {
+    "promptTokenCount": 1488,
+    "candidatesTokenCount": 1642,
+    "totalTokenCount": 3702,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 368
+     },
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 572,
+    "serviceTier": "standard"
+   },
+   "bytes": 906069
+  },
+  {
+   "n": 44,
+   "run": "bf",
+   "hero": "WL-BF-3",
+   "take": "3a",
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.045,
+   "cost_usd": 0.0393,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-12-30T12:24:45",
+   "ended": "2026-12-30T12:24:56",
+   "status": "ok",
+   "note": "beauty frame BF-3 take 3a over face_print_v2_a",
+   "seconds_waited": 11.1,
+   "usage": {
+    "promptTokenCount": 1473,
+    "candidatesTokenCount": 1570,
+    "totalTokenCount": 3504,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 353
+     },
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 461,
+    "serviceTier": "standard"
+   },
+   "bytes": 890204
+  },
+  {
+   "n": 45,
+   "run": "bf",
+   "hero": "WL-BF-3",
+   "take": "3b",
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.045,
+   "cost_usd": 0.0421,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-12-30T12:24:56",
+   "ended": "2026-12-30T12:25:14",
+   "status": "ok",
+   "note": "beauty frame BF-3 take 3b over face_print_v2_a",
+   "seconds_waited": 17.1,
+   "usage": {
+    "promptTokenCount": 1466,
+    "candidatesTokenCount": 1548,
+    "totalTokenCount": 3852,
+    "promptTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     },
+     {
+      "modality": "TEXT",
+      "tokenCount": 346
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 838,
+    "serviceTier": "standard"
+   },
+   "bytes": 839269
+  },
+  {
+   "n": 46,
+   "run": "bf",
+   "hero": "WL-BF-3",
+   "take": "3c",
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.045,
+   "cost_usd": 0.0382,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-12-30T12:25:14",
+   "ended": "2026-12-30T12:25:28",
+   "status": "ok",
+   "note": "beauty frame BF-3 take 3c over face_print_v2_a",
+   "seconds_waited": 14.1,
+   "usage": {
+    "promptTokenCount": 1476,
+    "candidatesTokenCount": 1621,
+    "totalTokenCount": 3414,
+    "promptTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     },
+     {
+      "modality": "TEXT",
+      "tokenCount": 356
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 317,
+    "serviceTier": "standard"
+   },
+   "bytes": 908777
+  },
+  {
+   "n": 47,
+   "run": "bf",
+   "hero": "WL-BF-3",
+   "take": "3d",
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.045,
+   "cost_usd": 0.0423,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-12-30T12:25:35",
+   "ended": "2026-12-30T12:25:49",
+   "status": "ok",
+   "note": "beauty frame BF-3 take 3d over face_print_v2_a",
+   "seconds_waited": 13.9,
+   "usage": {
+    "promptTokenCount": 1490,
+    "candidatesTokenCount": 1537,
+    "totalTokenCount": 3890,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 370
+     },
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 863,
+    "serviceTier": "standard"
+   },
+   "bytes": 897293
+  },
+  {
+   "n": 48,
+   "run": "bf",
+   "hero": "WL-BF-4",
+   "take": "4a",
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.045,
+   "cost_usd": 0.0422,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-12-30T12:25:49",
+   "ended": "2026-12-30T12:26:05",
+   "status": "ok",
+   "note": "beauty frame BF-4 take 4a over face_print_v2_a",
+   "seconds_waited": 15.6,
+   "usage": {
+    "promptTokenCount": 1471,
+    "candidatesTokenCount": 1538,
+    "totalTokenCount": 3855,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 351
+     },
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 846,
+    "serviceTier": "standard"
+   },
+   "bytes": 868727
+  },
+  {
+   "n": 49,
+   "run": "bf",
+   "hero": "WL-BF-4",
+   "take": "4b",
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.045,
+   "cost_usd": 0.0393,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-12-30T12:26:05",
+   "ended": "2026-12-30T12:26:20",
+   "status": "ok",
+   "note": "beauty frame BF-4 take 4b over face_print_v2_a",
+   "seconds_waited": 14.3,
+   "usage": {
+    "promptTokenCount": 1464,
+    "candidatesTokenCount": 1526,
+    "totalTokenCount": 3459,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 344
+     },
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 469,
+    "serviceTier": "standard"
+   },
+   "bytes": 852446
+  },
+  {
+   "n": 50,
+   "run": "bf",
+   "hero": "WL-BF-4",
+   "take": "4c",
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.045,
+   "cost_usd": 0.0384,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-12-30T12:26:20",
+   "ended": "2026-12-30T12:26:35",
+   "status": "ok",
+   "note": "beauty frame BF-4 take 4c over face_print_v2_a",
+   "seconds_waited": 14.8,
+   "usage": {
+    "promptTokenCount": 1474,
+    "candidatesTokenCount": 1566,
+    "totalTokenCount": 3386,
+    "promptTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     },
+     {
+      "modality": "TEXT",
+      "tokenCount": 354
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 346,
+    "serviceTier": "standard"
+   },
+   "bytes": 845166
+  },
+  {
+   "n": 51,
+   "run": "bf",
+   "hero": "WL-BF-4",
+   "take": "4d",
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.045,
+   "cost_usd": 0.0401,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-12-30T12:26:35",
+   "ended": "2026-12-30T12:26:50",
+   "status": "ok",
+   "note": "beauty frame BF-4 take 4d over face_print_v2_a",
+   "seconds_waited": 15.1,
+   "usage": {
+    "promptTokenCount": 1488,
+    "candidatesTokenCount": 1543,
+    "totalTokenCount": 3596,
+    "promptTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     },
+     {
+      "modality": "TEXT",
+      "tokenCount": 368
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 565,
+    "serviceTier": "standard"
+   },
+   "bytes": 899413
+  },
+  {
+   "n": 52,
+   "run": "bf",
+   "hero": "WL-BF-5",
+   "take": "5a",
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.045,
+   "cost_usd": 0.0442,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-12-30T12:26:50",
+   "ended": "2026-12-30T12:27:11",
+   "status": "ok",
+   "note": "beauty frame BF-5 take 5a over face_print_v2_a",
+   "seconds_waited": 20.2,
+   "usage": {
+    "promptTokenCount": 1492,
+    "candidatesTokenCount": 1597,
+    "totalTokenCount": 4205,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 372
+     },
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 1116,
+    "serviceTier": "standard"
+   },
+   "bytes": 896547
+  },
+  {
+   "n": 53,
+   "run": "bf",
+   "hero": "WL-BF-5",
+   "take": "5b",
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.045,
+   "cost_usd": 0.0374,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-12-30T12:27:11",
+   "ended": "2026-12-30T12:27:24",
+   "status": "ok",
+   "note": "beauty frame BF-5 take 5b over face_print_v2_a",
+   "seconds_waited": 13.0,
+   "usage": {
+    "promptTokenCount": 1485,
+    "candidatesTokenCount": 1670,
+    "totalTokenCount": 3358,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 365
+     },
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 203,
+    "serviceTier": "standard"
+   },
+   "bytes": 849839
+  },
+  {
+   "n": 54,
+   "run": "bf",
+   "hero": "WL-BF-5",
+   "take": "5c",
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.045,
+   "cost_usd": 0.0381,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-12-30T12:27:24",
+   "ended": "2026-12-30T12:27:38",
+   "status": "ok",
+   "note": "beauty frame BF-5 take 5c over face_print_v2_a",
+   "seconds_waited": 14.2,
+   "usage": {
+    "promptTokenCount": 1495,
+    "candidatesTokenCount": 1667,
+    "totalTokenCount": 3468,
+    "promptTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     },
+     {
+      "modality": "TEXT",
+      "tokenCount": 375
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 306,
+    "serviceTier": "standard"
+   },
+   "bytes": 916824
+  },
+  {
+   "n": 55,
+   "run": "bf",
+   "hero": "WL-BF-5",
+   "take": "5d",
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.045,
+   "cost_usd": 0.0371,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-12-30T12:27:38",
+   "ended": "2026-12-30T12:27:50",
+   "status": "ok",
+   "note": "beauty frame BF-5 take 5d over face_print_v2_a",
+   "seconds_waited": 11.6,
+   "usage": {
+    "promptTokenCount": 1509,
+    "candidatesTokenCount": 1659,
+    "totalTokenCount": 3331,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 389
+     },
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 163,
+    "serviceTier": "standard"
+   },
+   "bytes": 822839
+  },
+  {
+   "n": 56,
+   "run": "bf",
+   "hero": "WL-BF-5",
+   "take": "5cr",
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.045,
+   "cost_usd": 0.0421,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-12-30T12:28:23",
+   "ended": "2026-12-30T12:28:37",
+   "status": "ok",
+   "note": "beauty frame BF-5 take 5cr over face_print_v2_a",
+   "seconds_waited": 13.7,
+   "usage": {
+    "promptTokenCount": 1556,
+    "candidatesTokenCount": 1532,
+    "totalTokenCount": 3911,
+    "promptTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     },
+     {
+      "modality": "TEXT",
+      "tokenCount": 436
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 823,
+    "serviceTier": "standard"
+   },
+   "bytes": 974067
+  },
+  {
+   "n": 57,
+   "run": "bf",
+   "hero": "WL-BF-4",
+   "take": "4dr",
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.045,
+   "cost_usd": 0.0392,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-12-30T12:28:37",
+   "ended": "2026-12-30T12:28:49",
+   "status": "ok",
+   "note": "beauty frame BF-4 take 4dr over face_print_v2_a",
+   "seconds_waited": 12.3,
+   "usage": {
+    "promptTokenCount": 1564,
+    "candidatesTokenCount": 1636,
+    "totalTokenCount": 3631,
+    "promptTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     },
+     {
+      "modality": "TEXT",
+      "tokenCount": 444
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 431,
+    "serviceTier": "standard"
+   },
+   "bytes": 895281
   }
  ],
- "total_usd": 3.3326,
+ "total_usd": 4.2197,
  "total_eleven_credits": 1320
 }
