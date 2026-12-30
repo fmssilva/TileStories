@@ -55,3 +55,5 @@ Then ONE Unity close (builder): one compile, defects of §1, the walk prints in 
 - C3 changed the Media time-row «on» pill from outline (md-03, his decision) to the kit's checked state. Look change → print md-03 before/after at close; he decides, the kit toggle default carries his pick.
 - Chip ellipsis (K1 wave 2): kept as the kit default only for a chip given a max width (it was already on screen in the Guide panel); the «drop whole parts» rule still governs rows.
 - Not code-only: TsLight line/shadow materials (C3 Wall 12-13) → a later round with prints; WallPanel.uss line/halo into the kit sheet → K2 (twin in PlaceFloat.uss).
+- K2 wave 1+2 done (`.K2.md`). Architect calls: `TsTopBar.SetLook` → `ShowTitle` (capsule from the card's place), swapped in all callers in wave 2 by the client slices + K3; CelebrateEffect «cta» = `MainAct` (main = CTA); TsFloatPlayer video face on `TsMediaFrame` together with C3's FloatingVideo/VideoPiece in wave 2.
+- Deferred to U-KIT-SKELETONS (new parts, size M/L): nav bar rail form, ShowFrame scan states, entry skeleton, caption place above the live dock, guide panel head. Their client lines stay listed until then.
