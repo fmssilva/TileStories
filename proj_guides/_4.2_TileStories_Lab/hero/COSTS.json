@@ -2801,8 +2801,272 @@
    "note": "U-WL-ART-1755 draft, 6 s, mp3_44100_128; credits only; the account's count had not moved when read: counted at the estimate",
    "seconds_waited": 3.0,
    "bytes": 97009
+  },
+  {
+   "n": 74,
+   "run": "cin",
+   "hero": "WL-CINEMA s2_painted_1700",
+   "take": "a",
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.045,
+   "cost_usd": 0.0424,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-12-30T13:44:42",
+   "ended": "2026-12-30T13:44:59",
+   "status": "ok",
+   "note": "S-WL-CINEMA draft s2_painted_1700 over face_print_v2_a",
+   "seconds_waited": 17.1,
+   "usage": {
+    "promptTokenCount": 1289,
+    "candidatesTokenCount": 1562,
+    "totalTokenCount": 3771,
+    "promptTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     },
+     {
+      "modality": "TEXT",
+      "tokenCount": 169
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 920,
+    "serviceTier": "standard"
+   },
+   "bytes": 850724
+  },
+  {
+   "n": 75,
+   "run": "cin",
+   "hero": "WL-CINEMA s2_painted_1700",
+   "take": "b",
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.045,
+   "cost_usd": 0.0449,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-12-30T13:44:59",
+   "ended": "2026-12-30T13:45:17",
+   "status": "ok",
+   "note": "S-WL-CINEMA draft s2_painted_1700 over face_print_v2_a",
+   "seconds_waited": 17.3,
+   "usage": {
+    "promptTokenCount": 1289,
+    "candidatesTokenCount": 1590,
+    "totalTokenCount": 4124,
+    "promptTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     },
+     {
+      "modality": "TEXT",
+      "tokenCount": 169
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 1245,
+    "serviceTier": "standard"
+   },
+   "bytes": 791146
+  },
+  {
+   "n": 76,
+   "run": "cin",
+   "hero": "WL-CINEMA s3_cinema_1700",
+   "take": "a",
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.045,
+   "cost_usd": 0.0438,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-12-30T13:45:18",
+   "ended": "2026-12-30T13:45:38",
+   "status": "ok",
+   "note": "S-WL-CINEMA draft s3_cinema_1700 over face_print_v2_a",
+   "seconds_waited": 19.9,
+   "usage": {
+    "promptTokenCount": 1288,
+    "candidatesTokenCount": 1627,
+    "totalTokenCount": 4012,
+    "promptTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     },
+     {
+      "modality": "TEXT",
+      "tokenCount": 168
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 1097,
+    "serviceTier": "standard"
+   },
+   "bytes": 793603
+  },
+  {
+   "n": 77,
+   "run": "cin",
+   "hero": "WL-CINEMA s3_cinema_1700",
+   "take": "b",
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.045,
+   "cost_usd": 0.0449,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-12-30T13:45:38",
+   "ended": "2026-12-30T13:45:53",
+   "status": "ok",
+   "note": "S-WL-CINEMA draft s3_cinema_1700 over face_print_v2_a",
+   "seconds_waited": 15.0,
+   "usage": {
+    "promptTokenCount": 1288,
+    "candidatesTokenCount": 1519,
+    "totalTokenCount": 4051,
+    "promptTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     },
+     {
+      "modality": "TEXT",
+      "tokenCount": 168
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 1244,
+    "serviceTier": "standard"
+   },
+   "bytes": 737122
+  },
+  {
+   "n": 78,
+   "run": "cin",
+   "hero": "WL-CINEMA s3_cinema_1756",
+   "take": "a",
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.045,
+   "cost_usd": 0.0389,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-12-30T13:45:53",
+   "ended": "2026-12-30T13:46:05",
+   "status": "ok",
+   "note": "S-WL-CINEMA draft s3_cinema_1756 over face_print_v2_a",
+   "seconds_waited": 11.5,
+   "usage": {
+    "promptTokenCount": 1282,
+    "candidatesTokenCount": 1677,
+    "totalTokenCount": 3408,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 162
+     },
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 449,
+    "serviceTier": "standard"
+   },
+   "bytes": 841805
+  },
+  {
+   "n": 79,
+   "run": "cin",
+   "hero": "WL-CINEMA s3_cinema_1756",
+   "take": "b",
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.045,
+   "cost_usd": 0.0423,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-12-30T13:46:05",
+   "ended": "2026-12-30T13:46:19",
+   "status": "ok",
+   "note": "S-WL-CINEMA draft s3_cinema_1756 over face_print_v2_a",
+   "seconds_waited": 14.1,
+   "usage": {
+    "promptTokenCount": 1282,
+    "candidatesTokenCount": 1643,
+    "totalTokenCount": 3828,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 162
+     },
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 903,
+    "serviceTier": "standard"
+   },
+   "bytes": 797045
   }
  ],
- "total_usd": 5.1634,
+ "total_usd": 5.4206,
  "total_eleven_credits": 1530
 }
