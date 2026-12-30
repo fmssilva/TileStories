@@ -324,6 +324,8 @@ Estudos desta versão: `study/swarm/cinema.md` (folha `cin/contact.jpg`) e `stud
 **Faz:** o conversor `tools/wall_content_build.py`. É a ronda do Tempo (`panorama_strategy.md`, 2-6 Jan), mais um passo S da vida da parede (6-7 Jan): atlas de flipbook, stacked-alpha, glTF meshopt, Vorbis e o LUT de cobalto.
 - 🟢 Separada em duas (30 Dez): a parte da média é nossa e corre já (`rounds/U-WL-MEDIA-BUILD.md`: `tools/wall_content/media_build.py`, só escreve em `--out` enquanto o Unity está ocupado); a U-TL-CONVERT (lugares, eras, `time.json`) é do Tempo, espera a U-TL-SOURCE e importa este módulo.
 - Até ele existir, os leitores leem os ficheiros crus de `SourceMedia/` + `READY.json`.
+- Os ficheiros de saída numeram-se `nn` pela ordem dos nomes das fontes; se essa numeração fica fixa entre corridas decide-se no fecho 1.
+- 🔴 **GR1** · O tom das gravuras a cobalto: hoje o LUT lê a luminância tal como está, e o cinzento do papel velho sai azul-médio em vez de branco de vidrado (visto na `engraving_02` na corrida de ensaio da U-WL-MEDIA-BUILD). **Julgar em:** `gr/engraving_02_lut` (esquerda: hoje · direita: esticado). 🟢 **Recomendado: esticar os níveis por percentis (p2-p98) antes do LUT; uma constante do conversor, nunca por gravura.**
 - **7 dim.:** Código `tools/` · Dados: `Content/` + registos · Tempo: `when` passa da fonte ao registo · o resto —.
 
 ## 8. U-MD-RECORD-2 · o registo da Média · L · sem Unity (dono: Média) · onda 1 · `rounds/U-MD-RECORD-2.md`
