@@ -106,3 +106,5 @@ Ler depois de cada compactação e sempre que o developer pedir. §0-§7 = resum
 ## 10. Quadro
 `BOARD.md` (mesma numeração, §10.0-§10.9).
 - **Every domain plan or study starts with an inventory** of what is already DECIDED and BUILT (old plan docs, decision docs, Unity code and Editor, Lab, git log), each item tagged DECIDED/BUILT/CONFLICT/OPEN; only OPEN items become decisions. The result lives in the domain's `_<domain>.md` (developer, 29 Dez).
+- **Every domain plan or study = agent + auditor.** The auditor reads, on its own, every earlier source (Lab pages and decisions, numbered docs, domain docs and old studies, git history, Unity code, Editor) and lists what the plan misses, re-asks or contradicts; the plan is fixed before it reaches the developer.
+

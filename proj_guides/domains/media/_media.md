@@ -826,3 +826,8 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 **Decidido 28 Dez (ele):** o Cartão só tem blocos de pré-visualização da Média; tocar num abre a página da Média (galeria ou página do item) e acaba aí. Todas as páginas e vistas cheias de média e de item antigas do Cartão apagam-se (imagem/zoom, controlos do vídeo, lupa e pontos, áudio, 3D/360, antes/depois). Plano em `proj_guides/domains/detail-card/merge_audit.md`.
 
 **Defeito (estudo Vida da parede, 29 Dez):** a família `animate` está magenta no Unity; MD-632 decide tijolo (contraste ≥ 7:1). Ronda U-MD-ANIMATE-COLOR (S), dono `ThemeTableImport`/tema.
+
+## 30 Dez — decisões dele (revisão Cartão ↔ Média)
+- A galeria e a vista cheia de um bloco passam para a camada de páginas da app, ambas no caminho (breadcrumb): um só sítio para páginas, ‹ sempre igual. Ronda U-CARD-PAGES (M), depois da U-KIT-LAYERS-2.
+- Tocar no herói do cartão (imagem ou modelo) abre a página do item da Média. Entra na U-CARD-PAGES.
+

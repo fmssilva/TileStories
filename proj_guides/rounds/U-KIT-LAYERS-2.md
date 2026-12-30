@@ -28,3 +28,8 @@ Base: U-KIT-LAYERS (closed). Same acceptance, ownership and checklist as `U-KIT-
 ## From the no-argument audit, client pages (30 Dec)
 - Fix every line of `proj_guides/rounds/U-KIT-LAYERS.audit-clients.md` (89 breaks: Card 32, AppShell 15, Media 10, Wall 14, Guide 8, Find 6, WallTime 3, Apps 1) at its owner. The 6 doubtful cases: a written decision id, or back to the kit default.
 - Shape: code slices in parallel by folder with no Unity (kit + demo first, then clients), then one compile, the print walk in 4 looks, and the round check. The new kit_lint rules must catch every audited site before the fix.
+
+## His decisions 30 Dec 01h
+- Chrome over content = **c**: the one glass stays; only bars and panels over content get +0.25 opacity, as one kit role (a token of the glass), never per page. Prints in 4 looks, over content and over the camera.
+- Clean everything before moving on: kit + demo + clients, parallel slices with no Unity, then one compile.
+
