@@ -204,10 +204,10 @@ A casa única do domínio: tudo o que ele decidiu e tudo o que ainda decide, por
   - o validador ganha a regra «uso sem `when`» (aviso) e `always` passa a ser uma forma explícita;
   - a época escolhe o registo por `Overlaps`. Essa regra nasce na U-TIME-PERIOD do Tempo; até lá usa-se o `WhenFits` do `WallLifePlayer`.
 - **(c)** As linhas WL-21+ no ficheiro de decisões.
-- **(d)** Sai do índice a Timeline (`EditorIndex.json` «WallMoment (Timeline)») e o «Portal · Before 1755». A regra do validador e o índice são Unity: constrói-os a ronda 5.
+- **(d)** Sai do índice a Timeline (`EditorIndex.json` «WallMoment (Timeline)») e o «Portal · Before 1755». A regra do validador passa à ronda 11 (STAGE); as linhas do índice vão num patch aplicado no fecho 1.
 - 🟢 Os momentos são uma regra de dados lida pelo diretor; Timeline nunca.
 - 🟢 VAT: o OpenVAT (GPL) só como ferramenta; o descodificador é nosso (`VatBaker`, MIT).
-- **7 dim.:** Código: a regra do validador (na ronda 5) · Editor: índice 3.1.5, 6.3 (na ronda 5) · Dados: o contrato, `when`, WL-21..38 · Tempo: é o assunto · o resto —. Ficheiro: `rounds/U-WL-DOCS-2.md`.
+- **7 dim.:** Código: a regra do validador (na ronda 11) · Editor: índice 3.1.5, 6.3 (patch no fecho 1) · Dados: o contrato, `when`, WL-21..38 · Tempo: é o assunto · o resto —. Ficheiro: `rounds/U-WL-DOCS-2.md`.
 
 ## 4. U-DATA-LFS · onde mora cada média · S · sem Unity (Dados, `data-homes.md`) · ✓ d5f5ac4
 **Feito (d5f5ac4):**
@@ -250,7 +250,7 @@ A casa única do domínio: tudo o que ele decidiu e tudo o que ainda decide, por
 - os cacos com o buraco escuro;
 - 🔵 **o fogo com vida** (componente da ronda 10, aqui só a 1.ª versão): pequeno → propaga → pico → 50 % → fumo máximo → apaga; uma coluna de fumo em `breakout`;
 - o pó num raio âmbar; o abalo (`quake_rumble`) e o padrão háptico `quake-rumble`.
-- Leva também a parte Unity da ronda 3 (a regra do validador, as linhas do índice). Ficheiro: `rounds/U-WL-SLICE-QUAKE.md` (por atualizar: partir + fogo com vida).
+- Usa o `MomentRule` e os assentos da ronda 11 (não os escreve). Ficheiro: `rounds/U-WL-SLICE-QUAKE.md` (por atualizar: partir + fogo com vida).
 - Os leitores e componentes generalizam-se a partir daqui (onda 2), sem esperar pela prova no tablet.
 - **7 dim.:** Design: tokens `on-wall`/`breakout`, `quake-rumble`, a curva do fogo · Código: leitores de flipbook, clip e háptico; a regra do partir ⏳ · Editor: 1.2.7 › Animações › «Sismo (fatia)» ▶ · Dados: fixture · Definições: `sound.vibration`, `sound.haptic_strength`, `motion.reduce` · Navegação — · Tempo: 1 Nov 1755, 9h40.
 - **Prova:** clip `.webp`, prints Premium claro + Calm + Playful, e uma prova curta no tablet (ms, háptico, a parede presa). Se passar do orçamento, o fumo fica a 1 camada.
