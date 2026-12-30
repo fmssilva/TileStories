@@ -160,6 +160,29 @@ def build(csproj, root=ROOT):
     return time.time() - t, errors, stale, other, run.returncode
 
 
+def one_at_a_time(project, wait=900, stale=1800):
+    """Two compile.py runs share Temp/obj and delete each other's overlays: the second waits for the first (lock file, stale after 30 min)."""
+    lock = project / "Temp" / "compilepy.lock"
+    lock.parent.mkdir(parents=True, exist_ok=True)
+    end = time.time() + wait
+    while True:
+        try:
+            fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            os.write(fd, str(os.getpid()).encode())
+            os.close(fd)
+            return lock
+        except FileExistsError:
+            try:
+                if time.time() - lock.stat().st_mtime > stale:
+                    lock.unlink(missing_ok=True)
+                    continue
+            except FileNotFoundError:
+                continue
+            if time.time() > end:
+                raise SystemExit("compile: another compile.py has run for 15 min (Temp/compilepy.lock); try again")
+            time.sleep(2)
+
+
 def main(argv=None, root=ROOT):
     argv = list(sys.argv[1:] if argv is None else argv)
     project = root / "TileStories"
@@ -181,8 +204,10 @@ def main(argv=None, root=ROOT):
         for p in missing:
             lines.append(f"compile: {p.relative_to(root).as_posix() if root in p.parents else p} does not exist (Unity writes the .csproj files)")
         seen, total, start, stale_all, added_all = {}, 0, time.time(), set(), 0
-        made = overlays(project, [p for p in projects if p.is_file() and p.parent == project])
+        lock = one_at_a_time(project)
+        made = {}
         try:
+            made = overlays(project, [p for p in projects if p.is_file() and p.parent == project])
             for p in [p for p in projects if p.is_file()]:
                 target, gone, added = made.get(p, (p, [], []))
                 secs, errors, stale, other, rc = build(target, root)
@@ -204,6 +229,7 @@ def main(argv=None, root=ROOT):
         finally:
             for path, _, _ in made.values():
                 path.unlink(missing_ok=True)
+            lock.unlink(missing_ok=True)
         lines.append(f"compile: {len(seen)} errors in {len(projects) - len(missing)} projects, {time.time() - start:.1f} s")
         if stale_all:
             lines.append(f"compile: STALE csproj: {len(stale_all)} source files named by Unity's .csproj are gone from disk (deleted or moved since Unity last wrote them); "
