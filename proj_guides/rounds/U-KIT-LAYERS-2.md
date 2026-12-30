@@ -15,3 +15,6 @@ Base: U-KIT-LAYERS (closed). Same acceptance, ownership and checklist as `U-KIT-
 - **Chosen in a well = option 3** (accent fill with its own on-accent ink), one kit default.
 - **Sunk bar with buttons (kit part):** the buttons sit flush inside the bar; their shadow never falls outside the bar onto the surface around it.
 - Chrome over content (a/b/c/d): still open.
+
+## From the Card ↔ Media review (30 Dec)
+- The App tab card demo builds the Best of by hand (`Card/Dev/CardGalleryHarness.cs`) and the demo = app test has no part for it: the demo uses the app's owner, and the test covers it. See `proj_guides/domains/media/review_card_media.md` §4.
