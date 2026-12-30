@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Failed(Child)" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-29 17:55:04Z" end-time="2026-12-29 17:58:52Z" duration="227.9942412">
+  <test-suite type="TestSuite" id="3524" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2118" result="Failed" site="Child" start-time="2026-12-29 17:55:04Z" end-time="2026-12-29 17:58:52Z" duration="227.994241" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="SetUpFixture" id="1052" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="2084" result="Failed" site="Child" start-time="2026-12-29 17:55:04Z" end-time="2026-12-29 17:58:52Z" duration="227.964783" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="33488" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="3519" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2084" result="Failed" site="Child" start-time="2026-12-29 17:55:04Z" end-time="2026-12-29 17:58:52Z" duration="227.906287" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="3520" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="2084" result="Failed" site="Child" start-time="2026-12-29 17:55:04Z" end-time="2026-12-29 17:58:52Z" duration="227.881187" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="2676" name="DemoPagesGalleryTests" fullname="TileStories.Tests.DemoPagesGalleryTests" classname="TileStories.Tests.DemoPagesGalleryTests" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-12-29 17:55:04Z" end-time="2026-12-29 17:55:58Z" duration="53.421739" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Services" />
+            </properties>
+            <test-case id="2678" name="Prints_SurfaceCheck" fullname="TileStories.Tests.DemoPagesGalleryTests.Prints_SurfaceCheck" methodname="Prints_SurfaceCheck" classname="TileStories.Tests.DemoPagesGalleryTests" runstate="Explicit" seed="2047270266" result="Passed" start-time="2026-12-29 17:55:04Z" end-time="2026-12-29 17:55:58Z" duration="53.404631" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+                <property name="Timeout" value="600000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1242" name="GlassSeenSceneTests" fullname="TileStories.Tests.GlassSeenSceneTests" classname="TileStories.Tests.GlassSeenSceneTests" runstate="Runnable" testcasecount="6" result="Failed" site="Child" start-time="2026-12-29 17:55:58Z" end-time="2026-12-29 17:58:52Z" duration="174.454745" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="AppShell" />
+            </properties>
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 188ms.
+]]></output>
+            <test-case id="1244" name="EverySurfacePart_IsSeenAtTheOneGlass_OnTheDemoPages_InTheFourLooks" fullname="TileStories.Tests.GlassSeenSceneTests.EverySurfacePart_IsSeenAtTheOneGlass_OnTheDemoPages_InTheFourLooks" methodname="EverySurfacePart_IsSeenAtTheOneGlass_OnTheDemoPages_InTheFourLooks" classname="TileStories.Tests.GlassSeenSceneTests" runstate="Runnable" seed="1662984203" result="Failed" start-time="2026-12-29 17:56:00Z" end-time="2026-12-29 17:58:52Z" duration="171.808655" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="1200000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  206 surface parts not seen at the one glass (within 0.05), page|part|look (glass_seen_parts.json):
+DemoComponents|VisualElement#face .ts-navbar__face|premium_light: seen 0 vs token 0.74 (colour error 0.055, off)
+DemoComponents|VisualElement#face .ts-navbar__face|premium_light: seen 0 vs token 0.74 (colour error 0.624, off)
+DemoComponents|VisualElement#face .ts-navbar__face|premium_light: seen 0.792 vs token 0.74 (colour error 0.006, off)
+DemoV12HomeBar|VisualElement#face .ts-navbar__face|premium_light: seen 0 vs token 0.74 (colour error 0.165, off)
+DemoV12Controls|TsButton#v12-map .ts-btn|premium_light: seen 0.803 vs token 0.74 (colour error 0.005, off)
+DemoV12Parts|VisualElement#v12-part-demo-hand .ts-surf|premium_light: seen 1.009 vs token 0.74 (colour error 0.143, off)
+DemoMessages|TsTransfer#transfer-0 .ts-panel|premium_light: seen -0.248 vs token 0.74 (colour error 0.061, off)
+DemoMessages|TsTransfer#transfer-1 .ts-panel|premium_light: seen -0.365 vs token 0.74 (colour error 0.115, off)
+DemoItem|TsBadge#mark .ts-badge|premium_light: seen 1 vs token 0.74 (colour error 0.116, off)
+DemoItem|TsBadge#mark .ts-badge|premium_light: seen 1 vs token 0.74 (colour error 0.132, off)
+DemoItem|TsBadge#mark .ts-badge|premium_light: seen 1 vs token 0.74 (colour error 0.11, off)
+Helpers|VisualElement#face .ts-navbar__face|premium_light: seen 0 vs token 0.74 (colour error 0.11, off)
+Helpers|VisualElement#face .ts-navbar__face|premium_light: seen 0 vs token 0.74 (colour error 0.113, off)
+Helpers|VisualElement#face .ts-navbar__face|premium_light: seen 0.551 vs token 0.74 (colour error 0.079, off)
+Helpers|VisualElement#face .ts-navbar__face|premium_light: seen 0 vs token 0.74 (colour error 0.11, off)
+Helpers|VisualElement#face .ts-navbar__face|premium_light: seen 0 vs token 0.74 (colour error 0.11, off)
+Helpers|VisualElement#face .ts-navbar__face|premium_light: seen 0 vs token 0.74 (colour error 0.113, off)
+Helpers|VisualElement#face .ts-navbar__face|premium_light: seen 0 vs token 0.74 (colour error 0.11, off)
+Helpers|VisualElement#face .ts-navbar__face|premium_light: seen 0 vs token 0.74 (colour error 0.113, off)
+Helpers|VisualElement#face .ts-navbar__face|premium_light: seen 0 vs token 0.74 (colour error 0.113, off)
+Helpers|VisualElement#face .ts-navbar__face|premium_light: seen 0 vs token 0.74 (colour error 0.11, off)
+Helpers|VisualElement#face .ts-navbar__face|premium_light: seen 0 vs token 0.74 (colour error 0.113, off)
+Helpers|VisualElement#face .ts-navbar__face|premium_light: seen 0 vs token 0.74 (colour error 0.11, off)
+Helpers|VisualElement#face .ts-navbar__face|premium_light: seen 0 vs token 0.74 (colour error 0.11, off)
+Helpers|VisualElement#face .ts-navbar__face|premium_light: seen 0 vs token 0.74 (colour error 0.113, off)
+Helpers|VisualElement#face .ts-navbar__face|premium_light: seen 0 vs token 0.74 (colour error 0.113, off)
+Celebrations|VisualElement#face .ts-navbar__face|premium_light: seen 0 vs token 0.74 (colour error 0.11, off)
+Celebrations|VisualElement#face .ts-navbar__face|premium_light: seen 0 vs token 0.74 (colour error 0.113, off)
+Celebrations|VisualElement#face .ts-navbar__face|premium_light: seen 0 vs token 0.74 (colour error 0.113, off)
+Celebrations|VisualElement#face .ts-navbar__face|premium_light: seen 0 vs token 0.74 (colour error 0.11, off)
+Celebrations|VisualElement#face .ts-navbar__face|premium_light: seen 0 vs token 0.74 (colour error 0.11, off)
+Celebrations|VisualElement#face .ts-navbar__face|premium_light: seen 0 vs token 0.74 (colour error 0.113, off)
+Celebrations|VisualElement#box .ts-field|premium_light: seen 0.613 vs token 0.74 (colour error 0.031, off)
+Celebrations|VisualElement#nav-bar-body .ts-navbar__body|premium_light: seen 0 vs token 0.74 (colour error 0.171, off)
+Celebrations|VisualElement#box .ts-field|premium_light: seen 0.609 vs token 0.74 (colour error 0.012, off)
+Celebrations|VisualElement#face .ts-navbar__face|premium_light: seen 0.551 vs token 0.74 (colour error 0.079, off)
+Celebrations|VisualElement#box .ts-field|premium_light: seen 0.613 vs token 0.74 (colour error 0.031, off)
+Celebrations|VisualElement#nav-bar-body .ts-navbar__body|premium_light: seen 0 vs token 0.74 (colour error 0.171, off)
+Celebrations|VisualElement#nav-bar-body .ts-navbar__body|premium_light: seen 0.49 vs token 0.74 (colour error 0.088, off)
+Celebrations|VisualElement#face .ts-navbar__face|premium_light: seen 0.581 vs token 0.74 (colour error 0.079, off)
+Celebrations|VisualElement#box .ts-field|premium_light: seen 0.609 vs token 0.74 (colour error 0.012, off)
+Celebrations|VisualElement#face .ts-navbar__face|premium_light: seen 0.551 vs token 0.74 (colour error 0.079, off)
+Celebrations|VisualElement#nav-bar-body .ts-navbar__body|premium_light: seen 0 vs token 0.74 (colour error 0.168, off)
+Celebrations|VisualElement#face .ts-navbar__face|premium_light: seen 0 vs token 0.74 (colour error 0.113, off)
+Celebrations|TsBadge#chip .ts-badge|premium_light: seen 0.019 vs token 0.74 (colour error 0.497, off)
+Celebrations|VisualElement#face .ts-navbar__face|premium_light: seen 0 vs token 0.74 (colour error 0.113, off)
+Celebrations|VisualElement#face .ts-navbar__face|premium_light: seen 0 vs token 0.74 (colour error 0.11, off)
+TplAr|VisualElement#ts-topbar-top .ts-topbar__top|premium_light: seen 0.863 vs token 0.74 (colour error 0.111, off)
+DemoComponents|VisualElement#face .ts-navbar__face|premium_dark: seen 0 vs token 0.69 (colour error 0.184, off)
+DemoComponents|VisualElement#face .ts-navbar__face|premium_dark: seen 0 vs token 0.69 (colour error 0.612, off)
+DemoLevel4|VisualElement#ts-topbar-top .ts-topbar__top|premium_dark: seen 0.426 vs token 0.69 (colour error 0.232, off)
+DemoTopBars|VisualElement#ts-topbar-top .ts-topbar__top|premium_dark: seen 0.426 vs token 0.69 (colour error 0.231, off)
+DemoTopBars|VisualElement#ts-topbar-top .ts-topbar__top|premium_dark: seen 0.425 vs token 0.69 (colour error 0.241, off)
+DemoTopBars|VisualElement#ts-topbar-top .ts-topbar__top|premium_dark: seen 0.425 vs token 0.69 (colour error 0.232, off)
+DemoTopBarsMore|VisualElement#ts-topbar-top .ts-topbar__top|premium_dark: seen 0.426 vs token 0.69 (colour error 0.231, off)
+DemoTopBarsMore|VisualElement#ts-topbar-top .ts-topbar__top|premium_dark: seen 0.425 vs token 0.69 (colour error 0.246, off)
+DemoTopBarsMore|VisualElement#ts-topbar-top .ts-topbar__top|premium_dark: seen 0.426 vs token 0.69 (colour error 0.226, off)
+DemoTopBarsPage|TsPanelBar#ts-topbar-band .ts-panelbar|premium_dark: seen 0 vs token 0.69 (colour error 0.352, off)
+DemoTopBarsPage|VisualElement#ts-topbar-top .ts-topbar__top|premium_dark: seen 0.43 vs token 0.69 (colour error 0.136, off)
+DemoV12HomeBar|VisualElement#face .ts-navbar__face|premium_dark: seen 0 vs token 0.69 (colour error 0.143, off)
+DemoV12Item|VisualElement#ts-topbar-top .ts-topbar__top|premium_dark: seen 0.426 vs token 0.69 (colour error 0.241, off)
+DemoV12Controls|VisualElement#ts-topbar-top .ts-topbar__top|premium_dark: seen 0.426 vs token 0.69 (colour error 0.238, off)
+DemoV12Parts|VisualElement#v12-part-demo-hand .ts-surf|premium_dark: seen 0.477 vs token 0.69 (colour error 0.174, off)
+DemoMessages|TsTransfer#transfer-0 .ts-panel|premium_dark: seen 0.475 vs token 0.69 (colour error 0.097, off)
+DemoMessages|TsTransfer#transfer-1 .ts-panel|premium_dark: seen 0.477 vs token 0.69 (colour error 0.077, off)
+DemoItem|TsPanelBar#ts-topbar-band .ts-panelbar|premium_dark: seen 0 vs token 0.69 (colour error 0.043, off)
+DemoItem|TsBadge#mark .ts-badge|premium_dark: seen 1 vs token 0.69 (colour error 0.204, off)
+DemoItem|TsBadge#mark .ts-badge|premium_dark: seen 1 vs token 0.69 (colour error 0.196, off)
+DemoItem|TsBadge#mark .ts-badge|premium_dark: seen 1 vs token 0.69 (colour error 0.208, off)
+Helpers|VisualElement#face .ts-navbar__face|premium_dark: seen 0 vs token 0.69 (colour error 0.195, off)
+Helpers|VisualElement#face .ts-navbar__face|premium_dark: seen 0 vs token 0.69 (colour error 0.192, off)
+Helpers|VisualElement#face .ts-navbar__face|premium_dark: seen 0.029 vs token 0.69 (colour error 0.168, off)
+Helpers|VisualElement#face .ts-navbar__face|premium_dark: seen 0 vs token 0.69 (colour error 0.195, off)
+Helpers|VisualElement#face .ts-navbar__face|premium_dark: seen 0 vs token 0.69 (colour error 0.195, off)
+Helpers|VisualElement#face .ts-navbar__face|premium_dark: seen 0 vs token 0.69 (colour error 0.192, off)
+Helpers|VisualElement#face .ts-navbar__face|premium_dark: seen 0 vs token 0.69 (colour error 0.195, off)
+Helpers|VisualElement#face .ts-navbar__face|premium_dark: seen 0 vs token 0.69 (colour error 0.192, off)
+Helpers|VisualElement#face .ts-navbar__face|premium_dark: seen 0 vs token 0.69 (colour error 0.192, off)
+Helpers|VisualElement#face .ts-navbar__face|premium_dark: seen 0 vs token 0.69 (colour error 0.195, off)
+Helpers|VisualElement#face .ts-navbar__face|premium_dark: seen 0 vs token 0.69 (colour error 0.192, off)
+Helpers|VisualElement#face .ts-navbar__face|premium_dark: seen 0 vs token 0.69 (colour error 0.195, off)
+Helpers|VisualElement#face .ts-navbar__face|premium_dark: seen 0 vs token 0.69 (colour error 0.195, off)
+Helpers|VisualElement#face .ts-navbar__face|premium_dark: seen 0 vs token 0.69 (colour error 0.192, off)
+Helpers|VisualElement#face .ts-navbar__face|premium_dark: seen 0 vs token 0.69 (colour error 0.192, off)
+Celebrations|VisualElement#face .ts-navbar__face|premium_dark: seen 0 vs token 0.69 (colour error 0.195, off)
+Celebrations|VisualElement#face .ts-navbar__face|premium_dark: seen 0 vs token 0.69 (colour error 0.192, off)
+Celebrations|VisualElement#face .ts-navbar__face|premium_dark: seen 0 vs token 0.69 (colour error 0.192, off)
+Celebrations|VisualElement#face .ts-navbar__face|premium_dark: seen 0 vs token 0.69 (colour error 0.195, off)
+Celebrations|VisualElement#face .ts-navbar__face|premium_dark: seen 0 vs token 0.69 (colour error 0.195, off)
+Celebrations|VisualElement#face .ts-navbar__face|premium_dark: seen 0 vs token 0.69 (colour error 0.192, off)
+Celebrations|VisualElement#box .ts-field|premium_dark: seen 0.518 vs token 0.69 (colour error 0.212, off)
+Celebrations|VisualElement#nav-bar-body .ts-navbar__body|premium_dark: seen 0 vs token 0.69 (colour error 0.133, off)
+Celebrations|VisualElement#face .ts-navbar__face|premium_dark: seen 0 vs token 0.69 (colour error 0.054, off)
+Celebrations|VisualElement#face .ts-navbar__face|premium_dark: seen 0.029 vs token 0.69 (colour error 0.168, off)
+Celebrations|VisualElement#box .ts-field|premium_dark: seen 0.518 vs token 0.69 (colour error 0.212, off)
+Celebrations|VisualElement#nav-bar-body .ts-navbar__body|premium_dark: seen 0 vs token 0.69 (colour error 0.133, off)
+Celebrations|VisualElement#face .ts-navbar__face|premium_dark: seen 0 vs token 0.69 (colour error 0.054, off)
+Celebrations|VisualElement#face .ts-navbar__face|premium_dark: seen 0.029 vs token 0.69 (colour error 0.168, off)
+Celebrations|VisualElement#face .ts-navbar__face|premium_dark: seen 0.029 vs token 0.69 (colour error 0.168, off)
+Celebrations|VisualElement#nav-bar-body .ts-navbar__body|premium_dark: seen 0 vs token 0.69 (colour error 0.13, off)
+Celebrations|VisualElement#face .ts-navbar__face|premium_dark: seen 0 vs token 0.69 (colour error 0.192, off)
+Celebrations|TsBadge#chip .ts-badge|premium_dark: seen -0.148 vs token 0.69 (colour error 0.722, off)
+Celebrations|VisualElement#face .ts-navbar__face|premium_dark: seen 0 vs token 0.69 (colour error 0.192, off)
+Celebrations|VisualElement#face .ts-navbar__face|premium_dark: seen 0.014 vs token 0.69 (colour error 0.187, off)
+TplAr|VisualElement#ts-topbar-top .ts-topbar__top|premium_dark: seen 0.635 vs token 0.69 (colour error 0.009, off)
+TplAr|TsChip .ts-chip|premium_dark: seen 0.63 vs token 0.69 (colour error 0.018, off)
+DemoComponents|VisualElement#face .ts-navbar__face|playful_light: seen 0 vs token 0.64 (colour error 0.068, off)
+DemoComponents|VisualElement#face .ts-navbar__face|playful_light: seen 0 vs token 0.64 (colour error 0.54, off)
+DemoTopBarsPage|TsPanelBar#ts-topbar-band .ts-panelbar|playful_light: seen 0 vs token 0.64 (colour error 0.033, off)
+DemoV12HomeBar|VisualElement#face .ts-navbar__face|playful_light: seen 0 vs token 0.64 (colour error 0.193, off)
+DemoV12Parts|VisualElement#v12-part-demo-hand .ts-surf|playful_light: seen 1.009 vs token 0.64 (colour error 0.196, off)
+DemoMessages|TsTransfer#transfer-0 .ts-panel|playful_light: seen -0.2 vs token 0.64 (colour error 0.072, off)
+DemoMessages|TsTransfer#transfer-1 .ts-panel|playful_light: seen -0.292 vs token 0.64 (colour error 0.144, off)
+DemoItem|TsBadge#mark .ts-badge|playful_light: seen 1 vs token 0.64 (colour error 0.171, off)
+DemoItem|TsBadge#mark .ts-badge|playful_light: seen 1 vs token 0.64 (colour error 0.185, off)
+DemoItem|TsBadge#mark .ts-badge|playful_light: seen 1 vs token 0.64 (colour error 0.169, off)
+Helpers|VisualElement#face .ts-navbar__face|playful_light: seen 0 vs token 0.64 (colour error 0.128, off)
+Helpers|VisualElement#face .ts-navbar__face|playful_light: seen 0 vs token 0.64 (colour error 0.128, off)
+Helpers|VisualElement#face .ts-navbar__face|playful_light: seen 0.44 vs token 0.64 (colour error 0.103, off)
+Helpers|VisualElement#face .ts-navbar__face|playful_light: seen 0 vs token 0.64 (colour error 0.125, off)
+Helpers|VisualElement#face .ts-navbar__face|playful_light: seen 0 vs token 0.64 (colour error 0.128, off)
+Helpers|VisualElement#face .ts-navbar__face|playful_light: seen 0 vs token 0.64 (colour error 0.128, off)
+Helpers|VisualElement#face .ts-navbar__face|playful_light: seen 0 vs token 0.64 (colour error 0.128, off)
+Helpers|VisualElement#face .ts-navbar__face|playful_light: seen 0 vs token 0.64 (colour error 0.128, off)
+Helpers|VisualElement#face .ts-navbar__face|playful_light: seen 0 vs token 0.64 (colour error 0.128, off)
+Helpers|VisualElement#face .ts-navbar__face|playful_light: seen 0 vs token 0.64 (colour error 0.128, off)
+Helpers|VisualElement#face .ts-navbar__face|playful_light: seen 0 vs token 0.64 (colour error 0.128, off)
+Helpers|VisualElement#face .ts-navbar__face|playful_light: seen 0 vs token 0.64 (colour error 0.128, off)
+Helpers|VisualElement#face .ts-navbar__face|playful_light: seen 0 vs token 0.64 (colour error 0.125, off)
+Helpers|VisualElement#face .ts-navbar__face|playful_light: seen 0 vs token 0.64 (colour error 0.125, off)
+Helpers|VisualElement#face .ts-navbar__face|playful_light: seen 0 vs token 0.64 (colour error 0.128, off)
+Celebrations|VisualElement#face .ts-navbar__face|playful_light: seen 0 vs token 0.64 (colour error 0.128, off)
+Celebrations|VisualElement#face .ts-navbar__face|playful_light: seen 0 vs token 0.64 (colour error 0.128, off)
+Celebrations|VisualElement#face .ts-navbar__face|playful_light: seen 0 vs token 0.64 (colour error 0.125, off)
+Celebrations|VisualElement#face .ts-navbar__face|playful_light: seen 0 vs token 0.64 (colour error 0.125, off)
+Celebrations|VisualElement#face .ts-navbar__face|playful_light: seen 0 vs token 0.64 (colour error 0.128, off)
+Celebrations|VisualElement#face .ts-navbar__face|playful_light: seen 0 vs token 0.64 (colour error 0.128, off)
+Celebrations|VisualElement#box .ts-field|playful_light: seen 0.52 vs token 0.64 (colour error 0.027, off)
+Celebrations|VisualElement#face .ts-navbar__face|playful_light: seen 0.42 vs token 0.64 (colour error 0.104, off)
+Celebrations|VisualElement#box .ts-field|playful_light: seen 0.519 vs token 0.64 (colour error 0.011, off)
+Celebrations|VisualElement#face .ts-navbar__face|playful_light: seen 0.42 vs token 0.64 (colour error 0.104, off)
+Celebrations|VisualElement#box .ts-field|playful_light: seen 0.52 vs token 0.64 (colour error 0.027, off)
+Celebrations|VisualElement#face .ts-navbar__face|playful_light: seen 0.44 vs token 0.64 (colour error 0.103, off)
+Celebrations|VisualElement#nav-bar-body .ts-navbar__body|playful_light: seen 0.404 vs token 0.64 (colour error 0.089, off)
+Celebrations|VisualElement#face .ts-navbar__face|playful_light: seen 0.44 vs token 0.64 (colour error 0.105, off)
+Celebrations|VisualElement#box .ts-field|playful_light: seen 0.519 vs token 0.64 (colour error 0.011, off)
+Celebrations|VisualElement#face .ts-navbar__face|playful_light: seen 0.42 vs token 0.64 (colour error 0.104, off)
+Celebrations|TsBadge#chip .ts-badge|playful_light: seen -0.006 vs token 0.64 (colour error 0.667, off)
+Celebrations|VisualElement#face .ts-navbar__face|playful_light: seen 0 vs token 0.64 (colour error 0.128, off)
+Celebrations|VisualElement#face .ts-navbar__face|playful_light: seen 0 vs token 0.64 (colour error 0.128, off)
+Celebrations|VisualElement#face .ts-navbar__face|playful_light: seen 0 vs token 0.64 (colour error 0.128, off)
+TplAr|VisualElement#ts-topbar-top .ts-topbar__top|playful_light: seen 0.802 vs token 0.64 (colour error 0.145, off)
+DemoComponents|VisualElement#face .ts-navbar__face|playful_dark: seen 0 vs token 0.75 (colour error 0.162, off)
+DemoComponents|VisualElement#face .ts-navbar__face|playful_dark: seen 0 vs token 0.75 (colour error 0.641, off)
+DemoLevel4|VisualElement#ts-topbar-top .ts-topbar__top|playful_dark: seen 0.552 vs token 0.75 (colour error 0.184, off)
+DemoTopBars|VisualElement#ts-topbar-top .ts-topbar__top|playful_dark: seen 0.552 vs token 0.75 (colour error 0.183, off)
+DemoTopBars|VisualElement#ts-topbar-top .ts-topbar__top|playful_dark: seen 0.55 vs token 0.75 (colour error 0.191, off)
+DemoTopBars|VisualElement#ts-topbar-top .ts-topbar__top|playful_dark: seen 0.552 vs token 0.75 (colour error 0.176, off)
+DemoTopBarsMore|VisualElement#ts-topbar-top .ts-topbar__top|playful_dark: seen 0.552 vs token 0.75 (colour error 0.185, off)
+DemoTopBarsMore|VisualElement#ts-topbar-top .ts-topbar__top|playful_dark: seen 0.55 vs token 0.75 (colour error 0.197, off)
+DemoTopBarsMore|VisualElement#ts-topbar-top .ts-topbar__top|playful_dark: seen 0.552 vs token 0.75 (colour error 0.175, off)
+DemoTopBarsPage|TsPanelBar#ts-topbar-band .ts-panelbar|playful_dark: seen 0 vs token 0.75 (colour error 0.341, off)
+DemoTopBarsPage|VisualElement#ts-topbar-top .ts-topbar__top|playful_dark: seen 0.515 vs token 0.75 (colour error 0.117, off)
+DemoV12HomeBar|VisualElement#face .ts-navbar__face|playful_dark: seen 0 vs token 0.75 (colour error 0.112, off)
+DemoV12Item|VisualElement#ts-topbar-top .ts-topbar__top|playful_dark: seen 0.55 vs token 0.75 (colour error 0.192, off)
+DemoV12Controls|VisualElement#ts-topbar-top .ts-topbar__top|playful_dark: seen 0.551 vs token 0.75 (colour error 0.189, off)
+DemoV12Parts|VisualElement#v12-part-demo-hand .ts-surf|playful_dark: seen 0.561 vs token 0.75 (colour error 0.143, off)
+DemoMessages|TsTransfer#transfer-0 .ts-panel|playful_dark: seen 0.519 vs token 0.75 (colour error 0.087, off)
+DemoMessages|TsTransfer#transfer-1 .ts-panel|playful_dark: seen 0.517 vs token 0.75 (colour error 0.07, off)
+DemoItem|TsPanelBar#ts-topbar-band .ts-panelbar|playful_dark: seen 0 vs token 0.75 (colour error 0.112, off)
+DemoItem|TsBadge#mark .ts-badge|playful_dark: seen 1 vs token 0.75 (colour error 0.144, off)
+DemoItem|TsBadge#mark .ts-badge|playful_dark: seen 1 vs token 0.75 (colour error 0.138, off)
+DemoItem|TsBadge#mark .ts-badge|playful_dark: seen 1 vs token 0.75 (colour error 0.146, off)
+Helpers|VisualElement#face .ts-navbar__face|playful_dark: seen 0 vs token 0.75 (colour error 0.171, off)
+Helpers|VisualElement#face .ts-navbar__face|playful_dark: seen 0 vs token 0.75 (colour error 0.171, off)
+Helpers|VisualElement#face .ts-navbar__face|playful_dark: seen 0.051 vs token 0.75 (colour error 0.134, off)
+Helpers|VisualElement#face .ts-navbar__face|playful_dark: seen 0 vs token 0.75 (colour error 0.171, off)
+Helpers|VisualElement#face .ts-navbar__face|playful_dark: seen 0 vs token 0.75 (colour error 0.171, off)
+Helpers|VisualElement#face .ts-navbar__face|playful_dark: seen 0 vs token 0.75 (colour error 0.171, off)
+Helpers|VisualElement#face .ts-navbar__face|playful_dark: seen 0 vs token 0.75 (colour error 0.171, off)
+Helpers|VisualElement#face .ts-navbar__face|playful_dark: seen 0 vs token 0.75 (colour error 0.171, off)
+Helpers|VisualElement#face .ts-navbar__face|playful_dark: seen 0 vs token 0.75 (colour error 0.171, off)
+Helpers|VisualElement#face .ts-navbar__face|playful_dark: seen 0 vs token 0.75 (colour error 0.171, off)
+Helpers|VisualElement#face .ts-navbar__face|playful_dark: seen 0 vs token 0.75 (colour error 0.171, off)
+Helpers|VisualElement#face .ts-navbar__face|playful_dark: seen 0 vs token 0.75 (colour error 0.171, off)
+Helpers|VisualElement#face .ts-navbar__face|playful_dark: seen 0 vs token 0.75 (colour error 0.171, off)
+Helpers|VisualElement#face .ts-navbar__face|playful_dark: seen 0 vs token 0.75 (colour error 0.171, off)
+Helpers|VisualElement#face .ts-navbar__face|playful_dark: seen 0 vs token 0.75 (colour error 0.171, off)
+Celebrations|VisualElement#face .ts-navbar__face|playful_dark: seen 0 vs token 0.75 (colour error 0.171, off)
+Celebrations|VisualElement#face .ts-navbar__face|playful_dark: seen 0 vs token 0.75 (colour error 0.171, off)
+Celebrations|VisualElement#face .ts-navbar__face|playful_dark: seen 0 vs token 0.75 (colour error 0.171, off)
+Celebrations|VisualElement#face .ts-navbar__face|playful_dark: seen 0 vs token 0.75 (colour error 0.171, off)
+Celebrations|VisualElement#face .ts-navbar__face|playful_dark: seen 0 vs token 0.75 (colour error 0.171, off)
+Celebrations|VisualElement#face .ts-navbar__face|playful_dark: seen 0 vs token 0.75 (colour error 0.171, off)
+Celebrations|VisualElement#box .ts-field|playful_dark: seen 0.565 vs token 0.75 (colour error 0.223, off)
+Celebrations|VisualElement#face .ts-navbar__face|playful_dark: seen 0.05 vs token 0.75 (colour error 0.134, off)
+Celebrations|VisualElement#face .ts-navbar__face|playful_dark: seen 0.05 vs token 0.75 (colour error 0.134, off)
+Celebrations|VisualElement#box .ts-field|playful_dark: seen 0.565 vs token 0.75 (colour error 0.223, off)
+Celebrations|VisualElement#face .ts-navbar__face|playful_dark: seen 0.051 vs token 0.75 (colour error 0.134, off)
+Celebrations|VisualElement#face .ts-navbar__face|playful_dark: seen 0.051 vs token 0.75 (colour error 0.134, off)
+Celebrations|VisualElement#face .ts-navbar__face|playful_dark: seen 0.05 vs token 0.75 (colour error 0.134, off)
+Celebrations|TsBadge#chip .ts-badge|playful_dark: seen 0.192 vs token 0.75 (colour error 0.725, off)
+Celebrations|VisualElement#face .ts-navbar__face|playful_dark: seen 0 vs token 0.75 (colour error 0.171, off)
+Celebrations|VisualElement#face .ts-navbar__face|playful_dark: seen 0 vs token 0.75 (colour error 0.171, off)
+Celebrations|VisualElement#face .ts-navbar__face|playful_dark: seen 0 vs token 0.75 (colour error 0.171, off)
+TplAr|VisualElement#ts-topbar-top .ts-topbar__top|playful_dark: seen 0.56 vs token 0.75 (colour error 0.007, off)
+  Expected: <empty>
+  But was:  < "DemoComponents|VisualElement#face .ts-navbar__face|premium_light: seen 0 vs token 0.74 (colour error 0.055, off)", "DemoComponents|VisualElement#face .ts-navbar__face|premium_light: seen 0 vs token 0.74 (colour error 0.624, off)", "DemoComponents|VisualElement#face .ts-navbar__face|premium_light: seen 0.792 vs token 0.74 (colour error 0.006, off)", "DemoV12HomeBar|VisualElement#face .ts-navbar__face|premium_light: seen 0 vs token 0.74 (colour error 0.165, off)", "DemoV12Controls|TsButton#v12-map .ts-btn|premium_light: seen 0.803 vs token 0.74 (colour error 0.005, off)", "DemoV12Parts|VisualElement#v12-part-demo-hand .ts-surf|premium_light: seen 1.009 vs token 0.74 (colour error 0.143, off)", "DemoMessages|TsTransfer#transfer-0 .ts-panel|premium_light: seen -0.248 vs token 0.74 (colour error 0.061, off)", "DemoMessages|TsTransfer#transfer-1 .ts-panel|premium_light: seen -0.365 vs token 0.74 (colour error 0.115, off)", "DemoItem|TsBadge#mark .ts-badge|premium_light: seen 1 vs token 0.74 (colour error 0.116, off)", "DemoItem|TsBadge#mark .ts-badge|premium_light: seen 1 vs token 0.74 (colour error 0.132, off)"... >
+]]></message>
+                <stack-trace><![CDATA[at TileStories.Tests.GlassSeenSceneTests+<EverySurfacePart_IsSeenAtTheOneGlass_OnTheDemoPages_InTheFourLooks>d__52.MoveNext () [0x00343] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\AppShell\Tests\PlayMode\GlassSeenSceneTests.cs:339
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+[Waits] UntilSettled hit its cap 1 times: SearchSceneFixture's ready wait: 9 markers revealing
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 2 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

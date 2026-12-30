@@ -21,10 +21,10 @@ namespace TileStories.Services
             Pill = new TsBadge(AppWords.Get("soon_pill").ToUpperInvariant(), "soon") { name = "pill" };
             Pill.AddToClassList(Block + "__pill");
             Add(Pill);
-            Title = new TsText(title, "title") { name = "title", Align = "start" };
+            Title = new TsText(title, "title") { name = "title" };
             Title.AddToClassList(Block + "__title");
             Add(Title);
-            Line = new TsText(line, "body") { name = "line", Align = "start" };
+            Line = new TsText(line, "body") { name = "line" };
             Line.AddToClassList(Block + "__line");
             Add(Line);
             Actions = new VisualElement { name = "actions" };

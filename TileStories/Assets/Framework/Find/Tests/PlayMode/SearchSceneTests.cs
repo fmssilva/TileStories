@@ -132,13 +132,13 @@ namespace TileStories.Tests
             Assert.IsTrue(Host.Tray.IsOpen, "Filters opens the tray");
             yield return Capture("FilterTray");
 
-            Press(Host.Tray.Root.Q<Toggle>("facet-Category-military"));
+            Press(Host.Tray.Root.Q<TsChip>("facet-Category-military"));
             yield return null;
             CollectionAssert.AreEquivalent(Military, Host.State.Ids, "a category chip alone");
             CollectionAssert.AreEquivalent(Military, MarkersAt(1f));
             Assert.IsTrue(Host.SearchBar.FiltersOn && Host.SearchBar.FilterCount == 1, "the Filters tool is on while a filter is");
 
-            Press(Host.Tray.Root.Q<Toggle>("facet-Badge-intact"));
+            Press(Host.Tray.Root.Q<TsChip>("facet-Badge-intact"));
             yield return null;
             CollectionAssert.IsEmpty(Host.State.Ids, "an empty intersection shows nothing");
             Assert.IsTrue(Host.List.EmptyShown);
@@ -149,7 +149,7 @@ namespace TileStories.Tests
             Press(Host.List.Root.Q<Button>("results-relax"));
             yield return null;
             Assert.IsFalse(Host.Tray.Selection.IsActive(FacetGroup.Category, "military"), "the relax button removed that filter");
-            Assert.IsFalse(Host.Tray.Root.Q<Toggle>("facet-Category-military").value, "its chip shows it");
+            Assert.IsFalse(Host.Tray.Root.Q<TsChip>("facet-Category-military").On, "its chip shows it");
             Assert.Greater(Host.State.Ids.Count, 0, "results are back");
             Assert.IsTrue(Host.State.Results.All(r => r.Poi.badge_category == "intact"), "only the Badge filter remains");
 
@@ -336,7 +336,7 @@ namespace TileStories.Tests
             yield return null;
             Press(Host.Root.Q<Button>("search-filters"));
             yield return null;
-            Press(Host.Tray.Root.Q<Toggle>("facet-Category-military"));
+            Press(Host.Tray.Root.Q<TsChip>("facet-Category-military"));
             yield return null;
 
             string text = System.IO.File.ReadAllText(file);
@@ -380,7 +380,8 @@ namespace TileStories.Tests
             Assert.IsNotNull(name, "a result row is drawn");
             foreach (var backdrop in new[] { Color.black, Color.white })
             {
-                Color surface = panel.resolvedStyle.backgroundColor;
+                var volume = panel.hierarchy.Children().OfType<TsVolume>().FirstOrDefault();
+                Color surface = volume != null && volume.FaceColour.a > 0f ? volume.FaceColour : panel.resolvedStyle.backgroundColor;
                 Color composed = Color.Lerp(backdrop, new Color(surface.r, surface.g, surface.b), surface.a);
                 Assert.GreaterOrEqual(UIAccessibility.ContrastRatio(name.resolvedStyle.color, composed), UIAccessibility.MinRatioNormalText,
                     "result text on the panel over a " + (backdrop == Color.black ? "dark" : "bright") + " camera image");
@@ -389,7 +390,7 @@ namespace TileStories.Tests
             var controls = new List<VisualElement>
             {
                 Host.Root.Q<Button>("search-filters"),
-                Host.ViewModes.Root.Q<Button>("view-mode-List"), Host.Tray.Root.Q<Toggle>("facet-Category-military"),
+                Host.ViewModes.Root.Q<Button>("view-mode-List"), Host.Tray.Root.Q<TsChip>("facet-Category-military"),
                 Host.Root.Q("result-row-" + Host.List.Rows[0].PoiId),
             };
             foreach (var c in controls)

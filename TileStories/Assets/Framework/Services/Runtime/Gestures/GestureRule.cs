@@ -10,6 +10,9 @@ namespace TileStories.Services
         public const float CarryHold = 0.35f;
         public const float CarrySlop = 8f;
         public const float RulerSlop = 6f;
+        // the other gesture parts' thresholds, one table (LongPress, SwipeGrabRule, SwipePageRule keep their names pointing here)
+        public const float LongPressSeconds = 0.5f, LongPressSlop = 12f, SwipeSlop = 10f;
+        public const float PageMinTravelShare = 0.2f, PageMinSideways = 2f, PageEdgeResistance = 0.3f;
         public const float WheelNotchesPerDoubling = 12f;
 
         public enum HoldStep { Waiting, HandedOff, Due }

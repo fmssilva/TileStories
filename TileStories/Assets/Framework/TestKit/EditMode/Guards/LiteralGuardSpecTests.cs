@@ -73,7 +73,7 @@ namespace TileStories.Editor.Tests
         }
 
         [TestCase("Framework/Services/Runtime/Ui/Components/Button/Button.uss", "", true, GuardFileKind.Uss)]
-        [TestCase("Framework/Find/Runtime/Screen/Search/SearchUI.uss", "", true, GuardFileKind.Uss)]
+        [TestCase("Framework/WallTime/Runtime/Control/Screen/TimeControl.uss", "", true, GuardFileKind.Uss)]
         [TestCase("Framework/Services/Runtime/Ui/Components/Chip/ChipView.cs", "", true, GuardFileKind.CSharpView)]
         [TestCase("Framework/Media/Runtime/Page/MediaGallery.uss", "", true, GuardFileKind.Uss)]
         [TestCase("Framework/Wall/Runtime/OnTap/World/OnTapView.cs", "using UnityEngine.UIElements;", true, GuardFileKind.CSharpView)]

@@ -116,7 +116,7 @@ namespace TileStories.Services
                 _stack = new VisualElement { name = "place-float-stack", pickingMode = PickingMode.Ignore };
                 _row = new VisualElement { name = RowName, pickingMode = PickingMode.Ignore };
                 BuildPanel(keys);
-                TsTap.Hook(_face, () => BodyTapped?.Invoke(), look: TsTap.Looks.None);
+                TsTap.Hook(_face, () => BodyTapped?.Invoke());
             }
             ButtonStates.Hook(this, () => { _rampAt = -1; schedule.Execute(Lay); });
             RegisterCallback<AttachToPanelEvent>(_ =>
@@ -252,7 +252,7 @@ namespace TileStories.Services
         private TsIconButton MakeKey(PlaceFloatKey k)
         {
             string action = k.Action;
-            var btn = new TsIconButton(k.Icon, "glass", "m", () => Pressed?.Invoke(action)) { Role = k.Role, name = "place-float-" + action, Cta = k.Cta };
+            var btn = new TsIconButton(k.Icon, clicked: () => Pressed?.Invoke(action)) { Role = k.Role, name = "place-float-" + action, Cta = k.Cta };
             _keys.Add(btn);
             _actions.Add(action);
             return btn;
@@ -370,7 +370,7 @@ namespace TileStories.Services
                 var pic = _picBalloon;
                 _picBalloon.Path = (from, knot) => PlaceFloatRule.TieS(from, pic.Centre, Foot(pic));
                 Add(_picBalloon);
-                TsTap.Hook(frame, () => BodyTapped?.Invoke(), look: TsTap.Looks.None);
+                TsTap.Hook(frame, () => BodyTapped?.Invoke());
             }
             var body = FullBalloonView.Body();
             body.name = "place-float-body";
@@ -384,14 +384,13 @@ namespace TileStories.Services
             words.RegisterCallback<GeometryChangedEvent>(_ => FitBody(words, body));
             _main = new FullBalloonView(body) { CapDeg = BodyCapDeg, LineWidth = LinePx, name = "place-float-main" };
             Add(_main);
-            TsTap.Hook(body, () => BodyTapped?.Invoke(), look: TsTap.Looks.None);
+            TsTap.Hook(body, () => BodyTapped?.Invoke());
             Add(_knot);
             var tapes = new VisualElement { name = "place-float-tapes", pickingMode = PickingMode.Ignore };
             tapes.AddToClassList(FullBalloonView.Block);
             foreach (var t in _ties) tapes.Add(t.TapePart);
             Add(tapes);
             Kinds.AddToClassList(Block + "__scroll");
-            Kinds.style.position = Position.Absolute;
             Add(Kinds);
             _split = Centre + new Vector2(0, BodyH / 2 + _layout.KnotGap);
             Lay();
@@ -452,7 +451,9 @@ namespace TileStories.Services
             (_rampAt, _rampH) = (y0, h);
             theme.TryColour(InkToken, out var ink);
             theme.TryColour(Ink2Token, out var ink2);
-            theme.TryColour(GroundToken, out var ground);
+            // no picture: the plate is the one glass (its volume, seen at its token), the ramp reads the glass tint under the words
+            bool glass = _words.Picture == null;
+            if (!SurfaceRule.TryGlass(theme, SurfaceRule.GlassTint, out var ground)) theme.TryColour(GroundToken, out ground);
             int W = Mathf.Max(8, Mathf.RoundToInt(_width * BakeK)), H = Mathf.Max(8, Mathf.RoundToInt(h * BakeK));
             var px = _words.Picture != null ? Cover(_words.Picture, W, H, _width / h) : Fill(W, H, ground);
             var samples = new List<int[]>();
@@ -474,7 +475,8 @@ namespace TileStories.Services
             }
             _rampTex.SetPixels32(px);
             _rampTex.Apply();
-            _face.image = _rampTex;
+            TsSurface.Glass(_face, glass);
+            _face.image = glass ? null : _rampTex;
             _face.MarkDirtyRepaint();
         }
 

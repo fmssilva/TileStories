@@ -50,13 +50,13 @@ namespace TileStories.Card
             StampStar = new TsIcon(TsIcons.Rating);
             Stamp.Add(StampStar);
             var beside = new TsBeside(Stamp, centred: true);
-            Series = new TsText("", "caption") { Quiet = true };
+            Series = new TsText("", "caption");
             ItemName = new TsText("", "heading");
             beside.Add(Series);
             beside.Add(ItemName);
             Tile.Add(beside);
-            Add = new TsButton("", "main", "m", Collect) { name = "card-collect-add" };
-            Progress = new TsText("", "caption") { Quiet = true };
+            Add = new TsButton("", clicked: Collect) { name = "card-collect-add" };
+            Progress = new TsText("", "caption");
             Bar = new TsProgress("bar", 0f);
             var column = new TsGrid(1) { Spaced = true };
             column.Put(Tile);

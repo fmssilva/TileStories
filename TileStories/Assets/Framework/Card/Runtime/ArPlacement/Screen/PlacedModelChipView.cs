@@ -32,7 +32,7 @@ namespace TileStories.Card
             Root = new TsChipRow(true) { name = "poi-card-chip", FadeOff = true };
             Words = new TsChip("", "suggestion", clicked: OpenThePlacingCard) { name = "poi-card-chip-words" };
             Text = Words.Q<Label>("words");
-            RemoveButton = new TsIconButton(TsIcons.Trash, "glass", "s", Remove) { name = "poi-card-chip-remove" };
+            RemoveButton = new TsIconButton(TsIcons.Trash, clicked: Remove) { name = "poi-card-chip-remove" };
             Root.Add(Words);
             Root.Add(RemoveButton);
             Root.style.display = DisplayStyle.None;

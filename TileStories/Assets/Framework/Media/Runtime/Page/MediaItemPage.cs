@@ -149,7 +149,7 @@ namespace TileStories.Media
 
         private void DrawModel()
         {
-            Model = new ModelPiece(_preview, Record, _media?.Settings.item.stage_3d ?? "", PlaceText.Visitor);
+            Model = new ModelPiece(_preview, Record, _media?.Settings.item.stage_3d ?? MediaKitDefaults.Stage3d, PlaceText.Visitor); // the App tab row (MediaKitRule.LookFields)
             Item.UseStage(true);
             Model.PartChosen += ShowPart;
             Model.StopShown += ShowStop;
@@ -454,8 +454,8 @@ namespace TileStories.Media
                 string.Format(AppWords.Get("md_soon_line"), place, count));
             string shortName = PlaceText.Visitor.Of(_media?.PlaceOf(subject)?.short_name);
             string seeAll = shortName != "" ? string.Format(AppWords.Get("md_soon_see_short"), shortName, count) : string.Format(AppWords.Get("md_soon_see_all"), count);
-            empty.Actions.Add(new TsButton(seeAll, "main", "m", SeeAll) { name = "see-all", Icon = TsIcons.Gallery });
-            empty.Actions.Add(new TsButton(AppWords.Get("md_soon_back"), "glass", "m", View.GoBack) { name = "soon-back", Icon = TsIcons.Back });
+            empty.Actions.Add(new TsButton(seeAll, clicked: SeeAll) { name = "see-all", Icon = TsIcons.Gallery });
+            empty.Actions.Add(new TsButton(AppWords.Get("md_soon_back"), clicked: View.GoBack) { Act = TsButton.SecondaryAct, name = "soon-back", Icon = TsIcons.Back });
             if (from == null) return;
             var source = new TsText(Name(from) + PointOf(from, missing.From), "caption") { name = "soon-from-name", pickingMode = PickingMode.Ignore, Lead = true };
             var row = TsItemPanel.InfoRow(new TsText(AppWords.Get("md_soon_from"), "caption") { pickingMode = PickingMode.Ignore }, source);
@@ -510,15 +510,15 @@ namespace TileStories.Media
                 {
                     bool parts = command.Id == KindCommandsRule.Parts;
                     string words = string.Format(AppWords.Get("md_count"), AppWords.Get(parts ? "md_key_parts" : "md_key_tour"), command.Count);
-                    var key = new TsButton(words, "outline", "s", parts ? () => UseParts(!Model.PartsOn) : ToggleTour)
-                        { name = parts ? "key-parts" : "key-tour", Icon = parts ? TsIcons.Points : TsIcons.GuidedTour, Form = ButtonStateRule.FormChecked };
+                    var key = new TsButton(words, clicked: parts ? () => UseParts(!Model.PartsOn) : ToggleTour)
+                        { Act = TsButton.SecondaryAct, Minor = true, name = parts ? "key-parts" : "key-tour", Icon = parts ? TsIcons.Points : TsIcons.GuidedTour, Toggle = true };
                     key.AddToClassList(TsCommandRows.KeyClass);
                     if (parts) PartsKey = key; else TourKey = key;
                     KindRow.Add(key);
                 }
                 else if (command.Id == KindCommandsRule.TurnWithPhone && Panorama != null)
                 {
-                    TurnKey = new TsIconButton(TsIcons.TurnPhone, "glass", "m", UseGyro) { name = "turn-with-phone", Label = AppWords.Get("md_turn_with_phone"), Form = ButtonStateRule.FormChecked, Strong = Panorama.GyroOn };
+                    TurnKey = new TsIconButton(TsIcons.TurnPhone, clicked: UseGyro) { name = "turn-with-phone", Label = AppWords.Get("md_turn_with_phone"), Toggle = true, Strong = Panorama.GyroOn };
                     TurnKey.AddToClassList(TsCommandRows.KeyClass);
                     KindRow.Add(TurnKey);
                 }
@@ -546,8 +546,8 @@ namespace TileStories.Media
                 string words = AppWords.Get("md_slot_" + slot.Id);
                 if (slot.Count > 0) words = string.Format(AppWords.Get("md_count"), words, slot.Count);
                 bool full = slot.Id == CommonSlotsRule.Full || slot.Id == CommonSlotsRule.StepIn;
-                var button = new TsIconButton(IconOf(slot.Id), "glass", "m", full ? Item.ToggleFull : slot.Id == CommonSlotsRule.OnTheWall ? Item.TogglePlace : null)
-                    { name = "slot-" + slot.Id, Label = words, Cta = slot.Id == CommonSlotsRule.OnTheWall, Form = ButtonStateRule.FormChecked };
+                var button = new TsIconButton(IconOf(slot.Id), clicked: full ? Item.ToggleFull : slot.Id == CommonSlotsRule.OnTheWall ? Item.TogglePlace : null)
+                    { name = "slot-" + slot.Id, Label = words, Cta = slot.Id == CommonSlotsRule.OnTheWall, Toggle = true };
                 if (slot.Id == CommonSlotsRule.Animate || slot.Id == CommonSlotsRule.Compose || slot.Id == CommonSlotsRule.OnTheWall) button.Animate(IconOf(slot.Id));
                 if (slot.Id == CommonSlotsRule.Full) Item.FullKey(button);
                 else if (slot.Id == CommonSlotsRule.OnTheWall) Item.PlaceKey(button);

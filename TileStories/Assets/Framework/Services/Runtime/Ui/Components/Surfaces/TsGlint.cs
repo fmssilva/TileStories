@@ -1,6 +1,7 @@
 // The glass glints child (AT-236/238): GlintRule's lights, before the hand line.
 // Every value a --ts-glint-* token (0 or clear = off); on a level surface the volume's LinePick says which light it wears (light line, disc arc,
 // state halo, Playful's CTA ticks at a corner, never on a disc: U-KIT-FIX-C); it draws the volume's outline on top, above the CTA's lights.
+// The light line is a curved glint along the part's rounded top edge (GlintRule.TopAt), in every look.
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -10,7 +11,7 @@ namespace TileStories.Services
     public partial class TsGlint : VisualElement
     {
         public const string Block = "ts-glint";
-        private const float StrokeWidth = 3f;
+        private static float StrokeWidth => KitTheme.Number("--ts-line-glint-pen-width");
 
         private GlintSpec _spec;
         private Color _line, _state;
@@ -140,7 +141,7 @@ namespace TileStories.Services
             var origin = new Vector2(-b.borderLeftWidth, -b.borderTopWidth);
             if (Volume() is { Outline: { } outline } volume) Outline(mgc, volume, outline);
             if (shape.State is { } state) State(mgc, state, origin);
-            foreach (var line in shape.Lines) Line(mgc, line, origin, _line, null, Volume());
+            foreach (var line in shape.Lines) Curve(mgc, line, origin, _line, Volume());
             foreach (var arc in shape.Arcs) Arc(mgc, arc, origin);
             if (Volume()?.Pick is { Halo: HaloKind.Cta } && ThemeController.IsPlayful(this) && !Round(host)) Ticks(mgc, origin + new Vector2(host.layout.width, 0f));
             if (_spec.Halo.a > 0f && _spec.HaloSize > 0f)
@@ -149,18 +150,11 @@ namespace TileStories.Services
             foreach (var stroke in shape.Strokes) Stroke(mgc, stroke, origin);
         }
 
-        private static void Line(MeshGenerationContext mgc, GlintLine line, Vector2 o, Color colour, Color? middle = null, TsVolume bent = null)
+        private static void Line(MeshGenerationContext mgc, GlintLine line, Vector2 o, Color colour, Color? middle)
         {
             var xs = new System.Collections.Generic.List<float>();
             if (line.Fade != null) foreach (var stop in line.Fade) xs.Add(Mathf.Clamp01(stop.x));
             if (xs.Count == 0) { xs.Add(0f); xs.Add(1f); }
-            float span = line.X1 - line.X0;
-            bool hand = bent?.HandShape() != null;
-            if ((bent is { Bent: true } || hand) && span > 0f)
-            {
-                for (float x = 0f; x < 1f; x += bent.EdgeStep / span) if (!xs.Contains(x)) xs.Add(x);
-                xs.Sort();
-            }
             if (middle != null && !xs.Contains(0.5f)) { xs.Add(0.5f); xs.Sort(); }
             float y0 = o.y + Mathf.Max(0f, line.Y), y1 = y0 + Mathf.Max(0.5f, line.Width);
             var verts = new Vertex[xs.Count * 2];
@@ -170,12 +164,53 @@ namespace TileStories.Services
                 float x = o.x + Mathf.Lerp(line.X0, line.X1, xs[i]);
                 var c = middle is { } m ? Color.Lerp(colour, m, 1f - Mathf.Abs(xs[i] - 0.5f) * 4f) : colour;
                 c.a *= line.Alpha * GlintRule.StopAt(line.Fade, xs[i]);
-                float drop = bent != null ? bent.EdgeAt(x - o.x) : 0f;
-                var moved = hand ? bent.ShiftAt(x, y0) : Vector2.zero;
-                verts[i * 2] = new Vertex { position = new Vector3(x + moved.x, y0 + drop + moved.y, Vertex.nearZ), tint = c };
-                verts[i * 2 + 1] = new Vertex { position = new Vector3(x + moved.x, y1 + drop + moved.y, Vertex.nearZ), tint = c };
+                verts[i * 2] = new Vertex { position = new Vector3(x, y0, Vertex.nearZ), tint = c };
+                verts[i * 2 + 1] = new Vertex { position = new Vector3(x, y1, Vertex.nearZ), tint = c };
             }
             for (int i = 0; i < xs.Count - 1; i++)
+            {
+                int v = i * 2, k = i * 6;
+                idx[k] = (ushort)v; idx[k + 1] = (ushort)(v + 2); idx[k + 2] = (ushort)(v + 3);
+                idx[k + 3] = (ushort)v; idx[k + 4] = (ushort)(v + 3); idx[k + 5] = (ushort)(v + 1);
+            }
+            var mesh = mgc.Allocate(verts.Length, idx.Length);
+            mesh.SetAllVertices(verts);
+            mesh.SetAllIndices(idx);
+        }
+
+        private void Curve(MeshGenerationContext mgc, GlintLine line, Vector2 o, Color colour, TsVolume bent)
+        {
+            var host = parent;
+            var b = host.resolvedStyle;
+            var edge = GlintRule.GlintEdge(host.layout.width, host.layout.height, b.borderTopLeftRadius, b.borderTopRightRadius, line);
+            float span = line.X1 - line.X0;
+            if (span <= 0f || edge.W <= 0f) return;
+            var ts = new System.Collections.Generic.List<float>();
+            for (float t = 0f; t < 1f; t += VolumeRule.Step / span) ts.Add(t);
+            ts.Add(1f);
+            if (line.Fade != null) foreach (var stop in line.Fade) if (!ts.Contains(Mathf.Clamp01(stop.x))) ts.Add(Mathf.Clamp01(stop.x));
+            ts.Sort();
+            float half = Mathf.Max(0.5f, line.Width) / 2f;
+            bool hand = bent?.HandShape() != null;
+            Vector2 At(float x) => new(x, GlintRule.TopAt(edge, x));
+            var verts = new Vertex[ts.Count * 2];
+            var idx = new ushort[(ts.Count - 1) * 6];
+            for (int i = 0; i < ts.Count; i++)
+            {
+                float x = Mathf.Lerp(line.X0, line.X1, ts[i]);
+                var p = At(x);
+                var along = At(x + 0.5f) - At(x - 0.5f);
+                var n = along.sqrMagnitude > 1e-6f ? new Vector2(-along.y, along.x).normalized : Vector2.up;
+                if (n.y < 0f) n = -n;
+                var c = colour;
+                c.a *= line.Alpha * GlintRule.StopAt(line.Fade, ts[i]);
+                float drop = bent != null ? bent.EdgeAt(p.x) : 0f;
+                var moved = hand ? bent.ShiftAt(o.x + p.x, o.y + p.y) : Vector2.zero;
+                var at = o + p + new Vector2(0f, drop) + moved;
+                verts[i * 2] = new Vertex { position = new Vector3(at.x - n.x * half, at.y - n.y * half, Vertex.nearZ), tint = c };
+                verts[i * 2 + 1] = new Vertex { position = new Vector3(at.x + n.x * half, at.y + n.y * half, Vertex.nearZ), tint = c };
+            }
+            for (int i = 0; i < ts.Count - 1; i++)
             {
                 int v = i * 2, k = i * 6;
                 idx[k] = (ushort)v; idx[k + 1] = (ushort)(v + 2); idx[k + 2] = (ushort)(v + 3);

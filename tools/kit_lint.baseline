@@ -1,144 +1,24 @@
 # kit_lint's known problems at the base commit, one block a section; shrink only (python tools/kit_lint.py --baseline)
 
 ## 7 one glass · domain sheets with their own see-through face; each domain's U-CL round clears its own (_app-tab «Plano por rondas»)
-Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss: background-color: var(--ts-tonal) (one glass)
 Assets/Framework/Services/Runtime/Ui/Components/Balloon/Balloon.uss: background-color: var(--ts-mat-paper-tape) (one glass)
 Assets/Framework/Services/Runtime/Ui/Components/Surfaces/Materials.uss: background-color: var(--ts-mat-paper-tape) (one glass)
 Assets/Framework/Services/Runtime/Ui/Components/Type/Type.uss: --hand-face: var(--ts-el-role-guide) (one glass)
-Assets/Framework/Wall/Runtime/Panel/World/WallPanel.uss: background-color: var(--ts-surf-glass-panel) (one glass)
-Assets/Framework/WallTime/Runtime/Control/Screen/TimeControl.uss: background-color: var(--ts-surf-glass-panel) (one glass)
 
 ## 8 client pages · domain pages naming a look (U-KIT-CLEAN snapshot); each domain's U-CL round clears its own (_app-tab «Plano por rondas»)
-Assets/Apps/LivingRoom/Scripts/SizeComparison/SizeComparison.uss: background-color: var(--ts-ink-3) (client look)
-Assets/Apps/LivingRoom/Scripts/SizeComparison/SizeComparison.uss: background-color: var(--ts-surface-2) (client look)
-Assets/Apps/LivingRoom/Scripts/SizeComparison/SizeComparison.uss: border-color: var(--ts-accent) (client look)
-Assets/Apps/LivingRoom/Scripts/SizeComparison/SizeComparison.uss: border-color: var(--ts-ink-2) (client look)
-Assets/Apps/LivingRoom/Scripts/SizeComparison/SizeComparison.uss: color: var(--ts-ink) (client look)
-Assets/Apps/LivingRoom/Scripts/SizeComparison/SizeComparison.uss: color: var(--ts-ink-2) (client look)
-Assets/Framework/AppShell/Runtime/Onboarding/Screen/Camera.uss: background-color: var(--ts-accent) (client look)
-Assets/Framework/AppShell/Runtime/Onboarding/Screen/Camera.uss: background-color: var(--ts-scrim) (client look)
-Assets/Framework/AppShell/Runtime/Onboarding/Screen/Camera.uss: background-color: var(--ts-sheet-open) (client look)
-Assets/Framework/AppShell/Runtime/Onboarding/Screen/Camera.uss: border-color: var(--ts-ink) (client look)
-Assets/Framework/AppShell/Runtime/Onboarding/Screen/Camera.uss: border-color: var(--ts-line) (client look)
-Assets/Framework/AppShell/Runtime/Onboarding/Screen/Camera.uss: border-color: var(--ts-line-ink) (client look)
-Assets/Framework/AppShell/Runtime/Onboarding/Screen/Camera.uss: border-color: var(--ts-sheet-open) (client look)
-Assets/Framework/AppShell/Runtime/Onboarding/Screen/Camera.uss: color: var(--ts-ink) (client look)
-Assets/Framework/AppShell/Runtime/Onboarding/Screen/Choose.uss: background-color: var(--ts-accent) (client look)
-Assets/Framework/AppShell/Runtime/Onboarding/Screen/Choose.uss: background-color: var(--ts-sheet-open) (client look)
-Assets/Framework/AppShell/Runtime/Onboarding/Screen/Choose.uss: background-color: var(--ts-surface-2) (client look)
-Assets/Framework/AppShell/Runtime/Onboarding/Screen/Choose.uss: border-color: var(--ts-line) (client look)
-Assets/Framework/AppShell/Runtime/Onboarding/Screen/Choose.uss: border-color: var(--ts-line-ink) (client look)
-Assets/Framework/AppShell/Runtime/Onboarding/Screen/Choose.uss: border-color: var(--ts-sheet-open) (client look)
-Assets/Framework/AppShell/Runtime/Onboarding/Screen/Choose.uss: color: var(--ts-ink) (client look)
-Assets/Framework/AppShell/Runtime/Onboarding/Screen/Choose.uss: color: var(--ts-ink-2) (client look)
-Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss: -unity-background-image-tint-color: var(--ts-accent-text) (client look)
-Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss: -unity-background-image-tint-color: var(--ts-ink-2) (client look)
-Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss: -unity-background-image-tint-color: var(--ts-on-positive) (client look)
-Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss: background-color: var(--ts-accent) (client look)
-Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss: background-color: var(--ts-positive) (client look)
-Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss: background-color: var(--ts-sheet-open) (client look)
-Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss: background-color: var(--ts-tonal) (client look)
-Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss: color: var(--ts-accent-text) (client look)
-Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss: color: var(--ts-ink) (client look)
-Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss: color: var(--ts-ink-2) (client look)
-Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss: color: var(--ts-on-positive) (client look)
-Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss: color: var(--ts-positive) (client look)
-Assets/Framework/AppShell/Runtime/Router/AppScreens.uss: background-color: var(--ts-bg) (client look)
-Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: -unity-text-outline-color: var(--ts-text-halo) (client look)
-Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: background-color: var(--ts-accent) (client look)
-Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: background-color: var(--ts-bar) (client look)
-Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: background-color: var(--ts-hero-glow) (client look)
-Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: background-color: var(--ts-surface) (client look)
-Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: background-color: var(--ts-surface-2) (client look)
-Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: border-color: var(--ts-accent) (client look)
-Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: border-color: var(--ts-on-scrim) (client look)
-Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: color: var(--ts-ink) (client look)
-Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: color: var(--ts-ink-2) (client look)
-Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: color: var(--ts-on-accent) (client look)
-Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: color: var(--ts-on-scrim) (client look)
-Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: color: var(--ts-on-scrim-2) (client look)
-Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: color: var(--ts-text-halo) (client look)
-Assets/Framework/Card/Runtime/Elements/Components.uss: -unity-background-image-tint-color: var(--ts-sheet-open) (client look)
-Assets/Framework/Card/Runtime/Elements/Components.uss: -unity-background-image-tint-color: var(--ts-surface) (client look)
-Assets/Framework/Card/Runtime/Elements/Components.uss: background-color: var(--ts-ink) (client look)
-Assets/Framework/Card/Runtime/Elements/Components.uss: background-color: var(--ts-surface) (client look)
-Assets/Framework/Card/Runtime/Elements/Components.uss: color: var(--ts-accent-text) (client look)
-Assets/Framework/Card/Runtime/Elements/Components.uss: color: var(--ts-ink) (client look)
-Assets/Framework/Card/Runtime/Elements/Components.uss: color: var(--ts-line) (client look)
-Assets/Framework/Card/Runtime/Elements/Components.uss: color: var(--ts-surface) (client look)
-Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: background-color: var(--ts-scrim) (client look)
-Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: background-color: var(--ts-surface-2) (client look)
-Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: border-color: var(--ts-line) (client look)
-Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: color: var(--ts-ink) (client look)
-Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: color: var(--ts-ink-2) (client look)
-Assets/Framework/Card/Runtime/Sheet/Screen/CardParts.uss: background-color: var(--ts-surface-2) (client look)
-Assets/Framework/Card/Runtime/Sheet/Screen/CardParts.uss: border-color: var(--ts-line) (client look)
-Assets/Framework/Card/Runtime/Sheet/Screen/CardParts.uss: border-left-color: var(--ts-accent) (client look)
-Assets/Framework/Card/Runtime/Sheet/Screen/CardParts.uss: color: var(--ts-accent-text) (client look)
-Assets/Framework/Card/Runtime/Sheet/Screen/CardParts.uss: color: var(--ts-ink) (client look)
-Assets/Framework/Card/Runtime/Sheet/Screen/CardParts.uss: color: var(--ts-ink-2) (client look)
-Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: -unity-background-image-tint-color: var(--ts-elevation-1) (client look)
-Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: -unity-background-image-tint-color: var(--ts-elevation-2) (client look)
-Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: -unity-background-image-tint-color: var(--ts-glass-shadow) (client look)
-Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: background-color: var(--ts-bar) (client look)
-Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: background-color: var(--ts-bg) (client look)
-Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: background-color: var(--ts-surface) (client look)
-Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: background-color: var(--ts-wall-mark) (client look)
-Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: border-bottom-color: var(--ts-line) (client look)
-Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: border-color: var(--ts-accent) (client look)
-Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: border-color: var(--ts-glass-edge) (client look)
-Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: border-color: var(--ts-hair) (client look)
-Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: border-color: var(--ts-line) (client look)
-Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: border-left-color: var(--ts-surface) (client look)
-Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: border-right-color: var(--ts-line) (client look)
-Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: border-top-color: var(--ts-glass-hi) (client look)
-Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: border-top-color: var(--ts-surface) (client look)
-Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: color: var(--ts-ink) (client look)
-Assets/Framework/Find/Runtime/Screen/Filter/FilterTrayView.cs: TsSurface.Wear( (client look)
-Assets/Framework/Find/Runtime/Screen/Minimap/MinimapView.cs: TsSurface.Wear( (client look)
-Assets/Framework/Find/Runtime/Screen/Results/ResultsListView.cs: TsSurface.Wear( (client look)
-Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss: background-color: var(--surface-raised) (client look)
-Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss: background-color: var(--text-primary) (client look)
-Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss: border-color: var(--outline) (client look)
-Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss: border-color: var(--ts-minimap-dot-edge) (client look)
-Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss: color: var(--text-primary) (client look)
-Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss: color: var(--text-secondary) (client look)
-Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss: color: var(--ts-gold-ink) (client look)
-Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss: color: var(--ts-ink) (client look)
-Assets/Framework/Guide/Runtime/Mascot/Screen/AzuOnCardView.cs: "--ts-glass-shadow" (client look)
-Assets/Framework/Guide/Runtime/Tour/Screen/GuideStrip.uss: color: var(--ts-accent-text) (client look)
-Assets/Framework/Guide/Runtime/Tour/Screen/GuideStrip.uss: color: var(--ts-ink) (client look)
-Assets/Framework/Wall/Runtime/Markers/World/MarkerCircleSpriteFactory.cs: new Color( (client look)
 Assets/Framework/Wall/Runtime/Markers/World/MarkerClusterView.cs: new Color( (client look)
 Assets/Framework/Wall/Runtime/Markers/World/MarkerHaloEffect.cs: new Color( (client look)
 Assets/Framework/Wall/Runtime/Markers/World/MarkerRippleEffect.cs: new Color( (client look)
-Assets/Framework/Wall/Runtime/Panel/World/WallPanel.uss: --ts-surf-glass-panel (client look)
-Assets/Framework/Wall/Runtime/Panel/World/WallPanel.uss: background-color: var(--ts-surf-glass-panel) (client look)
-Assets/Framework/Wall/Runtime/Panel/World/WallPanel.uss: color: var(--ts-ink) (client look)
 Assets/Framework/Wall/Runtime/Rules/BadgeCategoryPalette.cs: new Color( (client look)
 Assets/Framework/Wall/Runtime/Rules/CategoryPalette.cs: new Color( (client look)
-Assets/Framework/Wall/Runtime/Rules/MarkerVisualResolver.cs: new Color( (client look)
 Assets/Framework/Wall/Runtime/Rules/StatusRamp.cs: new Color( (client look)
-Assets/Framework/Wall/Runtime/Session/Screen/ArStatus.uss: background-color: var(--ts-dot-ring) (client look)
-Assets/Framework/Wall/Runtime/Session/Screen/ArStatus.uss: color: var(--ts-glass-over-ink) (client look)
-Assets/Framework/Wall/Runtime/Session/Screen/ArStatus.uss: color: var(--ts-glass-over-on) (client look)
-Assets/Framework/Wall/Runtime/Session/Screen/ArStatus.uss: color: var(--ts-ink-2) (client look)
-Assets/Framework/WallTime/Runtime/Control/Screen/TimeControl.uss: --ts-surf-glass-panel (client look)
-Assets/Framework/WallTime/Runtime/Control/Screen/TimeControl.uss: background-color: var(--ts-accent) (client look)
-Assets/Framework/WallTime/Runtime/Control/Screen/TimeControl.uss: background-color: var(--ts-bg) (client look)
-Assets/Framework/WallTime/Runtime/Control/Screen/TimeControl.uss: background-color: var(--ts-ink-3) (client look)
-Assets/Framework/WallTime/Runtime/Control/Screen/TimeControl.uss: background-color: var(--ts-line) (client look)
-Assets/Framework/WallTime/Runtime/Control/Screen/TimeControl.uss: background-color: var(--ts-sheet-open) (client look)
-Assets/Framework/WallTime/Runtime/Control/Screen/TimeControl.uss: background-color: var(--ts-surf-glass-panel) (client look)
-Assets/Framework/WallTime/Runtime/Control/Screen/TimeControl.uss: border-color: var(--ts-accent) (client look)
-Assets/Framework/WallTime/Runtime/Control/Screen/TimeControl.uss: border-color: var(--ts-glass-edge) (client look)
-Assets/Framework/WallTime/Runtime/Control/Screen/TimeControl.uss: border-color: var(--ts-line) (client look)
-Assets/Framework/WallTime/Runtime/Control/Screen/TimeControl.uss: color: var(--ts-ink) (client look)
-Assets/Framework/WallTime/Runtime/Control/Screen/TimeControl.uss: color: var(--ts-ink-2) (client look)
+Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss: color: var(--ts-gold-ink) (client look) | why: DC-48/DC-72 ask-offer look, put back by U-KIT-LAYERS C4 W3-5; leaves when TsBubble has an offer role
+Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss: color: var(--ts-ink) (client look) | why: DC-48/DC-72 ask-offer look, put back by U-KIT-LAYERS C4 W3-5; leaves when TsBubble has an offer role
 
 ## 9 domain UI classes · today's domain UI (U-KIT-CLEAN); a line leaves when its domain uses the kit part
-Assets/Apps/LivingRoom/Scripts/SizeComparison/SizeComparison.uss: .card-size (domain USS block)
-Assets/Framework/AppShell/Runtime/Explore/Screen/Explore.uss: .xp (domain USS block)
+Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss: .ask-offer (domain USS block) | why: DC-48/DC-72 ask-offer look (U-KIT-LAYERS C4 W3-5); leaves with a TsBubble offer role
+Assets/Framework/Guide/Runtime/Mascot/Screen/Mascot.uss: .mascot-figure (domain USS block) | why: in the committed baseline; leaves with a kit «figure still» part (U-KIT-LAYERS C4 W3-6)
+Assets/Apps/LivingRoom/Scripts/SizeComparison/SizeComparison.uss: .card-size (domain USS block) | why: layout only, restored by U-KIT-LAYERS C4 W3-9; leaves with a kit shape part (round form)
 Assets/Framework/AppShell/Runtime/Explore/Screen/ExploreView.cs: class ExploreView (domain UI class)
 Assets/Framework/AppShell/Runtime/Main/Main.uss: .main-chrome (domain USS block)
 Assets/Framework/AppShell/Runtime/Notices/Notices.uss: .app-notices (domain USS block)
@@ -157,11 +37,9 @@ Assets/Framework/AppShell/Runtime/Onboarding/Screen/EntryPageView.cs: class Entr
 Assets/Framework/AppShell/Runtime/Onboarding/Screen/EntryPreview.cs: class EntryPreview (domain UI class)
 Assets/Framework/AppShell/Runtime/Onboarding/Screen/ScanFrameView.cs: class ScanFrameView (domain UI class)
 Assets/Framework/AppShell/Runtime/Onboarding/Screen/StartView.cs: class StartView (domain UI class)
-Assets/Framework/AppShell/Runtime/Router/AppScreens.uss: .app-screens (domain USS block)
 Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: .card-action (domain USS block)
 Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: .card-header (domain USS block)
 Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: .card-hero (domain USS block)
-Assets/Framework/Card/Runtime/Blocks/Media/Media.uss: .card-icon (domain USS block)
 Assets/Framework/Card/Runtime/Blocks/Visit/Visit.uss: .card-related (domain USS block)
 Assets/Framework/Card/Runtime/Blocks/Visit/Visit.uss: .card-today (domain USS block)
 Assets/Framework/Card/Runtime/Elements/Components.uss: .card-block-slot (domain USS block)
@@ -180,7 +58,6 @@ Assets/Framework/Card/Runtime/Sheet/Screen/CardParts.uss: .card-text (domain USS
 Assets/Framework/Card/Runtime/Sheet/Screen/CardParts.uss: .poi-card-mini (domain USS block)
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: .card-block (domain USS block)
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: .card-block-bleed (domain USS block)
-Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: .card-block-frame (domain USS block)
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: .card-block-heading (domain USS block)
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: .card-block-slot (domain USS block)
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: .card-hero (domain USS block)
@@ -188,71 +65,30 @@ Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: .card-menu (domain USS b
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: .card-open-section (domain USS block)
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: .card-section (domain USS block)
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: .card-section-opener (domain USS block)
-Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: .card-show (domain USS block)
-Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: .card-text (domain USS block)
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: .poi-card (domain USS block)
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: .poi-card-flow (domain USS block)
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: .poi-card-guide (domain USS block)
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: .poi-card-mini (domain USS block)
-Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss: .facet-chip (domain USS block)
-Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss: .facet-chips (domain USS block)
-Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss: .facet-group (domain USS block)
-Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss: .facet-title (domain USS block)
-Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss: .filter-groups (domain USS block)
-Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss: .filter-tray (domain USS block)
-Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss: .listen-bar (domain USS block)
-Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss: .minimap (domain USS block)
-Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss: .minimap-dot (domain USS block)
-Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss: .minimap-hit (domain USS block)
-Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss: .minimap-icon (domain USS block)
-Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss: .minimap-map (domain USS block)
-Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss: .results-empty (domain USS block)
-Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss: .results-empty-message (domain USS block)
-Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss: .results-list (domain USS block)
-Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss: .results-panel (domain USS block)
-Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss: .search-bar (domain USS block)
-Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss: .search-bottom (domain USS block)
-Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss: .search-panel (domain USS block)
-Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss: .search-row (domain USS block)
-Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss: .search-suggestions (domain USS block)
-Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss: .search-top (domain USS block)
-Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss: .search-trailing (domain USS block)
-Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss: .search-ui (domain USS block)
-Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss: .suggestion (domain USS block)
-Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss: .view-modes (domain USS block)
-Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss: .ask-offer (domain USS block)
 Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss: .guide-panel (domain USS block)
 Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanelView.cs: class GuidePanelView (domain UI class)
 Assets/Framework/Guide/Runtime/Mascot/Screen/AzuOnCardView.cs: class AzuOnCardView (domain UI class)
 Assets/Framework/Guide/Runtime/Mascot/Screen/GuideCapsule.cs: class GuideCapsule (domain UI class)
-Assets/Framework/Guide/Runtime/Mascot/Screen/Mascot.uss: .mascot-figure (domain USS block)
 Assets/Framework/Guide/Runtime/Mascot/Screen/MascotFigureView.cs: class MascotFigureView (domain UI class)
 Assets/Framework/Guide/Runtime/Tour/Screen/GuideCardStrip.cs: class GuideCardStrip (domain UI class)
 Assets/Framework/Guide/Runtime/Tour/Screen/GuideOptionsSheet.cs: class GuideOptionsSheet (domain UI class)
-Assets/Framework/Guide/Runtime/Tour/Screen/GuideStrip.uss: .guide-capsule (domain USS block)
 Assets/Framework/Guide/Runtime/Tour/Screen/GuideStrip.uss: .guide-options (domain USS block)
-Assets/Framework/Guide/Runtime/Tour/Screen/GuideStrip.uss: .guide-strip (domain USS block)
 Assets/Framework/Guide/Runtime/Tour/Screen/TourCaption.cs: class TourCaption (domain UI class)
 Assets/Framework/Media/Runtime/Page/MediaGallery.uss: .md-filters (domain USS block)
 Assets/Framework/Media/Runtime/Page/MediaGallery.uss: .md-gallery (domain USS block)
-Assets/Framework/Wall/Runtime/Session/Screen/ArStatus.uss: .ar-panel (domain USS block)
 Assets/Framework/Wall/Runtime/Session/Screen/ArStatus.uss: .ar-pop (domain USS block)
 
 ## 10 path by hand · the path and Back outside the router (U-KIT-PAGE, U-KIT-GUARD2); a reason a line
 
 ## 11 raw controls · raw Unity controls and own taps outside the kit (U-KIT-GUARD2 snapshot, U-KIT-AUDIT2 findings); a reason a line
-Assets/Framework/Card/Runtime/Navigation/Screen/CardMenuOverlay.cs: new Clickable( x1 (raw control) | why: finding 7: own tap → TsTap.Hook: U-CL-CARD-3
-Assets/Framework/Card/Runtime/Rules/Blocks/ActionsRule.cs: new Button( x1 (raw control) | why: finding 6 (ActionsBlockView's builder): plain button → TsButton: U-CL-CARD-3
-Assets/Framework/Find/Runtime/Screen/Filter/FilterTrayView.cs: new Button( x1 (raw control) | why: finding 16: the tray rebuilds TsFilterPanel (own ScrollView, button, toggle): U-CL-FIND
-Assets/Framework/Find/Runtime/Screen/Filter/FilterTrayView.cs: new ScrollView( x1 (raw control) | why: finding 16: the tray rebuilds TsFilterPanel (own ScrollView, button, toggle): U-CL-FIND
-Assets/Framework/Find/Runtime/Screen/Filter/FilterTrayView.cs: new Toggle( x1 (raw control) | why: finding 16: the tray rebuilds TsFilterPanel (own ScrollView, button, toggle): U-CL-FIND
-Assets/Framework/Find/Runtime/Screen/Results/ResultsListView.cs: new Button( x1 (raw control) | why: finding 16: the results list → TsList/TsListRow: U-CL-FIND
-Assets/Framework/WallTime/Runtime/Control/Screen/TimeControlView.cs: new Button( x2 (raw control) | why: finding 28: plain buttons → TsIconButton: WallTime's U-CL round (F17)
 
 ## 12 motion read · motion read outside the gate UiMotion.Of (U-KIT-GUARD2 snapshot); a reason a line
 
 ## 13 hand scroll · scroll by hand outside TsScroll / PathPage (U-KIT-GUARD2 snapshot); a reason a line
-Assets/Framework/Services/Runtime/Ui/Components/Timeline/TsTimeline.cs: scrollOffset= x2 (hand scroll) | why: not a hand glide: Drive is TsScroll.GlideTo's drive callback (and the snap/period hold); the refill reset to top is the other: U-KIT-SKEL
 
 ## 14 world by hand · world placement outside the world container (U-KIT-GUARD2 snapshot); a reason a line
 
@@ -270,3 +106,77 @@ Assets/Framework/AppShell/Runtime/Onboarding/Screen/ScanFrameView.cs: TsShowFram
 ## 22 item by hand · an item page's divider, full view or Back inside outside TsItemPage (U-KIT-ITEM snapshot); a reason a line
 
 ## 25 gesture by hand · pointer captures and finger sets outside the gesture part (U-KIT-GESTURE snapshot); a reason a line
+
+## 26 print path by hand · test prints taken by hand, not through ScreenPrint (U-KIT-GLASS-SEEN snapshot); a line leaves when its file is touched
+Assets/Apps/Panorama/Tests/PlayMode/PanoramaDevSceneTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/AppShell/Tests/PlayMode/AppPathSceneTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x3 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/AppShell/Tests/PlayMode/AudioMiniPrintsTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/AppShell/Tests/PlayMode/AzuOnCardSceneTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/AppShell/Tests/PlayMode/CameraFlowSceneTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/AppShell/Tests/PlayMode/CardAskOfferSceneTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/AppShell/Tests/PlayMode/CardTopFormatsSceneTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x2 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/AppShell/Tests/PlayMode/CueFrameSceneTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/AppShell/Tests/PlayMode/DcScreensPrintsTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/AppShell/Tests/PlayMode/FlatWallCameraSceneTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/AppShell/Tests/PlayMode/FormatsSceneTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/AppShell/Tests/PlayMode/GuidePanelPlacesTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/AppShell/Tests/PlayMode/GuideShowSceneTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/AppShell/Tests/PlayMode/LivePanelViewTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/AppShell/Tests/PlayMode/Media3DWorldSceneTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x3 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/AppShell/Tests/PlayMode/MediaB1Options.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/AppShell/Tests/PlayMode/MediaItemPageSceneTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/AppShell/Tests/PlayMode/MediaItemPreviewSceneTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/AppShell/Tests/PlayMode/MediaItemTimeSceneTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x2 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/AppShell/Tests/PlayMode/MediaPagePrints.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/AppShell/Tests/PlayMode/MediaWorldGallerySceneTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/AppShell/Tests/PlayMode/MediaWorldPageSceneTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/AppShell/Tests/PlayMode/OneAzuSceneTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/AppShell/Tests/PlayMode/OpenFromOriginSceneTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/AppShell/Tests/PlayMode/ReadAlongSceneTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/AppShell/Tests/PlayMode/SeeThroughSceneTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x2 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/AppShell/Tests/PlayMode/ShowFrameSceneTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/AppShell/Tests/PlayMode/ShowPathSceneTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x2 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/AppShell/Tests/PlayMode/TopBarPrintsTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/AppShell/Tests/PlayMode/V8SweepPrintsTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/Card/Tests/Live/LivePlayModeCardTests.cs: ScreenCapture.CaptureScreenshot( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/Card/Tests/Live/LivePlayModePlacesTests.cs: ScreenCapture.CaptureScreenshot( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/Card/Tests/PlayMode/CardBodyPrintsSceneTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/Card/Tests/PlayMode/CardGalleryChecks.cs: ScreenCapture.CaptureScreenshotAsTexture( x3 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/Card/Tests/PlayMode/CardLightSceneTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x4 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/Card/Tests/PlayMode/CardStoryGalleryTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/Card/Tests/PlayMode/CardStoryMediaGalleryTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/Card/Tests/PlayMode/PoiCardPageChromeSceneTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x2 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/Card/Tests/PlayMode/PoiCardPlaceInArSceneTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/Card/Tests/PlayMode/PoiCardStorySceneTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/Card/Tests/PlayMode/SectionSheetSceneTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x2 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/Media/Tests/PlayMode/MediaRecordsMovePrintsTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/Services/Tests/PlayMode/ThemeFrameSceneTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x2 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/Services/Tests/PlayMode/ThemePixelSetTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/Services/Tests/PlayMode/TopBarSceneTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x2 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/TestKit/PlayMode/SearchSceneFixture.cs: ScreenCapture.CaptureScreenshotAsTexture( x2 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/Wall/Tests/PlayMode/HelpersCensusSceneTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/Wall/Tests/PlayMode/HelpersShowPrintsSceneTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/Wall/Tests/PlayMode/HelpersWorldSceneTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x3 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/Wall/Tests/PlayMode/MarkerGalleryTests.cs: ScreenCapture.CaptureScreenshot( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/Wall/Tests/PlayMode/MarkerUnderPieceSceneTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/Wall/Tests/PlayMode/OffWallSceneTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/Wall/Tests/PlayMode/OnTapFlowTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/Wall/Tests/PlayMode/OnTapWorldSceneTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/Wall/Tests/PlayMode/PanoramaWorldFixture.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/Wall/Tests/PlayMode/PieceHandlingQaTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/Wall/Tests/PlayMode/PieceHandlingSceneTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/Wall/Tests/PlayMode/PlacingHoldSceneTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/Wall/Tests/PlayMode/SkinPrintWalk.cs: ScreenCapture.CaptureScreenshotAsTexture( x2 (print by hand) | why: U-KIT-GLASS-SEEN: the world skin close-ups read 3x pixels (Scale) and judge no screen glass; stays until a 1x close-up is proved
+Assets/Framework/Wall/Tests/PlayMode/StandingFigureSceneTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x4 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/Wall/Tests/PlayMode/StandingSceneTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/Wall/Tests/PlayMode/WallPanelSceneTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x2 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/Wall/Tests/PlayMode/WallPlanPanoramaTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x2 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/Wall/Tests/PlayMode/WallPlanSceneTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/Wall/Tests/PlayMode/WorldArrangeSceneTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/Wall/Tests/PlayMode/WorldLayerHoldSceneTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/Wall/Tests/PlayMode/WorldPlacingSceneTests.cs: ScreenCapture.CaptureScreenshot( x2 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/Wall/Tests/PlayMode/WorldPlacingSceneTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/Wall/Tests/PlayMode/WorldPrintSceneTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+Assets/Framework/Wall/Tests/PlayMode/WorldSpotSceneTests.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand) | why: U-KIT-GLASS-SEEN snapshot: a print by hand; moves to ScreenPrint when its file is touched
+
+## 27 look argument outside the kit · never baselined: the look is the kit default; only a developer-decided exception, with its reason (U-KIT-ONE-LOOK)

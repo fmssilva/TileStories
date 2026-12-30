@@ -177,11 +177,9 @@ namespace TileStories.Tests
                 foreach (var sheet in Shown)
                 {
                     string token = sheet.Family.ColorToken;
-                    Assert.IsTrue(theme.TryColour(SectionSheetRule.GlassOf(token), out var glass), "precondition: the theme's glass for " + token);
                     Assert.IsTrue(theme.TryColour(token, out var fill), "precondition: the theme's " + token);
                     Assert.IsTrue(theme.TryColour(SectionSheetRule.InkOf(token), out var ink), "precondition: the theme's ink for " + token);
-                    Assert.AreEqual(glass, sheet.Root.resolvedStyle.backgroundColor, mode + " " + sheet.Run.Family + ": the sheet is its family's glass");
-                    Assert.Less(glass.a, 1f, mode + ": translucent, the camera stays present (D8)");
+                    Assert.AreEqual(0f, sheet.Root.resolvedStyle.backgroundColor.a, 0.001f, mode + " " + sheet.Run.Family + ": the sheet paints no face of its own: the card's one glass shows (U-KIT-LAYERS)");
                     Assert.AreEqual(fill, sheet.Opener.Pill.resolvedStyle.backgroundColor, mode + " " + sheet.Run.Family + ": the pill is filled");
                     Assert.AreEqual(ink, sheet.Opener.Name.resolvedStyle.color, mode + " " + sheet.Run.Family + ": the ink on it");
                 }

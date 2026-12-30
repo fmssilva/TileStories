@@ -28,8 +28,8 @@ namespace TileStories.Services
             _nav.AddToClassList(Block + "__nav");
             _clip.Add(_track);
             hierarchy.Add(_clip);
-            Previous = new TsButton("", "tonal", "m", () => Turn(Index - 1)) { name = "previous" };
-            Next = new TsButton("", "main", "m", () => Turn(Index + 1)) { name = "next" };
+            Previous = new TsButton("", clicked: () => Turn(Index - 1)) { Act = TsButton.SecondaryAct, name = "previous" };
+            Next = new TsButton("", clicked: () => Turn(Index + 1)) { Act = TsButton.MainAct, name = "next" };
             _nav.Add(Previous);
             _nav.Add(Next);
             hierarchy.Add(_nav);

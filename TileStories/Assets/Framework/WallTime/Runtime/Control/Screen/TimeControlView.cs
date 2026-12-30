@@ -1,4 +1,5 @@
-// The wall's time control: stop now, ruler, As painted, Done.
+// The wall's time control: stop now, ruler, As painted, Done; all kit parts as they are (TsChip, TsPanel, TsText, the TsProgress
+// time bar, TsButton pair in a TsButtonStack), the USS only places them.
 // A "Through time" chip opens it; a drag on the ruler follows the finger (Gesture.Press), a tap sweeps there, As painted sweeps home;
 // Done or 25 s untouched close it. Every sweep is the wall's one runner (WallTimeHost.Sweeper); it writes TimeState only.
 using System.Collections.Generic;
@@ -19,17 +20,20 @@ namespace TileStories.WallTime
         [SerializeField] private UIDocument document;
         [Tooltip("The wall whose clock the control moves.")]
         [SerializeField] private WallSession wallSession;
-        [Tooltip("The control's look, written with the theme's --ts-* tokens.")]
+        [Tooltip("The control's layout (where its kit parts sit); the look is the kit's.")]
         [SerializeField] private StyleSheet styleSheet;
 
         private TimeState _state;
         private TimeSweepRunner _sweeper;
         private IReadOnlyList<int> _ticks = new List<int>();
         private string _language = "en";
-        private VisualElement _root, _panel, _ruler, _thumb, _fill;
-        private Label _value;
-        private Button _entry, _home, _done;
-        private readonly List<VisualElement> _tickMarks = new List<VisualElement>();
+        private VisualElement _root;
+        private TsPanel _panel;
+        private TsProgress _ruler;
+        private TsText _value;
+        private TsChip _entry;
+        private TsButton _home, _done;
+        private readonly List<string> _tickWords = new List<string>();
         private float _lastTouch;
         private IVisualElementScheduledItem _idle;
         private bool _dragging;
@@ -37,9 +41,9 @@ namespace TileStories.WallTime
         public bool IsOpen => _panel != null && _panel.style.display == DisplayStyle.Flex;
         public VisualElement Root => _root;
         public VisualElement Ruler => _ruler;
-        public Button EntryButton => _entry;
-        public Button HomeButton => _home;
-        public Button DoneButton => _done;
+        public TsChip EntryButton => _entry;
+        public TsButton HomeButton => _home;
+        public TsButton DoneButton => _done;
         public Label ValueLabel => _value;
         public IReadOnlyList<int> Ticks => _ticks;
 
@@ -73,22 +77,20 @@ namespace TileStories.WallTime
             _root.AddToClassList("ts-time-root");
             if (styleSheet != null) _root.styleSheets.Add(styleSheet);
 
-            _entry = new Button(Open) { name = "ts-time-entry", text = Word(CardStrings.Keys.TimeOpen) };
+            _entry = new TsChip(Word(CardStrings.Keys.TimeOpen), clicked: Open) { name = "ts-time-entry" };
             _entry.AddToClassList("ts-time-entry");
             _root.Add(_entry);
 
-            _panel = new VisualElement { name = "ts-time" };
+            _panel = new TsPanel { name = "ts-time" };
             _panel.AddToClassList("ts-time");
             _panel.style.display = DisplayStyle.None;
-            _value = new Label { name = "ts-time-value" };
-            _value.AddToClassList("ts-time__value");
-            _value.AddToClassList("ts-el--display");
+            _value = new TsText("", "lede") { name = "ts-time-value" };
             _panel.Add(_value);
             _panel.Add(BuildRuler(axis));
-            var acts = new VisualElement();
+            var acts = new TsButtonStack { name = "ts-time-acts" };
             acts.AddToClassList("ts-time__acts");
-            _home = Chip("ts-time-home", Word(CardStrings.Keys.TimeHome), GoHome);
-            _done = Chip("ts-time-done", Word(CardStrings.Keys.TimeDone), Close);
+            _home = new TsButton(Word(CardStrings.Keys.TimeHome), clicked: GoHome) { Act = TsButton.SecondaryAct, name = "ts-time-home" };
+            _done = new TsButton(Word(CardStrings.Keys.TimeDone), clicked: Close) { name = "ts-time-done" };
             acts.Add(_home);
             acts.Add(_done);
             _panel.Add(acts);
@@ -161,34 +163,15 @@ namespace TileStories.WallTime
             Glide(System.Math.Round(TimeControlRule.ValueOf(_ticks, share), 2), TimeMover.Visitor);
         }
 
+        // The ruler is the kit's time bar: one span round each stop, its words under it, the knob at the clock. The bar's own seek
+        // is off (its band picks nothing): a drag follows the finger, a tap sweeps (the press below).
         private VisualElement BuildRuler(TimeAxisDefinition axis)
         {
-            _ruler = new VisualElement { name = "ts-time-ruler" };
+            _ruler = new TsProgress("time", 0f) { name = "ts-time-ruler" };
             _ruler.AddToClassList("ts-time__ruler");
-            var track = new VisualElement();
-            track.AddToClassList("ts-time__track");
-            _fill = new VisualElement();
-            _fill.AddToClassList("ts-time__fill");
-            track.Add(_fill);
-            _ruler.Add(track);
-            int n = Mathf.Max(1, _ticks.Count - 1);
-            for (int j = 0; j < _ticks.Count; j++)
-            {
-                var stop = axis.stops[_ticks[j]];
-                var tick = new VisualElement { name = "ts-time-tick-" + stop.id };
-                tick.AddToClassList("ts-time__tick");
-                if (j == 0) tick.AddToClassList("ts-time__tick--start");
-                if (j == _ticks.Count - 1) tick.AddToClassList("ts-time__tick--end");
-                tick.style.left = Length.Percent(100f * j / n);
-                var word = new Label(TimeControlRule.TickWord(_state.Rule, stop, _language, AppWords.Audience));
-                word.AddToClassList("ts-time__tick-word");
-                tick.Add(word);
-                _ruler.Add(tick);
-                _tickMarks.Add(tick);
-            }
-            _thumb = new VisualElement { name = "ts-time-thumb", pickingMode = PickingMode.Ignore };
-            _thumb.AddToClassList("ts-time__thumb");
-            _ruler.Add(_thumb);
+            _ruler.Band.pickingMode = PickingMode.Ignore;
+            foreach (int t in _ticks) _tickWords.Add(TimeControlRule.TickWord(_state.Rule, axis.stops[t], _language, AppWords.Audience));
+            _ruler.Resized += _ => Draw();
 
             var press = Gesture.Press(_ruler, leftOnly: false);
             press.Swallows = false;
@@ -227,12 +210,22 @@ namespace TileStories.WallTime
             var stop = axis.stops[TimeRule.StopAt(axis, v)];
             _value.text = TimeControlRule.ValueWord(_state.Rule, stop, _language, AppWords.Audience);
             float share = (float)TimeControlRule.ShareOf(_ticks, v);
-            _thumb.style.left = Length.Percent(share * 100f);
-            _fill.style.width = Length.Percent(share * 100f);
-            for (int j = 0; j < _tickMarks.Count; j++)
-                _tickMarks[j].EnableInClassList("ts-time__tick--now", System.Math.Abs(_ticks[j] - v) < 0.001);
+            float width = _ruler.Width;
+            if (width > 0f)
+            {
+                var spans = new List<TsProgress.Span>(_ticks.Count);
+                float gap = width / Mathf.Max(1, _ticks.Count - 1), at = share * width;
+                for (int j = 0; j < _ticks.Count; j++)
+                {
+                    float x = Mathf.Max(0f, (j - 0.5f) * gap), w = Mathf.Min(width, (j + 0.5f) * gap) - x;
+                    spans.Add(new TsProgress.Span(x, w, System.Math.Abs(_ticks[j] - v) < 0.001, w > 0f ? (at - x) / w : 0f, _tickWords[j]));
+                }
+                _ruler.Show(spans, true);
+                _ruler.ShowKnob(at);
+            }
             bool atHome = System.Math.Abs(v - TimeRule.Home(axis)) < 0.001;
             _home.EnableInClassList("ts-time__chip--quiet", atHome);
+            _home.SetEnabled(!atHome);
         }
 
         private void Glide(double target, TimeMover by)
@@ -251,12 +244,5 @@ namespace TileStories.WallTime
         private void Touch() => _lastTouch = Time.realtimeSinceStartup;
 
         private string Word(string key) => AppWords.Table.Get(key, _language, AppWords.Audience);
-
-        private static Button Chip(string name, string text, System.Action onClick)
-        {
-            var chip = new Button(onClick) { name = name, text = text };
-            chip.AddToClassList("ts-time__chip");
-            return chip;
-        }
     }
 }

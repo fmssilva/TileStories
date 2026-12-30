@@ -36,7 +36,7 @@ namespace TileStories.DevTools
 
         public static VisualElement Build(Texture2D backdrop)
         {
-            var scroll = new ScrollView(ScrollViewMode.Vertical) { verticalScrollerVisibility = ScrollerVisibility.Hidden, horizontalScrollerVisibility = ScrollerVisibility.Hidden };
+            var scroll = new TsScroll();
             scroll.AddToClassList("cg-page");
             var press = new VisualElement();
             press.AddToClassList("cg-section");
@@ -70,7 +70,7 @@ namespace TileStories.DevTools
             {
                 var cell = new VisualElement();
                 cell.AddToClassList(CellClass);
-                cell.Add(new TsText(Name(look) + (look == recommended ? " · recommended" : ""), "small") { Weight = look == recommended ? "bold" : "regular" });
+                cell.Add(new TsText(Name(look) + (look == recommended ? " · recommended" : ""), look == recommended ? "small-label" : "small")); // the bold by its type role
                 var stage = new VisualElement();
                 stage.AddToClassList(ComponentGalleryEffects.StageClass);
                 stage.AddToClassList(StageClass);

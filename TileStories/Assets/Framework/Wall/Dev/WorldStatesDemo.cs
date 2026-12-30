@@ -129,7 +129,7 @@ namespace TileStories.Wall
         public static void Commands(WorldPiece piece)
         {
             if (piece == null || piece.Commands.Item.childCount > 0) return;
-            foreach (var icon in BarIcons) piece.Commands.Item.Add(new TsIconButton(icon, "glass", "m") { name = "piece-" + icon });
+            foreach (var icon in BarIcons) piece.Commands.Item.Add(new TsIconButton(icon) { name = "piece-" + icon });
         }
 
         public sealed class Printer

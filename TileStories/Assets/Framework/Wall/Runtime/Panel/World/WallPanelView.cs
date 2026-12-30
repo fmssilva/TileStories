@@ -227,7 +227,7 @@ namespace TileStories.Wall
                 _glowHost.style.position = Position.Absolute;
                 _glow = new TsHalo { Edged = true };
                 _glowHost.Add(_glow);
-                _reset = new TsIconButton(TsIcons.Reset, "glass", "s", Home) { name = "wall-panel-reset", tooltip = "Back to its place" };
+                _reset = new TsIconButton(TsIcons.Reset, clicked: Home) { Minor = true, name = "wall-panel-reset", tooltip = AppWords.Get("ic_reset") };
                 _reset.AddToClassList(RootClass + "__reset");
                 _reset.style.position = Position.Absolute;
             }

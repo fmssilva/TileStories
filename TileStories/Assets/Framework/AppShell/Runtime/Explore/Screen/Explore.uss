@@ -1,11 +1,2 @@
-/* Explore's head: the kit Top bar and the camera's list row. */
-
-.xp__col {
-    flex-direction: column; width: 100%; align-self: center;
-    padding-left: var(--ts-space-4); padding-right: var(--ts-space-4);
-}
-.xp__off { display: none; }
-/* the head: the kit Top bar in its Large form (AT-214), flush with the column's gutters */
-.xp .xp__bar { padding-left: 0; padding-right: 0; }
-.ts-fmt-tablet-p .xp__col, .ts-fmt-tablet-l .xp__col { padding-left: var(--ts-space-6); padding-right: var(--ts-space-6); }
-.ts-fmt-land .xp__col { margin-top: var(--ts-space-5); }
+/* Explore: no sheet of its own. ExploreView is the kit's page frame as it is (TsScreen: the Top bar in its head, the camera row in its
+   body, the frame's gutters). Kept for TileStoriesTheme.tss's import. */

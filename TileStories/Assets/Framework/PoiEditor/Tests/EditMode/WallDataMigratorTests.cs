@@ -64,9 +64,9 @@ namespace TileStories.Editor.Tests
         }
 
         // Each family's version from the one table: the wall at 2 (its languages' record), the words at 2 (word entries), the card's
-        // texts' five families at 2 (word cells: place, card, card-library, terms, markers), the guide at 2 (never the device's voice, M5a),
-        // every other config family at 1
-        private static readonly string[] AtTwo = { "words", "card", "card-library", "terms", "guide" };
+        // texts' families at 2 (word cells: card-library, terms), the guide at 2 (never the device's voice, M5a), the card at 3 (its bar's
+        // look keys gone, U-KIT-ONE-LOOK), every other config family at 1
+        private static readonly string[] AtTwo = { "words", "card-library", "terms", "guide" };
 
         [Test]
         public void TheDesign_V1ToV2_TheStyleDimensionIsTheTheme_ThroughTheRegisteredStep()
@@ -94,7 +94,8 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(3, WallRegistrations.VersionOf("wall"), "wall: its languages moved in the model, two Lab keys renamed (M3b)");
             Assert.AreEqual(3, WallRegistrations.VersionOf("place"), "place: its name and summary are word cells (M3b)");
             Assert.AreEqual(4, WallRegistrations.VersionOf("markers"), "markers: names as word cells, the symbols' Resources paths gone (M3b)");
-            CollectionAssert.IsSubsetOf(WallRegistrations.ConfigFamilies.Where(f => f.Id != "wall" && f.Id != "place" && f.Id != "markers" && !AtTwo.Contains(f.Id)).Select(f => f.Version).Distinct().ToList(), new[] { 1 }, "no other family is bumped");
+            Assert.AreEqual(3, WallRegistrations.VersionOf("card"), "card: word cells, then its bar's look keys gone (U-KIT-ONE-LOOK)");
+            CollectionAssert.IsSubsetOf(WallRegistrations.ConfigFamilies.Where(f => f.Id != "wall" && f.Id != "place" && f.Id != "markers" && f.Id != "card" && !AtTwo.Contains(f.Id)).Select(f => f.Version).Distinct().ToList(), new[] { 1 }, "no other family is bumped");
             Assert.Throws<ArgumentException>(() => WallRegistrations.VersionOf("nobody"), "a family the table does not hold has no version");
         }
 

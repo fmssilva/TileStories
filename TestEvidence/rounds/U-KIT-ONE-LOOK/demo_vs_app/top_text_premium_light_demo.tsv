@@ -1,0 +1,34 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+top_text_premium_light_demo	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	10	768	370	56	#00000000	#00000000	0		4	1	1	0
+top_text_premium_light_demo	-	by-design	screen	main-bar-guide	unity-text-element ts-avbtn ts-avbtn--cta ts-avbtn--s	173	752	44	44	#00000000	#00000000	0	cta	4	0	0	0
+top_text_premium_light_demo	-	kit-flat	screen	disc	ts-avbtn__disc ts-glass-face	173	752	44	44	#00000000	#00000000	0		0	0	0	0
+top_text_premium_light_demo	-	by-design	screen	face	ts-avbtn__face ts-mascot ts-mascot--explorer	173	755	44	58	#00000000	#00000000	0	-	0	0	0	0
+top_text_premium_light_demo	-	kit-flat	screen	badge	ts-avbtn__badge	201	780	20	20	#F2B544FF	#F8F6F2FF	2	-	0	0	0	1
+top_text_premium_light_demo	-	by-design	screen	card-gallery-wall	ts-glass-source	0	0	390	844	#00000000	#00000000	0	-	0	0	0	0
+top_text_premium_light_demo	-	kit-flat	screen	poi-card	ts-sheet ts-sheet--stops ts-sheet--paper ts-card ts-theme-default poi-card ts-topbar-host poi-card--flow-head poi-card--bar-bottom	0	0	390	844	#00000000	#6F665AFF	1	-	0	0	0	0
+top_text_premium_light_demo	-	by-design	screen	poi-card-stack	unity-scroll-view unity-scroll-view--scroll unity-scroll-view--vertical ts-scroll poi-card__stack ts-sheet__paper ts-sheet__paper--worn poi-card__stack--open	0	1	390	843	#00000000	#00000000	0		0	0	0	0
+top_text_premium_light_demo	-	by-design	screen		ts-media ts-media--plain ts-media--flush card-image card-hero__picture	-394	-457	1421	864	#F4F0E8FF	#00000000	0	-	0	0	0	0
+top_text_premium_light_demo	-	by-design	screen	plain	ts-media__plain card-image__picture	-394	-457	1421	864	#00000000	#00000000	0	-	0	0	0	0
+top_text_premium_light_demo	-	kit-flat	screen	ts-media-tile	ts-media-tile ts-media-tile--s card-tap ts-media-tile--big	24	628	189	212	#F4F0E8FF	#00000000	0	-	0	0	0	0
+top_text_premium_light_demo	-	by-design	screen	live	ts-media-tile__live	24	628	189	212	#00000000	#00000000	0	-	0	0	0	0
+top_text_premium_light_demo	-	by-design	screen	tag	ts-badge ts-badge--tag ts-pill ts-pill--tag ts-glass-face ts-media-tile__tag ts-badge--icon	32	636	78	25	#00000000	#1E3A8AFF	0		0	0	0	0
+top_text_premium_light_demo	-	by-design	screen	chip	ts-badge ts-badge--tag ts-pill ts-pill--tag ts-glass-face ts-media-tile__chip ts-badge--icon	32	807	67	25	#F4F0E8FF	#1E3A8AFF	0		0	0	0	0
+top_text_premium_light_demo	-	kit-flat	screen	ts-media-tile	ts-media-tile ts-media-tile--s card-tap	221	628	145	102	#F4F0E8FF	#00000000	0	-	0	0	0	0
+top_text_premium_light_demo	-	by-design	screen	picture	ts-media-tile__picture	221	628	145	102	#00000000	#00000000	0	-	0	0	0	0
+top_text_premium_light_demo	-	by-design	screen	chip	ts-badge ts-badge--tag ts-pill ts-pill--tag ts-glass-face ts-media-tile__chip ts-badge--icon	229	697	105	25	#F4F0E8FF	#1E3A8AFF	0		0	0	0	0
+top_text_premium_light_demo	-	kit-flat	screen	ts-media-tile	ts-media-tile ts-media-tile--s card-tap ts-media-grid__tile--next	221	738	145	102	#F4F0E8FF	#00000000	0	-	0	0	0	0
+top_text_premium_light_demo	-	by-design	screen	picture	ts-media-tile__picture	221	738	145	102	#00000000	#00000000	0	-	0	0	0	0
+top_text_premium_light_demo	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	10	768	370	56	#00000000	#00000000	0		4	1	1	0
+top_text_premium_light_demo	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--hue-about ts-surf--raised ts-surf--chosen ts-surf--n2	86	748	44	44	#00000000	#00000000	0		2	1	0	0
+top_text_premium_light_demo	-	by-design	screen	nav-bar-guide	unity-text-element ts-avbtn ts-avbtn--m ts-avbtn--cta poi-card-nav__guide	22	747	54	54	#00000000	#00000000	0	cta	4	0	0	0
+top_text_premium_light_demo	-	kit-flat	screen	disc	ts-avbtn__disc ts-glass-face	22	747	54	54	#00000000	#00000000	0		0	0	0	0
+top_text_premium_light_demo	-	by-design	screen	face	ts-avbtn__face ts-mascot ts-mascot--explorer	22	751	54	71	#00000000	#00000000	0	-	0	0	0	0
+top_text_premium_light_demo	-	kit-flat	screen	badge	ts-avbtn__badge	56	781	24	24	#F2B544FF	#F8F6F2FF	2	-	0	0	0	1
+top_text_premium_light_demo	-	kit-flat	screen	ts-topbar-top	ts-topbar__top ts-surf-top	0	0	390	69	#00000000	#00000000	0		0	0	0	0
+top_text_premium_light_demo	-	kit-v8	screen	ts-time-entry	unity-text-element ts-chip ts-chip--filter ts-time-entry ts-surf ts-surf--size-round ts-inked ts-surf--raised ts-surf--n2	12	676	111	36	#00000000	#00000000	0		4	1	1	0
+top_text_premium_light_demo	-	kit-flat	screen	ts-topbar-top	ts-topbar__top ts-surf-top	0	843	390	69	#00000000	#00000000	0		0	0	0	0
+top_text_premium_light_demo	-	kit-v8	screen	box	ts-field ts-field--search ts-field--regular ts-field--chrome ts-field--tools ts-surf ts-surf--size-round ts-inked ts-surf--raised ts-surf--n1	12	8	262	48	#00000000	#00000000	0		4	1	1	0
+top_text_premium_light_demo	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n2	184	14	36	36	#00000000	#00000000	0		4	1	1	0
+top_text_premium_light_demo	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n2	232	14	36	36	#00000000	#00000000	0		4	1	1	0
+top_text_premium_light_demo	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	284	10	44	44	#00000000	#00000000	0		4	1	1	0
+top_text_premium_light_demo	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n2	332	10	44	44	#00000000	#00000000	0		4	1	1	0

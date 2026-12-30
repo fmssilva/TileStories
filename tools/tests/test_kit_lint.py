@@ -83,6 +83,297 @@ def hit(tag, path, code):
 CARD = "Assets/Framework/Card/Runtime/Blocks/Some/SomeBlockView.cs"
 
 
+class PrintPathTests(unittest.TestCase):
+    def test_26_a_print_by_hand_is_red_screenprint_and_text_not(self):
+        code = "class T { void P() { var a = ScreenCapture.CaptureScreenshotAsTexture(2); var b = ScreenCapture.CaptureScreenshotAsTexture(); } }"
+        test = "Assets/Framework/Card/Tests/PlayMode/SomeSceneTests.cs"
+        self.assertEqual({"ScreenCapture.CaptureScreenshotAsTexture(": [1, 1]}, kit_lint.PRINT_RULE.hits(test, code))
+        self.assertEqual({}, kit_lint.PRINT_RULE.hits("Assets/Framework/TestKit/PlayMode/ScreenPrint.cs", code))
+        self.assertEqual({}, kit_lint.PRINT_RULE.hits(test, "class T { // ScreenCapture.CaptureScreenshot(x)\n string s = \"ScreenCapture.Capture(\"; }"))
+
+    def test_26_is_a_reasoned_section(self):
+        self.assertEqual("26 print path by hand", kit_lint.section_of("Assets/X.cs: ScreenCapture.CaptureScreenshotAsTexture( x1 (print by hand)"))
+        self.assertIn("26 print path by hand", kit_lint.REASONED)
+
+
+LOOK_PAGE = "Assets/Framework/Card/Runtime/Some/SomeView.cs"
+
+
+def look(code, path=LOOK_PAGE):
+    return kit_lint.look_args(path, code)
+
+
+class LookArgumentTests(unittest.TestCase):
+    def test_27_every_look_member_family_is_red(self):
+        cases = {
+            "new TsNavBar.Look": ["var l = new TsNavBar.Look { Fill = TsNavBar.FillGlass };",
+                                  "static TsNavBar.Look Look(S s) => new()\n{\n Indicator = 1,\n Labels = 2,\n ChosenFilled = true\n};"],
+            "WorldLook()": ["var l = TsNavBar.WorldLook();"],
+            "Show(look, ..)": ["Bar.Show(look, items);", "Drawing.Show(Look(x), items);"],
+            "ItemLook token": ["var i = new TsNavBar.ItemLook { IconToken = t };", "i.ChosenToken = t;", "x = new() { ChosenWordsToken = a, DiscInkToken = b };"],
+            "OverMedia =": ["Flow.Bar.OverMedia = on;", "var t = new TsTopBar() { OverMedia = true };"],
+            "TsPanelBar.OverMedia arg": ["Add(new TsPanelBar(Head(), TsPanelBar.OverMedia, TsPanelBar.Top));"],
+            "Form = FormChecked": ["var b = new TsIconButton(i, k, s) { Form = ButtonStateRule.FormChecked };", "pill.Form = ButtonStateRule.FormChecked;"],
+            "bar/divider Ink/Paper =": ["Bar.Ink = token;", "Divider.Paper = p;", "Line.Ink = null;", "_quoteBar.Ink = t;"],
+            "divider Ink/Paper =": ["var d = new TsDivider(TsDivider.Track, true) { Strong = true, Ink = t };", "var d = new TsDivider\n{\n Paper = p\n};"],
+            "badge Glass =": ["var b = new TsBadge(w, k) { Glass = true };", "badge.Glass = true;"],
+            "field Material =": ["var f = new TsField(k, w) { Context = c, Material = m };", "searchField.Material = m;"],
+            "bar Surface =": ["bar.Surface = TsPanelBar.Floating;", "_head.Surface = TsPanelBar.Gradient;"],
+        }
+        for member, codes in cases.items():
+            for code in codes:
+                self.assertIn(member, look("class P { void A() {\n" + code + "\n} }"), code)
+
+    def test_27_the_print_names_the_first_member_once_a_line(self):
+        code = "class P {\n void A() { bar.Show(TsNavBar.WorldLook(), items); }\n void B() { bar.Show(new TsNavBar.Look { Fill = f }, items); }\n}"
+        self.assertEqual({"WorldLook()": [2], "new TsNavBar.Look": [3]}, look(code))
+
+    def test_27_the_kit_lookkit_options_and_tests_may(self):
+        code = "class P { void A() { var l = TsNavBar.WorldLook(); Bar.Ink = t; x.Form = ButtonStateRule.FormChecked; } }"
+        for p in ("Assets/Framework/Services/Runtime/Ui/Components/Nav/TsNavBar.cs", "Assets/Framework/Services/LookKit/Some.cs",
+                  "Assets/Framework/Services/Dev/ComponentGallery/Options/NavBarOptions.cs",
+                  "Assets/Framework/Card/Tests/EditMode/SomeTests.cs", "Assets/Framework/TestKit/EditMode/Guards/SomeGuardTests.cs"):
+            self.assertEqual({}, look(code, p), p)
+
+    def test_27_demo_pages_are_read(self):
+        code = "class P { void A() { var l = TsNavBar.WorldLook(); } }"
+        for p in ("Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryPages.cs", "Assets/Framework/Card/Dev/SomeDemo.cs"):
+            self.assertEqual({"WorldLook()": [1]}, look(code, p), p)
+
+    def test_27_role_args_and_other_inks_are_green(self):
+        code = """class P { void A() {
+var b = new TsIconButton(icon, "glass", "s", clicked) { Kind = "tonal", Strong = on, Cta = true, Named = true };
+var i = new TsNavBar.ItemLook { Words = w, Icon = ic, SelectedIcon = ic, Colour = c, Tone = t, Guide = true };
+bar.Show(items);
+bar.Show(Items(groups));
+glyph.Ink = token; item.Ink = ink; var p = new TsListPoint { Size = "m", Ink = ink };
+var c = KitPaint.Ink(x);
+if (b.Form == ButtonStateRule.FormChecked && t.OverMedia == true && i.IconToken == null) { }
+var s = shown == TsPanelBar.OverMedia;
+Sheet.Paper = false;
+} }"""
+        self.assertEqual({}, look(code))
+
+    def test_27_comments_and_strings_are_green(self):
+        code = "class P {\n // Bar.OverMedia = true; OverMedia = x\n /* TsNavBar.WorldLook() */\n string s = \"Form = ButtonStateRule.FormChecked\"; }"
+        self.assertEqual({}, look(code))
+
+    def test_27_is_never_baselined_but_reasoned(self):
+        self.assertEqual("27 look argument outside the kit", kit_lint.section_of("Assets/X.cs: WorldLook() x1 (look argument)"))
+        self.assertIn("27 look argument outside the kit", kit_lint.REASONED)
+        _known, blocks = kit_lint.read_baseline()
+        self.assertIn("27 look argument outside the kit", blocks, "the block is there, so --baseline refuses a new §27 line")
+
+
+def literal(code, path=LOOK_PAGE):
+    return kit_lint.literal_look_args(path, code)
+
+
+GLASSES = {"premium_light": ({(244, 240, 232)}, 0.7), "premium_dark": ({(0, 0, 0)}, 0.9)}
+
+
+class OneLookValueTests(unittest.TestCase):
+    """27, THE look rule (U-KIT-ONE-LOOK): a kit part used as it is (no literal look argument, inside the kit too); each look value once."""
+
+    def test_27_a_literal_look_argument_to_a_kit_part_is_red(self):
+        cases = [
+            'body.Add(new TsFade("--ts-start-ramp"));',
+            'var d = new TsDivider(TsDivider.Track) { Strong = true, Colour = "--ts-accent" };',
+            "TsSurface.RoleFace(plate, new Color(1f, 1f, 1f, 0.5f));",
+            "TsSurface.RoleFace(plate, Color.white);",
+            'var b = new TsBadge("x", "y") { Tint = "#FFFFFF80" };',
+            'var b = new TsBadge("x", "y") { Tint = "rgba(1,2,3,.4)" };',
+            "var i = new TsIcon { Opacity = 0.5f };",
+            "TsGlint.Paint(el, alpha: 0.4f);",
+        ]
+        for code in cases:
+            self.assertEqual(1, len(literal("class P { void A() {\n" + code + "\n} }")), code)
+
+    def test_27_inside_the_kit_and_on_demo_pages_too(self):
+        code = 'class P { void A() { Add(new TsFade("--ts-x")); } }'
+        for p in ("Assets/Framework/Services/Runtime/Ui/Components/Page/TsSomething.cs", "Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryMarks.cs",
+                  "Assets/Framework/AppShell/Runtime/Onboarding/Screen/StartView.cs", "Assets/Apps/LivingRoom/Runtime/X.cs"):
+            self.assertEqual({'new TsFade("--ts-x")': [1]}, literal(code, p), p)
+
+    def test_27_data_kinds_and_kit_constants_are_green(self):
+        code = """class P { void A() {
+Line.Colour = context.FamilyToken;
+var d = new TsDivider(TsDivider.Track, true) { Strong = true, Colour = TsSurface.HueFace(SampleFamily) };
+var m = new TsPointMarker(poi.Colour, number);
+ramp.Add(new TsFade(TsFade.StartRamp));
+TsSurface.Wear(Root, "glass");
+var t = new TsText("Hello", "eyebrow") { On = "picture" };
+var b = new TsIconButton(icon, "glass", "s", clicked) { Kind = "tonal", Strong = on };
+var c = new Color(1f, 0f, 0f, 1f);
+} }"""
+        self.assertEqual({}, literal(code))
+
+    def test_27_tests_editor_and_option_sheets_may(self):
+        code = 'class P { void A() { Add(new TsFade("--ts-x")); } }'
+        for p in ("Assets/Framework/Card/Tests/EditMode/SomeTests.cs", "Assets/Framework/TestKit/PlayMode/Some.cs",
+                  "Assets/Framework/Services/Editor/Design/SomeRows.cs", "Assets/Framework/Services/Dev/ComponentGallery/Options/NavBarOptions.cs"):
+            self.assertEqual({}, literal(code, p), p)
+
+    def test_27_comments_are_green(self):
+        self.assertEqual({}, literal('class P {\n // Add(new TsFade("--ts-x"));\n /* new TsIcon { Opacity = 0.5f } */ }'))
+
+    def test_27_a_derived_glass_face_in_the_theme_sheet_is_red(self):
+        sheet = """.ts-app.ts-theme-default.ts-style-glass.ts-mode-light {
+    --ts-surf-glass-tint: rgb(244, 240, 232);
+    --ts-surf-glass-a: 0.7;
+    --ts-surf-raised-n1-face: rgba(244, 240, 232, 0.7);
+    --ts-surf-tone-inverse: rgba(0, 0, 0, 0.7);
+    --ts-scrim: rgba(0, 0, 0, 0.7);
+    --ts-surf-panel: rgba(255, 248, 236, 0.7);
+    --ts-other: rgba(244, 240, 232, 0.5);
+}"""
+        hits = kit_lint.copied_glass("Gen.uss", sheet, GLASSES, sheet=True)
+        self.assertEqual([4, 5], [line for line, _ in hits], hits)
+        self.assertIn("--ts-surf-raised-n1-face", hits[0][1])
+        self.assertIn("inverse tint with its own opacity", hits[1][1])
+
+    def test_27_the_glass_as_its_tokens_is_green(self):
+        sheet = """.x {
+    --ts-surf-glass-tint: rgb(244, 240, 232);
+    --ts-surf-glass-a: 0.7;
+    --ts-surf-tone-inverse: rgb(0, 0, 0);
+}"""
+        self.assertEqual([], kit_lint.copied_glass("Gen.uss", sheet, GLASSES, sheet=True))
+
+    def test_27_the_glass_written_as_a_literal_face_is_red(self):
+        uss = """.a { background-color: rgba(244, 240, 232, 0.7); }
+.b > .ts-frame { --hand-face: #F4F0E8B3; }
+.c { --x-shadow: 0 2px 4px rgba(244, 240, 232, 0.7); }
+.d { --hand-face: var(--ts-surf-glass-tint); --hand-face-alpha: var(--ts-surf-glass-a); }"""
+        self.assertEqual([1, 2], [line for line, _ in kit_lint.copied_glass("Kit/A.uss", uss, GLASSES)])
+        cs = """class P {
+ Color a = new Color(0.957f, 0.941f, 0.910f, 0.7f);
+ const string B = "rgba(244,240,232,.7)";
+ const string Shadow = "0 0 0 1px rgba(0,0,0,.9)";
+ Color c = new Color(0f, 0f, 0f, 0.9f);
+ // Color d = new Color(0.957f, 0.941f, 0.910f, 0.7f);
+}"""
+        self.assertEqual([2, 3, 5], [line for line, _ in kit_lint.copied_glass("Kit/A.cs", cs, GLASSES)])
+
+    def test_27_a_valores_glass_cell_is_red(self):
+        text = """| Token | Nivel | Sobre | PL | PD | PlL | PlD |
+| `--ts-surf-glass-a` | 1 | o vidro | `0.7` | `0.9` | `0.6` | `0.9` |
+| `--ts-surf-raised-n1-face` | 1 | face | `glass` | `glass` | `glass` | `glass` |
+| `--ts-surf-tone-inverse` | 1 | tom | `inverse` | `inverse` | `inverse` | `inverse` |"""
+        self.assertEqual([(3, "--ts-surf-raised-n1-face")], kit_lint.glass_cells(text))
+
+    def test_27_the_shipped_theme_holds_the_glass_once(self):
+        glasses = kit_lint.glass_of_looks()
+        self.assertEqual(4, len(glasses), "the 4 looks' glass is read from the generated sheet")
+        gen = kit_lint.GEN_USS.read_text(encoding="utf-8")
+        self.assertEqual([], kit_lint.copied_glass("Gen.uss", gen, glasses, sheet=True), "no token but the glass's own holds its opacity")
+        self.assertEqual([], kit_lint.glass_cells(kit_lint.VALORES.read_text(encoding="utf-8")), "no valores row derives a glass copy")
+
+    def test_27_copies_and_literal_args_go_to_section_27(self):
+        self.assertEqual("27 look argument outside the kit", kit_lint.section_of('Assets/X.cs: new TsFade("--ts-x") x1 (look argument)'))
+        self.assertEqual("27 look argument outside the kit", kit_lint.section_of("valores.md: --ts-surf-raised-n1-face (look value copied)"))
+
+
+_LOOK_KEYS = []
+
+
+def look_keys(code, path=LOOK_PAGE):
+    if not _LOOK_KEYS:
+        _LOOK_KEYS.append(kit_lint.LookKeys())
+    return kit_lint.look_keys_given(path, code, _LOOK_KEYS[0])
+
+
+class LookKeyTests(unittest.TestCase):
+    """27, THE look rule: a kit part given a look KEY (a surface kind, a size step, a form) as a string, a const or a ?: branch is red, the
+    kit too; a role, data (a variable) and the part's own file are green. The keys come from the kit's own lists."""
+
+    def test_27_the_keys_come_from_the_kit_lists(self):
+        lk = kit_lint.LookKeys()
+        self.assertEqual(set(kit_lint.kit_list("TsSurface", "Kinds", lk.consts)) - {"nested"}, lk.keys["TsPanel"]["kind"])
+        self.assertEqual({"glass", "solid"}, lk.keys["TsIconButton"]["kind"], "main and plain are roles")
+        self.assertIn("floors", lk.keys["TsCommandRows"]["form"])
+        self.assertNotIn("one", lk.keys["TsCommandRows"]["form"], "one row is a role")
+        self.assertNotIn("TsButton", [p for p, m, *_ in kit_lint.LOOK_KEYS if m == "kind"], "a button's kind is its role in the dialog")
+        for part, member, *_ in kit_lint.LOOK_KEYS:
+            self.assertTrue(lk.keys[part][member], f"{part}.{member}: the kit no longer has these keys")
+
+    def test_27_a_look_key_given_to_a_kit_part_is_red(self):
+        cases = [
+            'var b = new TsIconButton(icon, "glass", "m");',
+            'var b = new TsIconButton(TsIcons.Close, "solid", clicked: Close);',
+            'var b = new TsIconButton(icon, size: "s");',
+            'var p = new TsPanel("ink");',
+            'var r = new TsCommandRows { name = "c", Form = TsCommandRows.Floors };',
+            'var b = new TsButton("Save", "main", "s");',
+            'var s = new TsSegmented(words, 0, "auto") { name = "v" };',
+            'var f = new TsField("button") { Size = "compact" };',
+            'var a = new TsAvatarButton(AvatarBadgeRule.S);',
+            'var b = new TsButton(words, "cta", cta ? "m" : "s");',
+            'TsSurface.Wear(root, "glass");',
+            'var x = new TsPanelBar(row, TsPanelBar.Gradient, TsPanelBar.Top);',
+        ]
+        for c in cases:
+            with self.subTest(c):
+                self.assertTrue(look_keys("class P { void F() { " + c + " } }"), "red: " + c)
+
+    def test_27_a_typed_variable_a_domain_const_and_a_subclass_are_read(self):
+        self.assertTrue(look_keys('class P { TsIconButton _b; void F() { _b.Size = "l"; } }'))
+        self.assertTrue(look_keys('class P { const string Size = "s"; void F() { var b = new TsIconButton(i, size: Size); } }'))
+        self.assertTrue(look_keys('class G : TsPanel { G() : base("solid") { } }'))
+        self.assertTrue(look_keys('class G : TsPanel { G() { Size = "l"; } }'))
+
+    def test_27_inside_the_kit_too(self):
+        kit = kit_lint.KIT_UI + "Components/Page/TsSomePart.cs"
+        self.assertTrue(look_keys('class TsSomePart { void F() { var b = new TsIconButton(i, "glass", "s"); } }', kit))
+
+    def test_27_roles_data_and_the_owner_are_green(self):
+        cases = [
+            'var b = new TsIconButton(icon) { Minor = true, name = "x" };',
+            'var b = new TsIconButton(icon, "main", clicked: Play) { Lead = true };',
+            'var b = new TsIconButton(icon, bare ? "plain" : null);',
+            'var b = new TsButton("Later", "outline") { Minor = true };',
+            'var p = new TsPanel("nested");',
+            'var r = new TsCommandRows { Form = TsCommandRows.One };',
+            'var b = new TsIconButton(icon, kind, size);',
+            'var t = new TsText("Title", "caption");',
+            'var c = new TsChevron(TsChevron.Down, TsChevron.Secondary);',
+            'var x = new TsPanelBar(row, TsPanelBar.Page, TsPanelBar.Top);',
+            'TsSurface.Wear(root);',
+            '// new TsIconButton(icon, "glass", "s") in a comment',
+        ]
+        for c in cases:
+            with self.subTest(c):
+                self.assertEqual({}, look_keys("class P { void F() { " + c + " } }"), "green: " + c)
+        own = kit_lint.KIT_UI + "Components/Buttons/TsIconButton.cs"
+        self.assertEqual({}, look_keys('class TsIconButton { public bool Minor { set { if (value) Size = "s"; } } void F() { var b = new TsIconButton(i, "glass", "s"); } }', own),
+                         "a part's own file is its owner")
+        self.assertEqual({}, look_keys('class TsNavBar { void F() { TsSurface.Wear(this, "card", "l"); } }', kit_lint.KIT_UI + "Components/Nav/TsNavBar.cs"),
+                         "TsSurface.Wear inside the kit is the surface owner's mechanism")
+
+    def test_27_tests_editor_and_option_sheets_are_not_read(self):
+        code = 'class P { void F() { var b = new TsIconButton(icon, "glass", "s"); } }'
+        for p in ("Assets/Framework/Services/Tests/PlayMode/XTests.cs", "Assets/Framework/PoiEditor/Editor/X.cs",
+                  "Assets/Framework/Services/Dev/ComponentGallery/Options/IconButtonOptions.cs"):
+            with self.subTest(p):
+                self.assertFalse(kit_lint.look_key_scanned(p))
+
+    def test_27_every_role_member_says_why(self):
+        for row in kit_lint.ROLE_KEYS + tuple((p, m, why) for p, m, _, why in kit_lint.LOOK_KEYS):
+            with self.subTest(row):
+                self.assertTrue(row[-1].strip(), "each member says why it is a look or a role")
+
+    def test_27_the_project_gives_no_look_key(self):
+        lint = kit_lint.Lint()
+
+        class Out(list):
+            def append(self, msg, key=None):
+                super().append(msg)
+
+        problems = Out()
+        kit_lint.check_look_keys(lint, problems)
+        self.assertEqual([], list(problems), "baseline 0: drop the key (the part's default) or name the part's role")
+
+
 class OwnerRuleTests(unittest.TestCase):
     def test_9_an_import_is_no_uss_block(self):
         names = [n for n, _ in kit_lint.domain_ui("Assets/Framework/X/Runtime/X.uss", '@import url("Other.uss");\n.x-row { flex-grow: 1; }')]

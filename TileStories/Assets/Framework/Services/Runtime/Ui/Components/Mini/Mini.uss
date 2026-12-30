@@ -58,7 +58,7 @@
 .ts-mini--pop-media .ts-mini__pop {
     left: auto;
     right: 0;
-    width: 56%;
+    width: var(--ts-cmp-mini-pop-media-width);
     flex-direction: column;
     align-items: stretch;
     margin-bottom: var(--ts-space-2);
@@ -78,6 +78,8 @@
 .ts-mini--pop-media .ts-mini__pop-title { white-space: normal; }
 
 .ts-transport { flex-direction: row; align-items: center; justify-content: space-between; margin-bottom: var(--ts-space-2); }
+/* a voice wave in a transport row fills the space between its keys (the kit default, no page style) */
+.ts-transport > .ts-wave { flex-grow: 1; align-self: stretch; }
 
 /* The float player (TsFloatPlayer, MD-590): a playing video left small at the top right. */
 .ts-float-player { position: absolute; right: var(--ts-media-side); top: var(--ts-media-float-top); width: var(--ts-media-float-w); padding: var(--ts-space-1); }

@@ -35,14 +35,14 @@
 .ts-style-balloons .ts-switch > .unity-toggle__input > .ts-frame {
     display: flex;
     --hand: "pill";
-    --hand-face: var(--ts-line);
+    --hand-face: var(--ts-clear);
     --hand-lip: "--ts-outline-width";
     --hand-lip-x: "--ts-outline-width";
     --hand-lip-col: var(--ts-shadow-hard);
     --hand-ink-swap: "off";
 }
 
-.ts-style-balloons .ts-switch:checked > .unity-toggle__input > .ts-frame { --hand-face: var(--ts-accent); }
+/* the track's face is its pick (--ts-el-switch-track sunk, -switch-on sunk chosen) worn by its volume, in Playful too: the hand frame draws only the line and lip */
 .ts-style-balloons .ts-switch.ts--key-focus > .unity-toggle__input > .ts-frame, .ts-style-balloons .ts-switch.ts--focus > .unity-toggle__input > .ts-frame { --hand-ring: var(--ts-accent-ring); }
 
 .ts-seg {

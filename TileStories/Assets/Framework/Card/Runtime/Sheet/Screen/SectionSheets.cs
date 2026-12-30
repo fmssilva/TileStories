@@ -1,6 +1,7 @@
 // The card's chapters in the scroll: one glass sheet per family run.
-// Each run (SectionSheetRule) is wrapped in a sheet tinted with its family's glass, laid over the one before, its opener then its
-// blocks, with its living light under them (_3.3 P4.4c1, R11, R10.7); a bare run is a plain wrapper.
+// Each run (SectionSheetRule) is wrapped in a sheet laid over the one before, its opener then its blocks, with its living light under
+// them (_3.3 P4.4c1, R11, R10.7); a bare run is a plain wrapper. The sheet paints no face of its own: the card's one glass (TsSheet) and
+// the blocks' frames are the only faces (U-KIT-LAYERS W3).
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -15,8 +16,6 @@ namespace TileStories.Card
         public const string BareClass = "card-section--bare";
         public const string OverClass = "card-section--over";
         public const string ContinuesClass = "card-section--continues";
-        public const string ShadowClass = "card-section__shadow";
-        public const string EdgeClass = "card-section__edge";
         public const string LightClass = "card-section__light";
         public const string OpenClass = "card-section--open";
         public const string FirstOpenClass = "card-section--open-first";
@@ -25,7 +24,6 @@ namespace TileStories.Card
         public sealed class Sheet
         {
             public VisualElement Root;
-            public VisualElement Shadow;
             public VisualElement Light;
             public SectionOpenerView Opener;
             public NavTint Tint;
@@ -104,7 +102,6 @@ namespace TileStories.Card
                     sheet.Root.Add(slots[i]);
                 }
                 sheet.Tint.Clear();
-                if (!IsOpen && !run.Bare && sheet.Family != null) sheet.Tint.Fill(sheet.Root, SectionSheetRule.GlassOf(sheet.Family.ColorToken));
                 string family = run.Bare || IsOpen ? null : sheet.Family?.ColorToken;
                 _light.Glass(sheet.Light, family == null ? null : SectionSheetRule.LightOf(family), family == null ? null : SectionSheetRule.Light2Of(family), _sheets.Count);
                 _content.Add(sheet.Root);
@@ -304,22 +301,16 @@ namespace TileStories.Card
             if (_pool.Count > 0) return _pool.Pop();
             var root = new VisualElement { name = "card-section" };
             root.AddToClassList(SheetClass);
-            var shadow = new VisualElement { name = "card-section-shadow", pickingMode = PickingMode.Ignore };
-            shadow.AddToClassList(ShadowClass);
             var light = new VisualElement { name = "card-section-light", pickingMode = PickingMode.Ignore };
             light.AddToClassList(LightClass);
-            var edge = new VisualElement { name = "card-section-edge", pickingMode = PickingMode.Ignore };
-            edge.AddToClassList(EdgeClass);
             var opener = new SectionOpenerView();
             var open = new OpenSectionView(root);
-            root.Add(shadow);
             root.Add(light);
-            root.Add(edge);
             root.Add(open.Ground);
             root.Add(open.Edge);
             root.Add(opener.Root);
             root.Add(open.Eyebrow);
-            return new Sheet { Root = root, Shadow = shadow, Light = light, Opener = opener, Open = open, Tint = new NavTint(root) };
+            return new Sheet { Root = root, Light = light, Opener = opener, Open = open, Tint = new NavTint(root) };
         }
     }
 }

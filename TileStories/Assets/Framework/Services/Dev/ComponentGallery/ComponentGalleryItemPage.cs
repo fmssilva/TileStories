@@ -1,6 +1,6 @@
-// The App tab's Item page demo (1.2.6): the item skeleton with data.
+﻿// The App tab's Item page demo (1.2.6): the item skeleton with data.
 // U-KIT-ITEM. One moment per print (Moment): at rest, dragged, the magnets, hidden with ⌃, full with its commands and after their seconds,
-// Animate playing its first, a point revealed, the item laid in the world (a DemoWorldStage, U-MD10); full stands on the picture, fitted and blurred (no world: U-WC2-6b). Only data, the look is the kit's.
+// Animate playing its first, a point revealed, the item laid in the world (a DemoWorldStage, U-MD10); full stands on the picture, fitted and blurred (no world: U-WC2-6b); the item bar holds the list (1 of 12) as the app fills it. Only data, the look is the kit's.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -27,6 +27,7 @@ namespace TileStories.DevTools
         {
             var host = new VisualElement { name = "item-demo-host" };
             host.AddToClassList("cg-page");
+            host.AddToClassList(ComponentGalleryHarness.FixedClass); // one phone screen: a tall print stretched the page and its fit (Premium drew it 4% wide, 88 px up)
             var world = new VisualElement { name = "item-demo-world", pickingMode = PickingMode.Ignore };
             world.style.position = Position.Absolute;
             world.style.left = 0f;
@@ -53,21 +54,21 @@ namespace TileStories.DevTools
         public static TsItemPage Fill(PageView view, ItemPageState state, Texture2D picture, VisualElement world = null)
         {
             var item = new TsItemPage(view, state) { FullLine = "Picture · 1662", FullControlsS = Moment == Bare ? 0.05f : -1f };
-            var frame = new Image { name = "demo-picture", image = picture, scaleMode = ScaleMode.ScaleAndCrop, pickingMode = PickingMode.Ignore };
-            TsStage.Piece(frame);
-            item.Stage.Add(frame);
-            float aspect = 6f / 5f;
+            // the app's stage picture, as MediaItemPage draws and fits it (PicturePiece: the media frame, its fill and its points)
+            var piece = new TileStories.Media.PicturePiece(picture, new TileStories.Data.MediaRecord());
+            piece.Root.name = "demo-picture";
+            item.Stage.Add(piece.Root);
             item.Fit = f =>
             {
-                float h = f.Cover ? f.Height : Mathf.Min(f.Width / aspect, f.Height);
-                frame.style.width = f.Width;
-                frame.style.height = h;
-                return h;
+                if (f.Cover) piece.Cover(f.Width, f.Height);
+                else piece.Fit(f.Width, f.Height);
+                var height = piece.Root.style.height;
+                return height.keyword == StyleKeyword.Undefined ? height.value.value : 0f;
             };
 
-            var full = new TsIconButton(TsIcons.FullScreen, "glass", "m", item.ToggleFull) { name = "slot-full", Form = ButtonStateRule.FormChecked };
+            var full = new TsIconButton(TsIcons.FullScreen, clicked: item.ToggleFull) { name = "slot-full" };
             item.FullKey(full);
-            var animate = new TsIconButton(TsIcons.Animate, "glass", "m", () => item.PlayFirst(true, true)) { name = "slot-animate", Form = ButtonStateRule.FormChecked };
+            var animate = new TsIconButton(TsIcons.Animate, clicked: () => item.PlayFirst(true, true)) { name = "slot-animate" };
             item.Commands.AddSlot(animate);
             item.Commands.AddSlot(full);
 
@@ -98,6 +99,10 @@ namespace TileStories.DevTools
             if (world != null && Moment == World) DemoWorldStage.UseIn(world);
 
             item.UseItem("demo/item", picture);
+            string[] marks = { "", "0:55", "3D", "360\u00b0" };
+            var thumbs = new List<TsItemBar.Thumb>();
+            for (int n = 0; n < 12; n++) thumbs.Add(new TsItemBar.Thumb(picture, marks[n % marks.Length]));
+            item.ItemBar.Show(thumbs, 0);
             if (Moment == Animate) item.PlayFirst(true, true);
             else if (Moment == Points) item.RevealPoint(1);
             else if (Moment == World) item.OpenIn(PagePlace.World);

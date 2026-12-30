@@ -20,14 +20,14 @@
 .st__col { width: 100%; max-width: var(--ts-fmt-column); flex-direction: column; }
 .st__words { flex-direction: column; align-items: center; min-width: 0; margin-bottom: var(--ts-space-5); }
 .st__words > .ts-type { -unity-text-align: upper-center; }
-.st .ts-type--eyebrow { color: var(--ts-ink-2); margin-bottom: var(--ts-space-2); }
+.st .ts-type--eyebrow { margin-bottom: var(--ts-space-2); }
 /* --st-title-size: a custom property, so the title (TsText's display fit, AT-118) hears its style pass and fits the name to its column again */
-.st .st__title { color: var(--ts-ink); font-size: var(--ts-entry-title); margin-bottom: var(--ts-space-2); --st-title-size: var(--ts-entry-title); }
-.st .st__line { color: var(--ts-ink-2); font-size: var(--ts-entry-lede); }
+.st .st__title { font-size: var(--ts-entry-title); margin-bottom: var(--ts-space-2); --st-title-size: var(--ts-entry-title); }
+.st .st__line { font-size: var(--ts-entry-lede); }
 .st__act { flex-direction: column; width: 100%; max-width: var(--ts-fmt-search); align-self: center; }
 /* the loader and its line: one quiet row */
 .st__load { flex-direction: row; align-items: center; justify-content: center; min-height: var(--ts-space-5); }
-.st .st__ld { color: var(--ts-ink-2); font-size: var(--ts-entry-caption); -unity-text-align: middle-left; margin-left: var(--ts-space-1); flex-shrink: 1; }
+.st .st__ld { font-size: var(--ts-entry-caption); -unity-text-align: middle-left; margin-left: var(--ts-space-1); flex-shrink: 1; }
 .st .ts-tiles { flex-shrink: 0; }
 .st__go { margin-top: var(--ts-space-4); }
 
@@ -56,7 +56,6 @@
 .ts-style-balloons .st__in > .ts-hills > .ts-hill--back { top: 0; bottom: 0; }
 .ts-style-balloons .st__in > .ts-hills > .ts-hill--front { top: var(--ts-space-5); bottom: 0; }
 .ts-style-balloons.ts-fmt-land .st__in > .ts-hills > .ts-hill { left: -8%; right: -8%; }
-.ts-style-balloons .st .st__title { rotate: -1.2deg; }
 
 /* ----- the first pages' frame (EntryPageView): the top strip, the middle, the foot; the page's ground takes every tap ----- */
 .entry-page__part--waiting { opacity: 0; }
@@ -65,18 +64,13 @@
     flex-direction: row; align-items: center; justify-content: space-between; flex-shrink: 0; min-height: var(--ts-touch-target);
     margin-top: var(--ts-touch-target); margin-left: var(--ts-space-5); margin-right: var(--ts-space-5);
 }
-.entry-page__dots {
-    flex-direction: row; align-items: center; min-height: var(--ts-space-4); padding-left: var(--ts-space-2); padding-right: var(--ts-space-2);
-    border-top-left-radius: var(--ts-pill-radius); border-top-right-radius: var(--ts-pill-radius);
-    border-bottom-left-radius: var(--ts-pill-radius); border-bottom-right-radius: var(--ts-pill-radius);
-    background-color: var(--ts-sheet-open);
-}
+/* the dots: the kit's Dots as they are (no pill of their own) */
+.entry-page__dots { flex-direction: row; align-items: center; min-height: var(--ts-space-4); }
 .entry-page__dots--off { visibility: hidden; }
+/* the language chip: the App tab's Segmented as it is (EN-21) */
 /* the strip is the kit Top bar (AT-214): the dots pill as its lead, the language chip in its trail, no title, flush with the page's sides */
 .entry-page__strip { flex-grow: 1; padding: 0; }
 .entry-page__strip .ts-topbar__head { margin: 0; }
-/* the language chip: the App tab's Segmented as it is (EN-21); here only its segments' size (a finger's target each) */
-.entry-page__lang .ts-seg__item { flex-grow: 0; flex-basis: auto; min-width: var(--ts-touch-target); min-height: var(--ts-touch-target); }
 
 .entry-page__body {
     flex-grow: 1; flex-shrink: 1; min-height: 0; flex-direction: column;
@@ -89,8 +83,8 @@
 /* a figure page (Hello): the figure, the title and its line centred in the middle */
 .entry-page__fig { flex-direction: column; align-items: center; padding-bottom: var(--ts-space-3); }
 .entry-page__figure { width: var(--ts-entry-figure); height: var(--ts-entry-figure); margin-bottom: var(--ts-space-5); }
-.entry-page .entry-page__hello { font-size: var(--ts-entry-hello); color: var(--ts-ink); -unity-text-align: upper-center; white-space: normal; margin-bottom: var(--ts-space-3); }
-.entry-page .entry-page__line { font-size: var(--ts-entry-line); color: var(--ts-ink-2); -unity-text-align: upper-center; white-space: normal; max-width: var(--ts-fmt-search); }
+.entry-page .entry-page__hello { font-size: var(--ts-entry-hello); -unity-text-align: upper-center; white-space: normal; margin-bottom: var(--ts-space-3); }
+.entry-page .entry-page__line { font-size: var(--ts-entry-line); -unity-text-align: upper-center; white-space: normal; max-width: var(--ts-fmt-search); }
 .entry-page__foot > .entry-page__skip { width: auto; align-self: center; }
 
 /* a words page (the consent, the privacy sheet): no top strip; a reading column of words, the foot under them */
@@ -102,19 +96,13 @@
 .entry-page--words .entry-page__foot { max-width: none; margin-top: var(--ts-space-5); }
 .entry-page__words { flex-direction: column; min-width: 0; }
 .entry-page__words .ts-type { -unity-text-align: upper-left; }
-.entry-page .entry-page__eyebrow { color: var(--ts-accent-text); margin-bottom: var(--ts-space-3); }
-.entry-page .entry-page__t { font-size: var(--ts-entry-display); color: var(--ts-ink); white-space: normal; margin-bottom: var(--ts-space-3); }
-.entry-page .entry-page__age { font-size: var(--ts-entry-note); color: var(--ts-ink-2); white-space: normal; }
+.entry-page .entry-page__eyebrow { margin-bottom: var(--ts-space-3); }
+.entry-page .entry-page__t { font-size: var(--ts-entry-display); white-space: normal; margin-bottom: var(--ts-space-3); }
+.entry-page .entry-page__age { font-size: var(--ts-entry-note); white-space: normal; }
 .entry-page__lines { flex-direction: column; margin-top: var(--ts-space-3); }
-.entry-page__line { flex-direction: row; align-items: flex-start; margin-top: var(--ts-space-4); }
-.entry-page__ic {
-    flex-shrink: 0; width: var(--ts-space-6); height: var(--ts-space-6); margin-right: var(--ts-space-3); align-items: center; justify-content: center;
-    border-top-left-radius: var(--ts-radius-round); border-top-right-radius: var(--ts-radius-round);
-    border-bottom-left-radius: var(--ts-radius-round); border-bottom-right-radius: var(--ts-radius-round);
-    background-color: var(--ts-tonal); color: var(--ts-accent-text);
-}
-.entry-page__ic > .ts-icon { scale: 0.75 0.75; -unity-background-image-tint-color: var(--ts-accent-text); }
-.entry-page .entry-page__line-words { flex-shrink: 1; align-self: center; font-size: var(--ts-entry-body); color: var(--ts-ink); white-space: normal; }
+/* a consent line: the kit's Beside as it is (TsBeside: the icon beside the words) */
+.entry-page__line { margin-top: var(--ts-space-4); }
+.entry-page .entry-page__line-words { flex-shrink: 1; font-size: var(--ts-entry-body); white-space: normal; }
 /* Yes and No the same size, side by side (one above the other when a label does not fit its half); the links under them */
 /* round L3g: the consent's two lists (We collect: a check on the positive tone; We never collect: a cross on the tonal disc), one under
    the other on a phone, side by side on a landscape or wide screen; the promise, then the AI line */
@@ -122,20 +110,14 @@
 .entry-page__g { flex-direction: column; min-width: 0; margin-bottom: var(--ts-space-4); }
 .entry-page__g > .entry-page__line { margin-top: var(--ts-space-2); }
 .entry-page .entry-page__g-h { margin-bottom: var(--ts-space-1); }
-.entry-page .entry-page__g--yes > .entry-page__g-h { color: var(--ts-positive); }
-.entry-page .entry-page__g--no > .entry-page__g-h { color: var(--ts-ink-2); }
-.entry-page__g--yes .entry-page__ic { background-color: var(--ts-positive); color: var(--ts-on-positive); }
-.entry-page__g--no .entry-page__ic { color: var(--ts-ink-2); }
 /* Azu's welcome: his question under his line, then the two ways in */
-.entry-page .entry-page__ask { font-size: var(--ts-entry-line); color: var(--ts-ink); -unity-font-style: bold; -unity-text-align: upper-center; white-space: normal; max-width: var(--ts-fmt-search); align-self: center; margin-bottom: var(--ts-space-3); }
+.entry-page .entry-page__ask { font-size: var(--ts-entry-line); -unity-text-align: upper-center; white-space: normal; max-width: var(--ts-fmt-search); align-self: center; margin-bottom: var(--ts-space-3); }
 .entry-page__ways > .ts-choice { width: 100%; }
-.entry-page__g--yes .entry-page__ic > .ts-icon { -unity-background-image-tint-color: var(--ts-on-positive); }
-.entry-page__g--no .entry-page__ic > .ts-icon { -unity-background-image-tint-color: var(--ts-ink-2); }
 .ts-fmt-land .entry-page__gs, .ts-fmt-wide .entry-page__gs { flex-direction: row; }
 .ts-fmt-land .entry-page__g, .ts-fmt-wide .entry-page__g { flex-grow: 1; flex-basis: 0; }
 .ts-fmt-land .entry-page__g--yes, .ts-fmt-wide .entry-page__g--yes { margin-right: var(--ts-space-4); }
-.entry-page .entry-page__promise { font-size: var(--ts-entry-note); color: var(--ts-ink); -unity-font-style: bold; white-space: normal; }
-.entry-page .entry-page__ai { font-size: var(--ts-entry-note); color: var(--ts-ink-2); white-space: normal; margin-top: var(--ts-space-1); }
+.entry-page .entry-page__promise { font-size: var(--ts-entry-note); white-space: normal; }
+.entry-page .entry-page__ai { font-size: var(--ts-entry-note); white-space: normal; margin-top: var(--ts-space-1); }
 .ts-fmt-phone-l .entry-page__gs { margin-top: var(--ts-space-2); }
 .ts-fmt-phone-l .entry-page__g { margin-bottom: var(--ts-space-2); }
 /* a landscape phone: the consent's eyebrow and its lists' marks give way to the words (Lab L3h) */
@@ -146,23 +128,14 @@
 /* a portrait phone: the chip takes its own row over the words (a long title, Playful's larger face, ran under it) */
 .ts-fmt-phone-p .consent .entry-page__top { position: relative; justify-content: flex-end; }
 .ts-fmt-phone-p .consent .entry-page__body { padding-top: var(--ts-space-2); }
-.ts-fmt-phone-l .entry-page__g .entry-page__ic { display: none; }
 /* the two links keep their words whole: at a large text size the second one wraps to its own line (never "Mor-e") */
 .entry-page__links { flex-direction: row; flex-wrap: wrap; justify-content: space-between; margin-top: var(--ts-space-2); }
 .entry-page__links > .ts-btn { width: auto; flex-grow: 0; flex-shrink: 0; margin-top: 0; }
-/* the privacy sheet: each group its heading, then each sentence on its own marked line; the yes as a switch */
+/* the privacy sheet: each group its heading, then its sentences as the kit's bulleted reading list (TsList); the yes as a switch */
 .entry-page__g { flex-direction: column; margin-top: var(--ts-space-3); }
-.entry-page__h { color: var(--ts-accent-text); margin-bottom: var(--ts-space-2); }
-.entry-page__li { flex-direction: row; align-items: flex-start; margin-bottom: var(--ts-space-2); }
-.entry-page__dot {
-    flex-shrink: 0; width: var(--ts-space-2); height: var(--ts-space-2); margin-top: var(--ts-space-2); margin-right: var(--ts-space-2);
-    border-top-left-radius: var(--ts-radius-round); border-top-right-radius: var(--ts-radius-round);
-    border-bottom-left-radius: var(--ts-radius-round); border-bottom-right-radius: var(--ts-radius-round);
-    background-color: var(--ts-accent);
-}
-.entry-page .entry-page__li-words { flex-shrink: 1; font-size: var(--ts-entry-body); color: var(--ts-ink); white-space: normal; }
+.entry-page__h { margin-bottom: var(--ts-space-2); }
 .entry-page__count { flex-direction: row; align-items: center; justify-content: space-between; min-height: var(--ts-touch-target); }
-.entry-page .entry-page__count-words { color: var(--ts-ink); -unity-font-style: bold; flex-shrink: 1; white-space: normal; }
+.entry-page .entry-page__count-words { flex-shrink: 1; white-space: normal; }
 
 /* a tablet in portrait: the figure page's reading column */
 .ts-fmt-tablet-p .entry-page--figure .entry-page__body { width: var(--ts-fmt-column); align-self: center; }
@@ -179,4 +152,3 @@
 .ts-fmt-phone-l .entry-page__line { margin-top: var(--ts-space-2); }
 .ts-fmt-phone-l .entry-page__lines { margin-top: var(--ts-space-2); }
 .ts-fmt-phone-l .entry-page__figure { margin-bottom: var(--ts-space-3); }
-.ts-fmt-wide .entry-page .ts-type--eyebrow { font-size: var(--ts-entry-eyebrow); }

@@ -332,10 +332,10 @@ namespace TileStories.Tests
                 Page.ShowFilters(true);
                 yield return CardTestInput.Settle(0.3f);
                 rows = Page.Filters.Rows;
-                Assert.IsTrue(rows.ClassListContains(SubRowView.Block + "--keys-tabs"), "Tabs");
-                Assert.That(Page.Filters.Titles.OrderBy(t => t.worldBound.y).Select(t => t.text).ToArray(), Is.EqualTo(new[] { AppWords.Get("md_gal_title_kind"),
-                    AppWords.Get("md_gal_title_when"), AppWords.Get("md_gal_title_order") }).IgnoreCase, "Kind / When / Order, top to bottom (MD-682)");
-                Assert.AreEqual(1, Page.Panel.Query<TsButton>(className: TsFilterPanel.Block + "__order").ToList().Count, "the order stays one button, in the panel's foot");
+                // a look row is the App tab's only (MediaKitRule.LookFields, U-KIT-LAYERS): a wall's change leaves the kit default
+                Assert.IsTrue(rows.ClassListContains(SubRowView.Block + "--keys-header"), "a wall's change keeps the Header row");
+                Assert.IsFalse(rows.ClassListContains(SubRowView.Block + "--keys-tabs"), "no Tabs from a wall's change");
+                Assert.IsEmpty(Page.Filters.Titles, "no titles from a wall's change");
             }
             finally
             {
@@ -836,7 +836,7 @@ namespace TileStories.Tests
         {
             for (int i = 0; i < 6; i++) yield return null;
             yield return new WaitForEndOfFrame();
-            var tex = ScreenCapture.CaptureScreenshotAsTexture(2);
+            var tex = ScreenPrint.Take();
             try { string png = TestEvidence.PathFor(folder, id + ".png"); File.WriteAllBytes(png, tex.EncodeToPNG()); SurfaceCensus.Evidence(png); }
             finally { Object.Destroy(tex); }
         }

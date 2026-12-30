@@ -1,4 +1,4 @@
-// The callout element: a kit TsPanel box, a bar beside its words.
+﻿// The callout element: a kit TsPanel box, a bar beside its words.
 // TsBeside holds a TsDivider bar down its leading edge, a TsText eyebrow title and the text as TsText body on the row's Size.
 // Tone picks the panel and the bar's ink: neutral a well, family / accent a solid panel with that bar, inverse the ink panel with no bar.
 using UnityEngine.UIElements;
@@ -10,7 +10,7 @@ namespace TileStories.Card
     {
         public VisualElement Root { get; } = new();
         public TsPanel Panel { get; } = new("well") { name = "ts-el-callout-panel", pickingMode = PickingMode.Ignore };
-        public TsDivider Bar { get; } = new(TsDivider.Track, true) { name = "ts-el-callout-bar", Strong = true, pickingMode = PickingMode.Ignore };
+        public TsDivider Bar { get; } = new(TsDivider.Track, true) { name = "ts-el-callout-bar", pickingMode = PickingMode.Ignore };
         public TsBeside Beside { get; }
         public TsText Title { get; }
         public CardTextView Text { get; }
@@ -24,7 +24,7 @@ namespace TileStories.Card
         {
             ElementStyle.Init(Root, BuiltInElements.Callout);
             Beside = new TsBeside(Bar) { name = "ts-el-callout-beside", pickingMode = PickingMode.Ignore };
-            Title = new TsText("", "eyebrow") { name = "ts-el-callout-title", pickingMode = PickingMode.Ignore, Size = "s" };
+            Title = new TsText("", "eyebrow") { name = "ts-el-callout-title", pickingMode = PickingMode.Ignore };
             Title.AddToClassList("ts-el-callout__title");
             Text = new CardTextView("ts-el__paragraph", TsText.Block, TsText.Block + "--body");
             Beside.Add(Title);
@@ -68,7 +68,7 @@ namespace TileStories.Card
             ElementStyle.Apply(Root, _row, _context);
             string tone = _context.StyleOf(BuiltInElements.ToneStyle, _row);
             Panel.Kind = KindOf(tone);
-            Bar.Ink = BarInkOf(tone, _context.FamilyToken);
+            Bar.Colour = BarInkOf(tone, _context.FamilyToken);
             Bar.style.display = tone == BuiltInElements.ToneInverse ? DisplayStyle.None : DisplayStyle.Flex;
             var read = new BlockFieldReader(null, _context.At);
             string title = read.ItemText(_row.Data, BuiltInElements.CalloutTitleField);

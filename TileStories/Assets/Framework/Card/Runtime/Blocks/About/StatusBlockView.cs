@@ -42,7 +42,7 @@ namespace TileStories.Card
             UnknownMark = new TsText("", "heading");
             Ring.Add(UnknownMark);
             var main = new TsBeside(Ring, true);
-            Heading = new TsText("", "caption") { Quiet = true };
+            Heading = new TsText("", "caption");
             Level = new TsText("", "heading");
             main.Add(Heading);
             main.Add(Level);
@@ -79,7 +79,7 @@ namespace TileStories.Card
             int at = 0;
             foreach (var (key, stepStatus) in rows)
             {
-                var step = new Step { Box = new VisualElement(), Ring = new TsRingMark(RingMarkRule.Solid, "s"), Name = new TsText(stepStatus.LevelName, "caption") { Align = "center" }, Key = key };
+                var step = new Step { Box = new VisualElement(), Ring = new TsRingMark(RingMarkRule.Solid), Name = new TsText(stepStatus.LevelName, "caption") { Align = "center" }, Key = key };
                 step.Box.AddToClassList("card-status__step");
                 step.Box.Add(step.Ring);
                 step.Box.Add(step.Name);

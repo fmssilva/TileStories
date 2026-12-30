@@ -2290,22 +2290,6 @@
          }
         },
         {
-         "id": "app.design-system.surfaces.tone-inverse",
-         "name": "Inverse tone",
-         "kind": "row",
-         "status": "decided",
-         "part": "ap:surf",
-         "help": "The near-solid plate of a notice: its alpha. Text on it keeps 4.5:1.",
-         "block": "U-CL-U1",
-         "mark": "new (round U-CL KIT-U1)",
-         "cell": "theme-mode",
-         "range": {
-          "min": 0,
-          "max": 1,
-          "step": 0.01
-         }
-        },
-        {
          "id": "app.design-system.surfaces.blur",
          "name": "Glass blur (px)",
          "kind": "row",

@@ -7,44 +7,36 @@
     border-top-right-radius: var(--ts-radius-l);
     border-bottom-left-radius: var(--ts-radius-l);
     border-bottom-right-radius: var(--ts-radius-l);
-    background-color: var(--ts-surf-raised-n1-face);
+    background-color: var(--ts-clear);
     color: var(--ts-ink);
 }
 .ts-surface--size-s { border-top-left-radius: var(--ts-radius-m); border-top-right-radius: var(--ts-radius-m); border-bottom-left-radius: var(--ts-radius-m); border-bottom-right-radius: var(--ts-radius-m); }
 .ts-surface--size-l { border-top-left-radius: var(--ts-radius-xl); border-top-right-radius: var(--ts-radius-xl); border-bottom-left-radius: var(--ts-radius-xl); border-bottom-right-radius: var(--ts-radius-xl); }
-.ts-surface--glass { background-color: var(--ts-surf-raised-n1-face); border-color: var(--ts-app-glass-edge); }
-.ts-surface--stage { background-color: var(--ts-surf-raised-n1-face); border-color: var(--ts-app-glass-edge); }
-.ts-surface--ink { background-color: var(--ts-surf-raised-n1-face); border-color: var(--ts-app-glass-edge); }
-.ts-surface.ts-surface--well { background-color: var(--ts-surf-sunk-face); border-width: 0; }
+.ts-surface--glass { border-color: var(--ts-app-glass-edge); }
+.ts-surface--stage { border-color: var(--ts-app-glass-edge); }
+.ts-surface--ink { border-color: var(--ts-app-glass-edge); }
+.ts-surface.ts-surface--well { border-width: 0; }
 .ts-surface.ts-surface--rim { border-width: var(--ts-line-width); border-color: var(--ts-glass-over-edge); }
 .ts-style-balloons .ts-surface.ts-surface--rim { border-width: 0; }
-.ts-surface--card { background-color: var(--ts-surf-raised-n1-face); }
-.ts-surface.ts-surface--nested { background-color: var(--ts-surf-raised-n2-face); border-width: 0; }
-.ts-surface--bar { background-color: var(--ts-surf-raised-n1-face); border-color: var(--ts-app-glass-edge); }
-/* paper surfaces wear the Sheet glass, the second of the two glass levels (App tab 1.2 Looks > Sheet glass; U-CL-CARD-3-D) */
-.ts-surface.ts-surface--sheet { background-color: var(--ts-glass-sheet); border-width: 0; }
-.ts-surface--stack { background-color: var(--ts-surf-raised-n1-face); border-color: var(--ts-glass-over-edge); }
-/* Level 1 (AT-263/265, TsSurface.Wear(depth, tone, step)): the face token by depth, step and tone (--surf-face), painted by the volume as a browser blends it; a sunk inside a surface has no face: the glass under it, darkened by its inner shade. */
+.ts-surface.ts-surface--nested { border-width: 0; }
+.ts-surface--bar { border-color: var(--ts-app-glass-edge); }
+/* every kind wears the one glass (U-KIT-ONE-LOOK, 29 Dec: no part has its own opacity), drawn by its volume (SurfaceRule.OneGlass, seen at its token): no USS face */
+.ts-surface.ts-surface--sheet { border-width: 0; }
+.ts-surface--stack { border-color: var(--ts-glass-over-edge); }
+/* Level 1 (AT-263/265, TsSurface.Wear(depth, tone, step)): every glass face (any step or depth, CTA, inverse) is the one glass the volume reads
+   (SurfaceRule.TryGlass), seen at its token; a sunk inside a surface is the same glass + its sunk shading (denser only by stacking).
+   --surf-face carries only the coloured tones (chosen, wash, hues). */
 .ts-surf { border-width: 0; background-color: var(--ts-clear); border-top-left-radius: var(--ts-radius-l); border-top-right-radius: var(--ts-radius-l); border-bottom-left-radius: var(--ts-radius-l); border-bottom-right-radius: var(--ts-radius-l); color: var(--ts-ink); }
 .ts-surf > .ts-live-ground { background-color: var(--ts-clear); border-top-left-radius: var(--ts-radius-l); border-top-right-radius: var(--ts-radius-l); border-bottom-left-radius: var(--ts-radius-l); border-bottom-right-radius: var(--ts-radius-l); }
 .ts-surf--size-s, .ts-surf--size-s > .ts-live-ground { border-top-left-radius: var(--ts-radius-m); border-top-right-radius: var(--ts-radius-m); border-bottom-left-radius: var(--ts-radius-m); border-bottom-right-radius: var(--ts-radius-m); }
 .ts-surf--size-l, .ts-surf--size-l > .ts-live-ground { border-top-left-radius: var(--ts-radius-xl); border-top-right-radius: var(--ts-radius-xl); border-bottom-left-radius: var(--ts-radius-xl); border-bottom-right-radius: var(--ts-radius-xl); }
 .ts-surf--size-round, .ts-surf--size-round > .ts-live-ground { border-top-left-radius: var(--ts-radius-round); border-top-right-radius: var(--ts-radius-round); border-bottom-left-radius: var(--ts-radius-round); border-bottom-right-radius: var(--ts-radius-round); }
-.ts-surf--raised.ts-surf--n1 { --surf-face: var(--ts-surf-raised-n1-face); }
-.ts-surf--raised.ts-surf--n2 { --surf-face: var(--ts-surf-raised-n2-face); }
-.ts-surf--raised.ts-surf--n3 { --surf-face: var(--ts-surf-raised-n3-face); }
-.ts-surf--raised.ts-surf--light { --surf-face: var(--ts-surf-raised-light-face); }
-.ts-surf.ts-surf--flat { --surf-face: var(--ts-surf-flat-face); }
-.ts-surf.ts-surf--sunk { --surf-face: var(--ts-surf-sunk-face); }
-.ts-surf .ts-surf.ts-surf--sunk, .ts-surface .ts-surf.ts-surf--sunk { --surf-face: var(--ts-clear); }
-.ts-surf.ts-surf--cta { --surf-face: var(--ts-surf-tone-cta-frost); }
-.ts-surf.ts-surf--inverse { --surf-face: var(--ts-surf-tone-inverse); }
-.ts-surf--cta > .ts-live-ground > .ts-live-ground__frost { background-color: var(--ts-surf-tone-cta-frost); }
 .ts-surf.ts-surf--chosen { --surf-face: var(--ts-accent); }
 .ts-surf.ts-surf--wash { --surf-face: var(--ts-accent); --surf-face-alpha: var(--ts-surf-tone-wash-alpha); }
+/* the inverse tone carries its ink (valores: --ts-system-ink) to every word on it, so words built on the plate never keep the look's own ink */
+.ts-surf.ts-surf--inverse { --ts-ink: var(--ts-system-ink); --ts-ink-2: var(--ts-system-ink-2); color: var(--ts-system-ink); }
 /* Premium: a raised chosen key inside a round well is the n3 key (level 1); a flat fill (slider, progress) keeps the coloured tone. */
-.ts-style-glass .ts-surf--sunk.ts-surf--size-round > .ts-surf--chosen.ts-surf--raised { --surf-face: var(--ts-surf-raised-n3-face); }
-.ts-style-glass .ts-segmented__item--on.ts-surf--raised { --surf-face: var(--ts-surf-glass-solid); }
+.ts-style-glass .ts-surf--sunk.ts-surf--size-round > .ts-surf--chosen.ts-surf--raised { --surf-face: var(--ts-surf-glass-tint); --surf-face-alpha: var(--ts-surf-glass-a); }
 .ts-surf.ts-surf--chosen.ts-surf--hue-about { --surf-face: var(--ts-family-about); }
 .ts-surf.ts-surf--chosen.ts-surf--hue-stories { --surf-face: var(--ts-family-stories); }
 .ts-surf.ts-surf--chosen.ts-surf--hue-media { --surf-face: var(--ts-family-media); }
@@ -57,6 +49,8 @@
 .ts-surf.ts-surf--chosen.ts-surf--hue-info { --surf-face: var(--ts-system-info); }
 .ts-surf.ts-surf--chosen.ts-surf--hue-warn { --surf-face: var(--ts-system-warn); }
 .ts-surf.ts-surf--chosen.ts-surf--hue-path { --surf-face: var(--ts-wall-mark); }
+/* the positive act (a consent's Yes): its own colour pair, --ts-positive under --ts-on-positive (4.5:1 in every look), never the notice's ok */
+.ts-surf.ts-surf--chosen.ts-surf--hue-positive { --surf-face: var(--ts-positive); }
 .ts-app .ts-ink--accent .ts-icon, .ts-app .ts-ink--accent .ts-type { color: var(--ts-accent-text); }
 .ts-app .ts-ink--gold .ts-icon, .ts-app .ts-ink--gold .ts-type { color: var(--ts-gold-ink); }
 .ts-app .ts-ink--saved .ts-icon, .ts-app .ts-ink--saved .ts-type { color: var(--ts-el-role-saved-ink); }
@@ -70,6 +64,7 @@
 .ts-app .ts-ink--animate .ts-icon, .ts-app .ts-ink--animate .ts-type { color: var(--ts-family-animate); }
 .ts-app .ts-surf--chosen > .ts-icon, .ts-app .ts-surf--chosen .ts-type, .ts-app .ts-inked .ts-surf--chosen > .ts-icon { color: var(--ts-on-accent); }
 .ts-app .ts-surf.ts-surf--chosen.ts-surf--hue-path > .ts-icon { color: var(--ts-on-wall-mark); }
+.ts-app .ts-surf.ts-surf--chosen.ts-surf--hue-positive > .ts-icon, .ts-app .ts-surf.ts-surf--chosen.ts-surf--hue-positive > .ts-type { color: var(--ts-on-positive); }
 .ts-app .ts-surf.ts-surf--chosen.ts-surf--hue-info > .ts-icon, .ts-app .ts-surf.ts-surf--chosen.ts-surf--hue-warn > .ts-icon, .ts-app .ts-surf.ts-surf--chosen.ts-surf--hue-ok > .ts-icon { color: var(--ts-system-bg); }
 .ts-inked:disabled { opacity: var(--ts-surf-disabled-alpha); }
 .ts-app .ts-surf > .ts-volume, .ts-app .ts-surf-top > .ts-volume { display: flex; }
@@ -92,26 +87,26 @@
     display: flex;
     --hand: "box";
     --hand-r: "--ts-radius-xl";
-    --hand-face: var(--ts-surf-raised-n1-face);
+    --hand-face: var(--ts-clear);
     --hand-lip: "--ts-lip-l";
     --hand-lip-col: var(--ts-shadow-hard);
     --hand-volume: "on";
 }
 .ts-style-balloons .ts-surface--size-s > .ts-frame { --hand-r: "--ts-radius-l"; }
-.ts-style-balloons .ts-surface--glass > .ts-frame { --hand-face: var(--ts-surf-raised-n1-face); --hand-lip: "0"; --hand-volume: "off"; }
-.ts-style-balloons .ts-surface--stage > .ts-frame { --hand-face: var(--ts-surf-raised-n1-face); --hand-lip: "0"; --hand-volume: "off"; }
-.ts-style-balloons .ts-surface--well > .ts-frame { --hand-face: var(--ts-surf-sunk-face); }
-.ts-style-balloons .ts-surface--card > .ts-frame { --hand-face: var(--ts-surf-raised-n1-face); --hand-lip: "--ts-lip-m"; --hand-volume: "off"; }
-.ts-style-balloons .ts-surface--bar.ts-surface--hand { background-color: var(--ts-surf-raised-n1-face); border-top-left-radius: var(--ts-radius-xl); border-top-right-radius: var(--ts-radius-xl); border-bottom-left-radius: var(--ts-radius-xl); border-bottom-right-radius: var(--ts-radius-xl); }
-.ts-style-balloons .ts-panel--glass.ts-surface--hand { background-color: var(--ts-surf-raised-n1-face); border-top-left-radius: var(--ts-radius-xl); border-top-right-radius: var(--ts-radius-xl); border-bottom-left-radius: var(--ts-radius-xl); border-bottom-right-radius: var(--ts-radius-xl); }
+.ts-style-balloons .ts-surface--glass > .ts-frame { --hand-face: var(--ts-clear); --hand-lip: "0"; --hand-volume: "off"; }
+.ts-style-balloons .ts-surface--stage > .ts-frame { --hand-face: var(--ts-clear); --hand-lip: "0"; --hand-volume: "off"; }
+.ts-style-balloons .ts-surface--well > .ts-frame { --hand-face: var(--ts-clear); }
+.ts-style-balloons .ts-surface--card > .ts-frame { --hand-face: var(--ts-clear); --hand-lip: "--ts-lip-m"; --hand-volume: "off"; }
+.ts-style-balloons .ts-surface--bar.ts-surface--hand { border-top-left-radius: var(--ts-radius-xl); border-top-right-radius: var(--ts-radius-xl); border-bottom-left-radius: var(--ts-radius-xl); border-bottom-right-radius: var(--ts-radius-xl); }
+.ts-style-balloons .ts-panel--glass.ts-surface--hand { border-top-left-radius: var(--ts-radius-xl); border-top-right-radius: var(--ts-radius-xl); border-bottom-left-radius: var(--ts-radius-xl); border-bottom-right-radius: var(--ts-radius-xl); }
 .ts-style-balloons .ts-panel--glass.ts-surface--size-s.ts-surface--hand { border-top-left-radius: var(--ts-radius-l); border-top-right-radius: var(--ts-radius-l); border-bottom-left-radius: var(--ts-radius-l); border-bottom-right-radius: var(--ts-radius-l); }
 .ts-style-balloons .ts-panel--glass > .ts-frame { --hand-face: var(--ts-clear); }
-.ts-style-balloons .ts-panel--glass.ts-surface--hand.ts-surface--off { background-color: var(--ts-clear); border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.ts-style-balloons .ts-panel--glass.ts-surface--hand.ts-surface--off { border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
 .ts-style-balloons .ts-surface--bar > .ts-frame { --hand-face: var(--ts-clear); --hand-lip: "0"; --hand-volume: "off"; }
-.ts-style-balloons .ts-surface--sheet > .ts-frame { --hand-face: var(--ts-glass-sheet); --hand-lip: "0"; --hand-volume: "off"; }
-.ts-style-balloons .ts-surface--stack > .ts-frame { --hand-face: var(--ts-surf-raised-n1-face); --hand-lip: "--ts-outline-width"; --hand-lip-x: "--ts-outline-width"; --hand-volume: "off"; }
-.ts-style-balloons .ts-surface--nested > .ts-frame { --hand-r: "--ts-radius-l"; --hand-face: var(--ts-surf-raised-n2-face); --hand-lip: "0"; --hand-volume: "off"; --hand-ink: var(--ts-hand-ink-fine); --hand-weight: "nested"; --hand-ink-swap: "off"; }
-.ts-style-balloons .ts-surface--ink.ts-surface--hand { border-width: 0; background-color: var(--ts-surf-raised-n1-face); }
+.ts-style-balloons .ts-surface--sheet > .ts-frame { --hand-face: var(--ts-clear); --hand-lip: "0"; --hand-volume: "off"; }
+.ts-style-balloons .ts-surface--stack > .ts-frame { --hand-face: var(--ts-clear); --hand-lip: "--ts-outline-width"; --hand-lip-x: "--ts-outline-width"; --hand-volume: "off"; }
+.ts-style-balloons .ts-surface--nested > .ts-frame { --hand-r: "--ts-radius-l"; --hand-face: var(--ts-clear); --hand-lip: "0"; --hand-volume: "off"; --hand-ink: var(--ts-hand-ink-fine); --hand-weight: "nested"; --hand-ink-swap: "off"; }
+.ts-style-balloons .ts-surface--ink.ts-surface--hand { border-width: 0; }
 .ts-style-balloons .ts-surface--ink > .ts-frame { --hand-r: "--ts-radius-l"; --hand-face: var(--ts-clear); --hand-lip: "--ts-outline-width"; --hand-lip-x: "--ts-outline-width"; --hand-shine: "none"; --hand-volume: "off"; }
 
 .ts-panel { padding: var(--ts-space-4); }
@@ -136,13 +131,19 @@
 .ts-style-glass .ts-surface--nested > .ts-volume, .ts-style-balloons .ts-surface--nested > .ts-volume { display: flex; --vol: "nested"; }
 .ts-style-glass .ts-surface--well > .ts-volume, .ts-style-balloons .ts-surface--well > .ts-volume { display: flex; --vol: "well"; }
 .ts-glass-vol .ts-surface--stack > .ts-volume { display: flex; --vol: "glass"; }
+/* the volume draws every kind's one glass face (and the panel bar's glass and Top band) in every look */
+.ts-surface > .ts-volume, .ts-panelbar > .ts-volume, .ts-sheet > .ts-volume { display: flex; }
+/* a kit part's own glass face (TsSurface.Glass): no USS face, its volume draws the one glass */
+.ts-glass-face { background-color: var(--ts-clear); }
+.ts-glass-face > .ts-volume { display: flex; }
 .ts-surface.ts-surface--off > .ts-volume, .ts-glass-vol .ts-surface.ts-surface--off > .ts-volume, .ts-style-glass .ts-surface.ts-surface--off > .ts-volume, .ts-style-balloons .ts-surface.ts-surface--off > .ts-volume, .ts-style-balloons .ts-surface.ts-surface--off > .ts-frame { display: none; }
 
 .ts-style-glass .ts-surface.ts-live, .ts-style-balloons .ts-surface.ts-live { background-color: var(--ts-clear); border-color: var(--ts-clear); }
 .ts-style-glass .ts-surface.ts-live > .ts-volume, .ts-style-balloons .ts-surface.ts-live > .ts-volume { display: flex; --vol: "live"; }
 .ts-style-balloons .ts-surface.ts-live > .ts-frame { --hand-face: var(--ts-clear); --hand-lip: "0"; --hand-volume: "off"; }
-.ts-live-ground { position: absolute; left: 0; top: 0; right: 0; bottom: 0; overflow: hidden; background-color: var(--ts-surf-raised-n1-face); }
-.ts-live-ground__frost { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: var(--ts-surf-tone-cta-frost); }
+.ts-live-ground { position: absolute; left: 0; top: 0; right: 0; bottom: 0; overflow: hidden; }
+.ts-live-ground__frost { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.ts-live-ground__frost > .ts-volume { display: flex; }
 
 .ts-sheet__layer { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .ts-sheet__dim { display: none; }
@@ -157,13 +158,11 @@
     border-color: var(--ts-hair);
     border-top-left-radius: var(--ts-radius-xl);
     border-top-right-radius: var(--ts-radius-xl);
-    background-color: var(--ts-surf-raised-n1-face);
     overflow: hidden;
     transition-property: height, top;
     transition-duration: var(--ts-duration-slow);
     transition-timing-function: var(--ts-ease);
 }
-.ts-sheet--stacked { background-color: var(--ts-surf-raised-n1-face); }
 .ts-sheet--half { height: 50%; }
 .ts-sheet--full { top: var(--ts-touch-target); }
 .ts-sheet--peek > .ts-sheet__body { display: none; }
@@ -189,12 +188,11 @@
     --hand-shine: "none";
 }
 
-.ts-panelbar { --ts-panelbar-fade: var(--ts-top-fade); --panelbar-fade-from: var(--ts-panelbar-fade-from); padding: 0 var(--ts-space-2) var(--ts-space-2) var(--ts-space-2); }
+.ts-panelbar { padding: 0 var(--ts-space-2) var(--ts-space-2) var(--ts-space-2); }
 .ts-panelbar__fade { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
-.ts-panelbar--glass { background-color: var(--ts-surf-raised-n1-face); border-bottom-width: var(--ts-line-width); border-color: var(--ts-hair); }
-.ts-panelbar--glass > .ts-panelbar__fade { display: none; }
+.ts-panelbar--glass { border-bottom-width: var(--ts-line-width); border-color: var(--ts-hair); }
+.ts-panelbar--glass > .ts-panelbar__fade, .ts-panelbar--top > .ts-panelbar__fade { display: none; }
 .ts-panelbar--page, .ts-panelbar--over-media { padding: 0; overflow: visible; }
-.ts-panelbar--opaque { background-color: var(--ts-surf-raised-n1-face); }
 .ts-panelbar--opaque > .ts-panelbar__fade { display: none; }
 .ts-panelbar--row { padding: 0; }
 .ts-panelbar--row.ts-panelbar--gradient.ts-panelbar--bottom { padding-top: var(--ts-space-5); }
@@ -213,18 +211,17 @@
     --hand-shine: "none";
 }
 
-.ts-panelbar--floating { background-color: var(--ts-surf-raised-n1-face); border-top-left-radius: var(--ts-head-bar-radius); border-top-right-radius: var(--ts-head-bar-radius); border-bottom-left-radius: var(--ts-head-bar-radius); border-bottom-right-radius: var(--ts-head-bar-radius); }
+.ts-panelbar--floating { border-top-left-radius: var(--ts-head-bar-radius); border-top-right-radius: var(--ts-head-bar-radius); border-bottom-left-radius: var(--ts-head-bar-radius); border-bottom-right-radius: var(--ts-head-bar-radius); }
 .ts-panelbar--floating > .ts-panelbar__fade { display: none; }
 .ts-panelbar--floating > .ts-topbar { padding-left: 0; padding-right: 0; }
-.ts-panelbar.ts-panelbar--carries { background-color: var(--ts-clear); border-width: 0; }
+.ts-panelbar.ts-panelbar--carries { border-width: 0; }
 .ts-panelbar--carries > .ts-volume { display: none; }
 .ts-panelbar--carries > .ts-frame { display: none; }
 .ts-panelbar--row.ts-panelbar--floating.ts-panelbar--top, .ts-panelbar--row.ts-panelbar--titled.ts-panelbar--floating { padding: var(--ts-head-bar-inset-y) var(--ts-head-bar-inset-x); }
 .ts-glass-vol .ts-panelbar--floating > .ts-volume, .ts-style-balloons .ts-panelbar--floating > .ts-volume { display: flex; --vol: "glass"; }
-.ts-style-balloons .ts-panelbar--floating { background-color: var(--ts-clear); }
-.ts-style-balloons .ts-panelbar--floating > .ts-frame { display: flex; --hand: "pill"; --hand-face: var(--ts-surf-raised-n1-face); --hand-lip: "0"; --hand-volume: "off"; }
+.ts-style-balloons .ts-panelbar--floating > .ts-frame { display: flex; --hand: "pill"; --hand-face: var(--ts-clear); --hand-lip: "0"; --hand-volume: "off"; }
 
-.ts-veil { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: var(--ts-veil-glass); }
+.ts-veil { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: var(--ts-clear); }
 .ts-veil--scrim { background-color: var(--ts-scrim); }
 
 .ts-hills { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
@@ -254,7 +251,7 @@
 .ts-sheet--no-row > .ts-sheet__body { margin-top: var(--ts-space-1); }
 .ts-sheet__edge { position: absolute; left: 0; top: 0; height: var(--ts-dock-progress); background-color: var(--ts-accent); }
 /* The stops form (U-CL-CARD-SHEET, the card): no padding, clear, radius-l, its own line; springs over --ts-duration (the dock over --ts-duration-slow).
-   Its paper parts (ts-sheet__paper) wear the sheet surface's face (the Sheet glass); Paper off (--clear) clears them. A client never paints them */
+   Its paper parts (ts-sheet__paper) wear the one glass, drawn by their volume once worn (TsSheet.WearPaper; seen at its token); Paper off (--clear) clears them. A client never paints them */
 .ts-sheet--stops {
     padding: 0;
     background-color: var(--ts-clear);
@@ -268,10 +265,10 @@
 .ts-sheet--stops.ts-sheet--side { top: auto; border-top-right-radius: 0; border-bottom-left-radius: var(--ts-radius-l); }
 .ts-style-balloons .ts-sheet--stops { border-top-width: var(--ts-line-width); overflow: hidden; }
 .ts-style-balloons .ts-sheet--stops.ts-sheet--side { border-top-width: 0; }
-.ts-sheet__paper { background-color: var(--ts-glass-sheet); }
-.ts-sheet--clear .ts-sheet__paper { background-color: var(--ts-clear); }
+.ts-sheet__paper.ts-sheet__paper--worn > .ts-volume { display: flex; }
+.ts-sheet--clear .ts-sheet__paper.ts-sheet__paper--worn > .ts-volume { display: none; }
 
-.ts-fade { position: absolute; left: 0; top: 0; right: 0; bottom: 0; --fade-colour: var(--ts-page-ground); }
+.ts-fade { position: absolute; left: 0; top: 0; right: 0; bottom: 0; --fade-stops: "--ts-surf-fade-cut"; --fade-colour: var(--ts-page-ground); --fade-colour-alpha: var(--ts-surf-glass-a); }
 
 .ts-backdrop { position: absolute; left: 0; top: 0; right: 0; bottom: 0; overflow: hidden; }
 .ts-backdrop__pic {
@@ -281,6 +278,10 @@
 }
 .ts-backdrop__pic--far { scale: var(--ts-backdrop-far-scale) var(--ts-backdrop-far-scale); }
 .ts-backdrop__veil { display: none; }
+/* a words page's one glass ground over the picture (TsBackdrop.Grounded); Playful's figure page reads on its hills instead */
+.ts-backdrop__ground { position: absolute; left: 0; top: 0; right: 0; bottom: 0; display: none; }
+.ts-backdrop__ground--on { display: flex; }
+.ts-style-balloons .ts-backdrop--figure > .ts-backdrop__ground--on { display: none; }
 .ts-backdrop--figure .ts-backdrop__pic, .ts-backdrop--words .ts-backdrop__pic { background-position: 30% 35%; }
 .ts-backdrop--figure .ts-backdrop__veil, .ts-backdrop--words .ts-backdrop__veil { display: flex; }
 .ts-backdrop--figure > .ts-backdrop__veil { --fade-stops: "--ts-backdrop-veil-figure"; }
@@ -299,7 +300,7 @@
 .ts-style-balloons.ts-fmt-tablet-l .ts-backdrop--figure > .ts-hills > .ts-hill { top: 27%; left: -8%; right: -8%; }
 .ts-style-balloons.ts-fmt-tablet-l .ts-backdrop--figure > .ts-hills > .ts-hill--back { top: 24%; }
 .ts-style-balloons.ts-fmt-phone-l .ts-backdrop--figure > .ts-hills > .ts-hill--back { top: 14%; }
-.ts-style-balloons .ts-over-content { --ts-surf-panel: var(--ts-surf-raised-n1-face); }
+.ts-style-balloons .ts-over-content { --ts-surf-panel: var(--ts-surf-glass-tint); }
 
 .ts-textpanel { padding: var(--ts-textpanel-pad-top) var(--ts-textpanel-pad-x) var(--ts-textpanel-pad-x) var(--ts-textpanel-pad-x); }
 .ts-textpanel > .ts-textpanel__grabber { position: absolute; top: 0; left: 50%; translate: -50% 0; }
@@ -309,7 +310,7 @@
 .ts-textpanel > .ts-textpanel__body { margin-top: var(--ts-textpanel-body-gap); }
 .ts-glass-source--hidden { opacity: 0; }
 /* a baked picture face's edge (TsPlaceFloat's panel, OT-19): the glass edge round the picture */
-.ts-surface-edge--picture { border-width: 1px; border-color: var(--ts-glass-edge); }
+.ts-surface-edge--picture { border-width: var(--ts-line-width); border-color: var(--ts-glass-edge); }
 /* the reading light (TsReadingLight): one layer over the lit part's rim, fading between parts; --still moves at once */
 .ts-reading-light {
     position: absolute;

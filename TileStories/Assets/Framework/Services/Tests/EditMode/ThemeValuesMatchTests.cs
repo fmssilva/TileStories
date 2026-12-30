@@ -91,7 +91,7 @@ namespace TileStories.Tests
             Assert.IsEmpty(differences, "the theme differs from valores.md (TileStories/Theme/Import the App tab's surfaces and lines):\n" + string.Join("\n", differences));
         }
 
-        [TestCase(SurfaceRule.N1Face, "rgba(1,2,3,.5)")]
+        [TestCase(SurfaceRule.GlassA, "0.5")]
         [TestCase("--ts-el-disc-cta", "raised n3 +cta")]
         [TestCase("--ts-family-media", "#010203")]
         [TestCase(LineRule.GlintWidth, "3px")]

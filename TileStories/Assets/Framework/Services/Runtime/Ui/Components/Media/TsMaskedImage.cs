@@ -13,10 +13,10 @@ namespace TileStories.Services
         public static readonly string[] Motifs = { "soft", "arch", "scallop", "cartouche" };
 
         private static readonly CustomStyleProperty<float> MotifProperty = new("--masked-motif");
-        private static readonly CustomStyleProperty<float> RiseProperty = new("--ts-masked-rise");
-        private static readonly CustomStyleProperty<Color> ScrimProperty = new("--ts-masked-scrim");
-        private static readonly CustomStyleProperty<float> ScrimStartProperty = new("--ts-masked-scrim-start");
-        private static readonly CustomStyleProperty<Color> DimProperty = new("--ts-masked-dim");
+        private static readonly CustomStyleProperty<float> RiseProperty = new("--masked-rise");
+        private static readonly CustomStyleProperty<Color> ScrimProperty = new("--masked-scrim");
+        private static readonly CustomStyleProperty<float> ScrimStartProperty = new("--masked-scrim-start");
+        private static readonly CustomStyleProperty<Color> DimProperty = new("--masked-dim");
 
         private static readonly int MainTexId = Shader.PropertyToID("_MainTex");
         private static readonly int SizeId = Shader.PropertyToID("_Size");

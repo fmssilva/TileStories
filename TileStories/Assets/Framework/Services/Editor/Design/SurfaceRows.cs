@@ -1,5 +1,5 @@
 // App > 1.2.2 Surfaces: level-1 sliders, top bar max and hold point.
-// One cell per Theme x Mode (U-CL KIT-U1, AT-263/265), the hold point once for every look (U-KIT-TOPBAR-D); Cell, shared with the lines',
+// One cell per Theme x Mode (U-CL KIT-U1, AT-263/265; Glass shows its seen value, GlassSeenRecord), the hold point once for every look; Cell, shared with the lines',
 // elements' and bars' sliders, writes the asset in one Undo step and regenerates its sheet; Demo opens level 1, the top bar shapes or the Wash.
 using System.Collections.Generic;
 using System.Globalization;
@@ -37,7 +37,6 @@ namespace TileStories.Editor
         public static readonly IReadOnlyDictionary<string, string> TokenOf = new Dictionary<string, string>
         {
             [Prefix + "glass"] = SurfaceRule.GlassA,
-            [Prefix + "tone-inverse"] = SurfaceRule.Inverse,
             [Prefix + "blur"] = SurfaceRule.GlassBlur,
             [Prefix + "saturation"] = SurfaceRule.Saturate,
             [Prefix + "top-max"] = SurfaceRule.TopMax,
@@ -91,15 +90,6 @@ namespace TileStories.Editor
                 var num = set.numbers[n];
                 num.value = value;
                 set.numbers[n] = num;
-                if (token == SurfaceRule.GlassA)
-                    foreach (string face in SurfaceRule.GlassFaces)
-                    {
-                        int f = set.colours.FindIndex(x => x.name == face);
-                        if (f < 0) continue;
-                        var glass = set.colours[f];
-                        glass.value.a = Mathf.Clamp01(value);
-                        set.colours[f] = glass;
-                    }
                 return true;
             }
             return SetGlow(set, token, value);
@@ -161,8 +151,24 @@ namespace TileStories.Editor
             UnityBehind.ShowGameView();
         }
 
+        private static readonly Color OffColour = new(0.90f, 0.35f, 0.30f);
+
         [EditorRow(Prefix + "glass")]
-        [EditorRow(Prefix + "tone-inverse")]
+        private static void DrawGlass(EditorPartContext ctx, EditorIndex.Row row)
+        {
+            Cell(ctx, row, Asset, TokenOf[row.Id], "Surfaces");
+            var asset = Asset;
+            if (asset == null) return;
+            var table = asset.ToTable();
+            string theme = ctx.Scope.Theme != "" ? ctx.Scope.Theme : table.Themes.FirstOrDefault() ?? "";
+            string mode = ctx.Scope.Mode != "" ? ctx.Scope.Mode : asset.DefaultMode;
+            string look = table.StyleOf(theme) + "_" + mode;
+            var record = GlassSeenRecord.Read();
+            var style = new GUIStyle(EditorStyles.miniLabel) { wordWrap = true };
+            if (GlassSeenRecord.Off(look, record)) style.normal.textColor = OffColour;
+            EditorGUILayout.LabelField(" ", GlassSeenRecord.Line(look, record), style);
+        }
+
         [EditorRow(Prefix + "blur")]
         [EditorRow(Prefix + "saturation")]
         [EditorRow(Prefix + "top-max")]

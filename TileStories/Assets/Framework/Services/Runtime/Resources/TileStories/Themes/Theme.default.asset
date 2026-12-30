@@ -16,6 +16,11 @@ MonoBehaviour:
   defaultMode: light
   shared:
     colours:
+    - name: --ts-ink-inverse
+      value: {r: 0, g: 0, b: 0, a: 0}
+      role: --ts-surface
+      state: 1
+      note: 'U-KIT-LAYERS W3 (K1): the ink on an inverse plate or an ink disc; was --ts-surface read as an ink (TsTones, NavBarLookRule)'
     - name: --ts-progress-track
       value: {r: 0, g: 0, b: 0, a: 0}
       role: --ts-hair
@@ -3234,6 +3239,55 @@ MonoBehaviour:
       state: 0
       note: 'V12d (G-A D9): the track from the first dot to the last (half a stop
         cell in)'
+    - name: --ts-cmp-celebrate-panel-width
+      value:
+        value: 72
+        unit: 1
+      role: 
+      state: 0
+      note: 'U-KIT-LAYERS W3 (K1): was a number in the code'
+    - name: --ts-status-dot-mark-share
+      value:
+        value: 55
+        unit: 1
+      role: 
+      state: 0
+      note: 'U-KIT-LAYERS W3 (K1): was a number in the code'
+    - name: --ts-cmp-mini-pop-media-width
+      value:
+        value: 56
+        unit: 1
+      role: 
+      state: 0
+      note: 'U-KIT-LAYERS W3 (K1): was a number in the code'
+    - name: --ts-cmp-guide-thread-min
+      value:
+        value: 85
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-KIT-LAYERS W3 (K1): was a number in the code'
+    - name: --ts-cmp-guide-top-gap
+      value:
+        value: 8
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-KIT-LAYERS W3 (K1): was a number in the code'
+    - name: --ts-cmp-element-rise
+      value:
+        value: 16
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-KIT-LAYERS W3b (K1): was a number in ElementMotionRule'
+    - name: --ts-cmp-element-slide
+      value:
+        value: 24
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-KIT-LAYERS W3b (K1): was a number in ElementMotionRule'
     numbers:
     - name: --ts-el-ring-mark-stroke
       value: 0.1
@@ -4242,11 +4296,6 @@ MonoBehaviour:
       role: 
       state: 0
       note: 'U-KIT-HELPERS-3: that halo''s alpha (and the medal''s inner ring and shine)'
-    - name: --ts-cmp-arrow-glass
-      value: 0.88
-      role: 
-      state: 0
-      note: 'U-KIT-HELPERS-2: Premium arrow fill (fuller, near Playful)'
     - name: --ts-cmp-arrow-shadow
       value: 0.4
       role: 
@@ -4497,6 +4546,66 @@ MonoBehaviour:
       role: 
       state: 1
       note: U-CL-WALL TsPlaceFloat (On tap's float), as built: the eyebrow's most lines: parts drop whole past it
+    - name: --ts-cmp-media-tile-big-grow
+      value: 1.3
+      role: 
+      state: 0
+      note: 'U-KIT-LAYERS W3 (K1): was a number in the code'
+    - name: --ts-line-glint-pen-width
+      value: 3
+      role: 
+      state: 0
+      note: 'U-KIT-LAYERS W3 (K1): was a number in the code'
+    - name: --ts-line-wall-dot-ink
+      value: 0.54
+      role: 
+      state: 0
+      note: 'U-KIT-LAYERS W3 (K1): was a number in the code'
+    - name: --ts-cmp-element-enter-line
+      value: 0.92
+      role: 
+      state: 0
+      note: 'U-KIT-LAYERS W3b (K1): was a number in ElementMotionRule'
+    - name: --ts-cmp-element-stagger-steps
+      value: 5
+      role: 
+      state: 0
+      note: 'U-KIT-LAYERS W3b (K1): was a number in ElementMotionRule'
+    - name: --ts-cmp-element-parallax
+      value: 0.1
+      role: 
+      state: 0
+      note: 'U-KIT-LAYERS W3b (K1): was a number in ElementMotionRule'
+    - name: --ts-cmp-element-zoom-max
+      value: 1.06
+      role: 
+      state: 0
+      note: 'U-KIT-LAYERS W3b (K1): was a number in ElementMotionRule'
+    - name: --ts-cmp-element-pan-share
+      value: 0.5
+      role: 
+      state: 0
+      note: 'U-KIT-LAYERS W3b (K1): was a number in ElementMotionRule'
+    - name: --ts-cmp-element-strong
+      value: 2
+      role: 
+      state: 0
+      note: 'U-KIT-LAYERS W3b (K1): was a number in ElementMotionRule'
+    - name: --ts-cmp-hero-tone-width
+      value: 1.3
+      role: 
+      state: 0
+      note: 'U-KIT-LAYERS W3b (K1): was a number in HeroWordsRule'
+    - name: --ts-cmp-hero-tone-height
+      value: 0.75
+      role: 
+      state: 0
+      note: 'U-KIT-LAYERS W3b (K1): was a number in HeroWordsRule'
+    - name: --ts-cmp-hero-tone-across
+      value: 0.2
+      role: 
+      state: 0
+      note: 'U-KIT-LAYERS W3b (K1): was a number in HeroWordsRule'
     durations:
     - name: --ts-duration
       value: 0.22
@@ -4806,6 +4915,16 @@ MonoBehaviour:
       role: 
       state: 0
       note: 'U-CL K9b (AT-198): was TsIllustration''s LoopS'
+    - name: --ts-duration-element-stagger
+      value: 0.06
+      role: 
+      state: 0
+      note: 'U-KIT-LAYERS W3b (K1): was a number in ElementMotionRule'
+    - name: --ts-duration-element-zoom
+      value: 28
+      role: 
+      state: 0
+      note: 'U-KIT-LAYERS W3b (K1): was a number in ElementMotionRule'
     easings:
     - name: --ts-ease
       value: 9
@@ -6226,11 +6345,6 @@ MonoBehaviour:
         role: --ts-pal-glass-teal-850
         state: 0
         note: 'the chip''s words: >= 7:1 on it'
-      - name: --ts-locate-glass
-        value: {r: 1, g: 1, b: 1, a: 0.78}
-        role: 
-        state: 0
-        note: 'Glass + Ping: the light glass disc holding the pin'
       - name: --ts-locate-glass-line
         value: {r: 1, g: 1, b: 1, a: 0.95}
         role: 
@@ -7007,12 +7121,6 @@ MonoBehaviour:
         state: 0
         note: 'U-AT5 study input: the words on the wall''s gold (the In place chip):
           9:1 in every look; gold on gold was 1:1 in the dark looks'
-      - name: --ts-minimap-dot-edge
-        value: {r: 0, g: 0, b: 0, a: 0.6}
-        role: 
-        state: 0
-        note: 'U-AT2 (AT-51) the minimap dot''s dark edge, the search sheet''s last
-          literal colour (SearchUI.uss): the same in every look'
       - name: --ts-live-light-1
         value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 0.95}
         role: 
@@ -7348,6 +7456,35 @@ MonoBehaviour:
         state: 3
         note: 'AT-108 (md-22): the raised well, MD-166''s raised shadow'
       fadeStops:
+      - name: --ts-cmp-hero-tone-stops
+        value:
+          stops:
+          - {x: 0, y: 0.55}
+          - {x: 0.38, y: 0.32}
+          - {x: 0.62, y: 0.1}
+          - {x: 0.8, y: 0}
+        role: 
+        state: 0
+        note: 'U-KIT-LAYERS W3b (K1): was a number in HeroWordsRule'
+      - name: --ts-cmp-hero-scrim-stops
+        value:
+          stops:
+          - {x: 0, y: 0.66}
+          - {x: 0.18, y: 0.52}
+          - {x: 0.36, y: 0.3}
+          - {x: 0.52, y: 0.12}
+          - {x: 0.66, y: 0}
+        role: 
+        state: 0
+        note: 'U-KIT-LAYERS W3b (K1): was a number in HeroWordsRule'
+      - name: --ts-surf-fade-cut
+        value:
+          stops:
+          - {x: 0, y: 0}
+          - {x: 1, y: 1}
+        role: 
+        state: 0
+        note: 'U-KIT-LAYERS W3b (K1): the kit fade''s default ramp (TsFade with no stops: the cut over the last lines, was the 48 px PNG ramp, AT-53); linear until he decides with prints'
       - name: --ts-backdrop-veil-figure
         value:
           stops:
@@ -7928,11 +8065,6 @@ MonoBehaviour:
         role: --ts-pal-glass-teal-850
         state: 0
         note: 'the chip''s words: >= 7:1 on it'
-      - name: --ts-locate-glass
-        value: {r: 1, g: 1, b: 1, a: 0.78}
-        role: 
-        state: 0
-        note: 'Glass + Ping: the light glass disc holding the pin'
       - name: --ts-locate-glass-line
         value: {r: 1, g: 1, b: 1, a: 0.95}
         role: 
@@ -8709,12 +8841,6 @@ MonoBehaviour:
         state: 0
         note: 'U-AT5 study input: the words on the wall''s gold (the In place chip):
           9:1 in every look; gold on gold was 1:1 in the dark looks'
-      - name: --ts-minimap-dot-edge
-        value: {r: 0, g: 0, b: 0, a: 0.6}
-        role: 
-        state: 0
-        note: 'U-AT2 (AT-51) the minimap dot''s dark edge, the search sheet''s last
-          literal colour (SearchUI.uss): the same in every look'
       - name: --ts-live-light-1
         value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 0.22}
         role: 
@@ -9061,6 +9187,35 @@ MonoBehaviour:
         state: 3
         note: 'AT-108 (built from MD-166): the raised well, MD-166''s raised shadow'
       fadeStops:
+      - name: --ts-cmp-hero-tone-stops
+        value:
+          stops:
+          - {x: 0, y: 0.55}
+          - {x: 0.38, y: 0.32}
+          - {x: 0.62, y: 0.1}
+          - {x: 0.8, y: 0}
+        role: 
+        state: 0
+        note: 'U-KIT-LAYERS W3b (K1): was a number in HeroWordsRule'
+      - name: --ts-cmp-hero-scrim-stops
+        value:
+          stops:
+          - {x: 0, y: 0.66}
+          - {x: 0.18, y: 0.52}
+          - {x: 0.36, y: 0.3}
+          - {x: 0.52, y: 0.12}
+          - {x: 0.66, y: 0}
+        role: 
+        state: 0
+        note: 'U-KIT-LAYERS W3b (K1): was a number in HeroWordsRule'
+      - name: --ts-surf-fade-cut
+        value:
+          stops:
+          - {x: 0, y: 0}
+          - {x: 1, y: 1}
+        role: 
+        state: 0
+        note: 'U-KIT-LAYERS W3b (K1): the kit fade''s default ramp (TsFade with no stops: the cut over the last lines, was the 48 px PNG ramp, AT-53); linear until he decides with prints'
       - name: --ts-backdrop-veil-figure
         value:
           stops:
@@ -12991,36 +13146,6 @@ MonoBehaviour:
           role: 
           state: 0
           note: 
-        - name: --ts-surf-raised-n1-face
-          value: {r: 0.95686275, g: 0.9411765, b: 0.9098039, a: 0.7}
-          role: 
-          state: 0
-          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
-        - name: --ts-surf-raised-n2-face
-          value: {r: 0.95686275, g: 0.9411765, b: 0.9098039, a: 0.7}
-          role: 
-          state: 0
-          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
-        - name: --ts-surf-raised-n3-face
-          value: {r: 0.95686275, g: 0.9411765, b: 0.9098039, a: 0.7}
-          role: 
-          state: 0
-          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
-        - name: --ts-surf-raised-light-face
-          value: {r: 0.95686275, g: 0.9411765, b: 0.9098039, a: 0.7}
-          role: 
-          state: 0
-          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
-        - name: --ts-surf-flat-face
-          value: {r: 0.95686275, g: 0.9411765, b: 0.9098039, a: 0.7}
-          role: 
-          state: 0
-          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
-        - name: --ts-surf-sunk-face
-          value: {r: 0.95686275, g: 0.9411765, b: 0.9098039, a: 0.7}
-          role: 
-          state: 0
-          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         - name: --ts-surf-sunk-shadow
           value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.4}
           role: 
@@ -13047,12 +13172,7 @@ MonoBehaviour:
           state: 0
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         - name: --ts-surf-tone-inverse
-          value: {r: 0.95686275, g: 0.9411765, b: 0.9098039, a: 0.7}
-          role: 
-          state: 0
-          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
-        - name: --ts-surf-tone-cta-frost
-          value: {r: 0.95686275, g: 0.9411765, b: 0.9098039, a: 0.7}
+          value: {r: 0, g: 0, b: 0, a: 1}
           role: 
           state: 0
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
@@ -13909,7 +14029,7 @@ MonoBehaviour:
           state: 0
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         - name: --ts-surf-glass-a
-          value: 0.7
+          value: 0.74
           role: 
           state: 0
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
@@ -15343,36 +15463,6 @@ MonoBehaviour:
           role: 
           state: 0
           note: 
-        - name: --ts-surf-raised-n1-face
-          value: {r: 0, g: 0, b: 0, a: 0.88}
-          role: 
-          state: 0
-          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
-        - name: --ts-surf-raised-n2-face
-          value: {r: 0, g: 0, b: 0, a: 0.88}
-          role: 
-          state: 0
-          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
-        - name: --ts-surf-raised-n3-face
-          value: {r: 0, g: 0, b: 0, a: 0.88}
-          role: 
-          state: 0
-          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
-        - name: --ts-surf-raised-light-face
-          value: {r: 0, g: 0, b: 0, a: 0.88}
-          role: 
-          state: 0
-          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
-        - name: --ts-surf-flat-face
-          value: {r: 0, g: 0, b: 0, a: 0.88}
-          role: 
-          state: 0
-          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
-        - name: --ts-surf-sunk-face
-          value: {r: 0, g: 0, b: 0, a: 0.88}
-          role: 
-          state: 0
-          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         - name: --ts-surf-sunk-shadow
           value: {r: 0, g: 0, b: 0, a: 0.95}
           role: 
@@ -15399,12 +15489,7 @@ MonoBehaviour:
           state: 0
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         - name: --ts-surf-tone-inverse
-          value: {r: 0, g: 0, b: 0, a: 0.88}
-          role: 
-          state: 0
-          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
-        - name: --ts-surf-tone-cta-frost
-          value: {r: 0, g: 0, b: 0, a: 0.88}
+          value: {r: 0.95686275, g: 0.9411765, b: 0.9098039, a: 1}
           role: 
           state: 0
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
@@ -16273,7 +16358,7 @@ MonoBehaviour:
           state: 0
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         - name: --ts-surf-glass-a
-          value: 0.88
+          value: 0.69
           role: 
           state: 0
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
@@ -17977,11 +18062,6 @@ MonoBehaviour:
           role: --ts-pal-balloons-grey-50
           state: 3
           note: The light chip under "Find it on the wall" (light in both modes)
-        - name: --ts-locate-glass
-          value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-pal-balloons-grey-50
-          state: 3
-          note: 'Glass + Ping: the light glass disc holding the pin'
         - name: --ts-chrome-glass-hero
           value: {r: 0, g: 0, b: 0, a: 0}
           role: --ts-pal-balloons-blue-800
@@ -18441,36 +18521,6 @@ MonoBehaviour:
           role: 
           state: 0
           note: 
-        - name: --ts-surf-raised-n1-face
-          value: {r: 0.95686275, g: 0.9411765, b: 0.9098039, a: 0.6}
-          role: 
-          state: 0
-          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
-        - name: --ts-surf-raised-n2-face
-          value: {r: 0.95686275, g: 0.9411765, b: 0.9098039, a: 0.6}
-          role: 
-          state: 0
-          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
-        - name: --ts-surf-raised-n3-face
-          value: {r: 0.95686275, g: 0.9411765, b: 0.9098039, a: 0.6}
-          role: 
-          state: 0
-          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
-        - name: --ts-surf-raised-light-face
-          value: {r: 0.95686275, g: 0.9411765, b: 0.9098039, a: 0.6}
-          role: 
-          state: 0
-          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
-        - name: --ts-surf-flat-face
-          value: {r: 0.95686275, g: 0.9411765, b: 0.9098039, a: 0.6}
-          role: 
-          state: 0
-          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
-        - name: --ts-surf-sunk-face
-          value: {r: 0.95686275, g: 0.9411765, b: 0.9098039, a: 0.6}
-          role: 
-          state: 0
-          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         - name: --ts-surf-sunk-shadow
           value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.4}
           role: 
@@ -18497,12 +18547,7 @@ MonoBehaviour:
           state: 0
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         - name: --ts-surf-tone-inverse
-          value: {r: 0.95686275, g: 0.9411765, b: 0.9098039, a: 0.6}
-          role: 
-          state: 0
-          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
-        - name: --ts-surf-tone-cta-frost
-          value: {r: 0.95686275, g: 0.9411765, b: 0.9098039, a: 0.6}
+          value: {r: 0.007843138, g: 0.015686275, b: 0.078431375, a: 1}
           role: 
           state: 0
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
@@ -19512,7 +19557,7 @@ MonoBehaviour:
           state: 0
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         - name: --ts-surf-glass-a
-          value: 0.6
+          value: 0.64
           role: 
           state: 0
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
@@ -21168,36 +21213,6 @@ MonoBehaviour:
           role: 
           state: 0
           note: 
-        - name: --ts-surf-raised-n1-face
-          value: {r: 0.007843138, g: 0.015686275, b: 0.078431375, a: 0.88}
-          role: 
-          state: 0
-          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
-        - name: --ts-surf-raised-n2-face
-          value: {r: 0.007843138, g: 0.015686275, b: 0.078431375, a: 0.88}
-          role: 
-          state: 0
-          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
-        - name: --ts-surf-raised-n3-face
-          value: {r: 0.007843138, g: 0.015686275, b: 0.078431375, a: 0.88}
-          role: 
-          state: 0
-          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
-        - name: --ts-surf-raised-light-face
-          value: {r: 0.007843138, g: 0.015686275, b: 0.078431375, a: 0.88}
-          role: 
-          state: 0
-          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
-        - name: --ts-surf-flat-face
-          value: {r: 0.007843138, g: 0.015686275, b: 0.078431375, a: 0.88}
-          role: 
-          state: 0
-          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
-        - name: --ts-surf-sunk-face
-          value: {r: 0.007843138, g: 0.015686275, b: 0.078431375, a: 0.88}
-          role: 
-          state: 0
-          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         - name: --ts-surf-sunk-shadow
           value: {r: 0, g: 0, b: 0, a: 0.85}
           role: 
@@ -21224,12 +21239,7 @@ MonoBehaviour:
           state: 0
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         - name: --ts-surf-tone-inverse
-          value: {r: 0.007843138, g: 0.015686275, b: 0.078431375, a: 0.88}
-          role: 
-          state: 0
-          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
-        - name: --ts-surf-tone-cta-frost
-          value: {r: 0.007843138, g: 0.015686275, b: 0.078431375, a: 0.88}
+          value: {r: 0.95686275, g: 0.9411765, b: 0.9098039, a: 1}
           role: 
           state: 0
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
@@ -22264,7 +22274,7 @@ MonoBehaviour:
           state: 0
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         - name: --ts-surf-glass-a
-          value: 0.88
+          value: 0.75
           role: 
           state: 0
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'

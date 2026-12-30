@@ -30,8 +30,10 @@ namespace TileStories.Card
         public bool HasPicture { get; private set; }
         public CardImage Picture { get; }
         public CardImage SecondPicture { get; }
-        public Label ThenLabel { get; }
-        public Label NowLabel { get; }
+        public TsBadge ThenBadge { get; }
+        public TsBadge NowBadge { get; }
+        public Label ThenLabel => ThenBadge.Text;
+        public Label NowLabel => NowBadge.Text;
         public VisualElement Ring { get; }
         public VisualElement LoopFrames { get; }
         public VideoTrack LoopTrack { get; private set; }
@@ -90,9 +92,9 @@ namespace TileStories.Card
             Text.AddToClassList("card-hero__text");
             Eyebrow = new TsText("", "eyebrow") { name = "card-hero-eyebrow", pickingMode = PickingMode.Ignore };
             Eyebrow.AddToClassList("card-hero__eyebrow");
-            HeroTitle = new Label { name = "card-hero-title", pickingMode = PickingMode.Ignore };
+            HeroTitle = new TsText { name = "card-hero-title", pickingMode = PickingMode.Ignore };
             HeroTitle.AddToClassList("card-hero__title");
-            _subtitle = new Label { name = "card-header-subtitle", pickingMode = PickingMode.Ignore };
+            _subtitle = new TsText { name = "card-header-subtitle", pickingMode = PickingMode.Ignore };
             _subtitle.AddToClassList("card-header__subtitle");
             _subtitle.AddToClassList("card-hero__subtitle");
             Line = new VisualElement { name = "card-hero-line", pickingMode = PickingMode.Ignore };
@@ -117,10 +119,10 @@ namespace TileStories.Card
             Picture = new CardImage("card-hero__picture", flush: true);
             SecondPicture = new CardImage("card-hero__picture", flush: true);
             SecondPicture.Root.AddToClassList("card-hero__picture--now");
-            ThenLabel = new Label { pickingMode = PickingMode.Ignore };
-            ThenLabel.AddToClassList("card-hero__label");
-            NowLabel = new Label { pickingMode = PickingMode.Ignore };
-            NowLabel.AddToClassList("card-hero__label");
+            ThenBadge = new TsBadge { pickingMode = PickingMode.Ignore };
+            ThenBadge.AddToClassList("card-hero__label");
+            NowBadge = new TsBadge { pickingMode = PickingMode.Ignore };
+            NowBadge.AddToClassList("card-hero__label");
             Ring = new VisualElement { pickingMode = PickingMode.Ignore };
             Ring.AddToClassList("card-hero__ring");
             LoopFrames = new VisualElement { name = "card-hero-loop", pickingMode = PickingMode.Ignore };
@@ -239,9 +241,31 @@ namespace TileStories.Card
         private void FitWords()
         {
             if (!HasPicture || HeroPart.panel == null) return;
+            // a hero not drawn (the card under an open full page, TakeoverView.Cover) reads no words: it keeps its scrim and fits again once shown
+            if (NotDrawn(HeroPart))
+            {
+                _fitWhenShown ??= HeroPart.schedule.Execute(() =>
+                {
+                    if (HeroPart.panel != null && NotDrawn(HeroPart)) return;
+                    _fitWhenShown?.Pause();
+                    _fitWhenShown = null;
+                    FitWords();
+                }).Every(FitWhenShownMs);
+                return;
+            }
             bool still = _variant != BuiltInBlocks.HeaderModelTurntable && _variant != BuiltInBlocks.HeaderSplitThenNow && !LoopShowsFrames;
             Words.Fit(WordsOnPicture, ToneSpread, HeroPart, new[] { Text, Actions }, still ? Picture : null, Media, Frame, Motion, _loopStill,
                 Overflow, TextRise);
+        }
+
+        private IVisualElementScheduledItem _fitWhenShown;
+        private const long FitWhenShownMs = 100;
+
+        private static bool NotDrawn(VisualElement e)
+        {
+            for (var x = e; x != null; x = x.parent)
+                if (x.resolvedStyle.visibility == Visibility.Hidden) return true; // display none: no layout, its geometry change fits it again
+            return false;
         }
 
         private bool _lifts = true;
@@ -278,9 +302,14 @@ namespace TileStories.Card
             HeroPart.Insert(0, Frame);
             Frame.style.display = HasPicture ? DisplayStyle.Flex : DisplayStyle.None;
             ToneLayer.style.display = HasPicture ? DisplayStyle.Flex : DisplayStyle.None;
-            if (!HasPicture) return;
+            if (!HasPicture)
+            {
+                DressWords(false);
+                return;
+            }
             WordsOnPicture = HeroWordsRule.Of(BlockLibraryRule.Choice(context.Settings, BuiltInBlocks.Header,
                 BuiltInBlocks.Header.Field(BuiltInBlocks.HeaderWordsOnPictureField), read));
+            DressWords(HeroWordsRule.HasHalo(WordsOnPicture));
             ToneSpread = HeroWordsRule.Spread(read.Number(BuiltInBlocks.Header.Field(BuiltInBlocks.HeaderToneSpreadField)));
             _variant = context.Variant;
             HeroPart.AddToClassList("card-hero--" + _variant);
@@ -321,10 +350,10 @@ namespace TileStories.Card
             {
                 SecondPicture.Show(context.Media, read.ValidAsset(BuiltInBlocks.HeaderSecondImageField, MediaKind.Image), context.Strings);
                 Media.Add(SecondPicture.Root);
-                ThenLabel.text = context.Strings?.Get(CardStrings.Keys.HeaderThen) ?? "";
-                NowLabel.text = context.Strings?.Get(CardStrings.Keys.HeaderNow) ?? "";
-                Picture.Root.Add(ThenLabel);
-                SecondPicture.Root.Add(NowLabel);
+                ThenBadge.Words = context.Strings?.Get(CardStrings.Keys.HeaderThen) ?? "";
+                NowBadge.Words = context.Strings?.Get(CardStrings.Keys.HeaderNow) ?? "";
+                Picture.Root.Add(ThenBadge);
+                SecondPicture.Root.Add(NowBadge);
             }
             else if (_variant == BuiltInBlocks.HeaderSpotlightCrop)
             {
@@ -390,11 +419,24 @@ namespace TileStories.Card
                 e.left = StyleKeyword.Null;
                 e.top = StyleKeyword.Null;
             }
-            ThenLabel.RemoveFromHierarchy();
-            NowLabel.RemoveFromHierarchy();
+            ThenBadge.RemoveFromHierarchy();
+            NowBadge.RemoveFromHierarchy();
             Picture.Clear(null);
             SecondPicture.Clear(null);
             Media.Clear();
+        }
+
+        // The hero's words in the kit's type roles: on the picture the title is the display face bare on the scrim (LY2-14), the eyebrow
+        // and the line on the scrim, the line with the kit's picture halo unless the mode is Edge Scrim; the plate reads in the card's ink.
+        private void DressWords(bool halo)
+        {
+            var title = (TsText)HeroTitle;
+            var subtitle = (TsText)_subtitle;
+            title.Role = HasPicture ? "display-xl-label" : "title-label";
+            subtitle.Role = "body";
+            title.On = HasPicture ? "scrim" : "";
+            Eyebrow.On = HasPicture ? "scrim" : "";
+            subtitle.On = !HasPicture ? "" : halo ? "picture" : "scrim";
         }
 
         private void PlacePicture()

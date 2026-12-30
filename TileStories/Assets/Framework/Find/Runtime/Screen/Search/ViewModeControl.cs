@@ -9,7 +9,7 @@ namespace TileStories.Find
     // The result view switch (spec _2.6 section 10): List | Map | Highlight. "Map" is offered only while
     // the minimap is enabled. The starting view is the wall's default_result_view, or -- when
     // remember_last_view is on -- the view this device chose last time (the device's store, DeviceStateStore: PlayerPrefs in the app).
-    // Plain C#: built into the parent the search UI hands it; the App tab's Segmented control (TsSegmented), placed by SearchUI.uss.
+    // Plain C#: built into the parent the search UI hands it; the App tab's Segmented control (TsSegmented), placed by SearchUIHost.
     public sealed class ViewModeControl
     {
         public const string LastViewPrefsKey = "TileStories.last_result_view";
@@ -27,8 +27,7 @@ namespace TileStories.Find
 
         public ViewModeControl(VisualElement parent)
         {
-            Root = _segments = new TsSegmented(new[] { "List", "Map", "Highlight" }, 0, "auto") { name = "view-modes" };
-            Root.AddToClassList("view-modes");
+            Root = _segments = new TsSegmented(new[] { "List", "Map", "Highlight" }, 0) { name = "view-modes" };
             for (int i = 0; i < Order.Length; i++)
             {
                 var item = _segments.Items[i];

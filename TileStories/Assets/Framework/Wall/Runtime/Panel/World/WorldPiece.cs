@@ -1115,9 +1115,9 @@ namespace TileStories.Wall
             float ptPerM = PieceTransformRule.Step(PtPerM(cam, wall));
             ThemeController.TryResolverFor(_controls.Host, out var theme);
             Color Ink(string token) => theme != null && theme.TryColour(token, out var c) ? c : Color.clear;
-            float Px(string token, float or) => theme != null && theme.TryPixels(token, out float v) ? v : or;
+            float Px(string token) => theme != null && theme.TryPixels(token, out float v) ? v : KitTheme.Number(token);
             float m(float pt) => pt / Mathf.Max(1e-3f, ptPerM);
-            var look = new PieceLook(KitTheme.Number(GhostToken), Ink(LineRule.Dash), m(Px(DashToken, 8f)), m(Px(GapToken2, 4f)), m(Px(LineRule.DividerWidth, 2f)), Ink(LineRule.Shadow));
+            var look = new PieceLook(KitTheme.Number(GhostToken), Ink(LineRule.Dash), m(Px(DashToken)), m(Px(GapToken2)), m(Px(LineRule.DividerWidth)), Ink(LineRule.Shadow));
             var seat = _layer.StackOf(this);
             _body.Stack(seat.Id, seat.Cm, seat.Rank);
             _body.Cut(wall, cam.transform.position, look);

@@ -272,7 +272,7 @@ namespace TileStories.Tests
 
         private static IEnumerable<(string what, VisualElement owner, HandShapeKind shape, string face)> DrawnParts(Look l) => new[]
         {
-            ("solid panel", (VisualElement)l.Solid, HandShapeKind.Box, "--ts-surf-raised-n1-face"),
+            ("solid panel", (VisualElement)l.Solid, HandShapeKind.Box, SurfaceRule.GlassTint),
             ("glass panel", l.Glass, HandShapeKind.Box, ""),
             ("Ink plate", l.Ink, HandShapeKind.Box, ""),
             ("sheet", Part(l.Sheet, "ts-sheet"), HandShapeKind.Box, ""),
@@ -281,11 +281,11 @@ namespace TileStories.Tests
             ("media frame", Part(l.Media, "ts-media__frame"), HandShapeKind.Box, ""),
             ("toast", l.Toast, HandShapeKind.Box, ""),
             ("brush mark", l.Mark, HandShapeKind.Brush, "--ts-el-role-guide"),
-            ("list", l.List, HandShapeKind.Box, "--ts-surf-raised-n1-face"),
+            ("list", l.List, HandShapeKind.Box, SurfaceRule.GlassTint),
             ("hill behind", l.Hills.Back, HandShapeKind.Hill, "--ts-accent"),
             ("hill in front", l.Hills.Front, HandShapeKind.Hill, "--ts-sheet-open"),
             ("balloon material", l.Mats["balloon"], HandShapeKind.Box, "--ts-mat-balloon"),
-            ("frame material", l.Mats["frame"], HandShapeKind.Box, "--ts-surf-raised-n1-face"),
+            ("frame material", l.Mats["frame"], HandShapeKind.Box, SurfaceRule.GlassTint),
         };
 
         [Test]
@@ -300,9 +300,10 @@ namespace TileStories.Tests
                     Assert.IsNotNull(spec, $"{l}: the {what} wears the hand generator" + Frame(owner));
                     Assert.AreEqual(shape, spec.Shape, $"{l}: the {what}'s shape");
                     Assert.Greater(spec.W, 0d, $"{l}: the {what}'s frame has its part's width");
-                    AssertColour(face == "" ? new Color(0, 0, 0, 0) : Token(l, face), spec.Face, $"{l}: the {what}'s face ({(face == "" ? "clear" : face)})");
+                    var drawn = face == SurfaceRule.GlassTint && spec.Face.a == 0f ? Ground(owner) : spec.Face;
+                    AssertColour(face == "" ? new Color(0, 0, 0, 0) : Token(l, face), drawn, $"{l}: the {what}'s face ({(face == "" ? "clear" : face)}; the one glass by its frame or its volume)");
                 }
-                if (l.Style != "premium") AssertColour(Token(l, "--ts-surf-raised-n1-face"), l.Glass.resolvedStyle.backgroundColor, $"{l}: the glass panel's face is its own background (U-KIT-DOCKHEAD)");
+                if (l.Style != "premium") AssertColour(Token(l, SurfaceRule.GlassTint), Ground(l.Glass), $"{l}: the glass panel's face is the one glass (U-KIT-ONE-LOOK)");
             }
         }
 
@@ -499,13 +500,7 @@ namespace TileStories.Tests
             foreach (var (l, stage) in panels)
             {
                 Assert.AreEqual("stage", stage.Kind, $"{l}: the kind is known");
-                if (l.Style == "premium")
-                    AssertColour(Token(l, "--ts-surf-raised-n1-face"), Ground(stage), $"{l}: the stage's face");
-                else
-                {
-                    Assert.IsTrue(stage.Q(className: TsParts.FrameClass).customStyle.TryGetValue(new CustomStyleProperty<Color>("--hand-face"), out Color hand), $"{l}: the hand frame's face");
-                    AssertColour(Token(l, "--ts-surf-raised-n1-face"), hand, $"{l}: the hand frame's face is the one glass");
-                }
+                AssertColour(Token(l, SurfaceRule.GlassTint), Ground(stage), $"{l}: the stage's face is the one glass (U-KIT-ONE-LOOK)");
             }
         }
 
@@ -649,11 +644,11 @@ namespace TileStories.Tests
                 var volume = l.Well.Children().OfType<TsVolume>().First();
                 if (l.Style == "playful")
                 {
-                    AssertColour(Token(l, "--ts-surf-sunk-face"), Hand(l.Well).Face, $"{l}: the well's drawn face (AT-261)");
+                    AssertColour(Token(l, SurfaceRule.GlassTint), Ground(l.Well), $"{l}: the well's drawn face (AT-261)");
                     Assert.AreEqual("well", volume.Kind, $"{l}: the sunk relief in Playful too (AT-249/255: row 1's deep well in every look)");
                     continue;
                 }
-                AssertColour(Token(l, "--ts-surf-sunk-face"), l.Well.resolvedStyle.backgroundColor, $"{l}: the well's face (AT-261: the kit's one well face)");
+                AssertColour(Token(l, SurfaceRule.GlassTint), Ground(l.Well), $"{l}: the well's face (AT-261: the kit's one well face)");
                 Assert.AreEqual(0f, l.Well.resolvedStyle.borderTopWidth, 0.01f, $"{l}: no line, its rim is the relief (AT-261)");
                 Assert.AreEqual("well", volume.Kind, $"{l}: the well's own shadow (MD-686, AT-108: md-22's, not the fields' raised)");
                 Assert.Greater(volume.LayerCount, 0, $"{l}: the raised shadow draws");
@@ -736,7 +731,7 @@ namespace TileStories.Tests
             {
                 var on = l.Seg.Items[1];
                 Assert.IsTrue(on.ClassListContains("ts-seg__item--on"), $"{l}: the chosen segment is marked");
-                var expected = Token(l, l.Style == "playful" ? "--ts-accent" : "--ts-surf-raised-n2-face");
+                var expected = Token(l, l.Style == "playful" ? "--ts-accent" : SurfaceRule.GlassTint);
                 AssertColour(expected, Ground(on), $"{l}: the chosen segment's ground ({(l.Style == "playful" ? "accent fill" : "raised thumb")})");
                 AssertColour(new Color(0, 0, 0, 0), Ground(l.Seg.Items[0]), $"{l}: an unchosen segment lays no ground");
                 Assert.IsFalse(l.Seg.IsList, $"{l}: short words stay segments");
@@ -864,13 +859,16 @@ namespace TileStories.Tests
         [Test]
         public void ChipRow_FadesOnlyWhileItOverflows()
         {
+            // the row's far edge fades by alpha (TsScroll.MaskFade, FadeEdgeRule, MD-170): no painted strip over the glass
             foreach (var l in _looks)
             {
                 Assert.IsTrue(l.Over.Over, $"{l}: eight chips overflow the row");
-                Assert.AreEqual(DisplayStyle.Flex, l.Over.Q("fade").resolvedStyle.display, $"{l}: an overflowing row shows its far-edge fade");
-                Assert.AreEqual(Px(l, "--ts-space-6"), l.Over.Q("fade").layout.width, LayoutTolerancePx, $"{l}: the fade is --ts-space-6 wide");
+                var over = l.Over.Scroll.contentContainer.Children().ToList();
+                Assert.Less(over.Min(c => c.resolvedStyle.opacity), 1f, $"{l}: an overflowing row fades the chips at its far edge");
+                Assert.AreEqual(1f, over[0].resolvedStyle.opacity, 0.001f, $"{l}: the first chip, at the start, stays whole");
                 Assert.IsFalse(l.Fits.Over, $"{l}: one chip fits");
-                Assert.AreEqual(DisplayStyle.None, l.Fits.Q("fade").resolvedStyle.display, $"{l}: a row that fits shows no fade");
+                foreach (var c in l.Fits.Scroll.contentContainer.Children())
+                    Assert.AreEqual(1f, c.resolvedStyle.opacity, 0.001f, $"{l}: a row that fits fades nothing");
             }
         }
 
@@ -893,7 +891,7 @@ namespace TileStories.Tests
                 }
                 else
                 {
-                    AssertColour(Token(l, "--ts-surf-raised-n1-face"), Ground(l.BubbleDown), $"{l}: the bubble wears the one glass (ONE GLASS, 21 Dec: every face is the one glass)");
+                    AssertColour(Token(l, SurfaceRule.GlassTint), Ground(l.BubbleDown), $"{l}: the bubble wears the one glass (ONE GLASS, 21 Dec: every face is the one glass)");
                     Assert.AreEqual(Px(l, "--ts-bubble-tail"), l.BubbleDown.resolvedStyle.marginBottom, LayoutTolerancePx, $"{l}: room under it for its tail");
                 }
             }
@@ -945,7 +943,7 @@ namespace TileStories.Tests
         private static Color Token(Look l, string token)
         {
             Color c = default;
-            Assert.IsTrue(ThemeController.TryResolverFor(l.Root, out var r) && r.TryColour(token, out c), $"{l}: {token} resolves");
+            Assert.IsTrue(ThemeController.TryResolverFor(l.Root, out var r) && SurfaceRule.TryFace(r, token, out c), $"{l}: {token} resolves (the glass tint: the one glass, at --ts-surf-glass-a)");
             return c;
         }
 

@@ -25,9 +25,9 @@ namespace TileStories.Card
             Root = new VisualElement { name = "card-person" };
             Root.AddToClassList("card-block");
             Root.AddToClassList("card-person");
-            Monogram = new TsAvatarButton(AvatarBadgeRule.S) { focusable = false, pickingMode = PickingMode.Ignore };
+            Monogram = new TsAvatarButton() { focusable = false, pickingMode = PickingMode.Ignore };
             Name = new TsText("", "heading");
-            Role = new TsText("", "caption") { Quiet = true };
+            Role = new TsText("", "caption");
             _top = new TsBeside(Monogram);
             _top.Body.Add(Name);
             _top.Body.Add(Role);

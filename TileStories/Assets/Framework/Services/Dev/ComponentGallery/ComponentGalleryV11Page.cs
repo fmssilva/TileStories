@@ -1,5 +1,5 @@
 // The decided V11 Guide AI panel and CTA (U-CL GUIDE, AT-247).
-// Built from the real Guide panel and kit parts over the V8 mock's wall photo (design_review/at1/v11/v11_mock.html); look values the theme's.
+// Built from the real Guide panel and kit parts over the V8 mock's wall photo (design_review/at1/v11/v11_mock.html), each as a client builds it: content only, the kit's default look.
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -33,7 +33,7 @@ namespace TileStories.DevTools
         private static VisualElement Card(Texture2D wall)
         {
             var (phone, clock) = Phone("v11-card", CardHeight, wall, 0.36f, 0.40f);
-            var plate = new TsPanel("glass") { name = "v11-plate" };
+            var plate = new TsPanel() { name = "v11-plate" };
             Place(plate, 16f, 228f, Width - 32f, float.NaN);
             plate.style.minHeight = 84f;
             plate.Add(new TsText("Lisbon" + Dot + "c. 1500 to 1755", "eyebrow"));
@@ -68,20 +68,7 @@ namespace TileStories.DevTools
         private static VisualElement Chat(Texture2D wall)
         {
             var (phone, clock) = Phone("v11-chat", ChatHeight, wall, 0.30f, 0.22f);
-            var row = new VisualElement { name = "v11-search-row" };
-            row.AddToClassList(TsSurface.OverWorldClass);
-            Place(row, 16f, 54f, Width - 32f, 48f);
-            row.style.flexDirection = FlexDirection.Row;
-            row.style.alignItems = Align.Center;
-            phone.Add(row);
-            var search = new TileStories.Find.SearchOverlayView(row);
-            search.Field.style.flexGrow = 1f;
-            foreach (var (icon, key) in new[] { (TsIcons.Settings, "gear"), (TsIcons.Ar, "ar") })
-            {
-                var top = new TsIconButton(icon, "glass", "m") { name = "v11-" + key, Status = icon == TsIcons.Ar ? "ok" : "" };
-                top.style.marginLeft = 8f;
-                row.Add(top);
-            }
+            phone.Add(ComponentGalleryV12Page.HomeSearch("v11", 16f, 54f, Width - 32f)); // the one home search row, never a second copy
             var panel = new GuidePanelView(GuidePanelPlace.Floating) { name = "v11-chat-guide" };
             panel.style.position = Position.Absolute;
             panel.style.left = 12f;
@@ -119,7 +106,7 @@ namespace TileStories.DevTools
         private static VisualElement Cta(Texture2D wall)
         {
             var (phone, clock) = Phone("v11-cta", CtaHeight, wall, 0.36f, 0.86f);
-            var avatar = new TsAvatarButton(AvatarBadgeRule.L) { name = "v11-avatar", State = AvatarState.Cta };
+            var avatar = new TsAvatarButton() { Lead = true, name = "v11-avatar", State = AvatarState.Cta };
             MascotProfile.Dress(avatar.Face);
             Place(avatar, 22f, 42f, float.NaN, float.NaN);
             phone.Add(avatar);
@@ -136,21 +123,15 @@ namespace TileStories.DevTools
             return phone;
         }
 
-        private static readonly (string words, string icon, string family)[] Groups =
+        private static readonly (string words, string icon, string group)[] Groups =
             { ("About", TsIcons.About, "about"), ("Stories", "bookOpen", "stories"), ("Media", TsIcons.Media, "media"), ("Games", TsIcons.Rating, "play"), ("Visit", TsIcons.Visit, "visit") };
 
-        private static VisualElement CardBar(string name, (string words, string icon, string family)[] groups)
+        private static VisualElement CardBar(string name, (string words, string icon, string group)[] groups)
         {
-            var items = new List<TsNavBar.ItemLook> { new() { Words = "Guide", Icon = TsIcons.Spark, SelectedIcon = TsIcons.Spark, IconToken = "--ts-guide-star", ChosenToken = "--ts-accent", DiscInkToken = NavBarLookRule.InkOn("--ts-accent") } };
-            foreach (var (words, icon, family) in groups)
-            {
-                string token = "--ts-family-" + family;
-                items.Add(new TsNavBar.ItemLook { Words = words, Icon = icon, SelectedIcon = icon, IconToken = token, ChosenToken = token, DiscInkToken = NavBarLookRule.InkOn(token) });
-            }
             var bar = new TsNavBar { name = name };
             bar.RegisterCallback<AttachToPanelEvent>(_ =>
             {
-                bar.Show(new TsNavBar.Look { Fill = TsNavBar.FillGlass, Indicator = TsNavBar.IndicatorRaised }, items);
+                bar.Show(ComponentGalleryLevel4.CardItems(groups));
                 bar.Highlight(0);
             });
             return bar;
@@ -158,11 +139,6 @@ namespace TileStories.DevTools
 
         private static VisualElement MainBar(string name, bool you, bool chosen)
         {
-            var items = new List<TsNavBar.ItemLook>();
-            var entries = you ? new[] { ("Explore", "list"), ("", TsIcons.Spark), ("You", TsIcons.You) } : new[] { ("Explore", "list"), ("", TsIcons.Spark) };
-            foreach (var (words, icon) in entries)
-                items.Add(new TsNavBar.ItemLook { Words = words, Icon = icon, SelectedIcon = icon, IconToken = NavBarLookRule.IconToken(NavBarLookRule.IconNeutral, "--ts-accent"),
-                    ChosenToken = "--ts-accent", DiscInkToken = NavBarLookRule.InkOn("--ts-accent") });
             var bar = new TsNavBar { name = name };
             var host = new VisualElement { name = name + "-host" };
             host.AddToClassList(TsSurface.OverWorldClass);
@@ -170,7 +146,7 @@ namespace TileStories.DevTools
             bar.style.flexGrow = 1f;
             bar.RegisterCallback<AttachToPanelEvent>(_ =>
             {
-                bar.Show(TsNavBar.WorldLook(), items);
+                bar.Show(ComponentGalleryLevel4.MainItems(you));
                 bar.Highlight(1);
             });
             if (chosen) bar.RegisterCallback<GeometryChangedEvent>(_ => { if (bar.ChosenIndex != 1) bar.Choose(1); });
@@ -189,9 +165,10 @@ namespace TileStories.DevTools
             Place(phone, 0f, 0f, Width, height);
             phone.style.overflow = Overflow.Hidden;
             float width = wall != null ? WallHeight * wall.width / wall.height : Width;
-            var photo = new VisualElement { name = name + "-wall", pickingMode = PickingMode.Ignore };
-            Place(photo, (Width - width) * px, (height - WallHeight) * py, width, WallHeight);
-            if (wall != null) photo.style.backgroundImage = wall;
+            var photo = new TsGlassSource { name = name + "-wall", pickingMode = PickingMode.Ignore }; // the wall is the glass source (29 Dec)
+            Place(photo, 0f, 0f, Width, height);
+            float x = (Width - width) * px, y = (height - WallHeight) * py;
+            if (wall != null) photo.Show(wall, new Vector4(Width / width, height / WallHeight, -x / width, (WallHeight - height + y) / WallHeight), new Vector4(1f, 1f, 1f, 0f));
             phone.Add(photo);
             var clock = new Clock();
             TsLight.Of(phone).Clock = () => clock.Now;

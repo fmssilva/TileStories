@@ -29,7 +29,7 @@ namespace TileStories.Guide
         public const float CarriedScale = 1.08f;
         public const float HintPressS = 0.5f, HintDragS = 0.9f, HintWordsS = 2.2f;
         private const long FrameMs = 16;
-        private const string GoldToken = "--ts-wall-mark", ShadowToken = "--ts-glass-shadow";
+        private const string GoldToken = "--ts-wall-mark";
 
         private readonly MascotPresenceHost _presence;
         private readonly MascotFigureView _figure = new() { name = FigureName };
@@ -351,13 +351,6 @@ namespace TileStories.Guide
         {
             if (!Carried || !ThemeController.TryResolverFor(this, out var theme)) return;
             var p = mgc.painter2D;
-            if (theme.TryColour(ShadowToken, out var shadow))
-            {
-                var box = this.WorldToLocal(_carry.position);
-                var feet = new Vector2(box.x + _carry.width * 0.5f, box.y + _carry.height * AzuPlacement.FeetAt + 8f);
-                p.fillColor = WithAlpha(shadow, Mathf.Max(shadow.a, 0.25f));
-                Ellipse(p, feet, _carry.width * 0.36f, 5f);
-            }
             if (_home != null && theme.TryColour(GoldToken, out var gold))
             {
                 var c = this.WorldToLocal(ZoneCentre);
@@ -372,19 +365,6 @@ namespace TileStories.Guide
                 p.Arc(c, r, 0f, 360f);
                 p.Stroke();
             }
-        }
-
-        private static void Ellipse(Painter2D p, Vector2 c, float rx, float ry)
-        {
-            p.BeginPath();
-            for (int i = 0; i <= 24; i++)
-            {
-                float a = i / 24f * 2f * Mathf.PI;
-                var q = c + new Vector2(Mathf.Cos(a) * rx, Mathf.Sin(a) * ry);
-                if (i == 0) p.MoveTo(q); else p.LineTo(q);
-            }
-            p.ClosePath();
-            p.Fill();
         }
     }
 }

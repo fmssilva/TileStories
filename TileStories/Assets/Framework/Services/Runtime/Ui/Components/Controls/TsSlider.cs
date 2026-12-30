@@ -87,7 +87,7 @@ namespace TileStories.Services
             _pin.AddToClassList(Block + "__pin");
             TsSurface.Wear(_pin, ElementPick.Parse("flat chosen"), "s", TsSurface.OkHue);
             _pin.style.left = Length.Percent(Math.Max(0f, Math.Min(1f, pin)) * 100f);
-            var words = new TsText(pinWords, "small") { UnityBox = true, pickingMode = PickingMode.Ignore, Weight = "bold" };
+            var words = new TsText(pinWords, "small-label") { UnityBox = true, pickingMode = PickingMode.Ignore };
             words.AddToClassList(Block + "__pin-words");
             _pin.Add(words);
             dragArea.Add(_pin);

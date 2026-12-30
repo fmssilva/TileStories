@@ -246,11 +246,11 @@ namespace TileStories.Editor.Tests
             int changes = 0;
             tray.Changed += () => changes++;
             tray.Rebuild(groups);
-            var chip = tray.Root.Q<Toggle>("facet-Badge-ruin");
+            var chip = tray.Root.Q<TsChip>("facet-Badge-ruin");
             Assert.IsNotNull(chip, "one chip per row");
             tray.SetFacet(FacetGroup.Badge, "ruin", true);
             Assert.IsTrue(tray.Selection.IsActive(FacetGroup.Badge, "ruin"));
-            Assert.IsTrue(chip.value, "the chip shows the filter is on");
+            Assert.IsTrue(chip.On, "the chip shows the filter is on");
             Assert.AreEqual(1, changes);
             tray.SetFacet(FacetGroup.Badge, "ruin", true);
             Assert.AreEqual(1, changes, "setting a filter that is already on changes nothing");
@@ -260,7 +260,7 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(tray.Selection.IsActive(FacetGroup.Badge, "ruin"), "a rebuild keeps filters whose row still exists");
             tray.ClearAll();
             Assert.IsFalse(tray.Selection.Any);
-            Assert.IsFalse(tray.Root.Q<Toggle>("facet-Badge-ruin").value, "Clear filters unticks the chips");
+            Assert.IsFalse(tray.Root.Q<TsChip>("facet-Badge-ruin").On, "Clear filters unticks the chips");
         }
 
         private static WallConfigData PeriodWall(bool filterable)
@@ -288,7 +288,7 @@ namespace TileStories.Editor.Tests
 
             var tray = new FilterTrayView(new VisualElement());
             tray.Rebuild(groups);
-            Assert.IsNotNull(tray.Root.Q<Toggle>("facet-Field_period-baroque"), "a real chip for it");
+            Assert.IsNotNull(tray.Root.Q<TsChip>("facet-Field_period-baroque"), "a real chip for it");
         }
 
         [Test]

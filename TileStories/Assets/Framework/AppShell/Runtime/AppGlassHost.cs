@@ -31,6 +31,7 @@ namespace TileStories.AppShell
         {
             Source = new TsGlassSource { name = "app-glass", pickingMode = PickingMode.Ignore, Hidden = true };
             Source.AddToClassList(layerClass);
+            Source.StretchToParentSize(); // the whole screen, as every app layer: a source with no size never renders, and every glass fell back to a guessed ground
             root.Insert(0, Source);
             TsGlassSource.App = Source;
             root.schedule.Execute(Feed).Every(0);
@@ -46,6 +47,7 @@ namespace TileStories.AppShell
             {
                 _world = null;
                 Source.Clear();
+                if (Source.GroundGuess == null || _frames % LookEveryFrames == 1) Source.Guess(AppLaunchHost.Picture()); // the glass reads over the wall's colour until the camera feeds it (U-AR-BLUR)
                 return;
             }
             var seen = WorldLayer.OnScreenPx(cam, photo.bounds);

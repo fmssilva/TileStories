@@ -24,7 +24,6 @@
 .ts-chip.ts-chip--icon-disc > .ts-icon {
     width: var(--ts-chip-disc); height: var(--ts-chip-disc); padding: var(--ts-chip-disc-pad);
     border-top-left-radius: var(--ts-chip-disc); border-top-right-radius: var(--ts-chip-disc); border-bottom-left-radius: var(--ts-chip-disc); border-bottom-right-radius: var(--ts-chip-disc);
-    background-color: var(--ts-surf-raised-light-face);
 }
 .ts-chip__dot { margin-right: var(--ts-space-2); }
 .ts-chip__value { color: var(--ts-accent-text); margin-left: var(--ts-space-2); padding: 0; }
@@ -40,7 +39,7 @@
 .ts-surface.ts-live .ts-chip.ts-chip--suggestion > .ts-chip__words, .ts-surface.ts-live .ts-chip.ts-chip--suggestion > .ts-icon { color: var(--ts-ink); }
 .ts-motion-reduced .ts-chip:active, .ts-motion-reduced .ts-chip.ts--pressed { scale: 1 1; translate: 0 0; }
 
-.ts-chiprow { --ts-chiprow-fade: var(--ts-bg); flex-shrink: 0; }
+.ts-chiprow { flex-shrink: 0; }
 .ts-chiprow__scroll .unity-scroll-view__content-container { flex-direction: row; padding: var(--ts-space-2) 0; }
 .ts-chiprow--over .ts-chiprow__scroll .unity-scroll-view__content-container { padding-right: var(--ts-space-6); }
 .ts-chiprow__wrap { display: none; flex-direction: row; flex-wrap: wrap; padding: var(--ts-space-2) 0; }
@@ -51,9 +50,7 @@
 .ts-chiprow--wrap .ts-chip__words { white-space: normal; flex-shrink: 1; }
 .ts-chiprow--wrap .ts-chip > .ts-chip__value { flex-shrink: 1; overflow: hidden; }
 .ts-chiprow .ts-chip { margin-right: var(--ts-space-2); margin-bottom: var(--ts-space-2); }
-.ts-chiprow__fade { position: absolute; top: 0; right: 0; bottom: 0; width: var(--ts-space-6); display: none; opacity: 1; transition-property: opacity; transition-duration: var(--ts-duration-fade); }
-.ts-chiprow--over > .ts-chiprow__fade { display: flex; }
-.ts-chiprow--fade-off > .ts-chiprow__fade { display: none; }
+/* the row fades its chips by alpha (TsScroll.MaskFade); the old painted fade element stays hidden (redundant, W4) */
+.ts-chiprow__fade { display: none; }
 
 .ts-chip__hit { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: var(--ts-clear); }
-.ts-chiprow--end > .ts-chiprow__fade { opacity: 0; }

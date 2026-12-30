@@ -84,6 +84,14 @@ namespace TileStories.Services
             return c;
         }
 
+        public static float SheenInGlass(Color glass, Color lit, float sheen)
+        {
+            float wr = 1f - lit.r, wg = 1f - lit.g, wb = 1f - lit.b, room = wr * wr + wg * wg + wb * wb;
+            if (room < 1e-6f || sheen <= 0f) return 0f;
+            float k = glass.a * sheen;
+            return Mathf.Clamp01(k * ((1f - glass.r) * wr + (1f - glass.g) * wg + (1f - glass.b) * wb) / room);
+        }
+
         public static Color At(ShadowLayer s, RRect face, float y)
         {
             if (!s.Graded || face.H <= 0f) return s.Colour;

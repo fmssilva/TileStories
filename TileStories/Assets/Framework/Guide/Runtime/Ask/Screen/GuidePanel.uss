@@ -1,5 +1,5 @@
-/* The guide's panel (GuidePanelView; DC-19, DC-41, DC-67; dc3 r02 / r03 / r10). App tab tokens only: a TsPanel solid and lit (Panel CTA) or
-   ink, the Avatar button, chips, the field raised; one head everywhere, the body's lines at the panel's one gap. */
+/* The guide's panel (GuidePanelView; DC-19, DC-41, DC-67; dc3 r02 / r03 / r10). Layout only: the TsPanel, the Avatar button, the chips
+   and the field wear their kit defaults (the one glass); one head everywhere, the body's lines at the panel's one gap. */
 .guide-panel > * { flex-shrink: 0; }
 .guide-panel__head { flex-direction: row; align-items: center; margin-bottom: var(--ts-space-3); }
 .guide-panel__head-words { flex-grow: 1; flex-shrink: 1; margin-left: var(--ts-space-3); }
@@ -7,7 +7,6 @@
 .guide-panel__sub { white-space: normal; margin: var(--ts-space-1) 0 0 0; padding: 0; }
 .guide-panel__close { margin-left: var(--ts-space-2); align-self: flex-start; }
 .guide-panel__eyebrow { margin: 0 0 var(--ts-space-1) 0; padding: 0; }
-.guide-panel .ts-field__input > .unity-text-field__input, .guide-panel .ts-field__input .unity-base-text-field__input { font-size: var(--ts-size-chip); }
 /* «You're reading» as words alone, no box (LY2-23, LY2c R) */
 .guide-panel__context { margin-bottom: var(--ts-space-3); }
 .guide-panel__context-words { white-space: normal; margin: 0; padding: 0; }
@@ -33,18 +32,20 @@
 .guide-panel--low > .guide-panel__thread { flex-shrink: 1; overflow: hidden; justify-content: flex-end; }
 .guide-panel__ask-row { flex-direction: row; align-items: center; }
 .guide-panel__ask-row > .guide-panel__ask { flex-grow: 1; flex-shrink: 1; }
-.guide-panel__ask-row > .ts-avbtn { margin-right: var(--ts-space-2); }
+.guide-panel__ask-row > .guide-panel__avatar { margin-right: var(--ts-space-2); }
 .guide-panel__ask-row > .guide-panel__close { align-self: center; }
-/* LY2-34 R, DC-285, DC-288: every message lies flat in both styles = the kit's flat bubble (TsBubble.Flat, AT-247); the chips and the ask bar are the raised ones */
 .guide-panel__showing { margin: 0 0 var(--ts-space-1) 0; padding: 0; }
 
 /* Folded into the guide's Mini while it shows (DC-85; dc3 s07): the head alone */
 .guide-panel--collapsed > .guide-panel__head { margin-bottom: 0; }
+/* The card's panel at its last low step with no conversation and no rows (GuidePanelView.FitCard): the head alone, no gap under it */
+.guide-panel--head-alone > .guide-panel__head { margin-bottom: 0; }
 /* Phone landscape (LY2-04): «Showing you» at the foot's left, the Mini's place and width (LY-11, --ts-fmt-search 360), the card's
    picture clear at its right */
 .ts-fmt-phone-l .guide-panel--floating.guide-panel--collapsed { right: auto; width: var(--ts-fmt-search); }
 
-/* The question over the Guide button (U-DC10; DC-48, DC-72): the guide's signature in ink with a gold star; the question's chip on its own row */
+/* The question over the Guide button (U-DC10; DC-48, DC-72, decided): the guide's signature in ink with a gold star; the question's chip on
+   its own row. Put back in W3 (U-KIT-LAYERS): it belongs to TsBubble as its «offer» role default (K3); until that role exists it stays here. */
 .ts-bubble.ask-offer .ts-bubble__sign > .ts-icon { color: var(--ts-gold-ink); }
 .ts-bubble.ask-offer .ts-bubble__who { color: var(--ts-ink); }
 .ts-bubble.ask-offer .ts-bubble__acts { flex-direction: column; align-items: flex-start; }
@@ -52,7 +53,5 @@
 /* The chat's grab handle (V11 mock, G-A): centred at the panel's top edge, over the head; the head clears it */
 .guide-panel__grab { position: absolute; top: 0; left: 50%; translate: -50% 0; }
 .guide-panel--grab > .guide-panel__head { margin-top: var(--ts-space-2); }
-/* The card's panel: the V11 mock's 16 pt inset all round (the size-l panel's 12 is the floating chat's) */
-.guide-panel.guide-panel--card { padding: var(--ts-space-4); }
 /* The card's head (V11 card): the Azu disc at the head's top, the words beside it; «Try asking» 8 pt under the head */
 .guide-panel--card > .guide-panel__head { align-items: flex-start; margin-bottom: var(--ts-space-2); }

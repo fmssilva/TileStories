@@ -421,15 +421,15 @@ namespace TileStories.Editor.Tests
                 var strings = new CardStrings(table, lang);
                 string cardText = strings.Get(CardStrings.Keys.OpenBlockButton);
                 Assert.IsNotEmpty(cardText, lang + ": the table has the Open Block words");
-                Assert.AreEqual("Own words", ActionsRule.Words(new ActionsRule.Button(0, BuiltInBlocks.ActionOpenBlock, "Own words", "block_7"), poi, new WordAt(lang, "expert"), strings));
-                Assert.AreEqual(lang == "en" ? "The siege" : cardText, ActionsRule.Words(new ActionsRule.Button(0, BuiltInBlocks.ActionOpenBlock, "", "block_7"), poi, new WordAt(lang, "expert"), strings),
+                Assert.AreEqual("Own words", ActionsRule.Words(new ActionsRule.ActionButton(0, BuiltInBlocks.ActionOpenBlock, "Own words", "block_7"), poi, new WordAt(lang, "expert"), strings));
+                Assert.AreEqual(lang == "en" ? "The siege" : cardText, ActionsRule.Words(new ActionsRule.ActionButton(0, BuiltInBlocks.ActionOpenBlock, "", "block_7"), poi, new WordAt(lang, "expert"), strings),
                     lang + ": no words of its own -> the heading of the block it opens in that language, else the card's own words (no other language stands in)");
-                Assert.AreEqual(cardText, ActionsRule.Words(new ActionsRule.Button(0, BuiltInBlocks.ActionOpenBlock, "", "block_8"), poi, new WordAt(lang, "expert"), strings),
+                Assert.AreEqual(cardText, ActionsRule.Words(new ActionsRule.ActionButton(0, BuiltInBlocks.ActionOpenBlock, "", "block_8"), poi, new WordAt(lang, "expert"), strings),
                     lang + ": a target with no heading -> the card's own words");
-                Assert.AreEqual(strings.Get(CardStrings.Keys.ShowOnWallButton), ActionsRule.Words(new ActionsRule.Button(0, BuiltInBlocks.ActionShowOnWall, ""), poi, new WordAt(lang, "expert"), strings),
+                Assert.AreEqual(strings.Get(CardStrings.Keys.ShowOnWallButton), ActionsRule.Words(new ActionsRule.ActionButton(0, BuiltInBlocks.ActionShowOnWall, ""), poi, new WordAt(lang, "expert"), strings),
                     lang + ": Show On The Wall keeps its one wording");
             }
-            Assert.AreEqual("", ActionsRule.Words(new ActionsRule.Button(0, "listen", ""), poi, new WordAt("en", "expert"), null), "an action with no words of its own and no strings: nothing");
+            Assert.AreEqual("", ActionsRule.Words(new ActionsRule.ActionButton(0, "listen", ""), poi, new WordAt("en", "expert"), null), "an action with no words of its own and no strings: nothing");
         }
 
         [Test]

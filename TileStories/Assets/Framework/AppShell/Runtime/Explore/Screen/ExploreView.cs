@@ -6,35 +6,31 @@ namespace TileStories.AppShell
 {
     // Explore, the no-camera home: the kit top bar and the camera row.
     // While the camera is refused a kit list row asks for it again (camera mark, words, chevron); a tap asks the phone or opens Settings.
-    // On the kit's page frame (TsScreen, page form); the safe area pads the whole page.
+    // On the kit's page frame as it is (TsScreen): the Top bar in its head, the row in its body (the frame's gutters, its safe area).
     public sealed class ExploreView : TsScreen
     {
         public new const string Block = "xp";
 
-        private readonly VisualElement _col;
         private readonly TsTopBar _head;
         private readonly TsListRow _cam;
 
         public TsText Title => _head.LargeTitle;
         public TsTopBar Head => _head;
         public TsListRow CameraRow => _cam;
-        public bool CameraRowShown => !_cam.ClassListContains(Block + "__off");
+        public bool CameraRowShown => _cam.style.display != DisplayStyle.None;
 
-        public ExploreView(bool cameraOff, Action turnOn) : base(PageForm)
+        public ExploreView(bool cameraOff, Action turnOn)
         {
             AddToClassList(Block);
-            KeepSafe(this);
             pickingMode = PickingMode.Position;
-            _col = El(this, "__col");
             _head = new TsTopBar(null, null, null) { name = "xp-bar", Form = TsTopBar.Large };
-            _head.AddToClassList(Block + "__bar");
-            _col.Add(_head);
-            _head.Surface = TsPanelBar.Gradient;
+            PageHead.Add(_head);
             _head.SetEnd(false, false);
             _cam = new TsListRow("", "", "camera") { name = "xp-cam", Trailing = TsChevron.Glyph(TsChevron.Right) };
-            _cam.AddToClassList(Block + "__cam");
             _cam.Tapped += () => turnOn?.Invoke();
-            _col.Add(_cam);
+            var rows = new TsList { name = "xp-rows" };
+            rows.Add(_cam);
+            PageBody.Add(rows);
             SetCameraOff(cameraOff);
             RegisterCallback<AttachToPanelEvent>(_ =>
             {
@@ -47,15 +43,7 @@ namespace TileStories.AppShell
             });
         }
 
-        public void SetCameraOff(bool off) => _cam.EnableInClassList(Block + "__off", !off);
-
-        private static VisualElement El(VisualElement parent, string name)
-        {
-            var e = new VisualElement { pickingMode = PickingMode.Ignore };
-            e.AddToClassList(Block + name);
-            parent.Add(e);
-            return e;
-        }
+        public void SetCameraOff(bool off) => _cam.style.display = off ? DisplayStyle.Flex : DisplayStyle.None;
 
         private void Fill()
         {

@@ -171,7 +171,7 @@ namespace TileStories.Editor.Tests
         }
 
         [TestCase("Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss", ".ts-ontap__icon { background-image: url('x.png'); }", 1)]
-        [TestCase("Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss", ".minimap-glyph { width: 4px; background-image: resource('x'); }", 1)]
+        [TestCase("Assets/Framework/Media/Runtime/Page/MediaGallery.uss", ".minimap-glyph { width: 4px; background-image: resource('x'); }", 1)]
         [TestCase("Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss", ".ts-ontap__photo { background-image: url('x.png'); }", 0)]
         [TestCase("Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss", ".ts-ontap__icon { -unity-background-image-tint-color: red; }", 0)]
         [TestCase("Assets/Framework/Services/Runtime/Ui/Components/Icons/Icons.uss", ".ts-icon { background-image: url('x.png'); }", 0)]
@@ -238,7 +238,7 @@ namespace TileStories.Editor.Tests
         }
 
         [TestCase("var c = Color.clear;")]
-        [TestCase("private const string Face = SurfaceRule.N1Face;")]
+        [TestCase("private const string Face = SurfaceRule.GlassTint;")]
         [TestCase("box.style.left = 12f;")]
         [TestCase("box.style.backgroundColor = face;")]
         public void ATokenRead_LeavesItGreen(string line)
@@ -399,7 +399,7 @@ namespace TileStories.Editor.Tests
 
         private static string Owner(string tail) => KitUseGuardSpec.ComponentOwners.First(p => p.EndsWith(tail));
 
-        [TestCase(".ts-message { background-color: var(--ts-surf-raised-n1-face); }")]
+        [TestCase(".ts-message { background-color: var(--ts-surf-glass-tint); }")]
         [TestCase(".ts-bubble--mine { border-color: var(--ts-accent); }")]
         [TestCase(".ts-full-balloon__thumb { border-width: var(--ts-notice-gap); }")]
         [TestCase(".ts-mini { opacity: var(--ts-alpha-faint); }")]

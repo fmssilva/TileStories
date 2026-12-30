@@ -1,0 +1,12 @@
+look 0
+TsScreen #item-demo .ts-screen.ts-screen--over.ts-item-page wb=(x:0.00, y:0.00, width:390.00, height:844.00) lay=(x:0.00, y:0.00, width:390.00, height:844.00) scale=(1.00, 1.00, 1.00) tr=(0.00, 0.00, 0.00) m=0,0 pos=Absolute l/t=0,0
+VisualElement #item-demo-host .cg-page wb=(x:0.00, y:0.00, width:390.00, height:844.00) lay=(x:0.00, y:0.00, width:390.00, height:844.00) scale=(1.00, 1.00, 1.00) tr=(0.00, 0.00, 0.00) m=0,0 pos=Relative l/t=0,0
+VisualElement # .cg-col.cg-col--full.ts-app.ts-theme-default wb=(x:0.00, y:0.00, width:390.00, height:844.00) lay=(x:0.00, y:0.00, width:390.00, height:844.00) scale=(1.00, 1.00, 1.00) tr=(0.00, 0.00, 0.00) m=0,0 pos=Relative l/t=0,0
+UIDocumentRootElement #ComponentGallery-container .unity-ui-document__root.cg-root wb=(x:0.00, y:0.00, width:390.00, height:844.00) lay=(x:0.00, y:0.00, width:390.00, height:844.00) scale=(1.00, 1.00, 1.00) tr=(0.00, 0.00, 0.00) m=0,0 pos=Absolute l/t=0,0
+PanelRootElement #PanelSettings . wb=(x:0.00, y:0.00, width:390.00, height:844.00) lay=(x:0.00, y:0.00, width:390.00, height:844.00) scale=(1.00, 1.00, 1.00) tr=(0.00, 0.00, 0.00) m=0,0 pos=Relative l/t=0,0
+look 2
+TsScreen #item-demo .ts-screen.ts-screen--over.ts-item-page wb=(x:0.00, y:0.00, width:390.00, height:844.00) lay=(x:0.00, y:0.00, width:390.00, height:844.00) scale=(1.00, 1.00, 1.00) tr=(0.00, 0.00, 0.00) m=0,0 pos=Absolute l/t=0,0
+VisualElement #item-demo-host .cg-page wb=(x:0.00, y:0.00, width:390.00, height:844.00) lay=(x:0.00, y:0.00, width:390.00, height:844.00) scale=(1.00, 1.00, 1.00) tr=(0.00, 0.00, 0.00) m=0,0 pos=Relative l/t=0,0
+VisualElement # .cg-col.cg-col--full.ts-app.ts-theme-default wb=(x:0.00, y:0.00, width:390.00, height:844.00) lay=(x:0.00, y:0.00, width:390.00, height:844.00) scale=(1.00, 1.00, 1.00) tr=(0.00, 0.00, 0.00) m=0,0 pos=Relative l/t=0,0
+UIDocumentRootElement #ComponentGallery-container .unity-ui-document__root.cg-root wb=(x:0.00, y:0.00, width:390.00, height:844.00) lay=(x:0.00, y:0.00, width:390.00, height:844.00) scale=(1.00, 1.00, 1.00) tr=(0.00, 0.00, 0.00) m=0,0 pos=Absolute l/t=0,0
+PanelRootElement #PanelSettings . wb=(x:0.00, y:0.00, width:390.00, height:844.00) lay=(x:0.00, y:0.00, width:390.00, height:844.00) scale=(1.00, 1.00, 1.00) tr=(0.00, 0.00, 0.00) m=0,0 pos=Relative l/t=0,0

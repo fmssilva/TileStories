@@ -7,7 +7,7 @@ using UnityEngine.UIElements;
 namespace TileStories.Services
 {
     [UxmlElement]
-    public partial class TsAvatarButton : Button
+    public partial class TsAvatarButton : TsPressable
     {
         public const string Block = "ts-avbtn";
         private static float RingGap => KitTheme.Number("--ts-avatar-ring-gap");
@@ -36,12 +36,11 @@ namespace TileStories.Services
 
         public TsAvatarButton() : this(AvatarBadgeRule.M) { }
 
-        public TsTap Answer { get; }
+        public TsAvatarButton(Action clicked) : this(AvatarBadgeRule.M, clicked) { }
 
-        public TsAvatarButton(string size, Action clicked = null) : base(clicked)
+        // the kit's tap base (TsPressable: still click, its Answer), like every kit button
+        public TsAvatarButton(string size, Action clicked = null) : base(Block, clicked)
         {
-            RemoveFromClassList(ussClassName);
-            AddToClassList(Block);
             Face = new VisualElement { name = "face", pickingMode = PickingMode.Ignore };
             Face.AddToClassList(Block + "__face");
             _disc.AddToClassList(Block + "__disc");
@@ -62,7 +61,7 @@ namespace TileStories.Services
             Add(_badge);
             _spin = schedule.Execute(() => { _turn = (_turn + FrameMs / 1000f / ThinkTurnS) % 1f; _ring.MarkDirtyRepaint(); }).Every(FrameMs);
             _spin.Pause();
-            Answer = TsTap.Hook(this, null, _disc);
+            Presses(_disc);
             RegisterCallback<AttachToPanelEvent>(_ => { ThemeController.ModeChanged -= Repaint; ThemeController.ModeChanged += Repaint; Show(); Repaint(); });
             RegisterCallback<DetachFromPanelEvent>(_ => ThemeController.ModeChanged -= Repaint);
             Size = size;
@@ -105,6 +104,11 @@ namespace TileStories.Services
         }
 
         [UxmlAttribute]
+        // Its roles (THE look rule): Minor = a face in a bar, a row, the Mini or a choice (the small face); Lead = Azu speaking or listening
+        // (the card's guide panel, the voice recorder: the large face); the kit owns each size.
+        public bool Minor { get => _size == AvatarBadgeRule.S; set { if (value) Size = AvatarBadgeRule.S; else if (Minor) Size = AvatarBadgeRule.M; } }
+        public bool Lead { get => _size == AvatarBadgeRule.L; set { if (value) Size = AvatarBadgeRule.L; else if (Lead) Size = AvatarBadgeRule.M; } }
+
         public string Size
         {
             get => _size;
@@ -116,7 +120,7 @@ namespace TileStories.Services
             }
         }
 
-        public AvatarState State { get => _state; set { _state = value; Show(); } }
+        public new AvatarState State { get => _state; set { _state = value; Show(); } }
         public bool Selected { get => _selected; set { _selected = value; Show(); } }
         public bool Out { get => _out; set { if (_out == value) return; _out = value; Show(); } }
         public float Progress { get => _progress; set { _progress = Mathf.Clamp01(value); _ring.MarkDirtyRepaint(); } }
@@ -161,6 +165,8 @@ namespace TileStories.Services
             _star.style.display = _out ? DisplayStyle.Flex : DisplayStyle.None;
             StarInk();
             EnableInClassList(Block + "--accent-badge", AvatarBadgeRule.BadgeOnAccent(_state));
+            TsSurface.Glass(_badge, _state == AvatarState.Normal);
+            TsSurface.Glass(_disc, !_selected);
             _icon.Key = AvatarBadgeRule.Icon(_state);
             tooltip = initials ? "" : AppWords.Get(AvatarBadgeRule.Word(_state));
             Face.style.opacity = _state == AvatarState.Pause ? PausedFace : 1f;

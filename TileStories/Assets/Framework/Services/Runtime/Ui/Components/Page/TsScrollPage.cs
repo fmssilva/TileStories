@@ -1,5 +1,5 @@
 // The scroll page: a page body that scrolls inside its host.
-// Level 5 (U-KIT-SCAN C5): eyebrow, scroller, the veil an Over panel closes on, the pinned top bar (into the host's Head as its filter row, else its own), a pinch's dots, its PathPage (‹ closes an open Panel first); Over: a full page over a layer on a kit PageView (its head is the Head, its path the page's, Body what a page draws), Turns: a sideways swipe turns to a neighbour page.
+// Level 5 (U-KIT-SCAN C5): its one glass ground when nothing glass is under it, eyebrow, scroller, the veil an Over panel closes on, the pinned top bar (into the host's Head as its filter row, else its own), a pinch's dots, its PathPage (‹ closes an open Panel first); Over: a full page over a layer on a kit PageView (its head is the Head, its path the page's, Body what a page draws), Turns: a sideways swipe turns to a neighbour page.
 // PagePlace.World (U-MD11): seated in a kit dock (TsSheet.Seat) over the wall, its slots printed past the scroller's edge by the world door (WorldStage.Print), a printed piece's tap is PrintTapped.
 using System;
 using System.Collections.Generic;
@@ -55,6 +55,7 @@ namespace TileStories.Services
             {
                 Path = new PathPage(owner ?? name, Root);
                 Path.Hide = Path.Leave;
+                Root.RegisterCallback<GeometryChangedEvent>(_ => Ground());
             }
             else
             {
@@ -73,6 +74,10 @@ namespace TileStories.Services
             Path.Add(new ScrollPart(Scroll));
             Path.BackInside = ClosePanel;
         }
+
+        // The page's one glass ground when nothing glass lies under it (a dock, a panel, a page's ground carries it there): its words never sit
+        // on the bare wall, and never on a second glass (U-KIT-LAYERS W4c, one glass seen).
+        private void Ground() => TsSurface.GlassGround(Root, !TsVolume.InsideGlass(Root));
 
         private SwipeGrab _turn;
 

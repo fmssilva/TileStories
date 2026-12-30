@@ -54,7 +54,10 @@ namespace TileStories.AppShell
             Strip.Lead(DotsPill);
             LangSlot = El(null, "__lang");
             Strip.AddTrail(LangSlot);
-            Body = El(_safe, "__body");
+            // the panel kind's body is the kit's Panel as it is (the one glass); a page's body is a plain column
+            Body = kind == TsBackdrop.Panel ? new TsPanel { pickingMode = PickingMode.Ignore } : new VisualElement { pickingMode = PickingMode.Ignore };
+            Body.AddToClassList(Block + "__body");
+            _safe.Add(Body);
             Mid = new TsScroll { FillPage = kind != TsBackdrop.Panel, Centre = true };
             Mid.AddToClassList(Block + "__mid");
             Body.Add(Mid);
@@ -86,11 +89,22 @@ namespace TileStories.AppShell
             return t;
         }
 
-        protected static TsButton Button(VisualElement parent, string kind, Action tap, string name)
+        // A foot button by its act (TsButton.Acts: the kit maps it to its look); Full = the foot's wrapping words, never a cut label.
+        protected static TsButton Button(VisualElement parent, string act, Action tap, string name)
         {
-            var b = new TsButton("", kind, "m", tap) { Full = true };
+            var b = new TsButton("", clicked: tap) { Act = act, Full = true };
             b.AddToClassList(Block + name);
             parent.Add(b);
+            return b;
+        }
+
+        // The decided faces only (EN-22, AT-109: the consent's Yes positive and No the bold outline, the camera's Later / Open Settings the
+        // bold outline; ConsentViewTests): the foot button above wearing one of these two kit kinds; any other kind keeps the act's look.
+        public const string PositiveFace = "positive", BoldOutlineFace = "outline-bold";
+        protected static TsButton DecidedButton(VisualElement parent, string face, Action tap, string name)
+        {
+            var b = Button(parent, TsButton.MainAct, tap, name);
+            if (face == PositiveFace || face == BoldOutlineFace) b.Kind = face;
             return b;
         }
 

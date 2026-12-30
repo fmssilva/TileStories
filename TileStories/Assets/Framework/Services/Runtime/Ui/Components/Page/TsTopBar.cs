@@ -1,6 +1,6 @@
-﻿// The Top bar (AT-65/136/204/214): every page head's one skeleton.
-// Lead or ✕, title over the path or a subtitle, 3 trails, a search row, Filters(row) under line A (one gap each side); one band host-wide from its top to
-// the foot + tail, flat to the lowest element's middle (TOPBAR-D); Fade auto; OnWhere settable (U-MD10); In panel (the dock's head, U-KIT-DOCKHEAD): no band, a held row, Filters in the flow (a filter panel flat on its surface).
+﻿// The Top bar (AT-65/136/204/214): every page head's one skeleton, one surface.
+// The one glass as a band host-wide from its top to the foot + tail, flat to the lowest element's middle (TOPBAR-D); buttons, path and filters sit on it
+// with no face of their own, over a picture alike; a title that drops whole parts, 3 trails, a search row, Filters; In panel (the dock's head): no band.
 using System;
 using System.Linq;
 using System.Collections.Generic;
@@ -48,8 +48,9 @@ namespace TileStories.Services
         private string _form = Row;
         private Action _onClose;
         private VisualElement _held;
+        private string _titleWords = "";
 
-        public string TitleText => _form == InPanel ? _heading.Words : Title.resolvedStyle.display == DisplayStyle.None ? "" : Title.text;
+        public string TitleText => _form == InPanel ? _heading.Words : Title.resolvedStyle.display == DisplayStyle.None ? "" : _titleWords;
         public string PathText => Path.Text;
 
         public TsTopBar(Action onClose, Action onBack, Action onList, Action onWhere = null, Action onDown = null)
@@ -64,23 +65,23 @@ namespace TileStories.Services
             Bar.AddToClassList(RootClass + "__row");
             Add(Bar);
             _onClose = onClose;
-            Close = Slot(TsIcons.Close, "s", () => _onClose?.Invoke());
+            Close = Slot(TsIcons.Close, clicked: () => _onClose?.Invoke());
             Close.name = "ts-topbar-close";
             Func<bool> wasHeld = () => false;
             BackChevron = Chevron("ts-topbar-back", TsChevron.Left, () => { if (!wasHeld()) onBack?.Invoke(); });
             Back = BackChevron.Button;
             wasHeld = LongPress.On(Back, () => onList?.Invoke());
             OnWhere = onWhere;
-            Where = new TsIconButton(TsIcons.Map, "glass", "s", () => OnWhere?.Invoke()) { name = "ts-topbar-where" };
+            Where = new TsIconButton(TsIcons.Map, clicked: () => OnWhere?.Invoke()) { Minor = true, name = "ts-topbar-where" };
             Where.AddToClassList(RootClass + "__where");
             Where.Context = TsIconButton.InHead;
-            Where.HeadPick = ComponentPicks.TopBarDisc;
+            Where.HeadPick = ButtonStateRule.NoFace;
             DownChevron = Chevron("ts-topbar-down", TsChevron.Down, onDown);
             Down = DownChevron.Button;
 
             Head = new VisualElement { name = "ts-topbar-head" };
             Head.AddToClassList(RootClass + "__head");
-            Title = new TsText("", "heading") { UnityBox = true, name = "ts-topbar-title", pickingMode = PickingMode.Ignore, Ellipsis = true };
+            Title = new TsText("", "heading") { UnityBox = true, Ellipsis = true, name = "ts-topbar-title", pickingMode = PickingMode.Ignore }; // one line, cut with an ellipsis
             Title.AddToClassList(RootClass + "__title");
             Title.AddToClassList(DisplayClass);
             Path = new PathLineView();
@@ -93,7 +94,11 @@ namespace TileStories.Services
             Head.Add(_spare);
             Path.Drawn += ShowSpare;
             ShowSpare();
-            Head.RegisterCallback<GeometryChangedEvent>(e => { if (Math.Abs(e.oldRect.width - e.newRect.width) > 0.5f) Path.Refresh(); FitBand(); });
+            Head.RegisterCallback<GeometryChangedEvent>(e =>
+            {
+                if (Math.Abs(e.oldRect.width - e.newRect.width) > 0.5f) { Path.Refresh(); FitTitle(); }
+                FitBand();
+            });
             Path.RegisterCallback<GeometryChangedEvent>(_ => FitBand());
             Title.RegisterCallback<GeometryChangedEvent>(_ => FitBand());
             Bar.Add(Close);
@@ -148,6 +153,13 @@ namespace TileStories.Services
                 }
                 else Band.Surface = value;
             }
+        }
+
+        // the bar's own band in the kit default (the one gradient surface), for a host that carries it apart (a sheet page's head)
+        public TsPanelBar Banded()
+        {
+            if (Band == null) Surface = TsPanelBar.Gradient;
+            return Band;
         }
 
         public TsPanelBar BandIn(VisualElement host, string surface)
@@ -293,10 +305,15 @@ namespace TileStories.Services
                 _fadeShown = fade;
                 ShowCapsule();
             }
-            Rect at = host == null || host.panel == null ? new Rect(0f, 0f, layout.width, 0f) : host.worldBound, me = worldBound;
-            var origin = _top.parent == null || _top.parent == this ? me : _top.parent.worldBound;
-            float dx = host == null || float.IsNaN(at.x) || float.IsNaN(me.x) ? 0f : at.x - me.x, dy = host == null || float.IsNaN(at.y) || float.IsNaN(me.y) ? 0f : at.y - me.y;
-            float width = float.IsNaN(at.width) || at.width <= 0f ? layout.width : at.width;
+            // the host's place in the band's own space (ChangeCoordinatesTo, not worldBound): a page still scaling or sliding in
+            // (its entrance motion) must not leave the band narrower or lower than the bar's whole width (U-KIT-ONE-LOOK)
+            bool laid = host != null && host.panel != null && !float.IsNaN(host.layout.width) && host.layout.width > 0f;
+            var bandSpace = _top.parent ?? this;
+            Vector2 toMe = laid ? host.ChangeCoordinatesTo(this, Vector2.zero) : Vector2.zero, toBand = laid ? host.ChangeCoordinatesTo(bandSpace, Vector2.zero) : Vector2.zero;
+            Rect me = worldBound, at = laid ? new Rect(me.x + toMe.x, me.y + toMe.y, host.layout.width, host.layout.height) : new Rect(0f, 0f, layout.width, 0f);
+            var origin = bandSpace.worldBound;
+            float dx = float.IsNaN(toMe.x) ? 0f : toMe.x, dy = float.IsNaN(toMe.y) ? 0f : toMe.y;
+            float width = laid ? host.layout.width : layout.width;
             var lowest = Lowest();
             if (FiltersShown)
             {
@@ -312,7 +329,7 @@ namespace TileStories.Services
                     if (!float.IsNaN(rows) && rows > 0f) foot = Mathf.Max(foot, top + rows);
                 }
             }
-            float oy = host == null || float.IsNaN(at.y) || float.IsNaN(origin.y) ? dy : at.y - origin.y, ox = host == null || float.IsNaN(at.x) || float.IsNaN(origin.x) ? dx : at.x - origin.x;
+            float oy = laid && !float.IsNaN(toBand.y) ? toBand.y : dy, ox = laid && !float.IsNaN(toBand.x) ? toBand.x : dx;
             Near(_top, oy, ox, width);
             float h = foot - dy + _tail;
             if (_head != null && host == _head && !float.IsNaN(at.height) && at.height > 0f) h = FiltersShown ? Mathf.Max(at.height, h) : at.height;
@@ -396,7 +413,7 @@ namespace TileStories.Services
             {
                 _filtersBox = new VisualElement { name = "ts-topbar-filters" };
                 _filtersBox.AddToClassList(FiltersClass);
-                FiltersLine = new TsDivider(TsDivider.Light) { name = "ts-topbar-filters-line", Fine = true };
+                FiltersLine = new TsDivider { name = "ts-topbar-filters-line" };
                 FiltersLine.AddToClassList(FiltersLineClass);
                 _filtersBox.Add(FiltersLine);
                 Add(_filtersBox);
@@ -430,9 +447,6 @@ namespace TileStories.Services
             {
                 _overMedia = value;
                 EnableInClassList(OverMediaClass, value);
-                Title.On = value ? "scrim" : "";
-                if (TopVolume is { } v) v.TopOverMedia = value;
-                ShowCapsule();
             }
         }
 
@@ -448,8 +462,16 @@ namespace TileStories.Services
 
         public void SetTitle(string words)
         {
-            Title.text = words ?? "";
-            _large.Words = _heading.Words = Title.text;
+            _titleWords = words ?? "";
+            _large.Words = _heading.Words = _titleWords;
+            FitTitle();
+        }
+
+        private void FitTitle()
+        {
+            float room = Head.contentRect.width;
+            Title.text = Title.panel == null ? _titleWords
+                : TopBarRule.TitleFit(_titleWords, w => Title.MeasureTextSize(w, 0f, MeasureMode.Undefined, 0f, MeasureMode.Undefined).x, room);
         }
 
         public string Subtitle
@@ -533,21 +555,31 @@ namespace TileStories.Services
             SearchRow?.RemoveFromHierarchy();
             SearchField = field;
             SearchRow = new VisualElement { name = "ts-topbar-search" };
-            SearchRow.AddToClassList(SearchClass);
-            field.AddToClassList(SearchClass + "-field");
+            WearSearch(SearchRow, field);
             SearchRow.Add(field);
             FilterTool = filter != null ? field.AddTool(TsIcons.Filter, filterName, filter, bare: true) : null;
             int shown = 0;
             foreach (var disc in discs ?? Array.Empty<VisualElement>())
             {
                 if (disc == null || shown++ >= 2) continue;
-                disc.AddToClassList(SearchClass + "-disc");
+                WearSearch(null, null, disc);
                 if (disc is TsIconButton b) { b.Context = TsIconButton.InHead; b.HeadPick = ComponentPicks.SearchDisc; }
                 SearchRow.Add(disc);
             }
             Insert(IndexOf(Bar) + 1, SearchRow);
             return SearchRow;
         }
+
+        // The same search row with no bar over it (the home over the wall): the field takes the room left, each trailing part stays whole
+        // (never pushed off the screen's edge); World adds the screen-edge inset the bottom bar keeps.
+        public static void WearSearch(VisualElement row, TsField field, params VisualElement[] trailing)
+        {
+            row?.AddToClassList(SearchClass);
+            field?.AddToClassList(SearchClass + "-field");
+            foreach (var part in trailing) part?.AddToClassList(SearchClass + "-disc");
+        }
+
+        public const string SearchWorldClass = SearchClass + "--world";
 
         public bool TitleIn { get => !Title.ClassListContains(TitleOutClass); set { Title.EnableInClassList(TitleOutClass, !value); ShowCapsule(); } }
 
@@ -558,7 +590,7 @@ namespace TileStories.Services
             Close.style.display = _hasClose && (part == null || _form == InPanel) ? DisplayStyle.Flex : DisplayStyle.None;
             if (part == null) return;
             part.AddToClassList(RootClass + "__lead");
-            if (part is TsIconButton b) b.HeadPick ??= ComponentPicks.TopBarDisc;
+            if (part is TsIconButton b) b.HeadPick ??= ButtonStateRule.NoFace;
             Bar.Insert(Bar.IndexOf(Head), part);
             ShowForm();
         }
@@ -567,7 +599,7 @@ namespace TileStories.Services
         {
             if (part == null || _trail.Count >= 3) return false;
             part.AddToClassList(RootClass + "__trail");
-            if (part is TsIconButton b) b.HeadPick ??= ComponentPicks.TopBarDisc;
+            if (part is TsIconButton b) b.HeadPick ??= ButtonStateRule.NoFace;
             Bar.Insert(Bar.IndexOf(Where), part);
             _trail.Add(part);
             ShowForm();
@@ -576,10 +608,10 @@ namespace TileStories.Services
 
         public static TsIconButton Slot(string icon, string size = "s", Action clicked = null)
         {
-            var button = new TsIconButton(icon, "glass", size, () => clicked?.Invoke());
+            var button = new TsIconButton(icon, size: size, clicked: () => clicked?.Invoke());
             button.AddToClassList(RootClass + "__button");
             button.Context = TsIconButton.InHead;
-            button.HeadPick = ComponentPicks.TopBarDisc;
+            button.HeadPick = ButtonStateRule.NoFace;
             return button;
         }
 
@@ -599,19 +631,16 @@ namespace TileStories.Services
         private void ShowCapsule()
         {
             bool form = _form == Row || _form == Pinned;
-            bool words = _titleShown && TitleIn && (form || !_overMedia);
             bool pinned = _form == Pinned;
             _top.style.display = (_form == Row || _form == Large) && _fadeShown ? DisplayStyle.Flex : DisplayStyle.None;
-            if (pinned) TsSurface.Wear(this, "sheet", "l", false);
+            if (pinned) TsSurface.Wear(this);
             TsSurface.Off(this, !pinned);
             Title.Role = "heading";
             Title.Align = "";
             Title.Weight = _themeMedium ? "regular" : "role";
             Title.style.display = _titleShown && form ? DisplayStyle.Flex : DisplayStyle.None;
-            _large.style.display = _form == Large && !_overMedia ? DisplayStyle.Flex : DisplayStyle.None;
-            foreach (var b in Buttons()) b.OverMedia = false;
-            Head.EnableInClassList(HeadPathOnlyClass, _overMedia && !words && !_pathCapsule);
-            bool capsule = _pathCapsule || (_overMedia && !words);
+            _large.style.display = _form == Large ? DisplayStyle.Flex : DisplayStyle.None;
+            bool capsule = _pathCapsule;
             Path.EnableInClassList(PathOnBandClass, !capsule && _fadeShown);
             if (Path.Capsule == capsule) return;
             Path.Capsule = capsule;
@@ -641,9 +670,9 @@ namespace TileStories.Services
             Down.style.display = DownChevron.style.display = down && !back ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
+        // Demo = app (U-KIT-LAYERS W3): the head's discs keep the kit default (Slot's size); the size asked is not applied.
         public void SetDiscs(string size)
         {
-            foreach (var b in Buttons()) b.Size = size;
         }
 
         public void SetNames(string close, string back)
@@ -654,11 +683,11 @@ namespace TileStories.Services
 
         private static TsChevron Chevron(string id, string direction, Action clicked)
         {
-            var chevron = new TsChevron(direction, TsChevron.Primary, () => clicked?.Invoke()) { name = id + "-chevron" };
+            var chevron = new TsChevron(direction, clicked: () => clicked?.Invoke()) { name = id + "-chevron" };
             chevron.AddToClassList(RootClass + "__button");
             chevron.Button.name = id;
             chevron.Button.Context = TsIconButton.InHead;
-            chevron.Button.HeadPick = ComponentPicks.TopBarDisc;
+            chevron.Button.HeadPick = ButtonStateRule.NoFace;
             return chevron;
         }
     }

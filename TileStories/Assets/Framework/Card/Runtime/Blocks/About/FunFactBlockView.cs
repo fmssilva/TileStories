@@ -101,11 +101,11 @@ namespace TileStories.Card
         {
             var fact = new Fact
             {
-                Box = new TsPanel("nested"), Heading = new TsText("", "eyebrow") { Caps = true },
+                Box = new TsPanel("nested"), Heading = new TsText("", "eyebrow"),
                 Text = new CardTextView("card-fun__paragraph", TsText.Block, TsText.Block + "--lead", TsText.Block + "--weight-regular"),
                 Back = new CardTextView("card-fun__paragraph", TsText.Block, TsText.Block + "--lead", TsText.Block + "--weight-regular"),
             };
-            fact.Hint = new TsButton("", "text", "s", () => OnTap(fact, false)) { Icon = TsIcons.Flip };
+            fact.Hint = new TsButton("", clicked: () => OnTap(fact, false)) { Act = TsButton.QuietAct, Icon = TsIcons.Flip };
             fact.HintWords = fact.Hint.Q<TsText>(className: TsButton.Block + "__words");
             fact.Box.AddToClassList("card-fun__box");
             fact.Heading.AddToClassList("card-fun__heading");

@@ -29,7 +29,7 @@ namespace TileStories.Tests
             ["Card --ts-navbar-height"] = "the card's Navigation bar's height (v5's) over the theme's",
             ["Card --ts-navbar-disc-raised"] = "the card's raised disc (v5's) over the theme's",
             ["kit --ts-navbar-inset"] = "the Item bar's frame (md-09): no floating inset, a var() of the theme's --ts-itembar-inset (U-CL K9a)",
-            ["kit --ts-surf-panel"] = "AT-213/261: Playful's solid panel over page content wears the panel glass (.ts-over-content: a var() of --ts-surf-raised-n1-face)",
+            ["kit --ts-surf-panel"] = "AT-213/261: Playful's solid panel over page content wears the panel glass (.ts-over-content: a var() of --ts-surf-glass-tint, U-KIT-ONE-LOOK)",
             ["kit --ts-navbar-float-gap"] = "the Item bar's frame (md-09): no floating gap, a var() of the theme's --ts-itembar-float-gap (U-CL K9a)",
         };
 
@@ -86,7 +86,7 @@ namespace TileStories.Tests
         {
             var theme = ThemeTokens();
             var domains = Domains();
-            CollectionAssert.IsSubsetOf(new[] { Kit, "Card", "Find", "Wall", "Media", "Guide", "AppShell", "WallTime" }, domains.Keys,
+            CollectionAssert.IsSubsetOf(new[] { Kit, "Card", "Wall", "Media", "Guide", "AppShell", "WallTime" }, domains.Keys,
                 "precondition: every domain with runtime sheets is read");
             var kit = Declared(domains[Kit].Select(Text));
             var undefined = domains.SelectMany(d => Undefined(d.Key, d.Value.Select(Text).ToArray(), theme, d.Key == Kit ? new HashSet<string>() : kit)
@@ -114,14 +114,14 @@ namespace TileStories.Tests
             var theme = ThemeTokens();
             var domains = Domains();
             var kit = Declared(domains[Kit].Select(Text));
-            var texts = domains["Find"].Select(Text).ToList();
-            Assert.IsEmpty(Undefined("Find", texts.ToArray(), theme, kit), "precondition: Find is clean");
-            Assert.IsEmpty(Twice("Find", texts.ToArray(), theme), "precondition: Find declares no theme token");
+            var texts = domains["WallTime"].Select(Text).ToList();
+            Assert.IsEmpty(Undefined("WallTime", texts.ToArray(), theme, kit), "precondition: WallTime is clean");
+            Assert.IsEmpty(Twice("WallTime", texts.ToArray(), theme), "precondition: WallTime declares no theme token");
             var used = texts.Concat(new[] { ".x { color: var(--ts-nobody-defines-this); }" }).ToArray();
-            CollectionAssert.AreEqual(new[] { "--ts-nobody-defines-this" }, Undefined("Find", used, theme, kit));
+            CollectionAssert.AreEqual(new[] { "--ts-nobody-defines-this" }, Undefined("WallTime", used, theme, kit));
             string themeToken = theme.First(t => t.StartsWith("--ts-"));
             var redeclared = texts.Concat(new[] { ".x { " + themeToken + ": 3px; }" }).ToArray();
-            CollectionAssert.AreEqual(new[] { themeToken }, Twice("Find", redeclared, theme));
+            CollectionAssert.AreEqual(new[] { themeToken }, Twice("WallTime", redeclared, theme));
         }
 
         private static readonly Regex VolKind = new(@"--vol\s*:\s*([a-z0-9-]+)");
@@ -170,6 +170,8 @@ namespace TileStories.Tests
             "--ts-period-key-face", "--ts-subrow-key-face", "--ts-well-face", "--ts-commands-item-face", "--ts-stack-well-face", "--ts-track-floor",
             "--ts-chevron-light-face", "--ts-chevron-light-alpha", "--ts-live-frost",
             "--ts-nested-line", "--ts-cta-halo", "--ts-hand-bold", "--ts-hand-nested",
+            "--ts-surf-raised-n1-face", "--ts-surf-raised-n2-face", "--ts-surf-raised-n3-face", "--ts-surf-raised-light-face", "--ts-surf-flat-face",
+            "--ts-surf-sunk-face", "--ts-surf-tone-cta-frost",
         };
 
         public static List<string> KitRetiredUses(string file, string text) =>
@@ -191,7 +193,9 @@ namespace TileStories.Tests
         {
             CollectionAssert.AreEqual(new[] { "Kit/X.uss: --ts-glass-panel" }, KitRetiredUses("Kit/X.uss", ".x { background-color: var(--ts-glass-panel); }"), "a kit sheet");
             CollectionAssert.AreEqual(new[] { "Kit/X.cs: --ts-well-face" }, KitRetiredUses("Kit/X.cs", "Colour(\"--ts-well-face\")"), "kit C#");
-            CollectionAssert.IsEmpty(KitRetiredUses("Kit/X.uss", ".x { background-color: var(--ts-surf-raised-n1-face); color: var(--ts-glass-panel-ink); }"),
+            CollectionAssert.AreEqual(new[] { "Kit/X.uss: --ts-surf-raised-n1-face" }, KitRetiredUses("Kit/X.uss", ".x { --hand-face: var(--ts-surf-raised-n1-face); }"),
+                "a derived face that copied the glass opacity (U-KIT-ONE-LOOK)");
+            CollectionAssert.IsEmpty(KitRetiredUses("Kit/X.uss", ".x { --hand-face: var(--ts-surf-glass-tint); color: var(--ts-glass-panel-ink); }"),
                 "a level-1 name and a longer companion");
         }
 
@@ -216,7 +220,6 @@ namespace TileStories.Tests
             ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss"] = (1, "A1"),
             ["Assets/Framework/Card/Runtime/Elements/Components.uss"] = (7, "A8"),
             ["Assets/Framework/Card/Runtime/Elements/ElementTokens.uss"] = (20, "A8 (D-17)"),
-            ["Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss"] = (7, "A14"),
             ["Assets/Framework/Wall/Runtime/Panel/World/WallPanel.uss"] = (2, "A12"),
         };
 
@@ -229,7 +232,7 @@ namespace TileStories.Tests
         public void NoDomainSheet_DefinesATokenSetOfItsOwn_BeyondItsAllowance()
         {
             var sheets = Domains().Where(d => d.Key != Kit).SelectMany(d => d.Value).Where(p => !p.Contains("/Dev/") && !p.Contains("/DevTools/")).ToList();
-            Assert.Greater(sheets.Count, 30, "precondition: the domains' sheets were read");
+            Assert.Greater(sheets.Count, 25, "precondition: the domains' sheets were read");
             var counts = sheets.Select(p => (p, n: PrivateTokens(Text(p)))).Where(c => c.n > 0).ToList();
             var over = counts.Where(c => c.n > (PrivateTokenSets.TryGetValue(c.p, out var a) ? a.count : 0)).Select(c => c.p + " = " + c.n).ToList();
             var lower = PrivateTokenSets.Where(a => counts.Where(c => c.p == a.Key).Select(c => c.n).FirstOrDefault() < a.Value.count)

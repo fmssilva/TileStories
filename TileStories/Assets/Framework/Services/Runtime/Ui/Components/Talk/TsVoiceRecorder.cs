@@ -44,13 +44,13 @@ namespace TileStories.Services
         {
             AddToClassList(Block);
             Clock = () => Time.realtimeSinceStartup;
-            Avatar = new TsAvatarButton(AvatarBadgeRule.L) { name = "avatar", pickingMode = PickingMode.Ignore };
-            _play = Tool(TsIcons.Play, "glass", "play", () => Apply(VoiceRecorderRule.Play(_step)));
-            _delete = Tool(TsIcons.Trash, "glass", "delete", () => Apply(VoiceRecorderRule.Delete(_step, Clock())));
+            Avatar = new TsAvatarButton() { Lead = true, name = "avatar", pickingMode = PickingMode.Ignore };
+            _play = Tool(TsIcons.Play, TsIconButton.SecondaryAct, "play", () => Apply(VoiceRecorderRule.Play(_step)));
+            _delete = Tool(TsIcons.Trash, TsIconButton.SecondaryAct, "delete", () => Apply(VoiceRecorderRule.Delete(_step, Clock())));
             _delete.Tone = "danger";
-            _center = Tool(TsIcons.Pause, "glass", "center", () => Apply(_step.Mode == RecorderMode.Recording ? VoiceRecorderRule.Pause(_step, Clock()) : VoiceRecorderRule.Resume(_step, Clock())));
-            _send = Tool(TsIcons.Send, "main", "send", () => Apply(VoiceRecorderRule.Send(_step, Clock())));
-            _held = Tool(TsIcons.Mic, "glass", "held", null);
+            _center = Tool(TsIcons.Pause, TsIconButton.SecondaryAct, "center", () => Apply(_step.Mode == RecorderMode.Recording ? VoiceRecorderRule.Pause(_step, Clock()) : VoiceRecorderRule.Resume(_step, Clock())));
+            _send = Tool(TsIcons.Send, TsIconButton.MainAct, "send", () => Apply(VoiceRecorderRule.Send(_step, Clock())));
+            _held = Tool(TsIcons.Mic, TsIconButton.SecondaryAct, "held", null);
             _held.pickingMode = PickingMode.Ignore;
             _center.Cta = true;
             _held.Cta = true;
@@ -62,9 +62,9 @@ namespace TileStories.Services
             _pillIcon.AddToClassList(Block + "__pill-icon");
             _pillWords.AddToClassList(Block + "__pill-words");
             _pillDot.AddToClassList(Block + "__dot");
-            TsSurface.Wear(_plate, "stack", "l");
-            TsSurface.Wear(_pill, "stack", "l");
-            TsSurface.Wear(_lock, "stack", "l");
+            TsSurface.Wear(_plate);
+            TsSurface.Wear(_pill);
+            TsSurface.Wear(_lock);
             _lock.Add(new TsIcon(TsIcons.Lock));
             _lock.Add(TsChevron.Glyph(TsChevron.Up));
             _glow.AddToClassList(Block + "__glow");
@@ -98,6 +98,7 @@ namespace TileStories.Services
             _press.Ended += _ => Apply(VoiceRecorderRule.Up(_step, Clock()));
             _press.Cancelled += () => { if (_step.Mode == RecorderMode.Pressed || VoiceRecorderRule.IsHold(_step.Mode)) Apply(VoiceRecorderRule.Up(_step, Clock())); };
             _wave.RegisterCallback<GeometryChangedEvent>(e => { if (!Mathf.Approximately(e.oldRect.width, e.newRect.width)) Show(); });
+            RegisterCallback<AttachToPanelEvent>(_ => BlurUnder(VoiceRecorderRule.Shown(_step.Mode))); // posed before its host: the hold states (no wave to lay out) blur what is under too
             _tick = schedule.Execute(Tick).Every(TickMs);
             _tick.Pause();
             Show();
@@ -214,7 +215,6 @@ namespace TileStories.Services
         {
             var a = Avatar.layout;
             if (float.IsNaN(a.width) || a.width <= 0f) return;
-            _glow.style.position = Position.Absolute;
             _glow.style.width = a.width;
             _glow.style.height = a.height;
             _glow.style.left = a.x;
@@ -297,9 +297,9 @@ namespace TileStories.Services
         private float Target() =>
             ThemeController.TryResolverFor(this, out var theme) && theme.TryPixels("--ts-touch-target", out float px) ? px : AvatarBadgeRule.TargetFloor;
 
-        private TsIconButton Tool(string icon, string kind, string part, Action clicked)
+        private TsIconButton Tool(string icon, string act, string part, Action clicked)
         {
-            var b = new TsIconButton(icon, kind, "l", clicked) { name = part };
+            var b = new TsIconButton(icon, clicked: clicked) { Act = act, Lead = true, name = part };
             b.AddToClassList(Block + "__" + part);
             return b;
         }

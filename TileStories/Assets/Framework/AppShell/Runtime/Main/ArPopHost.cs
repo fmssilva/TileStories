@@ -239,10 +239,10 @@ namespace TileStories.AppShell
             var b = Button.worldBound;
             pop.style.top = b.yMax - r.y + Gap;
             pop.style.left = StyleKeyword.Null;
-            pop.style.right = r.xMax - b.xMax;
+            pop.style.right = Mathf.Max(Gap, r.xMax - b.xMax); // never past the screen's edge, even if the button were
         }
 
-        private float Gap => ThemeController.TryResolverFor(_view.Root, out var t) && t.TryPixels("--ts-space-2", out float g) ? g : 8f;
+        private float Gap => ThemeController.TryResolverFor(_view.Root, out var t) && t.TryPixels("--ts-space-2", out float g) ? g : KitTheme.Number("--ts-space-2");
 
         private Vector2 Pivot()
         {

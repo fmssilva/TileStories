@@ -55,8 +55,7 @@ namespace TileStories.Services
         private void BuildWall()
         {
             AddToClassList(WallClass);
-            style.width = style.height = WallSize;
-            var tile = _tile = new TsPanel("glass") { name = "mini-plan-tile", pickingMode = PickingMode.Ignore, Pick = ComponentPicks.Search };
+            var tile = _tile = new TsPanel() { name = "mini-plan-tile", pickingMode = PickingMode.Ignore };
             tile.style.position = Position.Absolute;
             tile.StretchToParentSize();
             Add(tile);

@@ -35,19 +35,6 @@ namespace TileStories.Editor.Tests
             entries.First(e => e.Instance.key == block).Definition.Family;
 
         [Test]
-        public void TheCardsBarOptions_AreTheKitBarsOwnValues()
-        {
-            CollectionAssert.AreEqual(TsNavBar.Shapes, CardOptions.NavBarShapes, "shapes");
-            CollectionAssert.AreEqual(TsNavBar.Fills, CardOptions.NavBarFills, "fills");
-            CollectionAssert.AreEqual(TsNavBar.Indicators, CardOptions.NavBarIndicators, "indicators");
-            CollectionAssert.AreEqual(NavBarLookRule.Labels, CardOptions.NavBarLabels, "labels");
-            Assert.AreEqual(TsNavBar.Bottom, CardOptions.NavBarBottom);
-            Assert.AreEqual(TsNavBar.Top, CardOptions.NavBarTop);
-            Assert.AreEqual(NavBarLookRule.IconGroup, CardOptions.NavBarIconGroup);
-            Assert.AreEqual(NavBarLookRule.IconAccent, CardOptions.NavBarIconAccent);
-        }
-
-        [Test]
         public void WithNoRows_TheBarHasTheFiveGroups_InTheFamiliesOrder_ArInVisit_CommunityInPlay_WithTheFamilysIconAndColour()
         {
             var nav = new CardNavigationSettings();
@@ -192,55 +179,19 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void TheDefaults_AreV5sAndTheP3cReviews_AndEveryOption_ReadsItsDefault_ForAnUnknownValue()
+        public void TheDefaults_AreV5s_EveryOption_ReadsItsDefault_ForAnUnknownValue_AndTheBarHoldsNoLook()
         {
             var fresh = new CardNavBarSettings();
-            Assert.AreEqual(CardOptions.NavBarBottom, NavBarRule.Position(fresh));
-            Assert.AreEqual(CardOptions.NavBarFloating, NavBarRule.Shape(fresh));
-            Assert.AreEqual(CardOptions.NavBarSolid, NavBarRule.Fill(fresh));
-            Assert.AreEqual(CardOptions.NavBarIndicatorPill, NavBarRule.Indicator(fresh));
-            Assert.AreEqual(CardOptions.NavBarChosenIconFilled, NavBarRule.ChosenIcon(fresh));
-            Assert.AreEqual(CardOptions.NavBarLabelsIconAndText, NavBarRule.Labels(fresh));
-            Assert.AreEqual(CardOptions.NavBarColourGroup, NavBarRule.SelectedColour(fresh));
-            Assert.AreEqual(CardOptions.NavBarIconGroup, NavBarRule.IconColour(fresh));
-            Assert.IsTrue(NavBarRule.BoldChosen(fresh));
             Assert.AreEqual(CardOptions.NavBarShowAlways, NavBarRule.Show(fresh));
             Assert.IsFalse(NavBarRule.HidesWhileScrolling(fresh));
-            Assert.AreEqual(NavBarRule.Position(fresh), fresh.position);
-            Assert.AreEqual(NavBarRule.Fill(fresh), fresh.fill);
-            Assert.AreEqual(NavBarRule.Indicator(fresh), fresh.indicator);
-            Assert.AreEqual(NavBarRule.ChosenIcon(fresh), fresh.chosen_icon);
-            Assert.AreEqual(NavBarRule.SelectedColour(fresh), fresh.selected_color);
-            Assert.AreEqual(NavBarRule.IconColour(fresh), fresh.icon_color);
             Assert.AreEqual(NavBarRule.Show(fresh), fresh.show);
 
-            var unknown = new CardNavBarSettings
-            {
-                position = "x", shape = "x", fill = "x", indicator = "x", chosen_icon = "x", labels = "x", selected_color = "x", show = "x",
-                hide_on_scroll = "x", icon_color = "x",
-            };
-            Assert.AreEqual(NavBarRule.Position(fresh), NavBarRule.Position(unknown));
-            Assert.AreEqual(NavBarRule.Shape(fresh), NavBarRule.Shape(unknown));
-            Assert.AreEqual(NavBarRule.Fill(fresh), NavBarRule.Fill(unknown));
-            Assert.AreEqual(NavBarRule.Indicator(fresh), NavBarRule.Indicator(unknown));
-            Assert.AreEqual(NavBarRule.ChosenIcon(fresh), NavBarRule.ChosenIcon(unknown), "Plain is listed first, Filled stays the default");
-            Assert.AreEqual(NavBarRule.Labels(fresh), NavBarRule.Labels(unknown));
-            Assert.AreEqual(NavBarRule.SelectedColour(fresh), NavBarRule.SelectedColour(unknown));
-            Assert.AreEqual(NavBarRule.IconColour(fresh), NavBarRule.IconColour(unknown));
+            var unknown = new CardNavBarSettings { show = "x", hide_on_scroll = "x" };
             Assert.AreEqual(NavBarRule.Show(fresh), NavBarRule.Show(unknown));
             Assert.AreEqual(NavBarRule.HideOnScroll(fresh), NavBarRule.HideOnScroll(unknown));
-            Assert.IsTrue(NavBarRule.AtBottom(fresh));
-            fresh.position = CardOptions.NavBarTop;
-            Assert.IsFalse(NavBarRule.AtBottom(fresh));
-            CollectionAssert.AreEqual(new[] { "Bottom", "Top" }, CardOptions.NavBarPositionLabels);
-            CollectionAssert.AreEqual(new[] { "Floating", "Full Width" }, CardOptions.NavBarShapeLabels);
-            CollectionAssert.AreEqual(new[] { "Solid", "Glass", "Clear" }, CardOptions.NavBarFillLabels);
-            CollectionAssert.AreEqual(new[] { "Raised", "Pill", "Underline", "None" }, CardOptions.NavBarIndicatorLabels);
-            CollectionAssert.AreEqual(new[] { "Plain", "Filled" }, CardOptions.NavBarChosenIconLabels);
-            CollectionAssert.AreEqual(new[] { "Icon And Text", "Icon", "Text", "Text On The Chosen" }, CardOptions.NavBarLabelLabels);
-            CollectionAssert.AreEqual(new[] { "Accent", "Ink", "Group" }, CardOptions.NavBarSelectedColourLabels);
-            CollectionAssert.AreEqual(new[] { "Group", "Accent", "Neutral" }, CardOptions.NavBarIconColourLabels);
             CollectionAssert.AreEqual(new[] { "Always", "After The Hero" }, CardOptions.NavBarShowLabels);
+            foreach (string look in new[] { "position", "shape", "fill", "indicator", "chosen_icon", "labels", "icon_color", "selected_color", "bold_selected" })
+                Assert.IsNull(typeof(CardNavBarSettings).GetField(look), look + ": the bar's look is the kit's (U-KIT-ONE-LOOK)");
         }
 
         [Test]
@@ -251,12 +202,11 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void TheStickyAction_IsOffUnderABottomBar_ByDefault_KeptAsAnOption()
+        public void TheStickyAction_IsOffUnderTheBar_ByDefault_KeptAsAnOption()
         {
-            Assert.IsFalse(NavBarRule.StickyActionShown(Nav()), "the default (bar at the Bottom, Automatic): off");
-            Assert.IsTrue(NavBarRule.StickyActionShown(Nav(b => b.position = CardOptions.NavBarTop)), "the bar at Top, Automatic: drawn");
-            Assert.IsTrue(NavBarRule.StickyActionShown(Nav(b => b.sticky_action = CardOptions.NavBarStickyShown)), "Shown under a bottom bar");
-            Assert.IsFalse(NavBarRule.StickyActionShown(Nav(b => { b.position = CardOptions.NavBarTop; b.sticky_action = CardOptions.NavBarStickyHidden; })), "Hidden at Top");
+            Assert.IsFalse(NavBarRule.StickyActionShown(Nav()), "the default (Automatic): off, the bar stands at the foot");
+            Assert.IsTrue(NavBarRule.StickyActionShown(Nav(b => b.sticky_action = CardOptions.NavBarStickyShown)), "Shown under the bar");
+            Assert.IsFalse(NavBarRule.StickyActionShown(Nav(b => b.sticky_action = CardOptions.NavBarStickyHidden)), "Hidden");
             Assert.IsTrue(NavBarRule.StickyActionShown(Nav(b => { b.enabled = false; b.sticky_action = CardOptions.NavBarStickyHidden; })), "the bar off: drawn as before");
             Assert.IsTrue(NavBarRule.StickyActionShown(null), "no navigation settings: drawn");
             Assert.AreEqual(CardOptions.NavBarStickyAuto, NavBarRule.StickyAction(new CardNavBarSettings { sticky_action = "sometimes" }), "unknown = Automatic");
@@ -264,7 +214,7 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void APreV5Config_LoadsUnchanged_ItsUnderTitleReadsAsTop_TheDroppedKeysIgnored()
+        public void APreV5Config_LoadsItsData_ItsLookKeysIgnored()
         {
             const string json = "{\"enabled\": true, \"position\": \"under_title\", \"show\": \"after_hero\", \"hide_on_scroll\": \"down\", "
                 + "\"shape\": \"full_width\", \"corner_radius\": 26.0, \"side_margin\": 12.0, \"height\": 56.0, \"fill\": \"glass\", "
@@ -273,22 +223,13 @@ namespace TileStories.Editor.Tests
                 + "\"labels\": \"selected_only\", \"items\": [{\"key\": \"group_1\", \"shown\": true, \"families\": [\"media\", \"guides\"]}]}";
             var bar = JsonUtility.FromJson<CardNavBarSettings>(json);
             Assert.IsTrue(bar.enabled);
-            Assert.AreEqual(CardOptions.NavBarTop, NavBarRule.Position(bar), "under_title is Top");
-            Assert.AreEqual(CardOptions.NavBarUnderTitle, bar.position, "...read as Top, never rewritten by a read");
             Assert.AreEqual(CardOptions.NavBarShowAfterHero, NavBarRule.Show(bar));
             Assert.IsTrue(NavBarRule.HidesWhileScrolling(bar));
-            Assert.AreEqual(CardOptions.NavBarFullWidth, NavBarRule.Shape(bar));
-            Assert.AreEqual(CardOptions.NavBarGlass, NavBarRule.Fill(bar));
-            Assert.AreEqual(CardOptions.NavBarIndicatorPill, NavBarRule.Indicator(bar));
-            Assert.IsFalse(NavBarRule.BoldChosen(bar));
-            Assert.AreEqual(CardOptions.NavBarColourGroup, NavBarRule.SelectedColour(bar), "Group is kept");
-            Assert.AreEqual(CardOptions.NavBarLabelsSelectedOnly, NavBarRule.Labels(bar));
-            Assert.AreEqual(CardOptions.NavBarChosenIconFilled, NavBarRule.ChosenIcon(bar), "a key it never wrote: v5's default");
             Assert.AreEqual(1, bar.items.Count);
             CollectionAssert.AreEqual(new[] { "media", "guides" }, bar.items[0].families);
             string written = JsonUtility.ToJson(bar);
-            StringAssert.DoesNotContain("corner_radius", written);
-            StringAssert.DoesNotContain("idle_color", written);
+            foreach (string gone in new[] { "corner_radius", "idle_color", "position", "indicator", "labels", "bold_selected" })
+                StringAssert.DoesNotContain("\"" + gone + "\"", written, gone);
             Assert.AreEqual(written, JsonUtility.ToJson(JsonUtility.FromJson<CardNavBarSettings>(written)));
         }
 
@@ -300,48 +241,27 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void TheChosenDisc_IsRaisedsOrFilleds_NeverOnABarOfWordsAlone()
+        public void OverTheHero_ByItsTopEdge_NeverWithoutAPictureHero()
         {
-            var bar = new CardNavBarSettings();
-            Assert.IsTrue(NavBarRule.ChosenDisc(bar), "Raised");
-            bar.indicator = CardOptions.NavBarIndicatorPill;
-            Assert.IsTrue(NavBarRule.ChosenDisc(bar), "Filled with any indicator");
-            bar.chosen_icon = CardOptions.NavBarChosenIconPlain;
-            Assert.IsFalse(NavBarRule.ChosenDisc(bar), "Plain, no Raised: no disc");
-            bar.chosen_icon = CardOptions.NavBarChosenIconFilled;
-            bar.labels = CardOptions.NavBarLabelsText;
-            Assert.IsFalse(NavBarRule.ChosenDisc(bar), "words alone: no icon to fill");
-            bar.indicator = CardOptions.NavBarIndicatorRaised;
-            Assert.IsTrue(NavBarRule.ChosenDisc(bar), "Raised always rides a disc");
-        }
-
-        [Test]
-        public void OverTheHero_AtTheBottom_ByItsTopEdge_AtTop_ByItsFoot_NeverWithoutAPictureHero()
-        {
-            Assert.IsTrue(NavBarRule.OverHero(true, 575f, 637f, 600f, 24f), "bottom: the top edge 25 above the hero's foot");
-            Assert.IsFalse(NavBarRule.OverHero(true, 577f, 639f, 600f, 24f), "...23 above: no longer on it");
-            Assert.IsTrue(NavBarRule.OverHero(false, 513f, 575f, 600f, 24f), "top: the foot 25 above the hero's foot");
-            Assert.IsFalse(NavBarRule.OverHero(false, 515f, 577f, 600f, 24f));
-            Assert.IsFalse(NavBarRule.OverHero(true, 0f, 62f, float.NaN, 24f), "no picture hero");
+            Assert.IsTrue(NavBarRule.OverHero(575f, 600f, 24f), "the top edge 25 above the hero's foot");
+            Assert.IsFalse(NavBarRule.OverHero(577f, 600f, 24f), "...23 above: no longer on it");
+            Assert.IsFalse(NavBarRule.OverHero(0f, float.NaN, 24f), "no picture hero");
             var nav = new CardNavigationSettings();
             Assert.IsTrue(NavBarRule.ClearsHeroFoot(nav), "the default bar floats at the bottom from the start: the words rise over it");
             nav.bar.show = CardOptions.NavBarShowAfterHero;
-            Assert.IsFalse(NavBarRule.ClearsHeroFoot(nav));
-            nav.bar.show = CardOptions.NavBarShowAlways;
-            nav.bar.position = CardOptions.NavBarTop;
             Assert.IsFalse(NavBarRule.ClearsHeroFoot(nav));
         }
 
         [Test]
         public void TheLabels_SayWhatEachGroupShows()
         {
-            Assert.IsTrue(NavBarLookRule.ShowsIcon(CardOptions.NavBarLabelsIconAndText, true));
-            Assert.IsFalse(NavBarLookRule.ShowsIcon(CardOptions.NavBarLabelsText, true));
-            Assert.IsFalse(NavBarLookRule.ShowsIcon(CardOptions.NavBarLabelsIcon, false), "no icon to show");
-            Assert.IsTrue(NavBarLookRule.ShowsWords(CardOptions.NavBarLabelsIcon, false, false), "a group with no icon always shows its words");
-            Assert.IsFalse(NavBarLookRule.ShowsWords(CardOptions.NavBarLabelsIcon, true, true));
-            Assert.IsTrue(NavBarLookRule.ShowsWords(CardOptions.NavBarLabelsSelectedOnly, true, true), "the chosen group's words");
-            Assert.IsFalse(NavBarLookRule.ShowsWords(CardOptions.NavBarLabelsSelectedOnly, true, false), "...the others' not");
+            Assert.IsTrue(NavBarLookRule.ShowsIcon(NavBarLookRule.LabelsIconAndText, true));
+            Assert.IsFalse(NavBarLookRule.ShowsIcon(NavBarLookRule.LabelsText, true));
+            Assert.IsFalse(NavBarLookRule.ShowsIcon(NavBarLookRule.LabelsIcon, false), "no icon to show");
+            Assert.IsTrue(NavBarLookRule.ShowsWords(NavBarLookRule.LabelsIcon, false, false), "a group with no icon always shows its words");
+            Assert.IsFalse(NavBarLookRule.ShowsWords(NavBarLookRule.LabelsIcon, true, true));
+            Assert.IsTrue(NavBarLookRule.ShowsWords(NavBarLookRule.LabelsSelectedOnly, true, true), "the chosen group's words");
+            Assert.IsFalse(NavBarLookRule.ShowsWords(NavBarLookRule.LabelsSelectedOnly, true, false), "...the others' not");
         }
 
         [Test]
@@ -361,11 +281,11 @@ namespace TileStories.Editor.Tests
         [Test]
         public void IconColour_GroupIconsReadOnTheBar_AndTheChosenDiscsInkReadsOnItsColour_InBothModes()
         {
-            Assert.AreEqual("--ts-family-media", NavBarLookRule.IconToken(CardOptions.NavBarIconGroup, "--ts-family-media"), "the section's own colour (DC3 b01)");
-            Assert.AreEqual("--ts-accent", NavBarLookRule.IconToken(CardOptions.NavBarIconGroup, "--ts-accent"), "a group coloured by the accent");
-            Assert.AreEqual("--ts-ink-2", NavBarLookRule.IconToken(CardOptions.NavBarIconGroup, ""), "a group with no colour: the idle ink");
-            Assert.AreEqual("--ts-accent-text", NavBarLookRule.IconToken(CardOptions.NavBarIconAccent, "--ts-family-media"));
-            Assert.AreEqual("--ts-ink-2", NavBarLookRule.IconToken(CardOptions.NavBarIconNeutral, "--ts-family-media"));
+            Assert.AreEqual("--ts-family-media", NavBarLookRule.IconToken(NavBarLookRule.IconGroup, "--ts-family-media"), "the section's own colour (DC3 b01)");
+            Assert.AreEqual("--ts-accent", NavBarLookRule.IconToken(NavBarLookRule.IconGroup, "--ts-accent"), "a group coloured by the accent");
+            Assert.AreEqual("--ts-ink-2", NavBarLookRule.IconToken(NavBarLookRule.IconGroup, ""), "a group with no colour: the idle ink");
+            Assert.AreEqual("--ts-accent-text", NavBarLookRule.IconToken(NavBarLookRule.IconAccent, "--ts-family-media"));
+            Assert.AreEqual("--ts-ink-2", NavBarLookRule.IconToken(NavBarLookRule.IconNeutral, "--ts-family-media"));
             Assert.AreEqual("--ts-family-media-ink", NavBarLookRule.InkOn("--ts-family-media"));
             Assert.AreEqual("--ts-on-accent", NavBarLookRule.InkOn("--ts-accent"));
 
@@ -385,7 +305,7 @@ namespace TileStories.Editor.Tests
                 }
                 Color bar = Of("--ts-bar");
                 foreach (string colour in colours)
-                    foreach (string option in CardOptions.NavBarIconColours)
+                    foreach (string option in new[] { NavBarLookRule.IconGroup, NavBarLookRule.IconAccent, NavBarLookRule.IconNeutral })
                     {
                         string token = NavBarLookRule.IconToken(option, colour);
                         float icon = UIAccessibility.ContrastRatio(Of(token), bar);

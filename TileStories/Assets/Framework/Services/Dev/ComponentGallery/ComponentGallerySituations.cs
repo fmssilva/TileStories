@@ -1,6 +1,7 @@
 // Demo-only: the bars over scrolling content and over the wall.
 // Each part is the demo's own default row (ComponentGalleryLevel4's bars, the kit skeletons), placed here with no look argument of its own;
-// Bar picks main bar, card bar or the dock head; Spot picks the wall's place (plain tiles, sky, busy); the content page scrolls by its TsScroll.
+// Bar picks main bar (the home: the search on top), card bar or the dock head (a place: its top bar, no search); Spot picks the wall's place
+// (plain tiles, sky, busy); the content page scrolls by its TsScroll.
 using UnityEngine;
 using UnityEngine.UIElements;
 using TileStories.Services;
@@ -31,6 +32,7 @@ namespace TileStories.DevTools
             if (wall != null) world.Show(wall, Placement(wall, SpotAt[Mathf.Clamp(Spot, 0, Spots.Length - 1)]), new Vector4(1f, 1f, 1f, 0f));
             if (page == Page.SituationContent) Content(screen, wall);
             else if (Bar == DockHead) Dock(screen);
+            else if (Bar == MainBar) screen.Add(ComponentGalleryV12Page.HomeSearch("situation", Inset, Inset, Width - 2f * Inset));
             else screen.Add(ComponentGalleryLevel4.TopBar(Width));
             if (Bar == MainBar) screen.Add(ComponentGalleryLevel4.MainBar(Inset, BarAt, Width - 2f * Inset, false, "situation-main"));
             else if (Bar == CardBar) screen.Add(ComponentGalleryLevel4.CardBar(Inset, BarAt, Width - 2f * Inset, 1, "situation-card"));

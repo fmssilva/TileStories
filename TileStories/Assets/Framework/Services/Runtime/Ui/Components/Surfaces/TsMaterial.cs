@@ -18,7 +18,7 @@ namespace TileStories.Services
         {
             if (el == null) throw new ArgumentNullException(nameof(el));
             foreach (string k in Kinds) el.RemoveFromClassList(ClassOf(k));
-            if (string.IsNullOrEmpty(kind)) return;
+            if (string.IsNullOrEmpty(kind)) { TsSurface.Glass(el, false); el.Q(className: TapeClass)?.RemoveFromHierarchy(); return; }
             if (Array.IndexOf(Kinds, kind) < 0) throw new ArgumentException("Unknown material: " + kind, nameof(kind));
             el.AddToClassList(ClassOf(kind));
             if (!el.Children().OfType<TsRoughFrame>().Any())
@@ -28,6 +28,7 @@ namespace TileStories.Services
                 el.Insert(0, frame);
                 TsParts.Volume(el);
             }
+            TsSurface.Glass(el, true);
             if (kind == "frame" && el.Q(className: TapeClass) == null)
             {
                 var tape = new VisualElement { pickingMode = PickingMode.Ignore };

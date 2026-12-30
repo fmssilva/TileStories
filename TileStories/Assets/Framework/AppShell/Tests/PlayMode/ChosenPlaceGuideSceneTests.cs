@@ -47,7 +47,7 @@ namespace TileStories.Tests
         {
             yield return new WaitForSecondsRealtime(0.4f);
             yield return new WaitForEndOfFrame();
-            var tex = ScreenCapture.CaptureScreenshotAsTexture(2);
+            var tex = ScreenPrint.Take();
             try { File.WriteAllBytes(TestEvidence.PathFor(domain, name + ".png"), tex.EncodeToPNG()); }
             finally { Object.Destroy(tex); }
         }

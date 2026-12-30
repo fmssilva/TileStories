@@ -1,4 +1,4 @@
-// The Panel: a container wearing a surface kind; lit, headed or tilted.
+// The Panel: a container wearing the one glass (its default kind, U-KIT-ONE-LOOK 29 Dec: every panel = the item text panel's glass); lit, headed or tilted.
 using System;
 using UnityEngine.UIElements;
 
@@ -11,9 +11,9 @@ namespace TileStories.Services
         public static readonly string[] Kinds = TsSurface.Kinds;
         public static readonly string[] Sizes = { "s", "m", "l" };
 
-        private string _kind = "solid", _size = "m";
+        private string _kind = "glass", _size = "m";
 
-        public TsPanel() : this("solid") { }
+        public TsPanel() : this("glass") { }
 
         public TsPanel(string kind)
         {
@@ -23,7 +23,7 @@ namespace TileStories.Services
             Kind = kind;
         }
 
-        [UxmlAttribute] public string Kind { get => _kind; set { _kind = Array.IndexOf(Kinds, value) >= 0 ? value : "solid"; TsParts.Modifier(this, Block, Kinds, _kind); Wear(); } }
+        [UxmlAttribute] public string Kind { get => _kind; set { _kind = Array.IndexOf(Kinds, value) >= 0 ? value : "glass"; TsParts.Modifier(this, Block, Kinds, _kind); Wear(); } }
 
         [UxmlAttribute] public string Size { get => _size; set { _size = Array.IndexOf(Sizes, value) >= 0 ? value : "m"; TsParts.Option(this, Block, "size", Sizes, _size); Wear(); } }
 

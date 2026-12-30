@@ -153,7 +153,7 @@ namespace TileStories.Editor.Tests
             Assert.DoesNotThrow(() => old = JsonUtility.FromJson<WallConfigData>(json), "the old file loads");
             var loaded = old.card_settings.navigation;
             Assert.IsTrue(NavBarRule.Enabled(loaded), "the card's way round is the Navigation Bar");
-            Assert.IsTrue(NavBarRule.AtBottom(loaded.bar), "at its default place");
+            Assert.AreEqual(CardOptions.NavBarShowAlways, NavBarRule.Show(loaded.bar), "on its default");
             Assert.AreEqual(CardOptions.LayoutScroll, CardLayoutRule.Layout(loaded), "Bento reads as the default layout, Scroll");
             Assert.AreEqual("about", loaded.families.Single().family, "the Families row keeps what still exists (its group is dropped)");
 

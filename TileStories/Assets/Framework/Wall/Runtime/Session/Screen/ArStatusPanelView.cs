@@ -33,7 +33,7 @@ namespace TileStories.Wall
             if (pick)
             {
                 Act(Notice.AddAction(AppWords.Get("ar_use_photo"), null), ArStatusRule.ActPhoto);
-                Act(Notice.AddAction(AppWords.Get("ar_keep"), null, "main"), ArStatusRule.ActKeep);
+                Act(Notice.AddAction(AppWords.Get("ar_keep"), null), ArStatusRule.ActKeep);
             }
             if (n.Ask)
             {
@@ -41,32 +41,38 @@ namespace TileStories.Wall
                 Act(Notice.AddAction(AppWords.Get("off_wall_screen"), null), ArStatusRule.ActScreen).Icon = TsIcons.ToScreen;
                 Notice.Column = true;
             }
-            else if (n.Form == ArStatusRule.Notice && !n.Ok) Notice.Add(Close());
+            else if (n.Form == ArStatusRule.Notice && !n.Ok)
+            {
+                Notice.Closed = () => Acted?.Invoke(CloseKey);
+                Notice.CloseButton.name = "ar-close";
+                Notice.CloseButton.tooltip = AppWords.Get("ar_close");
+            }
             Root.Add(Notice);
         }
 
         public void ShowPanel(ArStatusPanel p)
         {
             Clear();
-            Panel = new TsPanel("glass") { name = "ar-panel" };
+            Panel = new TsPanel() { name = "ar-panel" };
             Panel.AddToClassList(PanelClass);
             var head = new VisualElement { name = "ar-panel-head" };
             head.AddToClassList(HeadClass);
-            var badge = new VisualElement { name = "ar-panel-badge", pickingMode = PickingMode.Ignore };
-            badge.AddToClassList(HeadClass + "-badge");
-            badge.Add(new TsIcon(TsIcons.Ar));
+            head.style.flexDirection = FlexDirection.Row;
+            head.style.alignItems = Align.Center;
+            var badge = new TsStatusDot("disc") { name = "ar-panel-badge", Icon = TsIcons.Ar };
             badge.Add(new TsStatusDot { Status = p.Dot, Corner = true });
             head.Add(badge);
             var words = new VisualElement { pickingMode = PickingMode.Ignore };
-            words.AddToClassList(HeadClass + "-words");
             words.Add(new TsText(AppWords.Get("ar_panel_title"), "eyebrow") { name = "ar-panel-title", pickingMode = PickingMode.Ignore });
             words.Add(new TsText(Capital(AppWords.Get(p.State)), "heading") { name = "ar-panel-state", pickingMode = PickingMode.Ignore });
             words.Add(new TsText(AppWords.Get(p.Do), "caption") { name = "ar-panel-do", pickingMode = PickingMode.Ignore });
             head.Add(words);
             head.Add(Close());
             Panel.Add(head);
-            foreach (var r in p.Rows) Panel.Add(Row(r, false));
-            foreach (var a in p.Actions) Panel.Add(Row(a, true));
+            var rows = new TsList { name = "ar-panel-rows" };
+            foreach (var r in p.Rows) rows.Add(Row(r, false));
+            foreach (var a in p.Actions) rows.Add(Row(a, true));
+            if (p.Rows.Count + p.Actions.Count > 0) Panel.Add(rows);
             Root.Add(Panel);
         }
 
@@ -83,12 +89,11 @@ namespace TileStories.Wall
             if (r.Value != "")
             {
                 var value = new TsText(string.Join(" \u00b7 ", Array.ConvertAll(r.Value.Split('|'), AppWords.Get)), "caption") { pickingMode = PickingMode.Ignore };
-                value.AddToClassList(PanelClass + "__value");
                 row.Trailing = value;
             }
             if (r.Button != "")
             {
-                var b = new TsButton(AppWords.Get(r.Button), "text", "s");
+                var b = new TsButton(AppWords.Get(r.Button)) { Act = TsButton.QuietAct, Minor = true };
                 Act(b, r.Key);
                 row.Trailing = b;
             }
@@ -103,8 +108,9 @@ namespace TileStories.Wall
 
         private TsIconButton Close()
         {
-            var x = new TsIconButton(TsIcons.Close, "glass", "s", () => Acted?.Invoke(CloseKey)) { name = "ar-close", tooltip = AppWords.Get("ar_close") };
-            x.AddToClassList(PanelClass + "__x");
+            var x = new TsIconButton(TsIcons.Close, clicked: () => Acted?.Invoke(CloseKey)) { Minor = true, name = "ar-close", tooltip = AppWords.Get("ar_close") };
+            x.style.alignSelf = Align.FlexStart;
+            x.style.marginLeft = StyleKeyword.Auto;
             return x;
         }
 

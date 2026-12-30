@@ -64,11 +64,13 @@
 
 .ts-navbar { overflow: visible; }
 .ts-navbar__surface { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
-.ts-navbar__frame { right: 0; left: 0; }
 .ts-navbar__body { position: absolute; left: 0; right: 0; }
-/* the solid bar sits over content: a paper surface, on the Sheet glass (U-CL-CARD-3-D); the glass and clear bars keep the one glass */
-.ts-navbar--fill-solid > .ts-navbar__body.ts-surf { --surf-face: var(--ts-glass-sheet); }
-.ts-navbar--over-hero > .ts-navbar__body, .ts-navbar__body--off { display: none; }
+.ts-navbar--over-hero.ts-navbar--fill-clear > .ts-navbar__body, .ts-navbar__body--off { display: none; }
+.ts-navbar--halo.ts-navbar--over-hero.ts-navbar--fill-clear .ts-navbar__label {
+    text-shadow: 0 var(--ts-text-halo-drop) var(--ts-text-halo-blur) var(--ts-text-halo);
+    -unity-text-outline-width: var(--ts-text-halo-close-width);
+    -unity-text-outline-color: var(--ts-text-halo);
+}
 .ts-navbar__row { position: absolute; left: 0; right: 0; flex-direction: row; align-items: stretch; padding: 0 var(--ts-navbar-pad); }
 .ts-navbar__item {
     flex-grow: 1;
@@ -90,11 +92,6 @@
 .ts-navbar--labels-text .ts-navbar__label { margin: 0; }
 .ts-navbar--top .ts-navbar__item { flex-direction: column-reverse; }
 .ts-navbar--top .ts-navbar__label { margin: 0 0 var(--ts-space-1) 0; }
-.ts-navbar--halo.ts-navbar--over-hero.ts-navbar--fill-clear .ts-navbar__label {
-    text-shadow: 0 var(--ts-text-halo-drop) var(--ts-text-halo-blur) var(--ts-text-halo);
-    -unity-text-outline-width: var(--ts-text-halo-close-width);
-    -unity-text-outline-color: var(--ts-text-halo);
-}
 .ts-navbar__disc { position: absolute; align-items: center; justify-content: center; }
 .ts-navbar__disc-blur { position: absolute; }
 .ts-navbar .ts-navbar__disc-icon { width: var(--ts-navbar-disc-icon-filled); height: var(--ts-navbar-disc-icon-filled); }
@@ -115,18 +112,6 @@
 
 .ts-navbar { --navbar-hi-grow: var(--ts-navbar-hi-grow); }
 .ts-navbar__hi { position: absolute; display: none; }
-.ts-style-balloons .ts-navbar__frame {
-    display: flex;
-    --hand-shine: "corner";
-    --hand: "box";
-    --hand-r: "--ts-radius-xl";
-    --hand-face: var(--ts-surf-raised-n1-face);
-    --hand-lip: "--ts-lip-m";
-    --hand-lip-col: var(--ts-shadow-hard);
-    --hand-volume: "on";
-}
-.ts-style-balloons .ts-navbar--full_width > .ts-navbar__frame, .ts-style-balloons .ts-navbar--fill-clear > .ts-navbar__frame { --hand-open: "b"; --hand-r: "--ts-radius-l"; --hand-face: var(--ts-bar); --hand-lip: "0"; }
-.ts-style-balloons .ts-navbar--top.ts-navbar--full_width > .ts-navbar__frame, .ts-style-balloons .ts-navbar--top.ts-navbar--fill-clear > .ts-navbar__frame { --hand-open: "t"; }
 .ts-subrow__periods { display: none; flex-direction: column; margin: 0 var(--ts-space-2) 0 0; padding: var(--ts-space-3) var(--ts-space-2); border-top-left-radius: var(--ts-radius-l); border-top-right-radius: var(--ts-radius-l); border-bottom-left-radius: var(--ts-radius-l); border-bottom-right-radius: var(--ts-radius-l); }
 .ts-subrow--periods > .ts-subrow__row > .ts-subrow__periods { display: flex; }
 .ts-subrow__keys { flex-direction: row; justify-content: center; }

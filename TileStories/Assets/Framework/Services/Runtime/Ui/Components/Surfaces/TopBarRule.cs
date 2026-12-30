@@ -1,6 +1,7 @@
-// The top bar gradient: flat to the hold point, then fading.
-// U-KIT-TOPBAR-D: max per look (--ts-surf-top-max); hold = the middle of the bar's lowest element, or a fixed share (--ts-surf-top-hold,
-// 0 = auto); the foot always nothing; the picture switch.
+// The top bar: its band and its title.
+// The band (U-KIT-TOPBAR-D): flat to the hold point (the middle of the lowest element, or a share, --ts-surf-top-hold), then falling to nothing at
+// the foot; the picture switch. A title too long for its room drops whole parts (· first, then words), never an ellipsis inside a word.
+using System;
 using System.Collections.Generic;
 using TileStories.LookKit;
 using UnityEngine;
@@ -56,5 +57,22 @@ namespace TileStories.Services
 
         public static bool OverPicture(float pictureBottom, float barFoot) =>
             !float.IsNaN(pictureBottom) && !float.IsNaN(barFoot) && pictureBottom > barFoot;
+
+        public const char PartBreak = '\u00b7';
+
+        public static string TitleFit(string words, Func<string, float> widthOf, float room)
+        {
+            words = (words ?? "").Trim();
+            if (float.IsNaN(room) || room <= 0f || widthOf(words) <= room + 0.5f) return words;
+            char cut = words.IndexOf(PartBreak) >= 0 ? PartBreak : ' ';
+            string[] parts = words.Split(cut);
+            if (parts.Length == 1) return words;
+            for (int k = parts.Length - 1; k > 0; k--)
+            {
+                string kept = string.Join(cut.ToString(), parts, 0, k).Trim();
+                if (widthOf(kept) <= room + 0.5f) return kept;
+            }
+            return cut == PartBreak ? TitleFit(parts[0], widthOf, room) : parts[0];
+        }
     }
 }

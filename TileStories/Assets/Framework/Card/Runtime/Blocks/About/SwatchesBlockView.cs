@@ -78,8 +78,8 @@ namespace TileStories.Card
         {
             var swatch = new Swatch
             {
-                Sample = new TsStatusDot("sample"), Name = new TsText("", "label") { Weight = "bold" },
-                Code = new TsText("", "caption") { Quiet = true }, Note = new TsText("", "caption") { Quiet = true },
+                Sample = new TsStatusDot("sample"), Name = new TsText("", "label"),
+                Code = new TsText("", "caption"), Note = new TsText("", "caption"),
             };
             var cell = new TsBeside(swatch.Sample);
             cell.AddToClassList("card-swatches__cell");

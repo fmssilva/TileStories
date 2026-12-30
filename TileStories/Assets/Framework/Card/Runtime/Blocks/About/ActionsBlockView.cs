@@ -53,14 +53,15 @@ namespace TileStories.Card
                 string icon = CardIconKeys.KitKeyOf(button.Action);
                 if (variant == BuiltInBlocks.ActionsCircles)
                 {
-                    var disc = new TsIconButton(icon, "solid", "m", () => Run(action)) { Label = words, Named = true };
+                    var disc = new TsIconButton(icon, clicked: () => Run(action)) { Label = words, Named = true };
                     ((TsGrid)_box).Put(disc);
                     (action.Button, action.Icon, action.Label) = (disc, disc.Q<TsIcon>(), disc.Q<TsText>(className: TsIconButton.Block + "__label"));
                 }
                 else
                 {
                     bool cta = variant != BuiltInBlocks.ActionsPillRow;
-                    var pill = new TsButton(words, cta ? "cta" : "tonal", cta ? "m" : "s", () => Run(action)) { Icon = icon, Full = cta };
+                    var pill = cta ? new TsButton(words, "cta", clicked: () => Run(action)) { Icon = icon, Full = true }
+                        : new TsButton(words, clicked: () => Run(action)) { Icon = icon, Act = TsButton.SecondaryAct };
                     _box.Add(pill);
                     (action.Button, action.Icon, action.Label) = (pill, pill.Q<TsIcon>(), pill.Q<TsText>(className: TsButton.Block + "__words"));
                 }

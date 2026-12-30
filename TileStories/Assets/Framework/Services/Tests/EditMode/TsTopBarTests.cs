@@ -86,11 +86,10 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void OverAPicture_LargeShowsNoTitle_TheRowStaysOnTheTopBand_NoCapsule()
+        public void OverAPicture_TheSameBar_TheRowStaysOnTheTopBand_NoCapsule()
         {
             var bar = Bar();
             bar.SetTitle("The royal procession");
-            bar.OverMedia = true;
             Assert.IsFalse(bar.ClassListContains("ts-topbar--capsule"), "row: no capsule (KIT-U4A, AT-273)");
             Assert.AreEqual(DisplayStyle.Flex, bar.TopBand.style.display.value, "row: the full-width top band");
             Assert.IsTrue(bar.TopBand.ClassListContains(TsSurface.TopClass), "the band is level 1's top surface");
@@ -99,8 +98,8 @@ namespace TileStories.Editor.Tests
             {
                 bar.Form = form;
                 Assert.AreEqual(DisplayStyle.None, bar.Title.style.display.value, form + ": no title in the row");
-                Assert.AreEqual(DisplayStyle.None, bar.Q("ts-topbar-large").style.display.value, form + ": no title under it");
-                Assert.IsFalse(bar.Close.OverMedia, form + ": the level-3 discs on the band");
+                Assert.AreEqual(DisplayStyle.Flex, bar.Q("ts-topbar-large").style.display.value, form + ": the title under it, over a picture too (one look, U-KIT-ONE-LOOK)");
+                Assert.IsFalse(bar.Close.OverMedia, form + ": the discs on the band, no surface of their own");
             }
             bar.Form = TsTopBar.InPanel;
             Assert.AreEqual(DisplayStyle.None, bar.TopBand.style.display.value, "in a panel: no band");
@@ -233,18 +232,14 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void TheBand_IsOneLevelOneTopSurface_OverMediaInTheMediaInk()
+        public void TheBand_IsOneLevelOneTopSurface_OneLookOverAPictureToo()
         {
             var bar = Bar();
             var volume = bar.TopBand.Q<TsVolume>();
             Assert.IsNotNull(volume, "the band's one painter");
             Assert.IsTrue(volume.TopBand);
             bar.OverMedia = true;
-            Assert.IsTrue(volume.TopOverMedia, "over a picture: the same shape in the media ink");
-            Assert.AreEqual("scrim", bar.Title.On, "over a picture: the title in the on-scrim ink, like its discs");
-            bar.OverMedia = false;
-            Assert.IsFalse(volume.TopOverMedia);
-            Assert.AreEqual("", bar.Title.On);
+            Assert.AreEqual("", bar.Title.On, "over a picture: the title in the bar's own ink");
         }
 
         [Test]

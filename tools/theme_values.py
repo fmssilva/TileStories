@@ -247,18 +247,26 @@ def read_valores(text):
     return glassed(cells)
 
 
-GLASS_WORDS = ("glass", "solid")
+GLASS_WORDS = ("glass", "solid", "inverse")
+
+
+def other_mode(look):
+    style, mode = look
+    return style, "dark" if mode == "light" else "light"
 
 
 def glassed(cells):
-    """ONE GLASS: a face cell «glass» is --ts-surf-glass-tint at --ts-surf-glass-a in its look, «solid» the tint opaque."""
+    """ONE GLASS: a face cell «glass» is --ts-surf-glass-tint at --ts-surf-glass-a in its look, «solid» the tint opaque, «inverse» the other
+    mode's tint, opaque (the system notice's inverse tone: its face is that tint at the look's --ts-surf-glass-a, SurfaceRule.TryGlass;
+    U-KIT-ONE-LOOK: the glass opacity is written only in its token)."""
     tint = {c.look: colour_of(c.text) for c in cells if c.token == "--ts-surf-glass-tint"}
     alpha = {c.look: float(c.text) for c in cells if c.token == "--ts-surf-glass-a"}
     for c in cells:
         if c.text in GLASS_WORDS:
-            if c.look not in tint or c.look not in alpha:
+            tinted = other_mode(c.look) if c.text == "inverse" else c.look
+            if tinted not in tint or c.look not in alpha:
                 raise SystemExit(f"{c.where}: {c.token}: «{c.text}» needs --ts-surf-glass-tint and --ts-surf-glass-a in that look")
-            r, g, b, _ = tint[c.look]
+            r, g, b, _ = tint[tinted]
             a = alpha[c.look] if c.text == "glass" else 1.0
             c.text, c.kind = f"rgba({r:g},{g:g},{b:g},{a:g})", "colour"
     return cells

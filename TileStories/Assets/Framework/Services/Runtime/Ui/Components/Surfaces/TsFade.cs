@@ -1,4 +1,4 @@
-// The fade part: a drawn one-colour gradient over its parent, stops from a token.
+// The fade part: a drawn one-colour gradient over its parent, stops from a token; its colour at --fade-colour-alpha (the page's one glass).
 using System.Collections.Generic;
 using System.Globalization;
 using UnityEngine;
@@ -11,10 +11,13 @@ namespace TileStories.Services
     public partial class TsFade : VisualElement
     {
         public const string Block = "ts-fade";
-        public const string StopsProperty = "--fade-stops", ColourProperty = "--fade-colour";
+        public const string StopsProperty = "--fade-stops", ColourProperty = "--fade-colour", ColourAlphaProperty = "--fade-colour-alpha";
+        // the kit's fades by role (a page passes the role, never a token): the start page's ramp over the wall and under its words
+        public const string StartRamp = "--ts-start-ramp", StartRampBody = "--ts-start-ramp-body";
 
         private static readonly CustomStyleProperty<string> StopsStyle = new(StopsProperty);
         private static readonly CustomStyleProperty<Color> ColourStyle = new(ColourProperty);
+        private static readonly CustomStyleProperty<float> ColourAlphaStyle = new(ColourAlphaProperty);
 
         private readonly FadePainter _painter = new(new FadeOptions(null));
         private readonly string _stops;
@@ -40,6 +43,7 @@ namespace TileStories.Services
         {
             Token = _stops ?? (e.customStyle.TryGetValue(StopsStyle, out string token) ? token ?? "" : "");
             Colour = e.customStyle.TryGetValue(ColourStyle, out Color colour) ? colour : default;
+            if (e.customStyle.TryGetValue(ColourAlphaStyle, out float alpha)) Colour = ThemeColour.WithAlpha(Colour, Colour.a * alpha);
             Lay();
         }
 

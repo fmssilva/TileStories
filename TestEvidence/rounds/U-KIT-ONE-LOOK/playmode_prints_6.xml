@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Failed(Child)" total="3" passed="2" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-29 18:06:55Z" end-time="2026-12-29 18:15:26Z" duration="511.8594076">
+  <test-suite type="TestSuite" id="3524" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2118" result="Failed" site="Child" start-time="2026-12-29 18:06:55Z" end-time="2026-12-29 18:15:26Z" duration="511.859408" total="3" passed="2" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="SetUpFixture" id="1052" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="2084" result="Failed" site="Child" start-time="2026-12-29 18:06:55Z" end-time="2026-12-29 18:15:26Z" duration="511.827502" total="3" passed="2" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="33488" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="3519" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2084" result="Failed" site="Child" start-time="2026-12-29 18:06:55Z" end-time="2026-12-29 18:15:26Z" duration="511.753438" total="3" passed="2" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="3520" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="2084" result="Failed" site="Child" start-time="2026-12-29 18:06:55Z" end-time="2026-12-29 18:15:26Z" duration="511.734547" total="3" passed="2" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="2676" name="DemoPagesGalleryTests" fullname="TileStories.Tests.DemoPagesGalleryTests" classname="TileStories.Tests.DemoPagesGalleryTests" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-12-29 18:06:55Z" end-time="2026-12-29 18:12:30Z" duration="335.577975" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Services" />
+            </properties>
+            <test-case id="2677" name="Prints_OneLook" fullname="TileStories.Tests.DemoPagesGalleryTests.Prints_OneLook" methodname="Prints_OneLook" classname="TileStories.Tests.DemoPagesGalleryTests" runstate="Explicit" seed="32388967" result="Passed" start-time="2026-12-29 18:06:55Z" end-time="2026-12-29 18:11:32Z" duration="277.524603" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+                <property name="Timeout" value="900000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="2678" name="Prints_SurfaceCheck" fullname="TileStories.Tests.DemoPagesGalleryTests.Prints_SurfaceCheck" methodname="Prints_SurfaceCheck" classname="TileStories.Tests.DemoPagesGalleryTests" runstate="Explicit" seed="796925191" result="Passed" start-time="2026-12-29 18:11:32Z" end-time="2026-12-29 18:12:30Z" duration="58.031556" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+                <property name="Timeout" value="600000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1242" name="GlassSeenSceneTests" fullname="TileStories.Tests.GlassSeenSceneTests" classname="TileStories.Tests.GlassSeenSceneTests" runstate="Runnable" testcasecount="6" result="Failed" site="Child" start-time="2026-12-29 18:12:30Z" end-time="2026-12-29 18:15:26Z" duration="176.149848" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="AppShell" />
+            </properties>
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 264ms.
+]]></output>
+            <test-case id="1244" name="EverySurfacePart_IsSeenAtTheOneGlass_OnTheDemoPages_InTheFourLooks" fullname="TileStories.Tests.GlassSeenSceneTests.EverySurfacePart_IsSeenAtTheOneGlass_OnTheDemoPages_InTheFourLooks" methodname="EverySurfacePart_IsSeenAtTheOneGlass_OnTheDemoPages_InTheFourLooks" classname="TileStories.Tests.GlassSeenSceneTests" runstate="Runnable" seed="1632432598" result="Failed" start-time="2026-12-29 18:12:33Z" end-time="2026-12-29 18:15:26Z" duration="173.178330" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="1200000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  29 surface parts not seen at the one glass (within 0.05), page|part|look (glass_seen_parts.json):
+DemoV12Controls|TsButton#v12-map .ts-btn|premium_light: seen 0.803 vs token 0.74 (colour error 0.005, off)
+DemoV12Parts|VisualElement#v12-part-demo-hand .ts-surf|premium_light: seen 1.009 vs token 0.74 (colour error 0.143, off)
+DemoMessages|TsTransfer#transfer-0 .ts-panel|premium_light: seen -0.248 vs token 0.74 (colour error 0.061, off)
+DemoMessages|TsTransfer#transfer-1 .ts-panel|premium_light: seen -0.365 vs token 0.74 (colour error 0.115, off)
+Celebrations|TsBadge#chip .ts-badge|premium_light: seen 0.019 vs token 0.74 (colour error 0.497, off)
+TplAr|VisualElement#ts-topbar-top .ts-topbar__top|premium_light: seen 0.833 vs token 0.74 (colour error 0.083, off)
+DemoTopBarsPage|TsPanelBar#ts-topbar-band .ts-panelbar|premium_dark: seen 0 vs token 0.69 (colour error 0.352, off)
+DemoV12Parts|VisualElement#v12-part-demo-hand .ts-surf|premium_dark: seen 0.477 vs token 0.69 (colour error 0.174, off)
+DemoMessages|TsTransfer#transfer-0 .ts-panel|premium_dark: seen 0.475 vs token 0.69 (colour error 0.097, off)
+DemoMessages|TsTransfer#transfer-1 .ts-panel|premium_dark: seen 0.477 vs token 0.69 (colour error 0.077, off)
+DemoItem|TsPanelBar#ts-topbar-band .ts-panelbar|premium_dark: seen 0 vs token 0.69 (colour error 0.043, off)
+Celebrations|TsButton#goal-next .ts-btn|premium_dark: seen 0.489 vs token 0.69 (colour error 0.1, off)
+Celebrations|TsBadge#chip .ts-badge|premium_dark: seen -0.148 vs token 0.69 (colour error 0.722, off)
+TplAr|VisualElement#ts-topbar-top .ts-topbar__top|premium_dark: seen 0.882 vs token 0.69 (colour error 0.017, off)
+TplAr|TsChip .ts-chip|premium_dark: seen 0.63 vs token 0.69 (colour error 0.018, off)
+DemoTopBarsPage|TsPanelBar#ts-topbar-band .ts-panelbar|playful_light: seen 0 vs token 0.64 (colour error 0.033, off)
+DemoV12Parts|VisualElement#v12-part-demo-hand .ts-surf|playful_light: seen 1.009 vs token 0.64 (colour error 0.196, off)
+DemoMessages|TsTransfer#transfer-0 .ts-panel|playful_light: seen -0.2 vs token 0.64 (colour error 0.072, off)
+DemoMessages|TsTransfer#transfer-1 .ts-panel|playful_light: seen -0.292 vs token 0.64 (colour error 0.144, off)
+Celebrations|TsButton#goal-next .ts-btn|playful_light: seen 0.356 vs token 0.64 (colour error 0.091, off)
+Celebrations|TsBadge#chip .ts-badge|playful_light: seen -0.006 vs token 0.64 (colour error 0.667, off)
+TplAr|VisualElement#ts-topbar-top .ts-topbar__top|playful_light: seen 0.764 vs token 0.64 (colour error 0.111, off)
+DemoTopBarsPage|TsPanelBar#ts-topbar-band .ts-panelbar|playful_dark: seen 0 vs token 0.75 (colour error 0.341, off)
+DemoV12Parts|VisualElement#v12-part-demo-hand .ts-surf|playful_dark: seen 0.561 vs token 0.75 (colour error 0.143, off)
+DemoMessages|TsTransfer#transfer-0 .ts-panel|playful_dark: seen 0.519 vs token 0.75 (colour error 0.087, off)
+DemoMessages|TsTransfer#transfer-1 .ts-panel|playful_dark: seen 0.517 vs token 0.75 (colour error 0.07, off)
+DemoItem|TsPanelBar#ts-topbar-band .ts-panelbar|playful_dark: seen 0 vs token 0.75 (colour error 0.112, off)
+Celebrations|TsButton#goal-next .ts-btn|playful_dark: seen 0.663 vs token 0.75 (colour error 0.079, off)
+Celebrations|TsBadge#chip .ts-badge|playful_dark: seen 0.192 vs token 0.75 (colour error 0.725, off)
+  Expected: <empty>
+  But was:  < "DemoV12Controls|TsButton#v12-map .ts-btn|premium_light: seen 0.803 vs token 0.74 (colour error 0.005, off)", "DemoV12Parts|VisualElement#v12-part-demo-hand .ts-surf|premium_light: seen 1.009 vs token 0.74 (colour error 0.143, off)", "DemoMessages|TsTransfer#transfer-0 .ts-panel|premium_light: seen -0.248 vs token 0.74 (colour error 0.061, off)", "DemoMessages|TsTransfer#transfer-1 .ts-panel|premium_light: seen -0.365 vs token 0.74 (colour error 0.115, off)", "Celebrations|TsBadge#chip .ts-badge|premium_light: seen 0.019 vs token 0.74 (colour error 0.497, off)", "TplAr|VisualElement#ts-topbar-top .ts-topbar__top|premium_light: seen 0.833 vs token 0.74 (colour error 0.083, off)", "DemoTopBarsPage|TsPanelBar#ts-topbar-band .ts-panelbar|premium_dark: seen 0 vs token 0.69 (colour error 0.352, off)", "DemoV12Parts|VisualElement#v12-part-demo-hand .ts-surf|premium_dark: seen 0.477 vs token 0.69 (colour error 0.174, off)", "DemoMessages|TsTransfer#transfer-0 .ts-panel|premium_dark: seen 0.475 vs token 0.69 (colour error 0.097, off)", "DemoMessages|TsTransfer#transfer-1 .ts-panel|premium_dark: seen 0.477 vs token 0.69 (colour error 0.077, off)"... >
+]]></message>
+                <stack-trace><![CDATA[at TileStories.Tests.GlassSeenSceneTests+<EverySurfacePart_IsSeenAtTheOneGlass_OnTheDemoPages_InTheFourLooks>d__52.MoveNext () [0x00343] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\AppShell\Tests\PlayMode\GlassSeenSceneTests.cs:339
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+[Waits] UntilSettled hit its cap 1 times: SearchSceneFixture's ready wait: 9 markers revealing
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 2 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

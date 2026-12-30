@@ -5,8 +5,8 @@ using TileStories.Services;
 
 namespace TileStories.Guide
 {
-    // The guide capsule (App > 1.3.4 The guide capsule; DC-57): the guide's Avatar button (TsAvatarButton) in the Mini (S) and the card's
-    // guide strip (M), dressed with the mascot (MascotProfile). Passive: it holds no tour state; its host sets Progress and Paused each tick
+    // The guide capsule (App > 1.3.4 The guide capsule; DC-57): the guide's Avatar button (TsAvatarButton) in the Mini (S: the Minor role, DC-357) and the card's
+    // guide strip (M, the default), dressed with the mascot (MascotProfile). Passive: it holds no tour state; its host sets Progress and Paused each tick
     // and hears the tap. Talking, the voice moves its ring and face: the clip's own loudness (Voice: GuideVoicePlayer.Level, DC-108), the words
     // alone (no clip yet) on the wave's own pattern (TsVoiceWave.Level), as GuidePanelHost does for the panels.
     public sealed class GuideCapsule : TsAvatarButton
@@ -14,9 +14,12 @@ namespace TileStories.Guide
         public const string Block = "guide-capsule";
         private const long FrameMs = 60;
 
-        public GuideCapsule() : this(AvatarBadgeRule.S) { }
+        public GuideCapsule() : base() => DressAsGuide();
 
-        public GuideCapsule(string size) : base(size)
+        // Kept for callers that still name a size (none in the app: the Mini gives the Minor role, the strip the default)
+        public GuideCapsule(string size) : base(size) => DressAsGuide();
+
+        private void DressAsGuide()
         {
             AddToClassList(Block);
             MascotProfile.Dress(Face);

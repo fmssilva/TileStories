@@ -232,7 +232,7 @@ namespace TileStories.Tests
             NoOverlapInTheDock();
             var ok = Button(ArStatusRule.ActOk);
             Assert.AreEqual(AppWords.Get("ar_found_ok"), ok.Words.Replace("<u>", "").Replace("</u>", ""), "its OK");
-            Assert.IsNull(Pop.View.Notice.Q(className: "ar-panel__x"), "no close: OK closes it");
+            Assert.IsNull(Pop.View.Notice.Q("ar-close"), "no close: OK closes it");
             Assert.AreEqual(1, Buzzes - buzzes, "one light buzz");
             Assert.AreEqual(HapticKind.Light, _haptics.Played.Last().Kind);
             Assert.IsFalse(scan.Finding, "the corners open");
@@ -369,8 +369,10 @@ namespace TileStories.Tests
 
         private static Color Plate(VisualElement notice)
         {
+            var volume = notice.hierarchy.Children().OfType<TsVolume>().FirstOrDefault();
+            if (volume != null && volume.FaceColour.a > 0f) return new Color(volume.FaceColour.r, volume.FaceColour.g, volume.FaceColour.b, 1f);
             ThemeController.TryResolverFor(notice, out var theme);
-            theme.TryColour("--ts-surf-raised-n1-face", out var face);
+            theme.TryColour(SurfaceRule.GlassTint, out var face);
             return new Color(face.r, face.g, face.b, 1f);
         }
 

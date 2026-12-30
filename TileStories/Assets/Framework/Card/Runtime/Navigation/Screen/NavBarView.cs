@@ -1,12 +1,12 @@
 using System.Collections.Generic;
-using UnityEngine;
 using UnityEngine.UIElements;
 using TileStories.Data;
 using TileStories.Services;
 
 namespace TileStories.Card
 {
-    // The card's Navigation Bar bound onto the kit's TsNavBar.
+    // The card's Navigation Bar bound onto the kit's TsNavBar: data only (words, icons, the group's colour); the look is the kit's default (NB-06, NB-101).
+    // The lit Guide is the card's Avatar (AvatarSlots.Bar): his face when it holds the one Azu, else the ✦ (GuideButtonRule, DC-192/353).
     public sealed class NavBarView : INavElementView
     {
         public const string ElementKey = "nav_bar";
@@ -21,7 +21,7 @@ namespace TileStories.Card
             Drawing = new TsNavBar { Halo = true };
             Drawing.AddToClassList(TsSurface.OverContentClass);
             Drawing.Tapped += OnTapped;
-            Guide = new TsAvatarButton(AvatarBadgeRule.S) { name = GuideName, pickingMode = PickingMode.Ignore };
+            Guide = new TsAvatarButton() { name = GuideName, pickingMode = PickingMode.Ignore };
             Guide.AddToClassList(GuideClass);
         }
 
@@ -49,7 +49,7 @@ namespace TileStories.Card
             var looks = new List<TsNavBar.ItemLook>();
             foreach (var a in _actions) looks.Add(ActionLook(a));
             foreach (var e in _entries) looks.Add(ItemLook(e.Item, context?.Strings));
-            Drawing.Show(Look(Settings), looks);
+            Drawing.Show(looks);
             for (int i = 0; i < _actions.Count; i++) Drawing.Items[i].Button.tooltip = AppWords.Get(_actions[i].Word);
             ShowGuide();
             if (nav != null)
@@ -112,44 +112,17 @@ namespace TileStories.Card
             Drawing.HiFace.style.display = lit ? DisplayStyle.None : StyleKeyword.Null;
         }
 
-        private static TsNavBar.ItemLook ActionLook(ShownItem item) => new()
-        {
-            Words = AppWords.Get(item.Word),
-            Icon = item.Icon,
-            SelectedIcon = item.Icon,
-            IconToken = NavBarLookRule.IconToken(NavBarLookRule.IconNeutral, null),
-            ChosenToken = NavBarLookRule.ChosenToken(NavBarLookRule.ChosenAccent, null),
-            DiscInkToken = NavBarLookRule.DiscInk(NavBarLookRule.ChosenAccent, NavBarLookRule.ChosenToken(NavBarLookRule.ChosenAccent, null)),
-        };
+        private static TsNavBar.ItemLook ActionLook(ShownItem item) => new() { Words = AppWords.Get(item.Word), Icon = item.Icon, SelectedIcon = item.Icon };
 
         public void SetOverHero(bool overHero) => Drawing.SetOverHero(overHero);
 
-        private static TsNavBar.Look Look(CardNavBarSettings bar) => new()
+        private static TsNavBar.ItemLook ItemLook(NavBarRule.Item item, CardStrings strings) => new()
         {
-            Position = NavBarRule.Position(bar),
-            Shape = NavBarRule.Shape(bar),
-            Fill = NavBarRule.Fill(bar),
-            Indicator = NavBarRule.Indicator(bar),
-            Depth = TsNavBar.AppDepth,
-            Labels = NavBarRule.Labels(bar),
-            Bold = NavBarRule.BoldChosen(bar),
-            ChosenFilled = NavBarRule.ChosenIcon(bar) == CardOptions.NavBarChosenIconFilled,
+            Words = NavBarRule.Words(item, strings),
+            Icon = CardIconKeys.KitKeyOf(item.Icon),
+            SelectedIcon = CardIconKeys.KitKeyOf(item.SelectedIcon),
+            Colour = item.ColorToken,
         };
-
-        private TsNavBar.ItemLook ItemLook(NavBarRule.Item item, CardStrings strings)
-        {
-            string selected = NavBarRule.SelectedColour(Settings);
-            string chosen = NavBarLookRule.ChosenToken(selected, item.ColorToken);
-            return new TsNavBar.ItemLook
-            {
-                Words = NavBarRule.Words(item, strings),
-                Icon = CardIconKeys.KitKeyOf(item.Icon),
-                SelectedIcon = CardIconKeys.KitKeyOf(item.SelectedIcon),
-                IconToken = NavBarLookRule.IconToken(NavBarRule.IconColour(Settings), item.ColorToken),
-                ChosenToken = chosen,
-                DiscInkToken = NavBarLookRule.DiscInk(selected, chosen),
-            };
-        }
 
         private void OnLaidOut(GeometryChangedEvent _)
         {

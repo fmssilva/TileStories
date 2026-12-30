@@ -30,12 +30,6 @@ namespace TileStories.AppShell
             Hold = hold;
             AddToClassList(Block);
             pickingMode = PickingMode.Ignore;
-            if (!hold)
-            {
-                var dim = new VisualElement { pickingMode = PickingMode.Ignore };
-                dim.AddToClassList(DimClass);
-                Add(dim);
-            }
             _box = new VisualElement { pickingMode = PickingMode.Ignore };
             _box.AddToClassList(Block + "__box");
             _frame.AddToClassList(Block + "__frame");

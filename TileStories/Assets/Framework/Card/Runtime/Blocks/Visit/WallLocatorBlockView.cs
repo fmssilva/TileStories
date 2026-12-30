@@ -49,8 +49,8 @@ namespace TileStories.Card
             Track = new TsAxis();
             You = Track.Place(YouMark(), 0f);
             Self = Track.Place(SelfMark(), 0f);
-            SelfTitle = new TsText("", "caption") { Quiet = true, pickingMode = PickingMode.Ignore };
-            YouLabel = new TsText("", "caption") { Quiet = true, pickingMode = PickingMode.Ignore };
+            SelfTitle = new TsText("", "caption") { pickingMode = PickingMode.Ignore };
+            YouLabel = new TsText("", "caption") { pickingMode = PickingMode.Ignore };
             var legend = new TsGrid(2);
             legend.Put(new TsBeside(SelfMark(), centred: true)).Add(SelfTitle);
             YouLegend = legend.Put(new TsBeside(YouMark(), centred: true));

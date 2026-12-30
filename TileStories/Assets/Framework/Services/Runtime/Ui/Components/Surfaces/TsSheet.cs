@@ -1,7 +1,9 @@
 ﻿// The kit sheet: a dock form and a Peek/Half/Full stops form.
 // Stops form Back: the client's inner things first, then a stop down, then close on the path's first page.
+// Its paper parts wear the one glass through a volume (VolumeRule.Seen, seen at its token), never a USS background (U-KIT-ONE-LOOK).
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -14,6 +16,7 @@ namespace TileStories.Services
         public static readonly string[] Stops = { "peek", "half", "full" };
         public const string DockClass = Block + "--dock", DraggingClass = Block + "--dragging";
         public const string StopsClass = Block + "--stops", PaperClass = Block + "__paper", ClearClass = Block + "--clear", PaperOnClass = Block + "--paper";
+        public const string PaperWornClass = PaperClass + "--worn", PaperVolume = "paper-glass";
         public const string EdgeClass = Block + "__edge", NoRowClass = Block + "--no-row", GapClass = Block + "__gap", OverBarClass = Block + "--over-bar";
 
         private static readonly CustomStyleProperty<float> TopGapProperty = new("--ts-touch-target");
@@ -101,6 +104,8 @@ namespace TileStories.Services
             _surface.AddToClassList(StopsClass);
             Paper = true;
             hierarchy.Add(_surface);
+            RegisterCallback<AttachToPanelEvent>(_ => WearPapers());
+            _surface.RegisterCallback<GeometryChangedEvent>(_ => WearPapers());
             Motion = new SheetMotion(_surface, DraggingClass) { Available = () => layout.height };
             Motion.Released += (stop, _) =>
             {
@@ -118,7 +123,7 @@ namespace TileStories.Services
             hierarchy.Add(_dim);
             _surface.AddToClassList(Block);
             TsParts.AddFrameAndRing(_surface);
-            TsParts.Volume(_surface);
+            TsParts.Volume(_surface).Surface = SurfaceRule.OneGlass;
             grab = new TsGrabber(Next);
             grab.AddToClassList(Block + "__grab");
             _surface.Add(grab);
@@ -165,6 +170,23 @@ namespace TileStories.Services
                 _surface.EnableInClassList(ClearClass, !value);
             }
         }
+        public void WearPapers() => _surface.Query(className: PaperClass).ForEach(WearPaper);
+
+        public static void WearPaper(VisualElement part)
+        {
+            if (part == null) throw new ArgumentNullException(nameof(part));
+            part.AddToClassList(PaperClass);
+            part.AddToClassList(PaperWornClass);
+            var volume = part.hierarchy.Children().OfType<TsVolume>().FirstOrDefault(v => v.name == PaperVolume);
+            if (volume == null)
+            {
+                volume = new TsVolume { name = PaperVolume };
+                volume.AddToClassList(TsRoughFrame.SeedSkip);
+                part.hierarchy.Insert(0, volume);
+            }
+            if (!Equals(volume.Surface, SurfaceRule.OneGlass)) volume.Surface = SurfaceRule.OneGlass;
+        }
+
         public SheetStopRule.Stop StopAt => Motion?.Stop ?? SheetStopRule.Stop.Dismissed;
 
         public Func<bool> InnerBack { get; set; }

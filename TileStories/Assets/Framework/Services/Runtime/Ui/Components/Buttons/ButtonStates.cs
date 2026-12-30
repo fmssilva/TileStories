@@ -1,5 +1,6 @@
 // Shows a button's state on its face: classes, halo, strong tone.
-// an element's face wears its state's pick (ButtonStateRule) through TsSurface, and its ink, instead of painting itself.
+// an element's face wears its state's pick (ButtonStateRule) through TsSurface, and its ink, instead of painting itself; a disc whose
+// host is its surface (NoFace: the top bar's band) has no face at rest.
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -73,6 +74,12 @@ namespace TileStories.Services
             bool filled = disc is ButtonStateRule.DiscState.Chosen or ButtonStateRule.DiscState.CtaChosen or ButtonStateRule.DiscState.DisabledChosen;
             string ink = disc == ButtonStateRule.DiscState.Coloured ? group : filled ? (string.IsNullOrEmpty(group) ? TsSurface.AccentInk : group) : ring ? TsSurface.AccentInk : null;
             bool bare = disc == ButtonStateRule.DiscState.Normal || disc == ButtonStateRule.DiscState.Disabled || disc == ButtonStateRule.DiscState.Light;
+            if (bare && plain == ButtonStateRule.NoFace)
+            {
+                TsSurface.Bare(face);
+                TsSurface.Ink(root, ink);
+                return;
+            }
             Wear(root, face, plain != null && bare ? plain : ButtonStateRule.DiscPick[disc], group, ink, ring && !filled ? LineMark.Chosen : LineMark.None);
         }
 

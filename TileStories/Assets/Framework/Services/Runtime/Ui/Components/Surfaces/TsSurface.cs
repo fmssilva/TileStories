@@ -1,6 +1,7 @@
 // TsSurface: the App tab's surfaces. Level 1 (AT-263/265): Wear(depth, tone, step), the step taken from the surface it sits in; its face,
 // relief, shadow and glass from SurfaceRule. Level 2 (AT-274/275): the lines and light LineRule picks for it (a mark adds the chosen ring
 // or the CTA, Bare keeps only those, Off none), drawn by its volume, its glint and, in Playful, its hand line. Level 3 (KIT-U3): an element's pick.
+// Every kind wears the one glass (SurfaceRule.OneGlass) drawn by its volume, seen at its token; no kind has a USS face (U-KIT-ONE-LOOK).
 using System;
 using System.Linq;
 using UnityEngine.UIElements;
@@ -46,11 +47,11 @@ namespace TileStories.Services
         }
 
         public const string ElementClass = "ts-inked", HuePrefix = Level + "--hue-", InkPrefix = "ts-ink--";
-        public const string AccentInk = "accent", GoldInk = "gold", OkHue = "ok", InfoHue = "info", WarnHue = "warn", PathHue = "path";
-        public static readonly string[] Hues = { "about", "stories", "media", "play", "visit", "guides", "community", "animate", OkHue, InfoHue, WarnHue, PathHue };
+        public const string AccentInk = "accent", GoldInk = "gold", OkHue = "ok", InfoHue = "info", WarnHue = "warn", PathHue = "path", PositiveHue = "positive";
+        public static readonly string[] Hues = { "about", "stories", "media", "play", "visit", "guides", "community", "animate", OkHue, InfoHue, WarnHue, PathHue, PositiveHue };
         public static void RoleFace(VisualElement face, UnityEngine.Color? colour) => face.style.backgroundColor = colour.HasValue ? new StyleColor(colour.Value) : new StyleColor(StyleKeyword.Null);
 
-        public static string HueFace(string hue) => hue is OkHue or InfoHue or WarnHue ? "--ts-system-" + hue : hue == PathHue ? "--ts-wall-mark" : "--ts-family-" + hue;
+        public static string HueFace(string hue) => hue is OkHue or InfoHue or WarnHue ? "--ts-system-" + hue : hue == PathHue ? "--ts-wall-mark" : hue == PositiveHue ? "--ts-positive" : "--ts-family-" + hue;
         public const string SavedInk = "saved";
         public static readonly string[] Inks = { AccentInk, GoldInk, SavedInk, "about", "stories", "media", "play", "visit", "guides", "community", "animate" };
 
@@ -85,7 +86,18 @@ namespace TileStories.Services
             if (el == null) throw new ArgumentNullException(nameof(el));
             Picks.Remove(el);
             foreach (string c in el.GetClasses().Where(c => c == Level || c.StartsWith(Level + "--", StringComparison.Ordinal)).ToList()) el.RemoveFromClassList(c);
-            foreach (var v in el.hierarchy.Children().OfType<TsVolume>()) { v.Surface = null; v.Lines = null; }
+            foreach (var v in el.hierarchy.Children().OfType<TsVolume>()) { v.Surface = null; v.Lines = null; v.Solid = false; }
+        }
+
+        public const string SolidClass = Level + "--solid";
+
+        // The decided opaque glass (--ts-surf-glass-solid; _app-tab.md «Vidro opaco», 21 Dec: the segmented's chosen key, «escolhido = cor
+        // cheia»): a worn glass face drawn whole even inside another glass, never its effect only. A coloured face (Playful's chosen) ignores it.
+        public static void Solid(VisualElement el, bool on)
+        {
+            if (el == null) throw new ArgumentNullException(nameof(el));
+            el.EnableInClassList(SolidClass, on);
+            foreach (var v in el.hierarchy.Children().OfType<TsVolume>()) v.Solid = on;
         }
 
         public static bool Worn(VisualElement el) => el != null && Picks.TryGetValue(el, out _);
@@ -136,6 +148,9 @@ namespace TileStories.Services
             }
         }
 
+        // A client's own container wearing the kit's surface: the one glass, no look argument (THE look rule, U-KIT-ONE-LOOK).
+        public static void Wear(VisualElement el) => Wear(el, "glass");
+
         public static void Wear(VisualElement el, string kind, string size = "m", bool hand = true)
         {
             if (el == null) throw new ArgumentNullException(nameof(el));
@@ -146,6 +161,71 @@ namespace TileStories.Services
             el.EnableInClassList(HandClass, hand);
             if (hand && !el.hierarchy.Children().OfType<TsRoughFrame>().Any()) Behind(el, TsParts.Frame());
             if (!el.hierarchy.Children().OfType<TsVolume>().Any()) Behind(el, new TsVolume { name = "volume" });
+            var volume = el.hierarchy.Children().OfType<TsVolume>().First();
+            if (!Worn(el)) volume.Surface = KindLook(kind);
+        }
+
+        // A kind wears the one glass plus its role's one effect: the well sunk, the nested panel raised, the rest flat (U-KIT-ONE-LOOK).
+        public static SurfaceLook KindLook(string kind) => kind switch
+        {
+            "well" => SurfaceRule.Of(SurfaceDepth.Sunk, SurfaceTone.Normal, SurfaceStep.N1),
+            "nested" => SurfaceRule.Of(SurfaceDepth.Raised, SurfaceTone.Normal, SurfaceStep.N1),
+            _ => SurfaceRule.OneGlass,
+        };
+
+        public const string GlassClass = "ts-glass-face";
+
+        // A kit part's own face as the one glass (a tag, a plate, a page row): its volume draws SurfaceRule.OneGlass, seen at its token; no USS face.
+        internal static void Glass(VisualElement el, bool on)
+        {
+            if (el == null) throw new ArgumentNullException(nameof(el));
+            el.EnableInClassList(GlassClass, on);
+            var volume = el.hierarchy.Children().OfType<TsVolume>().FirstOrDefault();
+            if (!on) { if (volume != null && !Worn(el)) volume.Surface = null; return; }
+            if (volume == null) Behind(el, volume = new TsVolume { name = "volume" });
+            if (!Worn(el) && !Equals(volume.Surface, SurfaceRule.OneGlass)) volume.Surface = SurfaceRule.OneGlass;
+        }
+
+        public const string GlassGroundClass = "ts-glass-ground";
+
+        // A kit part's plain ground as the one glass (the page, a path capsule, a chip's icon disc, an eyebrow on a picture): its background is
+        // SurfaceRule.TryGlass in its look, under its children; no USS face (U-KIT-ONE-LOOK).
+        internal static void GlassGround(VisualElement el, bool on)
+        {
+            if (el == null) throw new ArgumentNullException(nameof(el));
+            if (el.ClassListContains(GlassGroundClass) == on) return;
+            el.EnableInClassList(GlassGroundClass, on);
+            el.UnregisterCallback<CustomStyleResolvedEvent>(GroundStyled);
+            el.UnregisterCallback<AttachToPanelEvent>(GroundAttached);
+            el.UnregisterCallback<GeometryChangedEvent>(GroundMoved);
+            if (on)
+            {
+                el.RegisterCallback<CustomStyleResolvedEvent>(GroundStyled);
+                el.RegisterCallback<AttachToPanelEvent>(GroundAttached);
+                el.RegisterCallback<GeometryChangedEvent>(GroundMoved);
+            }
+            Ground(el);
+        }
+
+        private static void GroundStyled(CustomStyleResolvedEvent e) => Ground(e.currentTarget as VisualElement);
+        private static void GroundAttached(AttachToPanelEvent e) => Ground(e.currentTarget as VisualElement);
+        private static void GroundMoved(GeometryChangedEvent e) => Ground(e.currentTarget as VisualElement);
+
+        private static void Ground(VisualElement el)
+        {
+            if (el == null) return;
+            if (el.ClassListContains(GlassGroundClass) && ThemeController.TryResolverFor(el, out var theme) && SurfaceRule.TryGlass(theme, SurfaceRule.GlassTint, out var glass)) RoleFace(el, SeenOverWall(el, glass));
+            else RoleFace(el, null);
+        }
+
+        // The glass ground seen at its token over the wall under it, as every glass volume is (VolumeRule.Seen: Unity blends in linear, so a dark
+        // glass over light tiles read nearly clear; U-KIT-LAYERS W4c). No wall known (no glass source, not laid out): the token as it is.
+        private static UnityEngine.Color SeenOverWall(VisualElement el, UnityEngine.Color glass)
+        {
+            if (UnityEngine.QualitySettings.activeColorSpace != UnityEngine.ColorSpace.Linear || !(el.worldBound.width >= 1f && el.worldBound.height >= 1f)) return glass;
+            var source = TsGlassSource.Under(el);
+            var wall = source == null ? null : source.GroundAt(el.worldBound) ?? source.GroundGuess;
+            return wall is { } under ? VolumeRule.Seen(glass, under) : glass;
         }
 
         private static void Behind(VisualElement el, VisualElement part)

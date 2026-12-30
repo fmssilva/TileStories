@@ -70,7 +70,7 @@ namespace TileStories.Tests
                 var panel = new TsPanel("solid") { Cta = true };
                 panel.style.flexGrow = 1f;
                 panel.style.justifyContent = Justify.FlexEnd;
-                spot.Bar = new TsField("search", "Ask me anything") { Lines = FieldLinesRule.UpTo, Lift = "raised" };
+                spot.Bar = new TsField("search", "Ask me anything") { Lines = FieldLinesRule.UpTo };
                 spot.Bar.AddAskTools(words => spot.Asked.Add(words));
                 spot.Recorder = new TsVoiceRecorder { Clock = () => _now };
                 spot.Recorder.Sent += take => spot.Sent.Add(take);

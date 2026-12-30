@@ -63,16 +63,11 @@ namespace TileStories.Services
         public TsTimeline(string look, string direction = Vertical)
         {
             AddToClassList(Block);
-            Rail = new TsDivider(TsDivider.Track, true) { name = "rail" };
+            Rail = new TsDivider { name = "rail", Down = true };
             Rail.AddToClassList(Block + "__rail");
             Lead = new VisualElement { name = "lead", pickingMode = PickingMode.Ignore };
             Lead.AddToClassList(Block + "__lead");
-            Track = new ScrollView(ScrollViewMode.Horizontal)
-            {
-                name = "track",
-                horizontalScrollerVisibility = ScrollerVisibility.Hidden,
-                verticalScrollerVisibility = ScrollerVisibility.Hidden,
-            };
+            Track = new TsScroll(ScrollViewMode.Horizontal) { name = "track" };
             Track.AddToClassList(Block + "__track");
             Track.contentContainer.AddToClassList(Block + "__track-content");
             NowLine = new VisualElement { name = "now-line", pickingMode = PickingMode.Ignore };
@@ -88,7 +83,7 @@ namespace TileStories.Services
                 dash.MarkDirtyRepaint();
             });
             NowLine.Add(dash);
-            NowTag = new TsBadge("", "strong") { name = "now-tag", Tight = true };
+            NowTag = new TsBadge("") { name = "now-tag" };
             NowTag.AddToClassList(Block + "__now-tag");
             NowLine.Add(NowTag);
             Look = look;
@@ -174,7 +169,7 @@ namespace TileStories.Services
             lane.Box.Add(lane.Card);
             int index = _lanes.Count;
             lane.Box.EnableInClassList(Block + "__lane--first", index == 0);
-            lane.Answer = TsTap.Hook(lane.Card, () => { if (!_lanes[index].IsNow) Pick(index); }, look: TsTap.Looks.Shade);
+            lane.Answer = TsTap.Hook(lane.Card, () => { if (!_lanes[index].IsNow) Pick(index); });
             _lanes.Add(lane);
             Add(lane.Box);
             SetNow(Now);
@@ -215,7 +210,7 @@ namespace TileStories.Services
         private static void WearCard(Lane lane)
         {
             if (lane.IsNow) TsSurface.Wear(lane.Card, ComponentPicks.Of(lane.Card, ComponentPicks.SubRowDay), "s");
-            else TsSurface.Wear(lane.Card, "card", "s");
+            else TsSurface.Wear(lane.Card);
         }
 
         public void SetNow(int index)
@@ -322,7 +317,7 @@ namespace TileStories.Services
         {
             if (_scroll == null) return;
             _driving = true;
-            _scroll.scrollOffset = new Vector2(_scroll.scrollOffset.x, y);
+            TsScroll.Place(_scroll, y);
             _driving = false;
             _drivenFrame = Time.frameCount;
         }
@@ -433,7 +428,7 @@ namespace TileStories.Services
             e.Box.EnableInClassList(Block + "__event--now", isNow);
             e.Dot.On = isNow;
             e.Dot.Marked = marked && !isNow;
-            e.Date.Role = isNow ? "heading" : "caption";
+            e.Date.Role = isNow ? "heading" : "caption-label";
             e.Date.text = date ?? "";
             e.Title.text = title ?? "";
             e.Title.style.display = e.Title.text.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
@@ -459,7 +454,7 @@ namespace TileStories.Services
                 _spare.Add(e);
             }
             _events.Clear();
-            Track.scrollOffset = Vector2.zero;
+            TsScroll.PlaceAcross(Track, 0f);
         }
 
         private void ShowRail(Event e) { if (e.Rail is TsDivider rail) rail.Down = _direction != Horizontal; }
@@ -468,7 +463,7 @@ namespace TileStories.Services
         {
             var e = new Event
             {
-                Box = new VisualElement(), Dot = new TsStatusDot("event"), Rail = new TsDivider(TsDivider.Track, true), Body = new VisualElement(), Date = new TsText("", "caption") { UnityBox = true, Weight = "bold" },
+                Box = new VisualElement(), Dot = new TsStatusDot("event"), Rail = new TsDivider { Down = true }, Body = new VisualElement(), Date = new TsText("", "caption-label") { UnityBox = true },
                 Title = new TsText("", "label") { UnityBox = true },
             };
             e.Box.AddToClassList(Block + "__event");

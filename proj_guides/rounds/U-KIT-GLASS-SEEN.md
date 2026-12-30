@@ -19,14 +19,17 @@ Look: `TestEvidence/review_29dez/audit_real_vs_kit.md` §1 and `img/audit-01.jpg
 - **Real app first:** the acceptance prints are of the LivingRoom app, not only the App tab demo: home with markers, home rest, On tap, card Full and Half (About, Stories), the dock open; 4 looks; before/after on the same state; next to the demo row.
 - Restrictions: fix at the kit owner (`TsVolume`/`VolumeRule`), never in a client; confirm each fix with its own tests only; a file touched is cleaned whole; commit list includes deletions.
 
+Baseline: kept TileStories/Assets/Framework/AppShell/Tests/PlayMode/MediaGallerySceneTests.cs -- only its print call moved to ScreenPrint; its token_lint name (--ts-media-strip-tile) is Media's to clear (U-CL Media round)
+Baseline: kept TileStories/Assets/Framework/Wall/Tests/PlayMode/OnTapSceneTests.cs -- only its print calls moved to ScreenPrint; its old token names (--ts-hand-ink, --ts-ontap-halo, --ts-ontap-line) are On tap's to clear (U-ONTAP-MEDIA)
+
 ## Acceptance
 | # | Dimension | Acceptance | Proof | Expected | State |
 |---|---|---|---|---|---|
-| 1 | design | real-app glass at its token, 4 looks, before/after, beside the demo; sheet of the paper options (opaque vs 0.97 vs dc-13) | img: TestEvidence/rounds/U-KIT-GLASS-SEEN/glass_seen.jpg; img: TestEvidence/rounds/U-KIT-GLASS-SEEN/paper_options.jpg | glass reads as the token; options side by side | open |
-| 2a | code | blend rule: seen value equals the token, by math | test: VolumeRuleTests | pass | open |
-| 2b | code | real-app seen alpha within 0.05 of the token, 4 looks, 1x = 2x ±3 | test: GlassSeenSceneTests | pass | open |
-| 2c | code | one print path: no `ScreenCapture.` outside `ScreenPrint` beyond the baseline | script: kit_lint | pass | open |
-| 3 | navigation | n/a: no path change | n/a: look round | — | open |
-| 4 | editor | App tab glass rows show the seen value beside the token | test: EditorIndexTests | pass | open |
-| 5 | data | n/a: no data change | n/a: look round | — | open |
-| 6 | settings | n/a: no visitor choice changes | n/a: look round | — | open |
+| 1 | design | real-app glass at its token, 4 looks, before/after, beside the demo; sheet of the paper options (opaque vs 0.97 vs dc-13) | img: TestEvidence/rounds/U-KIT-GLASS-SEEN/glass_seen.jpg; img: TestEvidence/rounds/U-KIT-GLASS-SEEN/paper_options.jpg | glass reads as the token; options side by side | blocked: paused 29 Dez by the developer (prints-only round of the kit demo pages); resume = final run |
+| 2a | code | blend rule: seen value equals the token, by math | test: VolumeRuleTests | pass | blocked: paused 29 Dez by the developer (prints-only round of the kit demo pages); resume = final run |
+| 2b | code | real-app seen alpha within 0.05 of the token, 4 looks, 1x = 2x ±3 | test: GlassSeenSceneTests | pass | blocked: paused 29 Dez by the developer (prints-only round of the kit demo pages); resume = final run |
+| 2c | code | one print path: no `ScreenCapture.` outside `ScreenPrint` beyond the baseline | run: python tools/kit_lint.py | pass | blocked: paused 29 Dez by the developer (prints-only round of the kit demo pages); resume = final run |
+| 3 | navigation | n/a: no path change | n/a: look round | — | done |
+| 4 | editor | App tab glass rows show the seen value beside the token | test: EditorIndexTests | pass | blocked: paused 29 Dez by the developer (prints-only round of the kit demo pages); resume = final run |
+| 5 | data | n/a: no data change | n/a: look round | — | done |
+| 6 | settings | n/a: no visitor choice changes | n/a: look round | — | done |

@@ -475,18 +475,8 @@ namespace TileStories.Editor.Tests
         {
             ["G-L"] = new()
             {
-                ["Assets/Apps/LivingRoom/Scripts/SizeComparison/SizeComparisonBlockView.cs"] = (2, "A11"),
-                ["Assets/Framework/Card/Runtime/Blocks/About/HeaderBlockView.cs"] = (4, "A6"),
                 ["Assets/Framework/Card/Runtime/Blocks/About/HeroWordsOnPicture.cs"] = (1, "A6"),
-                ["Assets/Framework/Card/Runtime/Blocks/Navigation/NavContentsBlockView.cs"] = (1, "A7"),
-                ["Assets/Framework/Card/Runtime/Navigation/Screen/CardPagerView.cs"] = (1, "A7"),
-                ["Assets/Framework/Card/Runtime/Sheet/Screen/CardTextView.cs"] = (4, "A7"),
-                ["Assets/Framework/Card/Runtime/Sheet/Screen/CompactRowView.cs"] = (2, "A7"),
-                ["Assets/Framework/Card/Runtime/Sheet/Screen/SectionOpenerView.cs"] = (2, "A7"),
-                ["Assets/Framework/Find/Runtime/Screen/Filter/FilterTrayView.cs"] = (1, "A14"),
-                ["Assets/Framework/Find/Runtime/Screen/Results/ResultsListView.cs"] = (1, "A14"),
-                ["Assets/Framework/Guide/Runtime/Tour/Screen/GuideCardStrip.cs"] = (1, "A3"),
-                ["Assets/Framework/WallTime/Runtime/Control/Screen/TimeControlView.cs"] = (2, "A13"),
+                ["Assets/Framework/Card/Runtime/Sheet/Screen/CardTextView.cs"] = (1, "A7"),
             },
             ["G-C"] = new()
             {
@@ -513,7 +503,7 @@ namespace TileStories.Editor.Tests
             },
             ["G-P"] = new()
             {
-                ["Assets/Framework/Guide/Runtime/Mascot/Screen/AzuOnCardView.cs"] = (2, "A3"),
+                ["Assets/Framework/Guide/Runtime/Mascot/Screen/AzuOnCardView.cs"] = (1, "A3"),
             },
             ["G-H"] = new()
             {

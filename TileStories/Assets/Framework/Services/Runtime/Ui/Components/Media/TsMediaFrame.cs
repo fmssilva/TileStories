@@ -29,8 +29,6 @@ namespace TileStories.Services
             AddToClassList(Block);
             _frame.AddToClassList(Block + "__frame");
             _picture.AddToClassList(Block + "__picture");
-            _picture.RadiusToken = "--ts-radius-m";
-            _picture.Motif = "soft";
             _frame.Add(_picture);
             _frame.Add(TsParts.Frame());
             Add(_frame);
@@ -114,11 +112,7 @@ namespace TileStories.Services
         public bool Bleed
         {
             get => ClassListContains(Block + "--bleed");
-            set
-            {
-                EnableInClassList(Block + "--bleed", value);
-                _picture.RadiusToken = value ? "--ts-radius-l" : "--ts-radius-m";
-            }
+            set => EnableInClassList(Block + "--bleed", value);
         }
 
         public float Progress

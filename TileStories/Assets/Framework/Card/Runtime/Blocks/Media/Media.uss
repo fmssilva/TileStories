@@ -28,7 +28,6 @@
     right: 0;
     bottom: 0;
     overflow: hidden;
-    background-color: var(--ts-surface-2);
 }
 
 .card-hero__media {
@@ -82,44 +81,20 @@
     position: absolute;
     margin: 0;
     padding: 0;
-    color: var(--ts-text-halo);
-    -unity-text-outline-width: var(--ts-text-halo-wide-width);
-    -unity-text-outline-color: var(--ts-text-halo);
-    text-shadow: 0 var(--ts-text-halo-drop) var(--ts-text-halo-wide-blur) var(--ts-text-halo);
 }
 
 .card-hero--no-halo .card-hero__halo-layer {
     display: none;
 }
 
-/* the halo's close shade on every word of the hero but the title (its glow is each word's text-shadow below; LY2-14: the title bare) */
-.card-hero__eyebrow,
-.card-hero__subtitle,
-.card-hero__primary .card-action__label {
-    -unity-text-outline-width: var(--ts-text-halo-close-width);
-    -unity-text-outline-color: var(--ts-text-halo);
-}
-
-/* Edge Scrim: the words bare on their scrim (no glow, no close shade) */
-.card-hero--no-halo .card-hero__eyebrow,
-.card-hero--no-halo .card-hero__title,
-.card-hero--no-halo .card-hero__subtitle,
-.card-hero--no-halo .card-hero__primary .card-action__label {
-    text-shadow: none;
-    -unity-text-outline-width: 0;
-}
-
-/* the words: eyebrow, the title in the display face, one line -- the hero's side gutter, a halo round every letter */
+/* the words: eyebrow, title, line -- the hero's side gutter. Their roles, inks and halo are the kit's type roles
+   (HeaderBlockView.DressWords: TsText on scrim / on picture) */
 .card-hero__text {
     margin-bottom: var(--ts-space-3);
     padding: 0 var(--ts-space-5);
 }
 
 .card-hero__text > .card-hero__eyebrow {
-    font-size: var(--ts-hero-eyebrow-size);
-    -unity-font-style: bold;
-    color: var(--ts-on-scrim-2);
-    text-shadow: 0 var(--ts-text-halo-drop) var(--ts-text-halo-blur) var(--ts-text-halo);
     /* a kicker: one line, cut only when it truly does not fit */
     white-space: nowrap;
     overflow: hidden;
@@ -130,9 +105,6 @@
 
 /* LY2-14, LY2-20: the title has no shadow, no outline, no back label (easier to read); the tone alone keeps it at 4.5:1 on the picture */
 .card-hero__title {
-    font-size: var(--ts-size-hero);
-    -unity-font-style: bold;
-    color: var(--ts-on-scrim);
     white-space: normal;
     margin: 0 0 var(--ts-space-1) 0;
     padding: 0;
@@ -141,14 +113,6 @@
 /* One title on the screen: while the card's head shows the place's name (HeroRule.BarShowsTitle), the hero's own title steps out */
 .card-hero--title-handed .card-hero__title {
     visibility: hidden;
-}
-
-.card-hero--narrow .card-hero__title {
-    font-size: var(--ts-size-hero-narrow);
-}
-
-.ts-style-balloons .card-hero__title {
-    -unity-font-style: normal;
 }
 
 .card-hero__line {
@@ -161,7 +125,6 @@
     height: var(--ts-cmp-card-hero-line-size);
     flex-shrink: 0;
     margin-right: var(--ts-space-2);
-    color: var(--ts-on-scrim);
 }
 
 .card-hero__line-symbol--none,
@@ -172,9 +135,6 @@
 
 .card-hero__subtitle {
     flex-shrink: 1;
-    font-size: var(--ts-cmp-card-hero-line-size);
-    color: var(--ts-on-scrim);
-    text-shadow: 0 var(--ts-text-halo-drop) var(--ts-text-halo-blur) var(--ts-text-halo);
     white-space: normal;
     margin: 0;
     padding: 0;
@@ -202,7 +162,6 @@
     min-width: 0;
     margin: 0 var(--ts-space-4) 0 0;
     padding: 0;
-    border-top-width: 0;
     background-color: var(--ts-clear);
 }
 
@@ -210,29 +169,17 @@
     margin: 0;
     padding: 0 var(--ts-space-4);
     justify-content: center;
-    border-width: var(--ts-line-width);
-    border-color: var(--ts-on-scrim);
-    border-radius: var(--ts-pill-radius);
-    background-color: var(--ts-hero-glow);
 }
 
 .card-hero__primary .card-action__label {
-    color: var(--ts-on-scrim);
-    text-shadow: 0 var(--ts-text-halo-drop) var(--ts-text-halo-blur) var(--ts-text-halo);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
-.card-hero__primary .card-action .card-icon__glyph {
-    color: var(--ts-on-scrim);
-}
-
 /* the plate (Text Only, Compact, a picture look without its picture): no picture, the words in the card's own ink */
 .card-hero--plate .card-hero__foot {
     padding: var(--ts-space-2) var(--ts-space-4) 0 var(--ts-space-4);
-    /* opaque, the bar continued: the sheet is glass since _3.3 P4.4b, and the plate's words never sit on the camera */
-    background-color: var(--ts-bar);
 }
 
 .card-hero--plate .card-hero__shade {
@@ -243,46 +190,6 @@
 .card-hero--plate .card-hero__text,
 .card-hero--plate .card-hero__actions {
     padding: 0;
-}
-
-.card-hero--plate .card-hero__eyebrow,
-.card-hero--plate .card-hero__title,
-.card-hero--plate .card-hero__subtitle,
-.card-hero--plate .card-hero__primary .card-action__label {
-    text-shadow: none;
-    -unity-text-outline-width: 0;
-}
-
-.card-hero--plate .card-hero__eyebrow {
-    color: var(--ts-ink-2);
-}
-
-.card-hero--plate .card-hero__title {
-    font-size: var(--ts-size-title);
-    color: var(--ts-ink);
-}
-
-.card-hero--plate .card-hero__subtitle {
-    font-size: var(--ts-size-body);
-    color: var(--ts-ink-2);
-}
-
-.card-hero--plate .card-hero__line-symbol {
-    color: var(--ts-ink-2);
-}
-
-/* on the plate the focal action keeps the card's accent fill (a white outline would vanish on the bar's ground) */
-.card-hero--plate .card-hero__primary .card-action {
-    border-width: 0;
-    background-color: var(--ts-accent);
-}
-
-.card-hero--plate .card-hero__primary .card-action__label {
-    color: var(--ts-on-accent);
-}
-
-.card-hero--plate .card-hero__primary .card-action .card-icon__glyph {
-    color: var(--ts-on-accent);
 }
 
 /* then | now: two equal halves side by side, the frame's colour showing as a thin line between them */
@@ -299,17 +206,11 @@
     margin-left: var(--ts-cmp-card-slider-line);
 }
 
-/* the Then / Now labels sit at the top of each half: the hero's words take the foot */
+/* the Then / Now badges (TsBadge) sit at the top of each half: the hero's words take the foot */
 .card-hero__label {
     position: absolute;
     left: var(--ts-space-2);
     top: var(--ts-space-2);
-    padding: var(--ts-space-1) var(--ts-space-2);
-    border-radius: var(--ts-radius-s);
-    background-color: var(--ts-surface);
-    color: var(--ts-ink);
-    font-size: var(--ts-size-caption);
-    -unity-font-style: bold;
 }
 
 /* spotlight: the picture's size and place come from SpotlightCropRule; the ring sits centred on the focus point */
@@ -323,9 +224,6 @@
     width: var(--ts-cmp-card-spotlight-ring);
     height: var(--ts-cmp-card-spotlight-ring);
     translate: -50% -50%;
-    border-radius: var(--ts-cmp-card-spotlight-ring-radius);
-    border-width: var(--ts-cmp-card-spotlight-ring-width);
-    border-color: var(--ts-accent);
 }
 
 /* ---- the header's video_loop: the loop's frames over the poster (cropped to fill the hero like a picture) ---- */
@@ -336,5 +234,4 @@
     top: 0;
     width: 100%;
     height: 100%;
-    -unity-background-scale-mode: scale-and-crop;
 }

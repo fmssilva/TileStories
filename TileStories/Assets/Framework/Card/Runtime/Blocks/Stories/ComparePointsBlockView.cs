@@ -36,7 +36,7 @@ namespace TileStories.Card
             for (int i = 0; i < 2; i++)
             {
                 var side = new Side { Box = row.Put(new VisualElement()), Ring = new TsRingMark(RingMarkRule.Solid), UnknownMark = new TsText("", "heading"),
-                    Title = new TsText("", "label") { Weight = "bold" }, Level = new TsText("", "caption") { Quiet = true } };
+                    Title = new TsText("", "label"), Level = new TsText("", "caption") };
                 side.Ring.Add(side.UnknownMark);
                 side.Box.Add(side.Ring);
                 side.Box.Add(side.Title);

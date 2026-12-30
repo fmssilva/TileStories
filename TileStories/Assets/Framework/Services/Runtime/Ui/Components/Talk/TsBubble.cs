@@ -1,6 +1,7 @@
 // The Bubble: the guide's signed tip, a tail down, its actions.
 // smooth in the accent, the Azu's a smooth tone beside it (no outline on either). Plain: a person's name, no spark.
 using System;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -17,7 +18,7 @@ namespace TileStories.Services
         private readonly VisualElement _tail = new() { name = "tail", pickingMode = PickingMode.Ignore };
         private readonly VisualElement _in = new() { name = "in" };
         private readonly VisualElement _sign = new() { name = "sign", pickingMode = PickingMode.Ignore };
-        private readonly TsText _who = new("", "small") { UnityBox = true, name = "who", pickingMode = PickingMode.Ignore, Weight = "bold" };
+        private readonly TsText _who = new("", "small-label") { UnityBox = true, name = "who", pickingMode = PickingMode.Ignore };
         private readonly TsText _words = new("", "body") { UnityBox = true, name = "words", pickingMode = PickingMode.Ignore };
         private readonly VisualElement _actions = new() { name = "actions" };
         private readonly VisualElement _picture = new() { name = "picture", pickingMode = PickingMode.Ignore };
@@ -25,8 +26,10 @@ namespace TileStories.Services
 
         public TsBubble() : this("") { }
 
-        public TsBubble(string words, string tail = "down", string who = "Azu")
+        // who: null = the mascot's name from its word cell (Guide > The mascot > Name), never a literal name (checklist 35).
+        public TsBubble(string words, string tail = "down", string who = null)
         {
+            who ??= AppWords.Get(CardStrings.Keys.MascotCalled);
             AddToClassList(Block);
             AddToClassList(Block + "--solid");
             TsSurface.Wear(this, "card", "m", false);
@@ -55,6 +58,7 @@ namespace TileStories.Services
             Tail = tail;
             RegisterCallback<GeometryChangedEvent>(_ => PlaceRoughTail());
             ButtonStates.Hook(this, Face);
+            if (hierarchy.Children().OfType<TsVolume>().FirstOrDefault() is { } body) body.FacePainted += _tail.MarkDirtyRepaint;
         }
 
         public override VisualElement contentContainer => _actions;
@@ -103,6 +107,7 @@ namespace TileStories.Services
         {
             if (Mine) TsSurface.Wear(this, ComponentPicks.Of(this, ComponentPicks.BubbleMine), "m");
             else if (Flat || Note) TsSurface.Wear(this, ComponentPicks.Of(this, ComponentPicks.BubbleGuide), "m");
+            _tail.MarkDirtyRepaint();
         }
         private void ShowWords() => _words.Role = Note ? "caption" : "body";
 
@@ -127,7 +132,10 @@ namespace TileStories.Services
             var b = new Vector2(c.x + d, r.yMin);
             var tip = new Vector2(c.x, r.yMax);
             var p = mgc.painter2D;
-            p.fillColor = _tail.resolvedStyle.color;
+            // the tail is the bubble's own face: the colour its volume last painted (after VolumeRule.Seen), so tail and body show one alpha
+            var volume = hierarchy.Children().OfType<TsVolume>().FirstOrDefault();
+            if (volume == null || volume.SeenFace.a <= 0f) return;
+            p.fillColor = volume.SeenFace;
             p.BeginPath();
             p.MoveTo(a);
             p.LineTo(tip);

@@ -1,6 +1,6 @@
 ﻿/* Materials: the theme's wear materials on non-panel elements (TsMaterial.Wear: balloon, frame). */
 .ts-mat-balloon {
-    background-color: var(--ts-mat-balloon);
+    background-color: var(--ts-clear);
     border-width: var(--ts-outline-width);
     border-color: var(--ts-line-ink);
     border-top-left-radius: var(--ts-radius-xl);
@@ -10,7 +10,6 @@
 }
 .ts-mat-frame {
     padding: var(--ts-line-width);
-    background-color: var(--ts-surf-raised-n1-face);
     border-width: var(--ts-line-width);
     border-color: var(--ts-glass-over-edge);
     border-top-left-radius: var(--ts-radius-l);
@@ -32,8 +31,8 @@
     --hand-lip: "--ts-lip-m";
     --hand-lip-col: var(--ts-shadow-hard);
 }
-.ts-style-balloons .ts-mat-balloon > .ts-frame { --hand-face: var(--ts-mat-balloon); --hand-volume: "on"; }
-.ts-style-balloons .ts-mat-frame > .ts-frame { --hand-lip: "--ts-lip-l"; --hand-face: var(--ts-surf-raised-n1-face); --hand-volume: "on"; }
+.ts-style-balloons .ts-mat-balloon > .ts-frame { --hand-face: var(--ts-clear); --hand-volume: "on"; }
+.ts-style-balloons .ts-mat-frame > .ts-frame { --hand-lip: "--ts-lip-l"; --hand-face: var(--ts-clear); --hand-volume: "on"; }
 .ts-mat-tape {
     display: none;
     position: absolute;

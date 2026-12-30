@@ -47,7 +47,7 @@ namespace TileStories.Card
             _stars = new ElementPool<Vote>(_ => NewStar(), vote => vote.Button.RemoveFromHierarchy());
             Question = new TsText("", "heading");
             Row = new TsButtonStack();
-            Thanks = new TsText("", "body") { Quiet = true };
+            Thanks = new TsText("", "body");
             Root.Add(Question);
             Root.Add(Row);
             Root.Add(Thanks);
@@ -138,7 +138,7 @@ namespace TileStories.Card
 
         private Vote NewThumb()
         {
-            var button = new TsButton("", "tonal", "m");
+            var button = new TsButton { Act = TsButton.SecondaryAct };
             var vote = new Vote { Button = button, Thumb = button, Text = button.Q<Label>(className: TsButton.Block + "__words") };
             button.clicked += () => Cast(vote.Value);
             return vote;
@@ -147,7 +147,7 @@ namespace TileStories.Card
         private Vote NewStar()
         {
             Vote vote = null;
-            var button = new TsIconButton(TsIcons.Rating, "plain", "m", () => Cast(vote.Value));
+            var button = new TsIconButton(TsIcons.Rating, clicked: () => Cast(vote.Value)) { Act = TsIconButton.QuietAct };
             vote = new Vote { Button = button, Text = new TsText("", "caption") };
             return vote;
         }

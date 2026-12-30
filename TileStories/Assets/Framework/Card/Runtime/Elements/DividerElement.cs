@@ -1,4 +1,4 @@
-// The Divider element: the kit's TsDivider between two parts of a page.
+﻿// The Divider element: the kit's TsDivider between two parts of a page.
 // Its Separator choice names the form (old Line / Tile Ornament rows read as track / symbol); the block family's colour inks it.
 using UnityEngine.UIElements;
 using TileStories.Services;
@@ -17,9 +17,9 @@ namespace TileStories.Card
         {
             ElementStyle.Apply(Line, row, context);
             Line.Form = DividerNameRule.Element(context.StyleOf(BuiltInElements.SeparatorStyle, row));
-            Line.Ink = context.FamilyToken;
+            Line.Colour = context.FamilyToken;
         }
 
-        public void Unbind() => Line.Ink = null;
+        public void Unbind() => Line.Colour = null;
     }
 }

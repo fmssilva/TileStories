@@ -1,6 +1,7 @@
 // The main AR screen's chrome: top buttons, action bar, Mini, guide panel.
 // The main AR screen's chrome on the boot's app object: top buttons (in the search's top row), the action bar, the Mini's place and the guide's panel, on a chrome layer over the wall; what shows is ActionBarRule's; the guide's strip and options over the card;
-// one Azu (DC-192): the Avatar buttons share AvatarSlots, MascotPresenceHost gives the face to one; the bar's ✦ opens the guide's panel.
+// one Azu (DC-192): the Avatar buttons share AvatarSlots, MascotPresenceHost gives the face to one; the bar's lit Guide opens the guide's panel and
+// shows his face only when he is nowhere on screen, else the ✦ (GuideButtonRule). The bar is the kit's, with no look arguments.
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -40,10 +41,14 @@ namespace TileStories.AppShell
         private MascotPresenceHost _presence;
         private AzuOnCardView _azu;
         private AzuWorldView _azuWall;
+        private TsAvatarButton _barGuide;
         private bool _panelWasShown;
         private Rect _panelRect;
 
         public TsNavBar Bar { get; private set; }
+        public const string BarGuideName = "main-bar-guide";
+        public bool BarGuideFace { get; private set; }
+        public TsAvatarButton BarGuide => _barGuide;
         private ArPopHost _arPop;
         public ArPopHost ArPop => _arPop ??= new ArPopHost();
         public VisualElement Layer => _layer;
@@ -118,6 +123,7 @@ namespace TileStories.AppShell
             _guidePanels.Tick(panelOpen, PanelShown);
             GrowPanel();
             SyncPresence(panelOpen);
+            ShowBarGuide();
             int open = _barItems.FindIndex(it => it.Action == GuideActions.Panel && _panel.style.display == DisplayStyle.Flex);
             if (Bar.ChosenIndex != open) Bar.Choose(open);
             _search?.SetTopCoveredByCard(page || !ActionBarRule.TopShows(state, AppLaunchHost.WallHome, false, AppScreens.Current.Overlays, wide));
@@ -380,10 +386,10 @@ namespace TileStories.AppShell
             _stopSheet = new TsSheet(AppWords.Get("guide_stop_ask"), "", "half") { name = "main-stop-sheet", GrabberOff = true, Stacked = true };
             _stopSheet.AddToClassList(StopClass);
             _stopSheet.Surface.style.bottom = bottom;
-            var keep = new TsButton(AppWords.Get("guide_stop_no"), "main", "m", () => EndAsk(false)) { name = "main-stop-continue", Full = true };
-            var stop = new TsButton(AppWords.Get("guide_stop_yes"), "outline", "m", () => EndAsk(true)) { name = "main-stop-stop", Full = true };
-            _stopSheet.Add(keep);
-            _stopSheet.Add(stop);
+            var pair = new TsButtonStack { name = "main-stop-pair" };
+            pair.Add(new TsButton(AppWords.Get("guide_stop_no"), clicked: () => EndAsk(false)) { name = "main-stop-continue" });
+            pair.Add(new TsButton(AppWords.Get("guide_stop_yes"), clicked: () => EndAsk(true)) { name = "main-stop-stop", Act = TsButton.SecondaryAct });
+            _stopSheet.Add(pair);
             _stopSheet.StopChanged += s => { if (s == "peek") EndAsk(false); };
             parent.Add(_stopSheet);
         }
@@ -460,6 +466,7 @@ namespace TileStories.AppShell
             _foot.AddToClassList(TsSurface.OverWorldClass);
             _layer.Add(_foot);
             Bar = new TsNavBar { name = "main-bar" };
+            _barGuide = new TsAvatarButton() { Minor = true, name = BarGuideName, pickingMode = PickingMode.Ignore };
             Bar.AddToClassList(BarClass);
             Bar.Tapped += i => { if (i >= 0 && i < _barItems.Count) Run(_barItems[i].Action, "the action bar"); };
             _foot.Add(Bar);
@@ -469,13 +476,7 @@ namespace TileStories.AppShell
         private void DrawBar(List<ShownItem> items)
         {
             _barItems = items;
-            var look = TsNavBar.WorldLook();
-            Bar.Show(look, items.Select(it => new TsNavBar.ItemLook
-            {
-                Words = AppWords.Get(it.Word), Icon = it.Icon, SelectedIcon = it.Icon,
-                IconToken = NavBarLookRule.IconToken(NavBarLookRule.IconNeutral, null), ChosenToken = NavBarLookRule.MainChosen,
-                DiscInkToken = NavBarLookRule.InkOn(NavBarLookRule.MainChosen),
-            }).ToList());
+            Bar.Show(items.Select(it => new TsNavBar.ItemLook { Words = AppWords.Get(it.Word), Icon = it.Icon, SelectedIcon = it.Icon }).ToList());
             for (int i = 0; i < items.Count; i++) Bar.Items[i].Button.tooltip = AppWords.Get(items[i].Word);
             foreach (var item in Bar.Items)
             {
@@ -484,6 +485,27 @@ namespace TileStories.AppShell
             }
             string lit = AppLaunchHost.Settings.main.barLit;
             Bar.Highlight(TsNavBar.AppHighlight != TsNavBar.HighlightOne ? -1 : lit == "first" ? 0 : lit == "last" ? items.Count - 1 : items.FindIndex(it => it.Action == ActionBarRule.GuideKey));
+            _barGuide.RemoveFromHierarchy();
+            Bar.HiFace.style.display = StyleKeyword.Null;
+            BarGuideFace = false;
+        }
+
+        // The bar's lit Guide: the mascot's face when he is nowhere on screen, else the ✦ (GuideButtonRule; the card bar's through AvatarSlots)
+        private void ShowBarGuide()
+        {
+            int i = Bar.HighlightIndex;
+            bool guide = i >= 0 && i < _barItems.Count && _barItems[i].Action == ActionBarRule.GuideKey;
+            bool walker = _azu.Out || _azuWall != null && _azuWall.Seen;
+            bool face = guide && GuideButtonRule.ShowsFace(_presence.Place, walker, false);
+            if (face == BarGuideFace) return;
+            BarGuideFace = face;
+            if (face)
+            {
+                PoiCardHost.DressGuideFace?.Invoke(_barGuide.Face);
+                Bar.Hi.Add(_barGuide);
+            }
+            else _barGuide.RemoveFromHierarchy();
+            Bar.HiFace.style.display = face ? DisplayStyle.None : StyleKeyword.Null;
         }
 
         private void DrawTop(List<ShownItem> items)
@@ -496,7 +518,7 @@ namespace TileStories.AppShell
             foreach (var it in items)
             {
                 string key = it.Action;
-                var button = new TsIconButton(it.Icon, "glass", "m", () => Run(key, "the top buttons")) { name = "main-top-" + key, tooltip = AppWords.Get(it.Word) };
+                var button = new TsIconButton(it.Icon, clicked: () => Run(key, "the top buttons")) { name = "main-top-" + key, tooltip = AppWords.Get(it.Word) };
                 button.AddToClassList(TopButtonClass);
                 _trailing.Add(button);
                 if (key == AppShellActions.ArStatus) ArPop.Button = button;

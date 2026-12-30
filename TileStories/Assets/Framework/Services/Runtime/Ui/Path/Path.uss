@@ -33,14 +33,14 @@
 
 /* over a picture (the card at Half, NB-97; AT-65: the top bar's dark): a capsule as wide as its words, the words light; the line
    stays a finger's height to the press (PathLineView.ContainsPoint) */
-.ts-path--capsule {
+.ts-path--capsule,
+.ts-path--capsule.ts-surf {
     align-self: flex-start;
     padding: var(--ts-space-1) var(--ts-space-3) var(--ts-space-1) var(--ts-space-3);
     border-top-left-radius: var(--ts-pill-radius);
     border-top-right-radius: var(--ts-pill-radius);
     border-bottom-left-radius: var(--ts-pill-radius);
     border-bottom-right-radius: var(--ts-pill-radius);
-    background-color: var(--ts-surf-raised-n1-face);
 }
 
 .ts-path--capsule .ts-path__part,

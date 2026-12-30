@@ -8,18 +8,18 @@ namespace TileStories.DevTools
 {
     public static class ComponentGalleryPages
     {
-        public static VisualElement Build(ComponentGalleryHarness.Page page, Texture2D backdrop, ComponentGalleryStudy.State study = null)
+        public static VisualElement Build(ComponentGalleryHarness.Page page, Texture2D backdrop)
         {
             switch (page)
             {
-                case ComponentGalleryHarness.Page.Start: return Start(backdrop);
-                case ComponentGalleryHarness.Page.Hello: return Hello(backdrop);
-                case ComponentGalleryHarness.Page.Choose: return Choose(backdrop);
-                case ComponentGalleryHarness.Page.Consent: return Consent(backdrop);
-                case ComponentGalleryHarness.Page.Guardian: return Consent(backdrop, TileStories.Services.ConsentStep.Guardian);
-                case ComponentGalleryHarness.Page.Assent: return Consent(backdrop, TileStories.Services.ConsentStep.Assent);
-                case ComponentGalleryHarness.Page.Camera: return Camera(backdrop, false);
-                case ComponentGalleryHarness.Page.CameraOff: return Camera(backdrop, true);
+                case ComponentGalleryHarness.Page.Start: return TileStories.AppShell.AppLaunchHost.MakeStart(); // the entry pages: the app's own builder and picture (demo = app, W4c)
+                case ComponentGalleryHarness.Page.Hello: return Hello();
+                case ComponentGalleryHarness.Page.Choose: return Choose();
+                case ComponentGalleryHarness.Page.Consent: return Consent();
+                case ComponentGalleryHarness.Page.Guardian: return Consent(TileStories.Services.ConsentStep.Guardian);
+                case ComponentGalleryHarness.Page.Assent: return Consent(TileStories.Services.ConsentStep.Assent);
+                case ComponentGalleryHarness.Page.Camera: return Camera(false);
+                case ComponentGalleryHarness.Page.CameraOff: return Camera(true);
                 case ComponentGalleryHarness.Page.Controls: return Controls();
                 case ComponentGalleryHarness.Page.Lists: return Lists(backdrop);
                 case ComponentGalleryHarness.Page.Talk: return Talk(backdrop);
@@ -28,7 +28,7 @@ namespace TileStories.DevTools
                 case ComponentGalleryHarness.Page.Downloads: return Downloads(backdrop);
                 case ComponentGalleryHarness.Page.Effects: return ComponentGalleryEffects.Build(backdrop);
                 case ComponentGalleryHarness.Page.TapLooks: return ComponentGalleryTapLooks.Build(backdrop);
-                case ComponentGalleryHarness.Page.Gestures: return ComponentGalleryGestures.Build();
+                case ComponentGalleryHarness.Page.Gestures: return ComponentGalleryGestures.Build(backdrop);
                 case ComponentGalleryHarness.Page.Icons: return ComponentGalleryIcons.Build(backdrop);
                 case ComponentGalleryHarness.Page.Nav: return Nav(backdrop);
                 case ComponentGalleryHarness.Page.Fields: return Fields(backdrop);
@@ -43,7 +43,7 @@ namespace TileStories.DevTools
                 case ComponentGalleryHarness.Page.Timeline: return ComponentGalleryTimeline.Build(backdrop);
                 case ComponentGalleryHarness.Page.Explore: return new TileStories.AppShell.ExploreView(true, null);
                 case ComponentGalleryHarness.Page.TplSheet: return ComponentGalleryTemplates.Sheet(backdrop);
-                case ComponentGalleryHarness.Page.TplFull: return ComponentGalleryTemplates.Full(backdrop, study);
+                case ComponentGalleryHarness.Page.TplFull: return ComponentGalleryTemplates.Full(backdrop);
                 case ComponentGalleryHarness.Page.TplList: return ComponentGalleryTemplates.List(backdrop);
                 case ComponentGalleryHarness.Page.TplForm: return ComponentGalleryTemplates.Form(backdrop);
                 case ComponentGalleryHarness.Page.TplAr: return ComponentGalleryTemplates.Ar(backdrop);
@@ -63,7 +63,9 @@ namespace TileStories.DevTools
 
         internal static VisualElement Section(string title, params VisualElement[] kids)
         {
-            var s = El("cg-section", new TsText(title, "eyebrow"));
+            var head = new TsText(title, "eyebrow");
+            head.AddToClassList("cg-section__title");
+            var s = El("cg-section", head);
             foreach (var k in kids) s.Add(k);
             return s;
         }
@@ -72,13 +74,20 @@ namespace TileStories.DevTools
 
         private static TsCommandRows LoneWell(bool fill)
         {
-            var rows = new TsCommandRows { name = fill ? "cg-commands-fill" : "cg-commands-fit", Form = TsCommandRows.Floors, Fill = fill };
-            rows.Item.Add(new TsIconButton(TsIcons.SeeThrough, "glass", "m") { name = "cg-commands-eye" });
-            rows.AddSlot(new TsIconButton(TsIcons.FullScreen, "glass", "m") { name = "cg-commands-expand" });
+            var rows = new TsCommandRows { name = fill ? "cg-commands-fill" : "cg-commands-fit", Fill = fill };
+            rows.Item.Add(new TsIconButton(TsIcons.SeeThrough) { name = "cg-commands-eye" });
+            rows.AddSlot(new TsIconButton(TsIcons.FullScreen) { name = "cg-commands-expand" });
             return rows;
         }
 
-        private static VisualElement Labeled(string under, VisualElement part) => El("cg-cell", part, new TsText(under, "caption"));
+        private static VisualElement Labeled(string under, VisualElement part) => El("cg-cell", part, Under(under));
+
+        internal static TsText Under(string words)
+        {
+            var under = new TsText(words, "caption");
+            under.AddToClassList("cg-cell__under");
+            return under;
+        }
 
         private static VisualElement Downloads(Texture2D backdrop)
         {
@@ -111,7 +120,7 @@ namespace TileStories.DevTools
         private static VisualElement Plate(PackService pack)
         {
             var plate = El(DownloadsView.Block + "-plate cg-wide");
-            TsSurface.Wear(plate, "card");
+            TsSurface.Wear(plate);
             plate.Add(new DownloadsView(() => pack) { First = true });
             return plate;
         }
@@ -124,7 +133,7 @@ namespace TileStories.DevTools
 
         private static VisualElement Kit(Texture2D backdrop)
         {
-            var scroll = new ScrollView(ScrollViewMode.Vertical) { verticalScrollerVisibility = ScrollerVisibility.Hidden, horizontalScrollerVisibility = ScrollerVisibility.Hidden };
+            var scroll = new TsScroll();
             scroll.AddToClassList("cg-page");
             var main = new TsButton("Open the story");
             var pressed = new TsButton("Open the story") { ShowPressed = true };
@@ -135,11 +144,10 @@ namespace TileStories.DevTools
                 new TsText("Button", "title"),
                 Row(Labeled("Normal", main), Labeled("Pressed", pressed)),
                 Row(Labeled("Disabled", disabled), Labeled("Focused", focused)),
-                Row(Labeled("Tonal", new TsButton("Save", "tonal") { Icon = TsIcons.Save }), Labeled("Glass", new TsButton("Map", "glass") { Icon = TsIcons.Map }), Labeled("Outline", new TsButton("Map", "outline"))),
-                Row(Labeled("Text", new TsButton("See all", "text"))),
-                Row(Labeled("S 40", new TsButton("Small", "main", "s")), Labeled("M 48", new TsButton("Regular"))),
+                Row(Labeled("Secondary act", new TsButton("Map") { Act = TsButton.SecondaryAct, Icon = TsIcons.Map }), Labeled("Quiet act", new TsButton("See all") { Act = TsButton.QuietAct })),
                 new TsButton("Put it on the wall") { Full = true },
-                Row(Labeled("Icon buttons", new TsIconButton(TsIcons.Search)), Labeled("Solid", new TsIconButton(TsIcons.Settings, "solid")), Labeled("Main", new TsIconButton(TsIcons.Play, "main")), new TsIconButton(TsIcons.GuidedTour) { Named = true, Label = "Tour" })));
+                Row(Labeled("Icon buttons", new TsIconButton(TsIcons.Search)), Labeled("Main act", new TsIconButton(TsIcons.Play) { Act = TsIconButton.MainAct }), new TsIconButton(TsIcons.GuidedTour) { Named = true, Label = "Tour" }),
+                ComponentGalleryOptions.Buttons()));
 
             var family = new TsChip("Family", "filter", true);
             family.Dot(true, "ts-dot--stories");
@@ -170,18 +178,14 @@ namespace TileStories.DevTools
             states.Add(new TsListRow("Focus", "The ring", "chat") { ShowFocus = true });
             states.Add(new TsListRow("Chosen", "The visitor's pick", "chat") { Chosen = true });
 
-            var solid = new TsPanel("solid");
+            var solid = new TsPanel();
             solid.Add(new TsText("Before you start", "eyebrow"));
-            solid.Add(new TsText("A solid panel", "heading"));
+            solid.Add(new TsText("The panel: the one glass", "heading"));
             solid.Add(new TsText("It holds a block of content on the panel ground.", "body"));
-            var glass = new TsPanel("glass");
-            glass.Add(new TsText("Glass: the dense tint", "label"));
-            var ink = new TsPanel("ink");
-            ink.Add(new TsText("Ink: the inverse plate", "label"));
             var nested = new TsPanel("nested");
-            nested.Add(new TsText("Nested, flat", "caption"));
+            nested.Add(new TsText("Nested: the raised effect on the panel's glass", "caption"));
             solid.Add(nested);
-            scroll.Add(Section("Surfaces", solid, glass, ink));
+            scroll.Add(Section("Surfaces", solid));
 
             var messages = new List<VisualElement>();
             foreach (string look in TsNotice.Looks)
@@ -231,17 +235,31 @@ namespace TileStories.DevTools
 
         private static ScrollView Page()
         {
-            var scroll = new ScrollView(ScrollViewMode.Vertical) { verticalScrollerVisibility = ScrollerVisibility.Hidden, horizontalScrollerVisibility = ScrollerVisibility.Hidden };
+            var scroll = new TsScroll();
             scroll.AddToClassList("cg-page");
             return scroll;
         }
 
-        private static VisualElement Picture(Texture2D backdrop, string cls = "cg-shot")
+        private static int _onPages;
+
+        // a part on an app page, built as the app builds a page: the wall (the glass source) under a TsScrollPage over its layer
+        // (PageView: its head, the paper ground, the body); never an own frame or a head placed by hand
+        private static VisualElement OnPage(Texture2D backdrop, bool tall, string title, System.Action<TsTopBar> head, params VisualElement[] body)
+        {
+            var shot = Picture(backdrop, tall ? "cg-shot cg-shot--tall cg-shot--top" : "cg-shot cg-shot--top");
+            var page = TsScrollPage.Over(shot, "cg-on-page-" + _onPages++);
+            page.Head.Path.Use(() => new DemoPathRouter("Ribeira Palace", "Stories"));
+            page.Head.SetTitle(title);
+            head?.Invoke(page.Head);
+            page.View.Root.style.display = DisplayStyle.Flex;
+            foreach (var b in body) page.Body.Add(b);
+            return shot;
+        }
+
+        internal static VisualElement Picture(Texture2D backdrop, string cls = "cg-shot")
         {
             var shot = El(cls);
-            var pic = El("cg-pic");
-            if (backdrop != null) pic.style.backgroundImage = backdrop;
-            shot.Add(pic);
+            shot.Add(ComponentGalleryHelpers.Wall(backdrop));
             return shot;
         }
 
@@ -290,7 +308,7 @@ namespace TileStories.DevTools
             foreach (string q in new[] { "Who built it?", "Why here?", "When did it fall?" }) wrap.Add(new TsChip(q, "suggestion"));
             page.Add(Section("Lists and messages",
                 new TsText("Badge and tag", "title"),
-                Row(new TsBadge("Then", "tag"), new TsBadge("3D", "tag") { Glass = true }),
+                Row(new TsBadge("Then", "tag"), new TsBadge("3D", "tag")),
                 new TsText("Progress", "title"),
                 new TsProgress("bar", 0.62f),
                 new TsProgress(2, 4),
@@ -298,6 +316,7 @@ namespace TileStories.DevTools
                 new TsText("Scrolls: the far edge fades", "caption"), scroll,
                 new TsText("Fits: no fade", "caption"), fits,
                 new TsText("Wraps (F7)", "caption"), wrap));
+            page.Add(ComponentGalleryOptions.Badges());
             return page;
         }
 
@@ -319,50 +338,51 @@ namespace TileStories.DevTools
         {
             var page = Page();
             var gradient = Picture(backdrop, "cg-shot cg-shot--top");
-            gradient.Add(Titled("Ribeira Palace", "back", "close", TsTopBar.Large, TsPanelBar.Gradient));
-            var onPicture = Picture(backdrop, "cg-shot cg-shot--top");
-            onPicture.Add(new TsPanelBar(Head(), TsPanelBar.Gradient, TsPanelBar.Top));
+            gradient.Add(Titled("Ribeira Palace", "back", "close", TsTopBar.Large));
             var capsule = Picture(backdrop, "cg-shot cg-shot--top");
-            capsule.Add(new TsPanelBar(Head(), TsPanelBar.OverMedia, TsPanelBar.Top));
-            var opaque = El("cg-frame", new TsPanelBar(Head(), TsPanelBar.Opaque, TsPanelBar.Top));
+            capsule.AddToClassList(TsTopBar.HostClass);
+            var capsuleHead = Head();
+            capsuleHead.Path.Use(() => new DemoPathRouter("Ribeira Palace", "Stories"));
+            capsuleHead.SetLook(false, true); // the card at Half, as CardFlowHeader.Show sets it: the path's capsule over the picture
+            capsule.Add(capsuleHead);
+            var opaque = OnPage(backdrop, false, "The royal procession", null);
             var bottom = Picture(backdrop, "cg-shot cg-shot--foot");
-            bottom.Add(new TsPanelBar(Row(new TsIconButton(TsIcons.FullScreen, "glass", "s")), TsPanelBar.Gradient, TsPanelBar.Bottom));
-            page.Add(Section("Panel bar: Gradient on top, the item page's head on Gradient, as the capsule over a picture and on Opaque, Gradient at the foot", gradient, onPicture, capsule, opaque, bottom));
+            bottom.Add(new TsPanelBar(Row(new TsIconButton(TsIcons.FullScreen) { Minor = true }), side: TsPanelBar.Bottom));
+            page.Add(Section("Panel bar: Gradient on top, the card's head with its path capsule over a picture, a page's head on its page, Gradient at the foot", gradient, capsule, opaque, bottom));
             var guideHead = new TsTopBar(null, null, null) { Form = TsTopBar.InPanel };
             guideHead.Lead(Avatar("m", AvatarState.Cta));
             guideHead.SetTitle("Tap and I'll show you the Ribeira Palace");
             guideHead.Subtitle = "3 min \u00b7 Azu, your guide";
-            var inPanel = new TsPanel("solid");
+            var inPanel = new TsPanel();
             inPanel.Add(guideHead);
             var pinnedShot = Picture(backdrop, "cg-shot cg-shot--top");
             var pinned = new TsTopBar(null, null, null) { Form = TsTopBar.Pinned, PinnedIn = true };
-            pinned.Hold(El("cg-md-head", new TsSegmented(new[] { "Grid", "Timeline" }, 0, "auto") { Size = "compact" },
-                new TsField("button") { Lead = "All \u00b7 12", Size = "compact" }));
+            pinned.Hold(El("cg-md-head", new TsSegmented(new[] { "Grid", "Timeline" }, 0),
+                new TsField("button") { Lead = "All \u00b7 12" }));
             pinnedShot.Add(pinned);
             page.Add(Section("Top bar in a panel (the avatar, the heading over its line) and pinned over a scroll (the gallery's line)", inPanel, pinnedShot));
-            page.Add(Section("Scroll page (L5): the eyebrow over the content and a pinch's dots; scrolled, the pinned bar", ScrollPageShot(false), ScrollPageShot(true)));
-            page.Add(Section("Scroll page Over a layer (a block's full view): the head's title, its siblings' chips pinned in the head, the story, the foot's links; Turns: a sideways swipe or a chip turns to the next", ScrollPageOverShot(0), ScrollPageOverShot(1)));
+            page.Add(Section("Scroll page (L5): the eyebrow over the content and a pinch's dots; scrolled, the pinned bar", ScrollPageShot(backdrop, false), ScrollPageShot(backdrop, true)));
+            page.Add(Section("Scroll page Over a layer (a block's full view): the head's title, its siblings' chips pinned in the head, the story, the foot's links; Turns: a sideways swipe or a chip turns to the next", ScrollPageOverShot(backdrop, 0), ScrollPageOverShot(backdrop, 1)));
             page.Add(Section("Scroll page in the world (U-MD11): in a dock over a stand-in wall, its first row printed through the world door", ScrollPageWorldShot(backdrop)));
             page.Add(Section("Item bar: 1 of 12", ItemBarShot(backdrop, 12, 0)));
             page.Add(Section("Item bar: the filtered list, 2 of 5", ItemBarShot(backdrop, 5, 1)));
+            page.Add(ComponentGalleryOptions.TopBars(backdrop));
             return page;
         }
 
         private static VisualElement[] Globals(Texture2D backdrop)
         {
-            var onPage = El("cg-frame", new TsPanelBar(Head(), TsPanelBar.Page, TsPanelBar.Top),
+            var onPage = OnPage(backdrop, false, "The royal procession", null,
                 new TsText("The chapel's pillars were faced in blue and white tiles in 1720, each panel telling one scene of the king's procession to the river.", "body"));
             var overPicture = Picture(backdrop, "cg-shot cg-shot--top");
-            overPicture.Add(new TsPanelBar(Head(), TsPanelBar.OverMedia, TsPanelBar.Top));
-            var lit = Head();
-            lit.WhereLit = true;
-            var litBar = El("cg-frame", new TsPanelBar(lit, TsPanelBar.Page, TsPanelBar.Top));
+            overPicture.Add(new TsPanelBar(Head(), side: TsPanelBar.Top));
+            var litBar = OnPage(backdrop, false, "The royal procession", h => h.WhereLit = true);
             var top = Section("Top bar (AT-65): Page, Over a picture; the other place lit (AT-70 option)", onPage, overPicture, litBar);
-            var panel = new TsPanel("solid") { name = "cg-globals-panel" };
+            var panel = new TsPanel() { name = "cg-globals-panel" };
             panel.Add(new TsText("Filters", "title"));
             panel.Add(new TsText("Show the places of one family, one time or one kind of story.", "body"));
             panel.Add(Row(new TsChip("Family", "filter", true), new TsChip("History"), new TsChip("Art", "filter", true)));
-            var well = new TsPanel("well") { name = "cg-globals-well" };
+            var well = new TsPanel() { name = "cg-globals-well" }; // a panel on the panel's glass: the kit draws its effect only
             well.Add(new TsText("When", "label"));
             well.Add(new TsText("1500 to 1755", "body"));
             panel.Add(well);
@@ -377,48 +397,35 @@ namespace TileStories.DevTools
             };
         }
 
-        private static readonly (string words, string icon, string family)[] BarGroups =
+        private static readonly (string words, string icon, string group)[] BarGroups =
             { ("About", "info", "about"), ("Media", "image", "media"), ("Animate", "animate", "animate"), ("Stories", "bookOpen", "stories"), ("Games", "star", "play"), ("Visit", "pin", "visit") };
 
         private static VisualElement[] GroupBars()
         {
             var col = new List<VisualElement>();
             for (int chosen = -1; chosen < BarGroups.Length; chosen++)
-            {
-                var items = new List<TsNavBar.ItemLook> { new() { Words = "Guide", Icon = TsIcons.Sparkles, SelectedIcon = TsIcons.Sparkles, IconToken = "--ts-ink-2", ChosenToken = "--ts-accent", DiscInkToken = NavBarLookRule.InkOn("--ts-accent") } };
-                foreach (var (words, icon, family) in BarGroups)
-                {
-                    string token = "--ts-family-" + family;
-                    items.Add(new TsNavBar.ItemLook { Words = words, Icon = icon, SelectedIcon = icon, IconToken = token, ChosenToken = token, DiscInkToken = NavBarLookRule.InkOn(token) });
-                }
-                col.Add(Bar(items, chosen < 0 ? -1 : chosen + 1, 0, "cg-globals-bar-" + (chosen < 0 ? "rest" : BarGroups[chosen].family)));
-            }
+                col.Add(Bar(ComponentGalleryLevel4.CardItems(BarGroups), chosen < 0 ? -1 : chosen + 1, 0, "cg-globals-bar-" + (chosen < 0 ? "rest" : BarGroups[chosen].group)));
             foreach (int chosen in new[] { -1, 0 })
-            {
-                var items = new List<TsNavBar.ItemLook>();
-                foreach (var (words, icon) in new[] { ("Explore", "list"), ("Guide", "sparkles"), ("You", "user") })
-                    items.Add(new TsNavBar.ItemLook { Words = words, Icon = icon, SelectedIcon = icon, IconToken = NavBarLookRule.IconToken(NavBarLookRule.IconNeutral, "--ts-accent"), ChosenToken = NavBarLookRule.MainChosen, DiscInkToken = NavBarLookRule.InkOn(NavBarLookRule.MainChosen) });
-                col.Add(Bar(items, chosen, 1, "cg-globals-main-" + (chosen < 0 ? "rest" : "explore")));
-            }
+                col.Add(Bar(ComponentGalleryLevel4.MainItems(), chosen, 1, "cg-globals-main-" + (chosen < 0 ? "rest" : "explore")));
             return col.ToArray();
         }
 
         private static VisualElement Bar(List<TsNavBar.ItemLook> items, int chosen, int lit, string id)
         {
             var bar = new TsNavBar { name = id };
-            bar.RegisterCallback<AttachToPanelEvent>(_ => { bar.Show(new TsNavBar.Look { Fill = bar.Playful ? TsNavBar.FillSolid : TsNavBar.FillGlass, Indicator = TsNavBar.IndicatorRaised }, items); bar.Highlight(lit); });
+            bar.RegisterCallback<AttachToPanelEvent>(_ => { bar.Show(items); bar.Highlight(lit); });
             bar.RegisterCallback<GeometryChangedEvent>(_ => { if (bar.ChosenIndex != chosen) bar.Choose(chosen); });
             return El("cg-navbar", bar);
         }
 
-        private static TsPanelBar Titled(string title, string lead, string trail, string form, string surface)
+        private static TsPanelBar Titled(string title, string lead, string trail, string form)
         {
             var bar = new TsTopBar(null, null, null) { Form = form };
             bar.SetTitle(title);
             bar.SetEnd(false, false);
             bar.Lead(TsTopBar.Slot(lead));
             bar.AddTrail(TsTopBar.Slot(trail == "settings" ? "sliders" : trail));
-            return new TsPanelBar(bar, surface, TsPanelBar.Top);
+            return new TsPanelBar(bar, TsPanelBar.Top);
         }
 
         private static TsTopBar Head()
@@ -440,7 +447,7 @@ namespace TileStories.DevTools
             return shot;
         }
 
-        private static VisualElement ScrollPageShot(bool scrolled)
+        private static VisualElement ScrollPageShot(Texture2D backdrop, bool scrolled)
         {
             var page = new TsScrollPage("cg-scroll-page", "Media", 6);
             page.Scroll.Add(new TsListRow("Ribeira Palace", "12 things to see", "grid") { Trailing = new TsIcon(TsIcons.Forward) });
@@ -448,8 +455,8 @@ namespace TileStories.DevTools
             page.Scroll.Add(new TsListRow("The new square", "Pombaline", "compass") { Trailing = new TsIcon(TsIcons.Forward) });
             if (scrolled)
             {
-                page.Pinned.Hold(El("cg-md-head", new TsSegmented(new[] { "Grid", "Timeline" }, 0, "auto") { Size = "compact" },
-                    new TsField("button") { Lead = "All \u00b7 12", Size = "compact" }));
+                page.Pinned.Hold(El("cg-md-head", new TsSegmented(new[] { "Grid", "Timeline" }, 0),
+                    new TsField("button") { Lead = "All \u00b7 12" }));
                 page.Pinned.style.display = DisplayStyle.Flex;
                 page.Pinned.PinnedIn = true;
             }
@@ -458,7 +465,9 @@ namespace TileStories.DevTools
                 page.Dots.At = 2;
                 page.Dots.style.display = DisplayStyle.Flex;
             }
-            return El("cg-frame cg-shot cg-shot--top", page.Root);
+            var shot = Picture(backdrop, "cg-shot cg-shot--top"); // the wall under the page, as in the app: never an own opaque frame
+            shot.Add(page.Root);
+            return shot;
         }
 
         private static readonly (string Name, string Icon, string Words)[] OverPages =
@@ -468,9 +477,9 @@ namespace TileStories.DevTools
             ("The new square", TsIcons.Story, "Pombal's engineers drew a square open to the water, its arcades on a grid the city still walks."),
         };
 
-        private static VisualElement ScrollPageOverShot(int at)
+        private static VisualElement ScrollPageOverShot(Texture2D backdrop, int at)
         {
-            var layer = El("cg-frame cg-shot cg-shot--tall cg-shot--top");
+            var layer = Picture(backdrop, "cg-shot cg-shot--tall cg-shot--top"); // the wall under the layer, as in the app
             var page = TsScrollPage.Over(layer, "cg-scroll-over-" + at);
             page.Head.Path.Use(() => new DemoPathRouter("Ribeira Palace", "Stories"));
             page.Head.SetEnd(true, false);
@@ -558,11 +567,11 @@ namespace TileStories.DevTools
             page.Add(Section("Point layer: 2 chosen, its gold frame, its number beside the frame", framed));
             var empty = new TsEmptyState("The palace in 3D is still on its way", "This model isn't on this wall yet. Meanwhile, the Ribeira Palace has 11 more things to see.");
             empty.Actions.Add(new TsButton("See the palace's 11") { Icon = TsIcons.Gallery });
-            empty.Actions.Add(new TsButton("Back", "glass") { Icon = TsIcons.Back });
-            page.Add(Section("States > Empty: Coming soon", El("cg-frame", empty)));
-            var stage = new TsPanel("stage") { name = "cg-stage" };
+            empty.Actions.Add(new TsButton("Back") { Act = TsButton.SecondaryAct, Icon = TsIcons.Back });
+            page.Add(Section("States > Empty: Coming soon", OnPage(backdrop, true, "Ribeira Palace", null, empty)));
+            var stage = new TsPanel() { name = "cg-stage" };
             stage.Add(new TsText("Stage: the plate over the wall", "heading"));
-            var glass = new TsPanel("glass");
+            var glass = new TsPanel();
             glass.Add(new TsText("Glass: a panel", "heading"));
             var plates = Picture(backdrop);
             plates.style.height = StyleKeyword.Auto;
@@ -580,9 +589,9 @@ namespace TileStories.DevTools
         private static VisualElement Overlays(Texture2D backdrop)
         {
             var page = Page();
-            var onPage = El("cg-frame", Titled("Ribeira Palace", "back", "close", TsTopBar.Large, TsPanelBar.Gradient), new TsText("For about 250 years the kings of Portugal lived by the river.", "body"));
+            var onPage = OnPage(backdrop, false, "Ribeira Palace", h => h.Form = TsTopBar.Large, new TsText("For about 250 years the kings of Portugal lived by the river.", "body"));
             var overPic = Picture(backdrop, "cg-shot cg-shot--top");
-            overPic.Add(Titled("", "close", "settings", TsTopBar.Large, TsPanelBar.OverMedia));
+            overPic.Add(Titled("", "close", "settings", TsTopBar.Large));
             var sheetShot = Picture(backdrop, "cg-shot cg-shot--tall");
             var sheet = new TsSheet("Ribeira Palace", "Royal \u00b7 lost in 1755");
             sheet.Add(new TsListRow("Stories", "", "chat") { Trailing = new TsIcon(TsIcons.Forward) });
@@ -601,7 +610,11 @@ namespace TileStories.DevTools
             var page = Page();
             var motifs = El("cg-motifs");
             foreach (string m in TsMaskedImage.Motifs)
-                motifs.Add(El("cg-motif", new TsMaskedImage(backdrop, m), new TsText(m, "caption")));
+            {
+                var pic = new TsMaskedImage(backdrop, m);
+                pic.AddToClassList("cg-motif__pic");
+                motifs.Add(El("cg-motif", pic, new TsText(m, "caption")));
+            }
             var look = new TsMaskedImage(backdrop);
             look.AddToClassList("cg-motif-look");
             page.Add(Section("Media",
@@ -627,25 +640,26 @@ namespace TileStories.DevTools
                 new TsPictureLink(backdrop, "", "on the wall"),
                 new TsText("Stacked: a place's card in a strip, the picture over its name", "caption"),
                 El("cg-row", new TsPictureLink(backdrop, "", "Castle Keep") { Stacked = true, style = { width = 140 } }),
-                new TsText("Surfaces (TsSurface): glass, solid, ink, raised, stage, card; materials worn (TsMaterial): balloon, frame", "caption"), Materials(backdrop),
+                ComponentGalleryOptions.Surfaces(Materials(backdrop)),
                 new TsText("Content motifs (TsMaskedImage): soft, arch, scallop, cartouche", "caption"), motifs,
-                new TsText("The look's own motif, with the hero scrim", "caption"), look));
+                new TsText("The look's own motif", "caption"), look));
             return page;
         }
 
         private static VisualElement PlainFrames(Texture2D backdrop)
         {
-            var row = El("cg-row");
+            var row = El("cg-row cg-row--gap");
             foreach (string fit in TsMediaFrame.Fits)
             {
-                var frame = new TsMediaFrame { Plain = true, Fit = fit, name = "plain-" + fit, style = { width = 96, height = 72, marginRight = 8 } };
+                var frame = new TsMediaFrame { Plain = true, Fit = fit, name = "plain-" + fit, style = { width = 96, height = 72 } };
                 frame.PlainPicture.style.backgroundImage = backdrop;
                 row.Add(frame);
             }
-            var missing = new TsMediaFrame { Plain = true, Missing = true, name = "plain-missing", style = { width = 96, height = 72, marginRight = 8 } };
+            var missing = new TsMediaFrame { Plain = true, Missing = true, name = "plain-missing", style = { width = 96, height = 72 } };
             missing.Unavailable.Words = "Picture unavailable";
             row.Add(missing);
-            var crop = new TsMediaFrame { Plain = true, name = "plain-crop", style = { width = 72, height = 72, borderTopLeftRadius = 36, borderTopRightRadius = 36, borderBottomLeftRadius = 36, borderBottomRightRadius = 36 } };
+            var crop = new TsMediaFrame { Plain = true, name = "plain-crop", style = { width = 72, height = 72 } };
+            TsMediaFrame.Thumb(crop, "round", false); // the kit's round crop, never a hand radius
             crop.PlainPicture.style.backgroundImage = backdrop;
             crop.RegisterCallback<GeometryChangedEvent>(_ => crop.Crop(new Vector2(0.3f, 0.4f), 3f, backdrop != null && backdrop.height > 0 ? (float)backdrop.width / backdrop.height : 1f));
             row.Add(crop);
@@ -696,12 +710,11 @@ namespace TileStories.DevTools
 
         private static VisualElement MediaTiles(Texture2D backdrop)
         {
-            var row = El("cg-row");
+            var row = El("cg-row cg-row--gap");
             row.Add(MediaTile(backdrop, "big", t => { t.ShowTag("Playing"); t.Gallery(false, true, true); }));
             row.Add(MediaTile(backdrop, "square", t => { t.ShowChip("0:55", "play"); t.Gallery(true, false, false); }));
             row.Add(MediaTile(backdrop, "square", t => { t.Mark = true; t.ShowChip("360", "compass"); t.Stage = true; }));
             row.Add(MediaTile(backdrop, "square", t => t.ShowChip("3", "animate"), "s"));
-            foreach (var t in row.Children()) t.style.marginRight = 8;
             return row;
         }
 
@@ -723,13 +736,12 @@ namespace TileStories.DevTools
 
         private static VisualElement Stops()
         {
-            var row = El("cg-row");
+            var row = El("cg-row cg-row--gap-l");
             row.Add(new TsStatusDot("stop"));
             row.Add(new TsStatusDot("stop") { On = true });
             row.Add(new TsStatusDot("stop") { Moment = true });
             row.Add(new TsStatusDot("event"));
             row.Add(new TsStatusDot("event") { On = true });
-            foreach (var d in row.Children()) d.style.marginRight = 16;
             return row;
         }
 
@@ -737,18 +749,17 @@ namespace TileStories.DevTools
         {
             var page = Page();
             var overPic = Picture(backdrop);
-            overPic.Add(NavBar(new TsNavBar.Look { Fill = TsNavBar.FillGlass, Indicator = TsNavBar.IndicatorPill }, 0, "--ts-accent"));
+            overPic.Add(NavBar(1, null, "cg-nav-over-picture"));
             page.Add(Section("Nav",
                 new TsText("Navigation bar", "title"),
-                new TsText("Raised, filled, the section's colour", "caption"), NavBar(new TsNavBar.Look(), 1, null),
-                new TsText("Pill, the accent, glass over the picture", "caption"), overPic,
-                new TsText("Underline, full width, words on the chosen, plain", "caption"),
-                NavBar(new TsNavBar.Look { Shape = TsNavBar.FullWidth, Indicator = TsNavBar.IndicatorUnderline, Labels = NavBarLookRule.LabelsSelectedOnly, ChosenFilled = false }, 2, null),
+                new TsText("As the app: the chosen disc rises, the bar sinks, the section's colour", "caption"), NavBar(1, null, "cg-nav-app"),
+                new TsText("Over a picture", "caption"), overPic,
                 new TsText("The card bar: Animate beside Games, each chosen", "caption"),
-                El("cg-navbar-pair", NavBar(new TsNavBar.Look(), 1, null, FamilyPair), NavBar(new TsNavBar.Look(), 2, null, FamilyPair)),
+                El("cg-navbar-pair", NavBar(1, FamilyPair, "cg-nav-pair-media"), NavBar(2, FamilyPair, "cg-nav-pair-animate")),
                 new TsText("Sub-row", "title"),
                 new TsText("Media's kinds, Gallery chosen", "caption"), SubRow(true),
                 new TsText("Closed", "caption"), SubRow(false)));
+            page.Add(ComponentGalleryOptions.NavBars(backdrop, NavItems));
             return page;
         }
 
@@ -761,19 +772,19 @@ namespace TileStories.DevTools
             {
                 var row = Row();
                 for (int k = 0; k < 4; k++)
-                    row.Add(Labeled(StateNames[k], new TsIconButton(icon, "glass") { Named = true, Role = role, Label = words, Cta = k % 2 == 1, Strong = k >= 2 }));
+                    row.Add(Labeled(StateNames[k], new TsIconButton(icon) { Named = true, Role = role, Label = words, Cta = k % 2 == 1, Strong = k >= 2 }));
                 return row;
             }
             var buttons = Row();
             for (int k = 0; k < 4; k++)
-                buttons.Add(new TsButton("Guide", "tonal", "s") { Icon = TsIcons.Sparkles, Role = "guide", Cta = k % 2 == 1, Strong = k >= 2 });
+                buttons.Add(new TsButton("Guide", "tonal") { Minor = true, Icon = TsIcons.Sparkles, Role = "guide", Cta = k % 2 == 1, Strong = k >= 2 });
             var onTap = Picture(backdrop);
             onTap.style.height = StyleKeyword.Auto;
-            var panel = new TsPanel("glass");
-            panel.Add(Row(new TsIconButton(TsIcons.Sparkles, "glass") { Named = true, Role = "guide", Label = "Guide", Cta = true },
-                new TsIconButton(TsIcons.About, "glass") { Named = true, Role = "story", Label = "About" },
-                new TsIconButton(TsIcons.Media, "glass") { Named = true, Role = "media", Label = "Media", Strong = true },
-                new TsIconButton(TsIcons.Save, "glass") { Named = true, Role = "save", Label = "Save" }));
+            var panel = new TsPanel();
+            panel.Add(Row(new TsIconButton(TsIcons.Sparkles) { Named = true, Role = "guide", Label = "Guide", Cta = true },
+                new TsIconButton(TsIcons.About) { Named = true, Role = "story", Label = "About" },
+                new TsIconButton(TsIcons.Media) { Named = true, Role = "media", Label = "Media", Strong = true },
+                new TsIconButton(TsIcons.Save) { Named = true, Role = "save", Label = "Save" }));
             onTap.Add(panel);
             page.Add(Section("The board (r13): Normal, CTA, Selected, CTA + Selected", Board()));
             page.Add(Section("States",
@@ -798,30 +809,28 @@ namespace TileStories.DevTools
             return new[]
             {
                 new TsText("Avatar button", "caption"), Line(k => Avatar("m", k % 2 == 1 ? AvatarState.Cta : AvatarState.Normal, k >= 2)),
-                new TsText("Icon button", "caption"), Line(k => new TsIconButton(TsIcons.Save, "glass") { Form = ButtonStateRule.FormChecked, Cta = k % 2 == 1, Strong = k >= 2 }),
+                new TsText("Icon button", "caption"), Line(k => new TsIconButton(TsIcons.Save) { Cta = k % 2 == 1, Strong = k >= 2 }),
                 new TsText("Bar item: Normal, CTA, Selected; then CTA + Selected", "caption"), BoardBar(1, 2), BoardBar(0, 0),
-                new TsText("Button", "caption"), Line(k => new TsButton("Ask", "tonal", "m") { Cta = k % 2 == 1, Strong = k >= 2 }),
+                new TsText("Button", "caption"), Line(k => new TsButton("Ask", "tonal") { Cta = k % 2 == 1, Strong = k >= 2 }),
                 new TsText("Panel", "caption"), Line(k => k >= 2 ? new TsText("-", "caption") : PanelCell(k == 1)),
             };
         }
 
         private static VisualElement PanelCell(bool cta)
         {
-            var panel = new TsPanel("solid") { Cta = cta };
+            var panel = new TsPanel() { Cta = cta };
             panel.Add(new TsText("Panel", "body"));
             return panel;
         }
 
         private static VisualElement BoardBar(int lit, int chosen)
         {
-            var bar = new TsNavBar();
-            const string about = "--ts-family-about";
+            var bar = new TsNavBar { name = "cg-board-bar-" + lit + "-" + chosen };
             int count = lit == chosen ? 1 : 3;
             var items = new List<TsNavBar.ItemLook>();
             for (int i = 0; i < count; i++)
-                items.Add(new TsNavBar.ItemLook { Words = "About", Icon = TsIcons.About, SelectedIcon = TsIcons.About, IconToken = NavBarLookRule.IconToken(NavBarLookRule.IconGroup, about),
-                    ChosenToken = about, DiscInkToken = NavBarLookRule.InkOn(about) });
-            bar.RegisterCallback<AttachToPanelEvent>(_ => bar.Show(new TsNavBar.Look { Fill = bar.Playful ? TsNavBar.FillSolid : TsNavBar.FillGlass, Indicator = TsNavBar.IndicatorRaised }, items));
+                items.Add(new TsNavBar.ItemLook { Words = "About", Icon = TsIcons.About, SelectedIcon = TsIcons.About, Group = "about", Colour = ButtonStateRule.FamilyToken("about") });
+            bar.RegisterCallback<AttachToPanelEvent>(_ => bar.Show(items));
             bar.RegisterCallback<GeometryChangedEvent>(_ => { if (bar.HighlightIndex != lit) bar.Highlight(lit); if (bar.ChosenIndex != chosen) bar.Choose(chosen); });
             return El("cg-navbar", bar);
         }
@@ -845,16 +854,14 @@ namespace TileStories.DevTools
                 Labeled("Thinking", Avatar("m", AvatarState.Think)),
                 Labeled("Selected", Avatar("m", AvatarState.Talk, true)));
             var sizes = Row(Labeled("S 44", Avatar("s", AvatarState.Cta)), Labeled("M 52", Avatar("m", AvatarState.Cta)), Labeled("L 64", Avatar("l", AvatarState.Cta)));
-            var head = new TsPanel("glass") { Cta = true };
+            var head = new TsPanel() { Cta = true };
             head.Head.Lead(Avatar("s", AvatarState.Talk));
             head.Head.SetClose(() => { });
-            head.Head.SetDiscs("m");
             head.Add(new TsText("The twin-tower church", "heading"));
             head.Add(new TsText("Two minutes of story, then a question.", "body"));
-            var normal = new TsPanel("glass");
+            var normal = new TsPanel();
             normal.Head.Lead(TsTopBar.Slot("back", "m"));
             normal.Head.SetClose(() => { });
-            normal.Head.SetDiscs("m");
             normal.Add(new TsText("A normal panel", "heading"));
             var panels = Picture(backdrop);
             panels.style.height = StyleKeyword.Auto;
@@ -864,7 +871,7 @@ namespace TileStories.DevTools
             var places = Row(Labeled("Panel head L", Avatar("l", AvatarState.Talk, level: 0.5f)), Labeled("Card bar M", Avatar("m", AvatarState.Cta)),
                 Labeled("Mini S", Avatar("s", AvatarState.Talk, level: 0.5f)));
             var send = Row(Labeled("Send", new TsIconButton(TsIcons.Send, "main")), Labeled("Icon", El("cg-icons", new TsIcon(TsIcons.Send))),
-                Labeled("Button CTA", new TsButton("Ask the guide", "cta", "s") { Icon = TsIcons.Sparkles }), Labeled("Tonal", new TsButton("Later", "tonal", "s")));
+                Labeled("Button CTA", new TsButton("Ask the guide", "cta") { Minor = true, Icon = TsIcons.Sparkles }), Labeled("Tonal", new TsButton("Later", "tonal") { Minor = true }));
             page.Add(Section("Avatar button",
                 new TsText("States (M): the badge is what a tap does; the gold light always", "caption"), states,
                 new TsText("Sizes", "caption"), sizes,
@@ -878,18 +885,14 @@ namespace TileStories.DevTools
 
         private static VisualElement MainBar(int chosen, int lit)
         {
-            var bar = new TsNavBar();
-            const string accent = "--ts-accent";
-            var items = new List<TsNavBar.ItemLook>();
-            foreach (var (words, icon) in new[] { ("Explore", "list"), ("", "sparkles"), ("You", "user") })
-                items.Add(new TsNavBar.ItemLook { Words = words, Icon = icon, SelectedIcon = icon, IconToken = NavBarLookRule.IconToken(NavBarLookRule.IconNeutral, accent),
-                    ChosenToken = accent, DiscInkToken = NavBarLookRule.InkOn(accent) });
-            bar.RegisterCallback<AttachToPanelEvent>(_ => bar.Show(new TsNavBar.Look { Fill = bar.Playful ? TsNavBar.FillSolid : TsNavBar.FillGlass, Indicator = TsNavBar.IndicatorRaised }, items));
+            var bar = new TsNavBar { name = "cg-main-" + chosen + "-" + lit };
+            var items = ComponentGalleryLevel4.MainItems();
+            bar.RegisterCallback<AttachToPanelEvent>(_ => bar.Show(items));
             bar.RegisterCallback<GeometryChangedEvent>(_ => { if (bar.HighlightIndex != lit) bar.Highlight(lit); if (bar.ChosenIndex != chosen) bar.Choose(chosen); });
             return El("cg-navbar", bar);
         }
 
-        private static VisualElement Materials(Texture2D backdrop)
+        internal static VisualElement Materials(Texture2D backdrop)
         {
             var shot = Picture(backdrop);
             shot.style.height = StyleKeyword.Auto;
@@ -912,23 +915,19 @@ namespace TileStories.DevTools
             return shot;
         }
 
-        private static readonly (string words, string icon, string family)[] NavItems =
+        private static readonly (string words, string icon, string group)[] NavItems =
             { ("About", "info", "about"), ("Stories", "bookOpen", "stories"), ("Media", "image", "media"), ("Listen", "music", "guides"), ("Play", "question", "play") };
 
-        private static readonly (string words, string icon, string family)[] FamilyPair =
+        private static readonly (string words, string icon, string group)[] FamilyPair =
             { ("Media", "image", "media"), ("Animate", "animate", "animate"), ("Games", "star", "play") };
 
-        private static VisualElement NavBar(TsNavBar.Look look, int chosen, string colour, (string words, string icon, string family)[] entries = null)
+        private static VisualElement NavBar(int chosen, (string words, string icon, string group)[] entries, string name)
         {
-            var bar = new TsNavBar();
+            var bar = new TsNavBar { name = name };
             var items = new List<TsNavBar.ItemLook>();
-            foreach (var (words, icon, family) in entries ?? NavItems)
-            {
-                string token = colour ?? "--ts-family-" + family;
-                items.Add(new TsNavBar.ItemLook { Words = words, Icon = icon, SelectedIcon = icon, IconToken = NavBarLookRule.IconToken(NavBarLookRule.IconGroup, token),
-                    ChosenToken = token, DiscInkToken = NavBarLookRule.InkOn(token) });
-            }
-            bar.Show(look, items);
+            foreach (var (words, icon, group) in entries ?? NavItems)
+                items.Add(new TsNavBar.ItemLook { Words = words, Icon = icon, SelectedIcon = icon, Group = group, Colour = ButtonStateRule.FamilyToken(group) });
+            bar.Show(items);
             bar.RegisterCallback<GeometryChangedEvent>(_ => { if (bar.ChosenIndex != chosen) bar.Choose(chosen); });
             return El("cg-navbar", bar);
         }
@@ -970,7 +969,7 @@ namespace TileStories.DevTools
 
         public static TsField AskBar(string value = "")
         {
-            var bar = new TsField("search", AskLong) { PlaceholderShort = AskShort, Lines = FieldLinesRule.UpTo, Lift = "raised", Value = value, name = "ask-bar" };
+            var bar = new TsField("search", AskLong) { PlaceholderShort = AskShort, Lines = FieldLinesRule.UpTo, Value = value, name = "ask-bar" };
             bar.AddAskTools(_ => { });
             return bar;
         }
@@ -992,7 +991,7 @@ namespace TileStories.DevTools
                 panel.Recorder.style.display = DisplayStyle.None;
                 panel.hierarchy.Add(recorder);
             }
-            shot.Add(width == "narrow" ? El("cg-line cg-line--fill cg-rec-half", panel, El("")) : panel);
+            shot.Add(width == "narrow" ? El("cg-line cg-line--fill cg-rec-half", panel, El("cg-rec-spare")) : panel);
             return shot;
         }
 
@@ -1007,7 +1006,7 @@ namespace TileStories.DevTools
         private static VisualElement Recorder(Texture2D backdrop)
         {
             var page = Page();
-            var search = new TsField("search", "Search the wall") { Value = "tower by the river", Context = "chrome", Material = "glass", name = "search-send" };
+            var search = new TsField("search", "Search the wall") { Value = "tower by the river", Context = "chrome", name = "search-send" };
             search.AddAskTools(_ => { });
             page.Add(Section("Voice recorder",
                 new TsText("Tap: records (dot, time, wave; delete, pause, send)", "caption"), GuidePanel(backdrop, AskBar(), PosedRecorder(RecorderMode.Recording)),
@@ -1045,10 +1044,8 @@ namespace TileStories.DevTools
                 new TsText("Word (Reduce Motion: word by word)", "caption"), ReadBlock(backdrop, 8.6, ReadAlongBandRule.Mode.Word),
                 new TsText("Trail 2", "caption"), ReadBlock(backdrop, 8.6, ReadAlongBandRule.Mode.Comet, 2),
                 new TsText("Trail 14", "caption"), ReadBlock(backdrop, 12.6, ReadAlongBandRule.Mode.Comet, 14)));
-            var caption = El("cg-read-cap", new TsText(ReadWords, "caption"));
-            var capText = (TextElement)caption[0];
-            capText.AddToClassList("cg-read-cap__text");
-            Posed(capText, 8.6, ReadAlongBandRule.Mode.Comet, 6);
+            var caption = new TsBadge(ReadWords, "caption"); // as the tour builds its caption (TourCaption)
+            Posed(caption.Text, 8.6, ReadAlongBandRule.Mode.Comet, 6);
             page.Add(Section("Captions on dark glass", WithPicture(backdrop, caption)));
             return page;
         }
@@ -1056,9 +1053,15 @@ namespace TileStories.DevTools
         private static VisualElement ReadBlock(Texture2D backdrop, double head, ReadAlongBandRule.Mode mode = ReadAlongBandRule.Mode.Comet, int trail = 6)
         {
             var body = new TsText(ReadWords, "body");
-            var block = El("cg-read-block", new TsText("LISBON \u00b7 C. 1500 TO 1755", "eyebrow"), new TsText("Two hundred and fifty years by the river", "title"), body);
+            // the app reads along in the item page's text panel (MediaItemPanel on TsItemPanel): the demo builds that same panel
+            var block = new TsItemPanel();
+            var section = TsItemPanel.Section("cg-read-section");
+            section.Add(new TsText("LISBON \u00b7 C. 1500 TO 1755", "eyebrow"));
+            section.Add(new TsText("Two hundred and fifty years by the river", "title"));
+            section.Add(body);
+            block.Add(section);
             Posed(body, head, mode, trail);
-            return WithPicture(backdrop, block);
+            return WithPicture(backdrop, block.Root);
         }
 
         private static void Posed(TextElement text, double head, ReadAlongBandRule.Mode mode, int trail)
@@ -1092,41 +1095,34 @@ namespace TileStories.DevTools
             return row;
         }
 
-        private static VisualElement Start(Texture2D backdrop) =>
-            new TileStories.AppShell.StartView(new TileStories.Data.StartScreenSettings(), backdrop);
-
-        private static VisualElement Hello(Texture2D backdrop)
+        // The entry pages as the app builds them (AppLaunchHost.Make*: its picture, questions, languages, place); the demo adds only where in
+        // the run it stands (demo = app, U-KIT-LAYERS W4c)
+        private static VisualElement Hello()
         {
-            var view = new TileStories.AppShell.HelloView(backdrop, null, null);
-            view.SetProgress(0, 3);
+            var view = TileStories.AppShell.AppLaunchHost.MakeHello();
+            view.SetProgress(0, 4);
             view.SetLanguages(new[] { "en", "pt" }, "en", null);
             return view;
         }
 
-        private static VisualElement Choose(Texture2D backdrop)
+        private static VisualElement Choose()
         {
-            var options = new TileStories.AppShell.ChooseOptions
-            {
-                Styles = new[] { "premium", "playful" }, Audiences = new[] { "expert", "fun" }, Lengths = new[] { "quick", "normal", "deep" },
-            };
-            var view = new TileStories.AppShell.ChooseView(backdrop, new[] { "style", "aud", "length" }, options,
-                TileStories.AppShell.AppLaunchHost.QuickIcons, null, null, null, null);
-            view.SetProgress(1, 3);
-            return view;
-        }
-
-        private static VisualElement Consent(Texture2D backdrop, TileStories.Services.ConsentStep step = TileStories.Services.ConsentStep.Adult)
-        {
-            var view = new TileStories.AppShell.ConsentView(backdrop, TileStories.AppShell.AppConsent.AloneAge, false, null, null);
-            view.ShowStep(step);
+            var view = TileStories.AppShell.AppLaunchHost.MakeChoose("");
+            view.SetProgress(1, 4);
             view.SetLanguages(new[] { "en", "pt" }, "en", null);
             return view;
         }
 
-        private static VisualElement Camera(Texture2D backdrop, bool off)
+        private static VisualElement Consent(TileStories.Services.ConsentStep step = TileStories.Services.ConsentStep.Adult)
         {
-            var view = new TileStories.AppShell.CameraPageView(backdrop, "St George's Castle", null, null, null, null);
-            view.Show(off, false);
+            var view = TileStories.AppShell.AppLaunchHost.MakeConsent(step);
+            view.SetLanguages(new[] { "en", "pt" }, "en", null);
+            return view;
+        }
+
+        private static VisualElement Camera(bool off)
+        {
+            var view = TileStories.AppShell.AppLaunchHost.MakeCamera(off, false);
             view.SetProgress(3, 4);
             view.SetLanguages(new[] { "en", "pt" }, "en", null);
             return view;

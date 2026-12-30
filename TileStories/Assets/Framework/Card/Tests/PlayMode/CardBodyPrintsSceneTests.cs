@@ -116,18 +116,10 @@ namespace TileStories.Tests
         }
 
         [UnityTest, Explicit("prints")]
-        public IEnumerator Prints_NavBar([Values("before", "after", "pill")] string phase)
+        public IEnumerator Prints_NavBar([Values("before", "after")] string phase)
         {
             const string Folder = "rounds/U-CL-CARD-3-C/raw";
-            var shipped = ConfigCopy();
-            if (phase == "pill")
-            {
-                var pill = ConfigCopy();
-                pill.card_settings.navigation.bar.indicator = CardOptions.NavBarIndicatorPill;
-                CardHost.Of(Session).ApplyCardSettings(pill);
-            }
             using (new CardTestInput.FixedGameViewSize(390, 844))
-            try
             {
                 yield return null;
                 foreach (var (style, mode) in Looks)
@@ -158,7 +150,6 @@ namespace TileStories.Tests
                     yield return CardTestInput.EffectsDone();
                 }
             }
-            finally { if (phase == "pill") CardHost.Of(Session).ApplyCardSettings(shipped); }
         }
 
         [UnityTest, Explicit("prints")]

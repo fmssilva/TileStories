@@ -82,8 +82,7 @@ namespace TileStories.Tests
             AssertPaints(sheet.Stack.HeaderSlot.resolvedStyle.backgroundColor, "--ts-clear", "the title bar");
             var barFace = sheet.Slots.Bar.Drawing.Body.Q<TsVolume>();
             Assert.IsTrue(barFace != null && barFace.FaceColour.a > 0f, "the Navigation Bar's body is a kit surface that paints its own face (U-CL KIT-U4A 4cd4a6ea3: --ts-cmp-navbar-body raised n1; no C# fill)");
-            Assert.IsTrue(CardTokenColours.TryResolve(sheet.Root, "--ts-glass-sheet", out var paper), "precondition: the card's theme holds --ts-glass-sheet");
-            Assert.AreEqual((Color32)paper, (Color32)sheet.Stack.Scroll.resolvedStyle.backgroundColor, "the stack between blocks paints --ts-glass-sheet as the card's style resolves it (DC-10)");
+            AssertPaints(sheet.Stack.Scroll.resolvedStyle.backgroundColor, "--ts-clear", "the stack between blocks (U-KIT-ONE-LOOK: no sheet paper, the blocks wear the one glass)");
             Assert.IsTrue(MiniProbe.Of(Card).Root.ClassListContains("ts-panel--glass"), "the Mini is the kit's glass panel (the kit's own paints are ComponentKitViewTests')");
             AssertPaints(sheet.Overlay.Scrim.resolvedStyle.backgroundColor, "--ts-scrim", "the menu layer's scrim");
             AssertPaints(sheet.Takeover.Root.resolvedStyle.backgroundColor, "--ts-sheet-open", "the full view, the kit's paper page (TsScrollPage.Over, TsScreen.PaperForm)");

@@ -1,0 +1,8 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+timeline_premium_dark_A	-	by-design	screen	poi-card-takeover-screen	ts-screen ts-screen--paper ts-glass-ground ts-card ts-theme-default	0	0	390	844	#000000E8	#00000000	0	-	0	0	0	0
+timeline_premium_dark_A	-	kit-flat	screen	ts-topbar-top	ts-topbar__top ts-surf-top	0	0	390	140	#00000000	#00000000	0		0	0	0	0
+timeline_premium_dark_A	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter card-takeover__chip--icon ts-surf ts-surf--size-round ts-inked ts-surf--raised ts-surf--n2	16	52	54	36	#00000000	#00000000	0		4	1	1	0
+timeline_premium_dark_A	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter card-takeover__chip--icon ts-surf ts-surf--size-round ts-inked ts-chip--on ts-surf--raised ts-surf--chosen ts-surf--n2	78	52	138	36	#00000000	#00000000	0		2	1	1	0
+timeline_premium_dark_A	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter card-takeover__chip--icon ts-surf ts-surf--size-round ts-inked ts-surf--raised ts-surf--n2	224	52	54	36	#00000000	#00000000	0		4	1	1	0
+timeline_premium_dark_A	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter card-takeover__chip--icon ts-surf ts-surf--size-round ts-inked ts-surf--raised ts-surf--n2	286	52	54	36	#00000000	#00000000	0		4	1	1	0
+timeline_premium_dark_A	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter card-takeover__chip--icon ts-surf ts-surf--size-round ts-inked ts-surf--raised ts-surf--n2	348	52	54	36	#00000000	#00000000	0		4	1	1	0

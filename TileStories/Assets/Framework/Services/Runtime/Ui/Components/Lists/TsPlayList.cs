@@ -61,7 +61,7 @@ namespace TileStories.Services
                 row.Tapped += () => Played?.Invoke(index);
                 var end = new VisualElement { name = "end" };
                 end.AddToClassList(Block + "__end");
-                end.Add(new TsIconButton(TsIcons.Play, "glass", "m", () => Played?.Invoke(index)) { name = "play-key" });
+                end.Add(TsTransport.Key(TsIcons.Play, () => Played?.Invoke(index), "play-key"));
                 if (row.About != "") end.Add(new TsChevron(TsChevron.Down, TsChevron.Secondary, () => Open(index, !Rows[index].Expanded)) { name = "open" });
                 row.Trailing = end;
                 Add(row);
@@ -91,7 +91,7 @@ namespace TileStories.Services
                 Rows[i].Progress = on ? Mathf.Clamp01(progress) : -1f;
                 var key = Rows[i].Q<TsIconButton>("play-key");
                 if (key == null) continue;
-                key.Kind = on ? "main" : "glass";
+                key.Act = on ? TsIconButton.MainAct : TsIconButton.SecondaryAct; // md-08: the playing row is marked by its key
                 key.Icon = on && !paused ? TsIcons.Pause : TsIcons.Play;
             }
         }

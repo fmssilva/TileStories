@@ -69,9 +69,9 @@ namespace TileStories.Card
 
         private static Row NewRow()
         {
-            var badge = new TsIconButton(TsIcons.About, "solid", "s") { focusable = false, pickingMode = PickingMode.Ignore };
+            var badge = new TsIconButton(TsIcons.About) { focusable = false, pickingMode = PickingMode.Ignore };
             badge.Query<VisualElement>().ForEach(e => e.pickingMode = PickingMode.Ignore);
-            var row = new Row { Badge = badge, Label = new TsText("", "caption") { Quiet = true }, Value = new TsText("", "label") { Weight = "bold" } };
+            var row = new Row { Badge = badge, Label = new TsText("", "caption"), Value = new TsText("", "label") };
             var beside = new TsBeside(badge);
             beside.Add(row.Label);
             beside.Add(row.Value);

@@ -1,4 +1,5 @@
-// The Navigation bar's look rules, pure: what each item shows, the chosen disc, its colours and Playful's lift.
+// The Navigation bar's pure look rules: what items show, their colours.
+// What each item shows, the chosen disc and its colours: an item's icon, chosen and disc ink from its section colour, or the main bar's.
 namespace TileStories.Services
 {
     public static class NavBarLookRule
@@ -38,7 +39,11 @@ namespace TileStories.Services
             : chosen == ChosenGroup && !string.IsNullOrEmpty(groupColourToken) ? groupColourToken
             : "--ts-accent";
 
-        public static string DiscInk(string chosen, string chosenToken) => chosen == ChosenInk ? "--ts-surface" : InkOn(chosenToken);
+        public static string ItemIcon(string colour) => IconToken(string.IsNullOrEmpty(colour) ? IconNeutral : IconGroup, colour);
+
+        public static string ItemChosen(string colour) => string.IsNullOrEmpty(colour) ? MainChosen : ChosenToken(ChosenGroup, colour);
+
+        public static string DiscInk(string chosen, string chosenToken) => chosen == ChosenInk ? TsTones.InverseInk : InkOn(chosenToken);
 
         public static string LabelToken(bool chosen, bool lit, string iconToken, string chosenToken, string chosenWordsToken) =>
             chosen ? chosenWordsToken ?? chosenToken ?? "--ts-accent"

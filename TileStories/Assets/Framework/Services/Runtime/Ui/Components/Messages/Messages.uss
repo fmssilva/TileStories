@@ -17,6 +17,10 @@
 .ts-message__acts { flex-direction: row; flex-shrink: 0; align-items: center; margin-left: var(--ts-space-2); }
 .ts-message__acts--none { display: none; }
 .ts-message__act { min-height: var(--ts-touch-target); }
+/* the system notice (b4): its plate the inverse tone of the one glass (TsNotice's pick), its words and close in the inverse ink */
+.ts-message--system > .ts-message__text > .ts-type, .ts-message--system > .ts-message__close > .ts-ibtn__disc > .ts-icon { color: var(--ts-system-ink); }
+/* its acts on the same plate: their ink is the button's own form (Buttons.uss, «on the system notice»), the hand line here */
+.ts-style-balloons .ts-message--system > .ts-message__acts > .ts-btn > .ts-frame { --hand-ink: var(--ts-system-ink-2); }
 .ts-message--system { border-left-width: 0; padding-left: var(--ts-space-2); border-top-left-radius: var(--ts-radius-m); border-top-right-radius: var(--ts-radius-m); border-bottom-left-radius: var(--ts-radius-m); border-bottom-right-radius: var(--ts-radius-m); }
 .ts-message--compact { align-self: flex-start; padding-top: 0; padding-bottom: 0; padding-right: var(--ts-space-4); }
 .ts-message--wide { align-self: stretch; }
@@ -82,7 +86,7 @@
     justify-content: center;
 }
 .ts-status-dot.ts-status-dot--disc { width: var(--ts-notice-disc); height: var(--ts-notice-disc); background-color: var(--ts-clear); }
-.ts-status-dot--disc > .ts-status-dot__mark { width: 55%; height: 55%; color: var(--ts-system-bg); }
+.ts-status-dot--disc > .ts-status-dot__mark { width: var(--ts-status-dot-mark-share); height: var(--ts-status-dot-mark-share); color: var(--ts-system-bg); }
 .ts-status-dot--corner { position: absolute; top: 0; right: 0; translate: 30% -30%; }
 .ts-status-dot--status {
     width: var(--ts-status-dot);
@@ -129,8 +133,8 @@
 .ts-status-dot--tone-info { background-color: var(--ts-system-info); }
 .ts-status-dot--tone-warn { background-color: var(--ts-system-warn); }
 .ts-status-dot--tone-ok { background-color: var(--ts-system-ok); }
-.ts-status-dot--stop { width: var(--ts-disc-point); height: var(--ts-disc-point); border-width: var(--ts-line-width); border-color: var(--ts-control-edge); background-color: var(--ts-surface); }
-.ts-status-dot--stop.ts-status-dot--on { width: var(--ts-subrow-dot-chosen); height: var(--ts-subrow-dot-chosen); background-color: var(--ts-accent); border-width: 0; }
+.ts-status-dot--stop { width: var(--ts-disc-point); height: var(--ts-disc-point); border-width: var(--ts-line-width); border-color: var(--ts-control-edge); background-color: var(--ts-clear); }
+.ts-status-dot--stop.ts-status-dot--on { width: var(--ts-subrow-dot-chosen); height: var(--ts-subrow-dot-chosen); border-width: 0; }
 .ts-status-dot--stop > .ts-icon { width: var(--ts-space-4); height: var(--ts-space-4); color: var(--ts-on-accent); }
 .ts-status-dot--stop > .ts-halo { display: none; }
 .ts-status-dot--stop.ts-status-dot--on > .ts-halo { display: flex; }
@@ -169,13 +173,12 @@
 }
 .ts-badge__words { color: var(--ts-accent-text); padding: 0; margin: 0; white-space: nowrap; }
 .ts-badge__check { display: none; width: var(--ts-space-3); height: var(--ts-space-3); margin-right: var(--ts-space-1); color: var(--ts-correct); }
-.ts-badge--tag { border-width: 0; border-top-left-radius: var(--ts-radius-s); border-top-right-radius: var(--ts-radius-s); border-bottom-left-radius: var(--ts-radius-s); border-bottom-right-radius: var(--ts-radius-s); background-color: var(--ts-surf-raised-n2-face); }
+.ts-badge--tag { border-width: 0; border-top-left-radius: var(--ts-radius-s); border-top-right-radius: var(--ts-radius-s); border-bottom-left-radius: var(--ts-radius-s); border-bottom-right-radius: var(--ts-radius-s); background-color: var(--ts-clear); }
 .ts-badge--tag > .ts-badge__words { color: var(--ts-ink); }
-.ts-badge--tag.ts-badge--glass { background-color: var(--ts-surf-raised-n1-face); }
-.ts-badge--tag.ts-badge--glass > .ts-badge__words { color: var(--ts-ink); }
 .ts-media-tile__chip.ts-badge--tag, .ts-itembar__mark.ts-badge--tag { background-color: var(--ts-surf-photo-plate); }
+/* a photo plate is solid (the one listed use of --ts-surf-photo-plate): no glass under it */
+.ts-media-tile__chip.ts-badge--tag > .ts-volume, .ts-itembar__mark.ts-badge--tag > .ts-volume { display: none; }
 .ts-badge--icon > .ts-badge__check { display: flex; color: var(--ts-ink); }
-.ts-badge--tag.ts-badge--glass > .ts-badge__check { color: var(--ts-ink); }
 .ts-badge--soon { border-width: 0; }
 .ts-badge--soon > .ts-badge__check { display: flex; color: var(--ts-gold-ink); }
 .ts-badge--soon > .ts-badge__words { color: var(--ts-gold-ink); }
@@ -221,9 +224,8 @@
     border-top-right-radius: var(--ts-radius-s);
     border-bottom-left-radius: var(--ts-radius-s);
     border-bottom-right-radius: var(--ts-radius-s);
-    background-color: var(--ts-progress-track);
 }
-.ts-progress__seg--read { background-color: var(--ts-accent); }
+/* segments and time spans wear the bar's picks (--ts-el-progress-track / -fill, TsProgress.WearParts); the current segment keeps its mark (K1: its pick) */
 .ts-progress__seg--on { background-color: var(--ts-ink-2); }
 .ts-progress__clock { flex-shrink: 0; margin: 0; padding: 0; color: var(--ts-ink-2); }
 .ts-progress__clock--start { margin-right: var(--ts-space-2); }
@@ -242,9 +244,9 @@
 .ts-progress--time.ts-progress--named { margin-bottom: var(--ts-scrub-clear); }
 .ts-progress__band { height: var(--ts-scrub-band); justify-content: center; }
 .ts-progress__time-track { height: var(--ts-progress-height); }
-.ts-progress__span { position: absolute; top: 0; bottom: 0; margin: auto 0; height: var(--ts-segment-height); overflow: hidden; border-radius: var(--ts-radius-s); background-color: var(--ts-progress-track); }
+.ts-progress__span { position: absolute; top: 0; bottom: 0; margin: auto 0; height: var(--ts-segment-height); overflow: hidden; border-radius: var(--ts-radius-s); }
 .ts-progress__span--current { height: var(--ts-progress-height); }
-.ts-progress__span-fill { position: absolute; left: 0; top: 0; bottom: 0; background-color: var(--ts-accent); }
+.ts-progress__span-fill { position: absolute; left: 0; top: 0; bottom: 0; }
 .ts-progress__knob { position: absolute; top: 0; bottom: 0; margin: auto 0; width: var(--ts-progress-time-knob); height: var(--ts-progress-time-knob); translate: -50% 0; border-radius: var(--ts-radius-round); border-width: var(--ts-progress-time-mark); border-color: var(--ts-on-accent); background-color: var(--ts-accent); }
 .ts-progress__names { height: var(--ts-progress-time-names); }
 .ts-progress__name { position: absolute; top: 0; margin: 0; padding: 0; color: var(--ts-ink); }

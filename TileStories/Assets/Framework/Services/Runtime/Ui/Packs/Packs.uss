@@ -12,9 +12,12 @@
 }
 .ts-downloads--first > .ts-downloads__head { margin-top: var(--ts-space-2); padding-top: 0; border-top-width: 0; }
 .ts-downloads__icon { width: var(--ts-icon-size); height: var(--ts-icon-size); color: var(--ts-accent-text); margin-right: var(--ts-space-2); }
-.ts-downloads__head > .ts-type--heading { color: var(--ts-ink); margin: 0; padding: 0; }
+.ts-downloads__head > .ts-type--heading { margin: 0; padding: 0; }
 /* the row's button at the thumb: the touch target, never the small button's 40 */
 .ts-downloads__row .ts-btn { min-height: var(--ts-touch-target); }
+/* the download's bar under its row (loading or paused), gone otherwise */
+.ts-downloads__progress { margin-top: var(--ts-space-2); }
+.ts-downloads__progress--none { display: none; }
 .ts-downloads__line { margin: var(--ts-space-2) 0 0 0; padding: 0; white-space: normal; }
 /* Where no screen holds it yet (the dev panel, the gallery): on its card surface (TsSurface) */
 .ts-downloads-plate { padding: var(--ts-space-2) var(--ts-space-4) var(--ts-space-4) var(--ts-space-4); margin-top: var(--ts-space-2); }

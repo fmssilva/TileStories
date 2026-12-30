@@ -79,7 +79,10 @@ namespace TileStories.Services
         [UxmlAttribute] public string Kind { get => _kind; set { _kind = Array.IndexOf(Kinds, value) >= 0 ? value : "filter"; TsParts.Modifier(this, Block, Kinds, _kind); } }
         [UxmlAttribute] public bool On { get => ClassListContains(Block + "--on"); set { EnableInClassList(Block + "--on", value); _words.Weight = value ? "bold" : "role"; IconState(); Wear(); } }
 
-        [UxmlAttribute] public bool IconDisc { get => ClassListContains(Block + "--icon-disc"); set => EnableInClassList(Block + "--icon-disc", value); }
+        [UxmlAttribute] public bool IconDisc { get => ClassListContains(Block + "--icon-disc"); set { EnableInClassList(Block + "--icon-disc", value); Disc(); } }
+
+        // The icon's disc is the one glass (TsSurface.GlassGround).
+        private void Disc() { if (_icon != null) TsSurface.GlassGround(_icon, IconDisc); }
 
         [UxmlAttribute]
         public string Icon
@@ -91,6 +94,7 @@ namespace TileStories.Services
                 _icon ??= new TsIcon();
                 _icon.Function = value;
                 IconState();
+                Disc();
                 if (_icon.parent != this) Insert(IndexOf(_words) + (IconAtEnd ? 1 : 0), _icon);
             }
         }
@@ -125,7 +129,7 @@ namespace TileStories.Services
             set
             {
                 if (string.IsNullOrEmpty(value)) { _value?.RemoveFromHierarchy(); _value = null; return; }
-                if (_value == null) { _value = new TsText("", "chip") { UnityBox = true, pickingMode = PickingMode.Ignore, Weight = "bold" }; _value.AddToClassList(Block + "__value"); Add(_value); }
+                if (_value == null) { _value = new TsText("", "chip-label") { UnityBox = true, pickingMode = PickingMode.Ignore }; _value.AddToClassList(Block + "__value"); Add(_value); }
                 _value.Words = value;
             }
         }

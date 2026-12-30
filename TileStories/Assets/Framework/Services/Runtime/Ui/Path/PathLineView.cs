@@ -27,7 +27,18 @@ namespace TileStories.Services
         public bool IsTarget => ClassListContains(TargetClass);
         public bool Shown => style.display == DisplayStyle.Flex;
         public const string CapsuleClass = Block + "--capsule";
-        public bool Capsule { get => ClassListContains(CapsuleClass); set => EnableInClassList(CapsuleClass, value); }
+        // over a picture: the one glass + the raised role effect (the line is a raised capsule on the picture, not a flat plate)
+        public bool Capsule
+        {
+            get => ClassListContains(CapsuleClass);
+            set
+            {
+                if (value == Capsule) return;
+                EnableInClassList(CapsuleClass, value);
+                if (value) TsSurface.Wear(this, SurfaceDepth.Raised);
+                else TsSurface.Bare(this);
+            }
+        }
         public int Pages => _crumb?.Pages ?? 0;
         public bool PlaceCut { get; private set; }
         public bool PreviousCut { get; private set; }
@@ -170,7 +181,7 @@ namespace TileStories.Services
 
         private Label Part(string part)
         {
-            var label = new TsText("", "small") { UnityBox = true, name = Block + "-" + part, pickingMode = PickingMode.Ignore, enableRichText = true, Weight = "bold" };
+            var label = new TsText("", "small-label") { UnityBox = true, name = Block + "-" + part, pickingMode = PickingMode.Ignore, enableRichText = true };
             label.AddToClassList(Block + "__part");
             label.AddToClassList(Block + "__" + part);
             return label;
@@ -180,7 +191,7 @@ namespace TileStories.Services
 
         private VisualElement Step()
         {
-            var step = new TsText(StepWords, "small") { UnityBox = true, pickingMode = PickingMode.Ignore, Weight = "bold" };
+            var step = new TsText(StepWords, "small-label") { UnityBox = true, pickingMode = PickingMode.Ignore };
             step.AddToClassList(Block + "__step");
             return step;
         }

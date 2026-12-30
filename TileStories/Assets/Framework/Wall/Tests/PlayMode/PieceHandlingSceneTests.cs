@@ -467,7 +467,7 @@ namespace TileStories.Tests
             yield return Arrows(got);
             var p = got[0];
             var wall = Session.MarkerSpawnRoot;
-            Assert.AreEqual(PieceControlsView.Chosen, p.Controls.Move.Kind, "the move disc is the chosen one while open");
+            Assert.IsTrue(p.Controls.Move.Strong, "the move disc is the checked one while open (the kit's checked state)");
             Assert.IsTrue(p.Gizmo.HasZ && p.Gizmo.Seen.Count == 6, "in AR: three pairs");
             var c0 = p.Centre;
             yield return DragArrow(p, GizmoAxis.Z, 0, 50f);

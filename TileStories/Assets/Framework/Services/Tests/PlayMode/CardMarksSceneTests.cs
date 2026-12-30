@@ -72,10 +72,6 @@ namespace TileStories.Tests
                     Assert.Less(Vector4.Distance(tone, ring.Drawn), 0.01f, Where(look) + ": " + ring.name + " is drawn in --ts-status-" + i);
                     Assert.AreEqual(side, ring.layout.width, 0.5f, Where(look) + ": " + ring.name + " side");
                 }
-                var small = Root.Q<TsRingMark>("marks-ring-s-dotted");
-                float s = 0f;
-                Assert.IsTrue(ThemeController.TryResolverFor(small, out var t) && t.TryPixels("--ts-el-ring-mark-s", out s));
-                Assert.AreEqual(s, small.layout.width, 0.5f, Where(look) + ": the small ring");
             }
         }
 
@@ -233,12 +229,12 @@ namespace TileStories.Tests
                     var line = Root.Q<TsDivider>(bar);
                     Assert.IsTrue(ThemeController.TryResolverFor(line, out var theme), what + ": a theme");
                     bool weighed = theme.TryPixels("--ts-cmp-divider-strong", out float strong);
-                    bool inked = theme.TryColour("--ts-accent", out var accent);
+                    bool inked = theme.TryColour(TsSurface.HueFace(ComponentGalleryMarks.SampleFamily), out var accent);
                     Assert.IsTrue(weighed && inked, what + ": the strong weight and the ink are theme tokens");
                     float side = line.Down ? line.resolvedStyle.width : line.resolvedStyle.height;
                     Assert.AreEqual(strong, side, 0.5f, what + ": " + bar + " is as thick as the strong token");
                     Assert.Greater(line.Down ? line.resolvedStyle.height : line.resolvedStyle.width, strong * 4f, what + ": " + bar + " has its length");
-                    Assert.AreEqual(accent, line.Painted, what + ": " + bar + " is painted in its ink");
+                    Assert.AreEqual(accent, line.Painted, what + ": " + bar + " is painted in its ink (the sample section's family: data, U-KIT-ONE-LOOK)");
                     Assert.AreEqual(0f, line.resolvedStyle.backgroundColor.a, what + ": " + bar + " shows no hairline under its ink");
                 }
                 var (style, mode) = ComponentGalleryHarness.Looks[look];

@@ -1,6 +1,7 @@
-// The App tab's Helpers demo page (1.2.5): every helper over a wall.
-// Frames over the normal or the interior wall, the screen UI on top (search, dock, nav bar), each helper asked of Helpers: the right edge, a corner,
-// the dock, run lengths 1-2-3-5, the rim light, the light's peak options, Toward with its edge light + the mini-plan beacon, Full / Calm / Reduced, the show frame's 4 uses at 3 moments + Reduced, its card forms (bar, ring, corners zooming a detail); the 3D helpers have their own stage on the running wall (HelpersWorldDemo).
+﻿// The App tab's Helpers demo page (1.2.5): every helper over a wall.
+// Frames over the normal or the interior wall, the home's screen UI on top (the app's search row, dock, main bar), each helper asked of Helpers: the right edge, a corner,
+// the dock, Toward with its edge light + the mini-plan beacon, Full / Calm / Reduced, the show frame's 4 uses at 3 moments + Reduced, its card forms
+// (bar, ring, corners zooming a detail); run lengths, the rim light and the light's peaks sit on the options sheet; the 3D helpers have their own stage on the running wall (HelpersWorldDemo).
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -32,6 +33,7 @@ namespace TileStories.DevTools
         {
             public VisualElement Root, World;
             public Rect Area;
+            public float Height = FrameH;
             public List<Rect> Screen = new();
             public readonly List<System.Action> Moves = new();
         }
@@ -39,36 +41,32 @@ namespace TileStories.DevTools
         public static VisualElement Build(Page page, Texture2D wall)
         {
             var tint = Walls[page];
-            var scroll = new ScrollView(ScrollViewMode.Vertical) { name = "helpers-page", verticalScrollerVisibility = ScrollerVisibility.Hidden, horizontalScrollerVisibility = ScrollerVisibility.Hidden };
+            var scroll = new TsScroll { name = "helpers-page" };
             scroll.AddToClassList("cg-page");
             Add(scroll, "Run at the right edge · ellipse", "helpers-right", wall, tint, false, f => Turn(f, new Rect(Width - 128f, 120f, 116f, 76f), 0f));
             Add(scroll, "Corner under the search (315°)", "helpers-corner", wall, tint, false, f => Turn(f, new Rect(Width - 128f, Bar + 2 * Gap, 116f, 76f), 315f));
             Add(scroll, "Down, the dock open", "helpers-dock", wall, tint, true, f => Turn(f, new Rect(130f, f.Area.yMax - 80f, 116f, 76f), 90f));
-            Add(scroll, "Run length 1 · 2 · 3 · 5", "helpers-lengths", wall, tint, false, Lengths);
-            Add(scroll, "Edge light: rim", "helpers-rim", wall, tint, false, f => Turn(f, new Rect(Width - 128f, 120f, 116f, 76f), 20f, light: HelperLookRule.Rim));
-            foreach (float peak in Peaks)
-                Add(scroll, "Edge light peak " + peak.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) + " (option)", "helpers-peak-" + Mathf.RoundToInt(peak * 100f), wall, tint, false,
-                    f => Turn(f, new Rect(Width - 128f, 120f, 116f, 76f), 0f).Part<EdgeIndicatorView>().Peak = peak);
             Add(scroll, "Toward a place off screen · beacon on the mini-plan", "helpers-beacon", wall, tint, false, Beacon);
             Add(scroll, "Full .09 s · Full .27 s · Calm after one run · Reduced", "helpers-motion", wall, tint, false, Motion);
             foreach (var (words, key, at) in FrameMoments)
                 Add(scroll, "Highlight: the show frame " + words + " · a wall region, a point in a photo, look here, a piece's spot", "helpers-frame-" + key, wall, tint, false,
                     f => Highlights(f, at, key == "reduced"));
             Add(scroll, "Highlight on a card: a block's bar · the ring round a block · the corners on a picture's detail, zoomed", "helpers-card", wall, tint, false, f => CardForms(f, wall));
+            ComponentGalleryOptions.Helpers(scroll, wall, tint);
             return scroll;
         }
 
         private static void CardForms(Frame f, Texture2D wall)
         {
-            var lane = new VisualElement { name = f.Root.name + "-lane", pickingMode = PickingMode.Ignore };
-            Place(lane, 0f, 0f, Width, FrameH);
+            var lane = new TsPanel { name = f.Root.name + "-lane", pickingMode = PickingMode.Ignore }; // a card's blocks sit on its glass, as in the app (W4c)
+            Place(lane, 0f, f.Area.yMin, Width, f.Area.height);
             f.World.Add(lane);
             var block = new TsText("A block the guide shows", "body") { name = f.Root.name + "-block" };
-            Place(block, 28f, f.Area.yMin + 10f, Width - 56f, 48f);
+            Place(block, 28f, 10f, Width - 56f, 48f);
             var ringed = new TsText("A block in a ring", "body") { name = f.Root.name + "-ringed" };
-            Place(ringed, 28f, f.Area.yMin + 70f, Width - 56f, 48f);
+            Place(ringed, 28f, 70f, Width - 56f, 48f);
             var frame = new VisualElement { name = f.Root.name + "-picture-frame" };
-            Place(frame, 28f, f.Area.yMin + 132f, 168f, 96f);
+            Place(frame, 28f, 132f, 168f, 96f);
             frame.style.overflow = Overflow.Hidden;
             var picture = new VisualElement { name = f.Root.name + "-picture", pickingMode = PickingMode.Ignore };
             Place(picture, 0f, 0f, 168f, 96f);
@@ -101,41 +99,50 @@ namespace TileStories.DevTools
             });
         }
 
-        internal static void Add(ScrollView page, string words, string name, Texture2D wall, Vector4 tint, bool dock, System.Action<Frame> fill)
+        internal static void Add(ScrollView page, string words, string name, Texture2D wall, Vector4 tint, bool dock, System.Action<Frame> fill, float height = FrameH)
         {
             page.Add(new TsText(words, "caption") { name = name + "-words" });
-            var f = Phone(name, wall, tint, dock);
+            var f = Phone(name, wall, tint, dock, height);
             page.Add(f.Root);
             fill(f);
             f.Root.RegisterCallback<GeometryChangedEvent>(_ => { foreach (var m in f.Moves) m(); });
             f.Root.schedule.Execute(() => { foreach (var m in f.Moves) m(); }).Every(16);
         }
 
-        internal static Frame Phone(string name, Texture2D wall, Vector4 tint, bool dock)
+        // a demo's wall picture as the glass source: the parts on it see the real wall under them (a plain picture gave TsVolume a wrong ground)
+        internal static VisualElement Wall(Texture2D backdrop, string cls = "cg-pic")
         {
-            var f = new Frame { Root = new VisualElement { name = name, pickingMode = PickingMode.Ignore } };
-            Size(f.Root, Width, FrameH);
+            var wall = new TsGlassSource { Covers = true, pickingMode = PickingMode.Ignore };
+            wall.AddToClassList(cls);
+            if (backdrop != null) wall.Show(backdrop, new Vector4(1f, 1f, 0f, 0f), new Vector4(1f, 1f, 1f, 0f));
+            return wall;
+        }
+
+        internal static Frame Phone(string name, Texture2D wall, Vector4 tint, bool dock, float height = FrameH)
+        {
+            var f = new Frame { Root = new VisualElement { name = name, pickingMode = PickingMode.Ignore }, Height = height };
+            Size(f.Root, Width, height);
             f.Root.style.overflow = Overflow.Hidden;
             f.Root.style.marginBottom = Gap;
             var photo = new TsGlassSource { name = name + "-wall", pickingMode = PickingMode.Ignore };
-            Place(photo, 0f, 0f, Width, FrameH);
-            if (wall != null) photo.Show(wall, Placement(wall), tint);
+            Place(photo, 0f, 0f, Width, height);
+            if (wall != null) photo.Show(wall, Placement(wall, height), tint);
             f.Root.Add(photo);
             f.World = new VisualElement { name = name + "-world", pickingMode = PickingMode.Ignore };
-            Place(f.World, 0f, 0f, Width, FrameH);
+            Place(f.World, 0f, 0f, Width, height);
             f.Root.Add(f.World);
-            var search = new TsField("search", "Search or ask") { name = name + "-search", Context = "chrome" };
-            Place(search, Gap, Gap, Width - 2 * Gap, Bar);
-            f.Root.Add(search);
+            f.Root.Add(ComponentGalleryV12Page.HomeSearch(name, Gap, Gap, Width - 2 * Gap));
             f.Screen.Add(new Rect(Gap, Gap, Width - 2 * Gap, Bar));
-            float navY = FrameH - Bar - 2 * Gap;
+            float navY = height - Bar - 2 * Gap;
             var nav = ComponentGalleryLevel4.MainBar(Gap, navY, Width - 2 * Gap, false, name + "-nav");
+            nav.style.top = StyleKeyword.Auto; // the bar keeps its own height (words under the icons), its foot on the frame's foot
+            nav.style.bottom = Gap;
             f.Root.Add(nav);
             f.Screen.Add(new Rect(Gap, navY, Width - 2 * Gap, Bar + Gap));
             float bottom = navY - Gap;
             if (dock)
             {
-                var shelf = new TsPanel("glass") { name = name + "-dock" };
+                var shelf = new TsPanel() { name = name + "-dock" };
                 Place(shelf, Gap, navY - Bar - Gap, Width - 2 * Gap, Bar);
                 f.Root.Add(shelf);
                 f.Screen.Add(new Rect(Gap, navY - Bar - Gap, Width - 2 * Gap, Bar));
@@ -154,7 +161,7 @@ namespace TileStories.DevTools
             return piece;
         }
 
-        private static HelperHandle Turn(Frame f, Rect at, float deg, int? run = null, string light = null, double? pinned = null, VisualElement host = null)
+        internal static HelperHandle Turn(Frame f, Rect at, float deg, int? run = null, string light = null, double? pinned = null, VisualElement host = null)
         {
             Piece(f, at);
             var h = Helpers.Show(HelperKind.Turn, HelperTarget.On(host ?? f.World, f.Root.name + "-turn-" + deg + "-" + run), Owner);
@@ -168,7 +175,7 @@ namespace TileStories.DevTools
             return h;
         }
 
-        private static void Lengths(Frame f)
+        internal static void Lengths(Frame f)
         {
             int[] runs = { 1, 2, 3, 5 };
             for (int i = 0; i < runs.Length; i++)
@@ -194,7 +201,7 @@ namespace TileStories.DevTools
             {
                 Side = EdgeSide.Left, Point = new Vector2(0f, f.Area.center.y), Area = f.Area, Avoid = f.Screen, Chevron = 1f, Glow = 1f, Plate = 1f,
             }));
-            var panel = new TsPanel("glass") { name = "helpers-plan-panel" };
+            var panel = new TsPanel() { name = "helpers-plan-panel" };
             float side = f.Area.height - 2 * Gap;
             Place(panel, Width - side - Gap, f.Area.yMin + Gap, side, side);
             f.Root.Add(panel);
@@ -231,7 +238,7 @@ namespace TileStories.DevTools
 
         private static void Highlights(Frame f, double at, bool reduced)
         {
-            var lane = new VisualElement { name = f.Root.name + "-lane", pickingMode = PickingMode.Ignore };
+            var lane = new TsPanel { name = f.Root.name + "-lane", pickingMode = PickingMode.Ignore }; // a card's blocks sit on its glass, as in the app (W4c)
             Place(lane, 0f, 0f, Width, FrameH);
             if (reduced) lane.AddToClassList(UiMotion.ReducedClass);
             f.World.Add(lane);
@@ -259,11 +266,11 @@ namespace TileStories.DevTools
             return Mathf.Abs(d.x) >= Mathf.Abs(d.y) ? (d.x >= 0f ? EdgeSide.Right : EdgeSide.Left) : (d.y >= 0f ? EdgeSide.Bottom : EdgeSide.Top);
         }
 
-        private static Vector4 Placement(Texture wall)
+        private static Vector4 Placement(Texture wall, float height)
         {
             float shownW = PictureHeight * wall.width / wall.height;
-            float x = (Width - shownW) * 0.3f, y = (FrameH - PictureHeight) * 0.4f;
-            return new Vector4(Width / shownW, FrameH / PictureHeight, -x / shownW, (PictureHeight - FrameH + y) / PictureHeight);
+            float x = (Width - shownW) * 0.3f, y = (height - PictureHeight) * 0.4f;
+            return new Vector4(Width / shownW, height / PictureHeight, -x / shownW, (PictureHeight - height + y) / PictureHeight);
         }
 
         private static void Size(VisualElement e, float w, float h)

@@ -13,9 +13,9 @@ namespace TileStories.Services
         public static readonly string[] States = { None, Wifi, Loading, Paused, Ready };
 
         private readonly TsIcon _glyph = new(TsIcons.Download) { name = "transfer-glyph", pickingMode = PickingMode.Ignore };
-        private readonly TsText _title = new("", "heading") { name = "transfer-title", pickingMode = PickingMode.Ignore, Weight = "role" };
+        private readonly TsText _title = new("", "heading") { name = "transfer-title", pickingMode = PickingMode.Ignore };
         private readonly TsListRow _row = new("") { name = "transfer-row" };
-        private readonly TsButton _action = new("", "glass", "s") { name = "transfer-action" };
+        private readonly TsButton _action = new("") { Act = TsButton.SecondaryAct, Minor = true, name = "transfer-action" };
         private readonly TsProgress _progress = new("bar", 0f) { name = "transfer-progress" };
         private readonly TsText _note = new("", "small") { name = "transfer-note", pickingMode = PickingMode.Ignore };
         private readonly TsDivider _rule = new() { name = "transfer-divider" };
@@ -24,7 +24,7 @@ namespace TileStories.Services
 
         public TsTransfer() : this("", TsIcons.Download) { }
 
-        public TsTransfer(string title, string icon = TsIcons.Download) : base("glass")
+        public TsTransfer(string title, string icon = TsIcons.Download) : base()
         {
             AddToClassList(Block);
             Pick = ComponentPicks.TransferPlate;

@@ -90,7 +90,7 @@ namespace TileStories.Card
                 TopAlways = BarOn && NavBarRule.Show(_nav.bar) == CardOptions.NavBarShowAlways,
                 TopHidesOnScroll = BarOn && NavBarRule.HideOnScroll(_nav.bar) == CardOptions.NavBarHideDown,
                 BottomNavAfterHero = BarOn && NavBarRule.Show(_nav.bar) == CardOptions.NavBarShowAfterHero,
-                BottomNavFloats = BarOn && NavBarRule.AtBottom(_nav.bar),
+                BottomNavFloats = BarOn,
             };
             var chrome = CardChromeRule.Decide(input);
             var scroll = stack.Scroll;

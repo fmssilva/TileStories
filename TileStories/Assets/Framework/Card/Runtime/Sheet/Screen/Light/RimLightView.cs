@@ -51,11 +51,9 @@ namespace TileStories.Card
             int lit = LitBlockRule.Pick(_blocks, scroll.scrollOffset.y, scroll.contentViewport.layout.height);
             var slotNow = lit >= 0 ? _candidates[lit] : null;
             if (slotNow == null) _reading.Off();
-            else _reading.Light(slotNow, BlockFrame.PartCount, _stack.Sheets.SheetOf(slotNow)?.Family?.Key, DrawnBand);
+            else _reading.Light(slotNow, BlockFrame.PartCount, _stack.Sheets.SheetOf(slotNow)?.Family?.Key);
         }
 
         public void Clear() => _reading.Off();
-
-        private static float DrawnBand(VisualElement slot) => slot?.Q(className: BlockFrame.RimClass)?.resolvedStyle.borderTopWidth ?? 0f;
     }
 }

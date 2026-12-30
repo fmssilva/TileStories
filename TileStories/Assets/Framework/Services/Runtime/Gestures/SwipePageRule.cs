@@ -7,9 +7,9 @@ namespace TileStories.Services
 {
     public static class SwipePageRule
     {
-        public const float MinTravelShare = 0.2f;
-        public const float MinSideways = 2f;
-        public const float EdgeResistance = 0.3f;
+        public const float MinTravelShare = GestureRule.PageMinTravelShare;
+        public const float MinSideways = GestureRule.PageMinSideways;
+        public const float EdgeResistance = GestureRule.PageEdgeResistance;
 
         public static int Direction(Vector2 travel, float pageWidth)
         {

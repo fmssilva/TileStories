@@ -72,6 +72,7 @@ namespace TileStories.Card
             ShowTitle(true);
             ApplyChrome(chrome ?? PageChromeChoice.Both);
             Skeleton.Open(cardMedia, ShownAddress(), kind, origin, CardPath.CardOf(addressOfPage?.Invoke(0)));
+            Cover(true);
             Named(strings);
             _iconKeys.Clear();
             for (int i = 0; i < pageCount; i++)
@@ -142,8 +143,27 @@ namespace TileStories.Card
 
         private string ShownAddress() => PageIndex >= 0 && PageIndex < PageCount ? _addressOfPage?.Invoke(PageIndex) ?? "" : "";
 
+        // The card under an open page is not drawn (U-KIT-LAYERS W4, coordinator A): the page's ground is the one glass over the wall, as every page;
+        // the card stays bound and laid out, and is drawn again as it was the moment the page starts closing.
+        private readonly List<(VisualElement Part, StyleEnum<Visibility> Was)> _covered = new();
+
+        private void Cover(bool on)
+        {
+            foreach (var (part, was) in _covered) part.style.visibility = was;
+            _covered.Clear();
+            if (!on || Root.hierarchy.parent == null) return;
+            var layer = Root.hierarchy.parent;
+            for (int i = 0, at = layer.hierarchy.IndexOf(Root); i < at; i++)
+            {
+                var part = layer.hierarchy[i];
+                _covered.Add((part, part.style.visibility));
+                part.style.visibility = Visibility.Hidden;
+            }
+        }
+
         private void LetGo()
         {
+            Cover(false);
             Skeleton.Pin(null);
             foreach (var chip in _chips) chip.RemoveFromHierarchy();
             _draw = null;

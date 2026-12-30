@@ -141,7 +141,9 @@ namespace TileStories.Wall
             image.preserveAspect = true;
             image.type = Image.Type.Simple;
             image.sprite = ResolveSprite(kind);
-            image.color = new Color(baseTint.r, baseTint.g, baseTint.b, 0f);
+            var clear = baseTint;
+            clear.a = 0f;
+            image.color = clear;
             image.enabled = false;
             return image;
         }

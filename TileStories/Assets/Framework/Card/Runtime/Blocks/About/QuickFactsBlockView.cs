@@ -41,7 +41,7 @@ namespace TileStories.Card
             Root.AddToClassList("card-facts");
             Life = new VisualElement { name = "card-facts-life" };
             Life.AddToClassList("card-facts__life");
-            _lifeLabel = new TsText("", "eyebrow") { Caps = true };
+            _lifeLabel = new TsText("", "eyebrow");
             _lifeLabel.AddToClassList("card-facts__life-label");
             _rail = new TsTimeline(TsTimeline.Events, TsTimeline.Horizontal) { Fit = true };
             _rail.AddToClassList("card-facts__rail");
@@ -111,7 +111,7 @@ namespace TileStories.Card
             {
                 bool big = _variant == BuiltInBlocks.QuickFactsBigNumbers;
                 cell = ((TsGrid)_box).Put(new VisualElement());
-                var l = new TsText(label, "caption") { Quiet = !big };
+                var l = new TsText(label, "caption");
                 var v = new TsText(value, big ? "stat" : "heading");
                 v.AddToClassList("card-facts__value");
                 if (big) { cell.Add(v); cell.Add(l); } else { cell.Add(l); cell.Add(v); }

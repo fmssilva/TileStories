@@ -76,6 +76,16 @@ namespace TileStories.Services
         [UxmlAttribute] public string Icon { get => _icon.Function; set { bool lit = ButtonStateRule.LitByDefault(_icon.Function); _icon.Function = value; _icon.Filled = _kind == "main" && TsIcons.IsPlayback(value); if (ButtonStateRule.LitByDefault(value) != lit) Cta = !lit; ShowState(); ShowWords(); } }
         [UxmlAttribute] public string Kind { get => _kind; set { _kind = Array.IndexOf(Kinds, value) >= 0 ? value : "glass"; TsParts.Modifier(this, Block, Kinds, _kind); _icon.Filled = _kind == "main" && TsIcons.IsPlayback(_icon.Function); ShowState(); } }
         [UxmlAttribute] public string Size { get => _size; set { _size = Array.IndexOf(Sizes, value) >= 0 ? value : "m"; TsParts.Modifier(this, Block, Sizes, _size); } }
+        // Its roles (THE look rule: a client names the role, the kit owns its size): Minor = a control of a part's frame (close, minimise, a
+        // head's or a field's tool, a row's key: the chrome disc); Lead = the lead act of a player or panel (play, again, record: the large disc).
+        public bool Minor { get => _size == "s"; set { if (value) Size = "s"; else if (Minor) Size = "m"; } }
+        public bool Lead { get => _size == "l"; set { if (value) Size = "l"; else if (Lead) Size = "m"; } }
+        // Its rank among the acts (THE look rule, U-KIT-LAYERS W3, as TsButton.Act): main = the chosen disc, secondary = the glass disc
+        // (the default), quiet = no face. Clients pass the rank, never a kind; the kit default maps each rank to its kind here.
+        public const string MainAct = "main", SecondaryAct = "secondary", QuietAct = "quiet";
+        public static readonly string[] Acts = { MainAct, SecondaryAct, QuietAct };
+        public static string KindOf(string act) => act == MainAct ? "main" : act == QuietAct ? "plain" : "glass";
+        [UxmlAttribute] public string Act { get => _kind == "main" ? MainAct : _kind == "plain" ? QuietAct : SecondaryAct; set => Kind = KindOf(value); }
         [UxmlAttribute] public string Context
         {
             get => ClassListContains(Block + "--in-field") ? "field" : ClassListContains(Block + "--in-" + InHead) ? InHead : "chrome";

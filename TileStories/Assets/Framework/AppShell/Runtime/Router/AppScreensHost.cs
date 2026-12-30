@@ -66,10 +66,13 @@ namespace TileStories.AppShell
             var root = _document.rootVisualElement;
             root.pickingMode = PickingMode.Ignore;
             root.AddToClassList(RootClass);
+            root.StretchToParentSize();
             ThemeController.Apply(root);
             AppGlassHost.Attach(root, LayerClass);
-            _ground = Layer(GroundClass);
+            // the ground: the kit's page frame as it is (TsScreen, its ground), shown while a screen covers the wall
+            _ground = Ground(false);
             _ground.pickingMode = PickingMode.Position;
+            _document.rootVisualElement.Add(_ground);
             _screens = Layer(LayerClass);
             PagesLayer = Layer(LayerClass);
             OverlaysLayer = Layer(LayerClass);
@@ -84,8 +87,25 @@ namespace TileStories.AppShell
         {
             var layer = new VisualElement { pickingMode = PickingMode.Ignore };
             layer.AddToClassList(cls);
+            layer.StretchToParentSize();
             _document.rootVisualElement.Add(layer);
             return layer;
+        }
+
+        // The ground: the kit's page frame filling the screen, shown or not
+        private static VisualElement Ground(bool shown)
+        {
+            var ground = new TsScreen { pickingMode = PickingMode.Ignore };
+            ground.AddToClassList(GroundClass);
+            ground.StretchToParentSize();
+            ShowGround(ground, shown);
+            return ground;
+        }
+
+        private static void ShowGround(VisualElement ground, bool shown)
+        {
+            ground.EnableInClassList(GroundOnClass, shown);
+            ground.style.display = shown ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
         private void OnDestroy()
@@ -146,7 +166,7 @@ namespace TileStories.AppShell
             e.style.opacity = 0f;
         }
 
-        public void Cover() => _ground.EnableInClassList(GroundOnClass, true);
+        public void Cover() => ShowGround(_ground, true);
 
         public void Redraw(string key)
         {
@@ -225,7 +245,7 @@ namespace TileStories.AppShell
             _view = null;
             bool wall = key == RouterRule.Main;
             bool covered = Covering;
-            _ground.EnableInClassList(GroundOnClass, !wall);
+            ShowGround(_ground, !wall);
             if (old != null)
             {
                 old.pickingMode = PickingMode.Ignore;
@@ -235,6 +255,7 @@ namespace TileStories.AppShell
             if (wall) return;
             _view = AppScreens.Views.TryGetValue(key, out var make) && make != null ? make() : new VisualElement();
             _view.AddToClassList(ViewClass);
+            _view.StretchToParentSize();
             _screens.Add(_view);
             if (moving && old != null) UiMotion.Enter(_view, EnterPreset);
         }
@@ -244,9 +265,7 @@ namespace TileStories.AppShell
             VisualElement ground = null;
             if (clearing)
             {
-                ground = new VisualElement { pickingMode = PickingMode.Ignore };
-                ground.AddToClassList(GroundClass);
-                ground.AddToClassList(GroundOnClass);
+                ground = Ground(true);
                 ground.AddToClassList(GroundLeavingClass);
                 Root.Insert(Root.IndexOf(_ground) + 1, ground);
             }

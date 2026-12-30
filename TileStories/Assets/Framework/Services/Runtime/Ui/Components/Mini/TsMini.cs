@@ -9,22 +9,22 @@ namespace TileStories.Services
     {
         public new const string Block = "ts-mini";
 
-        private readonly TsIconButton _close = new(TsIcons.Close, "glass", "s") { name = "mini-close" };
+        private readonly TsIconButton _close = new(TsIcons.Close) { Minor = true, name = "mini-close" };
         private readonly TsPressable _open = new(Block + "__open") { name = "mini-open" };
         private readonly VisualElement _pic = new() { name = "mini-pic", pickingMode = PickingMode.Ignore };
-        private readonly TsText _title = new("", "chip") { UnityBox = true, name = "mini-title", pickingMode = PickingMode.Ignore, Weight = "bold", Ellipsis = true };
+        private readonly TsText _title = new("", "chip-label") { UnityBox = true, name = "mini-title", pickingMode = PickingMode.Ignore, Ellipsis = true };
         private readonly TsText _sub = new("", "small") { UnityBox = true, name = "mini-sub", pickingMode = PickingMode.Ignore, Ellipsis = true };
         private readonly VisualElement _controls = new() { name = "mini-controls" };
-        private readonly TsIconButton _end = new(TsIcons.Visit, "glass", "s") { name = "mini-end" };
+        private readonly TsIconButton _end = new(TsIcons.Visit) { Minor = true, name = "mini-end" };
         private readonly TsText _caption = new("", "caption") { UnityBox = true, name = "mini-caption", pickingMode = PickingMode.Ignore };
         private readonly VisualElement _foot = new() { name = "mini-foot" };
         private readonly TsPressable _pop = new(Block + "__pop") { name = "mini-pop" };
         private readonly VisualElement _popPic = new() { name = "mini-pop-pic", pickingMode = PickingMode.Ignore };
         private readonly TsText _popEyebrow = new("", "small") { UnityBox = true, name = "mini-pop-eyebrow", pickingMode = PickingMode.Ignore };
-        private readonly TsText _popTitle = new("", "chip") { UnityBox = true, name = "mini-pop-title", pickingMode = PickingMode.Ignore, Weight = "bold" };
+        private readonly TsText _popTitle = new("", "chip-label") { UnityBox = true, name = "mini-pop-title", pickingMode = PickingMode.Ignore };
         private Action _endTapped;
 
-        public TsMini() : base("glass")
+        public TsMini() : base()
         {
             AddToClassList(Block);
             var row = new VisualElement { name = "mini-row" };
@@ -33,7 +33,7 @@ namespace TileStories.Services
             _close.clicked += () => CloseTapped?.Invoke();
             row.Add(_close);
             _pic.AddToClassList(Block + "__pic");
-            TsMediaFrame.Thumb(_pic, "s");
+            TsMediaFrame.Thumb(_pic);
             _open.Add(_pic);
             var words = new VisualElement { pickingMode = PickingMode.Ignore };
             words.AddToClassList(Block + "__words");
@@ -54,10 +54,10 @@ namespace TileStories.Services
             Add(_foot);
             _caption.AddToClassList(Block + "__caption");
             Add(_caption);
-            TsSurface.Wear(_pop, "card", "s");
+            TsSurface.Wear(_pop);
             Pick = ComponentPicks.MiniBody;
             _popPic.AddToClassList(Block + "__pop-pic");
-            TsMediaFrame.Thumb(_popPic, "s", false);
+            TsMediaFrame.Thumb(_popPic);
             _pop.Add(_popPic);
             var popWords = new VisualElement { pickingMode = PickingMode.Ignore };
             popWords.AddToClassList(Block + "__pop-words");

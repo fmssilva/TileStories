@@ -13,7 +13,7 @@ namespace TileStories.Media
     public sealed class PanoramaPiece
     {
         public const string AspectToken = "--ts-media-pano-aspect";
-        private const float EaseShare = 0.25f;
+        private const float EaseShare = ModelPiece.EaseShare; // the one value (ModelPiece)
         private const float SensorNoiseDegrees = 0.05f;
         private const long SensorMs = 33;
 
@@ -68,7 +68,7 @@ namespace TileStories.Media
             Root.Add(Surface);
             Points = new TsPointLayer { name = "pano-points" };
             Root.Add(Points);
-            PlanTile = new TsPanel("glass") { name = "plan-tile", pickingMode = PickingMode.Ignore };
+            PlanTile = new TsPanel() { name = "plan-tile", pickingMode = PickingMode.Ignore };
             TsStage.Corner(PlanTile, plate: true, offFull: true);
             Plan = new TsMiniPlan();
             TsStage.Plan(Plan);

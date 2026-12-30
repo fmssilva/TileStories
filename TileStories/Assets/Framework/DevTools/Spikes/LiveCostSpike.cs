@@ -163,7 +163,7 @@ namespace TileStories.DevTools
             bool all = row.Technique == Technique.Everything || row.Technique == Technique.EverythingFrozen;
             for (int i = 0; i < row.Panels; i++)
             {
-                var panel = new TsPanel("glass") { Cta = true };
+                var panel = new TsPanel() { Cta = true };
                 panel.style.marginTop = 12;
                 panel.style.flexShrink = 0;
                 var body = Body(i == 0 && (row.Technique == Technique.Figure3D || all));

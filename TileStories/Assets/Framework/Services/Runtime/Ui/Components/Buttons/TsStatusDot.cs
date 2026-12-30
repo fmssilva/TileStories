@@ -56,7 +56,8 @@ namespace TileStories.Services
                 ButtonStates.Wear(this, this, DiscPick, _tone);
                 return;
             }
-            if (_kind != "event") return;
+            // a stop wears the dot's pick like an event (the one glass raised; chosen when on), never a face of its own
+            if (_kind != "event" && _kind != "stop") return;
             var more = (On ? LineMark.Chosen : LineMark.None) | (Cta ? LineMark.Cta : LineMark.None);
             ButtonStates.Wear(this, this, Pick, null, null, more, "round", On);
         }

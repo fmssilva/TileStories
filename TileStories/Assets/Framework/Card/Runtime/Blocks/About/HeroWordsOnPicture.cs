@@ -68,7 +68,8 @@ namespace TileStories.Card
             for (int i = 0; i < _inks.Count; i++)
                 _inks[i] = new Ink(new Rect(_inks[i].Rect.x, _inks[i].Rect.y - rise, _inks[i].Rect.width, _inks[i].Rect.height), _inks[i].Colour, _inks[i].IsWord);
             Rise(rise);
-            LayHalo(halo);
+            // the halo round the words is the kit's (TsText On = "picture", HeaderBlockView.DressWords): no second, mirrored halo here
+            LayHalo(false);
             var box = Layer.contentRect;
             if (_inks.Count == 0 || !(box.width > 0f) || !ThemeController.TryResolverFor(Layer, out var theme) || !theme.TryColour(KitTheme.HeroScrim, out Color colour))
             {

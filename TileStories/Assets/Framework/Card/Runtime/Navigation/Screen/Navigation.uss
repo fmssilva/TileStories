@@ -12,15 +12,6 @@
     bottom: 0;
 }
 
-.card-menu__scrim {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    bottom: 0;
-    background-color: var(--ts-scrim);
-}
-
 .card-menu__panel {
     position: absolute;
     left: 0;
@@ -51,9 +42,6 @@
 .nav-contents__section-words {
     margin: 0;
     padding: 0;
-    font-size: var(--ts-size-caption);
-    -unity-font-style: bold;
-    color: var(--ts-ink-2);
 }
 
 /* Rows = Sections First (_3.2 step 13): the title is the card's compact row (CardParts.uss card-compact*), the whole width of the list */
@@ -71,21 +59,10 @@
 .card-pager__peek {
     position: absolute;
     justify-content: center;
-    background-color: var(--ts-surface-2);
-    border-color: var(--ts-line);
-}
-
-.card-pager__peek--next {
-    border-left-width: var(--ts-line-width);
-    border-top-left-radius: var(--ts-radius-m);
-    border-bottom-left-radius: var(--ts-radius-m);
 }
 
 .card-pager__peek--back {
     align-items: flex-end;
-    border-right-width: var(--ts-line-width);
-    border-top-right-radius: var(--ts-radius-m);
-    border-bottom-right-radius: var(--ts-radius-m);
 }
 
 .card-pager__peek-row {
@@ -104,9 +81,6 @@
 }
 
 .card-pager__peek-words {
-    font-size: var(--ts-size-heading);
-    -unity-font-style: bold;
-    color: var(--ts-ink);
     white-space: nowrap;
     margin: 0 var(--ts-space-2);
     padding: 0;

@@ -1,5 +1,5 @@
 // The Veil: the mode's glass over what lies under a piece.
-// It fills its parent; glass by default (every panel's veil), scrim: the sheet's dim.
+// It fills its parent; glass by default (every panel's veil) = the one glass drawn by its volume (TsSurface.Glass, U-KIT-LAYERS), scrim: the sheet's dim.
 using System;
 using UnityEngine.UIElements;
 
@@ -21,6 +21,6 @@ namespace TileStories.Services
             Form = form;
         }
 
-        [UxmlAttribute] public string Form { get => _form; set { _form = Array.IndexOf(Forms, value) >= 0 ? value : "glass"; TsParts.Modifier(this, Block, Forms, _form); } }
+        [UxmlAttribute] public string Form { get => _form; set { _form = Array.IndexOf(Forms, value) >= 0 ? value : "glass"; TsParts.Modifier(this, Block, Forms, _form); TsSurface.Glass(this, _form == "glass"); } }
     }
 }

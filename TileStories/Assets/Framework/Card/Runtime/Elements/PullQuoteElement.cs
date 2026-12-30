@@ -1,4 +1,4 @@
-// The pull quote element: mark, quoted words, who said it.
+﻿// The pull quote element: mark, quoted words, who said it.
 // The words are TsText quote on the row's Size, the attribution a TsText caption; tone colours the mark and the bar, the words stay ink.
 // Centred by default; the mark asks the Quote icon by function.
 using UnityEngine.UIElements;
@@ -30,7 +30,7 @@ namespace TileStories.Card
             Quote.Root.AddToClassList(ElementStyle.DisplayClass);
             Attribution = new TsText("", "caption") { name = "ts-el-quote-attribution", pickingMode = PickingMode.Ignore };
             Attribution.AddToClassList("ts-el-pull-quote__attribution");
-            Bar = new TsDivider(TsDivider.Track) { name = "ts-el-quote-bar", Strong = true, pickingMode = PickingMode.Ignore };
+            Bar = new TsDivider(TsDivider.Track) { name = "ts-el-quote-bar", pickingMode = PickingMode.Ignore };
             Bar.AddToClassList("ts-el-pull-quote__bar");
             Root.Add(Mark);
             Root.Add(Quote.Root);
@@ -73,7 +73,7 @@ namespace TileStories.Card
             Quote.Bind(GlossaryMarkup.Paragraphs(read.ItemText(_row.Data, BuiltInElements.TextField)), _context.Block?.Glossary);
             Attribution.Words = read.ItemText(_row.Data, BuiltInElements.AttributionField);
             Attribution.style.display = Attribution.Words.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
-            Bar.Ink = BarInkOf(_context.StyleOf(BuiltInElements.ToneStyle, _row), _context.FamilyToken);
+            Bar.Colour = BarInkOf(_context.StyleOf(BuiltInElements.ToneStyle, _row), _context.FamilyToken);
             Unpaint();
             if (ElementStyle.IsFamilyTone(_row, _context)) _tint.Ink(Mark, _context.FamilyToken);
         }

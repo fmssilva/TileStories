@@ -564,7 +564,7 @@ namespace TileStories.Card
         {
             var pool = compact ? _compactSlots : _slots;
             if (pool.Count > 0) return pool.Pop();
-            var slot = new Slot { Root = new VisualElement(), Heading = new TsText("", "eyebrow") { Caps = true } };
+            var slot = new Slot { Root = new VisualElement(), Heading = new TsText("", "eyebrow") };
             slot.Root.AddToClassList("card-block-slot");
             slot.Heading.AddToClassList("card-block-heading");
             BlockFrame.Build(slot.Root);

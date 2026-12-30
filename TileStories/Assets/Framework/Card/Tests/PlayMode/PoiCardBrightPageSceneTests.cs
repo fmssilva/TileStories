@@ -227,8 +227,8 @@ namespace TileStories.Tests
             System.IO.File.WriteAllText(TestEvidence.PathFor(Domain, "ground.txt"), string.Join("\n", report) + "\n");
         }
 
-        // Past the hero, nothing of its words -- nor of their halo copies -- has a rect in the view; at rest they are there, the halo copies
-        // drawing the halo twins (the display face's for the title, the body's for the rest)
+        // Past the hero, nothing of its words has a rect in the view; at rest they are there. The halo is the kit's own (TsText On "picture"):
+        // no mirrored back labels are laid any more (U-KIT-LAYERS C1 W3: one halo)
         [UnityTest]
         public IEnumerator PastTheHero_NoHeroWordNorHaloCopy_IsInView_AndTheHaloCopiesDrawTheHaloTwins()
         {
@@ -236,16 +236,7 @@ namespace TileStories.Tests
             var header = Stack.HeaderView;
             Assert.IsNotNull(header, "precondition: the card has its header");
             var halo = header.Words.HaloLabels;
-            Assert.Greater(halo.Count, 2, "precondition: the hero's words have their halo copies");
-            var display = header.HeroPart.Query<Label>(className: "card-hero__title").First();
-            foreach (var copy in halo)
-            {
-                FontAsset font = copy.resolvedStyle.unityFontDefinition.fontAsset;
-                Assert.IsNotNull(font, "the halo copy of '" + copy.text + "' has a face");
-                Assert.IsTrue(font.name.EndsWith(" UITK Halo"), "the halo copy of '" + copy.text + "' draws a halo twin (" + font.name + ")");
-                bool title = copy.text == display.text;
-                Assert.AreEqual(title, font.name.StartsWith("Fraunces"), "'" + copy.text + "': the twin of its own face");
-            }
+            Assert.AreEqual(0, halo.Count, "no mirrored halo copies: the kit's halo on the words is the only one");
             var view = Scroll.contentViewport.worldBound;
             var words = header.HeroPart.Query<Label>().ToList().Where(l => !string.IsNullOrWhiteSpace(l.text)).ToList();
             Assert.IsTrue(words.Any(l => l.worldBound.Overlaps(view)), "precondition: at rest the hero's words are in view");

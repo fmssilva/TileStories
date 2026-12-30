@@ -424,7 +424,8 @@ namespace TileStories.AppShell
         // quick icons (one page, one question); the profile's options, the wall's languages and its first named place (the preview)
         public static ChooseView MakeChoose(string question)
         {
-            var all = new List<string>(_state != null && _state.Pages != null ? _state.Pages.Questions : new List<string>());
+            // no run yet (the App tab's demo page): the questions the settings show, as a run would take them (demo = app, U-KIT-LAYERS W4c)
+            var all = new List<string>(_state != null && _state.Pages != null ? _state.Pages.Questions : ChooseRule.Questions(Settings.onboarding, AppScreens.Current.Sections));
             bool onPage = question != "" && question[0] == '@';
             var qs = question == "" ? all : onPage ? ChooseRule.OnPage(all, AppScreens.Current.Sections, question.Substring(1)) : new List<string> { question };
             var ctx = AppProfileHost.Context();

@@ -16,9 +16,6 @@ namespace TileStories.Find
         [Tooltip("The wall whose POIs this UI searches")]
         [SerializeField] private WallSession wallSession;
 
-        [Tooltip("SearchUI.uss: every layout and colour of the search UI")]
-        [SerializeField] private StyleSheet styleSheet;
-
         private UIDocument _document;
         private VisualElement _root;
         private VisualElement _top;
@@ -43,11 +40,10 @@ namespace TileStories.Find
 
         public VisualElement Root => _root;
 
-        public void Bind(WallSession session, StyleSheet sheet = null)
+        public void Bind(WallSession session)
         {
             Unsubscribe();
             wallSession = session;
-            if (sheet != null) styleSheet = sheet;
             if (isActiveAndEnabled) Subscribe();
         }
 
@@ -138,41 +134,40 @@ namespace TileStories.Find
         {
             if (_root != null) return;
             _document = GetComponent<UIDocument>();
-            _root = new VisualElement { name = "search-ui", pickingMode = PickingMode.Ignore };
-            _root.AddToClassList("search-ui");
-            if (styleSheet != null) _root.styleSheets.Add(styleSheet);
+            // the kit's screen over the world (TsScreen, over form): its safe area holds the top column, then the minimap at the right
+            var screen = new TsScreen(TsScreen.OverForm) { name = "search-ui", pickingMode = PickingMode.Ignore };
+            _root = screen;
 
             var top = _top = new VisualElement { name = "search-top", pickingMode = PickingMode.Ignore };
-            top.AddToClassList("search-top");
-            var bottom = new VisualElement { name = "search-bottom", pickingMode = PickingMode.Ignore };
-            bottom.AddToClassList("search-bottom");
+            screen.Safe.Add(top);
 
-            Minimap = new MinimapView(_root);
-            _root.Add(bottom);
-            _root.Add(top);
-
+            // the kit's search row (TsTopBar.WearSearch) over the wall: the field takes the room left, the gear and AR discs stay whole
             var row = _row = new VisualElement { name = "search-row", pickingMode = PickingMode.Ignore };
-            row.AddToClassList("search-row");
             row.AddToClassList(TsSurface.OverWorldClass);
+            row.AddToClassList(TsTopBar.SearchWorldClass);
             top.Add(row);
             SearchBar = new SearchOverlayView(row);
             TopTrailing = new VisualElement { name = "search-trailing", pickingMode = PickingMode.Ignore };
-            TopTrailing.AddToClassList("search-trailing");
+            TopTrailing.style.flexDirection = FlexDirection.Row;
+            TopTrailing.style.alignItems = Align.Center;
             row.Add(TopTrailing);
+            TsTopBar.WearSearch(row, SearchBar.Field, TopTrailing);
             ViewModes = new ViewModeControl(top);
             Tray = new FilterTrayView(top);
             List = new ResultsListView(top);
+            Minimap = new MinimapView(screen.Safe);
+            Minimap.Root.style.alignSelf = Align.FlexEnd;
 
             SearchBar.QueryChanged += q => { Query = q; Refresh(); };
             SearchBar.Submitted += q => { _recent?.Add(q); LogTextSearch(q); };
             SearchBar.FiltersPressed += () => Tray.SetOpen(!Tray.IsOpen);
             SearchBar.MicPressed += () => { if (Voice != null && Voice.IsAvailable) Voice.StartVoiceSearch(); else VoiceElsewhere?.Invoke(); };
             Tray.Changed += () => { AppMetrics.Log("search", "use", "filter"); Refresh(); };
+            Tray.Closed += () => Tray.SetOpen(false);
             ViewModes.Changed += _ => ApplyPanels();
 
             ThemeController.Apply(_document.rootVisualElement);
             _document.rootVisualElement.Add(_root);
-            _root.RegisterCallback<GeometryChangedEvent>(_ => SafeAreaHelper.ApplyAsOffsets(_root));
         }
 
         private void OnWordsChanged()
@@ -223,7 +218,7 @@ namespace TileStories.Find
         {
             if (_top == null) return;
             var value = right > 0f && !float.IsNaN(right) ? new StyleLength(right) : new StyleLength(StyleKeyword.Null);
-            if (_top.style.right != value) _top.style.right = value;
+            if (_top.style.marginRight != value) _top.style.marginRight = value;
         }
 
         public bool TopShown => _top != null && _top.resolvedStyle.display != DisplayStyle.None;

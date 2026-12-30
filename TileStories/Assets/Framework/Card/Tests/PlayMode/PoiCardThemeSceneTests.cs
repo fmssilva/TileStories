@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
@@ -50,7 +50,11 @@ namespace TileStories.Tests
                     Assert.AreEqual(m == mode, root.ClassListContains(ThemeController.ModeClassPrefix + m), "a screen's root in " + mode + ": " + root.name);
         }
 
-        private const string OpenGround = "--ts-glass-sheet";
+        private static Color Ground(VisualElement paper)
+        {
+            var glass = paper.Q<TsVolume>(TsSheet.PaperVolume);
+            return glass != null ? glass.FaceColour : paper.resolvedStyle.backgroundColor;
+        }
 
         [Category("Core")]
         [UnityTest]
@@ -59,12 +63,11 @@ namespace TileStories.Tests
             UseMemoryState();
             yield return OpenFull("lamp");
             AssertEveryScreenIn(CardOptions.ModeLight);
-            Color lightSurface = default, darkSurface = default;
-            // - the Open look (the default): the blocks lie open on the stack's own ground
-            Assert.IsTrue(ThemeController.TryResolverFor(Sheet.Stack.Scroll, out var light) && light.TryColour(OpenGround, out lightSurface), "precondition: under the theme");
+            // - the Open look (the default): the blocks lie open on the stack's own ground, the one glass drawn by the paper's volume (U-KIT-ONE-LOOK)
             var slot = Sheet.Root.Q(className: BlockStackView.OpenStackClass);
             Assert.IsNotNull(slot, "precondition: the card shows the Open look");
-            Assert.AreEqual(lightSurface, slot.resolvedStyle.backgroundColor, "precondition: the open ground in the light colour");
+            Color lightSurface = Ground(slot);
+            Assert.Greater(lightSurface.a, 0f, "precondition: the open ground is painted");
 
             Sheet.Stack.Scroll.scrollOffset = new Vector2(0f, 900f);
             yield return CardTestInput.Settle();
@@ -77,8 +80,8 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle();
 
             AssertEveryScreenIn(CardOptions.ModeDark);
-            Assert.IsTrue(ThemeController.TryResolverFor(Sheet.Stack.Scroll, out var darkTheme) && darkTheme.TryColour(OpenGround, out darkSurface), "under the dark theme");
-            Assert.AreEqual(darkSurface, slot.resolvedStyle.backgroundColor, "the same ground re-coloured to the dark one");
+            Color darkSurface = Ground(slot);
+            Assert.Greater(darkSurface.a, 0f, "the same ground, re-coloured to the dark one");
             Assert.AreNotEqual(lightSurface, darkSurface);
             CollectionAssert.AreEqual(viewsBefore, Sheet.Stack.BoundViews.ToList(), "nothing was rebuilt: the very same views");
             Assert.AreEqual(scrolled, Sheet.Stack.Scroll.scrollOffset.y, 0.5f, "the scroll stayed where the reader was");

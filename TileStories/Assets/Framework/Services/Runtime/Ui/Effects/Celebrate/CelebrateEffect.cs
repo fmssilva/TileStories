@@ -119,7 +119,7 @@ namespace TileStories.Services
                 }
                 if (form == CelebrateRule.Stars)
                 {
-                    _panel = new TsPanel("glass") { name = "goal-panel", pickingMode = PickingMode.Position, Pick = ComponentPicks.Search };
+                    _panel = new TsPanel() { name = "goal-panel", pickingMode = PickingMode.Position, Pick = ComponentPicks.Search };
                     _panel.AddToClassList(Block + "__panel");
                     var title = new TsText(AppWords.Get("celebrate_goal"), "title") { name = "goal-words", pickingMode = PickingMode.Ignore };
                     Words = title;
@@ -142,7 +142,7 @@ namespace TileStories.Services
                         _medal.generateVisualContent += DrawMedal;
                         _group.Add(_medal);
                     }
-                    var chip = new TsBadge(AppWords.Get(form == CelebrateRule.Medal ? "celebrate_route" : "celebrate_goal"), "tag") { name = "chip", Glass = true, pickingMode = PickingMode.Ignore };
+                    var chip = new TsBadge(AppWords.Get(form == CelebrateRule.Medal ? "celebrate_route" : "celebrate_goal"), "tag") { name = "chip", pickingMode = PickingMode.Ignore };
                     chip.AddToClassList(Block + "__chip");
                     _group.Add(chip);
                     Words = chip.Text;

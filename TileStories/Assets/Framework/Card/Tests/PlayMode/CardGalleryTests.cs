@@ -144,10 +144,7 @@ namespace TileStories.Tests
             Assert.IsTrue(disc.ClassListContains(TsIconButton.Block + "__disc"), "the X sits in its disc");
             Assert.AreEqual(CardTestInput.TokenPx("--ts-chrome-disc"), disc.worldBound.width, 0.5f, "a 36 pt disc");
             Assert.AreEqual(sheet.CloseButton.worldBound.center.x, disc.worldBound.center.x, 0.5f, "centred in its touch target");
-            if (onHero)
-            {
-                Assert.IsTrue(sheet.Head.OverMedia, "AT-65: over the picture the bar wears its media ink, the X on it");
-            }
+            Assert.IsFalse(sheet.Head.OverMedia, "U-KIT-ONE-LOOK: the card sets no look on its head; over the picture it is the kit's top bar as anywhere");
 
             var seen = new System.Collections.Generic.List<(VisualElement Ink, VisualElement Area)>();
             if (header.BarTitleShown) seen.Add((title, title));

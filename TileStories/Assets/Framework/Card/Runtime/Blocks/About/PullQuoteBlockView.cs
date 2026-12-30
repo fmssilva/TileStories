@@ -29,9 +29,9 @@ namespace TileStories.Card
             _minimal = new CardTextView("card-quote__paragraph", TsText.Block, TsText.Block + "--body", TsText.Block + "--italic");
             _beside = new TsBeside(new TsDivider(TsDivider.Track, true));
             Root.Add(_beside);
-            Author = new TsText("", "caption") { Weight = "bold" };
+            Author = new TsText("", "caption-label");
             Author.AddToClassList("card-quote__author");
-            Source = new TsText("", "caption") { Quiet = true };
+            Source = new TsText("", "caption");
             Source.AddToClassList("card-quote__source");
             Attribution = new VisualElement();
             Attribution.AddToClassList("card-quote__attribution");

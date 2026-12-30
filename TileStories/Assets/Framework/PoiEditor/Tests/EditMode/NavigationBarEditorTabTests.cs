@@ -98,6 +98,8 @@ namespace TileStories.Editor.Tests
             foreach (string gone in new[] { "Corner Radius", "Side Margin", "Height", "Fill Opacity", "Border", "Shadow", "Slide Indicator",
                 "Enlarge Chosen Icon", "Other Groups' Colour" })
                 CollectionAssert.DoesNotContain(RowTitles, gone, gone + ": not one of v5's options");
+            foreach (string look in new[] { "Position", "Shape", "Fill", "Indicator", "Chosen Icon", "Labels", "Icon Colour", "Chosen Colour", "Bold Chosen Icon" })
+                CollectionAssert.DoesNotContain(RowTitles, look, look + ": the bar's look is the App tab's (U-KIT-ONE-LOOK)");
             var oldElements = new[] { "Top Bar", "Bottom Bar", "Menu", "Floating Button", "Edge", "Auto Nav Block", "Preset", "Show Counts", "Bar Slots" };
             foreach (string gone in oldElements)
                 CollectionAssert.DoesNotContain(RowTitles, gone, "on: no " + gone + " row (retired or kept for a rebuild, _3.3 R1)");
@@ -135,12 +137,11 @@ namespace TileStories.Editor.Tests
         }
 
         [UnityTest]
-        public IEnumerator AnOldConfig_DrawsItsUnderTitleAsTop_AndDrawingNeverRewritesIt_APickWritesOnlyItsRow()
+        public IEnumerator AnOldConfig_DrawingNeverRewritesIt_APickWritesOnlyItsRow()
         {
             OpenNavigation();
             Pick(() =>
             {
-                Nav.bar.position = CardOptions.NavBarUnderTitle;
                 Nav.bar.hide_on_scroll = "anything";
             });
             yield return Draw();
@@ -148,23 +149,10 @@ namespace TileStories.Editor.Tests
             int stepsBefore = _window.UndoStepsLeft;
             yield return Draw();
             yield return Draw();
-            Assert.AreEqual(before, JsonUtility.ToJson(Nav.bar), "two draws of an old bar write nothing (under_title stays as written)");
+            Assert.AreEqual(before, JsonUtility.ToJson(Nav.bar), "two draws of an old bar write nothing (an unknown value stays as written)");
             Assert.AreEqual(stepsBefore, _window.UndoStepsLeft, "...and add no undo step");
             var picks = new (string Row, System.Action Edit, System.Func<bool> Took)[]
             {
-                ("Position", () => Nav.bar.position = CardOptions.NavBarTop, () => !NavBarRule.AtBottom(Nav.bar)),
-                ("Shape", () => Nav.bar.shape = CardOptions.NavBarFullWidth, () => !NavBarRule.Floating(Nav.bar)),
-                ("Fill", () => Nav.bar.fill = CardOptions.NavBarClear, () => NavBarRule.Fill(Nav.bar) == CardOptions.NavBarClear),
-                ("Indicator", () => Nav.bar.indicator = CardOptions.NavBarIndicatorUnderline,
-                    () => NavBarRule.Indicator(Nav.bar) == CardOptions.NavBarIndicatorUnderline),
-                ("Chosen Icon", () => Nav.bar.chosen_icon = CardOptions.NavBarChosenIconPlain,
-                    () => NavBarRule.ChosenIcon(Nav.bar) == CardOptions.NavBarChosenIconPlain),
-                ("Labels", () => Nav.bar.labels = CardOptions.NavBarLabelsIcon, () => NavBarRule.Labels(Nav.bar) == CardOptions.NavBarLabelsIcon),
-                ("Icon Colour", () => Nav.bar.icon_color = CardOptions.NavBarIconNeutral,
-                    () => NavBarRule.IconColour(Nav.bar) == CardOptions.NavBarIconNeutral),
-                ("Chosen Colour", () => Nav.bar.selected_color = CardOptions.NavBarColourInk,
-                    () => NavBarRule.SelectedColour(Nav.bar) == CardOptions.NavBarColourInk),
-                ("Bold Chosen Icon", () => Nav.bar.bold_selected = false, () => !NavBarRule.BoldChosen(Nav.bar)),
                 ("Show", () => Nav.bar.show = CardOptions.NavBarShowAfterHero, () => NavBarRule.Show(Nav.bar) == CardOptions.NavBarShowAfterHero),
                 ("Hide While Scrolling", () => Nav.bar.hide_on_scroll = CardOptions.NavBarHideDown, () => NavBarRule.HidesWhileScrolling(Nav.bar)),
                 ("Sticky Action", () => Nav.bar.sticky_action = CardOptions.NavBarStickyShown,

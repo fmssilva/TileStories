@@ -18,26 +18,25 @@ namespace TileStories.DevTools
             " pt before it scrolls · Menu hold: " + LongPress.Seconds + " s, " + LongPress.Slop + " pt · Double tap: " + PinchRule.DoubleTapSeconds +
             " s · Ctrl + wheel: twice per " + GestureRule.WheelNotchesPerDoubling + " notches";
 
-        public static VisualElement Build()
+        public static VisualElement Build(Texture2D backdrop = null)
         {
-            var scroll = new ScrollView(ScrollViewMode.Vertical) { name = PageName, verticalScrollerVisibility = ScrollerVisibility.Hidden, horizontalScrollerVisibility = ScrollerVisibility.Hidden };
+            var scroll = new TsScroll { name = PageName };
             scroll.AddToClassList("cg-page");
             scroll.Add(new TsText(Thresholds, "caption") { name = "gestures-thresholds" });
-            scroll.Add(Swipe());
-            scroll.Add(Press());
-            scroll.Add(Pinch());
-            scroll.Add(Carry(scroll));
+            scroll.Add(Swipe(backdrop));
+            scroll.Add(Press(backdrop));
+            scroll.Add(Pinch(backdrop));
+            scroll.Add(Carry(scroll, backdrop));
             return scroll;
         }
 
-        private static VisualElement Section(string title, string name, out VisualElement stage, out TsText said)
+        private static VisualElement Section(string title, string name, Texture2D backdrop, out VisualElement stage, out TsText said)
         {
             var section = new VisualElement { name = name };
             section.AddToClassList("cg-section");
             section.Add(new TsText(title, "eyebrow"));
-            stage = new VisualElement { name = name + "-stage" };
-            stage.AddToClassList("cg-tap-stage");
-            TsSurface.Wear(stage, SurfaceDepth.Sunk);
+            stage = ComponentGalleryPages.Picture(backdrop, "cg-tap-stage"); // the wall the gesture's part sits on, never a stand-in sunk plate
+            stage.name = name + "-stage";
             section.Add(stage);
             said = new TsText("", "caption") { name = name + "-said" };
             section.Add(said);
@@ -46,15 +45,14 @@ namespace TileStories.DevTools
 
         private static VisualElement Thing(string name)
         {
-            var thing = new VisualElement { name = name, pickingMode = PickingMode.Ignore };
+            var thing = new TsPanel { name = name, pickingMode = PickingMode.Ignore }; // a kit panel the gesture moves, never a drawn stand-in
             thing.AddToClassList("cg-tap-cell");
-            TsSurface.Wear(thing, SurfaceDepth.Raised);
             return thing;
         }
 
-        private static VisualElement Swipe()
+        private static VisualElement Swipe(Texture2D backdrop)
         {
-            var section = Section("Swipe: sideways past the slop is the strip's; up or down stays the page's", "gestures-swipe", out var stage, out var said);
+            var section = Section("Swipe: sideways past the slop is the strip's; up or down stays the page's", "gestures-swipe", backdrop, out var stage, out var said);
             var thing = Thing("gestures-swipe-thing");
             stage.Add(thing);
             var swipe = Gesture.Swipe(stage, SwipeGrabRule.ClaimsPointer);
@@ -64,10 +62,10 @@ namespace TileStories.DevTools
             return section;
         }
 
-        private static VisualElement Press()
+        private static VisualElement Press(Texture2D backdrop)
         {
-            var section = Section("Press: the finger is the key's at once (a sheet, a piece's size)", "gestures-press", out var stage, out var said);
-            var key = new TsIconButton(TsIcons.Scale, "glass", "m") { name = "gestures-press-key" };
+            var section = Section("Press: the finger is the key's at once (a sheet, a piece's size)", "gestures-press", backdrop, out var stage, out var said);
+            var key = new TsIconButton(TsIcons.Scale) { name = "gestures-press-key" };
             stage.Add(key);
             var press = Gesture.Press(key, trickle: true, leftOnly: false);
             press.Swallows = false;
@@ -77,9 +75,9 @@ namespace TileStories.DevTools
             return section;
         }
 
-        private static VisualElement Pinch()
+        private static VisualElement Pinch(Texture2D backdrop)
         {
-            var section = Section("Pinch-pan: two fingers or Ctrl + wheel size it; enlarged, one finger moves it; a double tap puts it back", "gestures-pinch", out var stage, out var said);
+            var section = Section("Pinch-pan: two fingers or Ctrl + wheel size it; enlarged, one finger moves it; a double tap puts it back", "gestures-pinch", backdrop, out var stage, out var said);
             var thing = Thing("gestures-pinch-thing");
             stage.Add(thing);
             float scale = 1f;
@@ -98,9 +96,9 @@ namespace TileStories.DevTools
             return section;
         }
 
-        private static VisualElement Carry(ScrollView page)
+        private static VisualElement Carry(ScrollView page, Texture2D backdrop)
         {
-            var section = Section("Hold-carry: hold to lift it and carry it; a drag before the hold scrolls the page", "gestures-carry", out var stage, out var said);
+            var section = Section("Hold-carry: hold to lift it and carry it; a drag before the hold scrolls the page", "gestures-carry", backdrop, out var stage, out var said);
             var token = Thing("gestures-carry-token");
             token.pickingMode = PickingMode.Position;
             stage.Add(token);

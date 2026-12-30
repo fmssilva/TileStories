@@ -40,7 +40,7 @@ namespace TileStories.Editor.Tests
                     var r = asset.ResolverFor(mode, picks);
                     foreach (var name in ThemeTableImport.Retired)
                         Assert.IsFalse(r.TryColour(name, out _), mode + " " + string.Join("+", picks) + ": the retired " + name);
-                    Assert.IsTrue(r.TryColour("--ts-surf-raised-n2-face", out _), mode + " " + string.Join("+", picks) + ": the disc face");
+                    Assert.IsTrue(SurfaceRule.TryGlass(r, SurfaceRule.GlassTint, out _), mode + " " + string.Join("+", picks) + ": the disc face (the one glass)");
                 }
         }
 

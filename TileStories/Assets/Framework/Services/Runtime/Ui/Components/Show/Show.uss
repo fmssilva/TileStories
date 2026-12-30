@@ -1,6 +1,6 @@
 /* The App tab's «Demo hand» layer (TsDemoHand, DC-218): the hand, its trail, the ring and the pill are painted; these are its two boxes. */
 .ts-demo-hand__veil {
-    opacity: 0;
+    display: none;
 }
 
 .ts-demo-hand__label {

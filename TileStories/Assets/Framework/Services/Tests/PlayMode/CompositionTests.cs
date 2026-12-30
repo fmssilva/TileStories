@@ -53,10 +53,11 @@ namespace TileStories.Tests
             ["(b) tap outside a kit control | VisualElement .ts-point-list__entry"] = "Kit: the point rows' open/close tap (TsPointList, U-KIT-ITEM)",
             ["(b) tap outside a kit control | TsText .unity-text-element .unity-label .ts-type in .ts-item-panel__section"] = "Media: transcript lines seek on tap; proposal: a kit read-along list (TsReadAlong lines)",
             ["(b) tap outside a kit control | TsText .unity-text-element .unity-label .ts-type in .guide-panel__head-words"] = "Guide domain: the head words open the panel; its round",
-            ["(b) tap outside a kit control | TsPanel .ts-panel .ts-panel--solid .ts-surface in .ts-point-list"] = "Kit: the open point's card closes on tap (TsPointList, U-KIT-ITEM)",
+            ["(b) tap outside a kit control | TsPanel .ts-panel .ts-panel--glass .ts-surface in .ts-point-list"] = "Kit: the open point's card closes on tap (TsPointList, U-KIT-ITEM)",
             ["(b) tap outside a kit control | VisualElement .unity-scroll-view__content-container .unity-scroll-view__content-container--horizontal .card-"] = "Card domain: the card's picture tracks (a ScrollView of its own); proposal: TsScroll strip, in the Card round",
             ["(b) tap outside a kit control | UIDocumentRootElement"] = "AppShell: the app root's own tap (close what floats); not a control",
             ["(b) tap outside a kit control | VisualElement .poi-card"] = "Card domain: the card's handle and header drag/tap; proposal: TsSheet's grabber and head",
+            ["(b) tap outside a kit control | VisualElement .ts-timeline__event .card-tap"] = "Card domain: a timeline event's open tap (card-tap on TsTimeline's event box); proposal: TsTimeline owns the event tap, in the Card round",
             ["(b) tap outside a kit control | VisualElement .card-"] = "Card domain: the card blocks' own taps (card-tap); proposal: TsListRow / TsPressable per block, in the Card round",
             ["(b) tap outside a kit control | Button .unity-text-element .unity-button .card-"] = "Card domain: Unity Buttons in story/quiz navs; proposal: TsButton, in the Card round",
         };

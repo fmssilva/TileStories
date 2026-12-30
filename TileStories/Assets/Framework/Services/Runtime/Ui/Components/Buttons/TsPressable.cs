@@ -1,4 +1,4 @@
-// The kit's tap base: still, pressed, lit and strong states.
+﻿// The kit's tap base: still, pressed, lit and strong states.
 using System;
 using UnityEngine.UIElements;
 
@@ -49,6 +49,8 @@ namespace TileStories.Services
         public bool Cta { get => _cta; set { _cta = value; ShowState(); } }
         public bool Strong { get => _strong; set { _strong = value; ShowState(); } }
         public string Form { get => _form; set { _form = value == ButtonStateRule.FormChecked ? value : ButtonStateRule.FormStrong; ShowState(); } }
+        // role, not look: an on/off key; the kit draws its on state in the checked form
+        public bool Toggle { get => _form == ButtonStateRule.FormChecked; set => Form = value ? ButtonStateRule.FormChecked : ButtonStateRule.FormStrong; }
         public bool Checked => _form == ButtonStateRule.FormChecked && _strong;
         public ButtonStateRule.State State => ButtonStateRule.Of(Lit, _strong);
 

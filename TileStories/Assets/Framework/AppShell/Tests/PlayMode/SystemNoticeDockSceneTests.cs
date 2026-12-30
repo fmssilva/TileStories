@@ -155,8 +155,8 @@ namespace TileStories.Tests
                         var vol = plate.Q<TsVolume>();
                         var bg = hand && frame.Spec.Face.a > 0.05f ? frame.Spec.Face : vol != null ? vol.FaceColour : plate.resolvedStyle.backgroundColor;
                         Color glass = default, ground = default;
-                        Assert.IsTrue(ThemeController.TryResolverFor(plate, out var theme) && theme.TryColour("--ts-surf-tone-inverse", out glass) && theme.TryColour("--ts-sheet-open", out ground), at + ": the look's tokens resolve");
-                        Assert.Less(Vector4.Distance(glass, bg), 0.02f, at + (hand ? ": the hand frame's face" : ": the plate") + " wears the one glass (valores --ts-surf-tone-inverse, 21 Dec, aae73a8b3): " + bg);
+                        Assert.IsTrue(ThemeController.TryResolverFor(plate, out var theme) && SurfaceRule.TryGlass(theme, SurfaceRule.Inverse, out glass) && theme.TryColour("--ts-sheet-open", out ground), at + ": the look's tokens resolve");
+                        Assert.Less(Vector4.Distance(glass, bg), 0.02f, at + (hand ? ": the hand frame's face" : ": the plate") + " wears the one glass in the inverse tint (--ts-surf-tone-inverse at --ts-surf-glass-a, U-KIT-ONE-LOOK): " + bg);
                         var words = plate.Query<TextElement>().ToList().FirstOrDefault(t => !string.IsNullOrEmpty(t.text) && t.resolvedStyle.display == DisplayStyle.Flex);
                         Assert.IsNotNull(words, at + ": the notice's words");
                         Assert.GreaterOrEqual(Contrast(words.resolvedStyle.color, Color.Lerp(ground, bg, bg.a)), 4.5f, at + ": the words read on the plate over the paper ground (AA)");

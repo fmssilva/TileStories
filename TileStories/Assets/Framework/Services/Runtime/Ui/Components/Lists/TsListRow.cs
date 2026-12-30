@@ -32,7 +32,7 @@ namespace TileStories.Services
             AddToClassList(Block);
             focusable = true;
             TsParts.AddFrameAndRing(this);
-            Answer = TsTap.Hook(this, () => Tapped?.Invoke(), look: TsTap.Looks.Shade);
+            Answer = TsTap.Hook(this, () => Tapped?.Invoke());
             _text.AddToClassList(Block + "__text");
             _words.AddToClassList(Block + "__words");
             _text.Add(_words);
@@ -44,7 +44,18 @@ namespace TileStories.Services
 
         public event Action Tapped;
 
-        [UxmlAttribute] public bool Chosen { get => ClassListContains(Block + "--chosen"); set => EnableInClassList(Block + "--chosen", value); }
+        // chosen = the kit's sunk effect by role (on a glass: the effect only, TsVolume.OnGlass) + the accent bar; no face of its own (U-KIT-LAYERS W3)
+        [UxmlAttribute]
+        public bool Chosen
+        {
+            get => ClassListContains(Block + "--chosen");
+            set
+            {
+                EnableInClassList(Block + "--chosen", value);
+                if (value) TsSurface.Wear(this, SurfaceDepth.Sunk);
+                else if (TsSurface.Worn(this)) TsSurface.Bare(this);
+            }
+        }
         [UxmlAttribute] public bool ChosenPlain { get => ClassListContains(Block + "--chosen-plain"); set => EnableInClassList(Block + "--chosen-plain", value); }
         [UxmlAttribute] public bool ShowPressed { get => ClassListContains(TsParts.PressedClass); set => EnableInClassList(TsParts.PressedClass, value); }
         [UxmlAttribute] public bool ShowFocus { get => ClassListContains(TsParts.FocusClass); set => EnableInClassList(TsParts.FocusClass, value); }
@@ -167,7 +178,7 @@ namespace TileStories.Services
                 if (value < 0f) { _progress?.RemoveFromHierarchy(); _progress = null; return; }
                 if (_progress == null)
                 {
-                    _progress = new TsProgress("bar", 0f) { name = "progress", Thin = true };
+                    _progress = new TsProgress("bar", 0f) { name = "progress" };
                     _progress.AddToClassList(Block + "__progress");
                     _text.Add(_progress);
                 }

@@ -17,7 +17,7 @@ namespace TileStories.Services
         public static float Dash => KitTheme.Number("--ts-line-frame-dash");
         public static float Gap => KitTheme.Number("--ts-line-frame-gap");
 
-        private readonly TsIconButton _close = new(TsIcons.Close, "glass", "s") { name = CloseName, OverMedia = true };
+        private readonly TsIconButton _close = new(TsIcons.Close) { name = CloseName, Minor = true, OverMedia = true };
         private Rect _rect;
         private Vector2[] _quad;
         private bool _has;

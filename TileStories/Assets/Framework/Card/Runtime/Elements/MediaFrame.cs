@@ -1,6 +1,6 @@
 // One picture of a media element in a clipped frame.
 // A CardImage rectangle or arch following its picture's proportion; a moving picture overhangs its frame so no edge shows.
-// MediaCaption: the words under a media item, caption (TsText body s) then credit (TsText small), each hidden when empty.
+// MediaCaption: the words under a media item, caption (TsText caption) then credit (TsText small), each hidden when empty.
 using UnityEngine.UIElements;
 using TileStories.Services;
 
@@ -70,9 +70,9 @@ namespace TileStories.Card
         {
             Root = new VisualElement { pickingMode = PickingMode.Ignore };
             Root.AddToClassList("ts-el-media__words");
-            Caption = new TileStories.Services.TsText("", "body") { name = "ts-el-media-caption", pickingMode = PickingMode.Ignore, Size = "s", Quiet = true };
+            Caption = new TileStories.Services.TsText("", "caption") { name = "ts-el-media-caption", pickingMode = PickingMode.Ignore };
             Caption.AddToClassList("ts-el-media__caption");
-            Credit = new TileStories.Services.TsText("", "small") { name = "ts-el-media-credit", pickingMode = PickingMode.Ignore, Quiet = true };
+            Credit = new TileStories.Services.TsText("", "small") { name = "ts-el-media-credit", pickingMode = PickingMode.Ignore };
             Credit.AddToClassList("ts-el-media__credit");
             Root.Add(Caption);
             Root.Add(Credit);

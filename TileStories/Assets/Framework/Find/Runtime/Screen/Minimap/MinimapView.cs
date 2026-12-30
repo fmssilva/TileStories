@@ -8,9 +8,8 @@ using TileStories.Wall;
 
 namespace TileStories.Find
 {
-    // The minimap: one dot per POI; a tap selects the nearest.
-    // and the selection; a tap selects the nearest dot's POI. Plain C#: built into the parent the search UI hands it, on the kit's glass
-    // surface; placed by SearchUI.uss.
+    // The minimap: one dot per POI on the kit's panel (TsPanel), the map at the kit's wall-plan size (TsMiniPlan.WallSize); a tap selects the
+    // nearest shown dot's POI. Dots wear the POI's category colour (the wall's data), «dots only» the kit's plan dot (TsMiniPlan.DotToken).
     public sealed class MinimapView : IDisposable
     {
         public const float SelectedScale = 1.5f;
@@ -25,19 +24,16 @@ namespace TileStories.Find
 
         public MinimapView(VisualElement parent)
         {
-            Root = new VisualElement { name = "minimap" };
-            Root.AddToClassList("search-panel");
-            TsSurface.Wear(Root, "glass");
-            Root.AddToClassList("minimap");
+            Root = new TsPanel { name = "minimap" };
             _map = new VisualElement { name = "minimap-map" };
-            _map.AddToClassList("minimap-map");
+            _map.style.width = _map.style.height = TsMiniPlan.WallSize;
             _map.RegisterCallback<PointerDownEvent>(evt => _downAt = _map.WorldToLocal(evt.position), TrickleDown.TrickleDown);
             TsTap.Hook(_map, () =>
             {
                 var size = _map.contentRect.size;
                 if (size.x <= 0f || size.y <= 0f) return;
                 TapAt(new Vector2(_downAt.x / size.x, 1f - _downAt.y / size.y));
-            }, look: TsTap.Looks.None);
+            });
             Root.Add(_map);
             parent.Add(Root);
 
@@ -108,7 +104,9 @@ namespace TileStories.Find
         private VisualElement AddDot(POIData poi, Vector2 p, float dotPx, float tapPx, string iconStyle, SpriteKeyLibrary icons, CategoryPalette categories)
         {
             var hit = new VisualElement { name = "minimap-hit-" + poi.id, tooltip = PlaceText.Name(poi), pickingMode = PickingMode.Ignore };
-            hit.AddToClassList("minimap-hit");
+            hit.style.position = Position.Absolute;
+            hit.style.alignItems = Align.Center;
+            hit.style.justifyContent = Justify.Center;
             hit.style.left = Length.Percent(p.x * 100f);
             hit.style.top = Length.Percent((1f - p.y) * 100f);
             hit.style.width = tapPx;
@@ -116,22 +114,22 @@ namespace TileStories.Find
             hit.style.translate = new Translate(Length.Percent(-50f), Length.Percent(-50f));
 
             var dot = new VisualElement { name = "minimap-dot-" + poi.id, pickingMode = PickingMode.Ignore };
-            dot.AddToClassList("minimap-dot");
+            dot.style.alignItems = Align.Center;
+            dot.style.justifyContent = Justify.Center;
             dot.style.width = dotPx;
             dot.style.height = dotPx;
             dot.style.borderTopLeftRadius = dot.style.borderTopRightRadius =
                 dot.style.borderBottomLeftRadius = dot.style.borderBottomRightRadius = dotPx * 0.5f;
 
-            if (iconStyle != SelectFilterSearchOptions.IconDotsOnly)
-                dot.style.backgroundColor = categories.ResolveColor(poi.category);
+            dot.style.backgroundColor = iconStyle == SelectFilterSearchOptions.IconDotsOnly
+                ? KitTheme.Colour(TsMiniPlan.DotToken)
+                : categories.ResolveColor(poi.category);
             if (iconStyle == SelectFilterSearchOptions.IconMini)
             {
-                dot.AddToClassList("minimap-dot--icon");
                 Sprite sprite = icons != null ? icons.Get(categories.ResolveIconKey(poi.category)) : null;
                 if (sprite != null)
                 {
                     var icon = new TsIcon { name = "minimap-icon-" + poi.id, Sprite = sprite };
-                    icon.AddToClassList("minimap-icon");
                     dot.Add(icon);
                 }
             }

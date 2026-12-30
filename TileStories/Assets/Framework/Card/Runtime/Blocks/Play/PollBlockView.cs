@@ -50,7 +50,7 @@ namespace TileStories.Card
             Root.AddToClassList("card-poll");
             Question = new TsText("", "heading");
             OptionsColumn = new TsList();
-            Thanks = new TsText("", "caption") { Quiet = true };
+            Thanks = new TsText("", "caption");
             Root.Add(Question);
             Root.Add(OptionsColumn);
             Root.Add(Thanks);
@@ -141,7 +141,7 @@ namespace TileStories.Card
                 Button = button,
                 Text = button.WordsPart,
                 Mark = new TsIcon(TsIcons.Check) { Bold = true },
-                Percent = new TsText("", "label") { Weight = "bold" },
+                Percent = new TsText("", "label"),
             };
             row.Mark.style.visibility = Visibility.Hidden;
             var end = new TsBeside(row.Mark, centred: true);

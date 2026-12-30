@@ -16,7 +16,7 @@ namespace TileStories.DevTools
         public enum Page { Kit, Start, Hello, Choose, Consent, Controls, Lists, Talk, Overlays, Media, Downloads, Guardian, Assent, Camera, CameraOff, Effects, Nav, Fields, States, Avatar, Recorder, Read, PageBars, PageMarks, MediaControls, Sheet, Timeline, Explore, TplSheet, TplFull, TplList, TplForm, TplAr, Marks, DemoV11Card, DemoV11Chat, DemoV11Cta,
             DemoV12Item, DemoV12Alerts, DemoV12Controls, DemoV12Cards, DemoV12CardBar, DemoV12HomeBar, DemoV12SubRow, DemoV12Media1, DemoV12Media2, DemoV12OnTap, DemoV12Parts, DemoSub1, DemoSub1b, DemoLevel1, DemoLevel1Dark, DemoLevel2, DemoLevel2Dark, DemoLevel3, DemoLevel3Dark, DemoDiscStates,
             DemoLevel4, DemoLevel4Dark, DemoComponents, DemoMessages, DemoTopBars, DemoSeparators, DemoSeparatorsDark, TapLooks, Icons,
-            DemoTopBarsMore, DemoTopBarsPage, DemoTopBarsShapes, Helpers, HelpersDark, Celebrations, CelebrationsDark, DemoItem, Gestures, CardMarks, SituationContent, SituationWall }
+            DemoTopBarsMore, DemoTopBarsPage, DemoTopBarsShapes, Helpers, HelpersDark, Celebrations, CelebrationsDark, DemoItem, Gestures, CardMarks, SituationContent, SituationWall, DemoSurface }
 
         public static readonly (string style, string mode)[] Looks =
             { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") };
@@ -83,7 +83,7 @@ namespace TileStories.DevTools
                 : ComponentGalleryLevels.Shows(page) ? ComponentGalleryLevels.Build(page, ComponentGalleryV12Page.Wall() ?? backdrop)
                 : ComponentGalleryV11Page.Shows(page) ? ComponentGalleryV11Page.Build(page, backdrop)
                 : ComponentGalleryV12Page.Shows(page) ? ComponentGalleryV12Page.Build(page, backdrop, Array.IndexOf(Looks, (style, mode)))
-                : ComponentGalleryPages.Build(page, backdrop, Study);
+                : ComponentGalleryPages.Build(page, backdrop);
             col.Add(built);
             return col;
         }
@@ -116,7 +116,9 @@ namespace TileStories.DevTools
                         look = i;
                         Build();
                         for (int f = 0; f < 4; f++) yield return null;
-                        if (Settle > 0f) yield return new WaitForSecondsRealtime(Settle);
+                        float settle = Mathf.Max(Settle, SettleFor(doc.rootVisualElement));
+                        if (settle > 0f) yield return new WaitForSecondsRealtime(settle);
+                        if (Enters(page)) yield return EffectsDone();
                         if (AfterBuild != null) { AfterBuild(doc.rootVisualElement); for (int f = 0; f < 2; f++) yield return null; }
                         string file = Path.Combine(folder, page.ToString().ToLowerInvariant() + "_" + Looks[i].style + "_" + Looks[i].mode + "_" + fname + ".png");
                         float whole = WholeHeight(doc.rootVisualElement);
@@ -124,7 +126,10 @@ namespace TileStories.DevTools
                         else
                         {
                             float scale = rt.width / doc.rootVisualElement.layout.width;
-                            var tall = new RenderTexture(rt.width, Mathf.CeilToInt(whole * scale), 24, RenderTextureFormat.ARGB32);
+                            // a page taller than one texture is printed in parts (<file>, <file>_p2, ...), each scrolled to its own band (U-KIT-LAYERS W4c)
+                            int needed = Mathf.CeilToInt(whole * scale), parts = Mathf.CeilToInt(needed / (float)SystemInfo.maxTextureSize);
+                            int partPx = Mathf.CeilToInt(needed / (float)parts);
+                            var tall = new RenderTexture(rt.width, partPx, 24, RenderTextureFormat.ARGB32);
                             var mode = settings.scaleMode;
                             float was = settings.scale;
                             settings.scaleMode = PanelScaleMode.ConstantPixelSize;
@@ -132,8 +137,19 @@ namespace TileStories.DevTools
                             settings.targetTexture = tall;
                             Build();
                             for (int f = 0; f < 4; f++) yield return null;
+                            if (settle > 0f) yield return new WaitForSecondsRealtime(settle);
+                            if (Enters(page)) yield return EffectsDone();
                             if (AfterBuild != null) { AfterBuild(doc.rootVisualElement); for (int f = 0; f < 2; f++) yield return null; }
-                            Save(tall, file);
+                            for (int part = 0; part < parts; part++)
+                            {
+                                if (part > 0)
+                                {
+                                    var scroll = doc.rootVisualElement.Q<ScrollView>();
+                                    if (scroll != null) scroll.scrollOffset = new Vector2(0f, part * partPx / scale);
+                                    for (int f = 0; f < 3; f++) yield return null;
+                                }
+                                Save(tall, part == 0 ? file : Path.ChangeExtension(file, null) + "_p" + (part + 1) + ".png");
+                            }
                             settings.scaleMode = mode;
                             settings.scale = was;
                             settings.targetTexture = rt;
@@ -160,6 +176,25 @@ namespace TileStories.DevTools
         }
 
         public bool WriteRects;
+
+        // a page with a sheet prints after its entrance has run (U-KIT-LAYERS W4c: TplSheet was printed mid-motion)
+        public const float SheetSettle = 1.2f;
+
+        private static float SettleFor(VisualElement root) => root.Q<TsSheet>() != null ? SheetSettle : 0f;
+
+        // a page's entrance (a sheet page opening, a panel rising: UiEffects) has run before its print (tplsheet was printed mid-entrance)
+        public const float EffectsCap = 3f;
+
+        private static bool Enters(Page p) => p == Page.TplSheet || p == Page.Sheet;
+
+        private static IEnumerator EffectsDone()
+        {
+            yield return null;
+            yield return null;
+            float end = Time.realtimeSinceStartup + EffectsCap;
+            while (UiEffects.Driver.Playing > 0 && Time.realtimeSinceStartup < end) yield return null;
+            yield return new WaitForSecondsRealtime(SheetSettle); // a USS transition is not a UiEffects play
+        }
 
         public float Settle;
 

@@ -41,7 +41,7 @@ namespace TileStories.Editor.Tests
         {
             var item = new TsItemBar();
             Assert.IsInstanceOf<TsPanel>(item.Bar, "the frame is a kit panel");
-            Assert.AreEqual("bar", TsSurface.KindOf(item.Bar), "in the bar face");
+            Assert.AreEqual("glass", TsSurface.KindOf(item.Bar), "in the bar face: a panel in its default, the one glass");
             item.Show(new[] { new TsItemBar.Thumb(null, "2"), new TsItemBar.Thumb(null, "") }, 0);
             var make = typeof(TsItemBar).GetMethod("MakeThumb", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
             for (int i = 0; i < 2; i++) item.Strip.Add((VisualElement)make.Invoke(item, new object[] { i }));

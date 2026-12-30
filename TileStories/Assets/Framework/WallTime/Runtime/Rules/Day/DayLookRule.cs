@@ -75,7 +75,7 @@ namespace TileStories.WallTime
 
         // A glide's seconds a stop, its shortest, Calm's factor; the light changes at most this often a second (Lab DAY_RULES)
         public const double GlideSecondsPerStop = 0.45;
-        public const double GlideMinSeconds = 0.6;
+        public const double GlideMinSeconds = TimeFixedRules.GlideMinSeconds; // the one value (TimeFixedRules)
         public const double GlideCalmFactor = 2;
         public const double MaxChangesPerSecond = 3;
 

@@ -54,7 +54,7 @@ namespace TileStories.Card
             Root.AddToClassList("card-block");
             Root.AddToClassList("card-story");
             Progress = new TsProgress(1, 1);
-            Counter = new TsText("", "caption") { Quiet = true };
+            Counter = new TsText("", "caption");
             Chapters = new TsPager();
             Chapters.Turned += _ => Mark();
             Root.Add(Progress);

@@ -87,15 +87,15 @@ namespace TileStories.Tests
                 Assert.AreEqual(SurfaceStep.N3, TsSurface.StepOf(root.Q("chosen")), where + ": the chosen segment inside the sunk segmented is n3");
                 var panelVolume = root.Q("panel").Q<TsVolume>();
                 Assert.AreEqual(blurs, panelVolume.PaintsGlass, where + ": the n1 panel paints the blurred wall only when the glass blurs");
-                if (!blurs && glass.TryColour(SurfaceRule.N1Face, out var n1))
+                if (!blurs && SurfaceRule.TryGlass(glass, SurfaceRule.GlassTint, out var n1))
                     Assert.Less(Mathf.Abs(panelVolume.FaceColour.a - n1.a) + Mathf.Abs(panelVolume.FaceColour.r - n1.r), 0.02f, where + ": at blur 0 the n1 face is its plain rgba over the wall");
                 Assert.IsFalse(root.Q("filters").Q<TsVolume>().PaintsGlass, where + ": n2 is a face, no blur of its own");
                 Assert.AreEqual(0f, root.Q("filters").resolvedStyle.backgroundColor.a, 0.001f, where + ": a level-1 face is its volume's, not the box's");
                 var n2 = Color.clear;
-                Assert.IsTrue(ThemeController.TryResolverFor(root.Q("filters"), out var theme) && theme.TryColour(SurfaceRule.N2Face, out n2),
-                    where + ": precondition: the n2 token");
+                Assert.IsTrue(ThemeController.TryResolverFor(root.Q("filters"), out var theme) && SurfaceRule.TryGlass(theme, SurfaceRule.GlassTint, out n2),
+                    where + ": precondition: the one glass");
                 var face = root.Q("filters").Q<TsVolume>().FaceColour;
-                Assert.Less(Mathf.Abs(face.r - n2.r) + Mathf.Abs(face.g - n2.g) + Mathf.Abs(face.b - n2.b) + Mathf.Abs(face.a - n2.a), 0.02f, where + ": n2's face is its token");
+                Assert.Less(Mathf.Abs(face.r - n2.r) + Mathf.Abs(face.g - n2.g) + Mathf.Abs(face.b - n2.b) + Mathf.Abs(face.a - n2.a), 0.02f, where + ": n2's face is the one glass");
             }
         }
     }

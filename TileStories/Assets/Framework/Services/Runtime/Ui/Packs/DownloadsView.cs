@@ -18,6 +18,9 @@ namespace TileStories.Services
 
         public TsListRow Row { get; } = new TsListRow("") { name = "visit-pack" };
 
+        // The download's progress under its row while it loads or waits paused: the kit's bar as it is
+        public TsProgress Progress { get; } = new TsProgress("bar", 0f) { name = "pack-progress", pickingMode = PickingMode.Ignore };
+
         public TsButton Button { get; private set; }
 
         public DownloadsView(Func<PackService> service = null)
@@ -35,6 +38,8 @@ namespace TileStories.Services
             Add(head);
             Row.AddToClassList(Block + "__row");
             Add(Row);
+            Progress.AddToClassList(Block + "__progress");
+            Add(Progress);
             _under.AddToClassList(Block + "__line");
             Add(_under);
             RegisterCallback<AttachToPanelEvent>(_ => { AppWords.Changed += Draw; Draw(); });
@@ -57,6 +62,9 @@ namespace TileStories.Services
             Row.Words = AppWords.Get("pack_visit") + (full > 0 ? " · " + Mb(full) : "");
             Row.Line = StateLine(pack);
             foreach (PackState s in Enum.GetValues(typeof(PackState))) Row.EnableInClassList(Block + "__row--" + PackRule.Name(s), s == state);
+            bool going = state == PackState.Loading || state == PackState.Paused;
+            Progress.EnableInClassList(Block + "__progress--none", !going);
+            if (going) Progress.Value = (float)pack.Got;
             string word = pack == null || pack.Installed ? "" : PackRule.ButtonWord(state);
             if (word == "")
             {
@@ -66,7 +74,7 @@ namespace TileStories.Services
             }
             if (Button == null || (string)Button.userData != word)
             {
-                Button = new TsButton(AppWords.Get(word), state == PackState.Done ? "text" : "tonal", "s", () => Press(word)) { name = "pack-button", userData = word };
+                Button = new TsButton(AppWords.Get(word), state == PackState.Done ? "text" : "tonal", clicked: () => Press(word)) { Minor = true, name = "pack-button", userData = word };
                 Row.Trailing = Button;
             }
             else Button.Words = AppWords.Get(word);

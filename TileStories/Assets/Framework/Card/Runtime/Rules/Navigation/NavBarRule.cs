@@ -167,21 +167,6 @@ namespace TileStories.Card
             return item.Key;
         }
 
-        public static string Position(CardNavBarSettings bar) =>
-            bar?.position == CardOptions.NavBarUnderTitle ? CardOptions.NavBarTop : Pick(bar?.position, CardOptions.NavBarPositions, CardOptions.NavBarBottom);
-        public static bool AtBottom(CardNavBarSettings bar) => Position(bar) == CardOptions.NavBarBottom;
-        public static string Shape(CardNavBarSettings bar) => Pick(bar?.shape, CardOptions.NavBarShapes, CardOptions.NavBarFloating);
-        public static bool Floating(CardNavBarSettings bar) => Shape(bar) == CardOptions.NavBarFloating;
-        public static string Fill(CardNavBarSettings bar) => Pick(bar?.fill, CardOptions.NavBarFills, CardOptions.NavBarSolid);
-        public static string Indicator(CardNavBarSettings bar) => Pick(bar?.indicator, CardOptions.NavBarIndicators, CardOptions.NavBarIndicatorPill);
-        public static bool Raised(CardNavBarSettings bar) => Indicator(bar) == CardOptions.NavBarIndicatorRaised;
-        public static string ChosenIcon(CardNavBarSettings bar) => Pick(bar?.chosen_icon, CardOptions.NavBarChosenIcons, CardOptions.NavBarChosenIconFilled);
-        public static string Labels(CardNavBarSettings bar) => Pick(bar?.labels, CardOptions.NavBarLabels, CardOptions.NavBarLabelsIconAndText);
-        public static string SelectedColour(CardNavBarSettings bar) =>
-            Pick(bar?.selected_color, CardOptions.NavBarSelectedColours, CardOptions.NavBarColourGroup);
-        public static string IconColour(CardNavBarSettings bar) => Pick(bar?.icon_color, CardOptions.NavBarIconColours, CardOptions.NavBarIconGroup);
-
-        public static bool BoldChosen(CardNavBarSettings bar) => bar?.bold_selected ?? true;
         public static string Show(CardNavBarSettings bar) => Pick(bar?.show, CardOptions.NavBarShows, CardOptions.NavBarShowAlways);
         public static string HideOnScroll(CardNavBarSettings bar) => Pick(bar?.hide_on_scroll, CardOptions.NavBarHides, CardOptions.NavBarHideNever);
         public static bool HidesWhileScrolling(CardNavBarSettings bar) => HideOnScroll(bar) == CardOptions.NavBarHideDown;
@@ -191,17 +176,14 @@ namespace TileStories.Card
         {
             if (!Enabled(nav)) return true;
             string sticky = StickyAction(nav.bar);
-            return sticky == CardOptions.NavBarStickyShown || sticky == CardOptions.NavBarStickyAuto && !AtBottom(nav.bar);
+            return sticky == CardOptions.NavBarStickyShown;
         }
 
-        public static bool OverHero(bool atBottom, float barTop, float barBottom, float heroBottom, float margin) =>
-            !float.IsNaN(heroBottom) && (atBottom ? barTop : barBottom) < heroBottom - margin;
+        // The bar (at the bottom, the kit's) over the hero: its top above the hero's foot
+        public static bool OverHero(float barTop, float heroBottom, float margin) => !float.IsNaN(heroBottom) && barTop < heroBottom - margin;
 
         public static bool ClearsHeroFoot(CardNavigationSettings nav) =>
-            Enabled(nav) && AtBottom(nav.bar) && Show(nav.bar) == CardOptions.NavBarShowAlways;
-
-        public static bool ChosenDisc(CardNavBarSettings bar) =>
-            NavBarLookRule.ChosenDisc(Raised(bar), ChosenIcon(bar) == CardOptions.NavBarChosenIconFilled, Labels(bar));
+            Enabled(nav) && Show(nav.bar) == CardOptions.NavBarShowAlways;
 
         private static string Pick(string value, string[] options, string fallback)
         {

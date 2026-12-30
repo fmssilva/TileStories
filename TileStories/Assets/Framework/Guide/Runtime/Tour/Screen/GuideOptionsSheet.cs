@@ -21,7 +21,7 @@ namespace TileStories.Guide
 
         private readonly Func<GuideTourHost> _host;
         private readonly Func<TourSettings> _settings;
-        private readonly ScrollView _questions = new(ScrollViewMode.Horizontal) { name = QuestionsName };
+        private readonly TsChipRow _questions = new() { name = QuestionsName };
         private string _asked = "";
 
         public GuideOptionsSheet(Func<GuideTourHost> host, Func<TourSettings> settings) : base("", "", "half")
@@ -32,9 +32,10 @@ namespace TileStories.Guide
             AddToClassList(Block);
             GrabberOff = true;
             Stacked = true;
+            Fit = true;
             Surface.AddToClassList(Block + "__surface");
             HeadOff = true;
-            Down = new TsIconButton(TsIcons.Minimise, "glass", "s", () => Minimised?.Invoke()) { name = DownName, tooltip = AppWords.Get("dock_small") };
+            Down = new TsIconButton(TsIcons.Minimise, clicked: () => Minimised?.Invoke()) { Minor = true, name = DownName, tooltip = AppWords.Get("dock_small") };
             Down.AddToClassList(Block + "__down");
             Surface.Add(Down);
 
@@ -59,22 +60,17 @@ namespace TileStories.Guide
             Add(controls);
 
             _questions.AddToClassList(Block + "__questions");
-            _questions.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
             Add(_questions);
 
-            var ask = new VisualElement { name = "guide-options-ask-row" };
-            ask.AddToClassList(Block + "__ask");
-            Ask = new TsField("text", AppWords.Get("dock_ask_ph").Replace("{name}", AppWords.Get("mascot_called"))) { name = AskName };
+            Ask = new TsField("search", AppWords.Get("dock_ask_ph").Replace("{name}", AppWords.Get("mascot_called"))) { name = AskName };
             Ask.AddToClassList(Block + "__field");
             Ask.Input.RegisterCallback<KeyDownEvent>(e =>
             {
                 if (e.keyCode != KeyCode.Return && e.keyCode != KeyCode.KeypadEnter) return;
                 Send(Ask.Value);
             });
-            Mic = new TsIconButton(TsIcons.Mic, "glass", "m", () => Send(Ask.Value)) { name = MicName, tooltip = AppWords.Get("dock_voice") };
-            ask.Add(Ask);
-            ask.Add(Mic);
-            Add(ask);
+            Mic = Ask.AddAskTools(Send);
+            Add(Ask);
         }
 
         public static Func<VisualElement, float> KeyboardHeight { get; set; } = DeviceKeyboardHeight;
@@ -99,7 +95,7 @@ namespace TileStories.Guide
         public TsIconButton FwdButton { get; }
         public TsIconButton NextButton { get; }
         public TsIconButton StopButton { get; }
-        public ScrollView QuestionsRow => _questions;
+        public TsChipRow QuestionsRow => _questions;
         public TsField Ask { get; }
         public TsIconButton Mic { get; }
         public float Lift { get; private set; }

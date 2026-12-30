@@ -39,9 +39,9 @@ namespace TileStories.Card
             Icon.pickingMode = PickingMode.Ignore;
             var texts = new VisualElement { pickingMode = PickingMode.Ignore };
             texts.AddToClassList("card-compact__texts");
-            Words = new Label { name = "card-compact-words", pickingMode = PickingMode.Ignore };
+            Words = new TsText { name = "card-compact-words", pickingMode = PickingMode.Ignore };
             Words.AddToClassList("card-compact__words");
-            Meta = new Label { name = "card-compact-meta", pickingMode = PickingMode.Ignore };
+            Meta = new TsText { name = "card-compact-meta", pickingMode = PickingMode.Ignore };
             Meta.AddToClassList("card-compact__meta");
             texts.Add(Words);
             texts.Add(Meta);

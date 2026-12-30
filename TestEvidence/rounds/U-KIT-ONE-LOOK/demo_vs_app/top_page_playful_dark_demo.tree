@@ -1,0 +1,219 @@
+# screen
+UIDocumentRootElement AppScreensDocument-container
+  TsGlassSource app-glass
+  VisualElement main-chrome
+    VisualElement main-foot
+      TsNavBar main-bar
+        VisualElement nav-bar-surface
+        VisualElement nav-bar-body
+        VisualElement nav-bar-row
+          TsPressable nav-bar-item-0
+            TsIcon
+            TsText "Explore"
+          TsPressable nav-bar-item-1
+            TsIcon
+            TsText "Guide"
+          TsPressable nav-bar-item-2
+            TsIcon
+            TsText "You"
+        TsIconButton nav-bar-hi
+          VisualElement hit
+          TsAvatarButton main-bar-guide
+            VisualElement ring
+            VisualElement disc
+              VisualElement face
+            VisualElement badge
+              TsIcon badge-icon
+  VisualElement
+  VisualElement
+  VisualElement
+  VisualElement
+    SystemNoticeDock system-notices
+  VisualElement
+  AzuOnCardView azu-on-card
+    VisualElement azu-on-card-marks
+  VisualElement ar-pop
+  VisualElement azu-world
+  VisualElement mascot-jump
+# screen
+UIDocumentRootElement ComponentGallery-container
+  VisualElement
+    VisualElement level4
+      TsGlassSource wall
+      TsScreen top-page-view-screen
+        VisualElement top-page-view-page
+          VisualElement top-page-view
+            TsScroll top-page-scroll
+              VisualElement unity-content-and-vertical-scroll-container
+                VisualElement unity-content-viewport
+                  VisualElement unity-content-container
+                    VisualElement body
+                      TsListRow
+                        TsIcon
+                        VisualElement text
+                          TsText words "Ribeira Palace"
+                          TsText "12 things to see"
+                        TsIcon
+                      TsListRow
+                        TsIcon
+                        VisualElement text
+                          TsText words "The great earthquake"
+                          TsText "1 November 1755"
+                        TsIcon
+                      TsListRow
+                        TsIcon
+                        VisualElement text
+                          TsText words "The new square"
+                          TsText "Pombaline"
+                        TsIcon
+                      TsListRow
+                        TsIcon
+                        VisualElement text
+                          TsText words "The river gate"
+                          TsText "Where the king landed"
+                        TsIcon
+                      TsListRow
+                        TsIcon
+                        VisualElement text
+                          TsText words "The cathedral"
+                          TsText "Sé de Lisboa"
+                        TsIcon
+                      TsListRow
+                        TsIcon
+                        VisualElement text
+                          TsText words "The tiles"
+                          TsText "Blue and white, 1720"
+                        TsIcon
+                      TsListRow
+                        TsIcon
+                        VisualElement text
+                          TsText words "The crowd"
+                          TsText "Who walked behind"
+                        TsIcon
+                      TsListRow
+                        TsIcon
+                        VisualElement text
+                          TsText words "Ribeira Palace"
+                          TsText "12 things to see"
+                        TsIcon
+                      TsListRow
+                        TsIcon
+                        VisualElement text
+                          TsText words "The great earthquake"
+                          TsText "1 November 1755"
+                        TsIcon
+                      TsListRow
+                        TsIcon
+                        VisualElement text
+                          TsText words "The new square"
+                          TsText "Pombaline"
+                        TsIcon
+                      TsListRow
+                        TsIcon
+                        VisualElement text
+                          TsText words "The river gate"
+                          TsText "Where the king landed"
+                        TsIcon
+                      TsListRow
+                        TsIcon
+                        VisualElement text
+                          TsText words "The cathedral"
+                          TsText "Sé de Lisboa"
+                        TsIcon
+                      TsListRow
+                        TsIcon
+                        VisualElement text
+                          TsText words "The tiles"
+                          TsText "Blue and white, 1720"
+                        TsIcon
+                      TsListRow
+                        TsIcon
+                        VisualElement text
+                          TsText words "The crowd"
+                          TsText "Who walked behind"
+                        TsIcon
+        TsPanelBar ts-topbar-band
+          TsTopBar top-page
+            VisualElement ts-topbar-top
+            VisualElement ts-topbar-row
+              TsIconButton ts-topbar-close
+                VisualElement disc
+                  TsIcon
+                VisualElement hit
+              VisualElement ts-topbar-head
+                TsText ts-topbar-title "The royal procession"
+                PathLineView ts-path
+                  TsText ts-path-base "Explore"
+                  TsText "›"
+                  TsText ts-path-place "Ribeira Palace"
+                  TsText "›"
+                  TsText ts-path-previous "Media"
+              TsChevron ts-topbar-back-chevron
+                TsIconButton ts-topbar-back
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+# screen
+UIDocumentRootElement TimeControl-container
+  VisualElement ts-time-root
+    TsChip ts-time-entry
+      TsText words "Through time"
+      VisualElement hit
+# screen
+UIDocumentRootElement WorldAidsDocument-container
+# screen
+UIDocumentRootElement TourStep-container
+  VisualElement ts-guide-root
+# screen
+UIDocumentRootElement PoiCard-container
+  TsSheet poi-card-layer
+    VisualElement poi-card
+      TsScroll poi-card-stack
+        VisualElement unity-content-and-vertical-scroll-container
+          VisualElement unity-content-viewport
+            VisualElement unity-content-container
+      VisualElement poi-card-bottom
+        VisualElement poi-card-footer
+      VisualElement poi-card-handle
+      VisualElement poi-card-header
+      TsTopBar poi-card-flow
+        VisualElement ts-topbar-top
+        VisualElement ts-topbar-row
+          TsIconButton poi-card-close
+            VisualElement disc
+              TsIcon
+            VisualElement hit
+          VisualElement ts-topbar-head
+            TsText ts-topbar-title "Ribeira Palace"
+    VisualElement poi-card-guide
+# screen
+UIDocumentRootElement SearchUI-container
+  TsScreen search-ui
+    VisualElement
+      VisualElement search-top
+        VisualElement search-row
+          TsField search-bar
+            VisualElement box
+              TsIcon glass
+              TextField search-field
+                TextInput unity-text-input
+                  TextElement
+              VisualElement tools
+                TsIconButton search-mic
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                TsIconButton search-filters
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+          VisualElement search-trailing
+            TsIconButton main-top-settings
+              VisualElement disc
+                TsIcon
+              VisualElement hit
+            TsIconButton main-top-arstatus
+              VisualElement disc
+                TsIcon
+                TsStatusDot dot
+              VisualElement hit

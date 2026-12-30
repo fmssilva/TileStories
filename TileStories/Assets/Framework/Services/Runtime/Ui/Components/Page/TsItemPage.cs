@@ -115,12 +115,11 @@ namespace TileStories.Services
             }
             view.Root.AddToClassList(Block);
             view.Bar.Surface = TsPanelBar.Auto;
-            view.Bar.SetDiscs("m");
             Head = view.Bar.Band;
             Head.AddToClassList(Block + "__head");
 
             Column = Part(view.Page, "column");
-            ItemBlock = new TsPanel("glass") { name = "item-block", Pick = ComponentPicks.PagePanel };
+            ItemBlock = new TsPanel() { name = "item-block", Pick = ComponentPicks.PagePanel };
             ItemBlock.AddToClassList(Block + "__block");
             Column.Add(ItemBlock);
             Stage = Part(ItemBlock, "stage");
@@ -179,7 +178,6 @@ namespace TileStories.Services
 
         public void UseStage(bool stretch, bool grow = false)
         {
-            ItemBlock.Kind = "stage";
             ItemBlock.EnableInClassList(Block + "__block--stretch", stretch);
             ItemBlock.EnableInClassList(Block + "__block--grow", grow);
             ShowFull();
@@ -215,7 +213,7 @@ namespace TileStories.Services
             ShowPlace();
             var stage = WorldStage.Current;
             if (SeeThroughKey != null || stage == null || ItemId == "" || !stage.Sees(ItemId)) return;
-            SeeThroughKey = new TsIconButton(TsIcons.SeeThrough, "glass", "m", () => SeeThroughStep(ItemSeeThroughRule.Event.Tap))
+            SeeThroughKey = new TsIconButton(TsIcons.SeeThrough, clicked: () => SeeThroughStep(ItemSeeThroughRule.Event.Tap))
                 { name = "see-through", Label = AppWords.Get("item_see_through"), Form = ButtonStateRule.FormChecked };
             SeeThroughKey.AddToClassList(TsCommandRows.KeyClass);
             SeeThroughRuler = new VisualElement { name = "see-through-ruler" };
@@ -224,7 +222,7 @@ namespace TileStories.Services
             SeeThroughSlider.AddToClassList(TsCommandRows.GrowClass);
             SeeThroughSlider.Track.RegisterValueChangedCallback(e => SeeThroughStep(ItemSeeThroughRule.Event.Drag, e.newValue));
             SeeThroughRuler.Add(SeeThroughSlider);
-            SeeThroughCheck = new TsIconButton(TsIcons.Check, "glass", "m", () => SeeThroughStep(ItemSeeThroughRule.Event.Check))
+            SeeThroughCheck = new TsIconButton(TsIcons.Check, clicked: () => SeeThroughStep(ItemSeeThroughRule.Event.Check))
                 { name = "see-through-check", tooltip = AppWords.Get("item_see_through_done") };
             SeeThroughRuler.Add(SeeThroughCheck);
             Commands.Item.Insert(0, SeeThroughRuler);
@@ -281,7 +279,7 @@ namespace TileStories.Services
             else if (!on && _sight != null) { _sight.Dispose(); _sight = null; }
             if (_sight != null) _sight.Amount = s.Value;
             View.Root.EnableInClassList(SeeThroughClass, _sight != null);
-            Commands.Form = _sight != null || IsFull ? TsCommandRows.One : ItemBlock.Kind == "stage" ? TsCommandRows.Banded : TsCommandRows.Floors;
+            Commands.Form = _sight != null || IsFull ? TsCommandRows.One : null; // null: the rows' default
             Head.Surface = _sight != null || IsFull ? TsPanelBar.Floating : TsPanelBar.Auto;
             TsSurface.Off(ItemBlock, _sight != null || IsFull);
             PassThrough();
@@ -537,7 +535,7 @@ namespace TileStories.Services
         private void ShowFull()
         {
             View.Root.EnableInClassList(FullClass, IsFull);
-            Commands.Form = IsFull || SeeingThrough ? TsCommandRows.One : ItemBlock.Kind == "stage" ? TsCommandRows.Banded : TsCommandRows.Floors;
+            Commands.Form = IsFull || SeeingThrough ? TsCommandRows.One : null; // null: the rows' default
             Head.Surface = IsFull || SeeingThrough ? TsPanelBar.Floating : TsPanelBar.Auto;
             TsSurface.Off(ItemBlock, IsFull || SeeingThrough);
             PassThrough();

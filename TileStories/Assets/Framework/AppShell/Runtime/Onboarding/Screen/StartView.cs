@@ -38,12 +38,12 @@ namespace TileStories.AppShell
             var band = _band = El(this, "__in");
             band.Add(new TsHills());
             var ramp = El(band, "__ramp");
-            ramp.Add(new TsFade("--ts-start-ramp"));
+            ramp.Add(new TsFade(TsFade.StartRamp));
             for (int i = 0; i < RampUnits; i++) El(ramp, "__unit").AddToClassList(Block + "__unit--" + i);
             El(ramp, "__half");
             El(ramp, "__more");
             var body = El(band, "__body");
-            body.Add(new TsFade("--ts-start-ramp-body"));
+            body.Add(new TsFade(TsFade.StartRampBody));
             _safe = El(body, "__safe");
             KeepSafe(_safe, top: false);
             var col = El(_safe, "__col");

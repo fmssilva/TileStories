@@ -10,6 +10,7 @@ using UnityEngine.TestTools;
 using UnityEngine.UIElements;
 using TileStories.Data;
 using TileStories.Find;
+using TileStories.Services;
 using TileStories.Wall;
 
 namespace TileStories.Tests
@@ -96,7 +97,7 @@ namespace TileStories.Tests
         {
             yield return TurnOn(Demo());
             Press(Host.Root.Q<Button>("search-filters"));
-            var chip = Host.Tray.Root.Q<Toggle>($"facet-Field_{SearchDemoLayout.MaterialFieldKey}-marble");
+            var chip = Host.Tray.Root.Q<TsChip>($"facet-Field_{SearchDemoLayout.MaterialFieldKey}-marble");
             Assert.IsNotNull(chip, "the demo's Material keyword field is a filter group with a 'marble' chip");
             Press(chip);
             yield return null;
@@ -156,7 +157,7 @@ namespace TileStories.Tests
             var cfg = ConfigCopy();
             string category = cfg.category_styles[0].key;
             Press(Host.Root.Q<Button>("search-filters"));
-            Press(Host.Tray.Root.Q<Toggle>("facet-Category-" + category));
+            Press(Host.Tray.Root.Q<TsChip>("facet-Category-" + category));
             yield return null;
             var expected = FindHost.Of(Session).SearchPois.Where(p => p.category == category).Select(p => p.id);
             CollectionAssert.AreEquivalent(expected, Host.State.Ids, "every demo POI of that category, and nothing else");
@@ -164,7 +165,7 @@ namespace TileStories.Tests
             yield return Capture("Demo_FilterCategory");
 
             string level = cfg.hierarchy_levels.OrderBy(l => l.priority).First().key;
-            Press(Host.Tray.Root.Q<Toggle>("facet-Hierarchy-" + level));
+            Press(Host.Tray.Root.Q<TsChip>("facet-Hierarchy-" + level));
             yield return null;
             CollectionAssert.AreEquivalent(FindHost.Of(Session).SearchPois.Where(p => p.category == category && p.hierarchy_level_key == level).Select(p => p.id),
                 Host.State.Ids, "category AND level");

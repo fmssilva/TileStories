@@ -1,0 +1,1504 @@
+[
+ {
+  "part": "TsNavBar",
+  "variant": "main_bar",
+  "file": "TsNavBar__main_bar.jpg",
+  "source_page": "democomponents",
+  "source_instance": "main-closed",
+  "same_part_also_on": {
+   "celebrations": [
+    "celebrate-burst-nav",
+    "celebrate-confetti-nav",
+    "celebrate-medal-nav",
+    "celebrate-resnap-nav",
+    "celebrate-resnap-still-nav",
+    "celebrate-rim-30-nav",
+    "celebrate-rim-60-nav",
+    "celebrate-rim-90-nav",
+    "celebrate-rim-still-nav",
+    "celebrate-seal-nav",
+    "celebrate-stars-0-nav",
+    "celebrate-stars-1-nav",
+    "celebrate-stars-3-nav",
+    "celebrate-stars-still-nav"
+   ],
+   "demolevel4": [
+    "navbar"
+   ],
+   "demolevel4dark": [
+    "navbar"
+   ],
+   "demov11card": [
+    "v11-cardbar"
+   ],
+   "demov11chat": [
+    "v11-mainbar"
+   ],
+   "demov11cta": [
+    "v11-cta-cardbar",
+    "v11-cta-mainbar"
+   ],
+   "demov12alerts": [
+    "v12-alerts-mainbar"
+   ],
+   "demov12cardbar": [
+    "v12-cardbar"
+   ],
+   "demov12homebar": [
+    "v12-homebar-frame-mainbar"
+   ],
+   "demov12media1": [
+    "v12-media-cardbar"
+   ],
+   "demov12media2": [
+    "v12-media-cardbar"
+   ],
+   "demov12ontap": [
+    "v12-ontap-mainbar"
+   ],
+   "helpers": [
+    "helpers-beacon-nav",
+    "helpers-card-nav",
+    "helpers-corner-nav",
+    "helpers-dock-nav",
+    "helpers-frame-breathe-nav",
+    "helpers-frame-fly-nav",
+    "helpers-frame-reduced-nav",
+    "helpers-frame-run-nav",
+    "helpers-lengths-nav",
+    "helpers-motion-nav",
+    "helpers-peak-25-nav",
+    "helpers-peak-35-nav",
+    "helpers-peak-50-nav",
+    "helpers-right-nav",
+    "helpers-rim-nav"
+   ],
+   "nav": [
+    "cg-nav-app",
+    "cg-nav-over-picture",
+    "cg-nav-pair-animate",
+    "cg-nav-pair-media",
+    "opt-nav-pill",
+    "opt-nav-solid",
+    "opt-nav-underline"
+   ],
+   "situationcontent": [
+    "situation-main"
+   ],
+   "situationwall": [
+    "situation-main"
+   ],
+   "tplfull": [
+    "demo-navbar"
+   ]
+  }
+ },
+ {
+  "part": "TsNavBar",
+  "variant": "card_bar",
+  "file": "TsNavBar__card_bar.jpg",
+  "source_page": "demolevel4",
+  "source_instance": "navbar",
+  "same_part_also_on": {
+   "celebrations": [
+    "celebrate-burst-nav",
+    "celebrate-confetti-nav",
+    "celebrate-medal-nav",
+    "celebrate-resnap-nav",
+    "celebrate-resnap-still-nav",
+    "celebrate-rim-30-nav",
+    "celebrate-rim-60-nav",
+    "celebrate-rim-90-nav",
+    "celebrate-rim-still-nav",
+    "celebrate-seal-nav",
+    "celebrate-stars-0-nav",
+    "celebrate-stars-1-nav",
+    "celebrate-stars-3-nav",
+    "celebrate-stars-still-nav"
+   ],
+   "democomponents": [
+    "card-about",
+    "card-neutral",
+    "card-visit",
+    "main-closed",
+    "main-open"
+   ],
+   "demolevel4dark": [
+    "navbar"
+   ],
+   "demov11card": [
+    "v11-cardbar"
+   ],
+   "demov11chat": [
+    "v11-mainbar"
+   ],
+   "demov11cta": [
+    "v11-cta-cardbar",
+    "v11-cta-mainbar"
+   ],
+   "demov12alerts": [
+    "v12-alerts-mainbar"
+   ],
+   "demov12cardbar": [
+    "v12-cardbar"
+   ],
+   "demov12homebar": [
+    "v12-homebar-frame-mainbar"
+   ],
+   "demov12media1": [
+    "v12-media-cardbar"
+   ],
+   "demov12media2": [
+    "v12-media-cardbar"
+   ],
+   "demov12ontap": [
+    "v12-ontap-mainbar"
+   ],
+   "helpers": [
+    "helpers-beacon-nav",
+    "helpers-card-nav",
+    "helpers-corner-nav",
+    "helpers-dock-nav",
+    "helpers-frame-breathe-nav",
+    "helpers-frame-fly-nav",
+    "helpers-frame-reduced-nav",
+    "helpers-frame-run-nav",
+    "helpers-lengths-nav",
+    "helpers-motion-nav",
+    "helpers-peak-25-nav",
+    "helpers-peak-35-nav",
+    "helpers-peak-50-nav",
+    "helpers-right-nav",
+    "helpers-rim-nav"
+   ],
+   "nav": [
+    "cg-nav-app",
+    "cg-nav-over-picture",
+    "cg-nav-pair-animate",
+    "cg-nav-pair-media",
+    "opt-nav-pill",
+    "opt-nav-solid",
+    "opt-nav-underline"
+   ],
+   "situationcontent": [
+    "situation-main"
+   ],
+   "situationwall": [
+    "situation-main"
+   ],
+   "tplfull": [
+    "demo-navbar"
+   ]
+  }
+ },
+ {
+  "part": "TsTopBar",
+  "variant": "title",
+  "file": "TsTopBar__title.jpg",
+  "source_page": "demotopbars",
+  "source_instance": "top-title",
+  "same_part_also_on": {
+   "demoitem": [
+    "ts-topbar"
+   ],
+   "demolevel4": [
+    "topbar"
+   ],
+   "demolevel4dark": [
+    "topbar"
+   ],
+   "demotopbarsmore": [
+    "top-card",
+    "top-dock",
+    "top-filters"
+   ],
+   "demotopbarspage": [
+    "top-page"
+   ],
+   "demotopbarsshapes": [
+    "top-hold",
+    "top-large",
+    "top-large-2",
+    "top-max",
+    "top-onboarding"
+   ],
+   "demov12controls": [
+    "v12-head"
+   ],
+   "demov12item": [
+    "v12-head"
+   ],
+   "demov12media1": [
+    "v12-head"
+   ],
+   "demov12media2": [
+    "v12-head"
+   ],
+   "pagebars": [
+    "opt-top-over-media",
+    "pinned",
+    "ts-topbar"
+   ],
+   "situationcontent": [
+    "ts-topbar"
+   ],
+   "tplar": [
+    "head",
+    "tpl-head"
+   ],
+   "tplform": [
+    "tpl-head"
+   ],
+   "tplfull": [
+    "tpl-head"
+   ],
+   "tpllist": [
+    "tpl-head"
+   ],
+   "tplsheet": [
+    "ts-topbar"
+   ]
+  }
+ },
+ {
+  "part": "TsTopBar",
+  "variant": "with_path",
+  "file": "TsTopBar__with_path.jpg",
+  "source_page": "demotopbars",
+  "source_instance": "top-path",
+  "same_part_also_on": {
+   "demoitem": [
+    "ts-topbar"
+   ],
+   "demolevel4": [
+    "topbar"
+   ],
+   "demolevel4dark": [
+    "topbar"
+   ],
+   "demotopbarsmore": [
+    "top-card",
+    "top-dock",
+    "top-filters"
+   ],
+   "demotopbarspage": [
+    "top-page"
+   ],
+   "demotopbarsshapes": [
+    "top-hold",
+    "top-large",
+    "top-large-2",
+    "top-max",
+    "top-onboarding"
+   ],
+   "demov12controls": [
+    "v12-head"
+   ],
+   "demov12item": [
+    "v12-head"
+   ],
+   "demov12media1": [
+    "v12-head"
+   ],
+   "demov12media2": [
+    "v12-head"
+   ],
+   "pagebars": [
+    "opt-top-over-media",
+    "pinned",
+    "ts-topbar"
+   ],
+   "situationcontent": [
+    "ts-topbar"
+   ],
+   "tplar": [
+    "head",
+    "tpl-head"
+   ],
+   "tplform": [
+    "tpl-head"
+   ],
+   "tplfull": [
+    "tpl-head"
+   ],
+   "tpllist": [
+    "tpl-head"
+   ],
+   "tplsheet": [
+    "ts-topbar"
+   ]
+  }
+ },
+ {
+  "part": "TsTopBar",
+  "variant": "with_buttons",
+  "file": "TsTopBar__with_buttons.jpg",
+  "source_page": "demotopbars",
+  "source_instance": "top-buttons",
+  "same_part_also_on": {
+   "demoitem": [
+    "ts-topbar"
+   ],
+   "demolevel4": [
+    "topbar"
+   ],
+   "demolevel4dark": [
+    "topbar"
+   ],
+   "demotopbarsmore": [
+    "top-card",
+    "top-dock",
+    "top-filters"
+   ],
+   "demotopbarspage": [
+    "top-page"
+   ],
+   "demotopbarsshapes": [
+    "top-hold",
+    "top-large",
+    "top-large-2",
+    "top-max",
+    "top-onboarding"
+   ],
+   "demov12controls": [
+    "v12-head"
+   ],
+   "demov12item": [
+    "v12-head"
+   ],
+   "demov12media1": [
+    "v12-head"
+   ],
+   "demov12media2": [
+    "v12-head"
+   ],
+   "pagebars": [
+    "opt-top-over-media",
+    "pinned",
+    "ts-topbar"
+   ],
+   "situationcontent": [
+    "ts-topbar"
+   ],
+   "tplar": [
+    "head",
+    "tpl-head"
+   ],
+   "tplform": [
+    "tpl-head"
+   ],
+   "tplfull": [
+    "tpl-head"
+   ],
+   "tpllist": [
+    "tpl-head"
+   ],
+   "tplsheet": [
+    "ts-topbar"
+   ]
+  }
+ },
+ {
+  "part": "TsTopBar",
+  "variant": "with_filters",
+  "file": "TsTopBar__with_filters.jpg",
+  "source_page": "demotopbarsmore",
+  "source_instance": "top-filters",
+  "same_part_also_on": {
+   "demoitem": [
+    "ts-topbar"
+   ],
+   "demolevel4": [
+    "topbar"
+   ],
+   "demolevel4dark": [
+    "topbar"
+   ],
+   "demotopbars": [
+    "top-buttons",
+    "top-path",
+    "top-title"
+   ],
+   "demotopbarspage": [
+    "top-page"
+   ],
+   "demotopbarsshapes": [
+    "top-hold",
+    "top-large",
+    "top-large-2",
+    "top-max",
+    "top-onboarding"
+   ],
+   "demov12controls": [
+    "v12-head"
+   ],
+   "demov12item": [
+    "v12-head"
+   ],
+   "demov12media1": [
+    "v12-head"
+   ],
+   "demov12media2": [
+    "v12-head"
+   ],
+   "pagebars": [
+    "opt-top-over-media",
+    "pinned",
+    "ts-topbar"
+   ],
+   "situationcontent": [
+    "ts-topbar"
+   ],
+   "tplar": [
+    "head",
+    "tpl-head"
+   ],
+   "tplform": [
+    "tpl-head"
+   ],
+   "tplfull": [
+    "tpl-head"
+   ],
+   "tpllist": [
+    "tpl-head"
+   ],
+   "tplsheet": [
+    "ts-topbar"
+   ]
+  }
+ },
+ {
+  "part": "TsTopBar",
+  "variant": "card_head_over_image",
+  "file": "TsTopBar__card_head_over_image.jpg",
+  "source_page": "demotopbarsmore",
+  "source_instance": "top-card",
+  "same_part_also_on": {
+   "demoitem": [
+    "ts-topbar"
+   ],
+   "demolevel4": [
+    "topbar"
+   ],
+   "demolevel4dark": [
+    "topbar"
+   ],
+   "demotopbars": [
+    "top-buttons",
+    "top-path",
+    "top-title"
+   ],
+   "demotopbarspage": [
+    "top-page"
+   ],
+   "demotopbarsshapes": [
+    "top-hold",
+    "top-large",
+    "top-large-2",
+    "top-max",
+    "top-onboarding"
+   ],
+   "demov12controls": [
+    "v12-head"
+   ],
+   "demov12item": [
+    "v12-head"
+   ],
+   "demov12media1": [
+    "v12-head"
+   ],
+   "demov12media2": [
+    "v12-head"
+   ],
+   "pagebars": [
+    "opt-top-over-media",
+    "pinned",
+    "ts-topbar"
+   ],
+   "situationcontent": [
+    "ts-topbar"
+   ],
+   "tplar": [
+    "head",
+    "tpl-head"
+   ],
+   "tplform": [
+    "tpl-head"
+   ],
+   "tplfull": [
+    "tpl-head"
+   ],
+   "tpllist": [
+    "tpl-head"
+   ],
+   "tplsheet": [
+    "ts-topbar"
+   ]
+  }
+ },
+ {
+  "part": "TsTopBar",
+  "variant": "dock_head",
+  "file": "TsTopBar__dock_head.jpg",
+  "source_page": "demotopbarsmore",
+  "source_instance": "top-dock",
+  "same_part_also_on": {
+   "demoitem": [
+    "ts-topbar"
+   ],
+   "demolevel4": [
+    "topbar"
+   ],
+   "demolevel4dark": [
+    "topbar"
+   ],
+   "demotopbars": [
+    "top-buttons",
+    "top-path",
+    "top-title"
+   ],
+   "demotopbarspage": [
+    "top-page"
+   ],
+   "demotopbarsshapes": [
+    "top-hold",
+    "top-large",
+    "top-large-2",
+    "top-max",
+    "top-onboarding"
+   ],
+   "demov12controls": [
+    "v12-head"
+   ],
+   "demov12item": [
+    "v12-head"
+   ],
+   "demov12media1": [
+    "v12-head"
+   ],
+   "demov12media2": [
+    "v12-head"
+   ],
+   "pagebars": [
+    "opt-top-over-media",
+    "pinned",
+    "ts-topbar"
+   ],
+   "situationcontent": [
+    "ts-topbar"
+   ],
+   "tplar": [
+    "head",
+    "tpl-head"
+   ],
+   "tplform": [
+    "tpl-head"
+   ],
+   "tplfull": [
+    "tpl-head"
+   ],
+   "tpllist": [
+    "tpl-head"
+   ],
+   "tplsheet": [
+    "ts-topbar"
+   ]
+  }
+ },
+ {
+  "part": "TsTopBar",
+  "variant": "page_head",
+  "file": "TsTopBar__page_head.jpg",
+  "source_page": "demotopbarspage",
+  "source_instance": "top-page",
+  "same_part_also_on": {
+   "demoitem": [
+    "ts-topbar"
+   ],
+   "demolevel4": [
+    "topbar"
+   ],
+   "demolevel4dark": [
+    "topbar"
+   ],
+   "demotopbars": [
+    "top-buttons",
+    "top-path",
+    "top-title"
+   ],
+   "demotopbarsmore": [
+    "top-card",
+    "top-dock",
+    "top-filters"
+   ],
+   "demotopbarsshapes": [
+    "top-hold",
+    "top-large",
+    "top-large-2",
+    "top-max",
+    "top-onboarding"
+   ],
+   "demov12controls": [
+    "v12-head"
+   ],
+   "demov12item": [
+    "v12-head"
+   ],
+   "demov12media1": [
+    "v12-head"
+   ],
+   "demov12media2": [
+    "v12-head"
+   ],
+   "pagebars": [
+    "opt-top-over-media",
+    "pinned",
+    "ts-topbar"
+   ],
+   "situationcontent": [
+    "ts-topbar"
+   ],
+   "tplar": [
+    "head",
+    "tpl-head"
+   ],
+   "tplform": [
+    "tpl-head"
+   ],
+   "tplfull": [
+    "tpl-head"
+   ],
+   "tpllist": [
+    "tpl-head"
+   ],
+   "tplsheet": [
+    "ts-topbar"
+   ]
+  }
+ },
+ {
+  "part": "TsTopBar",
+  "variant": "large_title",
+  "file": "TsTopBar__large_title.jpg",
+  "source_page": "demotopbarsshapes",
+  "source_instance": "top-large",
+  "same_part_also_on": {
+   "demoitem": [
+    "ts-topbar"
+   ],
+   "demolevel4": [
+    "topbar"
+   ],
+   "demolevel4dark": [
+    "topbar"
+   ],
+   "demotopbars": [
+    "top-buttons",
+    "top-path",
+    "top-title"
+   ],
+   "demotopbarsmore": [
+    "top-card",
+    "top-dock",
+    "top-filters"
+   ],
+   "demotopbarspage": [
+    "top-page"
+   ],
+   "demov12controls": [
+    "v12-head"
+   ],
+   "demov12item": [
+    "v12-head"
+   ],
+   "demov12media1": [
+    "v12-head"
+   ],
+   "demov12media2": [
+    "v12-head"
+   ],
+   "pagebars": [
+    "opt-top-over-media",
+    "pinned",
+    "ts-topbar"
+   ],
+   "situationcontent": [
+    "ts-topbar"
+   ],
+   "tplar": [
+    "head",
+    "tpl-head"
+   ],
+   "tplform": [
+    "tpl-head"
+   ],
+   "tplfull": [
+    "tpl-head"
+   ],
+   "tpllist": [
+    "tpl-head"
+   ],
+   "tplsheet": [
+    "ts-topbar"
+   ]
+  }
+ },
+ {
+  "part": "TsTopBar",
+  "variant": "item_page_head",
+  "file": "TsTopBar__item_page_head.jpg",
+  "source_page": "demoitem",
+  "source_instance": "ts-topbar",
+  "same_part_also_on": {
+   "demolevel4": [
+    "topbar"
+   ],
+   "demolevel4dark": [
+    "topbar"
+   ],
+   "demotopbars": [
+    "top-buttons",
+    "top-path",
+    "top-title"
+   ],
+   "demotopbarsmore": [
+    "top-card",
+    "top-dock",
+    "top-filters"
+   ],
+   "demotopbarspage": [
+    "top-page"
+   ],
+   "demotopbarsshapes": [
+    "top-hold",
+    "top-large",
+    "top-large-2",
+    "top-max",
+    "top-onboarding"
+   ],
+   "demov12controls": [
+    "v12-head"
+   ],
+   "demov12item": [
+    "v12-head"
+   ],
+   "demov12media1": [
+    "v12-head"
+   ],
+   "demov12media2": [
+    "v12-head"
+   ],
+   "pagebars": [
+    "opt-top-over-media",
+    "pinned",
+    "ts-topbar"
+   ],
+   "situationcontent": [
+    "ts-topbar"
+   ],
+   "tplar": [
+    "head",
+    "tpl-head"
+   ],
+   "tplform": [
+    "tpl-head"
+   ],
+   "tplfull": [
+    "tpl-head"
+   ],
+   "tpllist": [
+    "tpl-head"
+   ],
+   "tplsheet": [
+    "ts-topbar"
+   ]
+  }
+ },
+ {
+  "part": "TsField",
+  "variant": "search_home",
+  "file": "TsField__search_home.jpg",
+  "source_page": "demov12homebar",
+  "source_instance": "search-bar",
+  "same_part_also_on": {
+   "celebrations": [
+    "search-bar"
+   ],
+   "demolevel3": [
+    "field"
+   ],
+   "demolevel3dark": [
+    "field"
+   ],
+   "demolevel4": [
+    "field"
+   ],
+   "demolevel4dark": [
+    "field"
+   ],
+   "demov11card": [
+    "guide-panel-ask"
+   ],
+   "demov11chat": [
+    "guide-panel-ask",
+    "search-bar"
+   ],
+   "demov12alerts": [
+    "search-bar"
+   ],
+   "demov12media1": [
+    "v12-media-all"
+   ],
+   "demov12media2": [
+    "v12-media-all"
+   ],
+   "demov12ontap": [
+    "search-bar"
+   ],
+   "helpers": [
+    "search-bar"
+   ],
+   "pagebars": [
+    "?"
+   ],
+   "situationwall": [
+    "search-bar"
+   ],
+   "tplar": [
+    "tpl-ar-field"
+   ]
+  }
+ },
+ {
+  "part": "TsSheet",
+  "variant": "dock",
+  "file": "TsSheet__dock.jpg",
+  "source_page": "tplar",
+  "source_instance": "tpl-ar-dock",
+  "same_part_also_on": {
+   "pagebars": [
+    "cg-scroll-dock"
+   ]
+  }
+ },
+ {
+  "part": "TsNotice",
+  "variant": "system",
+  "file": "TsNotice__system.jpg",
+  "source_page": "demomessages",
+  "source_instance": "notice-ok",
+  "same_part_also_on": {
+   "demolevel4": [
+    "notice"
+   ],
+   "demolevel4dark": [
+    "notice"
+   ],
+   "demov12alerts": [
+    "v12-alert"
+   ]
+  }
+ },
+ {
+  "part": "TsNotice",
+  "variant": "two_actions",
+  "file": "TsNotice__two_actions.jpg",
+  "source_page": "demomessages",
+  "source_instance": "notice-two",
+  "same_part_also_on": {
+   "demolevel4": [
+    "notice"
+   ],
+   "demolevel4dark": [
+    "notice"
+   ],
+   "demov12alerts": [
+    "v12-alert"
+   ]
+  }
+ },
+ {
+  "part": "TsNotice",
+  "variant": "toast",
+  "file": "TsNotice__toast.jpg",
+  "source_page": "demomessages",
+  "source_instance": "toast",
+  "same_part_also_on": {
+   "demolevel4": [
+    "notice"
+   ],
+   "demolevel4dark": [
+    "notice"
+   ],
+   "demov12alerts": [
+    "v12-alert"
+   ]
+  }
+ },
+ {
+  "part": "TsPlaceFloat",
+  "variant": "on_tap",
+  "file": "TsPlaceFloat__on_tap.jpg",
+  "source_page": "demov12ontap",
+  "source_instance": "v12-place-float",
+  "same_part_also_on": {}
+ },
+ {
+  "part": "TsItemBar",
+  "variant": "item_bar",
+  "file": "TsItemBar__item_bar.jpg",
+  "source_page": "demov12item",
+  "source_instance": "v12-itembar",
+  "same_part_also_on": {
+   "demoitem": [
+    "item-bar"
+   ],
+   "pagebars": [
+    "?"
+   ]
+  }
+ },
+ {
+  "part": "TsTextPanel",
+  "variant": "item_text_panel",
+  "file": "TsTextPanel__item_text_panel.jpg",
+  "source_page": "demov12item",
+  "source_instance": "v12-item-text",
+  "same_part_also_on": {}
+ },
+ {
+  "part": "TsCommandRows",
+  "variant": "commands",
+  "file": "TsCommandRows__commands.jpg",
+  "source_page": "demov12item",
+  "source_instance": "v12-commands",
+  "same_part_also_on": {
+   "democomponents": [
+    "commands"
+   ],
+   "demoitem": [
+    "commands"
+   ]
+  }
+ },
+ {
+  "part": "SubRowView",
+  "variant": "sub_row",
+  "file": "SubRowView__sub_row.jpg",
+  "source_page": "demov12subrow",
+  "source_instance": "v12-subrow",
+  "same_part_also_on": {
+   "democomponents": [
+    "subrow"
+   ],
+   "demolevel4": [
+    "rows"
+   ],
+   "demolevel4dark": [
+    "rows"
+   ],
+   "demov12media1": [
+    "v12-media-subrow"
+   ],
+   "demov12media2": [
+    "v12-media-subrow"
+   ],
+   "nav": [
+    "?"
+   ]
+  }
+ },
+ {
+  "part": "TsMini",
+  "variant": "mini",
+  "file": "TsMini__mini.jpg",
+  "source_page": "demolevel4",
+  "source_instance": "live",
+  "same_part_also_on": {
+   "demolevel4dark": [
+    "live"
+   ]
+  }
+ },
+ {
+  "part": "TsFilterPanel",
+  "variant": "filters",
+  "file": "TsFilterPanel__filters.jpg",
+  "source_page": "demolevel4",
+  "source_instance": "panel",
+  "same_part_also_on": {
+   "demolevel4dark": [
+    "panel"
+   ],
+   "tplar": [
+    "tpl-ar-panel"
+   ]
+  }
+ },
+ {
+  "part": "GuidePanelView",
+  "variant": "guide_panel",
+  "file": "GuidePanelView__guide_panel.jpg",
+  "source_page": "demov11chat",
+  "source_instance": "v11-chat-guide",
+  "same_part_also_on": {
+   "demov11card": [
+    "v11-guide"
+   ]
+  }
+ },
+ {
+  "part": "TsChipRow",
+  "variant": "chips",
+  "file": "TsChipRow__chips.jpg",
+  "source_page": "situationcontent",
+  "source_instance": "situation-chips",
+  "same_part_also_on": {
+   "demotopbarsmore": [
+    "top-dock-row",
+    "top-filters-row"
+   ],
+   "demov11card": [
+    "v11-chips"
+   ],
+   "pagebars": [
+    "?"
+   ],
+   "tplar": [
+    "tpl-ar-eras",
+    "tpl-ar-kinds"
+   ]
+  }
+ },
+ {
+  "part": "TsChip",
+  "variant": "chip",
+  "file": "TsChip__chip.jpg",
+  "source_page": "demodiscstates",
+  "source_instance": "chip",
+  "same_part_also_on": {
+   "demosurface": [
+    "surface-chip"
+   ],
+   "demotopbarsmore": [
+    "?"
+   ],
+   "demov11card": [
+    "?"
+   ],
+   "demov11chat": [
+    "?"
+   ],
+   "pagebars": [
+    "?"
+   ],
+   "situationcontent": [
+    "?"
+   ],
+   "tplar": [
+    "?"
+   ]
+  }
+ },
+ {
+  "part": "TsChip",
+  "variant": "chip_on",
+  "file": "TsChip__chip_on.jpg",
+  "source_page": "demodiscstates",
+  "source_instance": "chip-on",
+  "same_part_also_on": {
+   "demosurface": [
+    "surface-chip"
+   ],
+   "demotopbarsmore": [
+    "?"
+   ],
+   "demov11card": [
+    "?"
+   ],
+   "demov11chat": [
+    "?"
+   ],
+   "pagebars": [
+    "?"
+   ],
+   "situationcontent": [
+    "?"
+   ],
+   "tplar": [
+    "?"
+   ]
+  }
+ },
+ {
+  "part": "TsSegmented",
+  "variant": "segmented",
+  "file": "TsSegmented__segmented.jpg",
+  "source_page": "demov12controls",
+  "source_instance": "v12-seg-look",
+  "same_part_also_on": {
+   "demolevel3": [
+    "segmented"
+   ],
+   "demolevel3dark": [
+    "segmented"
+   ],
+   "demolevel4": [
+    "segmented"
+   ],
+   "demolevel4dark": [
+    "segmented"
+   ],
+   "demov12cards": [
+    "v12-seg-language",
+    "v12-seg-mode",
+    "v12-seg-size"
+   ],
+   "demov12media1": [
+    "v12-seg-view"
+   ],
+   "demov12media2": [
+    "v12-seg-view"
+   ],
+   "pagebars": [
+    "?"
+   ],
+   "tplar": [
+    "tpl-ar-seg"
+   ],
+   "tplform": [
+    "?"
+   ],
+   "tplsheet": [
+    "?"
+   ]
+  }
+ },
+ {
+  "part": "TsSwitch",
+  "variant": "switch_on",
+  "file": "TsSwitch__switch_on.jpg",
+  "source_page": "demov12controls",
+  "source_instance": "v12-switch-on",
+  "same_part_also_on": {
+   "tplform": [
+    "?"
+   ]
+  }
+ },
+ {
+  "part": "TsSlider",
+  "variant": "slider",
+  "file": "TsSlider__slider.jpg",
+  "source_page": "demov12controls",
+  "source_instance": "v12-slider",
+  "same_part_also_on": {}
+ },
+ {
+  "part": "TsListRow",
+  "variant": "settings_row",
+  "file": "TsListRow__settings_row.jpg",
+  "source_page": "demov12controls",
+  "source_instance": "v12-row-sound",
+  "same_part_also_on": {
+   "cardmarks": [
+    "?",
+    "marks-fact-bare",
+    "marks-fact-date",
+    "marks-fact-long",
+    "marks-fact-short",
+    "marks-row-mark"
+   ],
+   "demomessages": [
+    "transfer-row"
+   ],
+   "demotopbarspage": [
+    "?"
+   ],
+   "demov12cards": [
+    "transfer-row"
+   ],
+   "pagebars": [
+    "?"
+   ],
+   "situationcontent": [
+    "?"
+   ],
+   "tplar": [
+    "?"
+   ],
+   "tplform": [
+    "?"
+   ],
+   "tplfull": [
+    "?"
+   ],
+   "tpllist": [
+    "?"
+   ],
+   "tplsheet": [
+    "?"
+   ]
+  }
+ },
+ {
+  "part": "TsStatusRow",
+  "variant": "ar_status_row",
+  "file": "TsStatusRow__ar_status_row.jpg",
+  "source_page": "demov12controls",
+  "source_instance": "v12-ar-row",
+  "same_part_also_on": {}
+ },
+ {
+  "part": "TsTransfer",
+  "variant": "download",
+  "file": "TsTransfer__download.jpg",
+  "source_page": "demomessages",
+  "source_instance": "transfer-0",
+  "same_part_also_on": {
+   "demov12cards": [
+    "v12-downloads-0",
+    "v12-downloads-1"
+   ]
+  }
+ },
+ {
+  "part": "TsChoice",
+  "variant": "choice",
+  "file": "TsChoice__choice.jpg",
+  "source_page": "demov12cards",
+  "source_instance": "v12-choice-guide",
+  "same_part_also_on": {
+   "cardmarks": [
+    "marks-choice-verdict"
+   ]
+  }
+ },
+ {
+  "part": "TsDots",
+  "variant": "steps",
+  "file": "TsDots__steps.jpg",
+  "source_page": "demov12cards",
+  "source_instance": "v12-cards-steps",
+  "same_part_also_on": {
+   "pagebars": [
+    "dots"
+   ]
+  }
+ },
+ {
+  "part": "TsProgress",
+  "variant": "progress",
+  "file": "TsProgress__progress.jpg",
+  "source_page": "democomponents",
+  "source_instance": "progress",
+  "same_part_also_on": {
+   "cardmarks": [
+    "?"
+   ]
+  }
+ },
+ {
+  "part": "TsAvatarButton",
+  "variant": "guide_avatar",
+  "file": "TsAvatarButton__guide_avatar.jpg",
+  "source_page": "demosub1b",
+  "source_instance": "sub1-avatar-m",
+  "same_part_also_on": {
+   "cardmarks": [
+    "marks-initials"
+   ],
+   "demoitem": [
+    "guide"
+   ],
+   "demolevel3": [
+    "azu",
+    "nav-guide"
+   ],
+   "demolevel3dark": [
+    "azu",
+    "nav-guide"
+   ],
+   "demolevel4": [
+    "azu"
+   ],
+   "demolevel4dark": [
+    "azu"
+   ],
+   "demov11card": [
+    "guide-panel-avatar"
+   ],
+   "demov11chat": [
+    "guide-panel-avatar"
+   ],
+   "demov11cta": [
+    "v11-avatar"
+   ],
+   "demov12cards": [
+    "icon"
+   ],
+   "demov12item": [
+    "guide"
+   ],
+   "pagebars": [
+    "?",
+    "guide"
+   ]
+  }
+ },
+ {
+  "part": "TsButtonStack",
+  "variant": "button_row",
+  "file": "TsButtonStack__button_row.jpg",
+  "source_page": "demosub1b",
+  "source_instance": "sub1-stack-row",
+  "same_part_also_on": {
+   "demosurface": [
+    "surface-buttons"
+   ],
+   "tplform": [
+    "tpl-form-stack"
+   ]
+  }
+ },
+ {
+  "part": "TsPageLink",
+  "variant": "next_page",
+  "file": "TsPageLink__next_page.jpg",
+  "source_page": "pagebars",
+  "source_instance": "ts-page-next",
+  "same_part_also_on": {}
+ },
+ {
+  "part": "TsList",
+  "variant": "facts",
+  "file": "TsList__facts.jpg",
+  "source_page": "cardmarks",
+  "source_instance": "marks-facts",
+  "same_part_also_on": {}
+ },
+ {
+  "part": "TsGrid",
+  "variant": "grid",
+  "file": "TsGrid__grid.jpg",
+  "source_page": "cardmarks",
+  "source_instance": "marks-grid",
+  "same_part_also_on": {}
+ },
+ {
+  "part": "TsStars",
+  "variant": "stars",
+  "file": "TsStars__stars.jpg",
+  "source_page": "celebrations",
+  "source_instance": "celebrate-stars-sheet-3",
+  "same_part_also_on": {}
+ },
+ {
+  "part": "TsPanel",
+  "variant": "goal_panel",
+  "file": "TsPanel__goal_panel.jpg",
+  "source_page": "celebrations",
+  "source_instance": "goal-panel",
+  "same_part_also_on": {
+   "cardmarks": [
+    "marks-panel-tilted",
+    "marks-reading-about",
+    "marks-reading-media",
+    "marks-reading-stories"
+   ],
+   "demoitem": [
+    "frame",
+    "item-block",
+    "item-panel"
+   ],
+   "demosub1b": [
+    "sub1-lines-host",
+    "sub1-surface-bar",
+    "sub1-surface-card",
+    "sub1-surface-glass",
+    "sub1-surface-ink",
+    "sub1-surface-nested",
+    "sub1-surface-sheet",
+    "sub1-surface-solid",
+    "sub1-surface-stack",
+    "sub1-surface-stage",
+    "sub1-surface-well"
+   ],
+   "demov11card": [
+    "v11-plate"
+   ],
+   "demov12controls": [
+    "v12-ar",
+    "v12-settings",
+    "v12-settings-sub"
+   ],
+   "demov12item": [
+    "frame",
+    "v12-item-panel"
+   ],
+   "demov12media1": [
+    "v12-media-filter",
+    "v12-media-page"
+   ],
+   "demov12media2": [
+    "v12-media-filter",
+    "v12-media-page"
+   ],
+   "demov12parts": [
+    "edge-small",
+    "v12-part-open-plate"
+   ],
+   "helpers": [
+    "helpers-dock-dock",
+    "helpers-plan-panel"
+   ],
+   "pagebars": [
+    "?",
+    "frame"
+   ],
+   "tplfull": [
+    "tpl-full-panel"
+   ]
+  }
+ },
+ {
+  "part": "TsMediaFrame",
+  "variant": "item_picture",
+  "file": "TsMediaFrame__item_picture.jpg",
+  "source_page": "demov12item",
+  "source_instance": "v12-item-picture",
+  "same_part_also_on": {
+   "celebrations": [
+    "celebrate-burst-piece",
+    "celebrate-resnap-piece",
+    "celebrate-resnap-still-piece",
+    "celebrate-rim-30-piece",
+    "celebrate-rim-60-piece",
+    "celebrate-rim-90-piece",
+    "celebrate-rim-still-piece",
+    "celebrate-seal-piece"
+   ],
+   "demov12media1": [
+    "v12-media-picture"
+   ],
+   "demov12media2": [
+    "v12-media-picture"
+   ],
+   "helpers": [
+    "helpers-corner-piece",
+    "helpers-dock-piece",
+    "helpers-frame-breathe-piece",
+    "helpers-frame-fly-piece",
+    "helpers-frame-reduced-piece",
+    "helpers-frame-run-piece",
+    "helpers-lengths-piece",
+    "helpers-motion-piece",
+    "helpers-peak-25-piece",
+    "helpers-peak-35-piece",
+    "helpers-peak-50-piece",
+    "helpers-right-piece",
+    "helpers-rim-piece"
+   ]
+  }
+ }
+]

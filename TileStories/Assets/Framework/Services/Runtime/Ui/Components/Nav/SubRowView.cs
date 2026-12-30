@@ -59,10 +59,8 @@ namespace TileStories.Services
             _row.Add(Arc);
             _row.Insert(0, TsParts.Frame());
             ComponentPicks.Wear(_row, ComponentPicks.SubRowBody, "l", () => _layout == "row" && !Head);
-            Slide = new ScrollView(ScrollViewMode.Horizontal) { name = "subrow-slide" };
+            Slide = new TsScroll(ScrollViewMode.Horizontal) { name = "subrow-slide" };
             Slide.AddToClassList(Block + "__slide");
-            Slide.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
-            Slide.verticalScrollerVisibility = ScrollerVisibility.Hidden;
             Slide.Add(_subs);
             _row.Add(Slide);
             Mist = Part("mist");
@@ -128,7 +126,7 @@ namespace TileStories.Services
             var key = new TsPressable(Block + "__key", clicked) { name = "period-key-" + _periodKeys.Count };
             key.Add(TsParts.Frame());
             TsPeriodKey.Wear(key);
-            var label = new TsText(words, "key") { UnityBox = true, pickingMode = PickingMode.Ignore, Weight = "bold" };
+            var label = new TsText(words, "key-label") { UnityBox = true, pickingMode = PickingMode.Ignore };
             label.AddToClassList(Block + "__key-words");
             key.Add(label);
             _periodKeys.Add(key);
@@ -152,7 +150,7 @@ namespace TileStories.Services
             var inner = Part("inner");
             ComponentPicks.Wear(inner, ComponentPicks.SubRowDay, "m");
             inner.Add(Part("inner-rule"));
-            var head = new TsText(title, "key") { name = "inner-title", pickingMode = PickingMode.Ignore, Caps = true, Weight = "bold" };
+            var head = new TsText(title, "key-label") { name = "inner-title", pickingMode = PickingMode.Ignore, Caps = true };
             head.AddToClassList(Block + "__inner-title");
             inner.Add(head);
             var body = Part("inner-body");
@@ -252,7 +250,7 @@ namespace TileStories.Services
 
         public TsIconButton AddKind(string words, string icon, Action clicked = null)
         {
-            var kind = new TsIconButton(icon, "glass", "s", clicked) { Named = true, Label = words, Form = ButtonStateRule.FormChecked };
+            var kind = new TsIconButton(icon, clicked: clicked) { Minor = true, Named = true, Label = words, Form = ButtonStateRule.FormChecked };
             kind.AddToClassList(Block + "__kind");
             kind.EnableInClassList(KindOnPaperClass, _layout == "scroll");
             _subs.Add(kind);
@@ -360,7 +358,6 @@ namespace TileStories.Services
             {
                 _kinds[i].Selected = i == _chosenKind;
                 _kinds[i].LabelRole = "tab";
-                _kinds[i].LabelWeight = "bold";
             }
         }
 

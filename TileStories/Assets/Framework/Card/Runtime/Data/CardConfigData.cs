@@ -112,19 +112,11 @@ namespace TileStories.Data
         public bool at_end;
     }
 
+    // The card's bar: whether and when it shows, its actions and groups. Its look is the kit's (TsNavBar.Show(items), the app default; U-KIT-ONE-LOOK)
     [Serializable]
     public class CardNavBarSettings
     {
         public bool enabled = true;
-        public string position = CardOptions.NavBarBottom;
-        public string shape = CardOptions.NavBarFloating;
-        public string fill = CardOptions.NavBarSolid;
-        public string indicator = CardOptions.NavBarIndicatorPill;
-        public string chosen_icon = CardOptions.NavBarChosenIconFilled;
-        public string labels = CardOptions.NavBarLabelsIconAndText;
-        public string icon_color = CardOptions.NavBarIconGroup;
-        public string selected_color = CardOptions.NavBarColourGroup;
-        public bool bold_selected = true;
         public string show = CardOptions.NavBarShowAlways;
         public string hide_on_scroll = CardOptions.NavBarHideNever;
         public string sticky_action = CardOptions.NavBarStickyAuto;
@@ -305,46 +297,6 @@ namespace TileStories.Data
         public static readonly string[] SectionVaries = { SectionVarySame, SectionVaryByGroup };
         public static readonly string[] SectionVaryLabels = { "Same", "By Group" };
 
-        public const string NavBarBottom = "bottom";
-        public const string NavBarTop = "top";
-        public const string NavBarUnderTitle = "under_title";
-        public static readonly string[] NavBarPositions = { NavBarBottom, NavBarTop };
-        public static readonly string[] NavBarPositionLabels = { "Bottom", "Top" };
-        public const string NavBarFloating = "floating";
-        public const string NavBarFullWidth = "full_width";
-        public static readonly string[] NavBarShapes = { NavBarFloating, NavBarFullWidth };
-        public static readonly string[] NavBarShapeLabels = { "Floating", "Full Width" };
-        public const string NavBarSolid = "solid";
-        public const string NavBarGlass = "glass";
-        public const string NavBarClear = "clear";
-        public static readonly string[] NavBarFills = { NavBarSolid, NavBarGlass, NavBarClear };
-        public static readonly string[] NavBarFillLabels = { "Solid", "Glass", "Clear" };
-        public const string NavBarIndicatorRaised = "raised";
-        public const string NavBarIndicatorPill = "pill";
-        public const string NavBarIndicatorUnderline = "underline";
-        public const string NavBarIndicatorNone = "none";
-        public static readonly string[] NavBarIndicators = { NavBarIndicatorRaised, NavBarIndicatorPill, NavBarIndicatorUnderline, NavBarIndicatorNone };
-        public static readonly string[] NavBarIndicatorLabels = { "Raised", "Pill", "Underline", "None" };
-        public const string NavBarChosenIconPlain = "plain";
-        public const string NavBarChosenIconFilled = "filled";
-        public static readonly string[] NavBarChosenIcons = { NavBarChosenIconPlain, NavBarChosenIconFilled };
-        public static readonly string[] NavBarChosenIconLabels = { "Plain", "Filled" };
-        public const string NavBarLabelsIconAndText = "icon_and_text";
-        public const string NavBarLabelsIcon = "icon";
-        public const string NavBarLabelsText = "text";
-        public const string NavBarLabelsSelectedOnly = "selected_only";
-        public static readonly string[] NavBarLabels = { NavBarLabelsIconAndText, NavBarLabelsIcon, NavBarLabelsText, NavBarLabelsSelectedOnly };
-        public static readonly string[] NavBarLabelLabels = { "Icon And Text", "Icon", "Text", "Text On The Chosen" };
-        public const string NavBarColourAccent = "accent";
-        public const string NavBarColourInk = "ink";
-        public const string NavBarColourGroup = "group";
-        public static readonly string[] NavBarSelectedColours = { NavBarColourAccent, NavBarColourInk, NavBarColourGroup };
-        public static readonly string[] NavBarSelectedColourLabels = { "Accent", "Ink", "Group" };
-        public const string NavBarIconGroup = "group";
-        public const string NavBarIconAccent = "accent";
-        public const string NavBarIconNeutral = "neutral";
-        public static readonly string[] NavBarIconColours = { NavBarIconGroup, NavBarIconAccent, NavBarIconNeutral };
-        public static readonly string[] NavBarIconColourLabels = { "Group", "Accent", "Neutral" };
         public const string NavBarShowAlways = "always";
         public const string NavBarShowAfterHero = "after_hero";
         public static readonly string[] NavBarShows = { NavBarShowAlways, NavBarShowAfterHero };

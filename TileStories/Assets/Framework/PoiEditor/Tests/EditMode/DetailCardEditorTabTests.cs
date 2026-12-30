@@ -312,7 +312,7 @@ namespace TileStories.Editor.Tests
                         else if (n.FieldType == typeof(List<CardFamilySetting>))
                             edits.Add((n.Name, s => s.navigation.families.Add(new CardFamilySetting { family = BuiltInFamilies.Meta, order = 15, at_end = false })));
                         else if (n.FieldType == typeof(CardNavBarSettings))
-                            edits.Add((n.Name, s => s.navigation.bar.indicator = CardOptions.NavBarIndicatorUnderline));
+                            edits.Add((n.Name, s => s.navigation.bar.show = CardOptions.NavBarShowAfterHero));
                         else Assert.Fail("no edit for navigation field " + n.Name);
                     }
                 else if (f.FieldType == typeof(CardContainerSettings))

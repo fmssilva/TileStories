@@ -1,5 +1,5 @@
-// The card sheet's navigation slots: the Navigation Bar at the TOP or the BOTTOM.
-// TOP is the card head's filter row (TsTopBar.Filters) while no page pins its own there; BOTTOM closes the bottom area.
+// The card sheet's navigation slots: the Navigation Bar at the BOTTOM (the kit's bar, as the main bar: NB-06), closing the bottom area.
+// TOP is the card head's filter row slot (TsTopBar.Filters) while no page pins its own there; no element is bound there today.
 // When the bar shows is NavBarRule's and CardChromeRule's; no menu element exists, so MenuView stays null.
 using UnityEngine.UIElements;
 using TileStories.Data;
@@ -18,7 +18,6 @@ namespace TileStories.Card
         public INavElementView MenuView => null;
         public string MenuKey => null;
         public NavBarView Bar { get; } = new NavBarView();
-        public const string TopBarClass = "poi-card__nav-top--bar";
         public const string BottomBarClass = "poi-card__nav-bottom--bar";
         public const string SheetBarBottomClass = "poi-card--bar-bottom";
 
@@ -56,25 +55,14 @@ namespace TileStories.Card
                 Bar.Unbind();
                 return;
             }
-            bool bottom = NavBarRule.AtBottom(settings.bar);
-            var host = bottom ? Bottom : Top;
-            host.Add(Bar.Root);
-            host.style.display = DisplayStyle.Flex;
-            host.pickingMode = PickingMode.Ignore;
-            Top.EnableInClassList(TopBarClass, !bottom);
-            Bottom.EnableInClassList(BottomBarClass, bottom);
-            if (bottom) TsSurface.Off(host, true);
-            _sheetRoot.EnableInClassList(SheetBarBottomClass, bottom);
-            if (bottom)
-            {
-                BottomView = Bar;
-                BottomKey = NavBarView.ElementKey;
-            }
-            else
-            {
-                TopView = Bar;
-                TopKey = NavBarView.ElementKey;
-            }
+            Bottom.Add(Bar.Root);
+            Bottom.style.display = DisplayStyle.Flex;
+            Bottom.pickingMode = PickingMode.Ignore;
+            Bottom.AddToClassList(BottomBarClass);
+            TsSurface.Off(Bottom, true);
+            _sheetRoot.AddToClassList(SheetBarBottomClass);
+            BottomView = Bar;
+            BottomKey = NavBarView.ElementKey;
             SeatTop();
         }
 
@@ -95,7 +83,6 @@ namespace TileStories.Card
                 if (TopKey == NavBarView.ElementKey) TopKey = null;
                 if (BottomKey == NavBarView.ElementKey) BottomKey = null;
             }
-            Top.RemoveFromClassList(TopBarClass);
             Bottom.RemoveFromClassList(BottomBarClass);
             TsSurface.Off(Bottom, false);
             Top.pickingMode = PickingMode.Position;

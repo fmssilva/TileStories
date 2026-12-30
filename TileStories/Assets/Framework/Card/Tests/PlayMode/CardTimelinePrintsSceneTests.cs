@@ -1,8 +1,6 @@
 // The card's Stories timeline blocks printed before and after TsTimeline (U-MD5b).
-// The card's Stories timeline blocks on the real LivingRoom scene, before and after they draw on the App tab's TsTimeline (MD-06,
-// U-MD5b): the lamp's vertical (Highlight Now) and horizontal blocks and the painting's vertical one, at Half and Full, in the four
-// looks on the phone. Prints only (Explicit): TestEvidence/U-MD5b/<tag>/tl_<place>_<variant>_<stop>_<look>.png; the tag names the run
-// (before / after), so two runs compare RGB.
+// LivingRoom scene: the lamp's vertical (Highlight Now) and horizontal blocks and the painting's vertical one, Half and Full, 4 looks, phone.
+// Prints only (Explicit): TestEvidence/U-MD5b/<tag>/tl_<place>_<variant>_<stop>_<look>.png; the tag (before / after) lets two runs compare RGB.
 using System.Collections;
 using System.IO;
 using System.Linq;
@@ -56,7 +54,7 @@ namespace TileStories.Tests
         private static IEnumerator Print(string tag, string name)
         {
             yield return new WaitForEndOfFrame();
-            var tex = ScreenCapture.CaptureScreenshotAsTexture(2);
+            var tex = ScreenPrint.Take();
             try { File.WriteAllBytes(TestEvidence.PathFor("U-MD5b/" + tag, name + ".png"), tex.EncodeToPNG()); }
             finally { Object.Destroy(tex); }
         }
@@ -79,7 +77,6 @@ namespace TileStories.Tests
             yield return Frames(6);
         }
 
-        // Each timeline block's slot brought a little under the top of the scroll's viewport
         private IEnumerator Each(string tag, string place, string stopName, string look)
         {
             var views = Sheet.Stack.BoundViews.OfType<TimelineBlockView>().ToList();

@@ -1,4 +1,4 @@
-// U-CL KIT-U1 (AT-263/265): depth x tone x step -> the level-1 token names, all 48 cases, and the step a nested face takes.
+// U-CL KIT-U1 (AT-263/265): depth x tone x step -> the level-1 token names (every glass face the one glass token, U-KIT-ONE-LOOK), all 60 cases (5 tones since the Wash, U-CL-CARD-3-D), and the step a nested face takes.
 using System;
 using System.Linq;
 using NUnit.Framework;
@@ -18,41 +18,28 @@ namespace TileStories.Tests
             var look = SurfaceRule.Of(depth, tone, step);
             string face = tone switch
             {
-                SurfaceTone.Cta => "--ts-surf-tone-cta-frost",
                 SurfaceTone.Inverse => "--ts-surf-tone-inverse",
-                SurfaceTone.Chosen => "--ts-accent",
-                _ => depth switch
-                {
-                    SurfaceDepth.Sunk => "--ts-surf-sunk-face",
-                    SurfaceDepth.Flat => "--ts-surf-flat-face",
-                    _ => step switch
-                    {
-                        SurfaceStep.N1 => "--ts-surf-raised-n1-face",
-                        SurfaceStep.N2 => "--ts-surf-raised-n2-face",
-                        SurfaceStep.N3 => "--ts-surf-raised-n3-face",
-                        _ => "--ts-surf-raised-light-face",
-                    },
-                },
+                SurfaceTone.Chosen or SurfaceTone.Wash => "--ts-accent",
+                _ => "--ts-surf-glass-tint",
             };
-            Assert.AreEqual(face, look.Face, "the face");
-            string shadow = depth != SurfaceDepth.Raised ? "" : step == SurfaceStep.N1 ? "--ts-surf-raised-n1-shadow"
-                : step == SurfaceStep.N2 ? "--ts-surf-raised-n2-shadow" : "--ts-surf-raised-n3-shadow";
-            Assert.AreEqual(shadow, look.Shadow, "the shadow belongs to the depth and the step (AT-265); a light disc wears n3's");
+            Assert.AreEqual(face, look.Face, "the face: the one glass (any depth, step, the CTA frost), the inverse tint, or the accent (U-KIT-ONE-LOOK)");
+            string shadow = depth == SurfaceDepth.Raised ? SurfaceRule.RaisedShadow : "";
+            Assert.AreEqual(shadow, look.Shadow, "ONE raised effect (his model, 29 Dec): every raised face wears the one shadow, whatever its step");
             bool lit = depth == SurfaceDepth.Raised && tone == SurfaceTone.Normal;
             Assert.AreEqual(lit ? "--ts-surf-raised-relief" : "", look.Relief, "the relief: only a raised face of the normal tone");
             Assert.AreEqual(lit, look.Gradient, "the white top: only a raised face of the normal tone");
             Assert.AreEqual(depth == SurfaceDepth.Sunk, look.Sunk, "the sunk edge, ring and lips: only the sunk depth");
-            Assert.AreEqual(depth != SurfaceDepth.Sunk && (tone == SurfaceTone.Normal || tone == SurfaceTone.Cta) && step == SurfaceStep.N1, look.Glass,
-                "the blur: a face on the wall (n1), raised or flat, normal or CTA (its frost over the blurred wall and the lights); never the solid inverse or chosen");
+            Assert.AreEqual(tone != SurfaceTone.Chosen && tone != SurfaceTone.Wash, look.Glass,
+                "the one glass (his model, 29 Dec): every face but the accent, at any depth and step (frosted over the wall, stacked on a surface)");
             Assert.AreEqual(tone == SurfaceTone.Cta, look.Lit, "only the CTA tone has the Guide's lights between the blurred wall and its frost");
             foreach (string token in new[] { look.Face, look.Shadow, look.Relief }.Where(t => t != "" && t != SurfaceRule.Accent))
                 CollectionAssert.Contains(SurfaceRule.Tokens, token, "every name is a level-1 theme token");
         }
 
         [Test]
-        public void TheCasesAre48()
+        public void TheCasesAre60()
         {
-            Assert.AreEqual(48, Cases.Length, "3 depths x 4 tones x 4 steps");
+            Assert.AreEqual(60, Cases.Length, "3 depths x 5 tones x 4 steps");
         }
 
         [TestCase(null, SurfaceStep.Auto, SurfaceStep.N1)]
@@ -83,6 +70,24 @@ namespace TileStories.Tests
             Assert.AreEqual(halvings, plan.Halvings, "halvings");
             Assert.AreEqual(left, plan.Sigma, 0.001f, "the sigma left in texels");
             Assert.AreEqual(halvings + 2, plan.Passes, "the halvings plus the two Gaussian directions");
+        }
+
+        [Test]
+        public void TheGlass_IsItsTintAtTheOneOpacity_AndTheInverseTintAtTheSame()
+        {
+            var set = new ThemeTokenSet();
+            set.colours.Add(new ThemeToken<UnityEngine.Color> { name = SurfaceRule.GlassTint, value = new UnityEngine.Color(0.9f, 0.8f, 0.7f, 1f) });
+            set.colours.Add(new ThemeToken<UnityEngine.Color> { name = SurfaceRule.Inverse, value = new UnityEngine.Color(0.1f, 0.2f, 0.3f, 1f) });
+            set.colours.Add(new ThemeToken<UnityEngine.Color> { name = SurfaceRule.Accent, value = new UnityEngine.Color(1f, 0f, 0f, 1f) });
+            set.numbers.Add(new ThemeToken<float> { name = SurfaceRule.GlassA, value = 0.42f });
+            var theme = new ThemeResolver(set);
+            Assert.IsTrue(SurfaceRule.TryGlass(theme, SurfaceRule.GlassTint, out var glass), "the glass tint is a glass face");
+            Assert.AreEqual(new UnityEngine.Color(0.9f, 0.8f, 0.7f, 0.42f), glass, "the glass: its tint at --ts-surf-glass-a, the only place the opacity is written");
+            Assert.IsTrue(SurfaceRule.TryGlass(theme, SurfaceRule.Inverse, out var inverse), "the inverse tone is a glass face");
+            Assert.AreEqual(new UnityEngine.Color(0.1f, 0.2f, 0.3f, 0.42f), inverse, "the inverse: its own tint at the same one opacity");
+            Assert.IsFalse(SurfaceRule.TryGlass(theme, SurfaceRule.Accent, out _), "the accent is no glass face");
+            Assert.IsTrue(SurfaceRule.TryFace(theme, SurfaceRule.Accent, out var accent) && accent == new UnityEngine.Color(1f, 0f, 0f, 1f), "a non-glass face reads its own token");
+            Assert.IsFalse(SurfaceRule.TryGlass(new ThemeResolver(), SurfaceRule.GlassTint, out _), "no glass without its tokens");
         }
     }
 }

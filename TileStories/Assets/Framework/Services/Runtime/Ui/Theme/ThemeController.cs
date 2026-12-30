@@ -366,7 +366,9 @@ namespace TileStories.Services
             var classes = ClassesNow(theme);
             Marked.RemoveAll(root => root.panel == null);
             foreach (var root in Marked) Mark(root, classes);
-            if (coloursMoved) ModeChanged?.Invoke();
+            if (!coloursMoved) return;
+            foreach (var root in Marked) root.Query<TsVolume>().ForEach(v => v.Recolour());
+            ModeChanged?.Invoke();
         }
 
         private static void Mark(VisualElement root, List<string> classes)

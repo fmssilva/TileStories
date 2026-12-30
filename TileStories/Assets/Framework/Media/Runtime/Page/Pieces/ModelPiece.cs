@@ -18,7 +18,7 @@ namespace TileStories.Media
         public const string AspectToken = "--ts-media-model-aspect", FadeToken = "--ts-media-part-fade";
         private static readonly string[] PartTokens = Families.Select((_, i) => "--ts-media-part-" + (i + 1)).ToArray();
         private const float DegreesPerUnit = 0.3f;
-        private const float EaseShare = 0.25f;
+        public const float EaseShare = 0.25f;
 
         public MediaRecord Record { get; }
         public VisualElement Root { get; }
@@ -83,7 +83,7 @@ namespace TileStories.Media
                 Points.Point(i + 1, () => PointTapped?.Invoke(address));
                 _points.Add((address, point));
             }
-            Hint = new TsButton(AppWords.Get("md_drag_to_turn"), "glass", "s") { name = "drag-to-turn", Icon = TsIcons.TurnModel, pickingMode = PickingMode.Ignore };
+            Hint = new TsButton(AppWords.Get("md_drag_to_turn")) { Act = TsButton.SecondaryAct, Minor = true, name = "drag-to-turn", Icon = TsIcons.TurnModel, pickingMode = PickingMode.Ignore };
             TsStage.Corner(Hint, wordsOffFull: true);
             Hint.Query<VisualElement>().ForEach(e => e.pickingMode = PickingMode.Ignore);
             Root.Add(Hint);

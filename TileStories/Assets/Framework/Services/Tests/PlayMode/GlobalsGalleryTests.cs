@@ -360,7 +360,7 @@ namespace TileStories.Tests
             "--ts-backdrop-far-scale", "--ts-tilt-celebrate", "--ts-tilt-frame", "--ts-tilt-tape", "--ts-tape-stretch", "--ts-tilt-hill",
             "--ts-tilt-tile-odd", "--ts-tilt-tile-even", "--ts-illustration-fly-x", "--ts-illustration-fly-y", "--ts-illustration-fly-turn", "--ts-illustration-ring-1-alpha",
             "--ts-illustration-ring-2-alpha", "--ts-illustration-ring-3-alpha", "--ts-media-fill-blur",
-            "--chevron-face", "--chevron-secondary-alpha", "--itembar-thumb-step", "--itembar-swipe",
+            "--chevron-secondary-alpha", "--itembar-thumb-step", "--itembar-swipe",
             "--timeline-dash-step", "--timeline-dash-gap-step", "--timeline-dash-width", "--demo-arc-line", "--demo-arc-dash", "--demo-arc-gap",
             "--panelbar-fade-from", "--navbar-hi-grow",
         };

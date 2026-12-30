@@ -1,9 +1,7 @@
-// The Chip row: one scrolling line fading at its far edge, or wrapped.
+// The Chip row: one scrolling line (the kit's TsScroll) whose chips fade by alpha at its edges (TsScroll.MaskFade, FadeEdgeRule; MD-170: on glass
+// content fades, no painted piece), or wrapped.
 // Reveal(chip, glide): the line brings the chip into view (a glide, or at once), again as it lays out (words change a chip's width).
-using System.Collections.Generic;
-using UnityEngine;
 using UnityEngine.UIElements;
-using TileStories.LookKit;
 
 namespace TileStories.Services
 {
@@ -11,13 +9,10 @@ namespace TileStories.Services
     public partial class TsChipRow : VisualElement
     {
         public const string Block = "ts-chiprow";
-        private static readonly CustomStyleProperty<Color> FadeColour = new("--ts-chiprow-fade");
-
-        private readonly ScrollView _scroll = new(ScrollViewMode.Horizontal) { name = "scroll" };
+        private readonly TsScroll _scroll = new(ScrollViewMode.Horizontal) { name = "scroll" };
         private readonly VisualElement _wrap = new() { name = "wrap" };
+        // redundant (W4): the old painted fade's element, kept empty and hidden for the tests that name it (ComponentKitViewTests, GlassSeenSceneTests)
         private readonly VisualElement _fade = new() { name = "fade", pickingMode = PickingMode.Ignore };
-        private readonly FadePainter _painter = new(new FadeOptions(null, true));
-        private Color _colour;
 
         public TsChipRow() : this(false) { }
 
@@ -25,24 +20,16 @@ namespace TileStories.Services
         {
             AddToClassList(Block);
             _scroll.AddToClassList(Block + "__scroll");
-            _scroll.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
-            _scroll.verticalScrollerVisibility = ScrollerVisibility.Hidden;
             _scroll.horizontalScroller.valueChanged += _ => Fit();
             _wrap.AddToClassList(Block + "__wrap");
             _fade.AddToClassList(Block + "__fade");
-            _fade.AddManipulator(_painter);
             hierarchy.Add(_scroll);
             hierarchy.Add(_wrap);
             hierarchy.Add(_fade);
             Wrap = wrap;
-            RegisterCallback<CustomStyleResolvedEvent>(e =>
-            {
-                _colour = e.customStyle.TryGetValue(FadeColour, out var c) ? c : default;
-                Paint();
-            });
+            Mask();
             RegisterCallback<GeometryChangedEvent>(_ => Fit());
             _scroll.contentContainer.RegisterCallback<GeometryChangedEvent>(_ => Fit());
-            _fade.RegisterCallback<GeometryChangedEvent>(_ => Paint());
         }
 
         public override VisualElement contentContainer => Wrap ? _wrap : _scroll.contentContainer;
@@ -50,7 +37,9 @@ namespace TileStories.Services
 
         [UxmlAttribute] public bool Wrap { get => ClassListContains(Block + "--wrap"); set => EnableInClassList(Block + "--wrap", value); }
 
-        [UxmlAttribute] public bool FadeOff { get => ClassListContains(Block + "--fade-off"); set => EnableInClassList(Block + "--fade-off", value); }
+        [UxmlAttribute] public bool FadeOff { get => ClassListContains(Block + "--fade-off"); set { EnableInClassList(Block + "--fade-off", value); Mask(); } }
+
+        private void Mask() => _scroll.MaskFade(_scroll.contentContainer, FadeOff ? TsScroll.Mask.Off : TsScroll.Mask.Edges);
 
         private VisualElement _reveal;
 
@@ -91,15 +80,6 @@ namespace TileStories.Services
             bool over = content > view + 1f;
             EnableInClassList(Block + "--over", over);
             EnableInClassList(Block + "--end", over && _scroll.scrollOffset.x + view >= content - 1f);
-        }
-
-        private void Paint()
-        {
-            float w = _fade.layout.width;
-            if (float.IsNaN(w) || w <= 0f) return;
-            var clear = _colour;
-            clear.a = 0f;
-            _painter.Options = new FadeOptions(new List<FadeStop> { new(0f, clear), new(w, _colour) }, true);
         }
     }
 }

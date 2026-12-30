@@ -17,6 +17,7 @@ namespace TileStories.Services
         public static float InkOnStrongAbove => KitTheme.Number("--ts-state-ink-on-strong-above");
 
         public const string PickPrefix = "--ts-el-", FamilyPrefix = "--ts-family-";
+        public const string NoFace = "no-face";
 
         public const string Story = "story", Guide = "guide", Save = "save", Media = "media", Play = "play", Saved = "saved";
         public static readonly string[] Roles = { Story, Guide, Save, Media, Play, Saved };

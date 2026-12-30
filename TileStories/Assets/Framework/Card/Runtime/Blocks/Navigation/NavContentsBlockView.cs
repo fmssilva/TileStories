@@ -236,7 +236,7 @@ namespace TileStories.Card
             var tick = new TsIcon(TsIcons.Check) { pickingMode = PickingMode.Ignore };
             marker.Add(tick);
             button.Mark = marker;
-            var minutes = new TsText("", "caption") { Quiet = true, pickingMode = PickingMode.Ignore };
+            var minutes = new TsText("", "caption") { pickingMode = PickingMode.Ignore };
             button.Trailing = minutes;
             row = new Row(button, marker, tick, button.WordsPart, minutes);
             return row;
@@ -248,7 +248,7 @@ namespace TileStories.Card
             root.AddToClassList("nav-contents__section");
             var icon = CardIconKeys.Slot();
             icon.AddToClassList("nav-contents__section-icon");
-            var words = new Label { pickingMode = PickingMode.Ignore };
+            var words = new TsText { pickingMode = PickingMode.Ignore };
             words.AddToClassList("nav-contents__section-words");
             var header = new CompactRowView();
             header.Root.AddToClassList("nav-contents__section-header");

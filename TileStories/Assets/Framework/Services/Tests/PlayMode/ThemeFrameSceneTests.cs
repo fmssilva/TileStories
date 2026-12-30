@@ -17,8 +17,8 @@ using UnityEditor;
 
 namespace TileStories.Tests
 {
-    // The block frame and the two modes on the REAL card (_3.3 P4.4b, R13.1, R12.5-6, D2): every block of the scroll sits in an opaque
-    // surface inside its rim, the bar and the footer do not; Emphasis quiet / featured; and the RENDER half of the measured palettes -- each
+    // The block frame and the two modes on the REAL card (_3.3 P4.4b, R13.1, R12.5-6, D2): every block of the scroll sits on the kit's
+    // one glass (TsVeil as it is, U-KIT-ONE-LOOK-CLIENTS), the bar and the footer do not; Emphasis quiet / featured; and the RENDER half of the measured palettes -- each
     // block's edge >= 3:1 against the sheet ground over the camera stand-in (P0 S5's sunny azulejo wall), in light and in dark, at the worst
     [Category("Services")]
     [Ignore("redesign: the block frame, its rim, emphasis shadow and glare on the Cards look; the Cards container look, superseded by Open, M2b")]
@@ -68,26 +68,20 @@ namespace TileStories.Tests
             var scrollSlots = stack.Scroll.contentContainer.Query(className: "card-block-slot").ToList();
             Assert.Greater(scrollSlots.Count, 20, "precondition: The Lamp's scroll holds its blocks");
             float padding = CardTestInput.TokenPx("--ts-space-4");
-            Color surface = default;
-            Assert.IsTrue(ThemeController.TryResolverFor(stack.Scroll, out var theme) && theme.TryColour("--ts-surface", out surface),
-                "precondition: the card sits under the theme");
             Assert.AreEqual(BlocksWaitingToBeRead("lamp"), scrollSlots.Count(s => s.resolvedStyle.display == DisplayStyle.None),
                 "precondition: only the blocks that wait to be read are hidden");
             foreach (var slot in scrollSlots.Where(s => s.resolvedStyle.display != DisplayStyle.None))
             {
                 Assert.IsTrue(slot.ClassListContains(BlockFrame.FramedClass), slot.name + ": every block of the scroll is framed");
-                Assert.AreEqual(surface, slot.resolvedStyle.backgroundColor, "the frame is the theme's opaque surface");
-                Assert.AreEqual(1f, slot.resolvedStyle.backgroundColor.a, "opaque: no text of a block sits on the glass");
                 Assert.AreEqual(padding, slot.resolvedStyle.paddingLeft, 0.01f, "padding 16 on the 8 grid (--ts-space-4)");
                 Assert.AreEqual(padding, slot.resolvedStyle.paddingTop, 0.01f);
-                Assert.Greater(slot.resolvedStyle.borderLeftWidth, 0f, "the rim's outer line");
-                Assert.AreEqual(DisplayStyle.Flex, slot.Q(className: BlockFrame.RimClass).resolvedStyle.display, "the rim band shows");
-                Assert.AreEqual(DisplayStyle.Flex, slot.Q(className: BlockFrame.ShadowClass).resolvedStyle.display, "the shadow part shows");
+                var frame = slot.Query<TsVeil>().ToList().Where(v => v.parent == slot).ToList();
+                Assert.AreEqual(BlockFrame.PartCount, frame.Count, slot.name + ": the frame is the kit's one glass (TsVeil as it is), no rim or shadow of the card's own");
+                Assert.AreSame(slot[0], frame[0], "at the slot's back");
+                Assert.AreEqual(DisplayStyle.Flex, frame[0].resolvedStyle.display, "the glass shows while framed");
             }
             foreach (var chrome in new[] { stack.HeaderSlot, stack.Footer })
                 Assert.IsFalse(chrome.Query(className: BlockFrame.FramedClass).ToList().Any(), chrome.name + ": the bar and the footer are chrome, never framed");
-            var heading = scrollSlots.Select(s => s.Q<Label>(className: "card-block-heading")).First(h => h != null && h.resolvedStyle.display == DisplayStyle.Flex);
-            Assert.AreEqual(surface, CardTestInput.EffectiveBackground(heading), "a heading's ground is its frame, never the glass behind it");
         }
 
         [UnityTest]
@@ -120,7 +114,7 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator Emphasis_QuietIsAHairlineWithNoBandOrShadow_FeaturedDeepensTheShadow_LiveFromTheConfig()
+        public IEnumerator Emphasis_QuietAndFeatured_MarkTheirSlot_OnTheSameKitGlass_LiveFromTheConfig()
         {
             var lamp = FindHost.Of(Session).SearchPois.First(p => p.id == "lamp");
             var blocks = lamp.card.blocks;
@@ -136,16 +130,13 @@ namespace TileStories.Tests
                 var featured = Card.Sheet.Stack.SlotOfBlock(story.key);
                 var normal = FramedSlots().First(s => s != quiet && s != featured && s.ClassListContains("card-block-slot--normal"));
                 Assert.IsTrue(quiet.ClassListContains("card-block-slot--quiet"), "the quiet class is on its slot");
-                Assert.AreEqual(DisplayStyle.None, quiet.Q(className: BlockFrame.RimClass).resolvedStyle.display, "quiet: no rim band");
-                Assert.AreEqual(DisplayStyle.None, quiet.Q(className: BlockFrame.ShadowClass).resolvedStyle.display, "quiet: no shadow");
-                Assert.AreEqual(normal.resolvedStyle.borderTopWidth, quiet.resolvedStyle.borderTopWidth, "quiet keeps the hairline edge");
+                Assert.IsInstanceOf<TsVeil>(quiet[0], "quiet sits on the same kit glass: emphasis adds no look of the card's own");
                 Assert.LessOrEqual(quiet.Q<Label>(className: "card-block-heading").resolvedStyle.fontSize,
                     normal.Q<Label>(className: "card-block-heading").resolvedStyle.fontSize, "quiet: never a larger label (DC-305: the label row is the eyebrow, the smallest size)");
-                Color deep = default;
-                Assert.IsTrue(ThemeController.TryResolverFor(featured, out var theme) && theme.TryColour("--ts-elevation-2", out deep), "precondition: the theme's deeper shadow");
-                Assert.AreEqual(deep, featured.Q(className: BlockFrame.ShadowClass).resolvedStyle.unityBackgroundImageTintColor, "featured: the deeper shadow");
-                Assert.Greater(featured.Q<Label>(className: "card-block-heading").resolvedStyle.fontSize,
-                    normal.Q<Label>(className: "card-block-heading").resolvedStyle.fontSize, "featured: a larger label");
+                Assert.IsTrue(featured.ClassListContains("card-block-slot--featured"), "the featured class is on its slot");
+                Assert.IsInstanceOf<TsVeil>(featured[0], "featured sits on the same kit glass");
+                Assert.AreEqual(normal.Q<Label>(className: "card-block-heading").resolvedStyle.fontSize,
+                    featured.Q<Label>(className: "card-block-heading").resolvedStyle.fontSize, "featured: the kit's one heading size (no size of the card's own)");
                 sources.emphasis = "loud";
                 Card.Rebind();
                 yield return CardTestInput.Settle();

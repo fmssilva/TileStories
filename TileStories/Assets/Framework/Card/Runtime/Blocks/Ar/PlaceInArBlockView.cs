@@ -27,8 +27,8 @@ namespace TileStories.Card
             Root = new VisualElement { name = "card-place-in-ar" };
             Root.AddToClassList("card-block");
             Root.AddToClassList("card-place-in-ar");
-            Button = new TsButton("", "main", "m", Press) { name = "card-place-in-ar-button", Hug = true };
-            Note = new TsText("", "caption") { Quiet = true, Below = true };
+            Button = new TsButton("", clicked: Press) { name = "card-place-in-ar-button", Hug = true };
+            Note = new TsText("", "caption") { Below = true };
             Root.Add(Button);
             Root.Add(Note);
         }

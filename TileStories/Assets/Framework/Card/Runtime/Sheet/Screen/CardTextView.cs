@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine.UIElements;
 using UnityEngine.UIElements.Experimental;
+using TileStories.Services;
 
 namespace TileStories.Card
 {
@@ -56,15 +57,16 @@ namespace TileStories.Card
             DropCap.RegisterCallback<GeometryChangedEvent>(_ => SizeCap());
             _capRow.Add(DropCap);
 
-            DefinitionPanel = new VisualElement { name = "card-text-definition" };
+            // - the definition is the kit's Panel as it is, its words the kit's Text (U-KIT-ONE-LOOK-CLIENTS)
+            DefinitionPanel = new TsPanel { name = "card-text-definition" };
             DefinitionPanel.AddToClassList("card-text__definition");
-            DefinitionTitle = new Label();
+            DefinitionTitle = new TsText();
             DefinitionTitle.AddToClassList("card-text__definition-title");
-            DefinitionText = new Label();
+            DefinitionText = new TsText();
             DefinitionText.AddToClassList("card-text__definition-text");
             DefinitionPanel.Add(DefinitionTitle);
             DefinitionPanel.Add(DefinitionText);
-            TileStories.Services.TsTap.Hook(DefinitionPanel, CloseDefinition, look: TileStories.Services.TsTap.Looks.None);
+            TsTap.Hook(DefinitionPanel, CloseDefinition, look: TsTap.Looks.None);
         }
 
         public void Bind(IReadOnlyList<string> paragraphs, CardGlossary glossary, FirstParagraph first = FirstParagraph.Normal)
@@ -130,7 +132,7 @@ namespace TileStories.Card
 
         private void SizeCap()
         {
-            if (FlowBeside == null || !TileStories.Services.ThemeController.TryResolverFor(DropCap, out var theme) || !theme.TryNumber(CapPitch, out float pitch) || !theme.TryNumber(CapLift, out float lift)) return;
+            if (FlowBeside == null || !ThemeController.TryResolverFor(DropCap, out var theme) || !theme.TryNumber(CapPitch, out float pitch) || !theme.TryNumber(CapLift, out float lift)) return;
             float body = FlowBeside.resolvedStyle.fontSize, cap = DropCap.resolvedStyle.fontSize;
             if (float.IsNaN(body) || float.IsNaN(cap) || body <= 0f || cap <= 0f) return;
             var (height, top) = CapBox(body, cap, pitch, lift);
@@ -199,15 +201,15 @@ namespace TileStories.Card
 
         private Label Sized(Label label)
         {
-            foreach (string size in TileStories.Services.TsText.Sizes)
-                if (TileStories.Services.TsText.SizeClass(size) is string c) label.EnableInClassList(c, _kitClasses.Length > 0 && size == Size);
+            foreach (string size in TsText.Sizes)
+                if (TsText.SizeClass(size) is string c) label.EnableInClassList(c, _kitClasses.Length > 0 && size == Size);
             return label;
         }
 
         private Label NewParagraph(int at)
         {
-            var label = new Label { enableRichText = true };
-            if (_kitClasses.Length > 0) { label.AddToClassList(TileStories.Services.TsText.FlushClass); label.AddToClassList(TileStories.Services.TsText.ParagraphClass); }
+            var label = new TsText { enableRichText = true };
+            if (_kitClasses.Length > 0) { label.AddToClassList(TsText.FlushClass); label.AddToClassList(TsText.ParagraphClass); }
             else label.AddToClassList("card-text__paragraph");
             label.AddToClassList(_paragraphClass);
             foreach (string kit in _kitClasses) label.AddToClassList(kit);

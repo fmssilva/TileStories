@@ -8,8 +8,8 @@ namespace TileStories.Services
 {
     public static class LongPress
     {
-        public const float Seconds = 0.5f;
-        public const float Slop = 12f;
+        public const float Seconds = GestureRule.LongPressSeconds;
+        public const float Slop = GestureRule.LongPressSlop;
 
         public static Func<bool> On(VisualElement target, Action held)
         {

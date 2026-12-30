@@ -14,13 +14,14 @@ namespace TileStories.DevTools
 
         public static VisualElement Build(Texture2D backdrop)
         {
-            var scroll = new ScrollView(ScrollViewMode.Vertical) { verticalScrollerVisibility = ScrollerVisibility.Hidden, horizontalScrollerVisibility = ScrollerVisibility.Hidden };
+            var scroll = new TsScroll();
             scroll.AddToClassList("cg-page");
             scroll.Add(Functions());
             scroll.Add(States());
             scroll.Add(Colour());
             scroll.Add(NavStroke());
             scroll.Add(Symbols());
+            scroll.Add(ComponentGalleryOptions.Icons());
             return scroll;
         }
 
@@ -61,10 +62,10 @@ namespace TileStories.DevTools
             var section = Section("Disc states · bold only when chosen");
             section.Add(Discs(Disc(TsIcons.Media, "normal"), Disc(TsIcons.Media, "chosen", strong: true),
                 Disc(TsIcons.Media, "disabled", enabled: false), Disc(TsIcons.Media, "disabled + chosen", strong: true, enabled: false)));
-            section.Add(Discs(Disc(TsIcons.Cc, "toggle off"), Disc(TsIcons.Cc, "toggle on", strong: true, check: true),
-                Disc(TsIcons.Play, "action"), Disc(TsIcons.Play, "action on", strong: true, check: true)));
-            section.Add(Discs(Disc(TsIcons.OnTheWall, "wall"), Disc(TsIcons.OnTheWall, "wall on", strong: true, check: true),
-                Disc(TsIcons.Sound, "state"), Disc(TsIcons.Sound, "muted", strong: true, check: true)));
+            section.Add(Discs(Disc(TsIcons.Cc, "toggle off"), Disc(TsIcons.Cc, "toggle on", strong: true),
+                Disc(TsIcons.Play, "action"), Disc(TsIcons.Play, "action on", strong: true)));
+            section.Add(Discs(Disc(TsIcons.OnTheWall, "wall"), Disc(TsIcons.OnTheWall, "wall on", strong: true),
+                Disc(TsIcons.Sound, "state"), Disc(TsIcons.Sound, "muted", strong: true)));
             return section;
         }
 
@@ -90,17 +91,16 @@ namespace TileStories.DevTools
             return section;
         }
 
-        private static TsIconButton Disc(string function, string words, bool strong = false, bool check = false, bool enabled = true, bool cta = false, string name = null)
+        internal static TsIconButton Disc(string function, string words, bool strong = false, bool enabled = true, bool cta = false, string name = null)
         {
-            var disc = new TsIconButton(function, "glass", "m") { Named = true, Label = words, name = name ?? "disc-" + words.Replace(' ', '-').Replace("+", "and") };
+            var disc = new TsIconButton(function) { Named = true, Label = words, name = name ?? "disc-" + words.Replace(' ', '-').Replace("+", "and") };
             if (cta) disc.Cta = true;
-            if (check) disc.Form = ButtonStateRule.FormChecked;
             disc.Strong = strong;
             disc.SetEnabled(enabled);
             return disc;
         }
 
-        private static VisualElement Discs(params VisualElement[] discs)
+        internal static VisualElement Discs(params VisualElement[] discs)
         {
             var row = new VisualElement();
             row.AddToClassList(RowClass);
@@ -110,17 +110,12 @@ namespace TileStories.DevTools
 
         private static VisualElement NavStroke()
         {
-            var section = Section("Nav bar line · today (nav bar stroke) or the icon stroke (option)");
+            var section = Section("Nav bar icons · the icon's own stroke (on the bar, TsNavBar gives them its stroke: the nav bar demo shows it)");
             string[] bar = { TsIcons.Explore, TsIcons.Map, TsIcons.History, TsIcons.You, TsIcons.Settings };
             var today = Strip(Icons(bar));
             today.AddToClassList(NavStrokeClass);
             today.name = "navbar-today";
-            section.Add(new TsText("Today", "caption"));
             section.Add(today);
-            var option = Strip(Icons(bar));
-            option.name = "navbar-option";
-            section.Add(new TsText("Option: the icon stroke", "caption"));
-            section.Add(option);
             return section;
         }
 
@@ -133,14 +128,14 @@ namespace TileStories.DevTools
             return section;
         }
 
-        private static VisualElement[] Icons(System.Collections.Generic.IReadOnlyList<string> names)
+        internal static VisualElement[] Icons(System.Collections.Generic.IReadOnlyList<string> names)
         {
             var icons = new VisualElement[names.Count];
             for (int i = 0; i < names.Count; i++) icons[i] = new TsIcon(names[i]);
             return icons;
         }
 
-        private static VisualElement Strip(params VisualElement[] icons)
+        internal static VisualElement Strip(params VisualElement[] icons)
         {
             var strip = new VisualElement();
             strip.AddToClassList("cg-icons");
@@ -148,7 +143,7 @@ namespace TileStories.DevTools
             return strip;
         }
 
-        private static VisualElement Section(string title)
+        internal static VisualElement Section(string title)
         {
             var section = new VisualElement();
             section.AddToClassList("cg-section");

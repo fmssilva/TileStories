@@ -176,7 +176,7 @@ namespace TileStories.Media
             Feature.Add(new TsText(PlaceText.Visitor.Of(part.name), "title") { name = "part-name", pickingMode = PickingMode.Ignore });
             Feature.Add(new TsText(PlaceText.Visitor.Of(part.text), "body") { name = "part-text", pickingMode = PickingMode.Ignore });
             if (!string.IsNullOrEmpty(opens))
-                Feature.Add(new TsButton(AppWords.Get("md_part_opens"), "outline", "m", () => PartOpened?.Invoke(opens)) { name = "part-opens", Icon = TsIcons.TurnModel });
+                Feature.Add(new TsButton(AppWords.Get("md_part_opens"), clicked: () => PartOpened?.Invoke(opens)) { Act = TsButton.SecondaryAct, name = "part-opens", Icon = TsIcons.TurnModel });
         }
 
         public void ShowStop(int index, int count, string text)
@@ -263,7 +263,7 @@ namespace TileStories.Media
                 float start = cue.Start;
                 var line = new TsText(cue.Text, "body") { name = "line-" + (Lines.Count + 1), Quiet = true };
                 line.AddToClassList(TsItemPanel.LineClass);
-                TsTap.Hook(line, () => LineTapped?.Invoke(start), look: TsTap.Looks.None);
+                TsTap.Hook(line, () => LineTapped?.Invoke(start));
                 Transcript.Add(line);
                 Lines.Add(line);
             }
@@ -350,7 +350,7 @@ namespace TileStories.Media
             var words = new VisualElement { pickingMode = PickingMode.Ignore };
             words.Add(new TsText(eyebrow, "eyebrow") { pickingMode = PickingMode.Ignore });
             words.Add(new TsText(line, "body") { pickingMode = PickingMode.Ignore });
-            return TsItemPanel.Card("invite-" + id, thumb, words, new TsIconButton(icon, "glass", "l", () => Invited?.Invoke(id)) { Cta = cta });
+            return TsItemPanel.Card("invite-" + id, thumb, words, new TsIconButton(icon, clicked: () => Invited?.Invoke(id)) { Lead = true, Cta = cta });
         }
     }
 }

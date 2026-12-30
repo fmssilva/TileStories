@@ -42,9 +42,8 @@ namespace TileStories.Services
             Veil = new TsVeil() { name = Block + "-veil" };
             Veil.AddToClassList(Block + "__veil");
             Veil.AddManipulator(new Clickable(Close));
-            Panel = new VisualElement { name = Block + "-panel" };
+            Panel = new TsPanel { name = Block + "-panel" };
             Panel.AddToClassList(Block + "__panel");
-            TsSurface.Wear(Panel, "glass");
             TsSurface.OpenTop(Panel, true);
             Title = new TsText("", "heading") { name = "title" };
             Title.AddToClassList(Block + "__title");
@@ -60,12 +59,11 @@ namespace TileStories.Services
             Scroll.AddToClassList(Block + "__scroll");
             Rows = new TsList { name = "rows" };
             Rows.AddToClassList(Block + "__rows");
-            TsSurface.Wear(Rows, "card", "m", false);
             Scroll.Add(Rows);
             Scroll.MaskFade(Rows, TsScroll.Mask.Edges);
             var foot = new VisualElement { name = "foot" };
             foot.AddToClassList(Block + "__foot");
-            Cancel = new TsButton("", "tonal", "m", Close) { name = "cancel" };
+            Cancel = new TsButton("", "tonal", clicked: Close) { name = "cancel" };
             foot.Add(Cancel);
             foreach (var e in new VisualElement[] { Title, Current, Here, Section, Scroll, foot }) Panel.Add(e);
             Add(Veil);

@@ -6,7 +6,7 @@ namespace TileStories.Services
 {
     public static class LiveGroundRule
     {
-        public const string GroundToken = "--ts-live-ground", FrostToken = SurfaceRule.CtaFrost;
+        public const string GroundToken = "--ts-live-ground";
         public const string SeenToken = "--ts-live-seen";
         public const int Lights = 0, Cloud = 1;
 

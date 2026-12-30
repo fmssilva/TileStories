@@ -7,7 +7,7 @@ namespace TileStories.Services
     {
         public new const string Block = "ts-textpanel";
 
-        public TsTextPanel(string eyebrow, string title, string body) : base("glass")
+        public TsTextPanel(string eyebrow, string title, string body) : base()
         {
             AddToClassList(Block);
             Grabber = new TsGrabber { name = "textpanel-grabber" };
@@ -16,7 +16,7 @@ namespace TileStories.Services
             Eyebrow = Part(new TsText(eyebrow, "eyebrow") { name = "textpanel-eyebrow" }, "eyebrow");
             Title = Part(new TsText(title, "title") { name = "textpanel-title" }, "title");
             Body = Part(new TsText(body, "body") { name = "textpanel-body" }, "body");
-            Chevron = new TsChevron(TsChevron.Down, TsChevron.Primary) { name = "textpanel-chevron" };
+            Chevron = new TsChevron(TsChevron.Down) { name = "textpanel-chevron" };
             Chevron.AddToClassList(Block + "__chevron");
             Add(Chevron);
         }

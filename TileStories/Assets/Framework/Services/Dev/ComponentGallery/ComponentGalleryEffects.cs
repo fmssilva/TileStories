@@ -18,7 +18,7 @@ namespace TileStories.DevTools
 
         private static VisualElement Build(Texture2D backdrop, IReadOnlyList<string> roles, IReadOnlyList<double> frames, bool withCues)
         {
-            var scroll = new ScrollView(ScrollViewMode.Vertical) { verticalScrollerVisibility = ScrollerVisibility.Hidden, horizontalScrollerVisibility = ScrollerVisibility.Hidden };
+            var scroll = new TsScroll();
             scroll.AddToClassList("cg-page");
             var motion = new VisualElement();
             motion.AddToClassList("cg-section");

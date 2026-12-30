@@ -56,7 +56,8 @@
 .ts-style-balloons .ts-btn--tone-system > .ts-frame {
     display: flex;
     --hand: "pill";
-    --hand-face: var(--ts-surf-raised-n2-face);
+    --hand-face: var(--ts-surf-glass-tint);
+    --hand-face-alpha: var(--ts-surf-glass-a);
     --hand-lip: "--ts-outline-width";
     --hand-lip-x: "--ts-outline-width";
     --hand-lip-col: var(--ts-shadow-hard);
@@ -130,7 +131,7 @@
     border-top-right-radius: 50%;
     border-bottom-left-radius: 50%;
     border-bottom-right-radius: 50%;
-    background-color: var(--ts-surf-raised-n2-face);
+    background-color: var(--ts-clear);
     transition-property: scale;
     transition-duration: var(--ts-duration-fast);
 }
@@ -157,7 +158,7 @@
 .ts-avbtn__icon { width: 58%; height: 58%; color: var(--ts-avatar-icon-ink); }
 .ts-avbtn--accent-badge > .ts-avbtn__badge { background-color: var(--ts-accent); }
 .ts-avbtn--accent-badge > .ts-avbtn__badge > .ts-avbtn__icon { color: var(--ts-on-accent); }
-.ts-avbtn--normal > .ts-avbtn__badge { background-color: var(--ts-surf-raised-n1-face); }
+.ts-avbtn--normal > .ts-avbtn__badge { background-color: var(--ts-clear); }
 .ts-avbtn--normal > .ts-avbtn__badge > .ts-avbtn__icon { color: var(--ts-ink); }
 .ts-avbtn.ts--pressed > .ts-avbtn__disc, .ts-avbtn:active > .ts-avbtn__disc { scale: var(--ts-press-scale-avatar) var(--ts-press-scale-avatar); }
 
@@ -170,13 +171,13 @@
 
 .ts-ibtn--in-head.ts-ibtn--over-media > .ts-ibtn__disc > .ts-icon { color: var(--ts-on-scrim); }
 
-.ts-btn--tone-system.ts-btn--text > .ts-btn__words, .ts-style-balloons .ts-btn--tone-system.ts-btn--text > .ts-btn__words { color: var(--ts-ink); }
+.ts-btn--tone-system.ts-btn--text > .ts-btn__words, .ts-style-balloons .ts-btn--tone-system.ts-btn--text > .ts-btn__words { color: var(--ts-system-ink); }
 .ts-style-balloons .ts-btn--tone-system.ts-btn--text > .ts-frame { display: none; }
 .ts-btn--tone-system.ts-btn--main { background-color: var(--ts-notice-main-face); border-color: var(--ts-notice-main-face); }
 .ts-btn--tone-system.ts-btn--main > .ts-btn__words { color: var(--ts-notice-main-ink); }
 .ts-btn--tone-system.ts-btn--outline { border-color: var(--ts-system-ink-2); background-color: var(--ts-clear); }
 .ts-btn--tone-system.ts-btn--outline > .ts-btn__words { color: var(--ts-system-ink); }
-.ts-style-balloons .ts-btn--tone-system.ts-btn--main > .ts-frame { --hand-face: var(--ts-notice-main-face); }
+.ts-style-balloons .ts-btn--tone-system.ts-btn--main > .ts-frame { --hand-face: var(--ts-notice-main-face); --hand-face-alpha: 1; }
 .ts-style-balloons .ts-btn--tone-system.ts-btn--main > .ts-btn__words { color: var(--ts-notice-main-ink); }
 .ts-style-balloons .ts-btn--tone-system.ts-btn--outline > .ts-frame { --hand-ink: var(--ts-system-ink-2); }
 .ts-style-balloons .ts-btn--tone-system.ts-btn--outline > .ts-btn__words { color: var(--ts-system-ink); }
@@ -200,7 +201,7 @@
     --hand-lip-x: "--ts-outline-width";
     --hand-lip-col: var(--ts-shadow-hard);
 }
-.ts-ibtn--face-balloon > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-mat-balloon); --hand-weight: "bold"; --hand-shine: "corner"; --hand-volume: "radial"; }
+.ts-ibtn--face-balloon > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-surf-glass-tint); --hand-face-alpha: var(--ts-surf-glass-a); --hand-weight: "bold"; --hand-shine: "corner"; --hand-volume: "radial"; }
 .ts-style-balloons.ts-buttons-soft .ts-ibtn--face-balloon.ts-ibtn--role-guide > .ts-ibtn__disc > .ts-frame, .ts-style-balloons.ts-buttons-bold .ts-ibtn--face-balloon.ts-ibtn--role-guide > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-el-role-guide); --hand-lip-col: var(--ts-el-role-guide-lip); }
 .ts-style-balloons.ts-buttons-soft .ts-ibtn--face-balloon.ts-ibtn--role-story > .ts-ibtn__disc > .ts-frame, .ts-style-balloons.ts-buttons-bold .ts-ibtn--face-balloon.ts-ibtn--role-story > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-el-role-story); --hand-lip-col: var(--ts-el-role-story-lip); }
 .ts-style-balloons.ts-buttons-soft .ts-ibtn--face-balloon.ts-ibtn--role-media > .ts-ibtn__disc > .ts-frame, .ts-style-balloons.ts-buttons-bold .ts-ibtn--face-balloon.ts-ibtn--role-media > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-el-role-media); --hand-lip-col: var(--ts-el-role-media-lip); }
@@ -241,3 +242,5 @@
 .ts-avbtn--initials > .ts-avbtn__ring, .ts-avbtn--initials > .ts-avbtn__badge { display: none; }
 .ts-app .ts-avbtn.ts-avbtn--initials > .ts-volume { display: none; }
 .ts-avbtn__initials { color: var(--ts-accent-text); padding: 0; margin: 0; -unity-text-align: middle-center; }
+/* on the system notice (b4): the acts sit on its inverse plate (inside the glass, effect only, the plate seen through): the plate's ink */
+.ts-message--system > .ts-message__acts > .ts-btn > .ts-btn__words, .ts-message--system > .ts-message__acts > .ts-btn > .ts-icon { color: var(--ts-system-ink); }

@@ -88,6 +88,21 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
+        public void AGlassFaceWithNoWallCopy_IsSeenAtItsToken_ThroughSeen_DarkGlassOnALightWallRises()
+        {
+            float Lum(Color c) => 0.2126f * c.linear.r + 0.7152f * c.linear.g + 0.0722f * c.linear.b;
+            var wall = new Color(200 / 255f, 190 / 255f, 180 / 255f);
+            var glass = new Color(26 / 255f, 27 / 255f, 30 / 255f, 0.88f);
+            var seen = VolumeRule.Seen(glass, wall);
+            var gammaPixel = Color.Lerp(wall, glass, glass.a);
+            var linearPixel = (Color.Lerp(wall.linear, glass.linear, seen.a)).gamma;
+            Assert.AreEqual(Lum(gammaPixel), Lum(linearPixel), 1e-3f, "Unity's linear blend at the seen alpha lands on the browser's pixel");
+            Assert.Greater(seen.a, glass.a, "dark glass on a light wall: its alpha rises (the 29 Dec fault read it at ~0.62)");
+            var light = new Color(244 / 255f, 240 / 255f, 232 / 255f, 0.6f);
+            Assert.Less(VolumeRule.Seen(light, new Color(60 / 255f, 70 / 255f, 110 / 255f)).a, light.a, "light glass on a dark wall: its alpha drops");
+        }
+
+        [Test]
         public void AGradedContour_RunsFromItsTopColourDownToItsBottomColour_InsideAndOut()
         {
             var rim = VolumeRule.Parse("inset 0 0 0 1.5px linear-gradient(#FFFFFF, rgba(255,255,255,.30))");

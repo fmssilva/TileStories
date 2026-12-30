@@ -82,6 +82,38 @@ namespace TileStories.Services
 
         public bool HasWorld => _world != null;
 
+        // The wall's average colour, kept when the picture goes (AR: the camera is not fed to the glass yet, U-AR-BLUR): a face over this
+        // source with no picture takes it as its ground, so VolumeRule.Seen gives the token's glass as it reads over the wall (U-KIT-LAYERS W4)
+        public Color? GroundGuess { get; private set; }
+
+        // the guess from a picture of the wall that is not shown (a tiny copy, read once per picture)
+        public void Guess(Texture wall)
+        {
+            if (wall == null || wall == _guessed) return;
+            _guessed = wall;
+            var rt = RenderTexture.GetTemporary(8, 8, 0, RenderTextureFormat.ARGB32);
+            Graphics.Blit(wall, rt);
+            var was = RenderTexture.active;
+            RenderTexture.active = rt;
+            var read = new Texture2D(8, 8, TextureFormat.RGBA32, false);
+            read.ReadPixels(new Rect(0, 0, 8, 8), 0, 0, false);
+            RenderTexture.active = was;
+            RenderTexture.ReleaseTemporary(rt);
+            GroundGuess = Average(read.GetPixels32());
+            UnityEngine.Object.DestroyImmediate(read);
+            Blurred?.Invoke(); // the faces over it repaint on their new ground
+        }
+
+        private Texture _guessed;
+
+        private static Color Average(Color32[] cells)
+        {
+            float r = 0f, g = 0f, b = 0f;
+            foreach (var c in cells) { r += c.r; g += c.g; b += c.b; }
+            int n = Mathf.Max(1, cells.Length);
+            return ThemeColour.Rgb(r / n / 255f, g / n / 255f, b / n / 255f);
+        }
+
         public void Clear()
         {
             if (_world == null) return;
@@ -118,11 +150,13 @@ namespace TileStories.Services
         private static int Cell(float at, float across, int cells) => Mathf.Clamp(Mathf.FloorToInt(at / across * cells), 0, cells - 1);
 
         public Texture BlurredFor(string token) => _blurred.TryGetValue(token, out var rt) ? rt : null;
+
+        public Texture GroundFor(string token) => BlurredFor(token) ?? _sharp;
         public int BlurredCount => _blurred.Count;
 
         public Texture FacedFor(string token, Color face)
         {
-            if (!_blurred.TryGetValue(token, out var blurred)) return null;
+            if (!(GroundFor(token) is RenderTexture blurred)) return null;
             string key = token + "|" + ColorUtility.ToHtmlStringRGBA(face);
             if (_faced.TryGetValue(key, out var done) && done.width == blurred.width && done.height == blurred.height) return done;
             done = Sized(done, blurred.width, blurred.height);
@@ -208,6 +242,7 @@ namespace TileStories.Services
             _ground = read.GetPixels32();
             _groundW = rt.width;
             _groundH = rt.height;
+            GroundGuess = Average(_ground);
             UnityEngine.Object.DestroyImmediate(read);
         }
 

@@ -6,7 +6,7 @@ namespace TileStories.Services
 {
     public static class SwipeGrabRule
     {
-        public const float Slop = 10f;
+        public const float Slop = GestureRule.SwipeSlop;
 
         public static bool ClaimsPointer(Vector2 travel) => Mathf.Abs(travel.x) > Slop && Mathf.Abs(travel.x) > Mathf.Abs(travel.y);
 

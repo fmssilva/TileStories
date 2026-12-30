@@ -26,9 +26,8 @@ namespace TileStories.Editor.Tests
         // U-CL KIT-AUDIT r3: the selectors holding look properties today (catalogue stages, effect subjects, read-along cards)
         private static readonly HashSet<string> UssToday = new()
         {
-            ".cg-col", ".cg-section", ".cg-icons > .ts-icon", ".cg-start__in .ts-type", ".cg-start__in .ts-type--eyebrow, .cg-start__in .ts-type--caption",
-            ".cg-shot", ".cg-shot--tall", ".cg-frame", ".cg-fx-stage", ".cg-fx-subject", ".cg-fx-preview", ".cg-fx-page", ".cg-fx-slide",
-            ".cg-fx-slide--next", ".cg-fx-picture", ".cg-read-block", ".cg-read-cap", ".cg-read-cap .cg-read-cap__text", ".cg-sheet-shot", ".cg-tl-tile",
+            ".cg-col", ".cg-section", ".cg-shot", ".cg-fx-stage", ".cg-fx-subject", ".cg-fx-preview", ".cg-fx-page", ".cg-fx-slide",
+            ".cg-fx-slide--next", ".cg-fx-picture", ".cg-sheet-shot",
         };
 
         public static List<string> InlineHits(IEnumerable<(string Path, string Source)> sources)

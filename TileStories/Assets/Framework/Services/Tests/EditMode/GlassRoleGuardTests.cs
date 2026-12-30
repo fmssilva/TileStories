@@ -13,7 +13,7 @@ namespace TileStories.Tests
     [Category("Services")]
     public class GlassRoleGuardTests
     {
-        public static readonly string[] Roles = { "--ts-surf-glass-bar", "--ts-surf-glass-panel", "--ts-surf-raised-n2-face", "--ts-glass-sheet",
+        public static readonly string[] Roles = { "--ts-surf-glass-bar", "--ts-surf-glass-panel", "--ts-surf-glass-tint", "--ts-surf-glass-a", "--ts-glass-sheet",
             "--ts-glass-stack", "--ts-glass-media", "--ts-glass-stage" };
         private static IEnumerable<string> RawGlass => TileStories.Editor.ThemeTableImport.Retired;
 

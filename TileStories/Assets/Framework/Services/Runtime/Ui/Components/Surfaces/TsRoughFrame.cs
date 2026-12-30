@@ -1,5 +1,5 @@
 ﻿// Playful's hand-drawn part, painted past its box.
-// HandShapeRule's drawing of the --hand* spec its USS sets (the Lab's frames.js contract); on a level-1 surface its volume sets Brush instead (LineRule's weight; Gold fills it with the CTA gradient), and the spec is the surface's own shape in the brush's tokens.
+// HandShapeRule's drawing of the --hand* spec its USS sets (the Lab's frames.js contract; the one glass face = --hand-face the glass tint, --hand-face-alpha the glass's opacity); on a level-1 surface its volume sets Brush instead (LineRule's weight; Gold fills it with the CTA gradient), and the spec is the surface's own shape in the brush's tokens.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -17,6 +17,7 @@ namespace TileStories.Services
 
         private static readonly CustomStyleProperty<string> ShapeProperty = new("--hand");
         private static readonly CustomStyleProperty<Color> FaceProperty = new("--hand-face");
+        private static readonly CustomStyleProperty<float> FaceAlphaProperty = new("--hand-face-alpha");
         private static readonly CustomStyleProperty<Color> InkProperty = new("--hand-ink");
         private static readonly CustomStyleProperty<Color> LipColProperty = new("--hand-lip-col");
         private static readonly CustomStyleProperty<Color> RingProperty = new("--hand-ring");
@@ -77,6 +78,18 @@ namespace TileStories.Services
         private HandWeight? _brush;
         public Color? FaceOverride { get => _faceOverride; set { if (_faceOverride == value) return; _faceOverride = value; Refresh(); } }
         private Color? _faceOverride;
+        // whether this frame paints a face (its --hand-face or override is not clear): a glass part inside it is its effect only (TsVolume.OnGlass)
+        public bool PaintsFace => (_faceOverride ?? _c.Face).a > 0f;
+
+        // A glass hand face (the glass tint) inside another glass draws no face: the part is its line and effect over the parent's glass
+        // (U-KIT-LAYERS W3: a list in a panel, a panel in a panel), the same test as its volume (TsVolume.InsideGlass).
+        private bool GlassOnGlass(ThemeResolver theme)
+        {
+            var f = _faceOverride ?? _c.Face;
+            if (f.a <= 0f || !theme.TryColour(SurfaceRule.GlassTint, out var g)) return false;
+            if (Mathf.Abs(f.r - g.r) + Mathf.Abs(f.g - g.g) + Mathf.Abs(f.b - g.b) > 0.01f) return false;
+            return TsVolume.InsideGlass(parent);
+        }
         [UxmlAttribute] public float TailAt { get => _tailAt; set { _tailAt = value; Refresh(); } }
         [UxmlAttribute] public float Tail { get => _tail; set { _tail = Mathf.Max(0f, value); Refresh(); } }
         [UxmlAttribute] public string TailSide { get => _tailSide; set { _tailSide = Array.IndexOf(Sides, value) >= 0 ? value : "bottom"; Refresh(); } }
@@ -107,6 +120,7 @@ namespace TileStories.Services
             var c = new Contract();
             s.TryGetValue(ShapeProperty, out c.Shape);
             s.TryGetValue(FaceProperty, out c.Face);
+            if (s.TryGetValue(FaceAlphaProperty, out float faceAlpha)) c.Face.a *= faceAlpha;
             c.HasInk = s.TryGetValue(InkProperty, out c.Ink);
             c.HasLipCol = s.TryGetValue(LipColProperty, out c.LipCol);
             s.TryGetValue(RingProperty, out c.Ring);
@@ -196,7 +210,7 @@ namespace TileStories.Services
                 Shape = kind, W = w, H = h, R = radius, Seed = _seed >= 0 ? _seed : AutoSeed(),
                 Lw = Px(theme, WeightToken(_c.Weight)), Breaks = _c.HasBreaks ? _c.Breaks : 0,
                 Amp = Mathf.Min(wobble, (kind == HandShapeKind.Line ? w : Mathf.Min(w, h)) * 0.06f), Lip = Px(theme, _c.Lip), LipDx = Px(theme, _c.LipX),
-                Face = _faceOverride ?? _c.Face, Ink = _c.HasInk ? _c.Ink : Colour(theme, LineRule.HandInk),
+                Face = GlassOnGlass(theme) ? Colour(theme, "--ts-clear") : _faceOverride ?? _c.Face, Ink = _c.HasInk ? _c.Ink : Colour(theme, LineRule.HandInk),
                 InkAlt = Clean(_c.InkSwap) == "off" ? System.Array.Empty<Color>() : new[] { Colour(theme, LineRule.HandInk), Colour(theme, "--ts-shadow-hard"), Colour(theme, "--ts-ink"), Colour(theme, "--ts-sheet-open") },
                 Ground = Colour(theme, "--ts-bg"),
                 LipCol = _c.HasLipCol ? _c.LipCol : Colour(theme, "--ts-shadow-hard"),

@@ -98,7 +98,7 @@ namespace TileStories.Tests
             compare.Use(ThenNowRule.Slide, 0.4f);
             _root.Add(compare);
 
-            var bar = new TsField("search", "Ask me anything") { Lines = FieldLinesRule.UpTo, Lift = "raised" };
+            var bar = new TsField("search", "Ask me anything") { Lines = FieldLinesRule.UpTo };
             bar.AddAskTools(_ => { });
             var recorder = new TsVoiceRecorder { Clock = () => _now };
             bar.MicPressed += e => recorder.Begin(e);

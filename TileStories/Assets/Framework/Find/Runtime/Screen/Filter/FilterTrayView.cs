@@ -15,29 +15,26 @@ namespace TileStories.Find
         public List<(string key, string label)> Choices = new();
     }
 
+    // The filter tray: the kit's Filters panel (TsFilterPanel), one kit chip row (TsChipRow) of filter chips (TsChip) per facet group under the
+    // group's words, «Clear filters» (TsButton) in the panel's foot, its close chevron closing the tray.
     public sealed class FilterTrayView
     {
         public VisualElement Root { get; }
         public FacetSelection Selection { get; } = new();
 
         public event Action Changed;
+        public event Action Closed;
 
-        private readonly ScrollView _groups;
+        private readonly TsScroll _groups;
+        private readonly TsFilterPanel _panel;
 
         public FilterTrayView(VisualElement parent)
         {
-            Root = new VisualElement { name = "filter-tray" };
-            Root.AddToClassList("search-panel");
-            TsSurface.Wear(Root, "glass");
-            Root.AddToClassList("filter-tray");
-
-            _groups = new ScrollView(ScrollViewMode.Vertical) { name = "filter-groups" };
-            _groups.AddToClassList("filter-groups");
-            Root.Add(_groups);
-
-            var clear = new Button(ClearAll) { name = "filter-clear-all", text = "Clear filters", tooltip = "Clear every filter" };
-            clear.AddToClassList("search-button");
-            Root.Add(clear);
+            Root = _panel = new TsFilterPanel(AppWords.Get("find_filters"), () => Closed?.Invoke()) { name = "filter-tray" };
+            _groups = new TsScroll { name = "filter-groups" };
+            _panel.SetBody(_groups);
+            var clear = new TsButton("Clear filters", clicked: ClearAll) { name = "filter-clear-all", tooltip = "Clear every filter" };
+            _panel.SetFoot(clear, "");
 
             parent.Add(Root);
             SetOpen(false);
@@ -54,24 +51,20 @@ namespace TileStories.Find
             foreach (var g in groups)
             {
                 var section = new VisualElement { name = "facet-group-" + g.Group };
-                section.AddToClassList("facet-group");
-                var title = new Label(g.Title);
-                title.AddToClassList("facet-title");
-                section.Add(title);
+                section.Add(new TsText(g.Title));
 
-                var chips = new VisualElement();
-                chips.AddToClassList("facet-chips");
+                var chips = new TsChipRow();
                 foreach (var (key, label) in g.Choices)
                 {
                     bool on = Selection.IsActive(g.Group, key);
                     if (on) stillThere.Set(g.Group, key, true);
-                    var chip = new Toggle(label) { name = $"facet-{g.Group}-{key}", value = on, tooltip = $"Filter by {label}" };
-                    chip.AddToClassList("facet-chip");
                     var group = g.Group;
-                    chip.RegisterValueChangedCallback(evt =>
+                    TsChip chip = null;
+                    chip = new TsChip(label, on: on, clicked: () =>
                     {
-                        if (Selection.Set(group, key, evt.newValue)) Changed?.Invoke();
-                    });
+                        chip.On = !chip.On;
+                        if (Selection.Set(group, key, chip.On)) Changed?.Invoke();
+                    }) { name = $"facet-{g.Group}-{key}", tooltip = $"Filter by {label}" };
                     chips.Add(chip);
                 }
                 section.Add(chips);
@@ -86,7 +79,8 @@ namespace TileStories.Find
 
         public void SetFacet(FacetGroup group, string key, bool on)
         {
-            Root.Q<Toggle>($"facet-{group}-{key}")?.SetValueWithoutNotify(on);
+            var chip = Root.Q<TsChip>($"facet-{group}-{key}");
+            if (chip != null) chip.On = on;
             if (Selection.Set(group, key, on)) Changed?.Invoke();
         }
 
@@ -94,7 +88,7 @@ namespace TileStories.Find
         {
             if (!Selection.Any) return;
             Selection.Clear();
-            _groups.Query<Toggle>().ForEach(t => t.SetValueWithoutNotify(false));
+            _groups.Query<TsChip>().ForEach(c => c.On = false);
             Changed?.Invoke();
         }
 

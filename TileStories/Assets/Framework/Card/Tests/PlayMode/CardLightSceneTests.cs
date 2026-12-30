@@ -109,7 +109,7 @@ namespace TileStories.Tests
                 var light = sheet.Light;
                 Assert.AreEqual(sheet.Root, light.parent, "the light is a layer of its own sheet");
                 int at = sheet.Root.IndexOf(light);
-                Assert.Less(at, sheet.Root.IndexOf(sheet.Root.Q(className: SectionSheets.EdgeClass)), "under the sheet's edge");
+                Assert.Less(at, sheet.Root.IndexOf(sheet.Open.Edge), "under the open section's edge (the sheet has no edge of its own, U-KIT-ONE-LOOK-CLIENTS)");
                 Assert.Less(at, sheet.Root.IndexOf(sheet.Opener.Root), "under the opener");
                 foreach (var slot in sheet.Slots) Assert.Less(at, sheet.Root.IndexOf(slot), "under every block: a sibling, never their parent (R8 S4)");
                 Assert.AreEqual(PickingMode.Ignore, light.pickingMode, "the light never takes a finger");
@@ -248,7 +248,7 @@ namespace TileStories.Tests
                 Assert.AreEqual(expected, Stack.RimLight.Layer.parent, "and stands in it");
                 Assert.AreEqual(1f, Stack.RimLight.Layer.resolvedStyle.opacity, 0.001f, "faded in");
                 Assert.AreEqual(1, RimLayers().Count, "never two lit");
-                Assert.AreEqual(BlockFrame.PartCount, expected.IndexOf(Stack.RimLight.Layer), "behind the block's heading and content, after the frame's parts (shadow, band, groove)");
+                Assert.AreEqual(BlockFrame.PartCount, expected.IndexOf(Stack.RimLight.Layer), "behind the block's heading and content, after the frame's one part (the kit's glass, TsVeil)");
                 if (visited[^1] != expected) visited.Add(expected);
             }
             Assert.GreaterOrEqual(visited.Count, 3, "the drags walked the light over several blocks (" + visited.Count + ")");
@@ -410,9 +410,9 @@ namespace TileStories.Tests
                 }
                 var slot = Stack.RimLight.LitSlot;
                 Assert.IsNotNull(slot, "precondition: a block is lit");
-                var rim = slot.Q(className: BlockFrame.RimClass);
-                float band = rim.resolvedStyle.borderTopWidth, line = slot.resolvedStyle.borderTopWidth;
+                float line = slot.resolvedStyle.borderTopWidth;
                 Assert.IsTrue(ThemeController.TryResolverFor(slot, out var theme), "precondition: under the theme");
+                Assert.IsTrue(theme.TryPixels(TsLight.RimBandToken, out float band), "precondition: the theme gives the band (no rim part of the card's own draws it)");
                 Assert.AreEqual(mode == CardOptions.ModeLight ? 6f : 3f, band, 0.01f, "the metal band the theme gives " + mode + " (--ts-rim-band)");
                 Assert.AreEqual(Mathf.Max(2f * line, band), Stack.Light.SweepBand(Stack.RimLight.Layer), 0.01f, "the light rides that band (never under two lines)");
                 var points = BandPoints(slot, Mathf.Max(2f * line, band));

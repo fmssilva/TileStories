@@ -5,15 +5,9 @@
 /* ---- long text (CardTextView): paragraphs, glossary definition, lede, drop cap ---- */
 
 .card-text__paragraph {
-    font-size: var(--ts-size-body);
-    color: var(--ts-ink);
     white-space: normal;
     margin: 0 0 var(--ts-space-3) 0;
     padding: 0;
-}
-
-.card-text__lede {
-    font-size: var(--ts-size-lede);
 }
 
 .card-text__cap-row {
@@ -22,9 +16,6 @@
 }
 
 .card-text__dropcap {
-    font-size: var(--ts-size-dropcap);
-    -unity-font-style: bold;
-    color: var(--ts-accent-text);
     margin: 0 var(--ts-space-2) 0 0;
     padding: 0;
 }
@@ -40,26 +31,17 @@
 }
 
 .card-text__definition {
-    background-color: var(--ts-surface-2);
-    border-radius: var(--ts-radius-m);
-    border-left-width: var(--ts-space-1);
-    border-left-color: var(--ts-accent);
     padding: var(--ts-space-3);
     margin: 0 0 var(--ts-space-3) 0;
 }
 
 .card-text__definition-title {
-    font-size: var(--ts-size-caption);
-    -unity-font-style: bold;
-    color: var(--ts-ink);
     white-space: normal;
     margin: 0 0 var(--ts-space-1) 0;
     padding: 0;
 }
 
 .card-text__definition-text {
-    font-size: var(--ts-size-body);
-    color: var(--ts-ink);
     white-space: normal;
     margin: 0;
     padding: 0;
@@ -77,7 +59,6 @@
 .card-icon__glyph {
     width: var(--ts-icon-size);
     height: var(--ts-icon-size);
-    color: var(--ts-accent-text);
 }
 
 /* The generic COMPACT ROW (_3.2 step 12, CompactRowView): a block shown Expandable is one tappable line -- the family icon in its colour,
@@ -91,9 +72,6 @@
     flex-direction: row;
     align-items: stretch;
     margin: 0 var(--ts-space-4);
-    border-width: 0;
-    border-bottom-width: var(--ts-line-width);
-    border-color: var(--ts-line);
 }
 
 .card-compact--expanded {
@@ -109,8 +87,6 @@
     min-height: var(--ts-touch-target);
     margin: 0;
     padding: var(--ts-space-2) 0;
-    border-width: 0;
-    border-radius: 0;
     background-color: var(--ts-clear);
 }
 
@@ -135,9 +111,6 @@
 .card-compact__words {
     margin: 0;
     padding: 0;
-    font-size: var(--ts-size-body);
-    -unity-font-style: bold;
-    color: var(--ts-ink);
     white-space: normal;
     -unity-text-align: middle-left;
 }
@@ -152,8 +125,6 @@
 .card-compact__meta {
     margin: var(--ts-space-1) 0 0 0;
     padding: 0;
-    font-size: var(--ts-size-caption);
-    color: var(--ts-ink-2);
     white-space: nowrap;
     -unity-text-align: middle-left;
 }
@@ -169,8 +140,6 @@
     min-height: var(--ts-touch-target);
     margin: 0 0 0 var(--ts-space-2);
     padding: 0;
-    border-width: 0;
-    border-radius: var(--ts-radius-round);
     background-color: var(--ts-clear);
     align-items: center;
     justify-content: center;
@@ -179,7 +148,6 @@
 .card-compact__full-view-glyph {
     width: var(--ts-icon-size);
     height: var(--ts-icon-size);
-    color: var(--ts-accent-text);
 }
 
 /* a block in full view (BlockFullView) grows to the scroll page's height, so a stage fills it and a long text reads to its end */

@@ -74,6 +74,6 @@
 }
 
 .ts-style-balloons .ts-field--focus > .ts-frame, .ts-style-balloons .ts-field--focused > .ts-frame { --hand-ring: var(--ts-accent-ring); }
-.ts-style-balloons .ts-field--error > .ts-frame { --hand-ink: var(--ts-danger); }
+.ts-style-balloons .ts-field--error > .ts-frame { --hand-ink: var(--ts-danger); --hand-ring: var(--ts-danger); }
 .ts-style-balloons .ts-field--disabled > .ts-frame { --hand-lip: "0"; --hand-lip-x: "0"; }
 .ts-style-balloons .ts-field--error, .ts-style-balloons .ts-field--focus, .ts-style-balloons .ts-field--focused, .ts-style-balloons .ts-field--chrome, .ts-style-balloons .ts-field--button { border-width: 0; }

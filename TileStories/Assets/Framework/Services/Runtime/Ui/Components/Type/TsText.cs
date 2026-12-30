@@ -12,6 +12,12 @@ namespace TileStories.Services
         public const string Block = "ts-type";
         public static readonly string[] Roles = { "display-xl", "display", "title", "heading", "body", "open", "label", "lead", "lede", "quote", "chip", "caption", "small", "tab", "eyebrow", "stat", "ornament", "key" };
         public static readonly string[] Weights = { "role", "bold", "regular" };
+        // The strong roles (U-KIT-LAYERS W3): a base role's size, ink and rules, bold by the role itself, so no part sets a weight by argument.
+        // "label" stays the bold body; "<role>-label" is the bold form of chip, small, caption, key, title, display and display-xl (the hero title).
+        public static readonly string[] StrongRoles = { "chip-label", "small-label", "caption-label", "key-label", "title-label", "display-label", "display-xl-label" };
+        public const string StrongClass = Block + "--strong";
+        private const string StrongSuffix = "-label";
+        public static string BaseRole(string role) => Array.IndexOf(StrongRoles, role) >= 0 ? role.Substring(0, role.Length - StrongSuffix.Length) : role;
         public static readonly string[] Aligns = { "", "start", "center", "end" };
         public static readonly string[] Ons = { "", "scrim", "picture" };
         public static readonly string[] Sizes = { "", "s", "m", "l" };
@@ -63,7 +69,7 @@ namespace TileStories.Services
             });
         }
 
-        private bool Fits => Array.IndexOf(DisplayFitRule.Roles, _role) >= 0;
+        private bool Fits => Array.IndexOf(DisplayFitRule.Roles, BaseRole(_role)) >= 0;
 
         private void Moved(GeometryChangedEvent e)
         {
@@ -110,7 +116,14 @@ namespace TileStories.Services
         public string Role
         {
             get => _role;
-            set { _role = Array.IndexOf(Roles, value) >= 0 ? value : "body"; TsParts.Modifier(this, Block, Roles, _role); if (Fits || _fitted) Refit(); }
+            set
+            {
+                _role = Array.IndexOf(Roles, value) >= 0 || Array.IndexOf(StrongRoles, value) >= 0 ? value : "body";
+                TsParts.Modifier(this, Block, Roles, BaseRole(_role));
+                EnableInClassList(StrongClass, BaseRole(_role) != _role);
+                Plate();
+                if (Fits || _fitted) Refit();
+            }
         }
 
         private string _weight = "role", _align = "", _on = "", _size = "";
@@ -148,8 +161,11 @@ namespace TileStories.Services
         public string On
         {
             get => _on;
-            set { _on = Array.IndexOf(Ons, value) >= 0 ? value : ""; TsParts.Option(this, Block, "on", Ons, _on); }
+            set { _on = Array.IndexOf(Ons, value) >= 0 ? value : ""; TsParts.Option(this, Block, "on", Ons, _on); Plate(); }
         }
+
+        // An eyebrow on a picture sits on a plate of the one glass (TsSurface.GlassGround).
+        private void Plate() => TsSurface.GlassGround(this, _role == "eyebrow" && _on == "picture");
 
         public const string RuleLengthToken = "--ts-space-5", RuleWidthToken = "--ts-line-mark-width", RuleInkToken = "--ts-accent";
 
@@ -198,7 +214,7 @@ namespace TileStories.Services
                 "<color=#" + hex + "><size=" + DotFontPixels().ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + "px><voffset=-0.12em>"
                 + WallDotGlyph + "</voffset></size></color>");
 
-        private const float DotInk = 0.54f;
+        private static float DotInk => KitTheme.Number("--ts-line-wall-dot-ink");
 
         private static float DotFontPixels() => KitTheme.Number("--ts-space-3") / DotInk;
 

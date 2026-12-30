@@ -92,6 +92,7 @@ TileStories/Assets/Framework/Services/Dev	Services' dev-only galleries (TileStor
 TileStories/Assets/Framework/Services/Dev/Services.Dev.asmref	joins Services/Dev to TileStories.DevTools (by GUID)
 TileStories/Assets/Framework/Services/Dev/ComponentGallery	the kit's families and the entry screens in four looks; prints in four formats
 TileStories/Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryScene.unity	the ComponentGallery scene: one UIDocument and its harness; no camera feed, no AR
+TileStories/Assets/Framework/Services/Dev/ComponentGallery/Options	the option sheets: non-default variants shown only to choose a default (THE look rule 4); kit_lint §27 reads every other demo file
 TileStories/Assets/Framework/Services/Dev/ComponentGallery/Backdrop.jpg	the gallery's wall picture (the Lab's lisbon_1755 draft) under Start and the consent panel
 TileStories/Assets/Framework/Services/Runtime/Rules/Scope	pure rules: the scope's cells, dimensions and declared fields (M2 kit)
 TileStories/Assets/Framework/Services/Runtime/Rules/Motion	pure rules: Reduce Motion and Calm, what each motion kind does (M2 kit)

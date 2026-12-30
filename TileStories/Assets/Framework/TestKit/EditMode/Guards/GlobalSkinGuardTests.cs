@@ -15,27 +15,13 @@ namespace TileStories.Editor.Tests
 
         private static readonly Dictionary<string, string> Allowed = new()
         {
-            ["paint Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss :: .guide-panel .ts-field__input > .unity-text-field__input"] = "A3: the ask field's size comes from TsField's own size",
-            ["paint Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss :: .guide-panel .ts-field__input .unity-base-text-field__input"] = "A3: the ask field's size comes from TsField's own size",
             ["paint Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss :: .ts-bubble.ask-offer .ts-bubble__sign > .ts-icon"] = "A3: the offer bubble's signature ink becomes a TsBubble kind",
             ["paint Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss :: .ts-bubble.ask-offer .ts-bubble__who"] = "A3: the offer bubble's signature ink becomes a TsBubble kind",
-            ["paint Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss :: .entry-page__g--no .entry-page__ic > .ts-icon"] = "A1 (O3): the Entry lines' icons become a kit row's",
-            ["paint Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss :: .entry-page__g--yes .entry-page__ic > .ts-icon"] = "A1 (O3): the Entry lines' icons become a kit row's",
-            ["paint Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss :: .entry-page__ic > .ts-icon"] = "A1 (O3): the Entry lines' icons become a kit row's",
-            ["paint Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss :: .st .ts-type--eyebrow"] = "A1 (O6): the Start eyebrow wears the kit's eyebrow as it is",
-            ["paint Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss :: .ts-fmt-wide .entry-page .ts-type--eyebrow"] = "A1 (O6): the Start eyebrow wears the kit's eyebrow as it is",
-            ["paint Assets/Framework/Wall/Runtime/Session/Screen/ArStatus.uss :: .ar-panel__head-badge > .ts-icon"] = "A2: the AR panel's head badge becomes a kit badge",
-            ["paint Assets/Framework/Wall/Runtime/Session/Screen/ArStatus.uss :: .ts-mode-dark .ar-panel__head-badge > .ts-icon"] = "A2: the AR panel's head badge becomes a kit badge",
         };
 
         private static readonly Dictionary<string, (int count, string owner)> LookSwitches = new()
         {
-            ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Camera.uss"] = (2, "A1 (O1)"),
-            ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Choose.uss"] = (6, "A1 (O1)"),
-            ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss"] = (16, "A1 (O1)"),
-            ["Assets/Framework/Card/Runtime/Blocks/Media/Media.uss"] = (1, "A10"),
-            ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss"] = (7, "A6"),
-            ["Assets/Framework/Wall/Runtime/Session/Screen/ArStatus.uss"] = (1, "A2"),
+            ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss"] = (15, "A1 (O1)"),
         };
 
         private static readonly Regex BlockName = new(@"(?:Block|RootClass|UssClass)\s*=\s*""(ts-[a-z0-9-]+)""");
@@ -162,26 +148,18 @@ namespace TileStories.Editor.Tests
 
         private static readonly Dictionary<string, (int count, string why)> DomainLookLines = new()
         {
-            ["Assets/Apps/LivingRoom/Scripts/SizeComparison/SizeComparison.uss"] = (11, "U-CL PROPAGATE: swapped for kit parts"),
-            ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Camera.uss"] = (59, "U-CL PROPAGATE: swapped for kit parts"),
-            ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Choose.uss"] = (34, "U-CL PROPAGATE: swapped for kit parts"),
-            ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss"] = (59, "U-CL PROPAGATE: swapped for kit parts"),
-            ["Assets/Framework/AppShell/Runtime/Router/AppScreens.uss"] = (1, "U-CL PROPAGATE: swapped for kit parts"),
-            ["Assets/Framework/Card/Runtime/Blocks/Media/Media.uss"] = (52, "U-CL PROPAGATE: swapped for kit parts"),
-            ["Assets/Framework/Card/Runtime/Elements/Components.uss"] = (28, "U-CL PROPAGATE: swapped for kit parts"),
-            ["Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss"] = (15, "U-CL PROPAGATE: swapped for kit parts"),
-            ["Assets/Framework/Card/Runtime/Sheet/Screen/CardParts.uss"] = (32, "U-CL PROPAGATE: swapped for kit parts"),
-            ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss"] = (57, "U-CL PROPAGATE: swapped for kit parts"),
-            ["Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss"] = (21, "U-CL PROPAGATE: swapped for kit parts"),
-            ["Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss"] = (3, "U-CL PROPAGATE: swapped for kit parts"),
+            ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Camera.uss"] = (14, "U-CL PROPAGATE: swapped for kit parts"),
+            ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Choose.uss"] = (3, "U-CL PROPAGATE: swapped for kit parts"),
+            ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss"] = (14, "U-CL PROPAGATE: swapped for kit parts"),
+            ["Assets/Framework/Card/Runtime/Blocks/Media/Media.uss"] = (1, "U-CL PROPAGATE: swapped for kit parts"),
+            ["Assets/Framework/Card/Runtime/Elements/Components.uss"] = (3, "U-CL PROPAGATE: swapped for kit parts"),
+            ["Assets/Framework/Card/Runtime/Sheet/Screen/CardParts.uss"] = (3, "U-CL PROPAGATE: swapped for kit parts"),
+            ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss"] = (4, "U-CL PROPAGATE: swapped for kit parts"),
+            ["Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss"] = (2, "U-CL PROPAGATE: swapped for kit parts; the offer bubble's signature ink (A3)"),
             ["Assets/Framework/Guide/Runtime/Mascot/Screen/Mascots.uss"] = (4, "U-CL PROPAGATE: swapped for kit parts"),
-            ["Assets/Framework/Guide/Runtime/Tour/Screen/GuideStrip.uss"] = (3, "U-CL PROPAGATE: swapped for kit parts"),
             ["Assets/Framework/Media/Runtime/Page/MediaGallery.uss"] = (1, "U-CL PROPAGATE: swapped for kit parts"),
-            ["Assets/Framework/Services/Runtime/Ui/Packs/Packs.uss"] = (5, "U-CL PROPAGATE: swapped for kit parts"),
-            ["Assets/Framework/Services/Runtime/Ui/Path/Path.uss"] = (23, "U-CL PROPAGATE: swapped for kit parts"),
-            ["Assets/Framework/Wall/Runtime/Panel/World/WallPanel.uss"] = (2, "U-CL PROPAGATE: swapped for kit parts"),
-            ["Assets/Framework/Wall/Runtime/Session/Screen/ArStatus.uss"] = (8, "U-CL PROPAGATE: swapped for kit parts"),
-            ["Assets/Framework/WallTime/Runtime/Control/Screen/TimeControl.uss"] = (37, "U-CL PROPAGATE: swapped for kit parts"),
+            ["Assets/Framework/Services/Runtime/Ui/Packs/Packs.uss"] = (4, "U-CL PROPAGATE: swapped for kit parts"),
+            ["Assets/Framework/Services/Runtime/Ui/Path/Path.uss"] = (22, "U-CL PROPAGATE: swapped for kit parts"),
         };
 
         [Test, Category("Core")]
@@ -216,7 +194,7 @@ namespace TileStories.Editor.Tests
         {
             var counts = AllFindings(KitBlocks()).Where(f => f.StartsWith("look ")).GroupBy(f => f.Substring(5, f.IndexOf(" :: ") - 5))
                 .ToDictionary(g => g.Key, g => g.Count());
-            Assert.Greater(counts.Values.Sum(), 30, "precondition: the domain sheets' look switches were read");
+            Assert.Greater(counts.Values.Sum(), 10, "precondition: the domain sheets' look switches were read");
             var over = counts.Where(c => c.Value > (LookSwitches.TryGetValue(c.Key, out var a) ? a.count : 0)).Select(c => c.Key + " (" + c.Value + ")").ToList();
             var lower = LookSwitches.Where(a => (counts.TryGetValue(a.Key, out int n) ? n : 0) < a.Value.count)
                 .Select(a => a.Key + ": " + a.Value.count + " -> " + (counts.TryGetValue(a.Key, out int n) ? n : 0)).ToList();
@@ -441,10 +419,6 @@ namespace TileStories.Editor.Tests
 
         private static readonly Dictionary<string, string> Marks = new()
         {
-            ["pill Assets/Framework/AppShell/Runtime/Onboarding/Screen/Camera.uss :: .cam-view__tag"] = "A1: the camera's tag becomes a TsBadge",
-            ["pill Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss :: .entry-page__dots"] = "A1: the entry's dots become TsDots (Pill)",
-            ["dot Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss :: .entry-page__dot"] = "A1: the entry's dots become TsDots",
-            ["line Assets/Framework/WallTime/Runtime/Control/Screen/TimeControl.uss :: .ts-time__track"] = "A13: the time control's track becomes a TsProgress",
         };
         private static readonly string[] MarkOwners = { "/Components/Messages/Messages.uss" };
         private static readonly Regex AnyControl = new(@"(slider|switch|field|btn|^unity-)");
@@ -530,7 +504,6 @@ namespace TileStories.Editor.Tests
 
         private static readonly Dictionary<string, string> Grounds = new()
         {
-            ["Assets/Framework/AppShell/Runtime/Router/AppScreens.uss :: .app-screens__ground"] = "A2: the screens' ground under a page in passage becomes a TsScreen page form",
         };
         private static readonly Regex GroundPaint = new(@"^var\(--ts-(?:bg|sheet-open)\)$");
 
@@ -599,13 +572,11 @@ namespace TileStories.Editor.Tests
         {
             [".cg-col"] = "D-1: the gallery's own column ground (dev chrome, not a demo)",
             [".cg-section"] = "D-1: the gallery's own section rule (dev chrome, not a demo)",
-            [".cg-shot"] = "A5 P3 (KIT-30: the demo stage part)", [".cg-shot--tall"] = "A5 P3 (KIT-30: the demo stage part)",
-            [".cg-frame"] = "A5 P3 (KIT-30: the demo stage part)", [".cg-sheet-shot"] = "A5 P3 (KIT-30: the demo stage part)",
+            [".cg-shot"] = "A5 P3 (KIT-30: the demo stage part)", [".cg-sheet-shot"] = "A5 P3 (KIT-30: the demo stage part)",
             [".cg-fx-stage"] = "A5 P3 (KIT-30: the demo stage part)", [".cg-fx-subject"] = "A5 P3 (KIT-30: the demo stage part)",
             [".cg-fx-preview"] = "A5 P3 (KIT-30: the demo stage part)", [".cg-fx-page"] = "A5 P3 (KIT-30: the demo stage part)",
             [".cg-fx-slide"] = "A5 P3 (KIT-30: the demo stage part)", [".cg-fx-slide--next"] = "A5 P3 (KIT-30: the demo stage part)",
-            [".cg-fx-picture"] = "A5 P3 (KIT-30: the demo stage part)", [".cg-read-block"] = "A5 P3 (KIT-30: the demo stage part)",
-            [".cg-read-cap"] = "A5 P3 (KIT-30: the demo stage part)", [".cg-tl-tile"] = "A5 P3 (KIT-30: the demo stage part)",
+            [".cg-fx-picture"] = "A5 P3 (KIT-30: the demo stage part)",
         };
         private static readonly Regex GalleryPaint = new(@"(?<![\w-])(?:background-color|border(?:-top|-right|-bottom|-left)?-color|border(?:-top|-bottom)-(?:left|right)-radius)\s*:(?>\s*)(?!var\(--ts-clear\))");
 

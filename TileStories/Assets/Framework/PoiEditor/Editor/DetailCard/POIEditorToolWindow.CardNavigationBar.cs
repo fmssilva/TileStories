@@ -2,8 +2,8 @@
 //
 // Partial: Detail Card > Navigation > Navigation Bar (_3.3 S4 third round, v5) -- the FIRST component of the Navigation section: ONE
 // configurable bar of the card's groups (card_settings.navigation.bar, NavBarView). Its rows mirror v5's Tweaks "Navigation Bar" -- same names,
-// same order, same defaults (NavigationBarRows): Enabled, Position, Shape, Fill, Indicator, Chosen Icon, Labels,
-// Icon Colour, Chosen Colour, Bold Chosen Icon, Show, Hide While Scrolling, Sticky Action -- then Bar Actions (the items
+// same order, same defaults (NavigationBarRows): Enabled, Show, Hide While Scrolling, Sticky Action (its look rows left for the kit's
+// default, U-KIT-ONE-LOOK: the bar looks as the App tab's TsNavBar) -- then Bar Actions (the items
 // before the groups, an item list: the Guide by default, DC-97) and the Bar Groups table: one folding row per group (Shown, its number and name, ^ / v, delete),
 // opened: its Name per language, Icon, Chosen Icon, Colour, Families and Section Style (its sections' Start on an open card, CardSections.cs);
 // "+ Add group", "Reset To The Families", and the warnings (a family
@@ -28,8 +28,7 @@ namespace TileStories.Editor
         // The component's rows, in v5's order (the Tweaks "Navigation Bar"): what the tests read the window against
         internal static readonly string[] NavigationBarRows =
         {
-            "Enabled", "Position", "Shape", "Fill", "Indicator", "Chosen Icon", "Labels", "Icon Colour", "Chosen Colour",
-            "Bold Chosen Icon", "Show", "Hide While Scrolling", "Sticky Action",
+            "Enabled", "Show", "Hide While Scrolling", "Sticky Action",
         };
         internal const string NavigationBarGroupsTitle = "Bar Groups";
         internal const string NavigationBarActionsTitle = "Bar Actions";
@@ -50,27 +49,13 @@ namespace TileStories.Editor
             bar.enabled = DrawToggleField("Enabled", bar.enabled, CardNavBarEnabledHelp);
             if (!bar.enabled) return;
 
-            // - v5's rows, in its order, each SHOWING what the card draws (NavBarRule: an old "under_title" shows as Top) and writing only a
-            //   real pick, so drawing an old config never rewrites it
+            // - v5's rows, in its order, each SHOWING what the card draws (NavBarRule) and writing only a real pick, so drawing an old
+            //   config never rewrites it
             void Popup(string label, string shown, string[] keys, string[] names, string help, System.Action<string> set)
             {
                 string picked = DrawPopupField(label, shown, keys, names, help);
                 if (picked != shown) set(picked);
             }
-            Popup("Position", NavBarRule.Position(bar), CardOptions.NavBarPositions, CardOptions.NavBarPositionLabels, CardNavBarPositionHelp,
-                v => bar.position = v);
-            Popup("Shape", NavBarRule.Shape(bar), CardOptions.NavBarShapes, CardOptions.NavBarShapeLabels, CardNavBarShapeHelp, v => bar.shape = v);
-            Popup("Fill", NavBarRule.Fill(bar), CardOptions.NavBarFills, CardOptions.NavBarFillLabels, CardNavBarFillHelp, v => bar.fill = v);
-            Popup("Indicator", NavBarRule.Indicator(bar), CardOptions.NavBarIndicators, CardOptions.NavBarIndicatorLabels, CardNavBarIndicatorHelp,
-                v => bar.indicator = v);
-            Popup("Chosen Icon", NavBarRule.ChosenIcon(bar), CardOptions.NavBarChosenIcons, CardOptions.NavBarChosenIconLabels,
-                CardNavBarChosenIconHelp, v => bar.chosen_icon = v);
-            Popup("Labels", NavBarRule.Labels(bar), CardOptions.NavBarLabels, CardOptions.NavBarLabelLabels, CardNavBarLabelsHelp, v => bar.labels = v);
-            Popup("Icon Colour", NavBarRule.IconColour(bar), CardOptions.NavBarIconColours, CardOptions.NavBarIconColourLabels, CardNavBarIconColourHelp,
-                v => bar.icon_color = v);
-            Popup("Chosen Colour", NavBarRule.SelectedColour(bar), CardOptions.NavBarSelectedColours, CardOptions.NavBarSelectedColourLabels,
-                CardNavBarChosenColourHelp, v => bar.selected_color = v);
-            bar.bold_selected = DrawToggleField("Bold Chosen Icon", bar.bold_selected, CardNavBarBoldHelp);
             Popup("Show", NavBarRule.Show(bar), CardOptions.NavBarShows, CardOptions.NavBarShowLabels, CardNavBarShowHelp, v => bar.show = v);
             bool hides = NavBarRule.HidesWhileScrolling(bar);
             if (DrawToggleField("Hide While Scrolling", hides, CardNavBarHideHelp) != hides)

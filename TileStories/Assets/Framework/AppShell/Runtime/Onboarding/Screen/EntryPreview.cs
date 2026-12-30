@@ -26,8 +26,13 @@ namespace TileStories.AppShell
             pickingMode = PickingMode.Ignore;
             var pic = Part(this, "__pic");
             if (picture != null) pic.style.backgroundImage = new StyleBackground(picture);
-            Part(this, "__mk");
-            var card = Part(this, "__card");
+            // the marker: the kit's Point marker as it is; the place's card: the kit's Panel as it is (the one glass)
+            var mark = new TsPointMarker(1) { pickingMode = PickingMode.Ignore };
+            mark.AddToClassList(Block + "__mk");
+            Add(mark);
+            var card = new TsPanel { pickingMode = PickingMode.Ignore };
+            card.AddToClassList(Block + "__card");
+            Add(card);
             _name = new TsText(place ?? "", "body");
             _name.AddToClassList(Block + "__t");
             card.Add(_name);

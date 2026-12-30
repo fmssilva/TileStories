@@ -50,7 +50,7 @@ namespace TileStories.AppShell
                     if (!_filling) _switched?.Invoke(e.newValue);
                 });
             }
-            _close = Button(Foot, "tonal", close, "__close");
+            _close = Button(Foot, TsButton.SecondaryAct, close, "__close");
             EntrancePart(Body, "rise");
         }
 
@@ -84,13 +84,16 @@ namespace TileStories.AppShell
         {
             var g = El(_groups, "__g");
             Text(g, "eyebrow", "__h").Words = AppWords.Get(head);
+            TsList list = null;
             foreach (string s in Sentences.Split(text ?? ""))
             {
                 string line = s.Trim();
                 if (line == "" || line == ".") continue;
-                var row = El(g, "__li");
-                El(row, "__dot");
-                Text(row, "body", "__li-words").Words = line;
+                // the kit's reading list as it is: a bulleted list point
+                if (list == null) g.Add(list = new TsList { Marker = "bullet" });
+                var point = new TsListPoint();
+                point.Words.Words = line;
+                list.Add(point);
             }
         }
     }

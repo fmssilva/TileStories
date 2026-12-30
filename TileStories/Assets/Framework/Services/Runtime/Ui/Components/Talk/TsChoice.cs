@@ -42,8 +42,8 @@ namespace TileStories.Services
             if (icon != "" || guide)
             {
                 VisualElement disc;
-                if (guide) disc = new TsAvatarButton(AvatarBadgeRule.S) { BadgeShown = false };
-                else disc = new TsIconButton(icon, "glass", "m");
+                if (guide) disc = new TsAvatarButton() { Minor = true, BadgeShown = false };
+                else disc = new TsIconButton(icon);
                 disc.name = "icon";
                 disc.AddToClassList(Block + "__icon");
                 disc.Query<VisualElement>().ForEach(e => e.pickingMode = PickingMode.Ignore);

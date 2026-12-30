@@ -1,4 +1,5 @@
 using TileStories.LookKit;
+using TileStories.Services;
 using UnityEngine;
 
 namespace TileStories.Card
@@ -18,13 +19,26 @@ namespace TileStories.Card
         public static readonly string[] Options = { ToneHalo, EdgeScrim, HaloOnly };
         public static readonly string[] Labels = { "Tone + Halo", "Edge Scrim", "Halo Only" };
 
-        // The prototype's gradients, in its own terms (0 = the anchor, 1 = the reach)
-        public static readonly (float At, float Alpha)[] ToneStops = { (0f, 0.55f), (0.38f, 0.32f), (0.62f, 0.10f), (0.80f, 0f) };
-        public static readonly (float At, float Alpha)[] ScrimStops = { (0f, 0.66f), (0.18f, 0.52f), (0.36f, 0.30f), (0.52f, 0.12f), (0.66f, 0f) };
-        // The tone's ellipse: 130 % of the hero's width, 75 % of the height it is seen over; its anchor 20 % across
-        public const float ToneWidth = 1.3f;
-        public const float ToneHeight = 0.75f;
-        public const float ToneAcross = 0.2f;
+        // The gradients, in their own terms (0 = the anchor, 1 = the reach): the theme's stops (U-KIT-LAYERS W3b), x = at, y = alpha
+        public const string ToneStopsToken = "--ts-cmp-hero-tone-stops", ScrimStopsToken = "--ts-cmp-hero-scrim-stops";
+        public static (float At, float Alpha)[] ToneStops => StopsOf(ToneStopsToken);
+        public static (float At, float Alpha)[] ScrimStops => StopsOf(ScrimStopsToken);
+        // The tone's ellipse: a share of the hero's width, a share of the height it is seen over; its anchor a share across (theme tokens)
+        public static float ToneWidth => KitTheme.Number("--ts-cmp-hero-tone-width");
+        public static float ToneHeight => KitTheme.Number("--ts-cmp-hero-tone-height");
+        public static float ToneAcross => KitTheme.Number("--ts-cmp-hero-tone-across");
+
+        private static (float At, float Alpha)[] StopsOf(string token)
+        {
+            var theme = ThemeController.Load(ThemeController.DefaultThemeKey);
+            string mode = ThemeController.CurrentMode;
+            var resolver = theme == null ? null : theme.ResolverFor(string.IsNullOrEmpty(mode) ? (theme.Modes.Count > 0 ? theme.Modes[0].key : "") : mode);
+            if (resolver == null || !resolver.TryStops(token, out var stops) || stops.stops == null || stops.stops.Count == 0)
+                return new[] { (0f, 0f) };
+            var list = new (float At, float Alpha)[stops.stops.Count];
+            for (int i = 0; i < list.Length; i++) list[i] = (stops.stops[i].x, stops.stops[i].y);
+            return list;
+        }
 
         // The look a value names (an unknown or empty one reads as the default)
         public static string Of(string value) => System.Array.IndexOf(Options, value) >= 0 ? value : ToneHalo;
@@ -32,10 +46,11 @@ namespace TileStories.Card
         public static bool HasHalo(string mode) => Of(mode) != EdgeScrim;
         public static bool HasLayer(string mode) => Of(mode) != HaloOnly;
 
-        // The share of the gradient every word lies within: the tone's 38 % stop, the scrim's 36 % -- past them the stops fall too low for any
+        // The share of the gradient every word lies within: the tone's second stop, the scrim's third (38 %, 36 % today) -- past them the stops fall too low for any
         // strength to keep a word at 4.5:1 on a bright picture
-        public const float ToneDense = 0.38f;
-        public const float ScrimDense = 0.36f;
+        public static float ToneDense => DenseOf(ToneStops, 1);
+        public static float ScrimDense => DenseOf(ScrimStops, 2);
+        private static float DenseOf((float At, float Alpha)[] stops, int at) => stops.Length > at ? stops[at].At : 1f;
 
         // Tone Spread (the header's field): the prototype's reach times this -- smaller, the darkening ends sooner round the words; larger,
         // it falls off over more of the picture. Never below what the words need (the grow below keeps them in the dense part)

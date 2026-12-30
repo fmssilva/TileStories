@@ -117,7 +117,7 @@ namespace TileStories.Guide
             _back = TsTransport.Key(TsIcons.Back10, () => _host()?.Runner?.SeekBy(-TourRunner.SeekS), name: BackName);
             _back.tooltip = AppWords.Get("dock_back10");
             mini.Controls.Add(_back);
-            _capsule = new GuideCapsule { name = CapsuleName, Voice = () => _host()?.Voice?.Player?.Level ?? 0f };
+            _capsule = new GuideCapsule { Minor = true, name = CapsuleName, Voice = () => _host()?.Voice?.Player?.Level ?? 0f };
             _capsule.clicked += TogglePause;
             mini.Controls.Add(_capsule);
             if (MiniRule.StopButtonShown(controls, true))

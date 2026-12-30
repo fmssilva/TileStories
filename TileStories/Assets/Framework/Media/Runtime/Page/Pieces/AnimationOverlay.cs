@@ -34,7 +34,7 @@ namespace TileStories.Media
         {
             Layer = new VisualElement { name = "animation", pickingMode = PickingMode.Ignore };
             TsStage.Layer(Layer, centre: true);
-            Again = new TsIconButton(TsIcons.Reset, "main", "l", () => { Seek(0f); Play(); }) { name = "again", Named = true, Label = AppWords.Get("md_again") };
+            Again = new TsIconButton(TsIcons.Reset, clicked: () => { Seek(0f); Play(); }) { Act = TsIconButton.MainAct, Lead = true, name = "again", Named = true, Label = AppWords.Get("md_again") };
             Again.style.display = DisplayStyle.None;
             Layer.Add(Again);
         }
@@ -94,7 +94,7 @@ namespace TileStories.Media
         public void BuildRow(VisualElement row)
         {
             row.Clear();
-            PlayKey = new TsIconButton(TsIcons.Pause, "main", "l", Toggle) { name = "key-play", tooltip = AppWords.Get("md_key_play"), focusable = false };
+            PlayKey = new TsIconButton(TsIcons.Pause, clicked: Toggle) { Act = TsIconButton.MainAct, Lead = true, name = "key-play", tooltip = AppWords.Get("md_key_play"), focusable = false };
             PlayKey.AddToClassList(TsCommandRows.KeyClass);
             row.Add(PlayKey);
             Progress = new TsSlider("", 0f) { name = "progress", ValueHidden = true };
@@ -105,7 +105,7 @@ namespace TileStories.Media
             Time.AddToClassList(TsCommandRows.TimeClass);
             row.Add(Time);
             int styles = Record?.animation?.styles?.Count ?? 0;
-            StyleKey = new TsButton(AppWords.Get("md_style"), "glass", "s") { name = "key-style", Icon = TsIcons.Style };
+            StyleKey = new TsButton(AppWords.Get("md_style")) { Act = TsButton.SecondaryAct, Minor = true, name = "key-style", Icon = TsIcons.Style };
             StyleKey.style.display = styles > 0 ? DisplayStyle.Flex : DisplayStyle.None;
             row.Add(StyleKey);
             Draw();

@@ -13,7 +13,7 @@ namespace TileStories.Services
         public const string DefaultInk = "--ts-ink";
 
         public VisualElement Bullet { get; } = new() { name = "bullet", pickingMode = PickingMode.Ignore };
-        public TsText Number { get; } = new("", "body") { name = "number", pickingMode = PickingMode.Ignore, Weight = "bold" };
+        public TsText Number { get; } = new("", "label") { name = "number", pickingMode = PickingMode.Ignore };
         public TsText Words { get; } = new("", "body") { name = "words", pickingMode = PickingMode.Ignore, enableRichText = true };
 
         private string _ink = DefaultInk;

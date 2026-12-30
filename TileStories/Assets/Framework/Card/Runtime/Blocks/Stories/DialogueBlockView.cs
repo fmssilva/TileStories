@@ -52,8 +52,8 @@ namespace TileStories.Card
             Actions = new VisualElement();
             ChoicesColumn = new TsChoice("list");
             ChoicesColumn.Picked += Pick;
-            Continue = new TsButton("", "main", "m", ContinueTapped);
-            Again = new TsButton("", "tonal", "m", Restart);
+            Continue = new TsButton("", clicked: ContinueTapped);
+            Again = new TsButton("", clicked: Restart) { Act = TsButton.SecondaryAct };
             Actions.Add(ChoicesColumn);
             Actions.Add(Continue);
             Actions.Add(Again);

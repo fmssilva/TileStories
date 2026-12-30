@@ -53,25 +53,18 @@ namespace TileStories.AppShell
             string[] at = { "a", "b", "c" };
             for (int i = 0; i < 3; i++)
             {
-                var m = new VisualElement { pickingMode = PickingMode.Ignore };
+                var m = new TsPointMarker(i + 1) { pickingMode = PickingMode.Ignore };
                 m.AddToClassList("cam-view__mk");
                 m.AddToClassList("cam-view__mk--" + at[i]);
                 _view.Add(_marks[i] = m);
             }
             _tag = new VisualElement { pickingMode = PickingMode.Ignore };
             _tag.AddToClassList("cam-view__tag");
-            _tagWords = new TsText(place ?? "", "caption");
-            _tagWords.AddToClassList("cam-view__tag-words");
-            _tag.Add(_tagWords);
+            var badge = new TsBadge(place ?? "");
+            _tagWords = badge.Text;
+            _tag.Add(badge);
             _tag.EnableInClassList("cam-view__tag--none", string.IsNullOrEmpty(place));
             _view.Add(_tag);
-            foreach (string c in new[] { "tl", "tr", "bl", "br" })
-            {
-                var corner = new VisualElement { pickingMode = PickingMode.Ignore };
-                corner.AddToClassList("cam-view__c");
-                corner.AddToClassList("cam-view__c--" + c);
-                _view.Add(corner);
-            }
             _art.Add(_view);
             _view.RegisterCallback<GeometryChangedEvent>(e => _view.style.height = e.newRect.width * ViewRatio);
             _off = new TsIllustration("camera-off");
@@ -80,10 +73,10 @@ namespace TileStories.AppShell
             _words = El(mid, "__words-c");
             _title = Text(_words, "display", "__hello");
             _line = Text(_words, "body", "__line");
-            _allow = Button(Foot, "main", allow, "__go");
-            _later = Button(Foot, "outline-bold", later, "__how");
-            _offGo = Button(Foot, "main", offGo, "__go");
-            _settings = Button(Foot, "outline-bold", settings, "__how");
+            _allow = Button(Foot, TsButton.MainAct, allow, "__go");
+            _later = DecidedButton(Foot, BoldOutlineFace, later, "__how");
+            _offGo = Button(Foot, TsButton.MainAct, offGo, "__go");
+            _settings = DecidedButton(Foot, BoldOutlineFace, settings, "__how");
             EntrancePart(Body, "rise");
             EntrancePart(_art, "pop");
             EntrancePart(_title, "rise");

@@ -32,7 +32,7 @@ namespace TileStories.Services
         private bool _pillDown;
         private float _pillT;
         private Color _hand, _edge, _line, _shadow;
-        private float _veilShare = DemoHandRule.VeilShare, _trailShare = DemoHandRule.TrailShare, _rippleEdge = DemoHandRule.RippleEdgeShare, _edgeShare = DemoHandRule.EdgeShare;
+        private float _trailShare = DemoHandRule.TrailShare, _rippleEdge = DemoHandRule.RippleEdgeShare, _edgeShare = DemoHandRule.EdgeShare;
 
         public TsDemoHand()
         {
@@ -46,7 +46,6 @@ namespace TileStories.Services
             Add(Veil);
             Label = new TsBadge("", "caption") { name = "label" };
             Label.AddToClassList(LabelClass);
-            Label.Text.Align = "center";
             Add(Label);
             generateVisualContent += Paint;
             RegisterCallback<CustomStyleResolvedEvent>(_ => ReadColours());
@@ -150,7 +149,7 @@ namespace TileStories.Services
         {
             PathLabel.text = label ?? "";
             Label.style.opacity = opacity;
-            Veil.style.opacity = opacity * _veilShare;
+            // the veil is the one glass at its token, shown whole while the demo shows (no style opacity on a face: checklist 21)
             Veil.style.display = opacity > 0f && veil ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
@@ -180,7 +179,6 @@ namespace TileStories.Services
             if (theme.TryColour("--ts-chrome-glass-hero", out var edge)) _edge = edge;
             if (theme.TryColour("--ts-chrome-line-hero", out var line)) _line = line;
             if (theme.TryColour("--ts-glass-shadow", out var shadow)) _shadow = shadow;
-            _veilShare = theme.TryNumber(DemoHandRule.VeilToken, out float v) ? v : DemoHandRule.VeilShare;
             _trailShare = theme.TryNumber(DemoHandRule.TrailToken, out float t) ? t : DemoHandRule.TrailShare;
             _rippleEdge = theme.TryNumber(DemoHandRule.RippleEdgeToken, out float r) ? r : DemoHandRule.RippleEdgeShare;
             _edgeShare = theme.TryNumber(DemoHandRule.EdgeToken, out float e) ? e : DemoHandRule.EdgeShare;

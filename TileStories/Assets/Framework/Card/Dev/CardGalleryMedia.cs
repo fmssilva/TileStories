@@ -28,6 +28,9 @@ namespace TileStories.Card
         public int RefCount(string path) => _held.TryGetValue(path ?? "", out var h) ? h.Count : 0;
         public int TotalLoads { get; private set; }
 
+        // a wall's own media for a path the gallery does not make (a real POI shown here, U-KIT-LAYERS W4: the card demo beside the app); not held or counted here
+        public IMediaSource Fallback { get; set; }
+
         public T Load<T>(string path) where T : Object
         {
             // - a "default:<key>" entry (_3.1 step 13) resolves through the REAL Framework default library, same
@@ -49,7 +52,7 @@ namespace TileStories.Card
                 return cached;
             }
             var asset = Make(key, typeof(T));
-            if (asset == null) return null;
+            if (asset == null) return Fallback?.Load<T>(path);
             TotalLoads++;
             // - a project file keeps its own name (renaming it in memory could reach the asset on the next save)
             if (!(asset is UnityEngine.Video.VideoClip)) asset.name = key;
@@ -61,7 +64,11 @@ namespace TileStories.Card
         {
             if (MediaPathRule.IsDefaultKey(path)) return;
             string key = path?.Trim() ?? "";
-            if (!_held.TryGetValue(key, out var held)) return;
+            if (!_held.TryGetValue(key, out var held))
+            {
+                Fallback?.Release(path);
+                return;
+            }
             if (held.Count > 1)
             {
                 _held[key] = (held.Asset, held.Count - 1);

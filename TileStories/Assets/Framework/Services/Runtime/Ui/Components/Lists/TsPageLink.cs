@@ -20,13 +20,14 @@ namespace TileStories.Services
         public TsPageLink(bool end, Action clicked = null) : base(Block, clicked)
         {
             text = "";
+            TsSurface.Wear(this);
             Chevron = new TsChevron(TsChevron.Left, TsChevron.Secondary) { Passive = true, pickingMode = PickingMode.Ignore };
             Chevron.AddToClassList(Block + "__chevron");
             var column = new VisualElement { name = "column", pickingMode = PickingMode.Ignore };
             column.AddToClassList(Block + "__column");
             Label = new TsText("", "caption") { Quiet = true, name = "label", pickingMode = PickingMode.Ignore };
             Label.AddToClassList(Block + "__label");
-            Name = new TsText("", "body") { Weight = "bold", name = "name", pickingMode = PickingMode.Ignore };
+            Name = new TsText("", "label") { name = "name", pickingMode = PickingMode.Ignore };
             Name.AddToClassList(Block + "__name");
             column.Add(Label);
             column.Add(Name);

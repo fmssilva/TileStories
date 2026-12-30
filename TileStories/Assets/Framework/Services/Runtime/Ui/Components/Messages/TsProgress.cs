@@ -64,6 +64,7 @@ namespace TileStories.Services
             _segs = new VisualElement { name = "segments", pickingMode = PickingMode.Ignore };
             _segs.AddToClassList(Block + "__segs");
             Add(_segs);
+            ButtonStates.Hook(this, WearParts);
             Steps(n, m);
         }
 
@@ -164,13 +165,15 @@ namespace TileStories.Services
                 span.style.left = s.X;
                 span.style.width = Mathf.Max(0f, s.Width);
                 span.EnableInClassList(Block + "__span--current", s.Current);
-                span[0].style.width = Length.Percent(Mathf.Clamp01(s.Fill) * 100f);
+                span.Q(className: Block + "__span-fill").style.width = Length.Percent(Mathf.Clamp01(s.Fill) * 100f);
                 var caption = _captions[i];
                 caption.text = s.Caption;
                 caption.style.left = s.X;
                 caption.style.width = Mathf.Max(0f, s.Width);
                 caption.EnableInClassList(Block + "__name--current", s.Current);
                 ((TsText)caption).Weight = s.Current ? "bold" : "role";
+                // a name that does not fit its span drops whole (the kit's drop-whole rule), never cut by an ellipsis
+                caption.style.visibility = Measure(s.Caption) <= Mathf.Max(0f, s.Width) ? StyleKeyword.Null : new StyleEnum<Visibility>(Visibility.Hidden);
             }
             _names.style.display = names && !Marks ? DisplayStyle.Flex : DisplayStyle.None;
             EnableInClassList(NamedClass, names && !Marks);
@@ -213,6 +216,7 @@ namespace TileStories.Services
                 seg.EnableInClassList(Block + "__seg--on", i == _n - 1);
                 _segs.Add(seg);
             }
+            WearParts();
         }
 
         private void BuildBar()
@@ -234,6 +238,23 @@ namespace TileStories.Services
             ButtonStates.Wear(_fill, _fill, FillPick, null, null, LineMark.None, "s");
         }
 
+        // segments and time spans wear the bar's own picks (track, fill), never a colour of their own; the current segment keeps its mark
+        // until the theme has its pick (U-KIT-LAYERS K2, K1 row)
+        private void WearParts()
+        {
+            WearBar();
+            if (_segs != null)
+                foreach (var seg in _segs.Children())
+                    if (!seg.ClassListContains(Block + "__seg--on"))
+                        ButtonStates.Wear(seg, seg, seg.ClassListContains(Block + "__seg--read") ? FillPick : TrackPick, null, null, LineMark.None, "s");
+            foreach (var span in _spans)
+            {
+                if (!ButtonStates.Wear(span, span, TrackPick, null, null, LineMark.None, "s")) return;
+                var fill = span.Q(className: Block + "__span-fill");
+                if (fill != null) ButtonStates.Wear(fill, fill, FillPick, null, null, LineMark.None, "s");
+            }
+        }
+
         private void BuildTime()
         {
             _band = new TouchBand { name = "band" };
@@ -242,6 +263,7 @@ namespace TileStories.Services
             _timeTrack.AddToClassList(Block + "__time-track");
             _band.Add(_timeTrack);
             Add(_band);
+            ButtonStates.Hook(this, WearParts);
             _names = new VisualElement { name = "names", pickingMode = PickingMode.Ignore };
             _names.AddToClassList(Block + "__names");
             Add(_names);
@@ -273,7 +295,8 @@ namespace TileStories.Services
             span.Add(fill);
             _timeTrack.Add(span);
             _spans.Add(span);
-            var caption = new TsText("", "small") { UnityBox = true, pickingMode = PickingMode.Ignore, Ellipsis = true };
+            WearParts();
+            var caption = new TsText("", "small") { UnityBox = true, pickingMode = PickingMode.Ignore };
             caption.AddToClassList(Block + "__name");
             _names.Add(caption);
             _captions.Add(caption);

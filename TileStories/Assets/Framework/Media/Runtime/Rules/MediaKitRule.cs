@@ -6,7 +6,7 @@ namespace TileStories.Media
 {
     // The media kit's values a wall runs with (MD-361, MD-313), pure: this wall's change (media-kit.json > changes), else the App tab's
     // (app/media.json), else the framework's (MediaKitDefaults). Inherit = "" (a choice), -1 (a number), an empty list. Columns 1-6,
-    // full screen seconds 1-3; world_breaks keeps two values. Where names a field's layer, for the Editor's greyed «inherits · …» text.
+    // full screen seconds 1-3; world_breaks keeps two values. The look fields (LookFields) skip the wall's change: App tab, else framework. Where names a field's layer, for the Editor's greyed «inherits · …» text.
     public static class MediaKitRule
     {
         public const string ThisWall = "this wall", AppTab = "the App tab", Framework = "the framework";
@@ -28,20 +28,20 @@ namespace TileStories.Media
             g.subrow = Pick(wall?.gallery?.subrow, app?.gallery?.subrow, MediaKitDefaults.Subrow);
             g.single_opens = Pick(wall?.gallery?.single_opens, app?.gallery?.single_opens, MediaKitDefaults.SingleOpens);
             g.kinds_order = PickList(wall?.gallery?.kinds_order, app?.gallery?.kinds_order, MediaKitDefaults.KindsOrder);
-            g.filter_bar_look = Pick(wall?.gallery?.filter_bar_look, app?.gallery?.filter_bar_look, MediaKitDefaults.FilterBarLook);
-            g.periods.look = Pick(wall?.gallery?.periods?.look, app?.gallery?.periods?.look, MediaKitDefaults.PeriodsLook);
+            g.filter_bar_look = Pick(null, app?.gallery?.filter_bar_look, MediaKitDefaults.FilterBarLook);
+            g.periods.look = Pick(null, app?.gallery?.periods?.look, MediaKitDefaults.PeriodsLook);
             g.periods.inner_open = Pick(wall?.gallery?.periods?.inner_open, app?.gallery?.periods?.inner_open, MediaKitDefaults.PeriodsInnerOpen);
-            g.world_breaks = PickBreaks(wall?.gallery?.world_breaks, app?.gallery?.world_breaks);
+            g.world_breaks = PickBreaks(null, app?.gallery?.world_breaks);
             g.collapse = Pick(wall?.gallery?.collapse, app?.gallery?.collapse, MediaKitDefaults.Collapse);
             g.scroll_to_period = Pick(wall?.gallery?.scroll_to_period, app?.gallery?.scroll_to_period, MediaKitDefaults.ScrollToPeriod);
-            g.columns = Clamp(PickNumber(wall?.gallery?.columns, app?.gallery?.columns, MediaKitDefaults.Columns));
+            g.columns = Clamp(PickNumber(null, app?.gallery?.columns, MediaKitDefaults.Columns));
             g.autoplay = Pick(wall?.gallery?.autoplay, app?.gallery?.autoplay, MediaKitDefaults.Autoplay);
             g.hand_demo = Pick(wall?.gallery?.hand_demo, app?.gallery?.hand_demo, MediaKitDefaults.HandDemo);
             r.item.leaving = Pick(wall?.item?.leaving, app?.item?.leaving, MediaKitDefaults.Leaving);
-            r.item.stage_3d = Pick(wall?.item?.stage_3d, app?.item?.stage_3d, MediaKitDefaults.Stage3d);
+            r.item.stage_3d = Pick(null, app?.item?.stage_3d, MediaKitDefaults.Stage3d);
             r.item.invitations = Pick(wall?.item?.invitations, app?.item?.invitations, MediaKitDefaults.Invitations);
             r.item.point_label = Pick(wall?.item?.point_label, app?.item?.point_label, MediaKitDefaults.PointLabel);
-            r.item.full_controls_s = Seconds(PickSeconds(wall?.item?.full_controls_s, app?.item?.full_controls_s, MediaKitDefaults.FullControlsS));
+            r.item.full_controls_s = Seconds(PickSeconds(null, app?.item?.full_controls_s, MediaKitDefaults.FullControlsS));
             r.item.captions = Pick(wall?.item?.captions, app?.item?.captions, MediaKitDefaults.Captions);
             r.item.speeds = Pick(wall?.item?.speeds, app?.item?.speeds, MediaKitDefaults.Speeds);
             r.animate.filter = Pick(wall?.animate?.filter, app?.animate?.filter, MediaKitDefaults.AnimateFilter);
@@ -67,7 +67,13 @@ namespace TileStories.Media
         };
 
         public static string Where(AppMediaDocument app, MediaKitDocument kit, string field) =>
-            IsSet(kit?.changes, field) ? ThisWall : IsSet(app, field) ? AppTab : Framework;
+            !AppOnly(field) && IsSet(kit?.changes, field) ? ThisWall : IsSet(app, field) ? AppTab : Framework;
+
+        // The look fields (THE look rule): only the App tab row sets them (MD-134, 150, 614); a wall's change is not read.
+        public static readonly string[] LookFields =
+            { "gallery.filter_bar_look", "gallery.periods.look", "gallery.world_breaks", "gallery.columns", "item.stage_3d", "item.full_controls_s" };
+
+        public static bool AppOnly(string field) => System.Array.IndexOf(LookFields, field) >= 0;
 
         public static bool IsSet(MediaKitSettings s, string field)
         {

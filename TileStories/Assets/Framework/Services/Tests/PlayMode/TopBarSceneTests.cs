@@ -148,7 +148,7 @@ namespace TileStories.Tests
                     foreach (var b in bar.Host.Query<TsIconButton>().ToList().Where(b => b.resolvedStyle.display == DisplayStyle.Flex && b.worldBound.Overlaps(band)))
                     {
                         if (!bar.Contains(b)) outside.Add(page + " " + bar.name + ": " + b.name + " sits on the band outside the bar");
-                        else if (b.HeadPick != ComponentPicks.TopBarDisc) outside.Add(page + " " + bar.name + ": " + b.name + " is not the bar's kit disc");
+                        else if (b.HeadPick != ButtonStateRule.NoFace) outside.Add(page + " " + bar.name + ": " + b.name + " wears a face of its own on the band");
                     }
                 }
                 if (page == ComponentGalleryHarness.Page.DemoTopBars)
@@ -181,8 +181,8 @@ namespace TileStories.Tests
             for (int f = 0; f < 8; f++) yield return null;
             var ink = Color.clear;
             float max = 0f;
-            Assert.IsTrue(ThemeController.TryResolverFor(bar, out var theme) && theme.TryColour(SurfaceRule.PageTop, out ink), "the band's ink");
-            Assert.IsTrue(theme.TryNumber(SurfaceRule.TopMax, out max) && max > 0.9f, "the look's max");
+            Assert.IsTrue(ThemeController.TryResolverFor(bar, out var theme) && theme.TryColour("--ts-surf-glass-tint", out ink), "the band's ink: the one glass");
+            Assert.IsTrue(theme.TryNumber("--ts-surf-glass-a", out max) && max > 0.5f, "the look's one glass opacity");
             Assert.Greater(bar.HoldAt, 10f, "precondition: the hold point measured (the title's middle)");
             yield return new WaitForEndOfFrame();
             var shot = ScreenCapture.CaptureScreenshotAsTexture();
@@ -193,11 +193,11 @@ namespace TileStories.Tests
                 var band = bar.TopBand.worldBound;
                 int x = Mathf.RoundToInt((band.xMin + 3f) * scale);
                 var shares = new List<float>();
-                Color g = ground.linear, k = ink.linear;
+                Color g = ground, k = ink; // the band is drawn seen-true (VolumeRule.Seen): its share reads in the screen's own (gamma) values
                 int ch = Mathf.Abs(k.r - g.r) >= Mathf.Abs(k.g - g.g) ? (Mathf.Abs(k.r - g.r) >= Mathf.Abs(k.b - g.b) ? 0 : 2) : (Mathf.Abs(k.g - g.g) >= Mathf.Abs(k.b - g.b) ? 1 : 2);
                 for (float y = band.yMin + 1f; y <= band.yMax - 1f; y += 1f)
                 {
-                    var p = shot.GetPixel(x, shot.height - 1 - Mathf.RoundToInt(y * scale)).linear;
+                    var p = shot.GetPixel(x, shot.height - 1 - Mathf.RoundToInt(y * scale));
                     shares.Add((p[ch] - g[ch]) / (k[ch] - g[ch]));
                 }
                 Assert.Greater(shares.Count, 40, "precondition: the band is sampled over its height");
@@ -313,7 +313,7 @@ namespace TileStories.Tests
             Assert.Less(root.IndexOf(scroll.parent), root.IndexOf(bar.Band), "the page is drawn first, the head's band over it");
             var under = scroll.Query<TextElement>().ToList().Where(t => !string.IsNullOrEmpty(t.text) && t.worldBound.yMin < flat && t.worldBound.yMax > band.yMin).ToList();
             var ink = Color.clear;
-            Assert.IsTrue(ThemeController.TryResolverFor(bar, out var theme) && theme.TryColour(SurfaceRule.PageTop, out ink), "the band's ink");
+            Assert.IsTrue(ThemeController.TryResolverFor(bar, out var theme) && theme.TryColour("--ts-surf-glass-tint", out ink), "the band's ink: the one glass");
             yield return new WaitForEndOfFrame();
             var shot = ScreenCapture.CaptureScreenshotAsTexture();
             try

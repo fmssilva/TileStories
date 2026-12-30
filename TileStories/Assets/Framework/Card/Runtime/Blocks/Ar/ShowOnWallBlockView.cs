@@ -33,10 +33,10 @@ namespace TileStories.Card
             Root = new VisualElement { name = "card-show-on-wall" };
             Root.AddToClassList("card-block");
             Root.AddToClassList("card-show-on-wall");
-            Button = new TsButton("", "tonal", clicked: () => _host?.ShowOnWall()) { name = "card-show-on-wall-button", Icon = TsIcons.OnTheWall, Hug = true };
+            Button = new TsButton("", clicked: () => _host?.ShowOnWall()) { Act = TsButton.SecondaryAct, name = "card-show-on-wall-button", Icon = TsIcons.OnTheWall, Hug = true };
             ButtonLabel = Button.Q<Label>("words");
             Root.Add(Button);
-            Caption = new TsText("", "caption") { Quiet = true, Below = true };
+            Caption = new TsText("", "caption") { Below = true };
             NeighboursRow = new TsChipRow(true);
             Root.Add(Caption);
             Root.Add(NeighboursRow);

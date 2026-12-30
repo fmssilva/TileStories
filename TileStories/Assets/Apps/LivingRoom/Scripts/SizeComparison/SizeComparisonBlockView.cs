@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UIElements;
 using TileStories.Card;
 using TileStories.Data;
+using TileStories.Services;
 
 namespace TileStories.LivingRoom
 {
@@ -9,8 +10,8 @@ namespace TileStories.LivingRoom
     // each shape (the point's Point Label, else its card title; the object's name from the app's own card texts, step 11-fix -- so the two shapes are never told
     // apart by colour alone) and the caption (authored words, in the card's language) under them. The object's real size comes from the
     // app's IFamiliarObjects, asked through BlockBindContext.Service<T>() -- when the app registered none (or does not know the object)
-    // the point is drawn alone. The pixel sizes are worked out by SizeComparisonRule once the stage has a size; SizeComparison.uss draws
-    // everything else, tokens only.
+    // the point is drawn alone. The pixel sizes are worked out by SizeComparisonRule once the stage has a size. Every look is a kit part's
+    // default (each shape a TsPanel, each word a TsText); this view only lays them out, by the kit's tokens.
     public sealed class SizeComparisonBlockView : IBlockView
     {
         public VisualElement Root { get; }
@@ -20,9 +21,9 @@ namespace TileStories.LivingRoom
         public VisualElement PoiShape { get; }
         public VisualElement ObjectShape { get; }
         public VisualElement Names { get; }
-        public Label PoiName { get; }
-        public Label ObjectName { get; }
-        public Label Caption { get; }
+        public TsText PoiName { get; }
+        public TsText ObjectName { get; }
+        public TsText Caption { get; }
 
         // Whether the app's service knew the chosen object (else only the point is drawn)
         public bool ObjectKnown { get; private set; }
@@ -40,8 +41,8 @@ namespace TileStories.LivingRoom
             Stage.AddToClassList("card-size__stage");
             PoiSlot = Slot("card-size__slot--poi");
             ObjectSlot = Slot("card-size__slot--object");
-            PoiShape = Shape("card-size__shape--poi");
-            ObjectShape = Shape("card-size__shape--object");
+            PoiShape = Shape();
+            ObjectShape = Shape();
             PoiSlot.Add(PoiShape);
             ObjectSlot.Add(ObjectShape);
             Stage.Add(PoiSlot);
@@ -49,11 +50,11 @@ namespace TileStories.LivingRoom
             // - the names sit in their own row under the ground line, one per slot and as wide as it, so each is centred under its shape
             Names = new VisualElement { pickingMode = PickingMode.Ignore };
             Names.AddToClassList("card-size__names");
-            PoiName = Name("card-size__name--poi");
-            ObjectName = Name("card-size__name--object");
+            PoiName = Name();
+            ObjectName = Name();
             Names.Add(PoiName);
             Names.Add(ObjectName);
-            Caption = new Label();
+            Caption = new TsText();
             Caption.AddToClassList("card-size__caption");
             Root.Add(Stage);
             Root.Add(Names);
@@ -64,6 +65,7 @@ namespace TileStories.LivingRoom
             Stage.RegisterCallback<AttachToPanelEvent>(_ => Layout());
         }
 
+        // a slot is the column one shape stands in: as wide as the shape or its name, the shape centred in it, feet on the ground line
         private static VisualElement Slot(string variantClass)
         {
             var slot = new VisualElement { pickingMode = PickingMode.Ignore };
@@ -72,20 +74,19 @@ namespace TileStories.LivingRoom
             return slot;
         }
 
-        private static VisualElement Shape(string variantClass)
+        private static VisualElement Shape()
         {
-            var shape = new VisualElement { pickingMode = PickingMode.Ignore };
+            var shape = new TsPanel { pickingMode = PickingMode.Ignore };
             shape.AddToClassList("card-size__shape");
-            shape.AddToClassList(variantClass);
             return shape;
         }
 
-        private static Label Name(string variantClass)
+        // one name per slot, the slot's width, centred under its own shape
+        private static TsText Name()
         {
-            var label = new Label { pickingMode = PickingMode.Ignore };
-            label.AddToClassList("card-size__name");
-            label.AddToClassList(variantClass);
-            return label;
+            var name = new TsText("", "caption") { pickingMode = PickingMode.Ignore };
+            name.AddToClassList("card-size__name");
+            return name;
         }
 
         public void Bind(BlockInstanceData instance, BlockBindContext context)
@@ -105,6 +106,7 @@ namespace TileStories.LivingRoom
             ObjectSlot.style.display = objectDisplay;
             ObjectShape.style.display = objectDisplay;
             ObjectName.style.display = objectDisplay;
+            // - a round object (a coin) keeps its mark; the kit has no round shape yet, so it is drawn as the panel is
             ObjectShape.EnableInClassList("card-size__shape--round", ObjectKnown && familiar.Round);
             // - the block's own words for the drawing (what the box IS), else the card's title
             string poiLabel = read.Text(SizeComparisonBlock.PoiLabelField);

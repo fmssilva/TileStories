@@ -1,6 +1,4 @@
-/* The time control (the Lab's world/time-control.css, round B1): on the app's glass, three rows -- the stop now (its date and name,
-   the focal point), the track over the stops (each stop's words under its tick), then As painted and Done. Low over the view.
-   Every value a theme token (--ts-*); TimeControlView builds the elements. */
+/* The time control's layout only: where its kit parts sit (TimeControlView). Every look is the kit part's own default. */
 .ts-time-root {
     position: absolute;
     left: 0;
@@ -14,16 +12,6 @@
     position: absolute;
     left: var(--ts-space-3);
     bottom: 132px;
-    height: 40px;
-    margin: 0;
-    padding: 0 var(--ts-space-4);
-    border-width: var(--ts-line-width);
-    border-color: var(--ts-glass-edge);
-    border-radius: var(--ts-radius-round);
-    background-color: var(--ts-sheet-open);
-    color: var(--ts-ink);
-    font-size: var(--ts-size-caption);
-    -unity-font-style: bold;
 }
 
 .ts-time {
@@ -32,127 +20,13 @@
     right: var(--ts-space-3);
     bottom: 120px;
     flex-direction: column;
-    padding: var(--ts-space-3) var(--ts-space-4);
-    border-radius: var(--ts-radius-l);
-    border-width: var(--ts-line-width);
-    border-color: var(--ts-glass-edge);
-    background-color: var(--ts-surf-glass-panel);
 }
 
-.ts-time__value {
-    margin: 0 0 var(--ts-space-2) 0;
-    padding: 0;
-    font-size: var(--ts-size-lede);
-    -unity-font-style: bold;
-    color: var(--ts-ink);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    -unity-text-align: middle-left;
-}
-
-/* the ruler: the track across its content box, the ticks on it, each stop's words under its tick; tall enough for a finger */
 .ts-time__ruler {
-    height: 56px;
-    margin: 0 var(--ts-space-3);
+    margin: var(--ts-space-2) var(--ts-space-3) 0 var(--ts-space-3);
 }
 
-.ts-time__track {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 14px;
-    height: var(--ts-segment-height);
-    border-radius: var(--ts-radius-round);
-    background-color: var(--ts-line);
-}
-
-.ts-time__fill {
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    border-radius: var(--ts-radius-round);
-    background-color: var(--ts-accent);
-}
-
-.ts-time__tick {
-    position: absolute;
-    top: 12px;
-    width: var(--ts-dot-size);
-    height: var(--ts-dot-size);
-    margin-left: -4px;
-    border-radius: var(--ts-radius-round);
-    background-color: var(--ts-ink-3);
-    overflow: visible;
-}
-
-.ts-time__tick--now {
-    background-color: var(--ts-accent);
-}
-
-.ts-time__tick-word {
-    position: absolute;
-    top: 14px;
-    left: -36px;
-    width: 80px;
-    margin: 0;
-    padding: 0;
-    font-size: var(--ts-size-caption);
-    color: var(--ts-ink-2);
-    -unity-text-align: upper-center;
-    white-space: nowrap;
-}
-
-/* the end ticks' words stay over the track */
-.ts-time__tick--start .ts-time__tick-word {
-    left: -4px;
-    -unity-text-align: upper-left;
-}
-
-.ts-time__tick--end .ts-time__tick-word {
-    left: -72px;
-    -unity-text-align: upper-right;
-}
-
-.ts-time__tick--now .ts-time__tick-word {
-    color: var(--ts-ink);
-    -unity-font-style: bold;
-}
-
-.ts-time__thumb {
-    position: absolute;
-    top: 4px;
-    width: 24px;
-    height: 24px;
-    margin-left: -12px;
-    border-radius: var(--ts-radius-round);
-    border-width: 2px;
-    border-color: var(--ts-accent);
-    background-color: var(--ts-bg);
-}
-
+/* the two acts are the kit's TsButtonStack (equal widths, stacked when words overflow); only the gap above is the control's */
 .ts-time__acts {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
     margin-top: var(--ts-space-2);
-}
-
-.ts-time__chip {
-    height: 40px;
-    margin: 0;
-    padding: 0 var(--ts-space-4);
-    border-width: var(--ts-line-width);
-    border-color: var(--ts-line);
-    border-radius: var(--ts-radius-round);
-    background-color: var(--ts-bg);
-    color: var(--ts-ink);
-    font-size: var(--ts-size-caption);
-    -unity-font-style: bold;
-}
-
-/* As painted at home: quiet (the wall is as painted already) */
-.ts-time__chip--quiet {
-    opacity: 0.45;
 }

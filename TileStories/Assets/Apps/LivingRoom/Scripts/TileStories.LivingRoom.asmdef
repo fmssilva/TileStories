@@ -4,7 +4,8 @@
     "references": [
         "TileStories.Card",
         "TileStories.Data",
-        "TileStories.Services"
+        "TileStories.Services",
+        "TileStories.Services.Ui"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

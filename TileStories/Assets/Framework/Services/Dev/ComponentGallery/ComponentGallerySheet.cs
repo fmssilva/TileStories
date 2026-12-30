@@ -12,7 +12,7 @@ namespace TileStories.DevTools
 
         public static VisualElement Build(Texture2D backdrop)
         {
-            var page = new ScrollView(ScrollViewMode.Vertical) { verticalScrollerVisibility = ScrollerVisibility.Hidden, horizontalScrollerVisibility = ScrollerVisibility.Hidden };
+            var page = new TsScroll();
             page.AddToClassList("cg-page");
             page.AddToClassList("cg-sheet-page");
             page.Add(Section("md-10: the dock's head is the Top bar In panel, the filters' line held (Media), at half",
@@ -112,13 +112,18 @@ namespace TileStories.DevTools
         {
             var stage = Stage(backdrop, name + "-stage");
             var sheet = new TsSheet(TsSheet.Form.Stops) { name = name };
+            // the client's head and content on one paper, as the card's scroll holds its hero (PoiCardSheetView): no words on the bare wall (W4c)
+            var paper = new VisualElement { name = name + "-paper" };
+            paper.AddToClassList(TsSheet.PaperClass);
+            paper.style.flexGrow = 1f;
             var head = new TsListRow("Ribeira Palace", "Royal" + Dot + "lost in 1755") { name = name + "-head", Bare = true };
-            sheet.Surface.Add(head);
+            paper.Add(head);
             var scroll = new TsScroll { name = name + "-scroll" };
-            scroll.AddToClassList(TsSheet.PaperClass);
+            scroll.style.flexGrow = 1f;
             scroll.Add(new TsListRow("Stories", "", "chat") { Trailing = new TsIcon(TsIcons.Forward) });
             scroll.Add(new TsListRow("Tours", "", "tour") { Trailing = new TsIcon(TsIcons.Forward) });
-            sheet.Surface.Add(scroll);
+            paper.Add(scroll);
+            sheet.Surface.Add(paper);
             sheet.PeekFrom = () => head.layout.yMax;
             sheet.GrabZone(head);
             stage.Add(sheet);
@@ -141,7 +146,7 @@ namespace TileStories.DevTools
             ComponentGalleryMediaControls.Head("Grid", "Timeline", "All" + Dot + "13", "", name);
 
         private static VisualElement StripLine() =>
-            new TsListRow { name = "sheet-low-row", Bare = true, WallDot = true, Words = "13 media" + Dot + "3 on the wall", Trailing = new TsIconButton(TsIcons.Filter, "glass", "m") { name = "sheet-low-filter" } };
+            new TsListRow { name = "sheet-low-row", Bare = true, WallDot = true, Words = "13 media" + Dot + "3 on the wall", Trailing = new TsIconButton(TsIcons.Filter) { name = "sheet-low-filter" } };
 
         internal static TsFilterPanel Filters(string name)
         {
@@ -166,7 +171,6 @@ namespace TileStories.DevTools
             var view = new PageView(stage, "sheet-page", "sheet-page-content", true);
             view.Open(null, null, "");
             view.Bar.SetTitle("Animate");
-            view.Bar.SetDiscs("m");
             view.HeadRow.Add(ComponentGalleryMediaControls.Head3());
             view.Page.Add(Row(backdrop, "The earthquake", "the whole wall" + Dot + "1 Nov 1755" + Dot + "0:40", "page-row-1"));
             view.Page.Add(Row(backdrop, "The city rises again", "the wall around it" + Dot + "1756-1775" + Dot + "0:30", "page-row-2"));
@@ -181,7 +185,7 @@ namespace TileStories.DevTools
 
         private static VisualElement Controls()
         {
-            var left = Line(new TsIconButton(TsIcons.Pause, "glass", "s") { name = "ctl-pause" }, new TsIconButton(TsIcons.Stop, "glass", "s") { name = "ctl-stop" });
+            var left = Line(new TsIconButton(TsIcons.Pause) { Minor = true, name = "ctl-pause" }, new TsIconButton(TsIcons.Stop) { Minor = true, name = "ctl-stop" });
             var row = new VisualElement { name = "ctl-row" };
             row.AddToClassList("cg-sheet-controls");
             row.Add(left);
@@ -190,17 +194,14 @@ namespace TileStories.DevTools
         }
 
         private static TsListRow Row(Texture2D backdrop, string words, string line, string name) =>
-            new TsListRow(words, line) { name = name, Picture = backdrop, Trailing = new TsIconButton(TsIcons.Play, "glass", "m") { name = name + "-play" } };
+            new TsListRow(words, line) { name = name, Picture = backdrop, Trailing = new TsIconButton(TsIcons.Play) { name = name + "-play" } };
 
         private static VisualElement Stage(Texture2D backdrop, string name)
         {
             var stage = new VisualElement { name = name };
             stage.AddToClassList("cg-sheet-stage");
             stage.style.height = DockHeightRule.ToPt(StageCm);
-            var pic = new VisualElement();
-            pic.AddToClassList("cg-pic");
-            if (backdrop != null) pic.style.backgroundImage = backdrop;
-            stage.Add(pic);
+            stage.Add(ComponentGalleryHelpers.Wall(backdrop));
             return stage;
         }
 
@@ -208,10 +209,7 @@ namespace TileStories.DevTools
         {
             var shot = new VisualElement();
             shot.AddToClassList("cg-sheet-shot");
-            var pic = new VisualElement();
-            pic.AddToClassList("cg-pic");
-            if (backdrop != null) pic.style.backgroundImage = backdrop;
-            shot.Add(pic);
+            shot.Add(ComponentGalleryHelpers.Wall(backdrop));
             return shot;
         }
 

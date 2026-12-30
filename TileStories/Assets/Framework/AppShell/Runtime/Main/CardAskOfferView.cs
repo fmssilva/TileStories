@@ -83,7 +83,7 @@ namespace TileStories.AppShell
             _bubble.style.position = Position.Absolute;
             _bubble.style.maxWidth = Length.Percent(80);
             _bubble.Add(new TsChip(_question, "suggestion", false, Taken) { name = ChipName });
-            var notNow = new TsButton(AppWords.Get(GuideAskOfferRule.NotNowKey), "text", "s", () => Close(UnpromptedOutcome.NotNow)) { name = NotNowName };
+            var notNow = new TsButton(AppWords.Get(GuideAskOfferRule.NotNowKey), clicked: () => Close(UnpromptedOutcome.NotNow)) { Act = TsButton.QuietAct, Minor = true, name = NotNowName };
             _bubble.Add(notNow);
             _bubble.style.visibility = Visibility.Hidden;
             sheet.Layer.Add(_bubble);
@@ -109,8 +109,9 @@ namespace TileStories.AppShell
             if (_bubble == null || anchor == null || float.IsNaN(anchor.worldBound.width) || anchor.worldBound.width <= 0f) return;
             var layer = sheet.Layer;
             var corner = layer.WorldToLocal(anchor.worldBound.position);
-            _bubble.style.left = Mathf.Max(8f, corner.x);
-            _bubble.style.bottom = Mathf.Max(0f, layer.layout.height - corner.y) + 8f;
+            float gap = KitTheme.Number("--ts-space-2");
+            _bubble.style.left = Mathf.Max(gap, corner.x);
+            _bubble.style.bottom = Mathf.Max(0f, layer.layout.height - corner.y) + gap;
             _bubble.style.visibility = Visibility.Visible;
         }
 

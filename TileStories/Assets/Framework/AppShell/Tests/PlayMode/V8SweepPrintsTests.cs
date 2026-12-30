@@ -208,6 +208,178 @@ namespace TileStories.Tests
             }
         }
 
+        // U-KIT-LAYERS W4c decision sheet «chrome over content» (print-time variants, nothing kept): (a) the one glass as today;
+        // (b) the default glass +Default seen alpha everywhere; (c) the default unchanged + one step for chrome over content (+Step on the chrome's
+        // glass and band); (d) (c) + a smooth fade of the chrome's face toward the content, the top-bar way. No blur (developer, 29 Dec: too costly).
+        public const float Default = 0.10f, Step = 0.25f, FadeHeight = 32f;
+        private static readonly System.Reflection.FieldInfo FaceField = typeof(TsVolume).GetField("_face", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+        private static readonly System.Reflection.FieldInfo TopMaxField = typeof(TsVolume).GetField("_topMax", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+
+        [UnityTest, Explicit("prints: U-KIT-LAYERS W4c chrome over content"), Timeout(900000)]
+        public IEnumerator Prints_ChromeOverContent([Values("premium_light", "premium_dark", "playful_light", "playful_dark")] string pair)
+        {
+            Assert.IsNotNull(FaceField, "TsVolume._face");
+            Assert.IsNotNull(TopMaxField, "TsVolume._topMax");
+            var before = CameraAccess.Port;
+            try
+            {
+                using (new CardTestInput.FixedGameViewSize(390, 844))
+                {
+                    Begin("cco", pair);
+                    // 1 the camera card over the world label (entry)
+                    CameraAccess.Port = new StandInCameraPermission { State = CameraPermission.Ask };
+                    AppLaunchHost.ArSession.enabled = false;
+                    AppLaunchHost.Begin(DeviceStateStore.Current, new AppScreensSettings());
+                    yield return Frames();
+                    AppLaunchHost.Hold();
+                    AppLaunchHost.Ready();
+                    yield return Frames();
+                    yield return Tap(((ConsentView)AppHost.EntryPage).NoButton);
+                    yield return Tap(((ChooseView)AppHost.EntryPage).GoButton);
+                    yield return Tap(((ChooseView)AppHost.EntryPage).GoButton);
+                    yield return Tap(((HelloView)AppHost.EntryPage).GuidedButton);
+                    var camera = AppHost.EntryPage as CameraPageView;
+                    Assert.IsNotNull(camera, "the camera's panel");
+                    yield return Variants("camera_card", camera, false);
+                    AppHost.ClearEntry();
+                    CameraAccess.Port = before;
+                    AppLaunch.Preset = LaunchPreset.Wall;
+                    AppLaunchHost.StartArWhenAllowed();
+                    yield return Frames(6);
+
+                    // 2 the Guide panel over the hero title (card at Half, the panel open)
+                    for (int i = 0; i < 120 && Session.Config == null; i++) yield return null;
+                    SelectionEventBus.Select(Place);
+                    yield return CardTestInput.UntilSettled(Card.Sheet);
+                    Card.Sheet.SetStop(SheetStopRule.Stop.Half);
+                    yield return CardTestInput.UntilSettled(Card.Sheet, 0.6f);
+                    yield return CardTestInput.EffectsDone();
+                    Router.Open(GuideActions.Panel);
+                    yield return CardTestInput.EffectsDone();
+                    yield return Frames(8);
+                    var guide = new[] { Main.GuidePanels.Floating, Main.GuidePanels.OnCard, Main.GuidePanels.Main }
+                        .FirstOrDefault(v => v != null && v.panel != null && v.resolvedStyle.display == DisplayStyle.Flex && v.worldBound.height > 0f);
+                    Assert.IsNotNull(guide, "the Guide panel on the screen");
+                    yield return Variants("guide_panel", guide, false);
+                    Main.GuidePanels.Pinned = null;
+                    foreach (var o in Router.State.Overlays.ToList()) Router.Close(o);
+                    yield return Frames(6);
+
+                    // 3 the card bar over Quick facts (card at Full, at rest)
+                    Card.Sheet.SetStop(SheetStopRule.Stop.Full);
+                    yield return CardTestInput.UntilSettled(Card.Sheet, 0.6f);
+                    yield return CardTestInput.EffectsDone();
+                    yield return Frames(8);
+                    yield return Variants("card_bar", Card.Sheet.Slots.Bar.Drawing, false);
+
+                    // 4 the top bar over readable text: the first long line past the guide row (Quick facts) scrolled half under the bar
+                    var scroll = Card.Sheet.Stack.Scroll;
+                    scroll.scrollOffset = new Vector2(0f, Card.Sheet.Stack.HeaderView.HeroTitleBottom() + 120f);
+                    yield return Frames(8);
+                    var line = scroll.contentContainer.Query<Label>().ToList()
+                        .FirstOrDefault(l => l.text != null && l.text.Length >= 24 && l.resolvedStyle.visibility == Visibility.Visible && l.worldBound.height > 0f
+                            && l.worldBound.yMin > Card.Sheet.Head.worldBound.yMax + 140f);
+                    Assert.IsNotNull(line, "a text line below the top bar");
+                    scroll.scrollOffset += new Vector2(0f, line.worldBound.yMin - (Card.Sheet.Head.worldBound.yMax - line.worldBound.height * 0.6f));
+                    yield return Frames(8);
+                    yield return CardTestInput.EffectsDone();
+                    yield return Variants("top_bar", Card.Sheet.Head, true);
+                    Card.Sheet.Stack.Scroll.scrollOffset = Vector2.zero;
+                }
+            }
+            finally
+            {
+                CameraAccess.Port = before;
+                AppLaunch.Preset = LaunchPreset.Wall;
+                AppLaunchHost.StartArWhenAllowed();
+            }
+        }
+
+        // a, b, c of one chrome part; below: its fade goes down from its bottom edge (a top bar), else up from its top edge
+        private IEnumerator Variants(string chrome, VisualElement part, bool below)
+        {
+            Assert.IsNotNull(part?.panel, chrome + ": on a panel");
+            yield return CardTestInput.EffectsDone();
+            yield return new WaitForSecondsRealtime(1f); // its entrance done: (a) at rest like the others
+            yield return Frames(4);
+            yield return VariantShot(chrome + "_a");
+            var volumes = part.Query<TsVolume>().ToList().Where(v => v.FaceColour.a > 0f && v.parent != null && v.parent.worldBound.width > 0f).ToList();
+            if (part.parent != null) volumes.AddRange(part.parent.hierarchy.Children().OfType<TsVolume>().Where(v => v.FaceColour.a > 0f && !volumes.Contains(v)));
+            var bands = part.Query<TsVolume>().ToList().Where(v => v.TopBand).ToList();
+            var was = volumes.ToDictionary(v => v, v => v.FaceColour);
+            var bandWas = bands.ToDictionary(v => v, v => (float)TopMaxField.GetValue(v));
+            void Stepped()
+            {
+                foreach (var v in volumes) { var c = was[v]; c.a = Mathf.Min(1f, c.a + Step); FaceField.SetValue(v, c); v.MarkDirtyRepaint(); }
+                foreach (var v in bands) { TopMaxField.SetValue(v, Mathf.Min(1f, bandWas[v] + Step)); v.MarkDirtyRepaint(); }
+            }
+            var all = Object.FindObjectsByType<UIDocument>(FindObjectsSortMode.None).Where(d => d.rootVisualElement?.panel != null)
+                .SelectMany(d => d.rootVisualElement.Query<TsVolume>().ToList()).Where(v => v.FaceColour.a > 0f && !v.TopBand).Distinct().ToList();
+            var grounds = Object.FindObjectsByType<UIDocument>(FindObjectsSortMode.None).Where(d => d.rootVisualElement?.panel != null)
+                .SelectMany(d => d.rootVisualElement.Query(className: TsSurface.GlassGroundClass).ToList()).Distinct().ToList();
+            var allWas = all.ToDictionary(v => v, v => v.FaceColour);
+            var groundWas = grounds.ToDictionary(g => g, g => g.resolvedStyle.backgroundColor);
+            void Everywhere()
+            {
+                foreach (var v in all) { var c = allWas[v]; c.a = Mathf.Min(1f, c.a + Default); FaceField.SetValue(v, c); v.MarkDirtyRepaint(); }
+                foreach (var g in grounds) { var c = groundWas[g]; if (c.a > 0f) { c.a = Mathf.Min(1f, c.a + Default); g.style.backgroundColor = c; } }
+            }
+            yield return VariantShot(chrome + "_b", Everywhere);
+            foreach (var v in all) { FaceField.SetValue(v, allWas[v]); v.MarkDirtyRepaint(); }
+            foreach (var g in grounds) g.style.backgroundColor = groundWas[g];
+            yield return Frames(2);
+            Stepped();
+            yield return VariantShot(chrome + "_c", Stepped);
+            var main = volumes.OrderByDescending(v => v.worldBound.width * v.worldBound.height).FirstOrDefault();
+            var edge = main != null ? main.parent.worldBound : part.worldBound;
+            var face = main != null ? FaceField.GetValue(main) is Color c0 ? c0 : Color.clear : Color.clear;
+            if (face.a <= 0f && bands.Count > 0) face = bands[0].FaceColour.a > 0f ? bands[0].FaceColour : ThemeColour.Opaque(was.Values.FirstOrDefault());
+            var fade = Fade(face, below);
+            var strip = new VisualElement { name = "cco-fade", pickingMode = PickingMode.Ignore };
+            strip.style.position = Position.Absolute;
+            strip.style.left = edge.xMin;
+            strip.style.width = edge.width;
+            strip.style.top = below ? edge.yMax : edge.yMin - FadeHeight;
+            strip.style.height = FadeHeight;
+            strip.style.backgroundImage = fade;
+            part.panel.visualTree.Add(strip);
+            try { yield return VariantShot(chrome + "_d", Stepped); }
+            finally
+            {
+                strip.RemoveFromHierarchy();
+                Object.Destroy(fade);
+                foreach (var v in volumes) { FaceField.SetValue(v, was[v]); v.MarkDirtyRepaint(); }
+                foreach (var v in bands) { TopMaxField.SetValue(v, bandWas[v]); v.MarkDirtyRepaint(); }
+            }
+        }
+
+        private static Texture2D Fade(Color face, bool below)
+        {
+            const int n = 32;
+            var t = new Texture2D(1, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+            for (int y = 0; y < n; y++)
+            {
+                // texture rows go up: below the bar the face is at the top row (y = n-1), above a panel at the bottom row (y = 0)
+                float k = below ? y / (n - 1f) : 1f - y / (n - 1f);
+                var c = face;
+                c.a = face.a * k * k;
+                t.SetPixel(0, y, c);
+            }
+            t.Apply();
+            return t;
+        }
+
+        private IEnumerator VariantShot(string name, System.Action again = null)
+        {
+            again?.Invoke();
+            yield return null;
+            again?.Invoke();
+            yield return new WaitForEndOfFrame();
+            var tex = ScreenPrint.Take();
+            try { ScreenPrint.Write(tex, _folder, name + _suffix + ".png"); }
+            finally { Object.Destroy(tex); }
+        }
+
         private static List<MediaRecord> Records()
         {
             MediaRecord Picture(string id, string file, string name, string year, string kind = MediaRecordKinds.Picture) => new()

@@ -211,8 +211,8 @@ namespace TileStories.Tests
             string catA = cfg.category_styles[0].key;
             var emptyPair = FindHost.Of(Session).SearchPois.Where(p => p.category == catA).Select(p => p.hierarchy_level_key).Distinct().ToList();
             string levelNone = cfg.hierarchy_levels.Select(l => l.key).First(k => !emptyPair.Contains(k));
-            Press(Host.Tray.Root.Q<Toggle>("facet-Category-" + catA));
-            Press(Host.Tray.Root.Q<Toggle>("facet-Hierarchy-" + levelNone));
+            Press(Host.Tray.Root.Q<TsChip>("facet-Category-" + catA));
+            Press(Host.Tray.Root.Q<TsChip>("facet-Hierarchy-" + levelNone));
             yield return null;
             Assert.IsEmpty(Host.State.Ids, "precondition: the two filters share no POI");
             Assert.IsNotNull(Host.List.RelaxText, "on: a 'Remove filter' button");

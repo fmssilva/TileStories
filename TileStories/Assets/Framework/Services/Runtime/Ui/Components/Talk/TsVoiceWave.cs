@@ -81,7 +81,8 @@ namespace TileStories.Services
 
         public static void Pulse(VisualElement ring, float level, float grow)
         {
-            float scale = 1f + grow * Mathf.Clamp01(level);
+            // Reduce Motion: the ring stays still (the kit's motion gate, MotionRule.FollowVoice)
+            float scale = UiMotion.Plays(ring, MotionRule.FollowVoice) ? 1f + grow * Mathf.Clamp01(level) : 1f;
             ring.style.scale = new Scale(new Vector3(scale, scale, 1f));
         }
 

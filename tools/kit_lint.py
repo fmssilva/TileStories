@@ -85,6 +85,23 @@ Checks (each a section in the output):
                         (the kit's Ui/) has no wall and is exempt
   20 order in assets    a .prefab/.unity under Assets/Framework or Assets/Apps saving a non-zero m_SortingOrder / sorting layer (also as a
                         prefab override) or a LineRenderer (the lines' order is code's). No Unity mirror
+  27 look argument outside the kit  U-KIT-ONE-LOOK (29 Dec): the look lives only in the kit's default. Over every C# file of
+                        Assets/Framework and Assets/Apps (demo pages INCLUDED: Services/Dev/** and every domain's Dev/), except the kit
+                        (Services/Runtime/Ui/), LookKit, the gallery's option sheets (Services/Dev/ComponentGallery/Options/) and tests
+                        (Tests/, TestKit/), comments and strings blanked: a kit look member set (LOOK_MEMBERS: a TsNavBar.Look built (once a
+                        construct, its Fill/Indicator/... lines not again), a two-arg Show(look, ..), WorldLook(), an ItemLook token, OverMedia,
+                        Form = FormChecked, a bar's/divider's Ink/Paper, a badge's Glass, a field's Material). One line = one finding, the first
+                        member it names. Role and kind args (TsIconButton "glass", Kind, Strong, Cta, Tone, Colour, Words, Icon, Guide) are green.
+                        Never baselined but a developer-decided exception (its reason).
+                        THE look rule (__AI_worker.md §3): the kit too, demo pages and clients (tests, Editor, Options/ sheets not read): a kit
+                        part's call (new TsX(..) {..}, TsX.M(..)) given a literal look (a colour, a theme token's name, an opacity number);
+                        a variable is data (a colour from authored data), a kit constant a kind. Each look value once: the glass opacity
+                        (--ts-surf-glass-a) is held by no other token of the generated sheet (a derived face), no valores `glass` cell, an
+                        opaque inverse tint, and no face colour or C# Color literal equal to a look's glass tint at its opacity.
+                        A look KEY (LOOK_KEYS, the same files, the kit too): a kit part given a look key from the kit's own lists (a
+                        surface kind, a size step, a form/shape/fill/indicator) as a string, a kit or domain const, or a ?: branch, by
+                        constructor/method argument (by position or name), initializer or a typed variable's property; a part's own file
+                        and TsSurface.Wear inside the kit are its owner. ROLE_KEYS lists the members kept as roles, each with its reason
   A file's key in 10-15 and 18-20 carries its count (`x2`): more is red, fewer is red until the baseline is shrunk.
 Baseline (tools/kit_lint.baseline): one `## <section> · why` block a section; in sections 10-15 and 18-20 every line ends `| why: <finding, round>`.
   --baseline only shrinks: it drops what is fixed and adds a key only as a section's first snapshot (no block yet), a lower count of a
@@ -494,7 +511,7 @@ def glass_faces():
     faces = set()
     for line in VALORES.read_text(encoding="utf-8").split("\n"):
         m = re.match(r"^\|\s*`(--ts-[a-z0-9-]+)`\s*\|\s*1\s*\|[^|]*\|(.*)\|\s*$", line.rstrip("\r"))
-        if m and all(v.strip().strip("`") in ("glass", "solid") for v in m.group(2).split("|")):
+        if m and all(v.strip().strip("`") in ("glass", "solid", "inverse") for v in m.group(2).split("|")):
             faces.add(m.group(1))
     return faces
 
@@ -1320,6 +1337,644 @@ def check_owner_rule(rule, out, files):
     return len(files)
 
 
+PRINT_RULE = OwnerRule("26 print path by hand", "print by hand",
+                       r"\bScreenCapture\s*\.\s*Capture\w*\s*\(",
+                       # the one print path: the Game view at 1x, as the phone shows it (U-KIT-GLASS-SEEN)
+                       ("Assets/Framework/TestKit/PlayMode/ScreenPrint.cs",),
+                       "a print taken by hand: ScreenPrint.Take() / ScreenPrint.Save(...) (1x, the phone's pixels; 2x hid the glass fault)",
+                       ("ScreenCapture",))
+
+
+def test_files(lint):
+    return [(p, lint.read(p)) for p in lint.project_files((".cs",)) if "/Tests/" in p or "/TestKit/" in p]
+
+
+# ---------- 27 look argument outside the kit (U-KIT-ONE-LOOK) ----------
+LOOK_OWNERS = (KIT_UI, "Assets/Framework/Services/LookKit/", "Assets/Framework/Services/Dev/ComponentGallery/Options/")
+_NOT_EQ = r"\s*=(?![=>])"
+# (member named in the finding, regex over one blanked line); a line counts once, for the first member that matches
+LOOK_MEMBERS = (
+    ("new TsNavBar.Look", re.compile(r"\bnew\s+TsNavBar\s*\.\s*Look\b"
+                                     r"|\bTsNavBar\s*\.\s*Look\s+\w+\s*(?:\([^()]*\))?\s*(?:=>|=)\s*new\s*\(\s*\)")),
+    ("WorldLook()", re.compile(r"\bWorldLook\s*\(")),
+    ("Show(look, ..)", re.compile(r"\.\s*Show\s*\(\s*(?:look|(?:TsNavBar\s*\.\s*)?\w*Look\s*\([^()]*\))\s*,")),
+    ("ItemLook token", re.compile(r"\b(?:IconToken|ChosenToken|ChosenWordsToken|DiscInkToken)" + _NOT_EQ)),
+    ("OverMedia =", re.compile(r"\bOverMedia" + _NOT_EQ)),
+    ("TsPanelBar.OverMedia arg", re.compile(r"[(,]\s*TsPanelBar\s*\.\s*OverMedia\b\s*[,)]")),
+    ("Form = FormChecked", re.compile(r"\bForm\s*=\s*ButtonStateRule\s*\.\s*FormChecked\b")),
+    ("bar/divider Ink/Paper =", re.compile(r"\b_?(?:\w*[Bb]ar|\w*[Dd]ivider|[Ll]ine)\s*\.\s*(?:Ink|Paper)" + _NOT_EQ)),
+    ("badge Glass =", re.compile(r"\b_?\w*[Bb]adge\s*\.\s*Glass" + _NOT_EQ)),
+    ("field Material =", re.compile(r"\b_?\w*[Ff]ield\s*\.\s*Material" + _NOT_EQ)),
+    ("bar Surface =", re.compile(r"\bSurface\s*=\s*TsPanelBar\s*\.")),
+)
+# a kit part's object initializer: new TsDivider(..) { Ink = .. }, new TsBadge(..) { Glass = .. }, new TsField(..) { Material = .. }
+LOOK_INITS = (("TsDivider", "divider Ink/Paper =", re.compile(r"\b(?:Ink|Paper)" + _NOT_EQ)),
+              ("TsBadge", "badge Glass =", re.compile(r"\bGlass" + _NOT_EQ)),
+              ("TsField", "field Material =", re.compile(r"\bMaterial" + _NOT_EQ)))
+
+
+def _balanced(code, i, open_, close):
+    """The index after the bracket that closes code[i] (an open_), or len(code)."""
+    depth = 0
+    for j in range(i, len(code)):
+        if code[j] == open_:
+            depth += 1
+        elif code[j] == close:
+            depth -= 1
+            if depth == 0:
+                return j + 1
+    return len(code)
+
+
+def look_scanned(p):
+    return p.endswith(".cs") and not p.startswith(LOOK_OWNERS) and not any(x in p for x in ("/Tests/", "/TestKit/", "/Generated/"))
+
+
+def look_args(p, text):
+    """{member: [lines]} of the kit look members a file outside the kit sets (comments and strings blanked); a line counts once."""
+    if not look_scanned(p):
+        return {}
+    code = blanked(text)
+    seen = {}
+    for i, ln in enumerate(code.split("\n"), 1):
+        for member, rx in LOOK_MEMBERS:
+            if rx.search(ln):
+                seen[i] = member
+                break
+    for part, member, rx in LOOK_INITS:
+        for m in re.finditer(r"\bnew\s+" + part + r"\b\s*", code):
+            k = m.end()
+            if k < len(code) and code[k] == "(":
+                k = _balanced(code, k, "(", ")")
+            k += len(code[k:]) - len(code[k:].lstrip())
+            if k >= len(code) or code[k] != "{":
+                continue
+            body_end = _balanced(code, k, "{", "}")
+            for a in rx.finditer(code, k, body_end):
+                seen.setdefault(code.count("\n", 0, a.start()) + 1, member)
+    out = {}
+    for line in sorted(seen):
+        out.setdefault(seen[line], []).append(line)
+    return out
+
+
+def check_look_args(lint, out):
+    """27: a kit look member set outside the kit; demo pages are read (only the gallery's Options/ sheets may)."""
+    n = 0
+    for p in lint.project_files((".cs",)):
+        if not look_scanned(p):
+            continue
+        n += 1
+        for member, lines in look_args(p, lint.read(p)).items():
+            out.append(f"{p}:{lines[0]}: {member} x{len(lines)} (lines {', '.join(map(str, lines[:8]))}): a look argument outside the kit; "
+                       "the look is the kit default (fix it at its App-tab owner: token, kit component, kind; U-KIT-ONE-LOOK)",
+                       key=owner_key(p, member, len(lines), "look argument"))
+    return n
+
+
+# ---------- 27 one look value (U-KIT-ONE-LOOK, THE look rule): a call's literal look argument, the glass opacity copied ----------
+# a kit part's call (new TsX(..) {..}, TsX.M(..)) given a look by literal: a colour, a theme token's name, an opacity number; a variable is
+# data (a colour read from authored data), a kit constant (TsFade.StartRamp, TsDivider.Track) a kind. The kit is read too (inside the kit too).
+LITERAL_LOOK = re.compile(r"new\s+Color(?:32)?\s*\(|\bColor\s*\.\s*(?:white|black|clear|red|green|blue|yellow|grey|gray|cyan|magenta)\b"
+                          r"|\"#[0-9A-Fa-f]{3,8}\"|\"rgba?\(|\"--ts-[a-z0-9-]+\""
+                          r"|\b(?:opacity|alpha)\s*:\s*-?[0-9.]+f?\b|\b(?:Opacity|Alpha)\s*=(?![=>])\s*-?[0-9.]+f?\b")
+KIT_CALL = re.compile(r"\b(new\s+Ts\w+(?=\s*[({])|Ts\w+\s*\.\s*\w+(?=\s*\())\s*")
+LITERAL_OWNERS = ("Assets/Framework/Services/Dev/ComponentGallery/Options/",)
+
+
+def literal_scanned(p):
+    return p.endswith(".cs") and not p.startswith(LITERAL_OWNERS) and not any(x in p for x in ("/Tests/", "/TestKit/", "/Editor/", "/Generated/"))
+
+
+def literal_look_args(p, text):
+    """{call: [lines]} of the kit part calls given a literal look (colour, token name, opacity) as an argument or in their initializer."""
+    if not literal_scanned(p):
+        return {}
+    code = strip_comments(text, True)
+    seen = {}
+    for m in KIT_CALL.finditer(code):
+        k = m.end()
+        end = _balanced(code, k, "(", ")") if code[k] == "(" else k
+        j = end + len(code[end:]) - len(code[end:].lstrip())
+        if m.group(1).startswith("new") and j < len(code) and code[j] == "{":
+            end = _balanced(code, j, "{", "}")
+        a = LITERAL_LOOK.search(code, k, end)
+        if a:
+            seen.setdefault(code.count("\n", 0, a.start()) + 1, re.sub(r"\s+", " ", m.group(1)) + "(" + a.group(0).strip() + ")")
+    out = {}
+    for line in sorted(seen):
+        out.setdefault(seen[line], []).append(line)
+    return out
+
+
+GLASS_A, GLASS_TINT, INVERSE_TINT = "--ts-surf-glass-a", "--ts-surf-glass-tint", "--ts-surf-tone-inverse"
+RGB = re.compile(r"rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*(?:,\s*([\d.]+)\s*)?\)")
+CS_COLOUR = re.compile(r"new\s+Color\s*\(\s*([\d.]+)f?\s*,\s*([\d.]+)f?\s*,\s*([\d.]+)f?\s*,\s*([\d.]+)f?\s*\)")
+HEX8 = re.compile(r"#([0-9A-Fa-f]{6})([0-9A-Fa-f]{2})")
+
+
+def resolved(d, v):
+    for _ in range(8):
+        r = re.fullmatch(r"\s*var\((--[\w-]+)\)\s*", v or "")
+        if not r:
+            break
+        v = d.get(r.group(1), "")
+    return v or ""
+
+
+def glass_of_looks(looks=None):
+    """{look: ({(r, g, b) 0-255: the glass tint}, the glass opacity)} from the generated theme sheet."""
+    out = {}
+    for look, d in (looks or look_vars()).items():
+        try:
+            a = float(resolved(d, d.get(GLASS_A, "")))
+        except ValueError:
+            continue
+        m = RGB.fullmatch(resolved(d, d.get(GLASS_TINT, "")).strip())
+        if m:
+            out[look] = ({tuple(round(float(x)) for x in m.groups()[:3])}, a)
+    return out
+
+
+def is_glass(rgb, a, glasses):
+    """The look whose glass (a tint at the glass opacity) this colour copies, or None."""
+    for look, (tints, alpha) in glasses.items():
+        if a is not None and abs(a - alpha) < 0.006 and any(all(abs(x - y) <= 1 for x, y in zip(rgb, t)) for t in tints):
+            return look
+    return None
+
+
+CS_FACE_STRING = re.compile(r"\"\s*(rgba\([^\"]*\)|#[0-9A-Fa-f]{8})\s*\"")
+
+
+def copied_glass(p, text, glasses, sheet=False):
+    """[(line, what)] of the glass (its tint at its look's opacity) written as a literal colour. In the generated sheet: a token other than the
+    glass's own holding it (a derived face copying the number), or the inverse tint with an opacity of its own. In a sheet: a face's value
+    (background-color, a --*face, -unity-background-image-tint-color). In C#: a Color, or a string that is one colour (not a shadow's text)."""
+    hits = []
+    if sheet:
+        for i, ln in enumerate(text.split("\n"), 1):
+            m = re.match(r"\s*(--[\w-]+)\s*:\s*([^;]+);", ln)
+            if not m or m.group(1) in (GLASS_A, GLASS_TINT):
+                continue
+            c = RGB.fullmatch(m.group(2).strip())
+            if not c or c.group(4) is None:
+                continue
+            if m.group(1) == INVERSE_TINT:
+                if float(c.group(4)) < 1:
+                    hits.append((i, f"{m.group(1)}: {m.group(2).strip()} (the inverse tint with its own opacity)"))
+                continue
+            look = is_glass(tuple(float(x) for x in c.groups()[:3]), float(c.group(4)), glasses)
+            if look:
+                hits.append((i, f"{m.group(1)}: {m.group(2).strip()} ({look}'s glass)"))
+        return hits
+    code = strip_comments(text, p.endswith(".cs"))
+    if p.endswith(".uss"):
+        values = [(m.start(2), m.group(2).strip()) for m in re.finditer(r"(?:^|[{;])\s*(background-color|--[\w-]*face|-unity-background-image-tint-color)\s*:\s*([^;}\n]+)", code, re.M)]
+    else:
+        values = [(m.start(), m.group(0)) for m in CS_COLOUR.finditer(code)] + [(m.start(1), m.group(1)) for m in CS_FACE_STRING.finditer(code)]
+    for at, v in values:
+        c, h = (RGB.fullmatch(v) or CS_COLOUR.fullmatch(v)), HEX8.fullmatch(v)
+        if c and c.group(4) is not None:
+            scale = 255.0 if v.startswith("new") else 1.0
+            look = is_glass(tuple(float(x) * scale for x in c.groups()[:3]), float(c.group(4)), glasses)
+        elif h:
+            look = is_glass(tuple(int(h.group(1)[i:i + 2], 16) for i in (0, 2, 4)), int(h.group(2), 16) / 255, glasses)
+        else:
+            look = None
+        if look:
+            hits.append((code.count("\n", 0, at) + 1, f"{v} ({look}'s glass)"))
+    return sorted(hits)
+
+
+def glass_cells(text):
+    """The valores level-1 rows with a `glass` cell: a token derived as the one glass copies its opacity (only the glass tokens hold it)."""
+    rows = []
+    for i, line in enumerate(text.split("\n"), 1):
+        m = re.match(r"^\|\s*`(--ts-[a-z0-9-]+)`\s*\|\s*1\s*\|[^|]*\|(.*)\|\s*$", line.rstrip("\r"))
+        if m and any(v.strip().strip("`") == "glass" for v in m.group(2).split("|")):
+            rows.append((i, m.group(1)))
+    return rows
+
+
+def check_one_look_value(lint, out):
+    """27: a kit part called with a literal look (the kit too, demo pages and clients), and the glass opacity written anywhere but its token."""
+    n = 0
+    for p in lint.project_files((".cs",)):
+        if not literal_scanned(p):
+            continue
+        n += 1
+        for call, lines in literal_look_args(p, lint.read(p)).items():
+            out.append(f"{p}:{lines[0]}: {call} x{len(lines)} (lines {', '.join(map(str, lines[:8]))}): a literal look argument to a kit part; "
+                       "use the part as it is (its look is its kit default: token, kind; U-KIT-ONE-LOOK)",
+                       key=owner_key(p, call, len(lines), "look argument"))
+    glasses = glass_of_looks()
+    if not glasses:
+        out.append(f"{GEN_USS.relative_to(PROJECT).as_posix()}: no look's {GLASS_A} / {GLASS_TINT} read (precondition)", key="glass precondition (look value copied)")
+        return n
+    gen = GEN_USS.relative_to(PROJECT).as_posix()
+    for line, what in copied_glass(gen, GEN_USS.read_text(encoding="utf-8"), glasses, sheet=True):
+        out.append(f"{gen}:{line}: {what}: the glass opacity copied into another token; read {GLASS_TINT} at {GLASS_A} (SurfaceRule.TryGlass)",
+                   key=f"{gen}: {what.split(':')[0]} (look value copied)")
+    for line, token in glass_cells(VALORES.read_text(encoding="utf-8")):
+        out.append(f"proj_guides/domains/app-tab/valores.md:{line}: {token}: a `glass` cell derives a token that copies the glass opacity; "
+                   f"the faces read {GLASS_TINT} at {GLASS_A}", key=f"valores.md: {token} (look value copied)")
+    for p in lint.project_files((".cs", ".uss")):
+        if any(x in p for x in ("/Generated/", "/Tests/", "/TestKit/")):
+            continue
+        n += 1
+        for line, what in copied_glass(p, lint.read(p), glasses):
+            out.append(f"{p}:{line}: {what}: the glass opacity written outside its token; read {GLASS_TINT} at {GLASS_A}",
+                       key=f"{p}: {what} (look value copied)")
+    return n
+
+
+
+# ---------- 27 look key (U-KIT-ONE-LOOK, THE look rule): a kit part given a look by key (a look string, a look const or enum) ----------
+# A kit part's look is its kit default; a page, a client, a demo page and a kit part built from kit parts pass it content, role, data and
+# state only. LOOK_KEYS names, per kit part and member (a constructor/method parameter or a settable property, case blind), the look keys it
+# must not be given; the keys come from the kit's own lists (read from the kit source, never copied here). A key given as a string literal
+# or as a kit const (TsCommandRows.Floors) is red; a variable is data (authored, or the visitor's choice). ROLE_KEYS: the members read and
+# kept allowed, each with why it is a role (what the part is for, where it sits), not a look. Fix: drop the key (the part's default);
+# a role the kit lacks is added to the kit first (THE look rule, __AI_worker.md §3).
+LOOK_KEYS = (
+    # (part[.method], member, the look keys: kit lists or 'key's, `&` keeps the common keys, `-` drops keys; why it is a look)
+    ("TsPanel", "kind", "TsSurface.Kinds - 'nested'", "every surface kind draws the one glass (SurfaceRule.OneGlass); a kind only "
+     "picks its own edge and shadow (nested = a surface inside a surface: a role)"),
+    ("TsPanel", "size", "TsPanel.Sizes", "the panel's padding and radius step"),
+    ("TsSurface.Wear", "kind", "TsSurface.Kinds - 'nested'", "as TsPanel kind; outside the kit only (KIT_LOOK_OWN)"),
+    ("TsSurface.Wear", "size", "TsSurface.Sizes", "the surface's radius step; outside the kit only (KIT_LOOK_OWN)"),
+    ("TsIconButton", "kind", "TsIconButton.Kinds & TsSurface.Kinds", "glass / solid = the disc's surface (main and plain: roles)"),
+    ("TsIconButton", "size", "TsIconButton.Sizes", "the disc's size step (where it sits is its Context: a role)"),
+    ("TsButton", "size", "TsButton.Sizes", "the button's height step"),
+    ("TsAvatarButton", "size", "AvatarBadgeRule.Sizes", "the avatar's size step (where it sits is its slot, AvatarSlots: a role)"),
+    ("TsSegmented", "selected", "TsSegmented.Selections", "how the chosen key is drawn (thumb, fill, per look)"),
+    ("TsSegmented", "size", "TsSegmented.Sizes", "the control's height step"),
+    ("TsField", "size", "TsField.Sizes", "the field's height step"),
+    ("TsField", "lift", "TsField.Lifts", "the field's shadow"),
+    ("TsVeil", "form", "TsVeil.Forms", "the veil's surface (glass, scrim)"),
+    ("TsRingMark", "size", "TsRingMark.Sizes", "the mark's size step"),
+    ("TsStatusDot", "size", "TsStatusDot.Sizes", "the dot's size step"),
+    ("TsText", "size", "TsText.Sizes", "a size step over the role's own size (the role owns the text's look)"),
+    ("TsNotice", "look", "TsNotice.Looks", "how the notice is drawn (disc, edge, tile)"),
+    ("TsPanelBar", "surface", "TsPanelBar.Gradient TsPanelBar.Opaque TsPanelBar.Glass", "the bar's surface (over-media: the look member "
+     "rule above; page, floating, auto: roles)"),
+    ("TsTopBar", "surface", "TsPanelBar.Gradient TsPanelBar.Opaque TsPanelBar.Glass", "as TsPanelBar surface (its band's)"),
+    ("TsNavBar", "shape", "TsNavBar.Shapes", "floating or full width"),
+    ("TsNavBar", "fill", "TsNavBar.Fills", "the bar's surface"),
+    ("TsNavBar", "indicator", "TsNavBar.Indicators", "how the chosen item is drawn (the decided cradle, AT-250)"),
+    ("TsCommandRows", "form", "TsCommandRows.Floors TsCommandRows.Banded", "how the rows are drawn (one: a single row, world: on the wall: roles)"),
+    ("TsMediaTile", "size", "TsMediaTile.Sizes", "the tile's size step"),
+)
+# a part's own file sets its own members (its default, its roles): the owner, not a client
+# kit parts whose look member the kit itself sets: the surface owner's own mechanism (a kit part wears its kind there, its default)
+KIT_LOOK_OWN = ("TsSurface.Wear",)
+ROLE_KEYS = (
+    # (part, member, why it stays an input: a role, data or state)
+    ("TsButton", "kind", "main / tonal / glass / outline / text / positive / cta = the button's role in its dialog (main act, second act, "
+     "neutral act, quiet act, yes, call to action); the kit owns each role's look"),
+    ("TsIconButton / TsButton / TsAvatarButton", "Minor, Lead", "the part's role, which owns its size: a control of a part's frame, "
+     "an act in a row or a notice, Azu in a bar (Minor); the lead act of a player or panel, Azu speaking (Lead)"),
+    ("TsIconButton", "kind main / plain, context, face", "the page's main act, a bare icon in a row; where it sits (chrome, field, head); "
+     "the On tap balloon"),
+    ("TsPanel / TsSurface", "kind nested", "a surface inside a surface: the one glass + its sunk shading (29 Dec)"),
+    ("TsChevron", "form", "primary / secondary = the main open act or a row's quiet hint (its role in the hierarchy, like TsButton kind)"),
+    ("TsDots", "shape", "steps / round = a flow's steps (with its count) or a pager's pages"),
+    ("TsTimeline", "look", "lanes / events / periods = the data's shape (parallel tracks, dated events, spans)"),
+    ("TsChip", "kind", "filter / suggestion = what the chip does"),
+    ("TsStatusDot", "kind, tone", "what the dot marks (status, wall, family...) and its state"),
+    ("TsField", "kind, context", "text / search / button = what the field takes; content / chrome = where it sits"),
+    ("TsBadge", "form", "tag / soon / caption / wall / strong / count = what the badge says"),
+    ("TsProgress", "shape", "bar / segments / time = what it measures (a part, n of m steps, a media time)"),
+    ("TsScreen", "form", "page / paper / sheet / over = which screen it is (the skeleton)"),
+    ("TsBackdrop", "kind", "start / figure / words / panel = what stands behind"),
+    ("TsFade", "stops", "the named ramp of the place it fades (StartRamp): its stops are the token's"),
+    ("TsChoice", "layout", "list / grid = text choices or picture choices (the content)"),
+    ("TsSheet", "stop, form", "the sheet's state (peek, half, full) and whether it is a dock"),
+    ("TsBubble", "tail, who", "where the speaker is and who speaks (data)"),
+    ("TsText / TsMark", "role", "the text's role (title, body, chip, caption...): the role owns its look"),
+    ("TsNotice", "kind, status", "system / toast = where it shows; info / warn / ok = its state"),
+    ("TsTopBar", "form", "row / large / in-panel / pinned = where the bar sits (a page head, a list head, a panel head, pinned)"),
+    ("TsPanelBar / TsTopBar", "surface page / floating / auto, side", "the bar heads a page, floats, follows its place; top / bottom"),
+    ("TsMediaTile", "shape", "square / big / wide / tall = the tile's place in the mosaic (data)"),
+    ("TsShowFrame", "look", "show / scan / target = what the frame is for"),
+    ("TsDivider", "form", "base / light / symbol / tiles / important line = the separator's place in the text (a section, a pause, a chapter)"),
+    # not yet a look key: TsText weight (bold / regular): text weight is U-KIT-TYPE-WEIGHT's (this round's Out); it joins LOOK_KEYS there
+)
+LOOK_KEY_EXEMPT = ("/Tests/", "/TestKit/", "/Generated/", "/Editor/")
+LOOK_KEY_OWNERS = ("Assets/Framework/Services/Dev/ComponentGallery/Options/",)
+_ARRAY = re.compile(r"\bstatic\s+readonly\s+string\s*\[\]\s+(\w+)\s*=\s*(?:new\s*(?:string)?\s*\[\]\s*)?(\{[^}]*\}|[\w.]+)\s*;")
+_CONST = re.compile(r"\bconst\s+string\s+([^;]+);")
+_kit_source = {}
+
+
+def kit_classes():
+    """{class: its source text} of the kit (Services/Runtime/Ui), once."""
+    if not _kit_source:
+        for f in sorted((PROJECT / KIT_UI).rglob("*.cs")):
+            text = strip_comments(f.read_text(encoding="utf-8", errors="replace"), True)
+            for m in re.finditer(r"\b(?:class|struct)\s+(\w+)", text):
+                _kit_source.setdefault(m.group(1), text)
+    return _kit_source
+
+
+def text_consts(text):
+    """{(class, name): value} of a C# text's string consts, each under the class that declares it."""
+    out = {}
+    classes = [(m.start(), m.group(1)) for m in re.finditer(r"\b(?:class|struct)\s+(\w+)", text)]
+    for m in _CONST.finditer(text):
+        owner = [c for at, c in classes if at < m.start()]
+        if not owner:
+            continue
+        for d in re.finditer(r"(\w+)\s*=\s*(\"(?:[^\"\\]|\\.)*\")", m.group(1)):
+            out.setdefault((owner[-1], d.group(1)), d.group(2)[1:-1])
+    return out
+
+
+def kit_consts():
+    """{(class, name): value} of the kit's string consts."""
+    out = {}
+    for text in set(kit_classes().values()):
+        for k, v in text_consts(text).items():
+            out.setdefault(k, v)
+    return out
+
+
+def kit_list(cls, name, consts, depth=0):
+    """A kit list's keys (Class.Name: a static string[] or a const), read from the kit source."""
+    if (cls, name) in consts:
+        return [consts[(cls, name)]]
+    text = kit_classes().get(cls, "")
+    for m in _ARRAY.finditer(text):
+        if m.group(1) != name:
+            continue
+        body = m.group(2)
+        if not body.startswith("{"):
+            c, _, n = body.rpartition(".")
+            return kit_list(c or cls, n, consts, depth + 1) if depth < 4 else []
+        keys = []
+        for v in re.findall(r"\"((?:[^\"\\]|\\.)*)\"|([\w.]+)", body[1:-1]):
+            if v[0] or not v[1]:
+                keys.append(v[0])
+            else:
+                c, _, n = v[1].rpartition(".")
+                keys += kit_list(c or cls, n, consts, depth + 1) if depth < 4 else []
+        return keys
+    return None
+
+
+def look_keys_of(spec, consts):
+    """The look keys a LOOK_KEYS spec names: `A.B C.D` (a union), `X & Y` (the common keys), `X - Y` (X without Y). A list the kit no longer
+    has raises: the table must follow the kit. 'x' is one key; the empty key (the part's own default) is never a look key."""
+    def one(term):
+        keys = set()
+        for ref in term.split():
+            if ref.startswith("'"):
+                keys.add(ref.strip("'"))
+                continue
+            cls, _, name = ref.rpartition(".")
+            got = kit_list(cls, name, consts)
+            if got is None:
+                raise SystemExit(f"kit_lint 27: the kit has no list or const {ref} (LOOK_KEYS follows the kit)")
+            keys |= set(got)
+        return keys
+    parts = re.split(r"\s+([&-])\s+", spec)
+    keys = one(parts[0])
+    for op, term in zip(parts[1::2], parts[2::2]):
+        keys = keys & one(term) if op == "&" else keys - one(term)
+    return keys - {""}
+
+
+def kit_params(cls, method, consts):
+    """[[param name, ...] per overload] of a kit part's constructor (method None) or static method, read from the kit source."""
+    text = kit_classes().get(cls, "")
+    name = cls if method is None else method
+    out = []
+    for m in re.finditer(r"\bpublic\s+(?:static\s+)?(?:[\w<>\[\],.?]+\s+)?" + name + r"\s*\(", text):
+        if method is not None and re.match(r"\bpublic\s+" + name + r"\s*\(", m.group(0)):
+            continue
+        end = _balanced(text, m.end() - 1, "(", ")")
+        params = [a.strip() for a in split_args(text[m.end():end - 1]) if a.strip()]
+        decl = [re.sub(r"\s*=.*$", "", a, flags=re.S).split() for a in params]
+        names = [d[-1] for d in decl]
+        types = [d[-2] if len(d) > 1 else "" for d in decl]
+        required = sum(1 for a in params if "=" not in a and not a.startswith("params "))
+        out.append((names, required, types))
+    return out
+
+
+def split_args(s):
+    """The top-level comma-separated arguments of s (strings, brackets and lambdas kept whole)."""
+    args, depth, cur, i = [], 0, [], 0
+    while i < len(s):
+        c = s[i]
+        if c == '"':
+            j = i + 1
+            while j < len(s) and s[j] != '"':
+                j += 2 if s[j] == "\\" else 1
+            cur.append(s[i:j + 1])
+            i = j + 1
+            continue
+        if c in "([{<" and not (c == "<" and not re.match(r"<\s*[\w.,\s\[\]]+>", s[i:])):
+            depth += 1
+        elif c in ")]}>" and depth > 0 and not (c == ">" and (i > 0 and s[i - 1] == "=")):
+            depth -= 1
+        elif c == "," and depth == 0:
+            args.append("".join(cur))
+            cur = []
+            i += 1
+            continue
+        cur.append(c)
+        i += 1
+    if cur or args:
+        args.append("".join(cur))
+    return args
+
+
+def ternary(e):
+    """The two branches of a top-level `a ? b : c`, or None."""
+    depth, q = 0, -1
+    i = 0
+    while i < len(e):
+        c = e[i]
+        if c == '"':
+            j = i + 1
+            while j < len(e) and e[j] != '"':
+                j += 2 if e[j] == "\\" else 1
+            i = j + 1
+            continue
+        if c in "([{":
+            depth += 1
+        elif c in ")]}":
+            depth -= 1
+        elif depth == 0 and c == "?" and q < 0 and e[i + 1:i + 2] not in ("?", ".", "[") and e[i - 1:i] != "?":
+            q = i
+        elif depth == 0 and c == ":" and q >= 0:
+            return e[q + 1:i].strip(), e[i + 1:].strip()
+        i += 1
+    return None
+
+
+class LookKeys:
+    """The LOOK_KEYS table resolved against the kit: {part: {member: keys}}, the constructor/method overloads, the kit consts."""
+
+    def __init__(self):
+        self.consts = kit_consts()
+        self.keys = {}
+        for part, member, spec, _ in LOOK_KEYS:
+            self.keys.setdefault(part, {})[member] = look_keys_of(spec, self.consts)
+        self.params = {}
+        for part in self.keys:
+            cls, _, method = part.partition(".")
+            self.params[part] = kit_params(cls, method or None, self.consts)
+        self.local = {}
+
+    def read_consts(self, files):
+        """Every scanned file's string consts too (a domain const that names a look key is that key: Size = "s")."""
+        for text in files:
+            for k, v in text_consts(strip_comments(text, True)).items():
+                self.consts.setdefault(k, v)
+
+    def key(self, expr, keys=None):
+        """The look key an argument gives: a string literal's text, a kit const's value (a branch of a ?: that gives one); None for data."""
+        e = expr.strip()
+        e = re.sub(r"^\w+\s*:\s*(?!:)", "", e) if re.match(r"^\w+\s*:(?!:)", e) else e
+        branches = ternary(e)
+        if branches:
+            got = [self.key(b, keys) for b in branches]
+            hit = [g for g in got if g is not None and (keys is None or g in keys)]
+            return hit[0] if hit else None
+        m = re.fullmatch(r"@?\"((?:[^\"\\]|\\.)*)\"", e)
+        if m:
+            return m.group(1)
+        m = re.fullmatch(r"(?:[\w.]+\.)?([A-Z]\w*)\s*\.\s*([A-Z]\w*)", e)
+        if m and (m.group(1), m.group(2)) in self.consts:
+            return self.consts[(m.group(1), m.group(2))]
+        if re.fullmatch(r"[A-Z]\w*", e) and e in self.local:
+            return self.local[e]
+        return None
+
+    def bad(self, part, member, expr):
+        keys = self.keys.get(part, {}).get(member.lower())
+        if keys is None:
+            return None
+        k = self.key(expr, keys)
+        return k if k is not None and k in keys else None
+
+    def call(self, part, args):
+        """[(member, key)] of the look keys a call to part gives by position or by name."""
+        hits, positional = [], []
+        for a in args:
+            n = re.match(r"^\s*(\w+)\s*:(?!:)", a)
+            if n:
+                k = self.bad(part, n.group(1), a)
+                if k is not None:
+                    hits.append((n.group(1), k))
+            else:
+                positional.append(a)
+        fits = [names for names, req, types in self.params.get(part, []) if req <= len(positional) <= len(names)
+                and all(t == "string" for t, a in zip(types, positional) if self.key(a) is not None)]
+        if fits:
+            for name, a in zip(fits[0], positional):
+                k = self.bad(part, name, a)
+                if k is not None:
+                    hits.append((name, k))
+        return hits
+
+
+_LOOK_CALL = re.compile(r"\bnew\s+(Ts\w+)\s*(?=[({])|\b(Ts\w+\s*\.\s*\w+)\s*(?=\()|:\s*(base)\s*(?=\()")
+_DECL = re.compile(r"\b(Ts\w+)\s+(_?\w+)\s*(?=[=;,)])|\b(?:var|Ts\w+)\s+(_?\w+)\s*=\s*new\s+(Ts\w+)\b|\b(_?\w+)\s*=\s*new\s+(Ts\w+)\b")
+_SET = re.compile(r"(?<![\w.])(?:this\s*\.\s*)?(_?\w+)\s*\.\s*(\w+)\s*=(?![=>])\s*([^;,\n]+?)\s*(?=[;,\n)}])")
+
+
+def look_keys_given(p, text, lk):
+    """{`Part.member = key`: [lines]} of the look keys a file gives kit parts (calls, initializers, a typed variable's property set)."""
+    code = strip_comments(text, True)
+    lk.local = {n: v for (_, n), v in text_consts(code).items()}
+    seen = {}
+    own_file = set(re.findall(r"\b(?:class|struct)\s+(Ts\w+)", code)) if p.startswith(KIT_UI) else set()
+
+    def hit(at, part, member, key):
+        if part.split(".")[0] in own_file:
+            return
+        seen.setdefault(code.count("\n", 0, at) + 1, f"{part}.{member} = \"{key}\"")
+
+    base_of = {}
+    for m in re.finditer(r"\bclass\s+(\w+)\s*:\s*(Ts\w+)\b", code):
+        base_of[m.start()] = m.group(2)
+    for m in _LOOK_CALL.finditer(code):
+        part = m.group(1) or (re.sub(r"\s+", "", m.group(2)) if m.group(2) else None)
+        if m.group(3):
+            before = [b for at, b in base_of.items() if at < m.start()]
+            part = before[-1] if before else None
+        if not part:
+            continue
+        k = m.end()
+        args = []
+        if k < len(code) and code[k] == "(":
+            end = _balanced(code, k, "(", ")")
+            args = split_args(code[k + 1:end - 1])
+            k = end
+        if part in lk.keys and not (p.startswith(KIT_UI) and part in KIT_LOOK_OWN):
+            for member, key in lk.call(part, args):
+                hit(m.start(), part, member, key)
+        j = k + len(code[k:]) - len(code[k:].lstrip())
+        if m.group(1) and j < len(code) and code[j] == "{" and part in lk.keys:
+            body_end = _balanced(code, j, "{", "}")
+            for a in split_args(code[j + 1:body_end - 1]):
+                s = re.match(r"\s*(\w+)\s*=(?![=>])\s*(.+?)\s*$", a, re.S)
+                if s:
+                    key = lk.bad(part, s.group(1), s.group(2))
+                    if key is not None:
+                        hit(j + code[j:body_end].find(a.strip()), part, s.group(1), key)
+    typed = {}
+    for m in _DECL.finditer(code):
+        if m.group(1) and m.group(1) in lk.keys:
+            typed[m.group(2)] = m.group(1)
+        elif m.group(3) and m.group(4) in lk.keys:
+            typed[m.group(3)] = m.group(4)
+        elif m.group(5) and m.group(6) in lk.keys:
+            typed.setdefault(m.group(5), m.group(6))
+    for m in _SET.finditer(code):
+        part = typed.get(m.group(1))
+        if part:
+            key = lk.bad(part, m.group(2), m.group(3))
+            if key is not None:
+                hit(m.start(), part, m.group(2), key)
+    # a kit part setting its own look member (Kind = "glass" in a TsPanel subclass's body)
+    own = [b for b in base_of.values() if b in lk.keys]
+    if own:
+        for m in re.finditer(r"(?<![\w.])(?:this\s*\.\s*)?([A-Z]\w*)\s*=(?![=>])\s*([^;,\n]+?)\s*;", code):
+            for part in own:
+                key = lk.bad(part, m.group(1), m.group(2))
+                if key is not None:
+                    hit(m.start(), part, m.group(1), key)
+    out = {}
+    for line in sorted(seen):
+        out.setdefault(seen[line], []).append(line)
+    return out
+
+
+def look_key_scanned(p):
+    return p.endswith(".cs") and not p.startswith(LOOK_KEY_OWNERS) and not any(x in p for x in LOOK_KEY_EXEMPT)
+
+
+def check_look_keys(lint, out):
+    """27: a kit part given a look key (a look string, a look const or enum) by a page, a client, a demo page or a kit part (THE look rule)."""
+    lk = LookKeys()
+    lk.read_consts(lint.read(p) for p in lint.project_files((".cs",)) if look_key_scanned(p))
+    n = 0
+    for p in lint.project_files((".cs",)):
+        if not look_key_scanned(p):
+            continue
+        n += 1
+        for what, lines in look_keys_given(p, lint.read(p), lk).items():
+            out.append(f"{p}:{lines[0]}: {what} x{len(lines)} (lines {', '.join(map(str, lines[:8]))}): a look key given to a kit part; "
+                       "use the part as it is (its default), or its role (THE look rule, __AI_worker.md §3; U-KIT-ONE-LOOK)",
+                       key=owner_key(p, what, len(lines), "look argument"))
+    return n
+
+
 # ---------- the baseline: one block a section, a reason a line, shrink only ----------
 BASELINE = ROOT / "tools" / "kit_lint.baseline"
 BASELINE_HEAD = "# kit_lint's known problems at the base commit, one block a section; shrink only (python tools/kit_lint.py --baseline)"
@@ -1328,13 +1983,14 @@ SECTION_OF_TAG = {"literal ratchet": "1 literal ratchet", "one glass": "7 one gl
                   "domain UI class": "9 domain UI classes", "domain USS block": "9 domain UI classes", "domain UXML": "9 domain UI classes",
                   "path by hand": "10 path by hand", "icon by name": "15 icon by name", "icon outside the list": "16 icon outside the list",
                   "world order by hand": "18 world order by hand", "world depth by hand": "19 world depth by hand",
-                  "order in assets": "20 order in assets", **{r.tag: r.section for r in OWNER_RULES}}
+                  "order in assets": "20 order in assets", "print by hand": "26 print path by hand", "look argument": "27 look argument outside the kit", "look value copied": "27 look argument outside the kit", **{r.tag: r.section for r in OWNER_RULES}}
 SECTION_ORDER = ["1 literal ratchet", "7 one glass", "8 client pages", "9 domain UI classes", "10 path by hand", "11 raw controls",
                  "12 motion read", "13 hand scroll", "14 world by hand", "15 icon by name", "16 icon outside the list", "18 world order by hand",
-                 "19 world depth by hand", "20 order in assets", "21 helper by hand", "22 item by hand", "23 dock head by hand", "24 card head by hand", "25 gesture by hand", "other"]
+                 "19 world depth by hand", "20 order in assets", "21 helper by hand", "22 item by hand", "23 dock head by hand", "24 card head by hand", "25 gesture by hand", "26 print path by hand", "27 look argument outside the kit", "other"]
 # sections born with U-KIT-GUARD2: every baseline line says why it stays (its finding, its round)
 REASONED = {"10 path by hand", "11 raw controls", "12 motion read", "13 hand scroll", "14 world by hand", "15 icon by name",
-            "18 world order by hand", "19 world depth by hand", "20 order in assets", "21 helper by hand", "22 item by hand", "23 dock head by hand", "24 card head by hand", "25 gesture by hand"}
+            "18 world order by hand", "19 world depth by hand", "20 order in assets", "21 helper by hand", "22 item by hand", "23 dock head by hand", "24 card head by hand", "25 gesture by hand", "26 print path by hand",
+            "27 look argument outside the kit"}
 NAMES_OWNER = re.compile(r"\bfinding \d+|\bU-[A-Z0-9]+")
 COUNTED = re.compile(r"^(.*) x(\d+) \(([^()]+)\)$")
 
@@ -1425,6 +2081,8 @@ BLOCK_WHY = {
     "23 dock head by hand": "never baselined: a page reaches the dock's head by TsSheet.Seat / SetLine / Panel (U-KIT-DOCKHEAD)",
     "24 card head by hand": "never baselined: the card's heads are TsTopBar's (U-CL-CARD-2)",
     "25 gesture by hand": "pointer captures and finger sets outside the gesture part (U-KIT-GESTURE snapshot); a reason a line",
+    "26 print path by hand": "test prints taken by hand, not through ScreenPrint (U-KIT-GLASS-SEEN snapshot); a line leaves when its file is touched",
+    "27 look argument outside the kit": "never baselined: the look is the kit default; only a developer-decided exception, with its reason (U-KIT-ONE-LOOK)",
     "other": "problems with no section tag",
 }
 
@@ -1479,6 +2137,8 @@ def main():
     run("19 world depth by hand", lambda: check_world_depth(lint, out, worlds))
     run("20 order in assets", lambda: check_order_in_assets(lint, out))
     run("22 item by hand (sheets)", lambda: check_item_selectors(lint, out))
+    run("26 print path by hand", lambda: check_owner_rule(PRINT_RULE, out, test_files(lint)))
+    run("27 look argument outside the kit", lambda: check_look_args(lint, out) + check_one_look_value(lint, out) + check_look_keys(lint, out))
     found = {}
     for key, msg in out:
         found.setdefault(key, msg)

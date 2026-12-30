@@ -1,8 +1,2 @@
-/* The app's screens' document: its root, its layers and the ground.
-   AppScreensHost's sheet: the root and its layers fill the screen; the ground covers the wall while another screen shows (a
-   stand-in with app-screens__ground--leaving fades away with a leaving view). Tokens only. */
-.app-screens { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
-.app-screens__ground { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: var(--ts-bg); display: none; }
-.app-screens__ground--shown { display: flex; }
-.app-screens__layer { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
-.app-screens__view { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+/* The app's screens' document: no sheet of its own. AppScreensHost fills the screen with its root, layers and views
+   (StretchToParentSize) and its ground is the kit's page frame as it is (TsScreen). Kept for TileStoriesTheme.tss's import. */

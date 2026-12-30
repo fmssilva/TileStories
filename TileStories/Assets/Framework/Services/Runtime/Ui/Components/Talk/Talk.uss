@@ -52,12 +52,12 @@
 .ts-bubble--unsigned .ts-bubble__sign { display: none; }
 .ts-bubble--plain .ts-bubble__sign > .ts-icon { display: none; }
 /* a thread: bubbles down a column, a gap between */
-.ts-bubble-thread { flex-direction: column; }
+.ts-bubble-thread { flex-direction: column; align-self: stretch; }
 .ts-bubble-thread > .ts-bubble { margin-bottom: var(--ts-space-2); }
 .ts-bubble__text { color: var(--ts-ink); padding: 0; margin: 0; white-space: normal; }
 .ts-bubble__acts { flex-direction: row; flex-wrap: wrap; align-items: center; }
 .ts-bubble__acts > * { margin-top: var(--ts-space-2); margin-right: var(--ts-space-2); }
-.ts-bubble__tail { position: absolute; width: var(--ts-bubble-tail); height: var(--ts-bubble-tail); color: var(--ts-surface); }
+.ts-bubble__tail { position: absolute; width: var(--ts-bubble-tail); height: var(--ts-bubble-tail); color: var(--ts-surf-glass-tint); }
 .ts-bubble--tail-none > .ts-bubble__tail { display: none; }
 .ts-bubble--tail-down { margin-bottom: var(--ts-bubble-tail); }
 .ts-bubble--tail-down > .ts-bubble__tail { top: 100%; left: var(--ts-space-6); }
@@ -68,7 +68,7 @@
     display: flex;
     --hand: "box";
     --hand-r: "--ts-radius-xl";
-    --hand-face: var(--ts-surface);
+    --hand-face: var(--ts-clear);
     --hand-lip: "--ts-lip-m";
     --hand-lip-col: var(--ts-shadow-hard);
 }

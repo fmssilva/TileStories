@@ -1,4 +1,6 @@
 // The Navigation bar: one painted bar of items, one chosen.
+// The kit default look (AppLook, NB-101/AT-250): the chosen disc rises, the bar sinks, on the one glass; a client passes its items only
+// (words, icons, guide, group, section colour), their colours come from the kit (NavBarLookRule).
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -40,7 +42,7 @@ namespace TileStories.Services
         {
             public string Position = Bottom;
             public string Shape = Floating;
-            public string Fill = FillSolid;
+            public string Fill = FillGlass;
             public string Indicator = IndicatorRaised;
             public float Depth = AppDepth;
             public string Labels = NavBarLookRule.LabelsIconAndText;
@@ -64,6 +66,7 @@ namespace TileStories.Services
             public string DiscInkToken;
             public bool Guide;
             public string Group;
+            public string Colour;
         }
 
         public sealed class Item
@@ -129,12 +132,12 @@ namespace TileStories.Services
             Blur = new TsHalo { Soft = true, name = "chosen-blur" };
             DiscBlur.Add(Blur);
             Add(DiscBlur);
-            Disc = KitDisc("disc", "glass", () => Tapped?.Invoke(ChosenIndex));
+            Disc = KitDisc("disc", () => Tapped?.Invoke(ChosenIndex));
             Disc.Strong = true;
             DiscFrame = Disc.DiscFace.Q<TsRoughFrame>();
             DiscIcon = Disc.Glyph;
             Add(Disc);
-            Hi = KitDisc("hi", "glass", () => Tapped?.Invoke(HighlightIndex));
+            Hi = KitDisc("hi", () => Tapped?.Invoke(HighlightIndex));
             HiFace = Hi.DiscFace;
             HiFace.AddToClassList(Block + "__hi-face");
             HiIcon = Hi.Glyph;
@@ -179,10 +182,14 @@ namespace TileStories.Services
             }
         }
 
-        public static Look WorldLook() => new Look { Fill = FillGlass, Indicator = IndicatorRaised };
+        public static Look WorldLook() => AppLook();
+
+        public static Look AppLook() => new Look { Fill = FillGlass, Indicator = IndicatorRaised, Depth = AppDepth };
+
+        public void Show(IReadOnlyList<ItemLook> items) => Show(AppLook(), items);
 
         public bool Halo { get => ClassListContains(HaloClass); set => EnableInClassList(HaloClass, value); }
-        public bool OverImage => OverHero && Shown.Fill != FillSolid;
+        public bool OverImage => OverHero && Shown.Fill == FillClear;
         public bool Playful => ThemeController.IsPlayful(this);
 
         public IReadOnlyList<NavBarShapeRule.Command> PaintedPath { get; private set; } = new List<NavBarShapeRule.Command>();
@@ -209,10 +216,10 @@ namespace TileStories.Services
         public void Show(Look look, IReadOnlyList<ItemLook> items)
         {
             StopSlide();
-            Shown = look ?? new Look();
+            Shown = look ?? AppLook();
             foreach (var item in _items) item.Button.RemoveFromHierarchy();
             _looks.Clear();
-            if (items != null) _looks.AddRange(items);
+            if (items != null) _looks.AddRange(items.Select(Dressed));
             for (int i = 0; i < _looks.Count; i++)
             {
                 if (i == _items.Count) _items.Add(NewItem(i));
@@ -234,6 +241,14 @@ namespace TileStories.Services
         }
 
         public void Clear() => Show(Shown, null);
+
+        public static ItemLook Dressed(ItemLook item)
+        {
+            item.IconToken ??= NavBarLookRule.ItemIcon(item.Colour);
+            item.ChosenToken ??= NavBarLookRule.ItemChosen(item.Colour);
+            item.DiscInkToken ??= NavBarLookRule.InkOn(item.ChosenToken);
+            return item;
+        }
 
         public int ItemCount => _looks.Count;
 
@@ -292,6 +307,7 @@ namespace TileStories.Services
             label.AddToClassList(Block + "__label");
             label.AddToClassList(GeneratedSheetSpec.MediumClass);
             button.Add(label);
+            label.RegisterCallback<GeometryChangedEvent>(_ => { if (index == ChosenIndex || index == HighlightIndex) Draw(); }); // a risen disc clears its word as laid out last
             return new Item(index, button, icon, label);
         }
 
@@ -333,19 +349,17 @@ namespace TileStories.Services
         {
             bool overImage = OverImage;
             Color white = Colour("--ts-on-scrim");
-            string chosenToken = ChosenIndex >= 0 && ChosenIndex < _looks.Count ? _looks[ChosenIndex].ChosenToken : "--ts-accent";
-            Color chosenColour = overImage ? white : Colour(chosenToken ?? "--ts-accent");
+            Color chosenColour = overImage ? white : Colour(ChosenIndex >= 0 && ChosenIndex < _looks.Count ? _looks[ChosenIndex].ChosenToken : NavBarLookRule.MainChosen);
             for (int i = 0; i < _looks.Count; i++)
             {
                 bool chosen = i == ChosenIndex, hi = i == HighlightIndex && !chosen;
                 var item = _looks[i];
-                Color icon = overImage ? white : Colour(item.IconToken ?? "--ts-ink-2");
+                Color icon = overImage ? white : Colour(item.IconToken);
                 KitPaint.Ink(_items[i].Icon, chosen ? chosenColour : icon);
                 if (_items[i].Icon is TsIcon glyph) glyph.Face = chosen ? IconFace.Strong : IconFace.Plain;
                 KitPaint.Ink(_items[i].Label, overImage ? white
                     : Colour(NavBarLookRule.LabelToken(chosen, hi || item.Guide, item.IconToken, item.ChosenToken, item.ChosenWordsToken)));
-                _items[i].Label.style.unityFontStyleAndWeight = NavBarLookRule.LabelBold(chosen, hi || item.Guide || NavBarLookRule.Neutral(item.IconToken))
-                    ? new StyleEnum<FontStyle>(FontStyle.Bold) : new StyleEnum<FontStyle>(StyleKeyword.Null);
+                _items[i].Label.Weight = NavBarLookRule.LabelBold(chosen, hi || item.Guide || NavBarLookRule.Neutral(item.IconToken)) ? "bold" : "role";
             }
             Disc.Group = ChosenIndex >= 0 && ChosenIndex < _looks.Count ? GroupOf(_looks[ChosenIndex]) : "";
             Blur.style.display = DisplayStyle.None;
@@ -368,8 +382,21 @@ namespace TileStories.Services
             return token.StartsWith(ButtonStateRule.FamilyPrefix) ? token.Substring(ButtonStateRule.FamilyPrefix.Length) : "";
         }
 
+        // every item whole inside the bar: when the items at the touch target overflow the row (7 on a narrow phone), each takes an equal share
+        // of the row (the bar's height keeps the tap tall) instead of the last one being cut at the bar's end
+        private void FitItems()
+        {
+            int shown = Mathf.Min(_looks.Count, _items.Count);
+            if (shown == 0 || !ThemeController.TryResolverFor(this, out var theme) || !theme.TryPixels(TouchToken, out float least)) return;
+            float room = Row.contentRect.width;
+            bool crowded = !float.IsNaN(room) && room > 0f && least * shown > room;
+            for (int i = 0; i < shown; i++)
+                _items[i].Button.style.minWidth = crowded ? new StyleLength(room / shown) : new StyleLength(StyleKeyword.Null);
+        }
+
         private void Place(bool slide)
         {
+            FitItems();
             bool shown = ChosenIndex >= 0 && ChosenIndex < _looks.Count;
             var box = shown ? _items[ChosenIndex].Button.layout : default;
             if (!shown || float.IsNaN(box.width) || box.width <= 0f)
@@ -451,7 +478,7 @@ namespace TileStories.Services
                 if (raised)
                 {
                     float discTop = NavBarShapeRule.DiscTop(Room, NavBarShapeRule.BellHeight(RaisedDiscRadius)) + NavBarShapeRule.Sink(look.Depth, RaisedDiscRadius);
-                    if (look.AtBottom && WordTop(ChosenIndex) is var word && !float.IsNaN(word)) discTop = Mathf.Min(discTop, word - WordGap - DiscSize);
+                    if (look.AtBottom && WordTop(ChosenIndex) is var word && !float.IsNaN(word)) discTop = Mathf.Min(discTop, word - WordGap - Seen(Disc, DiscSize));
                     Disc.style.top = look.AtBottom ? discTop : Room + BarHeight - discTop - DiscSize;
                 }
                 else
@@ -495,13 +522,22 @@ namespace TileStories.Services
         private float WordGap => ThemeController.TryResolverFor(this, out var theme) && theme.TryPixels(WordGapToken, out float gap) ? gap : 0f;
 
         public const string WordGapToken = "--ts-disc-label-gap";
+        private const string TouchToken = "--ts-touch-target";
 
         private float WordTop(int index)
         {
             if (index < 0 || index >= _items.Count) return float.NaN;
             var label = _items[index].Label;
-            if (label.resolvedStyle.display == DisplayStyle.None) return float.NaN;
-            return Row.layout.y + _items[index].Button.layout.y + label.layout.y;
+            if (label.resolvedStyle.display == DisplayStyle.None || label.panel == null) return float.NaN;
+            float top = label.worldBound.yMin - worldBound.yMin; // as drawn: any wrapper or translate between the bar and its word counts
+            return float.IsNaN(top) ? Row.layout.y + _items[index].Button.layout.y + label.layout.y : top;
+        }
+
+        // the height a disc is seen at: its face may be drawn larger than its box (centred on it), and the larger one is what must clear the word
+        private static float Seen(TsIconButton disc, float box)
+        {
+            float face = disc.DiscFace != null ? disc.DiscFace.layout.height : float.NaN;
+            return float.IsNaN(face) || face <= box ? box : (box + face) * 0.5f;
         }
 
         private void DrawHi(float centre)
@@ -511,7 +547,13 @@ namespace TileStories.Services
             if (!shown) return;
             Hi.style.left = centre - HiSize * 0.5f;
             float rise = HighlightChosen ? HiSize * 0.5f - NavBarShapeRule.Sink(Shown.Depth, HiSize * 0.5f) : Token(HiRiseToken);
-            if (Shown.HiLook == HiRaised) Hi.style.top = Shown.AtBottom ? Room - rise : BarHeight - HiSize + rise;
+            if (Shown.HiLook == HiRaised)
+            {
+                float top = Shown.AtBottom ? Room - rise : BarHeight - HiSize + rise;
+                // the same rule as the chosen disc: the risen lead disc (and the badge at its foot) never lies on its own word
+                if (Shown.AtBottom && WordTop(HighlightIndex) is var word && !float.IsNaN(word)) top = Mathf.Min(top, word - WordGap - Seen(Hi, HiSize));
+                Hi.style.top = top;
+            }
             else
             {
                 var button = _items[HighlightIndex].Button.layout;
@@ -546,9 +588,9 @@ namespace TileStories.Services
             return 0f;
         }
 
-        private TsIconButton KitDisc(string part, string kind, Action tapped)
+        private TsIconButton KitDisc(string part, Action tapped)
         {
-            var disc = new TsIconButton("", kind, "m", tapped) { name = "nav-bar-" + part, Fixed = true };
+            var disc = new TsIconButton("", clicked: tapped) { name = "nav-bar-" + part, Fixed = true };
             disc.AddToClassList(Block + "__" + part);
             disc.Glyph.AddToClassList(Block + "__disc-icon");
             return disc;

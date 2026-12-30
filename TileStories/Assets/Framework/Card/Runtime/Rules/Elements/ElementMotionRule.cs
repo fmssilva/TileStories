@@ -14,18 +14,19 @@ namespace TileStories.Card
             Still,
         }
 
-        public const float EnterLine = 0.92f;
-        public const float RevealRise = 16f;
-        public const float SlideDistance = 24f;
-        public const float RevealDuration = 0.36f;
-        public const float Stagger = 0.06f;
-        public const int MaxStaggerSteps = 5;
-        public const float ParallaxFactor = 0.1f;
-        public const float ZoomMax = 1.06f;
-        public const float ZoomPeriod = 28f;
-        public const float PanShare = 0.5f;
+        // The row motion's numbers are the theme's (U-KIT-LAYERS W3b): each one written once, in its token.
+        public static float EnterLine => KitTheme.Number("--ts-cmp-element-enter-line");
+        public static float RevealRise => KitTheme.Number("--ts-cmp-element-rise");
+        public static float SlideDistance => KitTheme.Number("--ts-cmp-element-slide");
+        public static float RevealDuration => KitTheme.Number("--ts-duration-slow");
+        public static float Stagger => KitTheme.Number("--ts-duration-element-stagger");
+        public static int MaxStaggerSteps => Mathf.RoundToInt(KitTheme.Number("--ts-cmp-element-stagger-steps"));
+        public static float ParallaxFactor => KitTheme.Number("--ts-cmp-element-parallax");
+        public static float ZoomMax => KitTheme.Number("--ts-cmp-element-zoom-max");
+        public static float ZoomPeriod => KitTheme.Number("--ts-duration-element-zoom");
+        public static float PanShare => KitTheme.Number("--ts-cmp-element-pan-share");
         public const float PanPeriod = HeroMotionRule.PanPeriod;
-        public const float StrongFactor = 2f;
+        public static float StrongFactor => KitTheme.Number("--ts-cmp-element-strong");
 
         public static string EffectOf(ElementRow row, ElementKindDefinition element)
         {

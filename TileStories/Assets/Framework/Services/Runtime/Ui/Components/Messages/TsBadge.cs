@@ -1,4 +1,4 @@
-// The Badge: a tag, a photo caption, or a count disc.
+// The Badge: a tag, a photo caption, or a count disc. A tag is the one glass (TsSurface.Glass).
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -13,7 +13,7 @@ namespace TileStories.Services
         public const string Pill = "ts-pill";
         public static readonly string[] PillShapes = { "round", "tag" };
 
-        private readonly TsText _words = new("", "small") { UnityBox = true, name = "words", pickingMode = PickingMode.Ignore, Weight = "bold" };
+        private readonly TsText _words = new("", "small-label") { UnityBox = true, name = "words", pickingMode = PickingMode.Ignore };
         private readonly TsIcon _check = new(TsIcons.Check) { name = "check" };
         private string _form = "tag";
         private string _icon = "";
@@ -49,6 +49,7 @@ namespace TileStories.Services
                 else Wear(this, _form == "tag" ? "tag" : "round", Tight);
                 ShowWords();
                 Glyph();
+                TsSurface.Glass(this, _form == "tag");
                 WearStrong();
             }
         }
@@ -79,14 +80,12 @@ namespace TileStories.Services
         private void ShowWords()
         {
             bool caption = _form == "caption";
-            _words.Role = caption ? "caption" : "small";
-            _words.Weight = caption ? "role" : "bold";
+            _words.Role = caption ? "caption" : "small-label";
             _words.On = "";
             _words.UnityBox = !caption;
         }
 
         private void Glyph() => _check.Function = _icon.Length > 0 ? _icon : _form == "soon" ? TsIcons.Sparkles : TsIcons.Check;
 
-        [UxmlAttribute] public bool Glass { get => ClassListContains(Block + "--glass"); set => EnableInClassList(Block + "--glass", value); }
     }
 }

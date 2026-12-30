@@ -20,18 +20,19 @@ namespace TileStories.Editor.Tests
         private static readonly Regex Space = new(@"\s+");
         private static readonly Regex Class = new(@"\.([a-z0-9_-]+)");
         private static readonly Regex Bar = new(@"^(search-(top|row|trailing|panel|bar)|view-modes|poi-card__nav-(top|bottom)|nav-bar__[a-z-]+|ts-time-entry|ts-time__chip|main-chrome__(bar|foot|top-button)|world-bar)(--[a-z0-9-]+)?$");
-        private static readonly Regex WorldGlass = new(@"--ts-(surf-glass-bar|chrome-glass-hero|surf-raised-n2-face)\b(?!-)");
+        private static readonly Regex WorldGlass = new(@"--ts-(surf-glass-bar|chrome-glass-hero|surf-glass-tint)\b(?!-)");
         private static readonly Regex StyleFill = new(@"(Playful|IsPlayful\([^)]*\))\s*\?\s*TsNavBar\.Fill\w+");
         private static readonly Regex FrameFace = new(@"\bFrame\.FaceOverride\s*=");
-        private static readonly Regex GlassRead = new("\"--ts-(surf-glass-bar|chrome-glass-hero|surf-raised-n2-face)\"");
+        private static readonly Regex GlassRead = new("\"--ts-(surf-glass-bar|chrome-glass-hero|surf-glass-tint)\"");
         private static readonly Regex Zero = new(@"^0(px)?$");
         private static readonly Regex Width = new(@"^border(-(top|bottom|left|right))?-width$");
         private static readonly Regex Radius = new(@"^border(-(top|bottom)-(left|right))?-radius$");
 
         public static readonly Dictionary<string, (int count, string owner)> Allowed = new()
         {
-            ["Assets/Framework/WallTime/Runtime/Control/Screen/TimeControl.uss"] = (3, "U-CL A13: the time control's own entry and action chips"),
         };
+
+        private const string Sheet = "Assets/Framework/WallTime/Runtime/Control/Screen/TimeControl.uss";
 
         public static bool IsBar(string cls) => Bar.IsMatch(cls);
 
@@ -96,8 +97,8 @@ namespace TileStories.Editor.Tests
         [Test]
         public void OnlyTheKit_PaintsAWorldBarOrANavBar_BeyondItsAllowance()
         {
+            Assert.IsTrue(Files("*.uss").Contains(Sheet), "precondition: the domains' sheets are read");
             var counts = Today();
-            Assert.Greater(counts.Count, 0, "precondition: today's own world bars were read");
             var over = counts.Where(c => c.Value > (Allowed.TryGetValue(c.Key, out var a) ? a.count : 0)).Select(c => c.Key + " (" + c.Value + ")").ToList();
             var lower = Allowed.Where(a => (counts.TryGetValue(a.Key, out int n) ? n : 0) < a.Value.count)
                 .Select(a => a.Key + ": " + a.Value.count + " -> " + (counts.TryGetValue(a.Key, out int n) ? n : 0)).ToList();
@@ -108,10 +109,10 @@ namespace TileStories.Editor.Tests
         [TestCase(".search-row { background-color: var(--ts-glass-sheet); }")]
         [TestCase(".search-top { border-bottom-width: var(--ts-line-width); }")]
         [TestCase(".ts-time-entry { border-top-left-radius: var(--ts-radius-l); }")]
-        [TestCase(".search-ui .x { --hand-face: var(--ts-surf-raised-n2-face); }")]
+        [TestCase(".search-ui .x { --hand-face: var(--ts-surf-glass-tint); }")]
         public void APlantedBarInASheet_TurnsTheGuardRed(string line)
         {
-            const string path = "Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss";
+            const string path = Sheet;
             string text = File.ReadAllText(path);
             Assert.AreEqual(SheetFindings(path, text).Count + 1, SheetFindings(path, text + "\n" + line + "\n").Count, line);
         }
@@ -130,7 +131,7 @@ namespace TileStories.Editor.Tests
         [Test]
         public void PlacingABar_HidingIt_TheKitAndAComment_StayGreen()
         {
-            Assert.IsEmpty(SheetFindings("Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss",
+            Assert.IsEmpty(SheetFindings(Sheet,
                 ".search-top { position: absolute; top: var(--ts-space-3); left: var(--ts-space-3); }\n.search-row { max-width: var(--ts-fmt-bar-max); }\n" +
                 ".poi-card__nav-top--hidden { opacity: 0; }\n.poi-card__nav-top--bar { background-color: var(--ts-clear); border-width: 0; border-radius: 0; }\n" +
                 ".md-x__card { background-color: var(--ts-surface); }\n.search-x { color: var(--ts-glass-over-ink); }"), "placement, a hidden or clear host, a non-bar part, an over-ink");

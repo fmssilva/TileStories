@@ -1,5 +1,5 @@
 // The Live ground's layer (AT-247, V11): LiveGroundRule's soft blobs drawn as baked pictures, each blob's radial stops from the theme,
-// under its frost (the CTA tone's --ts-surf-tone-cta-frost).
+// under its frost: the one glass (SurfaceRule.OneGlass) drawn by the frost's own volume over the wall, seen at its token (U-KIT-ONE-LOOK).
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -28,6 +28,7 @@ namespace TileStories.Services
             _field.style.position = Position.Absolute;
             Add(_field);
             _frost.AddToClassList(FrostClass);
+            _frost.Add(new TsVolume { name = "frost-glass", Surface = SurfaceRule.OneGlass, OverWall = true });
             Add(_frost);
             RegisterCallback<GeometryChangedEvent>(_ => Place());
             RegisterCallback<AttachToPanelEvent>(_ => Paint());
@@ -41,7 +42,7 @@ namespace TileStories.Services
             var blobs = LiveGroundRule.BlobsOf(form);
             var colours = new List<Color[]>();
             float seen = theme.TryNumber(LiveGroundRule.SeenToken, out float k) ? k : 0f;
-            bool light = !theme.TryColour(SurfaceRule.N1Face, out var face) || face.r * 0.2126f + face.g * 0.7152f + face.b * 0.0722f > 0.5f;
+            bool light = !theme.TryColour(SurfaceRule.GlassTint, out var face) || face.r * 0.2126f + face.g * 0.7152f + face.b * 0.0722f > 0.5f;
             var key = new System.Text.StringBuilder(form + "|" + seen + "|" + light);
             foreach (var b in blobs)
             {

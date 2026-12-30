@@ -59,7 +59,7 @@ namespace TileStories.Card
             BlockFrame.Bleed(Clip);
             Rows = new VisualElement { name = "ts-composed-rows", pickingMode = PickingMode.Ignore };
             Rows.AddToClassList(RootClass + "__rows");
-            Fade = new VisualElement { name = "ts-composed-fade", pickingMode = PickingMode.Ignore };
+            Fade = new TsFade { name = "ts-composed-fade" };
             Fade.AddToClassList(RootClass + "__fade");
             Clip.Add(Rows);
             Clip.Add(Fade);

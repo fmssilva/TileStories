@@ -22,7 +22,7 @@ namespace TileStories.Services
         private readonly VisualElement _strip = new() { name = "strip", pickingMode = PickingMode.Ignore };
         private readonly VisualElement _text = new() { name = "text", pickingMode = PickingMode.Ignore };
         private readonly TsText _eyebrow = new("", "eyebrow") { UnityBox = true, name = "eyebrow", pickingMode = PickingMode.Ignore };
-        private readonly TsText _words = new("", "chip") { UnityBox = true, name = "words", pickingMode = PickingMode.Ignore, Weight = "bold" };
+        private readonly TsText _words = new("", "chip-label") { UnityBox = true, name = "words", pickingMode = PickingMode.Ignore };
         private readonly TsText _sub = new("", "small") { UnityBox = true, name = "sub", pickingMode = PickingMode.Ignore };
         private readonly VisualElement _acts = new() { name = "actions", pickingMode = PickingMode.Ignore };
         private readonly TsIconButton _close;
@@ -51,7 +51,7 @@ namespace TileStories.Services
             Add(_text);
             _acts.AddToClassList(Block + "__acts");
             Add(_acts);
-            _close = new TsIconButton(TsIcons.Close, "plain", "s", () => _closed?.Invoke()) { name = "close" };
+            _close = new TsIconButton(TsIcons.Close, clicked: () => _closed?.Invoke()) { Act = TsIconButton.QuietAct, Minor = true, name = "close" };
             _close.AddToClassList(Block + "__close");
             Add(_close);
             Closed = null;
@@ -110,7 +110,7 @@ namespace TileStories.Services
             }
         }
 
-        [UxmlAttribute] public bool Compact { get => ClassListContains(Block + "--compact"); set { EnableInClassList(Block + "--compact", value); _words.Role = value ? "caption" : "chip"; } }
+        [UxmlAttribute] public bool Compact { get => ClassListContains(Block + "--compact"); set { EnableInClassList(Block + "--compact", value); _words.Role = value ? "caption-label" : "chip-label"; } }
 
         [UxmlAttribute] public bool Wide { get => ClassListContains(Block + "--wide"); set => EnableInClassList(Block + "--wide", value); }
 
@@ -170,7 +170,7 @@ namespace TileStories.Services
 
         public TsButton AddAction(string words, Action clicked, string kind = "text")
         {
-            var button = new TsButton(words, kind, "s", clicked) { name = "act-" + _acts.childCount };
+            var button = new TsButton(words, kind, clicked: clicked) { Minor = true, name = "act-" + _acts.childCount };
             button.AddToClassList(Block + "__act");
             button.EnableInClassList(Block + "__act--first", _acts.childCount == 0);
             _acts.Add(button);

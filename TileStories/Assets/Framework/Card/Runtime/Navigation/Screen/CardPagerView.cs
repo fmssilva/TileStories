@@ -44,7 +44,8 @@ namespace TileStories.Card
 
             public Cue(string name, string sideClass)
             {
-                Root = new VisualElement { name = name, pickingMode = PickingMode.Ignore };
+                // - the cue is the kit's Panel as it is (its default glass, U-KIT-ONE-LOOK-CLIENTS), its words the kit's Text
+                Root = new TsPanel { name = name, pickingMode = PickingMode.Ignore };
                 Root.AddToClassList("card-pager__peek");
                 Root.AddToClassList(sideClass);
                 var row = new VisualElement { pickingMode = PickingMode.Ignore };
@@ -52,7 +53,7 @@ namespace TileStories.Card
                 Icon = CardIconKeys.Slot();
                 Icon.pickingMode = PickingMode.Ignore;
                 Icon.AddToClassList("card-pager__peek-icon");
-                Words = new Label { pickingMode = PickingMode.Ignore };
+                Words = new TsText { pickingMode = PickingMode.Ignore };
                 Words.AddToClassList("card-pager__peek-words");
                 row.Add(Icon);
                 row.Add(Words);

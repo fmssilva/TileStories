@@ -90,10 +90,6 @@ namespace TileStories.DevTools
                 screen.Add(At(new TsText("The Ribeira Palace", "title") { name = "top-title" }, 66f, 22f));
                 screen.Add(At(Element(new TsIconButton(TsIcons.Map), "top-map"), 286f, 14f));
                 screen.Add(At(Element(new TsIconButton(TsIcons.Down), "top-more"), 336f, 14f));
-                var search = new TsField("search", "Search or ask") { name = "search", Context = "chrome" };
-                screen.Add(At(search, 10f, 72f, 268f));
-                screen.Add(At(Element(new TsIconButton(TsIcons.Settings), "settings"), 288f, 73f));
-                screen.Add(At(Element(new TsIconButton(TsIcons.ArSearching), "scan"), 336f, 73f));
             }
 
             var kit = _components ? new TsFilterPanel("Media") { name = "panel" } : null;
@@ -102,7 +98,7 @@ namespace TileStories.DevTools
             else panel.Add(At(new TsText("— Media", "eyebrow") { name = "panel-title" }, 18f, 14f));
             var filters = kit?.Inner ?? Box(SurfaceDepth.Raised, SurfaceStep.Auto, "l", 8f, 40f, 358f, 382f, "filters");
             if (kit == null) panel.Add(filters);
-            var segmented = new TsSegmented(new[] { "Grid", "Timeline" }, 0, "auto") { name = "segmented" };
+            var segmented = new TsSegmented(new[] { "Grid", "Timeline" }, 0) { name = "segmented" };
             var all = new TsField("button") { name = "field", Lead = "All", Rest = " · 12", Open = true };
             if (kit != null)
             {
@@ -120,7 +116,7 @@ namespace TileStories.DevTools
             float[] kindX = { 16f, 74f, 132f, 200f, 278f };
             for (int i = 0; i < kinds.Length; i++)
             {
-                var kind = Element(new TsIconButton(kinds[i], "glass", "s") { Named = true, Label = kindWords[i], Light = true, Selected = i == 0 }, i == 0 ? "kind-chosen" : "kind");
+                var kind = Element(new TsIconButton(kinds[i]) { Minor = true, Named = true, Label = kindWords[i], Light = true, Selected = i == 0 }, i == 0 ? "kind-chosen" : "kind");
                 if (kit == null) filters.Add(At(kind, kindX[i], 66f));
             }
 
@@ -152,12 +148,12 @@ namespace TileStories.DevTools
             if (kit != null)
             {
                 kit.SetBody(ComponentGalleryLevel4.Rows(kinds, kindWords, eras, years));
-                kit.SetFoot(new TsButton("Story order", "glass", "s") { Icon = TsIcons.Order, name = "order" }, "12 shown");
+                kit.SetFoot(new TsButton("Story order") { Act = TsButton.SecondaryAct, Icon = TsIcons.Order, name = "order" }, "12 shown");
             }
             else
             {
                 filters.Add(well);
-                filters.Add(At(new TsButton("Story order", "glass", "s") { Icon = TsIcons.Order, name = "order" }, 10f, 332f));
+                filters.Add(At(new TsButton("Story order") { Act = TsButton.SecondaryAct, Icon = TsIcons.Order, name = "order" }, 10f, 332f));
                 filters.Add(At(new TsText("12 shown", "small") { name = "count" }, 236f, 342f));
                 filters.Add(At(Element(new TsChevron(TsChevron.Up, TsChevron.Secondary), "chevron"), 312f, 332f));
             }
@@ -171,14 +167,14 @@ namespace TileStories.DevTools
                 notice.Add(At(state, 14f, 15f));
                 notice.Add(At(new TsText("You're offline", "label") { name = "notice-title", Weight = "bold" }, 60f, 12f));
                 notice.Add(At(new TsText("The wall still works.", "small") { name = "notice-body" }, 60f, 34f));
-                notice.Add(At(new TsButton("OK", "text", "s") { name = "notice-ok", Tone = "system" }, 312f, 14f));
+                notice.Add(At(new TsButton("OK") { Act = TsButton.QuietAct, name = "notice-ok", Tone = "system" }, 312f, 14f));
                 screen.Add(notice);
             }
 
             if (_components)
             {
                 var mini = new TsMini { name = "live" };
-                mini.Guide(new TsAvatarButton(AvatarBadgeRule.M) { name = "azu", BadgeShown = false }, "Showing you", "The tall tower was its Torreão.", null);
+                mini.Guide(new TsAvatarButton() { name = "azu", BadgeShown = false }, "Showing you", "The tall tower was its Torreão.", null);
                 mini.style.position = Position.Absolute;
                 mini.style.left = 10f;
                 mini.style.top = 654f;
@@ -188,14 +184,14 @@ namespace TileStories.DevTools
                 return screen;
             }
             var live = Tone(SurfaceTone.Cta, 10f, 654f, 370f, 66f, "live");
-            live.Add(At(new TsAvatarButton(AvatarBadgeRule.M) { name = "azu", BadgeShown = false }, 8f, 7f));
+            live.Add(At(new TsAvatarButton() { name = "azu", BadgeShown = false }, 8f, 7f));
             live.Add(At(new TsText("Showing you", "eyebrow") { name = "live-eyebrow" }, 72f, 14f));
             live.Add(At(new TsText("The tall tower was its Torreão.", "label") { name = "live-title", Weight = "bold" }, 72f, 32f));
             live.Add(At(Element(new TsChevron(TsChevron.Up, TsChevron.Secondary), "live-chevron"), 322f, 15f));
             screen.Add(live);
 
             var bar = Box(SurfaceDepth.Raised, SurfaceStep.N1, "round", 10f, 782f, 370f, 56f, "navbar");
-            bar.Add(At(new TsAvatarButton(AvatarBadgeRule.S) { name = "nav-guide", BadgeShown = false }, 7f, 9f));
+            bar.Add(At(new TsAvatarButton() { Minor = true, name = "nav-guide", BadgeShown = false }, 7f, 9f));
             string[] items = { TsIcons.About, TsIcons.Sources, TsIcons.Media, TsIcons.Rating, TsIcons.Visit };
             string[] words = { "About", "Stories", "Media", "Games", "Visit" };
             string[] groups = { "about", "stories", "media", "play", "visit" };
@@ -203,7 +199,7 @@ namespace TileStories.DevTools
             for (int i = 0; i < items.Length; i++)
             {
                 bool chosen = i == 2;
-                var item = Element(new TsIconButton(items[i], chosen ? "glass" : "plain", chosen ? "l" : "s") { Named = true, Label = words[i], Group = groups[i], Strong = chosen }, chosen ? "nav-chosen" : "nav-item");
+                var item = Element(new TsIconButton(items[i], chosen ? null : "plain") { Lead = chosen, Minor = !chosen, Named = true, Label = words[i], Group = groups[i], Strong = chosen }, chosen ? "nav-chosen" : "nav-item");
                 bar.Add(At(item, itemX[i], chosen ? -25f : -3f));
             }
             screen.Add(bar);
@@ -214,14 +210,14 @@ namespace TileStories.DevTools
         {
             var sheet = Box(SurfaceDepth.Raised, SurfaceStep.N1, "l", 8f, 136f, 374f, 500f, "states");
             sheet.Add(At(Element(new TsChevron(TsChevron.Down) { Line = ButtonStateRule.ChevronLine.Accent }, "chevron-accent"), 30f, 20f));
-            sheet.Add(At(Element(new TsIconButton(TsIcons.Media, "glass", "m") { Light = true, Selected = true }, "light-chosen"), 120f, 20f));
-            sheet.Add(At(Element(new TsIconButton(TsIcons.Model3d, "glass", "m") { Light = true }, "light"), 210f, 20f));
+            sheet.Add(At(Element(new TsIconButton(TsIcons.Media) { Light = true, Selected = true }, "light-chosen"), 120f, 20f));
+            sheet.Add(At(Element(new TsIconButton(TsIcons.Model3d) { Light = true }, "light"), 210f, 20f));
             sheet.Add(At(Element(new TsChevron(TsChevron.Up) { Line = ButtonStateRule.ChevronLine.Cta }, "chevron-cta"), 300f, 20f));
             string[] names = { "normal", "coloured", "chosen", "cta", "disabled", "cta-chosen" };
             string[] glyphs = { TsIcons.Film, TsIcons.Sources, TsIcons.Play, TsIcons.Map, TsIcons.Film, TsIcons.Spark };
             for (int i = 0; i < names.Length; i++)
             {
-                var disc = new TsIconButton(glyphs[i], "glass", "m") { Named = true, Label = names[i] };
+                var disc = new TsIconButton(glyphs[i]) { Named = true, Label = names[i] };
                 if (names[i] == "disabled") disc.SetEnabled(false);
                 if (names[i] == "coloured") disc.Group = "stories";
                 if (names[i] == "chosen" || names[i] == "cta-chosen") disc.Strong = true;
@@ -230,7 +226,7 @@ namespace TileStories.DevTools
             }
             string[] sizes = { "s", "m", "l" };
             for (int i = 0; i < sizes.Length; i++)
-                sheet.Add(At(Element(new TsIconButton(TsIcons.Media, "glass", sizes[i]) { Named = true, Label = sizes[i].ToUpperInvariant() }, "size-" + sizes[i]), 10f + i * 90f, 300f));
+                sheet.Add(At(Element(new TsIconButton(TsIcons.Media, size: sizes[i]) { Named = true, Label = sizes[i].ToUpperInvariant() }, "size-" + sizes[i]), 10f + i * 90f, 300f));
             sheet.Add(At(Element(new TsChip("Tiles"), "chip"), 16f, 430f));
             sheet.Add(At(Element(new TsChip("Azulejo", "filter", true), "chip-on"), 96f, 430f));
             sheet.Add(At(Element(new TsBadge("NEW", "strong"), "badge"), 206f, 436f));
@@ -368,7 +364,7 @@ namespace TileStories.DevTools
         {
             var box = new VisualElement { name = name };
             Place(box, x, y, w, h);
-            TsSurface.Wear(box, SurfaceDepth.Raised, tone, SurfaceStep.N1, "l", _lines ? LineMark.None : LineMark.Off);
+            TsSurface.Wear(box, SurfaceDepth.Raised, tone, SurfaceStep.N1, mark: _lines ? LineMark.None : LineMark.Off);
             return box;
         }
 

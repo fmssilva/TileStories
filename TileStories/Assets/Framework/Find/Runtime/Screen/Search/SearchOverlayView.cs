@@ -28,13 +28,13 @@ namespace TileStories.Find
         private readonly TsIconButton _mic;
         private readonly TsIconButton _filters;
         private readonly TsProgress _listenBar;
+        private readonly TsList _suggestionRows = new() { name = "search-suggestion-list" };
         private IVisualElementScheduledItem _pending;
         private bool _dynamic = true;
 
         public SearchOverlayView(VisualElement parent)
         {
-            Field = new TsField("search", AppWords.Get("main_search_ph")) { name = "search-bar", Context = "chrome", Material = "glass" };
-            Field.AddToClassList("search-bar");
+            Field = new TsField("search", AppWords.Get("main_search_ph")) { name = "search-bar", Context = "chrome", PlaceholderShort = AppWords.Get("main_search_ph_short") };
             _input = Field.Input;
             _input.name = FieldName;
             _input.RegisterValueChangedCallback(evt => OnTyped(evt.newValue));
@@ -55,15 +55,13 @@ namespace TileStories.Find
             parent.Add(Field);
 
             _listenBar = new TsProgress("bar", 1f) { name = "search-listen-bar", tooltip = VoiceActivityIndicatorView.ListenBarLabel, Listening = true };
-            _listenBar.AddToClassList("listen-bar");
             _listenBar.style.display = DisplayStyle.None;
             var below = parent.parent ?? parent;
             below.Add(_listenBar);
 
-            Suggestions = new TsPanel("glass") { name = "search-suggestions" };
-            Suggestions.AddToClassList("search-panel");
-            Suggestions.AddToClassList("search-suggestions");
+            Suggestions = new TsPanel() { name = "search-suggestions" };
             Suggestions.style.display = DisplayStyle.None;
+
             below.Add(Suggestions);
         }
 
@@ -113,7 +111,8 @@ namespace TileStories.Find
         public void SetSuggestions(List<string> terms)
         {
             _suggestions = terms ?? new List<string>();
-            Suggestions.Clear();
+            for (int i = _suggestionRows.childCount - 1; i >= 0; i--)
+                if (_suggestionRows[i] is TsListRow) _suggestionRows.RemoveAt(i);
             foreach (var term in _suggestions)
             {
                 var t = term;
@@ -123,7 +122,7 @@ namespace TileStories.Find
                     SetQuery(t);
                     Submitted?.Invoke(t);
                 };
-                Suggestions.Add(row);
+                _suggestionRows.Add(row);
             }
         }
 

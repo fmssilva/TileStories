@@ -36,7 +36,6 @@ namespace TileStories.AppShell
     public sealed class ChooseView : EntryPageView
     {
         public const string AloneClass = "chs--alone";
-        public static readonly IReadOnlyList<string> Tilts = new[] { "ts-tilt-a", "ts-tilt-b", "ts-tilt-c", "ts-tilt-d" };
         public static readonly IReadOnlyList<string> StyleIcons = new[] { TsIcons.Sparkles, "sparkle" }, AudienceIcons = new[] { "expert", TsIcons.Community };
 
         private readonly IReadOnlyList<string> _questions;
@@ -93,8 +92,8 @@ namespace TileStories.AppShell
             if (_page == OnboardingQuestions.LookPage) row.Add(Preview = new EntryPreview(picture, _options.Place));
             foreach (string q in _questions) Section(words, q);
             _later = Text(words, "caption", "__later");
-            _go = Button(Foot, "main", go, "__go");
-            _skip = Button(Foot, "text", skip, "__skip");
+            _go = Button(Foot, TsButton.MainAct, go, "__go");
+            _skip = Button(Foot, TsButton.QuietAct, skip, "__skip");
             if (Alone)
             {
                 _go.EnableInClassList(Block + "__off", true);
@@ -139,7 +138,7 @@ namespace TileStories.AppShell
         {
             var words = new List<string>();
             for (int i = 0; i < count; i++) words.Add("");
-            var seg = new TsSegmented(words, 0, "auto");
+            var seg = new TsSegmented(words, 0);
             seg.AddToClassList(Block + "__seg");
             seg.Picked += i =>
             {
@@ -157,10 +156,7 @@ namespace TileStories.AppShell
             var choice = new TsChoice(layout);
             choice.AddToClassList(Block + "__choice");
             for (int i = 0; i < ids.Count; i++)
-            {
-                var opt = choice.AddOption("", line(ids[i]) != "" ? " " : "", icons != null && i < icons.Count ? icons[i] : "");
-                opt.AddToClassList(Tilts[i % Tilts.Count]);
-            }
+                choice.AddOption("", line(ids[i]) != "" ? " " : "", icons != null && i < icons.Count ? icons[i] : "");
             choice.Picked += i =>
             {
                 if (i < 0 || i >= ids.Count) return;

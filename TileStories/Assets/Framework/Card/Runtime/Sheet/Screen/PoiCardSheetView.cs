@@ -312,11 +312,10 @@ namespace TileStories.Card
             float heroBottom = !PageShown && heroSeen ? header.HeroPart.worldBound.yMax : float.NaN;
             bool onPicture = Flow != null && TopBarRule.OverPicture(heroBottom, Flow.Root.worldBound.yMax);
             Root.EnableInClassList(HeadOnPictureClass, onPicture);
-            if (Flow != null) Flow.Bar.OverMedia = onPicture;
             var bar = Slots.Bar;
             if (Slots.TopKey != NavBarView.ElementKey && Slots.BottomKey != NavBarView.ElementKey) return;
             var band = bar.Drawing.Row.worldBound;
-            bar.SetOverHero(!float.IsNaN(band.yMin) && NavBarRule.OverHero(NavBarRule.AtBottom(bar.Settings), band.yMin, band.yMax, heroBottom, _barHeroMargin));
+            bar.SetOverHero(!float.IsNaN(band.yMin) && NavBarRule.OverHero(band.yMin, heroBottom, _barHeroMargin));
         }
 
         public VisualElement HeroPiece { get; private set; }

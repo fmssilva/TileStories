@@ -58,6 +58,17 @@ namespace TileStories.Services
         [UxmlAttribute] public string Words { get => _words.Words; set => _words.Words = value ?? ""; }
         [UxmlAttribute] public string Kind { get => _kind; set { _kind = Pick(Kinds, value, "main"); TsParts.Modifier(this, Block, Kinds, _kind); ShowState(); } }
         [UxmlAttribute]
+        // Its role (THE look rule): Minor = an act inside a row, a notice, a strip or an overlay (the short button); the kit owns its size.
+        public bool Minor { get => _size == "s"; set { if (value) Size = "s"; else if (Minor) Size = "m"; } }
+
+        // Its act (THE look rule, U-KIT-LAYERS W3; same names as TsIconButton.Act): main = the one main act, secondary = a second act
+        // beside it (the one glass), quiet = a quiet act (dismiss, later, more). Clients pass the act, never a kind; KindOf is the one
+        // place that maps an act to its kind.
+        public const string MainAct = "main", SecondaryAct = "secondary", QuietAct = "quiet";
+        public static readonly string[] Acts = { MainAct, SecondaryAct, QuietAct };
+        public static string KindOf(string act) => act == SecondaryAct ? "glass" : act == QuietAct ? "text" : "main";
+        [UxmlAttribute] public string Act { get => _kind == "glass" ? SecondaryAct : _kind == "text" ? QuietAct : MainAct; set => Kind = KindOf(value); }
+
         public string Size
         {
             get => _size;
@@ -65,8 +76,7 @@ namespace TileStories.Services
             {
                 _size = Pick(Sizes, value, "m");
                 TsParts.Modifier(this, Block, Sizes, _size);
-                _words.Role = _size == "s" ? "caption" : "label";
-                _words.Weight = "bold";
+                _words.Role = _size == "s" ? "caption-label" : "label";
             }
         }
 
@@ -126,7 +136,7 @@ namespace TileStories.Services
                 return true;
             }
             var more = (ButtonStateRule.Lit(state) ? LineMark.Cta : LineMark.None) | (check ? LineMark.Chosen : LineMark.None);
-            return ButtonStates.Wear(this, this, _ownPick ?? ButtonStateRule.ButtonPick(_kind), _kind == "positive" ? TsSurface.OkHue : null,
+            return ButtonStates.Wear(this, this, _ownPick ?? ButtonStateRule.ButtonPick(_kind), _kind == "positive" ? TsSurface.PositiveHue : null,
                 _kind == "text" ? TsSurface.AccentInk : null, more, "round", ButtonStateRule.Strong(state));
         }
 

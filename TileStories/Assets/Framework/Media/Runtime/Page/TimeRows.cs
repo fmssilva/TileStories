@@ -61,13 +61,13 @@ namespace TileStories.Media
                 VisualElement button;
                 if (key.Pill)
                 {
-                    var pill = new TsButton(key.Words, id == KindCommandsRule.Speed ? "outline" : "glass", "s", () => tapped?.Invoke(id)) { name = "key-" + id };
+                    var pill = new TsButton(key.Words, id == KindCommandsRule.Speed ? "outline" : "glass", clicked: () => tapped?.Invoke(id)) { Minor = true, name = "key-" + id };
                     if (key.Icon != "") pill.Icon = key.Icon;
                     button = pill;
                 }
                 else
                 {
-                    var disc = TsTransport.Key(key.Icon, () => tapped?.Invoke(id), "m");
+                    var disc = TsTransport.Key(key.Icon, () => tapped?.Invoke(id));
                     disc.name = "key-" + id;
                     disc.tooltip = AppWords.Get("md_key_" + id);
                     button = disc;
@@ -84,7 +84,7 @@ namespace TileStories.Media
         public static void ShowOn(VisualElement button, bool on)
         {
             if (!(button is TsButton pill)) return;
-            pill.Form = ButtonStateRule.FormChecked;
+            pill.Toggle = true;
             pill.Kind = on ? "outline" : "glass";
             pill.Strong = on;
         }

@@ -1,4 +1,4 @@
-// One OPEN section's own parts: divider, start, tinted ground, eyebrow.
+﻿// One OPEN section's own parts: divider, start, tinted ground, eyebrow.
 // The ground and its start are the kit's TsWash (the card passes its family, tone, amount and depth); the divider is a TsDivider
 // (U-KIT-SEP-1); this view places them and turns them in as the section scrolls. Plain C#, owned by its SectionSheets.Sheet.
 using System.Collections.Generic;
@@ -57,7 +57,7 @@ namespace TileStories.Card
             _host = host;
             Wash = new TsWash(host);
             Edge = Part("card-open-section-edge", EdgeClass);
-            Divider = new TsDivider { name = "card-open-section-divider", Paper = TsWash.Paper };
+            Divider = new TsDivider { name = "card-open-section-divider" };
             Divider.AddToClassList(DividerClass);
             Gap = Part("card-open-section-gap", GapClass);
             Edge.Add(Divider);
@@ -100,7 +100,7 @@ namespace TileStories.Card
             Gap.style.display = WashRule.Drawn(style.Start) && shown ? DisplayStyle.Flex : DisplayStyle.None;
 
             Wash.Show(style.Start, family, ToneOf(style.Colour), style.Intensity, style.TintDepth, position % 2 == 1);
-            Divider.Ink = Wash.TintToken;
+            Divider.Colour = Wash.TintToken;
             Progress = Reveals ? 0f : 1f;
             ApplyReveal();
         }

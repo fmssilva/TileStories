@@ -48,7 +48,7 @@ namespace TileStories.DevTools
         private static VisualElement Surface(string name, SurfaceStep step)
         {
             var box = new VisualElement { name = name };
-            TsSurface.Wear(box, SurfaceDepth.Raised, SurfaceTone.Normal, step, "l");
+            TsSurface.Wear(box, SurfaceDepth.Raised, SurfaceTone.Normal, step);
             return box;
         }
 

@@ -16,26 +16,21 @@ namespace TileStories.Guide
 
         private readonly Func<GuideTourHost> _host;
         private readonly Func<TourSettings> _settings;
-        private readonly Label _caption = new() { name = CaptionName };
-        private readonly VisualElement _row = new() { name = "guide-strip-row" };
+        private readonly TsText _caption = new("", "caption") { name = CaptionName };
+        private readonly VisualElement _row = TsTransport.Row("guide-strip-row");
         private TsTap _lineTap;
         private string _controls;
 
-        public GuideCardStrip(Func<GuideTourHost> host, Func<TourSettings> settings) : base("glass")
+        public GuideCardStrip(Func<GuideTourHost> host, Func<TourSettings> settings) : base()
         {
-            Size = "s";
             _host = host;
             _settings = settings;
             name = Block;
             AddToClassList(Block);
-            _caption.AddToClassList(Block + "__caption");
             Add(_caption);
-            _row.AddToClassList(Block + "__row");
             Add(_row);
             Wave = new TsVoiceWave { name = WaveName };
-            Wave.AddToClassList(Block + "__wave");
-            Up = new TsIconButton(TsIcons.Up, "glass", "s", () => UpTapped?.Invoke()) { name = UpName };
-            Up.AddToClassList(Block + "__up");
+            Up = new TsIconButton(TsIcons.Up, clicked: () => UpTapped?.Invoke()) { Minor = true, name = UpName };
         }
 
         public Func<bool> CaptionsOn { get; set; } = () => true;
@@ -44,7 +39,7 @@ namespace TileStories.Guide
 
         public event Action<bool> StopTapped;
 
-        public Label Caption => _caption;
+        public TsText Caption => _caption;
         public VisualElement Row => _row;
         public TsIconButton Back { get; private set; }
         public GuideCapsule Capsule { get; private set; }
@@ -62,7 +57,7 @@ namespace TileStories.Guide
             bool paused = runner.Phase == TourPhase.Paused;
             var words = _host().Caption?.Words.ToList();
             string line = CaptionsOn() ? GuideMiniRule.Sentence(words, runner.Word >= 0 ? runner.Word : 0) : "";
-            _caption.text = line;
+            _caption.Words = line;
             _caption.style.display = string.IsNullOrEmpty(line) ? DisplayStyle.None : DisplayStyle.Flex;
             Wave.Speaking = runner.Phase == TourPhase.Speaking;
             if (Capsule != null)
@@ -90,12 +85,12 @@ namespace TileStories.Guide
             _lineTap?.Unhook();
             _lineTap = null;
             _caption.pickingMode = line ? PickingMode.Position : PickingMode.Ignore;
-            if (line) _lineTap = TsTap.Hook(_caption, TogglePause, look: TsTap.Looks.None);
+            if (line) _lineTap = TsTap.Hook(_caption, TogglePause);
             if (!line)
             {
                 Back = TsTransport.Key(TsIcons.Back10, () => _host()?.Runner?.SeekBy(-TourRunner.SeekS), name: BackName, tooltip: AppWords.Get("dock_back10"));
                 _row.Add(Back);
-                Capsule = new GuideCapsule(AvatarBadgeRule.M) { name = CapsuleName, Voice = () => _host()?.Voice?.Player?.Level ?? 0f };
+                Capsule = new GuideCapsule { name = CapsuleName, Voice = () => _host()?.Voice?.Player?.Level ?? 0f };
                 Capsule.clicked += TogglePause;
                 _row.Add(Capsule);
             }
@@ -103,7 +98,6 @@ namespace TileStories.Guide
             if (!line)
             {
                 Pause = TsTransport.Key(TsIcons.Pause, TogglePause, name: PauseName);
-                Pause.AddToClassList(Block + "__pause");
                 _row.Add(Pause);
             }
             if (MiniRule.StopButtonShown(controls, true))

@@ -93,7 +93,6 @@ namespace TileStories.Editor
         private const string GroupColours = "AT-66 (AT-63, the AT2 study): the bar groups' colours; ar and guides take media's, community play's; -text same hue at today's "
             + "contrast (12.45:1 light, 10.77:1 dark), -light/-light-2/-glass keep their offset from the base's hue";
         private const string OnWallMark = "U-AT5 study input: the words on the wall's gold (the In place chip): 9:1 in every look; gold on gold was 1:1 in the dark looks";
-        private const string MinimapDotEdge = "U-AT2 (AT-51) the minimap dot's dark edge, the search sheet's last literal colour (SearchUI.uss): the same in every look";
         private const string MediaStage = "MD-679 the 3D and 360 tiles' stage: light beige in every look, as the mockup (md-01, ly_gal_s_pd/yd)";
         public static readonly (string style, string knob, string option, string reason)[] UnityPicks =
         {
@@ -142,8 +141,6 @@ namespace TileStories.Editor
             ("dark", "--ts-media-stage", "#CEC6B9", MediaStage),
             ("light", "--ts-on-wall-mark", "#2A1800", OnWallMark),
             ("dark", "--ts-on-wall-mark", "#2A1800", OnWallMark),
-            ("light", "--ts-minimap-dot-edge", "#000000@0.6", MinimapDotEdge),
-            ("dark", "--ts-minimap-dot-edge", "#000000@0.6", MinimapDotEdge),
             ("", "--ts-best-of-height", "212px", "MD-676 the card's Best of mosaic (md-25): its height, the big tile beside two of 102 pt and a gap of 8"),
             ("", "--ts-wow-height", "150px", "MD-142 the wow block's one wide tile (ly_best_c2)"),
             ("", "--ts-subrow-dot-chosen", "30px", "MD-680 the chosen point disc of the periods (md-22: ~30 pt, print over MD-185's 22)"),
@@ -237,7 +234,7 @@ namespace TileStories.Editor
 
         public static readonly string[] WorldHelperTokens =
         {
-            "--ts-cmp-arrow-cm", "--ts-cmp-arrow-echo", "--ts-cmp-arrow-face-shine", "--ts-cmp-arrow-glass", "--ts-cmp-arrow-lean", "--ts-cmp-arrow-shadow",
+            "--ts-cmp-arrow-cm", "--ts-cmp-arrow-echo", "--ts-cmp-arrow-face-shine", "--ts-cmp-arrow-lean", "--ts-cmp-arrow-shadow",
             "--ts-cmp-arrow-shadow-drop", "--ts-cmp-celebrate-halo", "--ts-cmp-celebrate-halo-a", "--ts-cmp-celebrate-medal", "--ts-cmp-celebrate-rays",
             "--ts-cmp-celebrate-run", "--ts-cmp-celebrate-spark", "--ts-cmp-celebrate-spark-goal", "--ts-cmp-comet-puff-dot", "--ts-cmp-comet-puff-dust-alpha",
             "--ts-cmp-comet-puff-gap", "--ts-cmp-comet-puff-line", "--ts-cmp-comet-puff-line-alpha", "--ts-cmp-comet-puff-spread", "--ts-cmp-comet-puff-stroke",

@@ -65,7 +65,7 @@ namespace TileStories.Tests
                         for (int f = 0; f < 12; f++) yield return null;
                         yield return new WaitForEndOfFrame();
                         string tag = name + "_" + ComponentGalleryHarness.Looks[look].style + "_" + ComponentGalleryHarness.Looks[look].mode;
-                        var tex = ScreenCapture.CaptureScreenshotAsTexture();
+                        var tex = ScreenPrint.Take();
                         try { File.WriteAllBytes(TestEvidence.PathFor(folder, tag + ".png"), tex.EncodeToPNG()); }
                         finally { Object.Destroy(tex); }
                         var boxes = SurfaceCensus.Take(new[] { (root, "screen") }, new Rect(0, 0, 390, 844));
@@ -95,7 +95,7 @@ namespace TileStories.Tests
                         label.style.visibility = shot == "off" ? new StyleEnum<Visibility>(Visibility.Hidden) : new StyleEnum<Visibility>(StyleKeyword.Null);
                         for (int f = 0; f < 3; f++) yield return null;
                         yield return new WaitForEndOfFrame();
-                        var tex = ScreenCapture.CaptureScreenshotAsTexture();
+                        var tex = ScreenPrint.Take();
                         try { File.WriteAllBytes(TestEvidence.PathFor(folder, tag + "_" + shot + ".png"), tex.EncodeToPNG()); }
                         finally { Object.Destroy(tex); }
                     }
@@ -115,7 +115,7 @@ namespace TileStories.Tests
                         _harness.Show(page, look);
                         for (int f = 0; f < 10; f++) yield return null;
                         yield return new WaitForEndOfFrame();
-                        var tex = ScreenCapture.CaptureScreenshotAsTexture();
+                        var tex = ScreenPrint.Take();
                         string tag = page + "_" + ComponentGalleryHarness.Looks[look].style + "_" + ComponentGalleryHarness.Looks[look].mode;
                         try { File.WriteAllBytes(TestEvidence.PathFor("U-CL/sweep/kit", tag + ".png"), tex.EncodeToPNG()); }
                         finally { Object.Destroy(tex); }

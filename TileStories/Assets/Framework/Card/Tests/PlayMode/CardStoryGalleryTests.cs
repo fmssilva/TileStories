@@ -173,7 +173,7 @@ namespace TileStories.Tests
                     {
                         BuiltInElements.ToneFamily => "--ts-family-about",
                         BuiltInElements.ToneAccent => "--ts-accent-text",
-                        BuiltInElements.ToneInverse => "--ts-surface",
+                        BuiltInElements.ToneInverse => "--ts-ink-inverse",
                         _ => component is PullQuoteElement ? "--ts-line" : "--ts-ink",
                     };
                     if (tone != null) AssertColour(Token(toneTarget, token), toneTarget.resolvedStyle.color, what + ": the " + tone + " tone is " + token);

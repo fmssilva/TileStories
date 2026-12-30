@@ -10,7 +10,7 @@ namespace TileStories.Wall
 {
     public sealed class PieceControlsView
     {
-        public const string HostName = "piece-controls", Size = "s", Glass = "glass", Chosen = "main";
+        public const string HostName = "piece-controls", Chosen = "main";
 
         private readonly VisualElement _host = new() { name = HostName, pickingMode = PickingMode.Ignore };
         private readonly VisualElement _haloHost = new() { name = "piece-held", pickingMode = PickingMode.Ignore };
@@ -32,10 +32,10 @@ namespace TileStories.Wall
         internal PieceControlsView(VisualElement root, Action close, Action reset, Action move)
         {
             _host.StretchToParentSize();
-            Close = new TsIconButton(TsIcons.Close, "glass", Size, close) { name = "piece-close" };
-            Scale = new TsIconButton(TsIcons.Scale, "glass", Size) { name = "piece-scale" };
-            Reset = new TsIconButton(TsIcons.Reset, "glass", Size, reset) { name = "piece-reset" };
-            Move = new TsIconButton(TsIcons.Move, Glass, Size, move) { name = "piece-move" };
+            Close = new TsIconButton(TsIcons.Close, clicked: close) { name = "piece-close", Minor = true };
+            Scale = new TsIconButton(TsIcons.Scale) { name = "piece-scale", Minor = true };
+            Reset = new TsIconButton(TsIcons.Reset, clicked: reset) { name = "piece-reset", Minor = true };
+            Move = new TsIconButton(TsIcons.Move, clicked: move) { name = "piece-move", Minor = true };
             foreach (var e in new VisualElement[] { _haloHost, Close, _column })
             {
                 e.style.position = Position.Absolute;
@@ -76,8 +76,8 @@ namespace TileStories.Wall
             Reset.style.display = resetNow ? DisplayStyle.Flex : DisplayStyle.None;
             Move.style.display = canMove && (controls || resetNow) ? DisplayStyle.Flex : DisplayStyle.None;
             Move.style.visibility = controls ? Visibility.Visible : Visibility.Hidden;
-            string kind = moving ? Chosen : Glass;
-            if (Move.Kind != kind) Move.Kind = kind;
+            Move.Toggle = true;
+            if (Move.Strong != moving) Move.Strong = moving; // the kit's checked state (TsPressable), never a kind swap
             bool column = controls && (canSize || canMove) || resetNow;
             if (column && !(Shown || ResetShown)) UiMotion.Enter(_column, "fade");
             _column.style.display = column ? DisplayStyle.Flex : DisplayStyle.None;

@@ -8,25 +8,21 @@ using UnityEngine.UIElements;
 namespace TileStories.Services
 {
     [UxmlElement]
-    public partial class TsPointMarker : Button
+    public partial class TsPointMarker : TsPressable
     {
         public const string Block = "ts-pointmarker", CategoryClass = Block + "--category-";
 
         private readonly VisualElement _chosen = new() { name = "chosen", pickingMode = PickingMode.Ignore };
-        private readonly TsText _disc = new("", "caption") { UnityBox = true, name = "disc", pickingMode = PickingMode.Ignore, Weight = "bold", Align = "center" };
+        private readonly TsText _disc = new("", "caption-label") { UnityBox = true, name = "disc", pickingMode = PickingMode.Ignore, Align = "center" };
         private readonly TsHalo _blur = new() { Soft = true, name = "chosen-blur", SoftBlurFamily = SurfaceRule.CategoryGlow };
         private readonly TsHalo _ring = new() { Soft = true, name = "chosen-ring" };
         private TsButton _path;
         private int _number;
 
-        public TsTap Answer { get; }
-
         public TsPointMarker() : this(1) { }
 
-        public TsPointMarker(int number, Action clicked = null) : base(clicked)
+        public TsPointMarker(int number, Action clicked = null) : base(Block, clicked)
         {
-            RemoveFromClassList(ussClassName);
-            AddToClassList(Block);
             text = "";
             _chosen.AddToClassList(Block + "__chosen");
             _chosen.Add(_blur);
@@ -37,7 +33,7 @@ namespace TileStories.Services
             _disc.RegisterCallback<GeometryChangedEvent>(_ => Light());
             RegisterCallback<CustomStyleResolvedEvent>(_ => Light());
             Number = number;
-            Answer = TsTap.Hook(this, null, _disc);
+            Presses(_disc);
         }
 
         [UxmlAttribute] public int Number
@@ -83,7 +79,7 @@ namespace TileStories.Services
                 if (!on) { _path?.RemoveFromHierarchy(); _path = null; return; }
                 if (_path == null)
                 {
-                    _path = new TsButton("", "glass", "s") { name = "path", Icon = TsIcons.Forward, pickingMode = PickingMode.Ignore };
+                    _path = new TsButton("") { Act = TsButton.SecondaryAct, Minor = true, name = "path", Icon = TsIcons.Forward, pickingMode = PickingMode.Ignore };
                     _path.AddToClassList(Block + "__path");
                     _path.Query<VisualElement>().ForEach(e => e.pickingMode = PickingMode.Ignore);
                     Add(_path);

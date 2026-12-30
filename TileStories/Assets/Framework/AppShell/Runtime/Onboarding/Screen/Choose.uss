@@ -17,16 +17,10 @@
 .chs .entry-page__eyebrow { margin-bottom: var(--ts-space-1); }
 .chs .entry-page__t { margin-bottom: var(--ts-space-2); }
 .entry-page__q { flex-direction: column; margin-top: var(--ts-space-4); }
-.chs .entry-page__q-head { color: var(--ts-ink-2); margin-bottom: var(--ts-space-2); }
-.chs .entry-page__q-note, .chs .entry-page__later { color: var(--ts-ink-2); white-space: normal; margin-top: var(--ts-space-2); }
+.chs .entry-page__q-head { margin-bottom: var(--ts-space-2); }
+.chs .entry-page__q-note, .chs .entry-page__later { white-space: normal; margin-top: var(--ts-space-2); }
 .chs .entry-page__later { margin-top: var(--ts-space-5); -unity-text-align: upper-center; }
-.entry-page__choice .ts-choice__sub { white-space: normal; }
 
-/* Playful: the cards lean a little, alternately */
-.ts-style-balloons .chs .ts-tilt-a { rotate: -0.8deg; }
-.ts-style-balloons .chs .ts-tilt-b { rotate: 0.8deg; }
-.ts-style-balloons .chs .ts-tilt-c { rotate: 0.6deg; }
-.ts-style-balloons .chs .ts-tilt-d { rotate: -0.6deg; }
 
 /* a tablet in portrait: the page's reading column; a landscape tablet: the questions, the foot beside them (round L3g) */
 .ts-fmt-tablet-p .chs .entry-page__body { width: 100%; max-width: var(--ts-fmt-column); align-self: center; }
@@ -37,7 +31,7 @@
 .chs--alone .entry-page__mid .unity-scroll-view__content-container { justify-content: center; }
 .chs--alone .entry-page__chs { width: 100%; max-width: var(--ts-fmt-search); align-self: center; }
 .chs--alone .entry-page__chs-head { display: none; }
-.chs--alone .entry-page__q-head { color: var(--ts-ink); -unity-text-align: upper-center; font-size: var(--ts-entry-display); white-space: normal; }
+.chs--alone .entry-page__q-head { -unity-text-align: upper-center; font-size: var(--ts-entry-display); white-space: normal; }
 .chs--alone .entry-page__skip { width: auto; align-self: center; margin-top: var(--ts-space-3); }
 .chs--alone .entry-page__foot { display: none; }
 .ts-fmt-phone-l .chs--alone .entry-page__q-head { font-size: var(--ts-size-title); margin-bottom: var(--ts-space-1); }
@@ -46,43 +40,25 @@
 /* round L3g: the look page's head: its words, then the preview (beside them on a landscape screen) */
 .entry-page__chs-row { flex-direction: column; }
 .entry-page__chs-words { flex-direction: column; min-width: 0; }
-.chs .entry-page__lede { color: var(--ts-ink-2); white-space: normal; }
+.chs .entry-page__lede { white-space: normal; }
 .ts-fmt-land .chs--look .entry-page__chs-row { flex-direction: row; align-items: flex-end; }
 .ts-fmt-land .chs--look .entry-page__chs-words { flex-grow: 1; flex-shrink: 1; flex-basis: 0; margin-right: var(--ts-space-4); }
 .ts-fmt-land .chs--look .chs-pv { flex-grow: 1; flex-shrink: 1; flex-basis: 0; margin-top: 0; align-self: center; }
 .chs .entry-page__seg { width: 100%; }
 
-/* the live preview: a band of the wall, one marker, a place's card */
-.chs-pv {
-    width: 100%; margin-top: var(--ts-space-3); overflow: hidden; background-color: var(--ts-surface-2);
-    border-width: var(--ts-line-width); border-color: var(--ts-line);
-    border-top-left-radius: var(--ts-radius-l); border-top-right-radius: var(--ts-radius-l);
-    border-bottom-left-radius: var(--ts-radius-l); border-bottom-right-radius: var(--ts-radius-l);
-}
+/* the live preview: a band of the wall, one marker (the kit's Point marker), a place's card (the kit's Panel), each as it is */
+.chs-pv { width: 100%; margin-top: var(--ts-space-3); overflow: hidden; }
 .ts-fmt-wide .chs-pv { max-width: var(--ts-fmt-search); align-self: center; }
 .chs-pv__pic { position: absolute; left: -40%; top: -60%; width: 230%; height: 230%; background-size: cover; background-position: 30% 50%; }
-.chs-pv__mk {
-    position: absolute; left: 24%; top: 30%; width: var(--ts-space-4); height: var(--ts-space-4);
-    border-width: var(--ts-outline-width); border-color: var(--ts-sheet-open); background-color: var(--ts-accent);
-    border-top-left-radius: var(--ts-radius-round); border-top-right-radius: var(--ts-radius-round);
-    border-bottom-left-radius: var(--ts-radius-round); border-bottom-right-radius: var(--ts-radius-round);
-}
-.chs-pv__card {
-    position: absolute; right: var(--ts-space-3); bottom: var(--ts-space-3); max-width: 62%; flex-direction: column;
-    padding-left: var(--ts-space-3); padding-right: var(--ts-space-3); padding-top: var(--ts-space-2); padding-bottom: var(--ts-space-2);
-    background-color: var(--ts-sheet-open);
-    border-top-left-radius: var(--ts-radius-m); border-top-right-radius: var(--ts-radius-m);
-    border-bottom-left-radius: var(--ts-radius-m); border-bottom-right-radius: var(--ts-radius-m);
-}
+.chs-pv__mk { position: absolute; left: 24%; top: 30%; }
+.chs-pv__card { position: absolute; right: var(--ts-space-3); bottom: var(--ts-space-3); max-width: 62%; flex-direction: column; }
 .chs-pv__card--none { display: none; }
-.chs .chs-pv__t { color: var(--ts-ink); -unity-font-style: bold; white-space: normal; }
-.chs .chs-pv__l { color: var(--ts-ink-2); white-space: normal; margin-top: var(--ts-space-1); }
-.ts-style-balloons .chs-pv { border-width: var(--ts-outline-width); border-color: var(--ts-line-ink); border-bottom-width: var(--ts-lip-m); }
-.ts-style-balloons .chs-pv__card { border-width: var(--ts-outline-width); border-color: var(--ts-line-ink); rotate: -1deg; }
+.chs .chs-pv__t { white-space: normal; }
+.chs .chs-pv__l { white-space: normal; margin-top: var(--ts-space-1); }
 /* a landscape screen's band is short for its card: the place's name alone (on a tablet two lines and its line crowded the band and
    clipped Playful's tilted name) */
 .ts-fmt-land .chs .chs-pv__l { display: none; }
-.ts-fmt-phone-l .chs-pv__card { right: var(--ts-space-2); bottom: var(--ts-space-2); max-width: 72%; padding-left: var(--ts-space-2); padding-right: var(--ts-space-2); padding-top: var(--ts-space-1); padding-bottom: var(--ts-space-1); }
+.ts-fmt-phone-l .chs-pv__card { right: var(--ts-space-2); bottom: var(--ts-space-2); max-width: 72%; }
 .ts-fmt-phone-l .chs .chs-pv__t { font-size: var(--ts-size-caption); }
 
 /* LY-04 + LY-17 a landscape tablet: the block centred on the height; How long's cards narrower, all in one line, the foot well apart */

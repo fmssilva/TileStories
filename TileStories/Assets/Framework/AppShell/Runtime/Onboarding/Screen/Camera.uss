@@ -2,24 +2,15 @@
    disc, the panel's four formats; after the Allow the scan frame (ScanFrameView). Keyed on the root's classes (ts-style-*, ts-mode-*, ts-fmt-*). Tokens only. */
 
 .cam__art { width: 100%; align-items: center; margin-bottom: var(--ts-space-5); }
-.cam-view {
-    width: 92%; max-width: var(--ts-fmt-search); overflow: hidden;
-    border-width: var(--ts-line-width); border-color: var(--ts-ink);
-    border-top-left-radius: var(--ts-radius-l); border-top-right-radius: var(--ts-radius-l);
-    border-bottom-left-radius: var(--ts-radius-l); border-bottom-right-radius: var(--ts-radius-l);
-}
-.ts-style-balloons .cam-view { border-width: var(--ts-outline-width); }
+.cam-view { width: 92%; max-width: var(--ts-fmt-search); overflow: hidden; }
 /* the band of the wall's picture: the picture scaled up, a strip of its middle in view */
 .cam-view__pic {
     position: absolute; left: -40%; top: -60%; width: 230%; height: 230%;
     background-size: cover; background-position: 30% 50%;
 }
-/* the wall's markers: a filled disc ringed by the page's ground; they pop in one after another */
+/* the wall's markers: the kit's Point marker as it is (TsPointMarker); they pop in one after another */
 .cam-view__mk {
-    position: absolute; width: var(--ts-space-4); height: var(--ts-space-4);
-    border-width: var(--ts-outline-width); border-color: var(--ts-sheet-open); background-color: var(--ts-accent);
-    border-top-left-radius: var(--ts-radius-round); border-top-right-radius: var(--ts-radius-round);
-    border-bottom-left-radius: var(--ts-radius-round); border-bottom-right-radius: var(--ts-radius-round);
+    position: absolute;
     opacity: 0; scale: 0.4 0.4;
     transition-property: opacity, scale; transition-duration: var(--ts-duration-slow); transition-timing-function: var(--ts-ease-emphasis);
 }
@@ -27,25 +18,14 @@
 .cam-view__mk--b { left: 88%; top: 30%; }
 .cam-view__mk--c { left: 6%; top: 76%; }
 .cam-view__mk--shown { opacity: 1; scale: 1 1; }
-/* the open marker's name: a pill under the top marker */
+/* the open marker's name: the kit's Badge as it is (TsBadge tag), under the top marker */
 .cam-view__tag {
     position: absolute; left: 22%; right: 22%; top: 34%; align-items: center; justify-content: center;
-    padding-left: var(--ts-space-3); padding-right: var(--ts-space-3); padding-top: var(--ts-space-1); padding-bottom: var(--ts-space-1);
-    background-color: var(--ts-sheet-open); border-width: var(--ts-line-width); border-color: var(--ts-ink);
-    border-top-left-radius: var(--ts-pill-radius); border-top-right-radius: var(--ts-pill-radius);
-    border-bottom-left-radius: var(--ts-pill-radius); border-bottom-right-radius: var(--ts-pill-radius);
     opacity: 0; translate: 0 var(--ts-space-2);
     transition-property: opacity, translate; transition-duration: var(--ts-duration-slow); transition-timing-function: var(--ts-ease);
 }
 .cam-view__tag--shown { opacity: 1; translate: 0 0; }
 .cam-view__tag--none { display: none; }
-.cam .cam-view__tag-words { color: var(--ts-ink); -unity-font-style: bold; -unity-text-align: middle-center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-/* the viewfinder's corners */
-.cam-view__c { position: absolute; width: var(--ts-space-4); height: var(--ts-space-4); border-color: var(--ts-sheet-open); }
-.cam-view__c--tl { left: var(--ts-space-2); top: var(--ts-space-2); border-left-width: var(--ts-outline-width); border-top-width: var(--ts-outline-width); }
-.cam-view__c--tr { right: var(--ts-space-2); top: var(--ts-space-2); border-right-width: var(--ts-outline-width); border-top-width: var(--ts-outline-width); }
-.cam-view__c--bl { left: var(--ts-space-2); bottom: var(--ts-space-2); border-left-width: var(--ts-outline-width); border-bottom-width: var(--ts-outline-width); }
-.cam-view__c--br { right: var(--ts-space-2); bottom: var(--ts-space-2); border-right-width: var(--ts-outline-width); border-bottom-width: var(--ts-outline-width); }
 
 /* refused: the camera-off mark is the kit's (TsIllustration camera-off, AT-184); the page places it */
 /* the off page's words sit a little lower: the disc on the band's edge, the title under it (the Lab's figure page) */
@@ -73,15 +53,11 @@
    still takes every tap), a sheet at the foot. Premium: the hairline edge (USS draws no shadow); Playful: the outline and its lip ----- */
 .entry-page--panel > .ts-backdrop, .entry-page--panel .entry-page__top { display: none; }
 .entry-page--panel > .entry-page__safe { justify-content: flex-end; }
+/* the panel: the kit's Panel as it is (TsPanel, the one glass; EntryPageView makes the panel kind's body one) */
 .entry-page--panel .entry-page__body {
     flex-grow: 0; flex-shrink: 1;
     margin-left: var(--ts-space-3); margin-right: var(--ts-space-3); margin-bottom: var(--ts-space-3);
-    padding: var(--ts-space-5);
-    background-color: var(--ts-sheet-open); border-width: var(--ts-line-width); border-color: var(--ts-line);
-    border-top-left-radius: var(--ts-radius-xl); border-top-right-radius: var(--ts-radius-xl);
-    border-bottom-left-radius: var(--ts-radius-xl); border-bottom-right-radius: var(--ts-radius-xl);
 }
-.ts-style-balloons .entry-page--panel .entry-page__body { border-width: var(--ts-outline-width); border-color: var(--ts-line-ink); border-bottom-width: var(--ts-lip-m); }
 .entry-page--panel .entry-page__mid { flex-grow: 0; }
 .entry-page--panel .entry-page__fig { padding-bottom: var(--ts-space-4); }
 .cam.entry-page--panel.cam--off .entry-page__fig { padding-top: 0; }
@@ -98,7 +74,6 @@
 .ts-fmt-tablet-p .entry-page--panel .entry-page__body { width: 88%; align-self: center; margin-bottom: var(--ts-space-4); }
 .ts-fmt-tablet-l .entry-page--panel .entry-page__body { width: 61%; align-self: center; margin-bottom: var(--ts-space-4); }
 /* a landscape phone: viewfinder | words in the middle, the buttons beside them */
-.ts-fmt-phone-l .entry-page--panel .entry-page__body { padding: var(--ts-space-4); }
 .ts-fmt-phone-l .entry-page--panel .entry-page__mid { flex-grow: 1; margin-right: var(--ts-space-4); }
 .ts-fmt-phone-l .entry-page--panel .entry-page__fig { padding-bottom: 0; }
 .ts-fmt-phone-l .entry-page--panel .entry-page__foot { width: 36%; }
@@ -115,13 +90,9 @@
 .ts-fmt-tablet-l .entry-page--panel .entry-page__foot > .ts-btn { flex-grow: 1; flex-basis: 0; width: auto; }
 .ts-fmt-tablet-l .entry-page--panel .entry-page__foot > .entry-page__how { margin-left: var(--ts-space-2); }
 
-/* ----- after the Allow: Finding the wall, then Wall found (ScanFrameView; the Lab's world/ar-states.css .ars): a light shade, four
+/* ----- after the Allow: Finding the wall, then Wall found (ScanFrameView; the Lab's world/ar-states.css .ars): four
    corners breathing out along their diagonals; the lock opens them out and fades them ----- */
 .scan-frame { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
-.scan-frame__dim {
-    position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: var(--ts-scrim); opacity: var(--ts-alpha-faint);
-    transition-property: opacity; transition-duration: var(--ts-duration-slower); transition-timing-function: var(--ts-ease);
-}
 .scan-frame__box { position: absolute; transition-property: opacity, scale; transition-duration: var(--ts-duration-slower); transition-timing-function: var(--ts-ease); }
 /* the corners: the Show frame's scan look (AT-50), faint at rest, breathing out (AR-20) */
 .scan-frame__frame {
@@ -131,4 +102,3 @@
 .scan-frame--out .scan-frame__frame { opacity: 1; scale: 1.05 1.05; }
 .scan-frame--lock .scan-frame__frame { opacity: 1; scale: 1 1; }
 .scan-frame--lock .scan-frame__box { opacity: 0; scale: 1.03 1.03; }
-.scan-frame--lock .scan-frame__dim { opacity: 0; }

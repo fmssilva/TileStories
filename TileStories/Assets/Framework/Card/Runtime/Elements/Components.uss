@@ -23,7 +23,6 @@
 .ts-el .ts-el__paragraph,
 .ts-el .ts-el-list__words,
 .ts-el .ts-el-list__number {
-    color: var(--ts-ink);
     white-space: normal;
     margin: 0;
     padding: 0;
@@ -31,13 +30,6 @@
 
 .ts-el .ts-el__paragraph {
     margin-bottom: var(--ts-space-3);
-}
-
-.ts-el--tone-accent .ts-el__text,
-.ts-el--tone-accent .ts-el__paragraph,
-.ts-el--tone-accent .ts-el-list__words,
-.ts-el--tone-accent .ts-el-list__number {
-    color: var(--ts-accent-text);
 }
 
 /* Inverse: light words on a dark plate (the page's ink as the ground) */
@@ -48,8 +40,6 @@
 .ts-el--tone-inverse.ts-el-paragraph,
 .ts-el--tone-inverse.ts-el-list,
 .ts-el--tone-inverse.ts-el-pull-quote {
-    background-color: var(--ts-ink);
-    border-radius: var(--ts-radius-m);
     padding: var(--ts-space-3) var(--ts-space-4);
 }
 
@@ -58,10 +48,6 @@
 .ts-el--tone-inverse .ts-el-list__words,
 .ts-el--tone-inverse .ts-el-list__number,
 .ts-el--tone-inverse .ts-el-callout__title,
-.ts-el--tone-inverse .ts-el-pull-quote__attribution {
-    color: var(--ts-surface);
-}
-
 .ts-el--align-center .ts-el__text,
 .ts-el--align-center .ts-el__paragraph,
 .ts-el--align-center .ts-el-pull-quote__attribution {
@@ -96,8 +82,6 @@
 /* Its box is exactly the two lines beside it (the size x 1.6 pitch, twice), so the rest starts right under them; the letter is lifted to
    the first line's top (the face's ascent sits above the letter) and padded on its right so the box holds its overhang */
 .ts-el-paragraph .card-text__dropcap {
-    -unity-font-style: normal;
-    color: var(--ts-accent-text);
     margin: 0 var(--ts-space-2) 0 0;
     padding: 0 var(--ts-space-1) 0 0;
     -unity-text-align: upper-left;
@@ -120,13 +104,9 @@
 }
 
 .ts-el-callout .ts-el-callout__title {
-    color: var(--ts-ink);
     margin: 0 0 var(--ts-space-2) 0;
 }
 
-.ts-el-callout.ts-el--tone-accent .ts-el-callout__title { color: var(--ts-accent-text); }
-.ts-el-callout.ts-el--tone-accent .ts-el__paragraph { color: var(--ts-ink); }
-.ts-el-callout.ts-el--tone-inverse .ts-el__paragraph, .ts-el-callout.ts-el--tone-inverse .ts-el-callout__title { color: var(--ts-ink); }
 
 /* ---------------- pull quote ---------------- */
 
@@ -143,7 +123,6 @@
 .ts-el-pull-quote__mark {
     width: var(--ts-cmp-card-quote-mark-width);
     height: var(--ts-cmp-card-quote-mark-height);
-    color: var(--ts-line);
     margin: 0 0 var(--ts-space-1) 0;
 }
 
@@ -162,14 +141,6 @@
 
 .ts-el-pull-quote__bar {
     width: var(--ts-cmp-card-quote-bar);
-}
-
-.ts-el-pull-quote.ts-el--tone-accent .ts-el-pull-quote__mark { color: var(--ts-accent-text); }
-.ts-el-pull-quote.ts-el--tone-inverse .ts-el-pull-quote__mark { color: var(--ts-surface); }
-.ts-el-pull-quote.ts-el--tone-accent .ts-el__paragraph,
-.ts-el-pull-quote.ts-el--tone-neutral .ts-el__paragraph,
-.ts-el-pull-quote.ts-el--tone-family .ts-el__paragraph {
-    color: var(--ts-ink);
 }
 
 /* ---------------- list ---------------- */
@@ -199,7 +170,6 @@
 /* The frame: clipped, rounded (a rectangle; an arch rounds its top from code, MediaFrame), its proportion from code (aspect-ratio) */
 .ts-el-media__frame {
     width: 100%;
-    border-radius: var(--ts-el-media-radius);
 }
 
 /* Full bleed: edge to edge -- on the card the block frame's own bleed (card-block-bleed), on the page the page's margin taken back; square
@@ -207,11 +177,6 @@
 .ts-composed__page .ts-el--width-full-bleed {
     margin-left: var(--ts-el-page-bleed);
     margin-right: var(--ts-el-page-bleed);
-}
-
-.ts-el--width-full-bleed > .ts-el-media__frame,
-.ts-el--width-full-bleed .ts-el-video__teaser > .ts-el-media__frame {
-    border-radius: 0;
 }
 
 /* A full-bleed picture that opens the page runs to its top too (the prototype's hero): it takes back the page's top padding */
@@ -255,11 +220,6 @@
 
 .ts-el-picture-pair__side--second {
     margin-left: var(--ts-space-2);
-}
-
-.ts-el-picture-pair .ts-el-media__caption {
-    -unity-font-style: bold;
-    color: var(--ts-ink);
 }
 
 /* The carousel: the strip clips at the row's edges; full bleed it runs to the page's (the card frame's) edges while its first item lines
@@ -341,28 +301,20 @@
     padding-right: var(--ts-cmp-card-open-gutter);
 }
 
-.card-block-slot--open .ts-composed__fade {
-    -unity-background-image-tint-color: var(--ts-sheet-open);
-}
-
 /* A preview that opens with a full-bleed picture (_3.3 S4a): the clip pulls up over the frame's top padding, so the picture sits flush with
    the block's top as well as its sides, its top corners rounded with the frame's inner corner (the clip's overflow masks it) */
 .card-block-slot--framed .ts-composed--picture-first > .ts-composed__preview > .ts-composed__clip {
     margin-top: var(--ts-cmp-card-frame-bleed);
-    border-top-left-radius: var(--ts-cmp-card-frame-inner-radius);
-    border-top-right-radius: var(--ts-cmp-card-frame-inner-radius);
 }
 
-/* The cut: the surface's colour ramping in over the last lines (hero_scrim.png's 0 -> 1 alpha ramp, tinted) */
+/* The cut: the kit's fade (TsFade, the page's one glass ramping in) over the last lines; only its place and height here */
 .ts-composed__fade {
     position: absolute;
     left: 0;
     right: 0;
+    top: auto;
     bottom: 0;
     height: var(--ts-cmp-card-preview-fade);
-    background-image: url("/Assets/Framework/Card/Runtime/Blocks/Media/hero_scrim.png");
-    -unity-background-image-tint-color: var(--ts-surface);
-    -unity-background-scale-mode: stretch-to-fill;
 }
 
 /* The page fills the full view's width like a magazine page: it takes back a block's own side margin (the full view's own padding stays:
@@ -374,7 +326,6 @@
 /* The page: the rows at the page's side margin, and room at its foot */
 .ts-composed__page {
     padding: var(--ts-space-5) var(--ts-el-page-inset) var(--ts-cmp-card-page-room) var(--ts-el-page-inset);
-    background-color: var(--ts-surface);
 }
 
 /* ---------------- the rhythm between rows, by pair (ComposedBlockView marks each row with the kind before it) ---------------- */

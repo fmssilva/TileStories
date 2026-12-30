@@ -10,7 +10,7 @@
 .ts-place-float--panel .ts-place-float__words { padding: 0 var(--ts-cmp-place-float-pad-x) var(--ts-cmp-place-float-pad-foot) var(--ts-cmp-place-float-pad-x); }
 .ts-place-float__eyebrow { flex-direction: row; align-items: center; }
 .ts-place-float__category { width: var(--ts-size-eyebrow); height: var(--ts-size-eyebrow); margin-right: var(--ts-space-1); flex-shrink: 0; }
-.ts-place-float__title { white-space: normal; margin-top: 1px; }
+.ts-place-float__title { white-space: normal; margin-top: var(--ts-line-width); }
 .ts-place-float__subtitle { white-space: normal; margin-top: var(--ts-cmp-place-float-sub-gap); }
 .ts-place-float__row { flex-direction: row; justify-content: space-around; align-items: flex-start; padding: var(--ts-cmp-place-float-row-top) var(--ts-cmp-place-float-row-side) var(--ts-cmp-place-float-row-foot) var(--ts-cmp-place-float-row-side); }
 .ts-place-float__kinds { margin: 0 var(--ts-cmp-place-float-kinds-in) var(--ts-cmp-place-float-kinds-in) var(--ts-cmp-place-float-kinds-in); width: auto; }
@@ -32,3 +32,4 @@
 .ts-place-float__portrait > .ts-frame { display: flex; --hand: "circle"; --hand-face: var(--ts-clear); --hand-lip: "0"; --hand-weight: "bold"; }
 .ts-place-float--bunch .ts-full-balloon__balloon.ts-ibtn { padding: var(--ts-cmp-place-float-key-pad-y) var(--ts-cmp-place-float-key-pad-x); }
 .ts-place-float__knot { position: absolute; }
+.ts-place-float--bunch > .ts-place-float__scroll { position: absolute; }

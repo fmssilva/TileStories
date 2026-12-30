@@ -1,0 +1,696 @@
+# screen
+UIDocumentRootElement AppScreensDocument-container
+  TsGlassSource app-glass
+  VisualElement main-chrome
+    VisualElement main-foot
+      TsNavBar main-bar
+        VisualElement nav-bar-surface
+        VisualElement nav-bar-body
+        VisualElement nav-bar-row
+          TsPressable nav-bar-item-0
+            TsIcon
+            TsText "Explore"
+          TsPressable nav-bar-item-1
+            TsIcon
+            TsText "Guide"
+          TsPressable nav-bar-item-2
+            TsIcon
+            TsText "You"
+        TsIconButton nav-bar-hi
+          VisualElement hit
+          TsAvatarButton main-bar-guide
+            VisualElement ring
+            VisualElement disc
+              VisualElement face
+            VisualElement badge
+              TsIcon badge-icon
+  VisualElement
+  VisualElement
+  VisualElement
+  VisualElement
+    SystemNoticeDock system-notices
+  VisualElement
+  AzuOnCardView azu-on-card
+    VisualElement azu-on-card-marks
+  VisualElement ar-pop
+  VisualElement azu-world
+  VisualElement mascot-jump
+# screen
+UIDocumentRootElement ComponentGallery-container
+  VisualElement
+    TsScroll
+      VisualElement unity-content-and-vertical-scroll-container
+        VisualElement unity-content-viewport
+          VisualElement unity-content-container
+            VisualElement
+              TsText "MD-10: THE DOCK'S HEAD I"
+              VisualElement sheet-media-stage
+                TsGlassSource
+                TsSheet sheet-media
+                  VisualElement surface
+                    TsGrabber grabber
+                      VisualElement bar
+                    TsTopBar head
+                      VisualElement
+                        TsSegmented sheet-media-seg
+                          TsPressable segment-0
+                            TsText words "Grid"
+                          TsPressable segment-1
+                            TsText words "Timeline"
+                        TsField sheet-media-field
+                          VisualElement box
+                            VisualElement tools
+                            VisualElement words-box
+                              TsText words "<b>All · 13</b>"
+                            TsIcon filter
+                    VisualElement gap
+                    VisualElement body
+                      VisualElement
+                        VisualElement
+                          TsGlassSource
+                        VisualElement
+                          TsGlassSource
+            VisualElement
+              TsText "U-KIT-DOCKHEAD: THE FILT"
+              VisualElement sheet-open-stage
+                TsGlassSource
+                TsSheet sheet-open
+                  VisualElement surface
+                    TsGrabber grabber
+                      VisualElement bar
+                    TsTopBar head
+                      VisualElement
+                        TsSegmented sheet-open-seg
+                          TsPressable segment-0
+                            TsText words "Grid"
+                          TsPressable segment-1
+                            TsText words "Timeline"
+                        TsField sheet-open-field
+                          VisualElement box
+                            VisualElement tools
+                            VisualElement words-box
+                              TsText words "<b>All · 13</b>"
+                            TsIcon filter
+                      VisualElement ts-topbar-filters
+                        TsDivider ts-topbar-filters-line
+                        TsFilterPanel sheet-open-panel
+                          VisualElement ts-filters-inner
+                            VisualElement ts-filters-body
+                              VisualElement
+                                TsChipRow sheet-open-kinds
+                                  TsScroll scroll
+                                    VisualElement unity-content-and-vertical-scroll-container
+                                      VisualElement unity-content-viewport
+                                        VisualElement unity-content-container
+                                          TsChip
+                                            TsIcon check
+                                            TsText words "All"
+                                            VisualElement hit
+                                          TsChip
+                                            TsText words "3D"
+                                            VisualElement hit
+                                          TsChip
+                                            TsText words "360°"
+                                            VisualElement hit
+                                          TsChip
+                                            TsText words "Animations"
+                                            VisualElement hit
+                                          TsChip
+                                            TsText words "Then & now"
+                                            VisualElement hit
+                                TsChipRow sheet-open-eras
+                                  TsScroll scroll
+                                    VisualElement unity-content-and-vertical-scroll-container
+                                      VisualElement unity-content-viewport
+                                        VisualElement unity-content-container
+                                          TsChip
+                                            TsText words "Manueline"
+                                            VisualElement hit
+                                          TsChip
+                                            TsText words "Philippine"
+                                            VisualElement hit
+                                          TsChip
+                                            TsText words "Baroque"
+                                            VisualElement hit
+                                          TsChip
+                                            TsText words "Pombaline"
+                                            VisualElement hit
+                            VisualElement ts-filters-foot
+                              TsText ts-filters-count "13 shown"
+                              TsChevron ts-filters-close
+                                TsIconButton button
+                                  VisualElement disc
+                                    TsIcon
+                                  VisualElement hit
+                    VisualElement gap
+                    VisualElement body
+                      VisualElement
+                        VisualElement
+                          TsGlassSource
+                        VisualElement
+                          TsGlassSource
+            VisualElement
+              TsText "THE LOW DOCK: THE SAME B"
+              VisualElement sheet-low-stage
+                TsGlassSource
+                TsSheet sheet-low
+                  VisualElement surface
+                    TsGrabber grabber
+                      VisualElement bar
+                    TsTopBar head
+                      TsListRow sheet-low-row
+                        VisualElement text
+                          TsText words "13 media · 3 on the wall"
+                        TsIconButton sheet-low-filter
+                          VisualElement disc
+                            TsIcon
+                          VisualElement hit
+                    VisualElement gap
+                    VisualElement body
+                      VisualElement
+                        VisualElement
+                          TsGlassSource
+                        VisualElement
+                          TsGlassSource
+                        VisualElement
+                          TsGlassSource
+            VisualElement
+              TsText "MD-10: THE FILTERS (ANIM"
+              VisualElement sheet-animate-stage
+                TsGlassSource
+                TsSheet sheet-animate
+                  VisualElement surface
+                    TsGrabber grabber
+                      VisualElement bar
+                    TsTopBar head
+                      VisualElement
+                        TsSegmented md10-wall-seg
+                          TsPressable segment-0
+                            TsText words "Wall"
+                            TsText count "3"
+                          TsPressable segment-1
+                            TsText words "Pictures"
+                            TsText count "4"
+                          TsPressable segment-2
+                            TsText words "3D"
+                            TsText count "1"
+                        TsField md10-wall-field
+                          VisualElement box
+                            VisualElement tools
+                            VisualElement words-box
+                              TsText words "<b>Any time</b>"
+                            TsIcon filter
+                    VisualElement gap
+                    VisualElement body
+                      TsListRow row-1
+                        VisualElement picture
+                        VisualElement text
+                          TsText words "The earthquake"
+                          TsText "the whole wall · 1 Nov 1"
+                        TsIconButton row-1-play
+                          VisualElement disc
+                            TsIcon
+                          VisualElement hit
+                      TsListRow row-2
+                        VisualElement picture
+                        VisualElement text
+                          TsText words "The city rises again"
+                          TsText "the wall around it · 175"
+                        TsIconButton row-2-play
+                          VisualElement disc
+                            TsIcon
+                          VisualElement hit
+            VisualElement
+              TsText "THE PAGE'S CONTROLS AND "
+              VisualElement sheet-controls-stage
+                TsGlassSource
+                TsSheet sheet-controls
+                  VisualElement surface
+                    TsGrabber grabber
+                      VisualElement bar
+                    TsTopBar head
+                      VisualElement ctl-row
+                        VisualElement
+                          TsIconButton ctl-pause
+                            VisualElement disc
+                              TsIcon
+                            VisualElement hit
+                          TsIconButton ctl-stop
+                            VisualElement disc
+                              TsIcon
+                            VisualElement hit
+                        TsText ctl-words "Read along · 1 of 4"
+                    VisualElement gap
+                    VisualElement body
+                      TsText "The palace stood by the "
+                    VisualElement edge
+            VisualElement
+              TsText "NO ROW: THE CONTENT 16 P"
+              VisualElement sheet-none-stage
+                TsGlassSource
+                TsSheet sheet-none
+                  VisualElement surface
+                    TsGrabber grabber
+                      VisualElement bar
+                    VisualElement body
+                      TsText "The palace stood by the "
+            VisualElement
+              TsText "PEEK 3 CM (MD-164)"
+              VisualElement sheet-peek-stage
+                TsGlassSource
+                TsSheet sheet-peek
+                  VisualElement surface
+                    TsGrabber grabber
+                      VisualElement bar
+                    TsTopBar head
+                      VisualElement
+                        TsSegmented md10-wall-seg
+                          TsPressable segment-0
+                            TsText words "Wall"
+                            TsText count "3"
+                          TsPressable segment-1
+                            TsText words "Pictures"
+                            TsText count "4"
+                          TsPressable segment-2
+                            TsText words "3D"
+                            TsText count "1"
+                        TsField md10-wall-field
+                          VisualElement box
+                            VisualElement tools
+                            VisualElement words-box
+                              TsText words "<b>Any time</b>"
+                            TsIcon filter
+                    VisualElement gap
+                    VisualElement body
+            VisualElement
+              TsText "FIT: THE SHEET AS TALL A"
+              VisualElement sheet-fit-stage
+                TsGlassSource
+                TsSheet sheet-fit
+                  VisualElement surface
+                    TsGrabber grabber
+                      VisualElement bar
+                    TsTopBar head
+                      VisualElement ts-topbar-row
+                        VisualElement ts-topbar-head
+                          TsText ts-topbar-heading "Ribeira Palace"
+                          TsText ts-topbar-subtitle "Royal · lost in 1755"
+                        TsIconButton ts-topbar-close
+                          VisualElement disc
+                            TsIcon
+                          VisualElement hit
+                    VisualElement body
+                      TsListRow
+                        TsIcon
+                        VisualElement text
+                          TsText words "Stories"
+                        TsIcon
+                      TsListRow
+                        TsIcon
+                        VisualElement text
+                          TsText words "Tours"
+                        TsIcon
+            VisualElement
+              TsText "SIDE: THE WHOLE HEIGHT A"
+              VisualElement sheet-side-stage
+                TsGlassSource
+                TsSheet sheet-side
+                  VisualElement surface
+                    TsGrabber grabber
+                      VisualElement bar
+                    TsTopBar head
+                      VisualElement ts-topbar-row
+                        VisualElement ts-topbar-head
+                          TsText ts-topbar-heading "Ribeira Palace"
+                          TsText ts-topbar-subtitle "Royal · lost in 1755"
+                        TsIconButton ts-topbar-close
+                          VisualElement disc
+                            TsIcon
+                          VisualElement hit
+                    VisualElement body
+                      TsListRow
+                        TsIcon
+                        VisualElement text
+                          TsText words "Stories"
+                        TsIcon
+                      TsListRow
+                        TsIcon
+                        VisualElement text
+                          TsText words "Tours"
+                        TsIcon
+            VisualElement
+              TsText "STOPS FORM (U-CL-CARD-SH"
+              VisualElement sheet-stops-stage
+                TsGlassSource
+                TsSheet sheet-stops
+                  VisualElement surface
+                    VisualElement sheet-stops-paper
+                      TsListRow sheet-stops-head
+                        VisualElement text
+                          TsText words "Ribeira Palace"
+                          TsText "Royal · lost in 1755"
+                      TsScroll sheet-stops-scroll
+                        VisualElement unity-content-and-vertical-scroll-container
+                          VisualElement unity-content-viewport
+                            VisualElement unity-content-container
+                              TsListRow
+                                TsIcon
+                                VisualElement text
+                                  TsText words "Stories"
+                                TsIcon
+                              TsListRow
+                                TsIcon
+                                VisualElement text
+                                  TsText words "Tours"
+                                TsIcon
+            VisualElement
+              TsText "PEEKFROM: PEEK ENDS AT T"
+              VisualElement sheet-stops-peek-stage
+                TsGlassSource
+                TsSheet sheet-stops-peek
+                  VisualElement surface
+                    VisualElement sheet-stops-peek-paper
+                      TsListRow sheet-stops-peek-head
+                        VisualElement text
+                          TsText words "Ribeira Palace"
+                          TsText "Royal · lost in 1755"
+                      TsScroll sheet-stops-peek-scroll
+                        VisualElement unity-content-and-vertical-scroll-container
+                          VisualElement unity-content-viewport
+                            VisualElement unity-content-container
+                              TsListRow
+                                TsIcon
+                                VisualElement text
+                                  TsText words "Stories"
+                                TsIcon
+                              TsListRow
+                                TsIcon
+                                VisualElement text
+                                  TsText words "Tours"
+                                TsIcon
+            VisualElement
+              TsText "TOPGAP: FULL LEAVES THE "
+              VisualElement sheet-stops-full-stage
+                TsGlassSource
+                TsSheet sheet-stops-full
+                  VisualElement surface
+                    VisualElement sheet-stops-full-paper
+                      TsListRow sheet-stops-full-head
+                        VisualElement text
+                          TsText words "Ribeira Palace"
+                          TsText "Royal · lost in 1755"
+                      TsScroll sheet-stops-full-scroll
+                        VisualElement unity-content-and-vertical-scroll-container
+                          VisualElement unity-content-viewport
+                            VisualElement unity-content-container
+                              TsListRow
+                                TsIcon
+                                VisualElement text
+                                  TsText words "Stories"
+                                TsIcon
+                              TsListRow
+                                TsIcon
+                                VisualElement text
+                                  TsText words "Tours"
+                                TsIcon
+            VisualElement
+              TsText "ONESTOP + SIDE: HELD SID"
+              VisualElement sheet-stops-side-stage
+                TsGlassSource
+                TsSheet sheet-stops-side
+                  VisualElement surface
+                    VisualElement sheet-stops-side-paper
+                      TsListRow sheet-stops-side-head
+                        VisualElement text
+                          TsText words "Ribeira Palace"
+                          TsText "Royal · lost in 1755"
+                      TsScroll sheet-stops-side-scroll
+                        VisualElement unity-content-and-vertical-scroll-container
+                          VisualElement unity-content-viewport
+                            VisualElement unity-content-container
+                              TsListRow
+                                TsIcon
+                                VisualElement text
+                                  TsText words "Stories"
+                                TsIcon
+                              TsListRow
+                                TsIcon
+                                VisualElement text
+                                  TsText words "Tours"
+                                TsIcon
+            VisualElement
+              TsText "GRABZONE: ONLY THE AREAS"
+              VisualElement sheet-stops-clear-stage
+                TsGlassSource
+                TsSheet sheet-stops-clear
+                  VisualElement surface
+                    VisualElement sheet-stops-clear-paper
+                      TsListRow sheet-stops-clear-head
+                        VisualElement text
+                          TsText words "Ribeira Palace"
+                          TsText "Royal · lost in 1755"
+                      TsScroll sheet-stops-clear-scroll
+                        VisualElement unity-content-and-vertical-scroll-container
+                          VisualElement unity-content-viewport
+                            VisualElement unity-content-container
+                              TsListRow
+                                TsIcon
+                                VisualElement text
+                                  TsText words "Stories"
+                                TsIcon
+                              TsListRow
+                                TsIcon
+                                VisualElement text
+                                  TsText words "Tours"
+                                TsIcon
+            VisualElement
+              TsText "TSSCROLL.GLIDEPAGE (U-CL"
+              VisualElement sheet-paged-stage
+                TsGlassSource
+                TsScroll sheet-paged
+                  VisualElement unity-content-and-vertical-scroll-container
+                    VisualElement unity-content-viewport
+                      VisualElement unity-content-container
+                        TsListRow
+                          TsIcon
+                          VisualElement text
+                            TsText words "About"
+                            TsText "The palace by the river"
+                          TsIcon
+                        TsListRow
+                          TsIcon
+                          VisualElement text
+                            TsText words "Stories"
+                            TsText "The great earthquake"
+                          TsIcon
+              VisualElement sheet-paged-reduced-stage
+                TsGlassSource
+                TsScroll sheet-paged-reduced
+                  VisualElement unity-content-and-vertical-scroll-container
+                    VisualElement unity-content-viewport
+                      VisualElement unity-content-container
+                        TsListRow
+                          TsIcon
+                          VisualElement text
+                            TsText words "About"
+                            TsText "The palace by the river"
+                          TsIcon
+                        TsListRow
+                          TsIcon
+                          VisualElement text
+                            TsText words "Stories"
+                            TsText "The great earthquake"
+                          TsIcon
+            VisualElement
+              TsText "SHEET PAGE ON THE SCREEN"
+              VisualElement sheet-page-screen
+                TsGlassSource
+                TsScreen sheet-page
+                  TsPanelBar sheet-page-head
+                    TsTopBar ts-topbar
+                      VisualElement ts-topbar-top
+                      VisualElement ts-topbar-row
+                        TsIconButton ts-topbar-close
+                          VisualElement disc
+                            TsIcon
+                          VisualElement hit
+                        VisualElement ts-topbar-head
+                          TsText ts-topbar-title "Animate"
+                        TsIconButton ts-topbar-where
+                          VisualElement disc
+                            TsIcon
+                          VisualElement hit
+                        TsChevron ts-topbar-back-chevron
+                          TsIconButton ts-topbar-back
+                            VisualElement disc
+                              TsIcon
+                            VisualElement hit
+                  VisualElement sheet-page-row
+                    VisualElement
+                      TsSegmented md10-wall-seg
+                        TsPressable segment-0
+                          TsText words "Wall"
+                          TsText count "3"
+                        TsPressable segment-1
+                          TsText words "Pictures"
+                          TsText count "4"
+                        TsPressable segment-2
+                          TsText words "3D"
+                          TsText count "1"
+                      TsField md10-wall-field
+                        VisualElement box
+                          VisualElement tools
+                          VisualElement words-box
+                            TsText words "<b>Any time</b>"
+                          TsIcon filter
+                  VisualElement sheet-page-content
+                    TsListRow page-row-1
+                      VisualElement picture
+                      VisualElement text
+                        TsText words "The earthquake"
+                        TsText "the whole wall · 1 Nov 1"
+                      TsIconButton page-row-1-play
+                        VisualElement disc
+                          TsIcon
+                        VisualElement hit
+                    TsListRow page-row-2
+                      VisualElement picture
+                      VisualElement text
+                        TsText words "The city rises again"
+                        TsText "the wall around it · 175"
+                      TsIconButton page-row-2-play
+                        VisualElement disc
+                          TsIcon
+                        VisualElement hit
+            VisualElement
+              TsText "SHEET PAGE IN THE WORLD:"
+              VisualElement sheet-page-world
+                TsGlassSource
+                TsScreen sheet-page
+                  TsPanelBar sheet-page-head
+                    TsTopBar ts-topbar
+                      VisualElement ts-topbar-top
+                      VisualElement ts-topbar-row
+                        TsIconButton ts-topbar-close
+                          VisualElement disc
+                            TsIcon
+                          VisualElement hit
+                        VisualElement ts-topbar-head
+                          TsText ts-topbar-title "Animate"
+                        TsIconButton ts-topbar-where
+                          VisualElement disc
+                            TsIcon
+                          VisualElement hit
+                        TsChevron ts-topbar-back-chevron
+                          TsIconButton ts-topbar-back
+                            VisualElement disc
+                              TsIcon
+                            VisualElement hit
+                  TsSheet sheet-page-dock
+                    VisualElement surface
+                      TsGrabber grabber
+                        VisualElement bar
+                      TsTopBar head
+                        VisualElement sheet-page-row
+                          VisualElement
+                            TsSegmented md10-wall-seg
+                              TsPressable segment-0
+                                TsText words "Wall"
+                                TsText count "3"
+                              TsPressable segment-1
+                                TsText words "Pictures"
+                                TsText count "4"
+                              TsPressable segment-2
+                                TsText words "3D"
+                                TsText count "1"
+                            TsField md10-wall-field
+                              VisualElement box
+                                VisualElement tools
+                                VisualElement words-box
+                                  TsText words "<b>Any time</b>"
+                                TsIcon filter
+                      VisualElement gap
+                      VisualElement body
+                        VisualElement sheet-page-content
+                          TsListRow page-row-1
+                            VisualElement picture
+                            VisualElement text
+                              TsText words "The earthquake"
+                              TsText "the whole wall · 1 Nov 1"
+                            TsIconButton page-row-1-play
+                              VisualElement disc
+                                TsIcon
+                              VisualElement hit
+                          TsListRow page-row-2
+                            VisualElement picture
+                            VisualElement text
+                              TsText words "The city rises again"
+                              TsText "the wall around it · 175"
+                            TsIconButton page-row-2-play
+                              VisualElement disc
+                                TsIcon
+                              VisualElement hit
+# screen
+UIDocumentRootElement TimeControl-container
+  VisualElement ts-time-root
+    TsChip ts-time-entry
+      TsText words "Through time"
+      VisualElement hit
+# screen
+UIDocumentRootElement WorldAidsDocument-container
+# screen
+UIDocumentRootElement TourStep-container
+  VisualElement ts-guide-root
+# screen
+UIDocumentRootElement PoiCard-container
+  TsSheet poi-card-layer
+    VisualElement poi-card
+      TsScroll poi-card-stack
+        VisualElement unity-content-and-vertical-scroll-container
+          VisualElement unity-content-viewport
+            VisualElement unity-content-container
+      VisualElement poi-card-bottom
+        VisualElement poi-card-footer
+      VisualElement poi-card-handle
+      VisualElement poi-card-header
+      TsTopBar poi-card-flow
+        VisualElement ts-topbar-top
+        VisualElement ts-topbar-row
+          TsIconButton poi-card-close
+            VisualElement disc
+              TsIcon
+            VisualElement hit
+          VisualElement ts-topbar-head
+            TsText ts-topbar-title "Ribeira Palace"
+    VisualElement poi-card-guide
+# screen
+UIDocumentRootElement SearchUI-container
+  TsScreen search-ui
+    VisualElement
+      VisualElement search-top
+        VisualElement search-row
+          TsField search-bar
+            VisualElement box
+              TsIcon glass
+              TextField search-field
+                TextInput unity-text-input
+                  TextElement
+              VisualElement tools
+                TsIconButton search-mic
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                TsIconButton search-filters
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+          VisualElement search-trailing
+            TsIconButton main-top-settings
+              VisualElement disc
+                TsIcon
+              VisualElement hit
+            TsIconButton main-top-arstatus
+              VisualElement disc
+                TsIcon
+                TsStatusDot dot
+              VisualElement hit

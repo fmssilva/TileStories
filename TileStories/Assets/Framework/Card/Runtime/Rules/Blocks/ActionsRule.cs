@@ -12,7 +12,7 @@ namespace TileStories.Card
     // differ by where they go: it says its target's heading first (Words).
     public static class ActionsRule
     {
-        public readonly struct Button
+        public readonly struct ActionButton
         {
             // The authored row (0-based), its action, the words the row itself carries ("" when it has none) and, for Open Block, the
             // key of the block it moves the card to ("" for every other action)
@@ -21,7 +21,7 @@ namespace TileStories.Card
             public readonly string Words;
             public readonly string Target;
 
-            public Button(int row, string action, string words, string target = "")
+            public ActionButton(int row, string action, string words, string target = "")
             {
                 Row = row;
                 Action = action;
@@ -43,9 +43,9 @@ namespace TileStories.Card
 
         // The buttons a block in `variant` draws, in order. `jumpTargets`: the blocks the card can scroll to (null = none: no Open Block
         // button is drawn)
-        public static List<Button> Buttons(BlockFieldReader read, string variant, ICollection<string> jumpTargets)
+        public static List<ActionButton> Buttons(BlockFieldReader read, string variant, ICollection<string> jumpTargets)
         {
-            var buttons = new List<Button>();
+            var buttons = new List<ActionButton>();
             bool onlyOne = variant == BuiltInBlocks.ActionsStickyCta;
             var rows = read.Items(BuiltInBlocks.ActionsItemsField);
             for (int row = 0; row < rows.Count; row++)
@@ -55,14 +55,14 @@ namespace TileStories.Card
                 if (!IsKnown(action)) continue;
                 string target = action == BuiltInBlocks.ActionOpenBlock ? read.ItemValue(rows[row], BuiltInBlocks.ActionsTargetField) : "";
                 if (action == BuiltInBlocks.ActionOpenBlock && (jumpTargets == null || !jumpTargets.Contains(target))) continue;
-                buttons.Add(new Button(row, action, read.ItemText(rows[row], BuiltInBlocks.ActionsLabelField), target));
+                buttons.Add(new ActionButton(row, action, read.ItemText(rows[row], BuiltInBlocks.ActionsLabelField), target));
             }
             return buttons;
         }
 
         // What a button says: its own words, else (Open Block) the heading of the block it opens on `poi`'s card, else its action's card
         // text in `strings` ("" when there is none)
-        public static string Words(Button button, POIData poi, WordAt at, CardStrings strings)
+        public static string Words(ActionButton button, POIData poi, WordAt at, CardStrings strings)
         {
             if (button.Words.Length > 0) return button.Words;
             if (button.Action == BuiltInBlocks.ActionOpenBlock)

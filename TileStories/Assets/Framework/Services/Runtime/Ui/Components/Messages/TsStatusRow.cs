@@ -11,19 +11,19 @@ namespace TileStories.Services
         public TsStatusRow(string icon, string status, string eyebrow, string title, Action closed = null)
         {
             AddToClassList(Block);
-            Disc = new TsIconButton(icon, "glass", "m") { name = "statusrow-disc", Status = status };
+            Disc = new TsIconButton(icon) { name = "statusrow-disc", Status = status };
             Disc.AddToClassList(Block + "__disc");
             Add(Disc);
             var words = new VisualElement { name = "statusrow-words", pickingMode = PickingMode.Ignore };
             words.AddToClassList(Block + "__words");
-            Eyebrow = new TsText(eyebrow, "key") { name = "statusrow-eyebrow", Weight = "bold" };
+            Eyebrow = new TsText(eyebrow, "key-label") { name = "statusrow-eyebrow" };
             Eyebrow.AddToClassList(Block + "__eyebrow");
             words.Add(Eyebrow);
             Title = new TsText(title, "label") { name = "statusrow-title" };
             Title.AddToClassList(Block + "__title");
             words.Add(Title);
             Add(words);
-            Close = new TsIconButton(TsIcons.Close, "glass", "s", () => closed?.Invoke()) { name = "statusrow-close" };
+            Close = new TsIconButton(TsIcons.Close, clicked: () => closed?.Invoke()) { Minor = true, name = "statusrow-close" };
             Close.AddToClassList(Block + "__close");
             Add(Close);
         }

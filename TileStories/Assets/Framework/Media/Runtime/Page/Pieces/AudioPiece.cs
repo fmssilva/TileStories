@@ -94,7 +94,6 @@ namespace TileStories.Media
             Root.Add(Effect);
             Wave = new TsVoiceWave { name = "wave", pickingMode = PickingMode.Ignore };
             TsStage.Wave(Wave);
-            Wave.AddToClassList(TsVoiceWave.AccentClass);
             Root.Add(Wave);
         }
 

@@ -1,4 +1,4 @@
-// The Divider: the kit's one separator, five levels from plain to artistic.
+﻿// The Divider: the kit's one separator, five levels from plain to artistic.
 // track (line) · light (hair + centre glow; Fine = the top-bar seam, A) · symbol (fading arms round a kit symbol) · tiles (tile row, mosaic, fine mosaic or a picture strip) ·
 // flourish (curls + centre symbol, drawn in). Strong: a heavier track; a track with an Ink is painted in it. Motion only through UiMotion (U-KIT-SEP-1).
 using System;
@@ -95,6 +95,8 @@ namespace TileStories.Services
         [UxmlAttribute] public bool Fine { get => _fine; set { _fine = value; Size(); } }
         [UxmlAttribute] public bool Strong { get => ClassListContains(StrongClass); set => EnableInClassList(StrongClass, value); }
         public string Ink { get => _ink; set { _inked = !string.IsNullOrEmpty(value); _ink = _inked ? value : DefaultInk; EnableInClassList(InkedClass, _inked); Size(); } }
+        // data, not look: the colour the author gave the section or element (its family token); the kit paints the line in it
+        public string Colour { get => _inked ? _ink : null; set => Ink = value; }
         public string Paper { get => _paper; set { _paper = string.IsNullOrEmpty(value) ? DefaultPaper : value; Size(); } }
         public string SymbolName { get => _symbol; set { _symbol = string.IsNullOrEmpty(value) ? null : value; Size(); } }
         public string Pattern { get => _pattern; set { _pattern = Array.IndexOf(Patterns, value) >= 0 ? value : null; Size(); } }

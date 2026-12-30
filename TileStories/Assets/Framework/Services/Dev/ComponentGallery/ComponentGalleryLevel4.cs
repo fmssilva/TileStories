@@ -1,7 +1,6 @@
-﻿// The App tab's level-4 demo: the kit's real bars and rows.
+﻿// The App tab's level-4 demo: the kit's real bars and rows, each built as a client builds it (content only, the kit's default look).
 // At the decided prints' places (r3_d4_componentes): the card bar over the level-3 screen, the parts page and the 4 top bars pages:
-// each bar in a full-width host a phone top tall (title, path, buttons; filters, card, dock; a scrolled PageView; large, 2-line, max and hold overrides, onboarding).
-using System;
+// each bar in a full-width host a phone top tall (title, path, buttons; filters, card, dock; a scrolled PageView; large, 2-line, max and hold, onboarding).
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine.UIElements;
@@ -19,28 +18,31 @@ namespace TileStories.DevTools
         public static readonly (string words, string icon, string group)[] Sections =
             { ("About", "info", "about"), ("Stories", "book", "stories"), ("Media", "image", "media"), ("Games", "star", "play"), ("Visit", "pin", "visit") };
 
-        public static TsNavBar CardBar(float x, float y, float w, int chosen, string name = "navbar")
+        // A bar's items as a client gives them: words, icon, group and its colour token (data); the kit derives every look token
+        public static List<TsNavBar.ItemLook> CardItems(IEnumerable<(string words, string icon, string group)> sections = null)
+        {
+            var items = new List<TsNavBar.ItemLook> { new() { Words = "Guide", Icon = TsIcons.Spark, SelectedIcon = TsIcons.Spark } }; // as the card's bar: the Guide an action (NavBarView.ActionLook)
+            foreach (var (words, icon, group) in sections ?? Sections)
+                items.Add(new TsNavBar.ItemLook { Words = words, Icon = icon, SelectedIcon = icon, Group = group, Colour = ButtonStateRule.FamilyToken(group) });
+            return items;
+        }
+
+        public static List<TsNavBar.ItemLook> MainItems(bool you = true)
         {
             var items = new List<TsNavBar.ItemLook>
             {
-                new() { Words = "Guide", Icon = "spark", SelectedIcon = "spark", IconToken = TsNavBar.GuideStar, ChosenToken = "--ts-accent", Guide = true },
+                new() { Words = "Explore", Icon = TsIcons.Explore, SelectedIcon = TsIcons.Explore },
+                new() { Words = "Guide", Icon = TsIcons.Spark, SelectedIcon = TsIcons.Spark }, // as the main bar builds it (MainScreenHost)
             };
-            foreach (var (words, icon, group) in Sections)
-            {
-                string token = ButtonStateRule.FamilyToken(group);
-                items.Add(new TsNavBar.ItemLook { Words = words, Icon = icon, SelectedIcon = icon, IconToken = token, ChosenToken = token, Group = group });
-            }
-            return Bar(name, x, y, w, items, chosen, -1);
+            if (you) items.Add(new TsNavBar.ItemLook { Words = "You", Icon = TsIcons.You, SelectedIcon = TsIcons.You });
+            return items;
         }
 
-        public static TsNavBar MainBar(float x, float y, float w, bool guideOpen, string name = "mainbar")
-        {
-            var items = new List<TsNavBar.ItemLook>();
-            foreach (var (words, icon) in new[] { ("Explore", "list"), ("Guide", "spark"), ("You", "user") })
-                items.Add(new TsNavBar.ItemLook { Words = words, Icon = icon, SelectedIcon = icon, IconToken = NavBarLookRule.IconToken(NavBarLookRule.IconNeutral, "--ts-accent"),
-                    ChosenToken = "--ts-accent" });
-            return Bar(name, x, y, w, items, guideOpen ? 1 : -1, 1);
-        }
+        // the Guide lit as the card's bar lights it (NavBarView.ShowGuide), so the demo is the app's bar (W4c)
+        public static TsNavBar CardBar(float x, float y, float w, int chosen, string name = "navbar") =>
+            Bar(name, x, y, w, CardItems(), chosen, TsNavBar.AppHighlight == TsNavBar.HighlightOne ? 0 : -1);
+
+        public static TsNavBar MainBar(float x, float y, float w, bool guideOpen, string name = "mainbar") => Bar(name, x, y, w, MainItems(), guideOpen ? 1 : -1, 1);
 
         private static TsNavBar Bar(string name, float x, float y, float w, List<TsNavBar.ItemLook> items, int chosen, int lit)
         {
@@ -51,7 +53,7 @@ namespace TileStories.DevTools
             bar.style.top = y;
             bar.RegisterCallback<AttachToPanelEvent>(_ =>
             {
-                bar.Show(TsNavBar.WorldLook(), items);
+                bar.Show(items);
                 if (lit >= 0) bar.Highlight(lit);
                 bar.Choose(chosen);
             });
@@ -65,9 +67,6 @@ namespace TileStories.DevTools
             top.SetEnd(false, false);
             top.AddTrail(TsTopBar.Slot("map", "m"));
             top.AddTrail(TsTopBar.Slot("down", "m"));
-            top.SetDiscs("m");
-            var field = new TsField("search", "Search or ask") { name = "search", Context = "chrome" };
-            top.Search(field, () => { }, "Filters", new VisualElement[] { TsTopBar.Slot("gear", "m"), TsTopBar.Slot("scan", "m") });
             top.style.position = Position.Absolute;
             top.style.left = 0f;
             top.style.top = TopAt;
@@ -94,15 +93,15 @@ namespace TileStories.DevTools
 
         public static TsCommandRows Commands(float x, float y, float w)
         {
-            var commands = new TsCommandRows { name = "commands", Form = TsCommandRows.Floors };
+            var commands = new TsCommandRows { name = "commands" };
             commands.ShowProgress(0.22f);
-            commands.Item.Add(TsTransport.Key("back10", null, "m", "commands-back10"));
-            commands.Item.Add(TsTransport.Key("play", null, "m", "commands-play"));
-            commands.Item.Add(TsTransport.Key("fwd10", null, "m", "commands-fwd10"));
+            commands.Item.Add(TsTransport.Key("back10", null, name: "commands-back10"));
+            commands.Item.Add(TsTransport.Key("play", null, name: "commands-play"));
+            commands.Item.Add(TsTransport.Key("fwd10", null, name: "commands-fwd10"));
             commands.Item.Add(new TsText("0:12 / 0:55", "label") { name = "commands-time", Weight = "bold" });
-            commands.Item.Add(new TsIconButton("cc", "glass", "m") { name = "commands-captions" });
+            commands.Item.Add(new TsIconButton("cc") { name = "commands-captions" });
             foreach (var (glyph, cta) in new[] { ("film", false), ("wand", false), ("map", true), ("expand", false) })
-                commands.AddSlot(new TsIconButton(glyph, "glass", "m") { Cta = cta, name = "commands-slot-" + glyph });
+                commands.AddSlot(new TsIconButton(glyph) { Cta = cta, name = "commands-slot-" + glyph });
             commands.style.position = Position.Absolute;
             commands.style.left = x;
             commands.style.top = y;
@@ -236,8 +235,8 @@ namespace TileStories.DevTools
                 var card = new TsTopBar(() => { }, () => { }, () => { }, () => { }, () => { }) { name = "top-card" };
                 card.SetTitle("Ribeira Palace");
                 card.SetEnd(false, true);
-                card.OverMedia = true;
                 card.SetLook(true, false);
+                card.TitleIn = false; // as the card's head at rest: the hero's own title is in view, so the bar's is out (HeroRule.BarShowsTitle)
                 hosts["top-card"].Add(card);
                 var dock = new TsTopBar(() => { }, () => { }, () => { }, () => { }, () => { }) { name = "top-dock" };
                 dock.SetTitle("Ribeira Palace");
@@ -248,19 +247,19 @@ namespace TileStories.DevTools
             }
             else if (page == Page.DemoTopBarsPage)
             {
-                var view = new PageView(screen, "top-page-view", "top-page-body");
+                // the app's page over content (the card's full page, TakeoverView): the kit scroll page over a PageView, its body inset by the kit
+                var over = TsScrollPage.Over(screen, "top-page-view");
+                var view = over.View;
                 view.Bar.name = "top-page";
                 view.Bar.SetTitle("The royal procession");
                 view.Bar.SetEnd(true, false);
                 view.Bar.Path.Use(() => new DemoPathRouter("Ribeira Palace", "Media"));
-                view.Root.ScreenForm = TsScreen.PageForm;
-                var scroll = new TsScroll { name = "top-page-scroll" };
-                scroll.style.flexGrow = 1f;
+                var scroll = over.Scroll;
+                scroll.name = "top-page-scroll";
                 for (int round = 0; round < 2; round++)
                 foreach (var (words, line, icon) in new[] { ("Ribeira Palace", "12 things to see", "grid"), ("The great earthquake", "1 November 1755", "clock"), ("The new square", "Pombaline", "compass"),
                     ("The river gate", "Where the king landed", "pin"), ("The cathedral", "Sé de Lisboa", "book"), ("The tiles", "Blue and white, 1720", "image"), ("The crowd", "Who walked behind", "star") })
-                    scroll.Add(new TsListRow(words, line, icon) { Trailing = new TsIcon(TsIcons.Forward) });
-                view.Page.Add(scroll);
+                    over.Body.Add(new TsListRow(words, line, icon) { Trailing = new TsIcon(TsIcons.Forward) });
                 view.Root.style.display = DisplayStyle.Flex;
                 void Scrolled(GeometryChangedEvent _)
                 {

@@ -78,9 +78,9 @@ namespace TileStories.Card
         public void Bind(TsMini mini)
         {
             _mini = mini;
-            _play = new TsIconButton(TsIcons.Play, "glass", "s", OnPlay) { name = AudioButtonName, Form = ButtonStateRule.FormChecked };
+            _play = new TsIconButton(TsIcons.Play, clicked: OnPlay) { name = AudioButtonName, Toggle = true };
             mini.Controls.Add(_play);
-            _guide = new TsAvatarButton(AvatarBadgeRule.S, OnGuide) { name = GuideButtonName, State = AvatarState.Cta };
+            _guide = new TsAvatarButton(clicked: OnGuide) { name = GuideButtonName, State = AvatarState.Cta };
             _guide.AddToClassList(GuideButtonClass);
             _guide.tooltip = AppWords.Get("main_bar_guide");
             PoiCardHost.DressGuideFace?.Invoke(_guide.Face);

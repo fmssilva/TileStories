@@ -27,15 +27,7 @@ namespace TileStories.Editor.Tests
 
         public static readonly Dictionary<string, (int count, string owner)> Allowed = new()
         {
-            ["Assets/Framework/Card/Runtime/Blocks/Media/Media.uss"] = (2, "A10"),
-            ["Assets/Framework/Card/Runtime/Sheet/Screen/CardParts.uss"] = (2, "A7"),
-            ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss"] = (2, "A6"),
-            ["Assets/Framework/Find/Runtime/Screen/Filter/FilterTrayView.cs"] = (2, "A14"),
-            ["Assets/Framework/Find/Runtime/Screen/Results/ResultsListView.cs"] = (1, "A14"),
-            ["Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss"] = (2, "A14"),
             ["Assets/Framework/Services/Runtime/Ui/Components/Controls/TsSlider.cs"] = (1, "K10: the kit's slider wraps Unity's Slider (its one owner)"),
-            ["Assets/Framework/WallTime/Runtime/Control/Screen/TimeControl.uss"] = (1, "A13"),
-            ["Assets/Framework/WallTime/Runtime/Control/Screen/TimeControlView.cs"] = (2, "A13"),
         };
 
         private static HashSet<string> _kitBlocks;

@@ -23,7 +23,6 @@ namespace TileStories.Card
             ElementStyle.Init(Root, kind);
             Text = new TsText("", RoleOf(kind)) { name = "ts-el-text", enableRichText = true, pickingMode = PickingMode.Ignore };
             Text.AddToClassList("ts-el__text");
-            if (kind == BuiltInElements.Title) Text.Weight = "bold";
             if (kind != BuiltInElements.Eyebrow) Text.AddToClassList(ElementStyle.DisplayClass);
             Root.Add(Text);
             _tint = new NavTint(Root);

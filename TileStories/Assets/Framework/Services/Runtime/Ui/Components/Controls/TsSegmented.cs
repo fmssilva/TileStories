@@ -1,5 +1,6 @@
 // The Segmented control: two to five exclusive segments, the chosen one marked.
 // In a row it gives up side room down to its words; compact, it draws no Playful brush (Q4, 21 Dec).
+// Its chosen key is drawn per look by default (auto: the App tab demo's and every client's choice, U-KIT-ONE-LOOK 29 Dec).
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -16,16 +17,16 @@ namespace TileStories.Services
 
         private readonly List<Button> _items = new();
         private int _chosen;
-        private string _selected = "thumb";
+        private string _selected = "auto";
         private string _size = "regular";
 
         public event Action<int> Picked;
 
         public TsSegmented() : this(new[] { "One", "Two" }) { }
 
-        public TsSegmented(IReadOnlyList<string> words, int chosen = 0, string selected = "thumb") : this(words, null, chosen, selected) { }
+        public TsSegmented(IReadOnlyList<string> words, int chosen = 0, string selected = "auto") : this(words, null, chosen, selected) { }
 
-        public TsSegmented(IReadOnlyList<string> words, IReadOnlyList<int> counts, int chosen = 0, string selected = "thumb")
+        public TsSegmented(IReadOnlyList<string> words, IReadOnlyList<int> counts, int chosen = 0, string selected = "auto")
         {
             AddToClassList(Block);
             TsParts.AddFrameAndRing(this);
@@ -50,7 +51,7 @@ namespace TileStories.Services
             get => _selected;
             set
             {
-                _selected = Array.IndexOf(Selections, value) >= 0 ? value : "thumb";
+                _selected = Array.IndexOf(Selections, value) >= 0 ? value : "auto";
                 TsParts.Option(this, Block, "selected", Selections, _selected);
             }
         }
@@ -95,7 +96,7 @@ namespace TileStories.Services
             var brush = _size == "compact" ? LineMark.Brushless : LineMark.None;
             if (!ButtonStates.Wear(this, this, WellPick, more: brush)) return;
             for (int i = 0; i < _items.Count; i++)
-                if (i == _chosen) ButtonStates.Wear(_items[i], _items[i], KeyPick, more: brush);
+                if (i == _chosen) { ButtonStates.Wear(_items[i], _items[i], KeyPick, more: brush); TsSurface.Solid(_items[i], true); }
                 else TsSurface.Bare(_items[i]);
         }
 
@@ -119,7 +120,7 @@ namespace TileStories.Services
             TsParts.Pill(item);
             item.Add(new TsVolume { name = "volume" });
             item.Add(new TsIcon(TsIcons.Check) { name = "check", Bold = true });
-            var label = new TsText(words, "chip") { UnityBox = true, name = "words", pickingMode = PickingMode.Ignore, Weight = "bold" };
+            var label = new TsText(words, "chip-label") { UnityBox = true, name = "words", pickingMode = PickingMode.Ignore };
             label.AddToClassList(Block + "__words");
             item.Add(label);
             var number = new TsText("", "small") { UnityBox = true, name = "count", pickingMode = PickingMode.Ignore };
@@ -133,9 +134,7 @@ namespace TileStories.Services
         private void Fit()
         {
             if (panel == null || IsList) return;
-            bool free = style.width.keyword == StyleKeyword.Null && (resolvedStyle.position == Position.Absolute
-                || (parent != null && parent.resolvedStyle.flexDirection == FlexDirection.Row));
-            if (free) { KeepWords(); return; }
+            if (Hugged()) { KeepWords(); return; }
             if (_size == "compact") return;
             foreach (var item in _items)
             {
@@ -150,6 +149,19 @@ namespace TileStories.Services
                     return;
                 }
             }
+        }
+
+        // Its width comes from its words: placed on its own, in a row, or in a slot a row sizes by its content (a top bar's trail, the
+        // entry pages' EN/PT); never squeezed into a one-letter list there (U-KIT-LAYERS W4c walk: «EP/NT»).
+        private bool Hugged()
+        {
+            if (style.width.keyword != StyleKeyword.Null) return false;
+            if (resolvedStyle.position == Position.Absolute) return true;
+            if (parent == null) return false;
+            if (parent.resolvedStyle.flexDirection == FlexDirection.Row) return true;
+            var row = parent.parent;
+            return row != null && row.resolvedStyle.flexDirection == FlexDirection.Row && parent.style.width.keyword == StyleKeyword.Null
+                && parent.resolvedStyle.flexGrow <= 0f && parent.resolvedStyle.position != Position.Absolute;
         }
 
         private void KeepWords()

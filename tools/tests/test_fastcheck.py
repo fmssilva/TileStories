@@ -230,7 +230,7 @@ class TokenLintTests(unittest.TestCase):
         self.assertTrue(any("--ts-progress-track defined twice" in p for p in problems), problems)
 
     def test_the_prefixes(self):
-        for name in ("--ts-mat-glass", "--ts-surf-raised-n1-face", "--ts-line-outline", "--ts-el-disc-cta", "--ts-cmp-navbar-body", "--ts-family-about", "--ts-ink-2"):
+        for name in ("--ts-mat-glass", "--ts-surf-glass-tint", "--ts-line-outline", "--ts-el-disc-cta", "--ts-cmp-navbar-body", "--ts-family-about", "--ts-ink-2"):
             self.assertTrue(token_lint.allowed(name), name)
         for name in ("--ts-foo-bar", "--ts-glass-panel", "--ts-navbar-height"):
             self.assertFalse(token_lint.allowed(name), name)
@@ -239,7 +239,8 @@ class TokenLintTests(unittest.TestCase):
         old, families = token_lint.old_names()
         self.assertIn("--ts-glass-panel", old)
         self.assertIn("--ts-hand-bold", old)
-        self.assertNotIn("--ts-surf-raised-n1-face", old)
+        self.assertIn("--ts-surf-raised-n1-face", old, "a derived glass face is an old name (U-KIT-ONE-LOOK: the glass opacity once)")
+        self.assertNotIn("--ts-surf-glass-tint", old)
         self.assertIn("--ts-role-", families, "a family row bans its prefix")
         self.assertNotIn("--ts-glint-", families, "...unless valores rows still hold names of it (--ts-glint-line)")
 

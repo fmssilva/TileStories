@@ -128,7 +128,7 @@ namespace TileStories.Guide
             }
             else
             {
-                float e = u < 0.5f ? 4f * u * u * u : 1f - Mathf.Pow(-2f * u + 2f, 3f) * 0.5f;
+                float e = DemoHandRule.InOutCubic(u);
                 at = Bezier(e);
                 scale = e < 0.5f ? Mathf.Lerp(1f, MascotPresence.MidScale, e * 2f) : Mathf.Lerp(MascotPresence.MidScale, 0.3f, (e - 0.5f) * 2f);
                 alpha = e < 0.8f ? 1f : 1f - (e - 0.8f) / 0.2f;

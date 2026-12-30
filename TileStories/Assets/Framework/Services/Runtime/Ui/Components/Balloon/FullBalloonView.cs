@@ -15,12 +15,12 @@ namespace TileStories.Services
 
         private readonly VisualElement _line = new() { name = "full-balloon-line", pickingMode = PickingMode.Ignore };
         private readonly VisualElement _tape = new() { name = "full-balloon-tape", pickingMode = PickingMode.Ignore };
-        private readonly TsText _words = new("", "caption") { UnityBox = true, name = "full-balloon-words", pickingMode = PickingMode.Ignore, Weight = "bold" };
+        private readonly TsText _words = new("", "caption-label") { UnityBox = true, name = "full-balloon-words", pickingMode = PickingMode.Ignore };
         private readonly VisualElement _inside = new() { name = "full-balloon-inside", pickingMode = PickingMode.Ignore };
-        private readonly TsText _eyebrow = new("", "label") { Weight = "bold", UnityBox = true, name = "full-balloon-eyebrow", pickingMode = PickingMode.Ignore };
-        private readonly TsText _date = new("", "label") { Weight = "bold", UnityBox = true, name = "full-balloon-date", pickingMode = PickingMode.Ignore };
+        private readonly TsText _eyebrow = new("", "label") { UnityBox = true, name = "full-balloon-eyebrow", pickingMode = PickingMode.Ignore };
+        private readonly TsText _date = new("", "label") { UnityBox = true, name = "full-balloon-date", pickingMode = PickingMode.Ignore };
         private readonly VisualElement _nameTape = new() { name = "full-balloon-name-tape", pickingMode = PickingMode.Ignore };
-        private readonly TsText _name = new("", "title") { UnityBox = true, name = "full-balloon-name", pickingMode = PickingMode.Ignore, Weight = "bold" };
+        private readonly TsText _name = new("", "title-label") { UnityBox = true, name = "full-balloon-name", pickingMode = PickingMode.Ignore };
         private readonly VisualElement _eyebrowRow = new() { name = "full-balloon-eyebrow-row", pickingMode = PickingMode.Ignore };
         private readonly TsIcon _eyebrowIcon = new("") { name = "full-balloon-eyebrow-icon", pickingMode = PickingMode.Ignore };
         private readonly VisualElement _thumb = new() { name = "full-balloon-thumb", pickingMode = PickingMode.Ignore };
@@ -116,7 +116,7 @@ namespace TileStories.Services
                 hue = family;
                 face = theme.TryPick(ComponentPicks.PinFace, out string words) ? FullBalloonRule.PinFace(family, words) : family;
             }
-            else if (pin && theme.TryColour(PickFace(), out var worn)) face = worn;
+            else if (pin && SurfaceRule.TryFace(theme, PickFace(), out var worn)) face = worn;
             if (face.HasValue && Balloon is TsIconButton disc) disc.FaceHeld = true;
             var frame = Face.Q<TsRoughFrame>("frame");
             if (frame != null) frame.FaceOverride = face;
@@ -264,7 +264,7 @@ namespace TileStories.Services
 
         private void Inks()
         {
-            if (ThemeController.TryResolverFor(this, out var theme) && TsSurface.LookOf(_tape) is { } look && theme.TryColour(look.Face, out var face)) TapeFace = face;
+            if (ThemeController.TryResolverFor(this, out var theme) && TsSurface.LookOf(_tape) is { } look && (look.Glass ? SurfaceRule.TryGlass(theme, look.Face, out var face) : theme.TryColour(look.Face, out face))) TapeFace = face;
             TapeInk = _words.resolvedStyle.color;
         }
 

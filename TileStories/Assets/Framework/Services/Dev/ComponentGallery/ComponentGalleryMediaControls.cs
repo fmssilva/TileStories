@@ -13,7 +13,7 @@ namespace TileStories.DevTools
 
         public static VisualElement Build(Texture2D backdrop)
         {
-            var page = new ScrollView(ScrollViewMode.Vertical) { verticalScrollerVisibility = ScrollerVisibility.Hidden, horizontalScrollerVisibility = ScrollerVisibility.Hidden };
+            var page = new TsScroll();
             page.AddToClassList("cg-page");
             page.Add(Section("md-10: the head row, compact (on the kit's glass panel)", Plate(Head("Grid", "Timeline", "All" + Dot + "12", Dot + "all time" + Dot + "story", "md10-media")),
                 Plate(Head3()), Plate(Head("List", "Timeline", "All" + Dot + "5", Dot + "the wall around it", "md10-animate"))));
@@ -32,14 +32,14 @@ namespace TileStories.DevTools
 
         internal static VisualElement Head(string a, string b, string lead, string rest, string name)
         {
-            var seg = new TsSegmented(new[] { a, b }, 0, "auto") { Size = "compact", name = name + "-seg" };
-            var field = new TsField("button") { Lead = lead, Rest = rest, Size = "compact", name = name + "-field" };
+            var seg = new TsSegmented(new[] { a, b }, 0) { name = name + "-seg" };
+            var field = new TsField("button") { Lead = lead, Rest = rest, name = name + "-field" };
             return El("cg-md-head", seg, field);
         }
 
         private static TsPanel Plate(VisualElement row)
         {
-            var plate = new TsPanel("glass");
+            var plate = new TsPanel();
             plate.AddToClassList("cg-md-plate");
             plate.Add(row);
             return plate;
@@ -47,22 +47,22 @@ namespace TileStories.DevTools
 
         internal static VisualElement Head3()
         {
-            var seg = new TsSegmented(new[] { "Wall", "Pictures", "3D" }, new[] { 3, 4, 1 }, 0, "auto") { Size = "compact", name = "md10-wall-seg" };
-            var field = new TsField("button") { Lead = "Any time", Size = "compact", name = "md10-wall-field" };
+            var seg = new TsSegmented(new[] { "Wall", "Pictures", "3D" }, new[] { 3, 4, 1 }, 0) { name = "md10-wall-seg" };
+            var field = new TsField("button") { Lead = "Any time", name = "md10-wall-field" };
             return El("cg-md-head", seg, field);
         }
 
         private static TsField Field(string name, bool pressed, bool chosen, bool open)
         {
-            var f = new TsField("button") { name = name, Lead = "All" + Dot + "12", Rest = Dot + "all time" + Dot + "story", Size = "compact", Chosen = chosen, Open = open };
+            var f = new TsField("button") { name = name, Lead = "All" + Dot + "12", Rest = Dot + "all time" + Dot + "story", Chosen = chosen, Open = open };
             f.ShowPressed = pressed;
             return f;
         }
 
         private static VisualElement Open()
         {
-            var head = El("cg-md-head", new TsSegmented(new[] { "Grid", "Timeline" }, 0, "auto") { Size = "compact" },
-                new TsField("button") { name = "md22-field", Lead = "All" + Dot + "12", Size = "compact", Open = true });
+            var head = El("cg-md-head", new TsSegmented(new[] { "Grid", "Timeline" }, 0),
+                new TsField("button") { name = "md22-field", Lead = "All" + Dot + "12", Open = true });
             var sub = new SubRowView { Shown = true, Head = true, name = "md22-subrow" };
             foreach (var (words, icon) in new[] { ("All", TsIcons.Grid), ("3D", TsIcons.Model3d), ("360\u00b0", TsIcons.View360), ("Animations", TsIcons.Animate), ("Then & now", TsIcons.Compare), ("Photos", TsIcons.Media) })
                 sub.AddKind(words, icon);
@@ -74,7 +74,7 @@ namespace TileStories.DevTools
             sub.MomentDot = 2;
             var inner = sub.AddInner("1 NOVEMBER 1755" + Dot + "4");
             inner.Add(Line(new TsText("9:40", "caption"), new TsText("10:00", "caption"), new TsText("11:00", "caption"), new TsText("2 Nov", "caption")));
-            var panel = new TsPanel("glass") { name = "md22-panel" };
+            var panel = new TsPanel() { name = "md22-panel" };
             panel.AddToClassList("cg-md-panel");
             panel.Add(head);
             panel.Add(sub);
@@ -107,7 +107,7 @@ namespace TileStories.DevTools
             var moving = Line();
             foreach (var (function, words, key) in new[] { (TsIcons.Animate, "Animate", "animate"), (TsIcons.Compose, "Compose", "compose"), (TsIcons.OnTheWall, "On the wall", "onWall") })
             {
-                var b = new TsIconButton(function, "glass", "m") { Label = words, name = "animated-" + key };
+                var b = new TsIconButton(function) { Label = words, name = "animated-" + key };
                 b.Animate(function);
                 moving.Add(b);
             }
@@ -173,6 +173,6 @@ namespace TileStories.DevTools
 
         private static VisualElement Line(params VisualElement[] kids) => El("cg-line", kids);
 
-        private static VisualElement Cell(string under, VisualElement part) => El("cg-cell", part, new TsText(under, "caption"));
+        private static VisualElement Cell(string under, VisualElement part) => El("cg-cell", part, ComponentGalleryPages.Under(under));
     }
 }

@@ -341,7 +341,7 @@ namespace TileStories.LivingRoom.Tests
             StringAssert.DoesNotMatch(@"\d+(\.\d+)?(px|%|em|deg|s)\b", uss, "no literal size");
             StringAssert.DoesNotMatch(@"#[0-9a-fA-F]{3,8}\b|rgba?\(", uss, "no literal colour");
             var used = Regex.Matches(uss, @"var\((--[a-z0-9-]+)\)").Cast<Match>().Select(m => m.Groups[1].Value).Distinct().ToList();
-            Assert.Greater(used.Count, 5, "not vacuous: the sheet is written with tokens");
+            Assert.Greater(used.Count, 3, "not vacuous: the sheet is written with tokens (layout only since U-KIT-LAYERS)");
             foreach (string token in used)
             {
                 StringAssert.StartsWith("--ts-", token);

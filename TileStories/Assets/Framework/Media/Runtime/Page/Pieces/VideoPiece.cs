@@ -35,7 +35,6 @@ namespace TileStories.Media
             Frame.style.display = DisplayStyle.None;
             Root.Add(Frame);
             Caption = new TsBadge("", "caption") { name = "caption" };
-            Caption.Text.Align = "center";
             TsStage.Caption(Caption);
             Root.Add(Caption);
             CaptionsOn = captionsOn;

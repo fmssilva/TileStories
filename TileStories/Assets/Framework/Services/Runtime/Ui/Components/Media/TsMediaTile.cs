@@ -45,13 +45,14 @@ namespace TileStories.Services
             Live.AddToClassList(Block + "__live");
             Add(Live);
             ShowLive(null);
-            Tag = new TsBadge("", "tag") { name = "tag", Glass = true };
+            Tag = new TsBadge("") { name = "tag" };
             Tag.AddToClassList(Block + "__tag");
             Add(Tag);
-            Chip = new TsBadge("", "tag") { name = "chip" };
+            Chip = new TsBadge("") { name = "chip" };
             Chip.AddToClassList(Block + "__chip");
             Add(Chip);
             ShowTag("");
+            ShowChip("", ""); // no words, no chip: an empty badge drew a dark blob at the tile's foot
         }
 
         [UxmlAttribute] public string Shape { get => _shape; set { _shape = Array.IndexOf(Shapes, value) >= 0 ? value : "square"; EnableInClassList(Block + "--big", _shape == "big"); EnableInClassList(Block + "--wide", _shape == "wide"); if (Wide != null) Wide.style.display = _shape == "wide" ? DisplayStyle.Flex : DisplayStyle.None; } }
@@ -85,7 +86,7 @@ namespace TileStories.Services
             }
         }
 
-        [UxmlAttribute] public bool Mark { get => ClassListContains(Block + "--mark"); set { EnableInClassList(Block + "--mark", value); Chip.Glass = value; } }
+        [UxmlAttribute] public bool Mark { get => ClassListContains(Block + "--mark"); set { EnableInClassList(Block + "--mark", value); } }
 
         public void SetPicture(Texture2D picture, Vector2? focus = null)
         {
@@ -134,10 +135,10 @@ namespace TileStories.Services
         private void Parts()
         {
             if (Play != null) return;
-            Play = new TsIconButton(TsIcons.Play, "solid", "l") { name = "play", pickingMode = PickingMode.Ignore, focusable = false };
+            Play = new TsIconButton(TsIcons.Play) { Lead = true, name = "play", pickingMode = PickingMode.Ignore, focusable = false };
             Play.AddToClassList(Block + "__play");
             Add(Play);
-            Full = new TsIconButton(TsIcons.FullScreen, "glass", "s", () => FullTapped?.Invoke()) { name = "full" };
+            Full = new TsIconButton(TsIcons.FullScreen, clicked: () => FullTapped?.Invoke()) { Minor = true, name = "full" };
             Full.AddToClassList(Block + "__full");
             Add(Full);
             Wide = new VisualElement { name = "wide", pickingMode = PickingMode.Ignore };
@@ -151,7 +152,7 @@ namespace TileStories.Services
             words.Add(WideLine);
             words.Add(WideTitle);
             Wide.Add(words);
-            var play = new TsIconButton(TsIcons.Play, "main", "m") { name = "wide-play", pickingMode = PickingMode.Ignore, focusable = false };
+            var play = new TsIconButton(TsIcons.Play) { Act = TsIconButton.MainAct, name = "wide-play", pickingMode = PickingMode.Ignore, focusable = false };
             play.AddToClassList(Block + "__wide-play");
             Wide.Add(play);
             Add(Wide);

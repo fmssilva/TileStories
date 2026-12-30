@@ -62,11 +62,11 @@ namespace TileStories.Card
             Root = new VisualElement { name = "card-quiz" };
             Root.AddToClassList("card-block");
             Root.AddToClassList("card-quiz");
-            Counter = new TsText("", "caption") { Quiet = true };
+            Counter = new TsText("", "caption");
             Stage = new VisualElement { name = "card-quiz-stage" };
-            Card = new TsPanel("solid") { pickingMode = PickingMode.Ignore };
+            Card = new TsPanel() { pickingMode = PickingMode.Ignore };
             Prompt = new TsText("", "heading") { pickingMode = PickingMode.Ignore };
-            SwipeHint = new TsText("", "caption") { Quiet = true, pickingMode = PickingMode.Ignore };
+            SwipeHint = new TsText("", "caption") { pickingMode = PickingMode.Ignore };
             ChoicesRow = new TsChoice("list");
             ChoicesRow.Picked += Answer;
             VerdictMark = new TsIcon(TsIcons.Check) { Bold = true };

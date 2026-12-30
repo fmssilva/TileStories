@@ -24,7 +24,7 @@ namespace TileStories.Services
 
         public static TsPanel OnPlate(string preview, TsOpenRow row)
         {
-            var plate = new TsPanel("glass") { name = "ts-open-row-plate", Pick = ComponentPicks.OpenRowPlate };
+            var plate = new TsPanel() { name = "ts-open-row-plate", Pick = ComponentPicks.OpenRowPlate };
             plate.AddToClassList(Block + "-plate");
             var first = new TsText("", "body") { name = "ts-open-row-preview", pickingMode = PickingMode.Ignore };
             var second = new TsText("", "body") { name = "ts-open-row-preview-2", Ellipsis = true, pickingMode = PickingMode.Ignore };
@@ -34,7 +34,6 @@ namespace TileStories.Services
             plate.Add(first);
             plate.Add(second);
             first.RegisterCallback<GeometryChangedEvent>(_ => Split(preview ?? "", first, second));
-            row.Words.Weight = "bold";
             plate.Add(row);
             return plate;
         }

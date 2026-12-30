@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="4" result="Passed" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-29 23:32:34Z" end-time="2026-12-29 23:33:42Z" duration="67.9311049">
+  <test-suite type="TestSuite" id="3532" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2125" result="Passed" start-time="2026-12-29 23:32:34Z" end-time="2026-12-29 23:33:42Z" duration="67.931105" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1052" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="2091" result="Passed" start-time="2026-12-29 23:32:34Z" end-time="2026-12-29 23:33:42Z" duration="67.897429" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="33488" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="3527" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2091" result="Passed" start-time="2026-12-29 23:32:34Z" end-time="2026-12-29 23:33:42Z" duration="67.821014" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="3528" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="2091" result="Passed" start-time="2026-12-29 23:32:34Z" end-time="2026-12-29 23:33:42Z" duration="67.803289" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1753" name="V8SweepPrintsTests" fullname="TileStories.Tests.V8SweepPrintsTests" classname="TileStories.Tests.V8SweepPrintsTests" runstate="Runnable" testcasecount="36" result="Passed" start-time="2026-12-29 23:32:34Z" end-time="2026-12-29 23:33:42Z" duration="67.797099" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="AppShell" />
+            </properties>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 329ms.
+]]></output>
+            <test-suite type="ParameterizedMethod" id="1785" name="Prints_ChromeOverContent" fullname="TileStories.Tests.V8SweepPrintsTests.Prints_ChromeOverContent" classname="TileStories.Tests.V8SweepPrintsTests" runstate="Explicit" testcasecount="4" result="Passed" start-time="2026-12-29 23:32:38Z" end-time="2026-12-29 23:33:40Z" duration="62.285591" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints: U-KIT-LAYERS W4c chrome over content" />
+                <property name="Timeout" value="900000" />
+              </properties>
+              <test-case id="1781" name="Prints_ChromeOverContent(&quot;premium_light&quot;)" fullname="TileStories.Tests.V8SweepPrintsTests.Prints_ChromeOverContent(&quot;premium_light&quot;)" methodname="Prints_ChromeOverContent" classname="TileStories.Tests.V8SweepPrintsTests" runstate="Runnable" seed="1932328469" result="Passed" start-time="2026-12-29 23:32:38Z" end-time="2026-12-29 23:32:51Z" duration="13.050527" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1782" name="Prints_ChromeOverContent(&quot;premium_dark&quot;)" fullname="TileStories.Tests.V8SweepPrintsTests.Prints_ChromeOverContent(&quot;premium_dark&quot;)" methodname="Prints_ChromeOverContent" classname="TileStories.Tests.V8SweepPrintsTests" runstate="Runnable" seed="1068809261" result="Passed" start-time="2026-12-29 23:32:51Z" end-time="2026-12-29 23:33:05Z" duration="14.106217" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1783" name="Prints_ChromeOverContent(&quot;playful_light&quot;)" fullname="TileStories.Tests.V8SweepPrintsTests.Prints_ChromeOverContent(&quot;playful_light&quot;)" methodname="Prints_ChromeOverContent" classname="TileStories.Tests.V8SweepPrintsTests" runstate="Runnable" seed="969653195" result="Passed" start-time="2026-12-29 23:33:05Z" end-time="2026-12-29 23:33:23Z" duration="18.307195" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1784" name="Prints_ChromeOverContent(&quot;playful_dark&quot;)" fullname="TileStories.Tests.V8SweepPrintsTests.Prints_ChromeOverContent(&quot;playful_dark&quot;)" methodname="Prints_ChromeOverContent" classname="TileStories.Tests.V8SweepPrintsTests" runstate="Runnable" seed="98510328" result="Passed" start-time="2026-12-29 23:33:23Z" end-time="2026-12-29 23:33:40Z" duration="16.784244" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 66ms.
+[Waits] UntilSettled hit its cap 9 times: SearchSceneFixture's ready wait: 9 markers revealing || TileStories.Tests.V8SweepPrintsTests.Prints_ChromeOverContent("premium_light") (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,3796.0,1.00;0.0,5451.0,390.0,1930.0,1.00;0.0,7381.0,390.0,1487.0,1.00;0.0,8868.0,390.0,1469.0,1.00;0.0,10337.0,390.0,728.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.V8SweepPrintsTests.Prints_ChromeOverContent("premium_dark") (cap 0.45 s): 0.0,794.0,0.0,0.0,1.00;0.0|0.0,795.0,0.0,0.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,0.0,0.0,1.00;0.0,5451.0,0.0,0.0,1.00;0.0,7381.0,0.0,0.0,1.00;0.0,8868.0,0.0,0.0,1.00;0.0,10337.0,0.0,0.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,0.0,0.0,1.00;1.00| || TileStories.Tests.V8SweepPrintsTests.Prints_ChromeOverContent("premium_dark") (cap 0.60 s): 0.0,506.0,390.0,338.0,1.00;0.0|0.0,507.0,390.0,338.0,1.00;8.0,765.0,374.0,224.0,1.00;0.0,507.0,0.0,0.0,1.00;0.0,1005.0,390.0,3796.0,1.00;0.0,4801.0,390.0,1930.0,1.00;0.0,6731.0,390.0,1487.0,1.00;0.0,8218.0,390.0,1469.0,1.00;0.0,9687.0,390.0,728.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.V8SweepPrintsTests.Prints_ChromeOverContent("playful_light") (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,4042.0,1.00;0.0,5697.0,390.0,2035.0,1.00;0.0,7732.0,390.0,1548.0,1.00;0.0,9280.0,390.0,1496.0,1.00;0.0,10776.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.V8SweepPrintsTests.Prints_ChromeOverContent("playful_light") (cap 0.60 s): 0.0,506.0,390.0,338.0,1.00;0.0|0.0,507.0,390.0,338.0,1.00;8.0,765.0,374.0,225.0,1.00;0.0,507.0,0.0,0.0,1.00;0.0,1006.0,390.0,4042.0,1.00;0.0,5048.0,390.0,2035.0,1.00;0.0,7083.0,390.0,1548.0,1.00;0.0,8631.0,390.0,1496.0,1.00;0.0,10127.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.V8SweepPrintsTests.Prints_ChromeOverContent("playful_dark") (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,4042.0,1.00;0.0,5697.0,390.0,2035.0,1.00;0.0,7732.0,390.0,1548.0,1.00;0.0,9280.0,390.0,1496.0,1.00;0.0,10776.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.V8SweepPrintsTests.Prints_ChromeOverContent("playful_dark") (cap 0.60 s): 0.0,794.0,0.0,0.0,1.00;0.0|0.0,795.0,0.0,0.0,1.00;8.0,1181.0,374.0,225.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,0.0,0.0,1.00;0.0,5697.0,0.0,0.0,1.00;0.0,7732.0,0.0,0.0,1.00;0.0,9280.0,0.0,0.0,1.00;0.0,10776.0,0.0,0.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,794.0,0.0,0.0,1.00;0.0,794.0,0.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 9 markers revealing
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 1 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

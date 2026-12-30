@@ -58,12 +58,12 @@ The kit default per part; demo AND app use it with no look arguments:
 | # | Dimension | Acceptance | Proof | Expected | State |
 |---|---|---|---|---|---|
 | 1 | design | each part: demo row and real page side by side, identical, 4 looks; card bar = cradle | img: TestEvidence/rounds/U-KIT-ONE-LOOK/demo_vs_app.jpg | identical | open: missing TestEvidence/rounds/U-KIT-ONE-LOOK/demo_vs_app.jpg |
-| 2 | code | no client sets a look member | script: kit_lint | pass | open: proof must start with img: / test: / run: / file: / n/a: |
+| 2 | code | no client sets a look member | run: python tools/kit_lint.py | pass | open: proof must start with img: / test: / run: / file: / n/a: |
 | 3 | code | demo vs real resolved style equal for every listed part | test: DemoEqualsAppSceneTests | pass | open: no results newer than the code in TestEvidence/rounds/U-KIT-ONE-LOOK |
 | 4 | navigation | card bar cradle on section choice; guide button follows the one-mascot rule | test: PoiCardNavBarSceneTests | pass | open: no results newer than the code in TestEvidence/rounds/U-KIT-ONE-LOOK |
 | 5 | editor | the moved look choices are App tab rows with ▶ demo; the card's look rows are gone | test: EditorIndexTests | pass | open: no results newer than the code in TestEvidence/rounds/U-KIT-ONE-LOOK |
 | 6 | data | stored client look settings migrated or dropped | test: CardDataMigrationTests | pass | open: no results newer than the code in TestEvidence/rounds/U-KIT-ONE-LOOK |
-| 7 | settings | n/a: no visitor choice changes | n/a | — | open: proof must start with img: / test: / run: / file: / n/a: |
+| 7 | settings | no visitor choice changes | n/a: no visitor choice changes | — | open: proof must start with img: / test: / run: / file: / n/a: |
 
 - **Defaults page (29 Dez):** https://claude.ai/artifact/BwtcqRDwPs7iCQ6LDJM7ks — proposed default per component; build list in `U-KIT-ONE-LOOK.kit_changes.md`. Waits for his OK on the red list.
 

@@ -65,6 +65,7 @@ namespace TileStories.Editor
                 [("words", 1)] = WallWordsToCells.Apply,
                 [(WallDataFileMap.PlaceFamily, 1)] = LocalizedListsToCells.Apply,
                 [("card", 1)] = LocalizedListsToCells.Apply,
+                [("card", 2)] = CardBarLooksDropped.Apply,
                 [("card-library", 1)] = LocalizedListsToCells.Apply,
                 [("terms", 1)] = LocalizedListsToCells.Apply,
                 [("markers", 1)] = LocalizedListsToCells.Apply,
@@ -382,6 +383,21 @@ namespace TileStories.Editor
                 foreach (var cell in ((knob.Get("cells") as JsonArray)?.Items ?? new List<JsonNode>()).OfType<JsonObject>())
                     if (cell.Get("key") is JsonString k && k.Value.StartsWith(OldDimension))
                         cell.Set("key", new JsonString(Dimension + k.Value.Substring(OldDimension.Length)));
+            return doc;
+        }
+    }
+
+    // card 2 -> 3: the card's bar wears the kit's look (U-KIT-ONE-LOOK: clients pass data only; the bar = the App tab's TsNavBar, the
+    // raised disc and sinking bar, at the foot). Its nine look keys go from navigation.bar; every other member is kept as it is, in its place.
+    public static class CardBarLooksDropped
+    {
+        public static readonly string[] Dropped =
+            { "position", "shape", "fill", "indicator", "chosen_icon", "labels", "icon_color", "selected_color", "bold_selected" };
+
+        public static JsonObject Apply(JsonObject doc, string family, MigrationContext context)
+        {
+            if ((doc.Get("navigation") as JsonObject)?.Get("bar") is JsonObject bar)
+                foreach (string key in Dropped) bar.Remove(key);
             return doc;
         }
     }

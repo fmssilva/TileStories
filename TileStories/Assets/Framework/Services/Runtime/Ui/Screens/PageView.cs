@@ -55,8 +55,7 @@ namespace TileStories.Services
                 Root.AddToClassList(SheetClass);
                 Page.AddToClassList(PageClass);
                 Root.Add(Bar);
-                Bar.Surface = TsPanelBar.Opaque;
-                SheetHead = Bar.Band;
+                SheetHead = Bar.Banded();
                 SheetHead.name = rootName + "-head";
                 SheetHead.RemoveFromHierarchy();
                 HeadRow = new VisualElement { name = rootName + "-row" };
@@ -131,6 +130,7 @@ namespace TileStories.Services
             HeadRow.RemoveFromHierarchy();
             Page.RemoveFromHierarchy();
             Dock.RemoveFromHierarchy();
+            TsSurface.GlassGround(Root, !world); // on the screen the page is ONE glass under its band, row and body; in the world they sit on the dock's glass
             if (world)
             {
                 Dock.Seat(Page, HeadRow);

@@ -40,19 +40,19 @@ namespace TileStories.Services
         {
             AddToClassList(Block);
             pickingMode = PickingMode.Ignore;
-            Bar = new TsPanel("bar") { name = "frame", pickingMode = PickingMode.Ignore };
+            Bar = new TsPanel() { name = "frame", pickingMode = PickingMode.Ignore };
             Bar.AddToClassList(Block + "__frame");
             Add(Bar);
             Content = new VisualElement { name = "content", pickingMode = PickingMode.Position };
             Content.AddToClassList(Block + "__content");
             Bar.Add(Content);
-            Guide = new TsAvatarButton(AvatarBadgeRule.S) { name = "guide", State = AvatarState.Cta, BadgeShown = false };
+            Guide = new TsAvatarButton() { Minor = true, name = "guide", State = AvatarState.Cta, BadgeShown = false };
             Guide.AddToClassList(Block + "__guide");
             Content.Add(Guide);
             Strip = new VisualElement { name = "thumbs", pickingMode = PickingMode.Ignore };
             Strip.AddToClassList(Block + "__thumbs");
             Content.Add(Strip);
-            Count = new TsText("", "body") { UnityBox = true, name = "count", pickingMode = PickingMode.Ignore, Weight = "bold" };
+            Count = new TsText("", "label") { UnityBox = true, name = "count", pickingMode = PickingMode.Ignore };
             Count.AddToClassList(Block + "__count");
             Content.Add(Count);
             Content.RegisterCallback<PointerDownEvent>(e => { _down = true; _swiped = false; _downX = e.position.x; }, TrickleDown.TrickleDown);

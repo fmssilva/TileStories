@@ -35,7 +35,7 @@ namespace TileStories.Card
             Bridge.AddToClassList("card-today__bridge");
             var then = new VisualElement();
             then.AddToClassList("card-today__side");
-            ThenLabel = new TsText("", "caption") { Weight = "bold" };
+            ThenLabel = new TsText("", "caption-label");
             ThenPicture = new CardImage("card-today__thumb", "contain");
             ThenTitle = new TsText("", "body") { Below = true };
             then.Add(ThenLabel);
@@ -45,7 +45,7 @@ namespace TileStories.Card
             arrow.AddToClassList("card-today__arrow");
             var now = new VisualElement();
             now.AddToClassList("card-today__side");
-            NowLabel = new TsText("", "caption") { Weight = "bold" };
+            NowLabel = new TsText("", "caption-label");
             NowMap = new CardImage("card-today__thumb", "contain");
             now.Add(NowLabel);
             now.Add(NowMap.Root);
@@ -54,8 +54,8 @@ namespace TileStories.Card
             Bridge.Add(now);
 
             Map = new CardImage("card-today__map", "contain");
-            Coordinates = new TsText("", "caption") { Quiet = true, Below = true };
-            Directions = new TsButton("", "main", "m") { name = "card-today-directions", Full = true };
+            Coordinates = new TsText("", "caption") { Below = true };
+            Directions = new TsButton { name = "card-today-directions", Full = true };
             Directions.clicked += () => _host?.OpenUrl(DirectionsUrl);
             Directions.AddToClassList("card-today__directions");
 

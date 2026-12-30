@@ -25,7 +25,7 @@ namespace TileStories.Card
             Layer.AddToClassList("ts-card");
             Layer.AddToClassList("ts-theme-default");
             Layer.AddToClassList(LayerClass);
-            Button = new TsAvatarButton(AvatarBadgeRule.M, () => PoiCardHost.RunAction(CardNavBarSettings.GuideAction, _place, "the card's Guide button"))
+            Button = new TsAvatarButton(clicked: () => PoiCardHost.RunAction(CardNavBarSettings.GuideAction, _place, "the card's Guide button"))
             {
                 name = ButtonName,
             };

@@ -16,25 +16,25 @@ namespace TileStories.DevTools
 
         public static VisualElement Build(Texture2D backdrop)
         {
-            var page = new ScrollView(ScrollViewMode.Vertical) { verticalScrollerVisibility = ScrollerVisibility.Hidden, horizontalScrollerVisibility = ScrollerVisibility.Hidden };
+            var page = new TsScroll();
             page.AddToClassList("cg-page");
             page.Add(Section("AT-209: periods, one grid of squares by periods, 1755 lit (the CTA)", PeriodsStage("tl-periods", backdrop)));
-            page.Add(Section("md-11: lanes, the now lane open under the now line", Stage("tl-lanes", 2)));
-            page.Add(Section("Lanes, none open", Lanes("tl-closed", -1)));
+            page.Add(ComponentGalleryOptions.Timelines(Section("md-11: lanes, the now lane open under the now line", Stage("tl-lanes", backdrop, 2)),
+                Section("Lanes, none open", Lanes("tl-closed", backdrop, -1)))); // the lanes form has no app user (the Media page shows periods): an option
             page.Add(Section("Events, vertical (the Stories block)", Events("tl-events", TsTimeline.Vertical)));
             page.Add(Section("Events, horizontal", Events("tl-events-h", TsTimeline.Horizontal)));
             return page;
         }
 
-        private static VisualElement Stage(string name, int now)
+        private static VisualElement Stage(string name, Texture2D backdrop, int now)
         {
-            var stage = new VisualElement { name = name + "-stage" };
-            stage.AddToClassList("cg-tl-stage");
-            var scroll = new ScrollView(ScrollViewMode.Vertical) { verticalScrollerVisibility = ScrollerVisibility.Hidden, horizontalScrollerVisibility = ScrollerVisibility.Hidden };
-            scroll.AddToClassList("cg-tl-scroll");
-            var timeline = Lanes(name, now);
+            var stage = ComponentGalleryPages.Picture(backdrop, "cg-tl-stage"); // on the wall, as the Media page's timeline sits over it
+            stage.name = name + "-stage";
+            var page = new TsScrollPage(name + "-page", "", 0); // the app's Media page skeleton: its scroll, on its one glass (W4c)
+            var scroll = page.Scroll;
+            var timeline = Lanes(name, backdrop, now);
             scroll.Add(timeline);
-            stage.Add(scroll);
+            stage.Add(page.Root);
             stage.Add(timeline.NowLine);
             timeline.NowTag.Words = "now" + Dot + Demo[now].label;
             timeline.Use(scroll);
@@ -43,13 +43,13 @@ namespace TileStories.DevTools
 
         private static VisualElement PeriodsStage(string name, Texture2D backdrop)
         {
-            var stage = new VisualElement { name = name + "-stage" };
-            stage.AddToClassList("cg-tl-stage");
-            var scroll = new ScrollView(ScrollViewMode.Vertical) { verticalScrollerVisibility = ScrollerVisibility.Hidden, horizontalScrollerVisibility = ScrollerVisibility.Hidden };
-            scroll.AddToClassList("cg-tl-scroll");
+            var stage = ComponentGalleryPages.Picture(backdrop, "cg-tl-stage"); // on the wall, as the Media page's timeline sits over it
+            stage.name = name + "-stage";
+            var page = new TsScrollPage(name + "-page", "", 0); // the app's Media page skeleton: its scroll, on its one glass (W4c)
+            var scroll = page.Scroll;
             var timeline = Periods(name, backdrop, 4);
             scroll.Add(timeline);
-            stage.Add(scroll);
+            stage.Add(page.Root);
             timeline.Use(scroll);
             timeline.ScrollToLane(3, false);
             return stage;
@@ -77,7 +77,7 @@ namespace TileStories.DevTools
             return timeline;
         }
 
-        private static TsTimeline Lanes(string name, int now)
+        private static TsTimeline Lanes(string name, Texture2D backdrop, int now)
         {
             var timeline = new TsTimeline(TsTimeline.Lanes) { name = name };
             foreach (var (label, words, count) in Demo)
@@ -85,8 +85,9 @@ namespace TileStories.DevTools
                 var lane = timeline.AddLane(label, words + Dot + count);
                 for (int i = 0; i < count; i++)
                 {
-                    var tile = new VisualElement { name = "tile" };
+                    var tile = new TsMediaTile { name = "tile" }; // the kit's media tile, never a drawn stand-in
                     tile.AddToClassList("cg-tl-tile");
+                    if (backdrop != null) tile.SetPicture(backdrop, new Vector2((i * 0.37f) % 1f, (i * 0.61f) % 1f));
                     lane.Content.Add(tile);
                 }
                 lane.Content.AddToClassList("cg-tl-tiles");

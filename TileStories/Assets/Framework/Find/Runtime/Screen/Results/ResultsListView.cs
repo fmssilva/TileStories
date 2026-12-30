@@ -6,9 +6,9 @@ using TileStories.Wall;
 
 namespace TileStories.Find
 {
-    // The results list (spec _2.6 section 9): a virtualised ListView, one row per result (name, category - level) in ranked order; a tap
-    // selects through SelectionEventBus; with none, the wall's no-results message and a one-tap remove-filter button. Plain C#, on the
-    // kit's glass surface; placed by SearchUI.uss.
+    // The results list (spec _2.6 section 9): the kit's panel (TsPanel) holding a kit list (TsList) of kit rows (TsListRow: name, category -
+    // level) in ranked order inside the kit scroller (TsScroll); a tap selects through SelectionEventBus; with none, the wall's no-results
+    // message (TsText) and a one-tap remove-filter button (TsButton).
     public sealed class ResultsListView : IDisposable
     {
         public sealed class Row
@@ -19,38 +19,26 @@ namespace TileStories.Find
         }
 
         public VisualElement Root { get; }
-        private readonly ListView _list;
+        private readonly TsScroll _scroll;
+        private readonly TsList _list;
         private readonly VisualElement _empty;
-        private readonly Label _emptyMessage;
-        private readonly Button _relax;
+        private readonly TsText _emptyMessage;
+        private readonly TsButton _relax;
         private readonly List<Row> _rows = new();
         private Action _relaxAction;
 
         public ResultsListView(VisualElement parent)
         {
-            Root = new VisualElement { name = "results-panel" };
-            Root.AddToClassList("search-panel");
-            TsSurface.Wear(Root, "glass");
-            Root.AddToClassList("results-panel");
+            Root = new TsPanel { name = "results-panel" };
 
-            _list = new ListView
-            {
-                name = "results-list",
-                itemsSource = _rows,
-                selectionType = SelectionType.None,
-                virtualizationMethod = CollectionVirtualizationMethod.DynamicHeight,
-                makeItem = MakeRow,
-                bindItem = BindRow,
-            };
-            _list.AddToClassList("results-list");
-            Root.Add(_list);
+            _scroll = new TsScroll { name = "results-list" };
+            _list = new TsList();
+            _scroll.Add(_list);
+            Root.Add(_scroll);
 
             _empty = new VisualElement { name = "results-empty" };
-            _empty.AddToClassList("results-empty");
-            _emptyMessage = new Label { name = "results-empty-message" };
-            _emptyMessage.AddToClassList("results-empty-message");
-            _relax = new Button(() => _relaxAction?.Invoke()) { name = "results-relax" };
-            _relax.AddToClassList("search-button");
+            _emptyMessage = new TsText("") { name = "results-empty-message" };
+            _relax = new TsButton("", clicked: () => _relaxAction?.Invoke()) { name = "results-relax" };
             _empty.Add(_emptyMessage);
             _empty.Add(_relax);
             Root.Add(_empty);
@@ -62,9 +50,9 @@ namespace TileStories.Find
         }
 
         public IReadOnlyList<Row> Rows => _rows;
-        public string EmptyMessage => _emptyMessage.text;
+        public string EmptyMessage => _emptyMessage.Words;
         public bool EmptyShown => _empty.style.display != DisplayStyle.None;
-        public string RelaxText => _relax.style.display == DisplayStyle.None ? null : _relax.text;
+        public string RelaxText => _relax.style.display == DisplayStyle.None ? null : _relax.Words;
 
         public void SetShown(bool shown) => Root.style.display = shown ? DisplayStyle.Flex : DisplayStyle.None;
         public bool IsShown => Root.style.display != DisplayStyle.None;
@@ -73,43 +61,36 @@ namespace TileStories.Find
         {
             _rows.Clear();
             _rows.AddRange(rows);
-            _list.RefreshItems();
+            foreach (var old in _list.Query<TsListRow>().ToList()) old.RemoveFromHierarchy();
+            foreach (var row in _rows) _list.Add(MakeRow(row));
 
             bool empty = _rows.Count == 0;
-            _list.style.display = empty ? DisplayStyle.None : DisplayStyle.Flex;
+            _scroll.style.display = empty ? DisplayStyle.None : DisplayStyle.Flex;
             _empty.style.display = empty ? DisplayStyle.Flex : DisplayStyle.None;
-            _emptyMessage.text = emptyMessage ?? "";
+            _emptyMessage.Words = emptyMessage ?? "";
             _relaxAction = relaxAction;
-            _relax.text = relaxText ?? "";
+            _relax.Words = relaxText ?? "";
             _relax.style.display = empty && relaxText != null ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
         public void TapRow(string poiId) => SelectionEventBus.Select(poiId);
 
-        private VisualElement MakeRow()
+        private TsListRow MakeRow(Row row)
         {
-            var row = new TsListRow("");
-            row.Tapped += () =>
-            {
-                if (row.userData is string id) TapRow(id);
-            };
-            return row;
-        }
-
-        private void BindRow(VisualElement element, int index)
-        {
-            var row = _rows[index];
-            element.userData = row.PoiId;
-            element.name = "result-row-" + row.PoiId;
-            element.tooltip = row.Name;
-            var line = (TsListRow)element;
-            line.Words = row.Name;
-            line.Line = row.Subtitle;
+            var line = new TsListRow(row.Name, row.Subtitle) { name = "result-row-" + row.PoiId, tooltip = row.Name, userData = row.PoiId };
             line.Chosen = row.PoiId == SelectionEventBus.CurrentPoiId;
+            line.Tapped += () => TapRow(row.PoiId);
+            return line;
         }
 
-        private void OnSelectionChanged(string _) => _list.RefreshItems();
-        private void OnSelectionCleared() => _list.RefreshItems();
+        private void MarkChosen()
+        {
+            foreach (var line in _list.Query<TsListRow>().ToList())
+                line.Chosen = line.userData is string id && id == SelectionEventBus.CurrentPoiId;
+        }
+
+        private void OnSelectionChanged(string _) => MarkChosen();
+        private void OnSelectionCleared() => MarkChosen();
 
         public void Dispose()
         {

@@ -7,9 +7,10 @@ namespace TileStories.Services
     {
         public const string Neutral = "neutral", Accent = "accent", Inverse = "inverse";
         public static readonly string[] All = { Neutral, Accent, Inverse };
+        public const string InverseInk = "--ts-ink-inverse";
 
-        public static string Ink(string tone) => tone == Accent ? "--ts-accent-text" : tone == Inverse ? "--ts-surface" : "--ts-ink";
+        public static string Ink(string tone) => tone == Accent ? "--ts-accent-text" : tone == Inverse ? InverseInk : "--ts-ink";
 
-        public static string Bar(string tone) => tone == Accent ? "--ts-accent" : tone == Inverse ? "--ts-surface" : "--ts-line";
+        public static string Bar(string tone) => tone == Accent ? "--ts-accent" : tone == Inverse ? InverseInk : "--ts-line";
     }
 }

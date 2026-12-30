@@ -28,6 +28,9 @@ namespace TileStories.Card
         public TileStories.Media.MediaSet PlaceMedia { get; set; }
         public string OpenedMedia { get; private set; } = "";
         public VisualElement Frame { get; private set; }
+        // the wall under the card, as the glass source (U-KIT-LAYERS W4): the card's one glass sees a wall here as in the app
+        public TsGlassSource Wall { get; private set; }
+        public const string StockWall = "TileStories/CardMedia/pictures/azulejo_blue";
         public int Index { get; private set; }
         public MemoryCardStateStore StateStore { get; } = new();
         public CardLocalState State { get; }
@@ -65,6 +68,10 @@ namespace TileStories.Card
             var document = GetComponent<UIDocument>();
             var root = document.rootVisualElement;
             ThemeController.Apply(root);
+            Wall = new TsGlassSource { name = "card-gallery-wall", Covers = true, pickingMode = PickingMode.Ignore };
+            Wall.StretchToParentSize();
+            root.Add(Wall);
+            ShowWall(Resources.Load<Texture2D>(StockWall));
             Frame = new VisualElement { name = "card-gallery-frame", pickingMode = PickingMode.Ignore };
             Frame.style.position = Position.Absolute;
             Frame.style.top = 0;
@@ -88,6 +95,11 @@ namespace TileStories.Card
                 ArPlacementService.Remove();
             };
             if (stepsBlockEntries) Show(0);
+        }
+
+        public void ShowWall(Texture picture)
+        {
+            if (picture != null) Wall.Show(picture, new Vector4(1f, 1f, 0f, 0f), new Vector4(1f, 1f, 1f, 0f));
         }
 
         private void OnDestroy()

@@ -54,7 +54,7 @@ namespace TileStories.Services
                 var entry = Draw(entries[i], i, picture);
                 entry.name = "entry-" + (i + 1);
                 string address = entries[i].Address;
-                TsTap.Hook(entry, () => EntryTapped?.Invoke(address), look: TsTap.Looks.None);
+                TsTap.Hook(entry, () => EntryTapped?.Invoke(address));
                 Entries.Add(entry);
                 Add(entry);
             }
@@ -99,7 +99,7 @@ namespace TileStories.Services
         {
             var thumb = new VisualElement { pickingMode = PickingMode.Ignore };
             thumb.AddToClassList(Block + "__thumb");
-            TsMediaFrame.Thumb(thumb, "round");
+            TsMediaFrame.Thumb(thumb);
             if (picture == null || box.width <= 0f || box.height <= 0f) return thumb;
             TsMediaFrame.Show(thumb, picture);
             thumb.style.backgroundSize = new BackgroundSize(Length.Percent(100f / box.width), Length.Percent(100f / box.height));

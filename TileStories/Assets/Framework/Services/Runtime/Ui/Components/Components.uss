@@ -34,7 +34,7 @@
 .ts-celebrate > .ts-celebrate__chip { align-self: center; margin: var(--ts-space-3) 0 0 0; }
 .ts-celebrate__check { position: absolute; width: var(--ts-disc-s); height: var(--ts-disc-s); border-radius: var(--ts-disc-s); background-color: var(--ts-wall-mark); align-items: center; justify-content: center; }
 .ts-celebrate__check > .ts-icon { width: 60%; height: 60%; color: var(--ts-on-wall-mark); }
-.ts-celebrate__panel { align-items: center; width: 72%; padding: var(--ts-space-5) var(--ts-space-4) var(--ts-space-4) var(--ts-space-4); }
+.ts-celebrate__panel { align-items: center; width: var(--ts-cmp-celebrate-panel-width); padding: var(--ts-space-5) var(--ts-space-4) var(--ts-space-4) var(--ts-space-4); }
 .ts-celebrate__stars { margin: var(--ts-space-3) 0 var(--ts-space-4) 0; }
 .ts-celebrate__next { align-self: stretch; }
 .ts-celebrate__group { align-items: center; width: 60%; }

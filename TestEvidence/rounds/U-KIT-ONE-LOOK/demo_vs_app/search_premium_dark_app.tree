@@ -1,0 +1,99 @@
+# screen
+UIDocumentRootElement AppScreensDocument-container
+  TsGlassSource app-glass
+  VisualElement main-chrome
+    VisualElement main-foot
+      TsNavBar main-bar
+        VisualElement nav-bar-surface
+        VisualElement nav-bar-body
+        VisualElement nav-bar-row
+          TsPressable nav-bar-item-0
+            TsIcon
+            TsText "Explore"
+          TsPressable nav-bar-item-1
+            TsIcon
+            TsText "Guide"
+          TsPressable nav-bar-item-2
+            TsIcon
+            TsText "You"
+        TsIconButton nav-bar-hi
+          VisualElement disc
+            TsIcon
+          VisualElement hit
+  VisualElement
+  VisualElement
+  VisualElement
+  VisualElement
+    SystemNoticeDock system-notices
+  VisualElement
+  AzuOnCardView azu-on-card
+    VisualElement azu-on-card-marks
+  VisualElement ar-pop
+  VisualElement azu-world
+    VisualElement azu-world-figure
+      VisualElement
+  VisualElement mascot-jump
+# screen
+UIDocumentRootElement TimeControl-container
+  VisualElement ts-time-root
+    TsChip ts-time-entry
+      TsText words "Through time"
+      VisualElement hit
+# screen
+UIDocumentRootElement WorldAidsDocument-container
+# screen
+UIDocumentRootElement TourStep-container
+  VisualElement ts-guide-root
+# screen
+UIDocumentRootElement PoiCard-container
+  TsSheet poi-card-layer
+    VisualElement poi-card
+      TsScroll poi-card-stack
+        VisualElement unity-content-and-vertical-scroll-container
+          VisualElement unity-content-viewport
+            VisualElement unity-content-container
+      VisualElement poi-card-bottom
+        VisualElement poi-card-footer
+      VisualElement poi-card-handle
+      VisualElement poi-card-header
+      TsTopBar poi-card-flow
+        VisualElement ts-topbar-top
+        VisualElement ts-topbar-row
+          TsIconButton poi-card-close
+            VisualElement disc
+              TsIcon
+            VisualElement hit
+          VisualElement ts-topbar-head
+            TsText ts-topbar-title "Ribeira Palace"
+    VisualElement poi-card-guide
+# screen
+UIDocumentRootElement SearchUI-container
+  TsScreen search-ui
+    VisualElement
+      VisualElement search-top
+        VisualElement search-row
+          TsField search-bar
+            VisualElement box
+              TsIcon glass
+              TextField search-field
+                TextInput unity-text-input
+                  TextElement
+              VisualElement tools
+                TsIconButton search-mic
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                TsIconButton search-filters
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+          VisualElement search-trailing
+            TsIconButton main-top-settings
+              VisualElement disc
+                TsIcon
+              VisualElement hit
+            TsIconButton main-top-arstatus
+              VisualElement disc
+                TsIcon
+                TsStatusDot dot
+              VisualElement hit

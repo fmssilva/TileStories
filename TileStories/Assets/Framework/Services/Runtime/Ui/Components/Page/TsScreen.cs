@@ -1,5 +1,5 @@
 // The page frame: one full screen of one form.
-// Its ground, backdrop and safe area; level 5: its PathPage puts it on the app's path (opens from its button, closes back to it, its body's scroll as left).
+// Its ground (page and paper: the one glass, TsSurface.GlassGround; with a picture backdrop the backdrop lays it over the picture), backdrop and safe area; level 5: its PathPage puts it on the app's path (opens from its button, closes back to it, its body's scroll as left).
 using System;
 using System.Collections.Generic;
 using UnityEngine.UIElements;
@@ -43,7 +43,7 @@ namespace TileStories.Services
             });
         }
 
-        [UxmlAttribute] public string ScreenForm { get => _form; set { _form = Array.IndexOf(Forms, value) >= 0 ? value : PageForm; TsParts.Modifier(this, Block, Forms, _form); } }
+        [UxmlAttribute] public string ScreenForm { get => _form; set { _form = Array.IndexOf(Forms, value) >= 0 ? value : PageForm; TsParts.Modifier(this, Block, Forms, _form); TsSurface.GlassGround(this, Opaque); if (_backdrop != null) _backdrop.Grounded = Opaque; } }
 
         public bool Opaque => _form == PageForm || _form == PaperForm;
 
@@ -54,7 +54,9 @@ namespace TileStories.Services
             {
                 _backdrop?.RemoveFromHierarchy();
                 _backdrop = value;
-                if (value != null) Insert(0, value);
+                if (value == null) return;
+                Insert(0, value);
+                value.Grounded = Opaque; // the ground is seen over the picture, never hidden under it (U-KIT-LAYERS W4c)
             }
         }
 

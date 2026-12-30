@@ -33,6 +33,7 @@ namespace TileStories.Services
             AddToClassList(Block);
             Kind = System.Array.IndexOf(Kinds, kind) >= 0 ? kind : Kinds[0];
             TsParts.Modifier(this, Block, Kinds, Kind);
+            TsSurface.Glass(this, true);
             if (Kind == "effect")
             {
                 for (int i = 3; i >= 1; i--)

@@ -1,0 +1,36 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+dock_head_playful_dark_demo	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	10	768	370	56	#00000000	#00000000	0		3	1	1	0
+dock_head_playful_dark_demo	-	by-design	screen	main-bar-guide	unity-text-element ts-avbtn ts-avbtn--cta ts-avbtn--s	173	752	44	44	#00000000	#00000000	0	cta	1	1	0	0
+dock_head_playful_dark_demo	-	kit-flat	screen	disc	ts-avbtn__disc ts-glass-face	173	752	44	44	#00000000	#00000000	0		0	0	0	0
+dock_head_playful_dark_demo	-	by-design	screen	face	ts-avbtn__face ts-mascot ts-mascot--explorer	173	755	44	58	#00000000	#00000000	0	-	0	0	0	0
+dock_head_playful_dark_demo	-	kit-flat	screen	badge	ts-avbtn__badge	201	780	20	20	#F2B544FF	#111A48FB	2	-	0	0	0	1
+dock_head_playful_dark_demo	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-dark ts-style-balloons ts-accent-marigold ts-roundness-round ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-frames-gen ts-touch-tape ts-touch-post ts-touch-catdot ts-opt-aurora-on ts-opt-live-light-comet ts-opt-nav-depth--1 ts-opt-nav-highlight-one ts-opt-nav-hilook-raised ts-opt-notice-disc ts-opt-subrow-period-raised ts-opt-subrow-well-raised	0	0	390	844	#10173AFF	#00000000	0	-	0	0	0	0
+dock_head_playful_dark_demo	-	by-design	screen		ts-glass-source cg-pic	0	65	390	504	#00000000	#00000000	0	-	0	0	0	0
+dock_head_playful_dark_demo	-	kit-flat	screen	surface	ts-sheet ts-sheet--dock	0	317	390	252	#00000000	#3C3A37FF	0		0	1	0	0
+dock_head_playful_dark_demo	-	kit-flat	screen	sheet-media-seg	ts-seg ts-seg--selected-auto ts-seg--regular ts-surf ts-surf--sunk ts-surf--size-round ts-surf--n1 ts-inked	16	333	218	44	#00000000	#00000000	0		5	1	0	0
+dock_head_playful_dark_demo	-	kit-v8	screen	segment-0	unity-text-element ts-seg__item ts-seg__item--on ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-inked ts-surf--solid ts-surf--n3	19	336	114	38	#00000000	#00000000	0		1	1	1	0
+dock_head_playful_dark_demo	-	kit-v8	screen	box	ts-field ts-field--button ts-field--content ts-field--regular ts-surf ts-surf--raised ts-surf--size-round ts-inked ts-surf--n2	248	331	114	48	#00000000	#00000000	0		3	1	1	0
+dock_head_playful_dark_demo	-	by-design	screen		ts-glass-source cg-pic	16	383	171	220	#00000000	#00000000	0	-	0	0	0	0
+dock_head_playful_dark_demo	-	by-design	screen		ts-glass-source cg-pic	195	383	171	220	#00000000	#00000000	0	-	0	0	0	0
+dock_head_playful_dark_demo	-	by-design	screen		ts-glass-source cg-pic	0	671	390	504	#00000000	#00000000	0	-	0	0	0	0
+dock_head_playful_dark_demo	-	kit-flat	screen	surface	ts-sheet ts-sheet--dock ts-sheet--over-bar	0	671	390	97	#00000000	#3C3A37FF	0		0	1	0	0
+dock_head_playful_dark_demo	-	kit-flat	screen	sheet-open-seg	ts-seg ts-seg--selected-auto ts-seg--regular ts-surf ts-surf--sunk ts-surf--size-round ts-surf--n1 ts-inked	16	677	218	44	#00000000	#00000000	0		5	1	0	0
+dock_head_playful_dark_demo	-	kit-v8	screen	segment-0	unity-text-element ts-seg__item ts-seg__item--on ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-inked ts-surf--solid ts-surf--n3	19	680	114	38	#00000000	#00000000	0		1	1	1	0
+dock_head_playful_dark_demo	-	kit-v8	screen	box	ts-field ts-field--button ts-field--content ts-field--regular ts-surf ts-surf--raised ts-surf--size-round ts-inked ts-surf--n2	248	675	114	48	#00000000	#00000000	0		3	1	1	0
+dock_head_playful_dark_demo	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter ts-chip--on ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n2 ts-inked	32	745	73	36	#00000000	#00000000	0		1	1	1	0
+dock_head_playful_dark_demo	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	113	745	48	36	#00000000	#00000000	0		3	1	1	0
+dock_head_playful_dark_demo	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	169	745	59	36	#00000000	#00000000	0		3	1	1	0
+dock_head_playful_dark_demo	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	236	745	98	36	#00000000	#00000000	0		3	1	1	0
+dock_head_playful_dark_demo	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	342	745	102	36	#00000000	#00000000	0		3	1	1	0
+dock_head_playful_dark_demo	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	32	821	93	36	#00000000	#00000000	0		3	1	1	0
+dock_head_playful_dark_demo	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	133	821	90	36	#00000000	#00000000	0		3	1	1	0
+dock_head_playful_dark_demo	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	231	821	80	36	#00000000	#00000000	0		3	1	1	0
+dock_head_playful_dark_demo	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	319	821	94	36	#00000000	#00000000	0		3	1	1	0
+dock_head_playful_dark_demo	-	kit-v8	screen	ts-time-entry	unity-text-element ts-chip ts-chip--filter ts-time-entry ts-surf ts-surf--size-round ts-inked ts-surf--raised ts-surf--n2	12	676	111	36	#00000000	#00000000	0		3	1	1	0
+dock_head_playful_dark_demo	-	kit-flat	screen	ts-topbar-top	ts-topbar__top ts-surf-top	0	843	390	69	#00000000	#00000000	0		0	0	0	0
+dock_head_playful_dark_demo	-	kit-v8	screen	box	ts-field ts-field--search ts-field--regular ts-field--chrome ts-field--tools ts-surf ts-surf--size-round ts-inked ts-surf--raised ts-surf--n1	12	8	262	48	#00000000	#00000000	0		3	1	1	0
+dock_head_playful_dark_demo	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n2	184	14	36	36	#00000000	#00000000	0		3	1	1	0
+dock_head_playful_dark_demo	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n2	232	14	36	36	#00000000	#00000000	0		3	1	1	0
+dock_head_playful_dark_demo	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n2	284	10	44	44	#00000000	#00000000	0		3	1	1	0
+dock_head_playful_dark_demo	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n2	332	10	44	44	#00000000	#00000000	0		3	1	1	0
+dock_head_playful_dark_demo	-	by-design	screen	dot	ts-status-dot ts-status-dot--status ts-status-dot--corner ts-status-dot--ok	363	4	19	19	#2E9E4FFF	#FFF8ECFF	2	-	0	0	0	0

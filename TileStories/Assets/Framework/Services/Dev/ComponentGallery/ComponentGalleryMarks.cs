@@ -9,9 +9,12 @@ namespace TileStories.DevTools
 {
     public static class ComponentGalleryMarks
     {
+        // data, not look: the sample section's family as an author gives it; the bar is painted in that family's token, as the card does
+        public const string SampleFamily = "about";
+
         public static VisualElement Build(Texture2D backdrop)
         {
-            var page = new ScrollView(ScrollViewMode.Vertical) { verticalScrollerVisibility = ScrollerVisibility.Hidden, horizontalScrollerVisibility = ScrollerVisibility.Hidden };
+            var page = new TsScroll();
             page.AddToClassList("cg-page");
             page.Add(Section("Progress: bar, thin, segments",
                 Cell("Bar", new TsProgress("bar", 0.62f) { name = "marks-bar" }),
@@ -22,7 +25,7 @@ namespace TileStories.DevTools
             var statuses = Line();
             foreach (string s in TsStatusDot.Statuses)
             {
-                var b = new TsIconButton("camera", "glass", "m") { name = "marks-status-" + s, Status = s };
+                var b = new TsIconButton("camera") { name = "marks-status-" + s, Status = s };
                 statuses.Add(Cell(s, b));
             }
             var family = new TsChip("Media", "filter", false) { name = "marks-chip-dot" };
@@ -30,17 +33,18 @@ namespace TileStories.DevTools
             var notice = new TsNotice("Getting the wall ready", "system", "info") { name = "marks-notice" };
             page.Add(Section("Status dots: on an icon button, a chip's family, a notice", statuses, Line(Cell("Family", family)), Cell("Notice", notice)));
             page.Add(Section("Word pills: the badge's forms",
-                Line(Cell("Tag", new TsBadge("Then", "tag")), Cell("Glass tag", new TsBadge("3D", "tag") { Glass = true }), Cell("Soon", new TsBadge("Coming soon", "soon"))),
+                Line(Cell("Tag", new TsBadge("Then", "tag")), Cell("Soon", new TsBadge("Coming soon", "soon"))),
                 Cell("Caption", new TsBadge("Caption: the words being said, wrapping on the ink plate.", "caption"))));
             page.Add(Section("Pills in the kit's parts: the time bar's touched name, the demo hand's label",
                 Cell("Time bar, a segment touched", TimeBar()), DemoLabel(backdrop), new TsText("Demo hand: the skipped middle", "caption")));
             page.Add(Options(backdrop));
+            page.Add(ComponentGalleryOptions.Badges());
             return page;
         }
 
         public static VisualElement Card()
         {
-            var page = new ScrollView(ScrollViewMode.Vertical) { verticalScrollerVisibility = ScrollerVisibility.Hidden, horizontalScrollerVisibility = ScrollerVisibility.Hidden };
+            var page = new TsScroll();
             page.AddToClassList("cg-page");
             page.Add(Rings());
             page.Add(Section("Fact rows: the value at the end; a long value drops under its words (DC-306)", Facts()));
@@ -74,7 +78,7 @@ namespace TileStories.DevTools
             var ring = new TsBeside(new TsRingMark(RingMarkRule.DashLong) { Tone = "1" }, true) { name = "marks-beside-ring" };
             ring.Add(new TsText("Condition", "caption") { Quiet = true });
             ring.Add(new TsText("Partial Damage", "heading"));
-            var tilted = new TsPanel("solid") { Tilted = true, name = "marks-panel-tilted" };
+            var tilted = new TsPanel() { Tilted = true, name = "marks-panel-tilted" };
             tilted.Add(new TsText("A postcard: the panel a little askew.", "body"));
             ColorUtility.TryParseHtmlString("#1F3F8F", out var cobalt);
             var sample = new TsBeside(new TsStatusDot("sample") { Sample = cobalt, name = "marks-sample" }, true);
@@ -89,7 +93,7 @@ namespace TileStories.DevTools
         private static VisualElement Places()
         {
             var hug = new VisualElement { name = "marks-button-hug" };
-            hug.Add(new TsButton("Show me where it is", "tonal", "m") { Icon = TsIcons.OnTheWall, Hug = true });
+            hug.Add(new TsButton("Show me where it is", "tonal") { Icon = TsIcons.OnTheWall, Hug = true });
             hug.Add(new TsText("Point the camera at the wall first, then place it.", "caption") { Quiet = true, Below = true });
             var axis = new TsAxis { name = "marks-axis" };
             axis.Place(new TsStatusDot("point") { name = "marks-axis-point" }, 0.1f);
@@ -106,7 +110,7 @@ namespace TileStories.DevTools
 
         private static VisualElement Talk()
         {
-            var person = new TsBeside(new TsAvatarButton(AvatarBadgeRule.S) { Initials = "A", focusable = false, name = "marks-initials" });
+            var person = new TsBeside(new TsAvatarButton() { Minor = true, Initials = "A", focusable = false, name = "marks-initials" });
             person.Add(new TsText("Afonso Henriques", "heading"));
             person.Add(new TsText("First king of Portugal", "caption") { Quiet = true });
             var sides = new TsGrid(2) { Centred = true, name = "marks-grid-centred" };
@@ -127,8 +131,11 @@ namespace TileStories.DevTools
             pager.Put(new TsText("Chapter one: the siege.", "body"));
             pager.Put(new TsText("Chapter two: a royal palace, a longer page that sets the pager's height for both.", "body"));
             pager.Show(0);
-            var foot = new VisualElement { name = "marks-page-links", style = { flexDirection = FlexDirection.Row } };
-            var before = new TsPageLink(false) { name = "marks-page-link-previous", style = { marginRight = 8 } };
+            var foot = new VisualElement { name = "marks-page-links" };
+            foot.AddToClassList("cg-row--gap");
+            foot.AddToClassList("cg-wide"); // two growing cards: the row takes the column's width, as the card's page foot does
+            foot.style.flexDirection = FlexDirection.Row;
+            var before = new TsPageLink(false) { name = "marks-page-link-previous" };
             before.Show("Previous", "The keep");
             var after = new TsPageLink(true) { name = "marks-page-link-next" };
             after.Show("Next", "The royal palace, a longer name that wraps");
@@ -137,7 +144,7 @@ namespace TileStories.DevTools
             var column = new TsGrid(1) { Spaced = true, name = "marks-grid-spaced" };
             var stamp = column.Put(new TsRingMark(RingMarkRule.Solid));
             stamp.Add(new TsIcon(TsIcons.Rating));
-            column.Put(new TsButton("Add to my story", "main", "m"));
+            column.Put(new TsButton("Add to my story", "main"));
             column.Put(new TsProgress("bar", 0.5f));
             return Section("Talk and stories parts (U-CL-CARD-3 B2): initials, centred grid, a plain thread, a choice's verdict, a pager, page links, a spaced column with a held ring icon",
                 Cell("Initials", person), Cell("Grid, centred", sides), Cell("Thread: plain and mine", thread), Cell("Verdict: right and wrong", verdict),
@@ -146,7 +153,7 @@ namespace TileStories.DevTools
 
         private static VisualElement ReadingLists()
         {
-            var section = Section("Reading lists and strong bars (U-CL-CARD-3 E2b): TsList Marker bullet and number, TsListPoint words on Size m, a tone ink; TsDivider Strong down and across, inked");
+            var section = Section("Reading lists and strong bars (U-CL-CARD-3 E2b): TsList Marker bullet and number, TsListPoint words on Size m, a tone ink; TsDivider Strong down and across");
             section.name = "marks-reading-lists";
             string[] words = { "The library of the palace", "A royal opera house, opened eight months before the end, and its stage", "The archive" };
             foreach (var (marker, ink) in new[] { ("bullet", ""), ("number", ""), ("bullet", "--ts-accent-text") })
@@ -160,10 +167,10 @@ namespace TileStories.DevTools
                 }
                 section.Add(list);
             }
-            var beside = new TsBeside(new TsDivider(TsDivider.Track, true) { Strong = true, Ink = "--ts-accent", name = "marks-bar-down" }) { name = "marks-bar-beside" };
-            beside.Add(new TsText("A strong bar beside its words", "body") { Size = "m" });
+            var beside = new TsBeside(new TsDivider(TsDivider.Track, true) { Strong = true, Colour = TsSurface.HueFace(SampleFamily), name = "marks-bar-down" }) { name = "marks-bar-beside" };
+            beside.Add(new TsText("A strong bar beside its words", "body"));
             section.Add(beside);
-            section.Add(new TsDivider(TsDivider.Track) { Strong = true, Ink = "--ts-accent", name = "marks-bar-across", style = { width = 48, marginTop = 12 } });
+            section.Add(new TsDivider(TsDivider.Track) { Strong = true, Colour = TsSurface.HueFace(SampleFamily), name = "marks-bar-across", style = { width = 48, marginTop = 12 } });
             return section;
         }
 
@@ -175,7 +182,7 @@ namespace TileStories.DevTools
             {
                 var line = Line();
                 foreach (string size in new[] { "s", "m", "l" })
-                    line.Add(new TsText(role + " " + size, role) { Size = size, name = "marks-type-" + role + "-" + size, style = { marginRight = 12 } });
+                    line.Add(new TsText(role + " " + size, role) { Size = size, name = "marks-type-" + role + "-" + size }); // the line (cg-line) spaces its words by token
                 section.Add(line);
             }
             return section;
@@ -195,7 +202,7 @@ namespace TileStories.DevTools
             for (int i = 0; i < RingMarkRule.Lines.Length; i++)
                 lines.Add(Cell(RingMarkRule.Lines[i], new TsRingMark(RingMarkRule.Lines[i]) { Tone = TsRingMark.Tones[i], name = "marks-ring-" + RingMarkRule.Lines[i] }));
             var small = Line();
-            foreach (string line in RingMarkRule.Lines) small.Add(Cell("s", new TsRingMark(line, "s") { Tone = "2", name = "marks-ring-s-" + line }));
+            foreach (string line in RingMarkRule.Lines) small.Add(Cell("s", new TsRingMark(line) { Tone = "2", name = "marks-ring-s-" + line }));
             var plain = Line(Cell("No tone: ink", new TsRingMark(RingMarkRule.DashMedium) { name = "marks-ring-ink" }));
             return Section("Ring marks (C31): solid, dashed, dotted; m and s; the status tones", lines, small, plain);
         }
@@ -225,7 +232,7 @@ namespace TileStories.DevTools
             string[] families = { "about", "stories", "media" };
             foreach (string family in families)
             {
-                var panel = new TsPanel("solid") { name = "marks-reading-" + family };
+                var panel = new TsPanel() { name = "marks-reading-" + family };
                 panel.Add(new TsText(family, "eyebrow"));
                 panel.Add(new TsText("A block the visitor is reading.", "body"));
                 column.Add(Cell(family == "stories" ? "being read" : "", panel));
@@ -254,20 +261,25 @@ namespace TileStories.DevTools
             var paper = El("cg-wash");
             paper.name = "marks-wash-" + start + "-" + family + "-" + tone;
             paper.AddToClassList(TsSheet.PaperClass);
-            var wash = new TsWash(paper);
-            var head = El("cg-wash__head", wash.Tiles, wash.Wave);
-            var mark = El("cg-wash__mark");
-            var name = new TsText(family, "eyebrow") { Caps = true };
-            paper.Add(wash.Ground);
-            paper.Add(head);
-            paper.Add(El("cg-wash__eyebrow", mark, name));
-            paper.Add(new TsText("A section the visitor reads.", "body"));
-            wash.Mark(mark);
-            wash.Ink(new[] { name });
-            wash.Show(start, family, tone, 0.2f, 120f, true);
-            head.RegisterCallback<GeometryChangedEvent>(_ => wash.GroundFrom(head.layout.height));
+            // the card's own open-section builder, mounted as SectionSheets mounts it; its amount and depth are the card's section data defaults
+            var open = new TileStories.Card.OpenSectionView(paper);
+            open.Eyebrow.AddToClassList("cg-wash__eyebrow");
+            open.Rule.AddToClassList("cg-wash__mark");
+            paper.Add(open.Ground);
+            paper.Add(open.Edge);
+            paper.Add(open.Eyebrow);
+            var words = new TsText("A section the visitor reads.", "body");
+            words.AddToClassList("cg-wash__body");
+            paper.Add(words);
+            var data = new TileStories.Data.CardSectionSettings { start = start, colour = ColourOf(tone), motion = TileStories.Data.CardOptions.SectionMotionStill };
+            open.Show(TileStories.Card.SectionStyleRule.Of(data, 0, 0, null), 1, family, family, null, true);
+            open.InkLabels(new VisualElement[0]); // its eyebrow in the family's words colour, as SectionSheets inks it
             return paper;
         }
+
+        private static string ColourOf(string tone) =>
+            tone == TsTones.Accent ? TileStories.Data.CardOptions.SectionColourAccent
+            : tone == TsTones.Neutral ? TileStories.Data.CardOptions.SectionColourNeutral : TileStories.Data.CardOptions.SectionColourGroup;
 
         private static VisualElement Options(Texture2D backdrop)
         {
@@ -277,7 +289,7 @@ namespace TileStories.DevTools
             var over = new TsDots(4, 1, "round") { name = "marks-dots-scrim", OnScrim = true };
             over.AddToClassList("cg-marks-over");
             scrim.Add(over);
-            var walls = Line(Cell("Wall", new TsStatusDot("wall") { name = "marks-wall-m" }), Cell("Wall s", new TsStatusDot("wall") { Size = "s", name = "marks-wall-s" }));
+            var walls = Line(Cell("Wall", new TsStatusDot("wall") { name = "marks-wall-m" }), Cell("Wall s", new TsStatusDot("wall") { name = "marks-wall-s" }));
             var tones = Line();
             foreach (string f in TsStatusDot.Families) tones.Add(Cell(f, new TsStatusDot("family", f) { name = "marks-family-" + f }));
             var notices = Line();
@@ -319,9 +331,7 @@ namespace TileStories.DevTools
         private static VisualElement Picture(Texture2D backdrop)
         {
             var shot = El("cg-shot");
-            var pic = El("cg-pic");
-            if (backdrop != null) pic.style.backgroundImage = backdrop;
-            shot.Add(pic);
+            shot.Add(ComponentGalleryHelpers.Wall(backdrop));
             return shot;
         }
 
@@ -337,6 +347,6 @@ namespace TileStories.DevTools
 
         private static VisualElement Line(params VisualElement[] kids) => El("cg-line", kids);
 
-        private static VisualElement Cell(string under, VisualElement part) => El("cg-cell", part, new TsText(under, "caption"));
+        private static VisualElement Cell(string under, VisualElement part) => El("cg-cell", part, ComponentGalleryPages.Under(under));
     }
 }

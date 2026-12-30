@@ -30,15 +30,8 @@ namespace TileStories.Editor.Tests
         public static readonly Dictionary<string, (int count, string owner)> Allowed = new()
         {
             ["Assets/Framework/AppShell/Runtime/Main/ArPopHost.cs"] = (1, "A2"),
-            ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Camera.uss"] = (2, "A1"),
-            ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Choose.uss"] = (2, "A1"),
-            ["Assets/Framework/Card/Runtime/Blocks/Media/Media.uss"] = (1, "A10"),
-            ["Assets/Framework/Card/Runtime/Elements/Components.uss"] = (1, "A8"),
             ["Assets/Framework/Card/Runtime/Elements/ElementMotion.cs"] = (2, "A8"),
             ["Assets/Framework/Card/Runtime/Elements/MediaFrame.cs"] = (2, "A8"),
-            ["Assets/Framework/Card/Runtime/Sheet/Screen/CardParts.uss"] = (1, "A8"),
-            ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss"] = (2, "A7"),
-            ["Assets/Framework/Wall/Runtime/Panel/World/WallPanel.uss"] = (1, "A12"),
         };
 
         private static bool Paints(Dictionary<string, string> props) => props.Any(p =>

@@ -1,0 +1,208 @@
+# screen
+UIDocumentRootElement AppScreensDocument-container
+  TsGlassSource app-glass
+  VisualElement main-chrome
+    VisualElement main-foot
+      TsNavBar main-bar
+        VisualElement nav-bar-surface
+        VisualElement nav-bar-body
+        VisualElement nav-bar-row
+          TsPressable nav-bar-item-0
+            TsIcon
+            TsText "Explore"
+          TsPressable nav-bar-item-1
+            TsIcon
+            TsText "Guide"
+          TsPressable nav-bar-item-2
+            TsIcon
+            TsText "You"
+        TsIconButton nav-bar-hi
+          VisualElement hit
+          TsAvatarButton main-bar-guide
+            VisualElement ring
+            VisualElement disc
+              VisualElement face
+            VisualElement badge
+              TsIcon badge-icon
+  VisualElement
+  VisualElement
+  VisualElement
+  VisualElement
+    SystemNoticeDock system-notices
+  VisualElement
+  AzuOnCardView azu-on-card
+    VisualElement azu-on-card-marks
+  VisualElement ar-pop
+  VisualElement azu-world
+  VisualElement mascot-jump
+# screen
+UIDocumentRootElement ComponentGallery-container
+  VisualElement
+    VisualElement level4
+      TsGlassSource wall
+      VisualElement top-filters-host
+        TsTopBar top-filters
+          VisualElement ts-topbar-top
+          VisualElement ts-topbar-row
+            TsIconButton ts-topbar-close
+              VisualElement disc
+                TsIcon
+              VisualElement hit
+            VisualElement ts-topbar-head
+              TsText ts-topbar-title "The royal procession"
+              PathLineView ts-path
+                TsText ts-path-base "Explore"
+                TsText "›"
+                TsText ts-path-place "Ribeira Palace"
+                TsText "›"
+                TsText ts-path-previous "Media"
+            TsIconButton
+              VisualElement disc
+                TsIcon
+              VisualElement hit
+            TsIconButton
+              VisualElement disc
+                TsIcon
+              VisualElement hit
+          VisualElement ts-topbar-filters
+            TsDivider ts-topbar-filters-line
+            TsChipRow top-filters-row
+              TsScroll scroll
+                VisualElement unity-content-and-vertical-scroll-container
+                  VisualElement unity-content-viewport
+                    VisualElement unity-content-container
+                      TsChip
+                        TsIcon check
+                        TsText words "All"
+                        VisualElement hit
+                      TsChip
+                        TsText words "Pictures"
+                        VisualElement hit
+                      TsChip
+                        TsText words "Video"
+                        VisualElement hit
+                      TsChip
+                        TsText words "Sound"
+                        VisualElement hit
+      VisualElement top-card-host
+        TsTopBar top-card
+          VisualElement ts-topbar-top
+          VisualElement ts-topbar-row
+            TsIconButton ts-topbar-close
+              VisualElement disc
+                TsIcon
+              VisualElement hit
+            VisualElement ts-topbar-head
+              TsText ts-topbar-title "Ribeira Palace"
+            TsIconButton ts-topbar-where
+              VisualElement disc
+                TsIcon
+              VisualElement hit
+            TsChevron ts-topbar-down-chevron
+              TsIconButton ts-topbar-down
+                VisualElement disc
+                  TsIcon
+                VisualElement hit
+      VisualElement top-dock-host
+        TsTopBar top-dock
+          VisualElement ts-topbar-top
+          VisualElement ts-topbar-row
+            TsIconButton ts-topbar-close
+              VisualElement disc
+                TsIcon
+              VisualElement hit
+            VisualElement ts-topbar-head
+              TsText ts-topbar-title "Ribeira Palace"
+            TsIconButton ts-topbar-where
+              VisualElement disc
+                TsIcon
+              VisualElement hit
+            TsChevron ts-topbar-down-chevron
+              TsIconButton ts-topbar-down
+                VisualElement disc
+                  TsIcon
+                VisualElement hit
+          VisualElement ts-topbar-filters
+            TsDivider ts-topbar-filters-line
+            TsChipRow top-dock-row
+              TsScroll scroll
+                VisualElement unity-content-and-vertical-scroll-container
+                  VisualElement unity-content-viewport
+                    VisualElement unity-content-container
+                      TsChip
+                        TsIcon check
+                        TsText words "All"
+                        VisualElement hit
+                      TsChip
+                        TsText words "Pictures"
+                        VisualElement hit
+                      TsChip
+                        TsText words "Video"
+                        VisualElement hit
+                      TsChip
+                        TsText words "Sound"
+                        VisualElement hit
+# screen
+UIDocumentRootElement TimeControl-container
+  VisualElement ts-time-root
+    TsChip ts-time-entry
+      TsText words "Through time"
+      VisualElement hit
+# screen
+UIDocumentRootElement WorldAidsDocument-container
+# screen
+UIDocumentRootElement TourStep-container
+  VisualElement ts-guide-root
+# screen
+UIDocumentRootElement PoiCard-container
+  TsSheet poi-card-layer
+    VisualElement poi-card
+      TsScroll poi-card-stack
+        VisualElement unity-content-and-vertical-scroll-container
+          VisualElement unity-content-viewport
+            VisualElement unity-content-container
+      VisualElement poi-card-bottom
+        VisualElement poi-card-footer
+      VisualElement poi-card-handle
+      VisualElement poi-card-header
+      TsTopBar poi-card-flow
+        VisualElement ts-topbar-top
+        VisualElement ts-topbar-row
+          TsIconButton poi-card-close
+            VisualElement disc
+              TsIcon
+            VisualElement hit
+          VisualElement ts-topbar-head
+            TsText ts-topbar-title "Ribeira Palace"
+    VisualElement poi-card-guide
+# screen
+UIDocumentRootElement SearchUI-container
+  TsScreen search-ui
+    VisualElement
+      VisualElement search-top
+        VisualElement search-row
+          TsField search-bar
+            VisualElement box
+              TsIcon glass
+              TextField search-field
+                TextInput unity-text-input
+                  TextElement
+              VisualElement tools
+                TsIconButton search-mic
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                TsIconButton search-filters
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+          VisualElement search-trailing
+            TsIconButton main-top-settings
+              VisualElement disc
+                TsIcon
+              VisualElement hit
+            TsIconButton main-top-arstatus
+              VisualElement disc
+                TsIcon
+                TsStatusDot dot
+              VisualElement hit

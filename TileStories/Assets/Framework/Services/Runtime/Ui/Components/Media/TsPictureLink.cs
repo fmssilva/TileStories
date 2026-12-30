@@ -7,24 +7,21 @@ using UnityEngine.UIElements;
 namespace TileStories.Services
 {
     [UxmlElement]
-    public partial class TsPictureLink : Button
+    public partial class TsPictureLink : TsPressable
     {
         public const string Block = "ts-plink";
 
         private readonly VisualElement _picture = new() { name = "picture", pickingMode = PickingMode.Ignore };
-        private readonly TsText _tag = new("", "small") { UnityBox = true, name = "tag", pickingMode = PickingMode.Ignore, Weight = "bold" };
+        private readonly TsText _tag = new("", "small-label") { UnityBox = true, name = "tag", pickingMode = PickingMode.Ignore };
         private readonly TsText _words = new("", "label") { UnityBox = true, name = "words", pickingMode = PickingMode.Ignore };
         private readonly TsIcon _next = new(TsIcons.Next) { name = "next", pickingMode = PickingMode.Ignore };
 
-        public TsTap Answer { get; }
-
         public TsPictureLink() : this(null, "", "") { }
 
-        public TsPictureLink(Texture2D picture, string tag, string words, Action clicked = null) : base(clicked)
+        public TsPictureLink(Texture2D picture, string tag, string words, Action clicked = null) : base(Block, clicked)
         {
-            RemoveFromClassList(ussClassName);
-            AddToClassList(Block);
             text = "";
+            TsSurface.Glass(this, true);
             _picture.AddToClassList(Block + "__picture");
             _tag.AddToClassList(Block + "__tag");
             _words.AddToClassList(Block + "__words");
@@ -36,7 +33,7 @@ namespace TileStories.Services
             Picture = picture;
             Tag = tag;
             Words = words;
-            Answer = TsTap.Hook(this, null);
+            Presses(this);
         }
 
         [UxmlAttribute] public bool Stacked { get => ClassListContains(Block + "--stacked"); set => EnableInClassList(Block + "--stacked", value); }

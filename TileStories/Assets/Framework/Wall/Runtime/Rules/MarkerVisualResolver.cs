@@ -119,7 +119,9 @@ namespace TileStories.Wall
             if (!state.HasConfiguredCategory) return state;
             state.Background = SymbolBackgroundState.Visible;
             state.DrawShapeFill = true;
-            state.SymbolFill = new Color(categoryColour.r, categoryColour.g, categoryColour.b, 1f);
+            var fill = categoryColour;
+            fill.a = 1f;
+            state.SymbolFill = fill;
             state.ShowIcon = true;
             state.IconOpacity = 1f;
             return state;

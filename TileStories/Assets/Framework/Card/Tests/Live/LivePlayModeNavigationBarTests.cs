@@ -99,14 +99,9 @@ namespace TileStories.Editor.Tests
                     yield return Frames(10);
                 }
                 Assert.GreaterOrEqual(sheet.Slots.Bar.Drawing.ChosenIndex, 0, "precondition: a group is chosen (ChosenIndex " + sheet.Slots.Bar.Drawing.ChosenIndex + ")");
-                Assert.AreEqual(UnityEngine.UIElements.DisplayStyle.Flex, sheet.Slots.Bar.Drawing.Pill.resolvedStyle.display, "the shipped card marks its chosen section with the pill (dc-15)");
-                typeof(POIEditorToolWindow).GetMethod("DrawConfigMutationScope", Instance).Invoke(_window.Editor,
-                    new object[] { (Action)(() => _window.Config.card_settings.navigation.bar.indicator = CardOptions.NavBarIndicatorRaised), false });
-                yield return _window.WaitForRepaint();
-                yield return PoiEditorWindowHost.UntilPlayShows(() => sheet.Slots.Bar.Drawing.Pill.resolvedStyle.display == UnityEngine.UIElements.DisplayStyle.None);
                 bar = sheet.Slots.Bar;
-                Assert.AreEqual(CardOptions.NavBarIndicatorRaised, NavBarRule.Indicator(bar.Settings), "the running bar reads the pick");
-                Assert.AreEqual(UnityEngine.UIElements.DisplayStyle.None, bar.Drawing.Pill.resolvedStyle.display, "...and draws no pill");
+                Assert.IsTrue(bar.Drawing.Shown.IsRaised, "the card's bar is the kit's: the raised disc and the sinking bar (NB-101, U-KIT-ONE-LOOK)");
+                Assert.AreEqual(UnityEngine.UIElements.DisplayStyle.None, bar.Drawing.Pill.resolvedStyle.display, "...no pill");
 
                 int last = _window.Config.card_settings.navigation.bar.items.Count - 1;
                 string lastKey = _window.Config.card_settings.navigation.bar.items[last].key;
@@ -122,9 +117,6 @@ namespace TileStories.Editor.Tests
                 yield return PoiEditorWindowHost.UntilPlayShows(() => sheet.Slots.Bar.Drawing.Items.Count == groups);
                 Assert.AreEqual(groups, sheet.Slots.Bar.Drawing.Items.Count, "Ctrl+Z: the group back on the card");
                 yield return _window.PressUndo();
-                yield return PoiEditorWindowHost.UntilPlayShows(() => NavBarRule.Indicator(sheet.Slots.Bar.Settings) == CardOptions.NavBarIndicatorPill);
-                Assert.AreEqual(CardOptions.NavBarIndicatorPill, NavBarRule.Indicator(sheet.Slots.Bar.Settings), "Ctrl+Z: the pill again");
-                yield return _window.PressUndo();
                 yield return PoiEditorWindowHost.UntilPlayShows(() => sheet.Slots.Bar.Drawing.Items[sheet.Slots.Bar.Actions.Count].Label.text != "Overview");
                 Assert.AreNotEqual("Overview", sheet.Slots.Bar.Drawing.Items[sheet.Slots.Bar.Actions.Count].Label.text, "Ctrl+Z: the family's own word again");
             }
@@ -137,7 +129,7 @@ namespace TileStories.Editor.Tests
         }
 
         [UnityTest]
-        public IEnumerator TheAppsDeformationAndIconColour_WhilePlayModeRuns_ReachTheOpenCard_AndCtrlZWalksItBack()
+        public IEnumerator TheAppsDeformation_ReachesTheOpenCard_ItsBarIsTheKits()
         {
             LogAssert.ignoreFailingMessages = true;
             Assert.IsFalse(EditorApplication.isPlaying, "precondition: Edit Mode");
@@ -163,7 +155,7 @@ namespace TileStories.Editor.Tests
                 yield return Frames(20);
                 Assert.IsTrue(sheet.IsOpen, "the Ribeira Palace's card is open");
                 var bar = sheet.Slots.Bar;
-                Assert.AreEqual(CardOptions.NavBarIndicatorPill, NavBarRule.Indicator(bar.Settings), "precondition: the shipped wall's bar marks with the pill");
+                Assert.IsTrue(bar.Drawing.Shown.IsRaised, "the card's bar wears the kit's raised disc (U-KIT-ONE-LOOK)");
                 if (bar.Drawing.ChosenIndex < 0)
                 {
                     Assert.IsTrue(bar.Tap(0), "the bar opens neutral: a real tap on its first section chooses it");
@@ -178,21 +170,6 @@ namespace TileStories.Editor.Tests
                         .Where(py => py < bar.Drawing.Room + bar.Drawing.BarHeight * 0.5f).Max();
                     Assert.Greater(trough, bar.Drawing.Room + 1f, "...the painted edge dips into the bar");
                 }
-
-                var config = TestWall.Load();
-                _window = new PoiEditorWindowHost(config, "_showCardNavigation");
-                _window.SetWindowField("_selectedTab", "card");
-                yield return _window.WaitForRepaint();
-
-                typeof(POIEditorToolWindow).GetMethod("DrawConfigMutationScope", Instance).Invoke(_window.Editor,
-                    new object[] { (Action)(() => _window.Config.card_settings.navigation.bar.icon_color = CardOptions.NavBarIconNeutral), false });
-                yield return _window.WaitForRepaint();
-                yield return PoiEditorWindowHost.UntilPlayShows(() => NavBarRule.IconColour(sheet.Slots.Bar.Settings) == CardOptions.NavBarIconNeutral);
-                Assert.AreEqual(CardOptions.NavBarIconNeutral, NavBarRule.IconColour(sheet.Slots.Bar.Settings), "the running bar reads Icon Colour");
-
-                yield return _window.PressUndo();
-                yield return PoiEditorWindowHost.UntilPlayShows(() => NavBarRule.IconColour(sheet.Slots.Bar.Settings) == CardOptions.NavBarIconGroup);
-                Assert.AreEqual(CardOptions.NavBarIconGroup, NavBarRule.IconColour(sheet.Slots.Bar.Settings), "Ctrl+Z: Group again");
             }
             finally
             {

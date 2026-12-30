@@ -8,7 +8,7 @@ namespace TileStories.Services
 {
     public sealed class TsHelperArrow : HelperBody
     {
-        public const string SizeToken = "--ts-cmp-arrow-cm", LeanToken = "--ts-cmp-arrow-lean", EchoToken = "--ts-cmp-arrow-echo", GlassToken = "--ts-cmp-arrow-glass";
+        public const string SizeToken = "--ts-cmp-arrow-cm", LeanToken = "--ts-cmp-arrow-lean", EchoToken = "--ts-cmp-arrow-echo";
         public const string GoldToken = "--ts-wall-mark", ShadowToken = "--ts-cmp-arrow-shadow", InkToken = "--ts-line-ink", ShineToken = "--ts-shine";
         public const string DropToken = "--ts-cmp-arrow-shadow-drop", FaceShineToken = "--ts-cmp-arrow-face-shine";
         public const float Thick = 0.36f;
@@ -65,7 +65,7 @@ namespace TileStories.Services
             var key = (len, echo, gold, edge, OutlineFor(playful));
             if (!key.Equals(_built)) Build(len, echo, gold, playful, key);
             Place(t.At, Quaternion.LookRotation(-face, dir));
-            Wear(edge, Colour(ShineToken, gold), playful ? 1f : Number(GlassToken));
+            Wear(edge, Colour(ShineToken, gold), playful ? 1f : Number(SurfaceRule.GlassA)); // Premium: the one glass
             Light(age, gold);
             PlaceShadow(t, dir, face, len);
             Show(true);

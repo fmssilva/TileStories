@@ -62,6 +62,9 @@
 }
 
 .ts-app.ts-theme-default.ts-mode-light {
+    /* U-KIT-LAYERS W3 (K1): the ink on an inverse plate or an ink disc; was --ts-surface read as an ink (TsTones,
+       NavBarLookRule) */
+    --ts-ink-inverse: var(--ts-surface);
     --ts-progress-track: var(--ts-hair);
     --ts-control-edge: var(--ts-line);
     --ts-scroll-wood-light: rgb(217, 168, 104);
@@ -836,6 +839,20 @@
     --ts-subrow-stop-cell: 60px;
     /* V12d (G-A D9): the track from the first dot to the last (half a stop cell in) */
     --ts-subrow-stop-half: 30px;
+    /* U-KIT-LAYERS W3 (K1): was a number in the code */
+    --ts-cmp-celebrate-panel-width: 72%;
+    /* U-KIT-LAYERS W3 (K1): was a number in the code */
+    --ts-status-dot-mark-share: 55%;
+    /* U-KIT-LAYERS W3 (K1): was a number in the code */
+    --ts-cmp-mini-pop-media-width: 56%;
+    /* U-KIT-LAYERS W3 (K1): was a number in the code */
+    --ts-cmp-guide-thread-min: 85px;
+    /* U-KIT-LAYERS W3 (K1): was a number in the code */
+    --ts-cmp-guide-top-gap: 8px;
+    /* U-KIT-LAYERS W3b (K1): was a number in ElementMotionRule */
+    --ts-cmp-element-rise: 16px;
+    /* U-KIT-LAYERS W3b (K1): was a number in ElementMotionRule */
+    --ts-cmp-element-slide: 24px;
     /* U-CL-CARD-3: the ring mark's line, a share of its side (the markers' ring pictures) */
     --ts-el-ring-mark-stroke: 0.1;
     /* U-CL-CARD-3: the ring's outer edge, a share of its side */
@@ -1214,8 +1231,6 @@
     --ts-cmp-celebrate-halo: 2.5;
     /* U-KIT-HELPERS-3: that halo's alpha (and the medal's inner ring and shine) */
     --ts-cmp-celebrate-halo-a: 0.35;
-    /* U-KIT-HELPERS-2: Premium arrow fill (fuller, near Playful) */
-    --ts-cmp-arrow-glass: 0.88;
     /* U-KIT-HELPERS-2: the arrow's shadow on the wall, a share of the glass shadow */
     --ts-cmp-arrow-shadow: 0.4;
     /* U-KIT-HELPERS-2: the arrow's shadow falls this share of its lift down-right */
@@ -1307,6 +1322,30 @@
     --ts-cmp-place-float-body-cap: 8;
     --ts-cmp-place-float-eyebrow-share: 0.72;
     --ts-cmp-place-float-eyebrow-lines: 2;
+    /* U-KIT-LAYERS W3 (K1): was a number in the code */
+    --ts-cmp-media-tile-big-grow: 1.3;
+    /* U-KIT-LAYERS W3 (K1): was a number in the code */
+    --ts-line-glint-pen-width: 3;
+    /* U-KIT-LAYERS W3 (K1): was a number in the code */
+    --ts-line-wall-dot-ink: 0.54;
+    /* U-KIT-LAYERS W3b (K1): was a number in ElementMotionRule */
+    --ts-cmp-element-enter-line: 0.92;
+    /* U-KIT-LAYERS W3b (K1): was a number in ElementMotionRule */
+    --ts-cmp-element-stagger-steps: 5;
+    /* U-KIT-LAYERS W3b (K1): was a number in ElementMotionRule */
+    --ts-cmp-element-parallax: 0.1;
+    /* U-KIT-LAYERS W3b (K1): was a number in ElementMotionRule */
+    --ts-cmp-element-zoom-max: 1.06;
+    /* U-KIT-LAYERS W3b (K1): was a number in ElementMotionRule */
+    --ts-cmp-element-pan-share: 0.5;
+    /* U-KIT-LAYERS W3b (K1): was a number in ElementMotionRule */
+    --ts-cmp-element-strong: 2;
+    /* U-KIT-LAYERS W3b (K1): was a number in HeroWordsRule */
+    --ts-cmp-hero-tone-width: 1.3;
+    /* U-KIT-LAYERS W3b (K1): was a number in HeroWordsRule */
+    --ts-cmp-hero-tone-height: 0.75;
+    /* U-KIT-LAYERS W3b (K1): was a number in HeroWordsRule */
+    --ts-cmp-hero-tone-across: 0.2;
     /* Motion */
     --ts-duration: 0.22s;
     --ts-duration-fast: 0.12s;
@@ -1410,6 +1449,10 @@
     --ts-duration-navbar-slide: 0.5s;
     /* U-CL K9b (AT-198): was TsIllustration's LoopS */
     --ts-duration-illustration-loop: 6s;
+    /* U-KIT-LAYERS W3b (K1): was a number in ElementMotionRule */
+    --ts-duration-element-stagger: 0.06s;
+    /* U-KIT-LAYERS W3b (K1): was a number in ElementMotionRule */
+    --ts-duration-element-zoom: 28s;
     --ts-ease: ease-out-cubic;
     --ts-ease-emphasis: ease-out-back;
     --ts-ease-emphasis-out: ease-out-circ;
@@ -1578,8 +1621,6 @@
     --ts-locate-chip: rgba(255, 255, 255, 0.96);
     /* the chip's words: >= 7:1 on it */
     --ts-locate-chip-ink: var(--ts-pal-glass-teal-850);
-    /* Glass + Ping: the light glass disc holding the pin */
-    --ts-locate-glass: rgba(255, 255, 255, 0.78);
     /* the glass disc's bright edge */
     --ts-locate-glass-line: rgba(255, 255, 255, 0.95);
     /* A section's tint under Sections > Colour = Neutral (v6) */
@@ -1773,8 +1814,6 @@
     /* U-AT5 study input: the words on the wall's gold (the In place chip): 9:1 in every look; gold on gold was 1:1 in the dark
        looks */
     --ts-on-wall-mark: rgb(42, 24, 0);
-    /* U-AT2 (AT-51) the minimap dot's dark edge, the search sheet's last literal colour (SearchUI.uss): the same in every look */
-    --ts-minimap-dot-edge: rgba(0, 0, 0, 0.6);
     /* DC-152: the Live lights, gold */
     --ts-live-light-1: rgba(242, 181, 68, 0.95);
     /* DC-152: the Live lights, a touch of the accent */
@@ -1863,6 +1902,7 @@
 }
 
 .ts-app.ts-theme-default.ts-mode-dark {
+    --ts-ink-inverse: var(--ts-surface);
     --ts-progress-track: var(--ts-hair);
     --ts-control-edge: var(--ts-line);
     --ts-scroll-wood-light: rgb(217, 168, 104);
@@ -2319,6 +2359,13 @@
     --ts-statusrow-gap: 12px;
     --ts-subrow-stop-cell: 60px;
     --ts-subrow-stop-half: 30px;
+    --ts-cmp-celebrate-panel-width: 72%;
+    --ts-status-dot-mark-share: 55%;
+    --ts-cmp-mini-pop-media-width: 56%;
+    --ts-cmp-guide-thread-min: 85px;
+    --ts-cmp-guide-top-gap: 8px;
+    --ts-cmp-element-rise: 16px;
+    --ts-cmp-element-slide: 24px;
     --ts-el-ring-mark-stroke: 0.1;
     --ts-el-ring-mark-reach: 0.9;
     --ts-arch-rise: 0.32;
@@ -2510,7 +2557,6 @@
     --ts-cmp-celebrate-run: 2;
     --ts-cmp-celebrate-halo: 2.5;
     --ts-cmp-celebrate-halo-a: 0.35;
-    --ts-cmp-arrow-glass: 0.88;
     --ts-cmp-arrow-shadow: 0.4;
     --ts-cmp-arrow-shadow-drop: 0.6;
     --ts-cmp-arrow-face-shine: 0.3;
@@ -2559,6 +2605,18 @@
     --ts-cmp-place-float-body-cap: 8;
     --ts-cmp-place-float-eyebrow-share: 0.72;
     --ts-cmp-place-float-eyebrow-lines: 2;
+    --ts-cmp-media-tile-big-grow: 1.3;
+    --ts-line-glint-pen-width: 3;
+    --ts-line-wall-dot-ink: 0.54;
+    --ts-cmp-element-enter-line: 0.92;
+    --ts-cmp-element-stagger-steps: 5;
+    --ts-cmp-element-parallax: 0.1;
+    --ts-cmp-element-zoom-max: 1.06;
+    --ts-cmp-element-pan-share: 0.5;
+    --ts-cmp-element-strong: 2;
+    --ts-cmp-hero-tone-width: 1.3;
+    --ts-cmp-hero-tone-height: 0.75;
+    --ts-cmp-hero-tone-across: 0.2;
     --ts-duration: 0.22s;
     --ts-duration-fast: 0.12s;
     --ts-duration-slow: 0.36s;
@@ -2620,6 +2678,8 @@
     --ts-duration-avatar-think-turn: 1.4s;
     --ts-duration-navbar-slide: 0.5s;
     --ts-duration-illustration-loop: 6s;
+    --ts-duration-element-stagger: 0.06s;
+    --ts-duration-element-zoom: 28s;
     --ts-ease: ease-out-cubic;
     --ts-ease-emphasis: ease-out-back;
     --ts-ease-emphasis-out: ease-out-circ;
@@ -2726,7 +2786,6 @@
     --ts-locate-halo: rgba(0, 0, 0, 0.8);
     --ts-locate-chip: rgba(255, 255, 255, 0.96);
     --ts-locate-chip-ink: var(--ts-pal-glass-teal-850);
-    --ts-locate-glass: rgba(255, 255, 255, 0.78);
     --ts-locate-glass-line: rgba(255, 255, 255, 0.95);
     --ts-section-neutral: rgb(207, 200, 188);
     --ts-glass-edge: rgba(255, 255, 255, 0.14);
@@ -2875,7 +2934,6 @@
     --ts-family-animate-glass: rgba(43, 29, 39, 0.7);
     --ts-media-stage: rgb(206, 198, 185);
     --ts-on-wall-mark: rgb(42, 24, 0);
-    --ts-minimap-dot-edge: rgba(0, 0, 0, 0.6);
     --ts-live-light-1: rgba(242, 181, 68, 0.22);
     --ts-live-light-2: rgba(76, 123, 240, 0.18);
     --ts-live-light-3: rgba(255, 217, 138, 0.12);
@@ -3137,19 +3195,12 @@
     --ts-surf-glass-bar: rgba(251, 250, 247, 0.845);
     --ts-period-key-edge: rgba(20, 17, 13, 0.4);
     --ts-world-edge: rgba(255, 255, 255, 0.95);
-    --ts-surf-raised-n1-face: rgba(244, 240, 232, 0.7);
-    --ts-surf-raised-n2-face: rgba(244, 240, 232, 0.7);
-    --ts-surf-raised-n3-face: rgba(244, 240, 232, 0.7);
-    --ts-surf-raised-light-face: rgba(244, 240, 232, 0.7);
-    --ts-surf-flat-face: rgba(244, 240, 232, 0.7);
-    --ts-surf-sunk-face: rgba(244, 240, 232, 0.7);
     --ts-surf-sunk-shadow: rgba(20, 17, 13, 0.4);
     --ts-surf-sunk-edge: rgba(20, 17, 13, 0.42);
     --ts-surf-sunk-ring: rgba(20, 17, 13, 0.16);
     --ts-surf-sunk-lip: rgba(255, 255, 255, 0.9);
     --ts-surf-sunk-lip-out: rgba(255, 255, 255, 0.7);
-    --ts-surf-tone-inverse: rgba(244, 240, 232, 0.7);
-    --ts-surf-tone-cta-frost: rgba(244, 240, 232, 0.7);
+    --ts-surf-tone-inverse: rgb(0, 0, 0);
     --ts-line-outline-top: rgb(255, 255, 255);
     --ts-line-outline-mid: rgba(255, 255, 255, 0.55);
     --ts-line-outline-bottom: rgba(20, 17, 13, 0.38);
@@ -3294,7 +3345,7 @@
     --ts-navbar-bump-half: 60;
     --ts-navbar-hi-rise: 16;
     --ts-navbar-hi-size: 48;
-    --ts-surf-glass-a: 0.7;
+    --ts-surf-glass-a: 0.74;
     --ts-surf-category-tint: 0.45;
     --ts-surf-category-glow-alpha: 0.45;
     --ts-line-symbol-arm-alpha: 0.6;
@@ -3355,19 +3406,12 @@
     --ts-surf-glass-bar: rgba(26, 27, 30, 0.975);
     --ts-period-key-edge: rgba(255, 255, 255, 0.24);
     --ts-world-edge: rgba(255, 248, 236, 0.5);
-    --ts-surf-raised-n1-face: rgba(0, 0, 0, 0.88);
-    --ts-surf-raised-n2-face: rgba(0, 0, 0, 0.88);
-    --ts-surf-raised-n3-face: rgba(0, 0, 0, 0.88);
-    --ts-surf-raised-light-face: rgba(0, 0, 0, 0.88);
-    --ts-surf-flat-face: rgba(0, 0, 0, 0.88);
-    --ts-surf-sunk-face: rgba(0, 0, 0, 0.88);
     --ts-surf-sunk-shadow: rgba(0, 0, 0, 0.95);
     --ts-surf-sunk-edge: rgba(0, 0, 0, 0.95);
     --ts-surf-sunk-ring: rgba(0, 0, 0, 0.5);
     --ts-surf-sunk-lip: rgba(255, 255, 255, 0.36);
     --ts-surf-sunk-lip-out: rgba(255, 255, 255, 0.18);
-    --ts-surf-tone-inverse: rgba(0, 0, 0, 0.88);
-    --ts-surf-tone-cta-frost: rgba(0, 0, 0, 0.88);
+    --ts-surf-tone-inverse: rgb(244, 240, 232);
     --ts-line-outline-top: rgba(255, 255, 255, 0.6);
     --ts-line-outline-mid: rgba(255, 255, 255, 0.12);
     --ts-line-outline-bottom: rgba(0, 0, 0, 0.55);
@@ -3514,7 +3558,7 @@
     --ts-navbar-bump-half: 60;
     --ts-navbar-hi-rise: 16;
     --ts-navbar-hi-size: 48;
-    --ts-surf-glass-a: 0.88;
+    --ts-surf-glass-a: 0.69;
     --ts-surf-category-tint: 0.45;
     --ts-surf-category-glow-alpha: 0.45;
     --ts-line-symbol-arm-alpha: 0.6;
@@ -3574,7 +3618,6 @@
     --ts-glass-ground: var(--ts-pal-balloons-stone-50-e);
     --ts-tag: var(--ts-pal-balloons-grey-50);
     --ts-locate-chip: var(--ts-pal-balloons-grey-50);
-    --ts-locate-glass: var(--ts-pal-balloons-grey-50);
     --ts-chrome-glass-hero: var(--ts-pal-balloons-blue-800);
     --ts-bg: rgb(244, 240, 232);
     --ts-sheet-open: var(--ts-pal-balloons-stone-50-e);
@@ -3662,19 +3705,12 @@
     --ts-notice-main-ink: var(--ts-system-bg);
     --ts-period-key-edge: rgba(20, 17, 13, 0.4);
     --ts-world-edge: rgb(27, 20, 70);
-    --ts-surf-raised-n1-face: rgba(244, 240, 232, 0.6);
-    --ts-surf-raised-n2-face: rgba(244, 240, 232, 0.6);
-    --ts-surf-raised-n3-face: rgba(244, 240, 232, 0.6);
-    --ts-surf-raised-light-face: rgba(244, 240, 232, 0.6);
-    --ts-surf-flat-face: rgba(244, 240, 232, 0.6);
-    --ts-surf-sunk-face: rgba(244, 240, 232, 0.6);
     --ts-surf-sunk-shadow: rgba(20, 17, 13, 0.4);
     --ts-surf-sunk-edge: rgba(20, 17, 13, 0.42);
     --ts-surf-sunk-ring: rgba(20, 17, 13, 0.16);
     --ts-surf-sunk-lip: rgba(255, 255, 255, 0.9);
     --ts-surf-sunk-lip-out: rgba(255, 255, 255, 0.7);
-    --ts-surf-tone-inverse: rgba(244, 240, 232, 0.6);
-    --ts-surf-tone-cta-frost: rgba(244, 240, 232, 0.6);
+    --ts-surf-tone-inverse: rgb(2, 4, 20);
     --ts-line-outline-top: rgb(255, 255, 255);
     --ts-line-outline-mid: rgba(255, 255, 255, 0.55);
     --ts-line-outline-bottom: rgba(20, 17, 13, 0.38);
@@ -3844,7 +3880,7 @@
     --ts-navbar-hi-size: 48;
     --ts-hand-shape-waves: 2;
     --ts-hand-corner-jitter: 0.25;
-    --ts-surf-glass-a: 0.6;
+    --ts-surf-glass-a: 0.64;
     --ts-surf-category-tint: 0.45;
     --ts-surf-category-glow-alpha: 0.45;
     --ts-line-symbol-arm-alpha: 0.6;
@@ -3971,19 +4007,12 @@
     --ts-on-accent: rgb(16, 23, 58);
     --ts-period-key-edge: rgba(214, 226, 255, 0.85);
     --ts-world-edge: rgb(6, 10, 34);
-    --ts-surf-raised-n1-face: rgba(2, 4, 20, 0.88);
-    --ts-surf-raised-n2-face: rgba(2, 4, 20, 0.88);
-    --ts-surf-raised-n3-face: rgba(2, 4, 20, 0.88);
-    --ts-surf-raised-light-face: rgba(2, 4, 20, 0.88);
-    --ts-surf-flat-face: rgba(2, 4, 20, 0.88);
-    --ts-surf-sunk-face: rgba(2, 4, 20, 0.88);
     --ts-surf-sunk-shadow: rgba(0, 0, 0, 0.85);
     --ts-surf-sunk-edge: rgba(0, 0, 0, 0.85);
     --ts-surf-sunk-ring: rgba(0, 0, 0, 0.4);
     --ts-surf-sunk-lip: rgba(214, 226, 255, 0.45);
     --ts-surf-sunk-lip-out: rgba(214, 226, 255, 0.22);
-    --ts-surf-tone-inverse: rgba(2, 4, 20, 0.88);
-    --ts-surf-tone-cta-frost: rgba(2, 4, 20, 0.88);
+    --ts-surf-tone-inverse: rgb(244, 240, 232);
     --ts-line-outline-top: rgba(214, 226, 255, 0.7);
     --ts-line-outline-mid: rgba(214, 226, 255, 0.14);
     --ts-line-outline-bottom: rgba(0, 0, 0, 0.5);
@@ -4157,7 +4186,7 @@
     --ts-navbar-hi-size: 48;
     --ts-hand-shape-waves: 2;
     --ts-hand-corner-jitter: 0.25;
-    --ts-surf-glass-a: 0.88;
+    --ts-surf-glass-a: 0.75;
     --ts-surf-category-tint: 0.45;
     --ts-surf-category-glow-alpha: 0.45;
     --ts-line-symbol-arm-alpha: 0.6;

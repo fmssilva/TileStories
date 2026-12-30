@@ -73,7 +73,7 @@ namespace TileStories.Wall
                     float dy = y - center;
                     float d = Mathf.Sqrt(dx * dx + dy * dy);
                     float alpha = d <= outer && d >= inner ? 1f : 0f;
-                    texture.SetPixel(x, y, new Color(1f, 1f, 1f, alpha));
+                    texture.SetPixel(x, y, Mask(alpha));
                 }
             }
 
@@ -98,12 +98,20 @@ namespace TileStories.Wall
                     float dy = y - center;
                     float d = Mathf.Sqrt(dx * dx + dy * dy);
                     float alpha = d <= radius ? 1f : 0f;
-                    texture.SetPixel(x, y, new Color(1f, 1f, 1f, alpha));
+                    texture.SetPixel(x, y, Mask(alpha));
                 }
             }
 
             texture.Apply(false, false);
             return Sprite.Create(texture, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), size);
+        }
+
+        // The shape's mask: white at the shape's coverage, tinted later by the marker's colour.
+        private static Color Mask(float alpha)
+        {
+            var white = Color.white;
+            white.a = alpha;
+            return white;
         }
     }
 }

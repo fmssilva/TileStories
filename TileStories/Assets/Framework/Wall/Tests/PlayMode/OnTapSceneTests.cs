@@ -39,7 +39,7 @@ namespace TileStories.Tests
         private static IEnumerator Print(string name)
         {
             yield return new WaitForEndOfFrame();
-            var tex = ScreenCapture.CaptureScreenshotAsTexture(2);
+            var tex = ScreenPrint.Take();
             try { File.WriteAllBytes(TestEvidence.PathFor("Wall", "OnTap_" + name + ".png"), tex.EncodeToPNG()); }
             finally { Object.Destroy(tex); }
         }
@@ -221,7 +221,7 @@ namespace TileStories.Tests
         private static Color Tok(VisualElement under, string token)
         {
             Color c = default;
-            Assert.IsTrue(ThemeController.TryResolverFor(under, out var theme) && theme.TryColour(token, out c), "precondition: " + token + " resolves");
+            Assert.IsTrue(ThemeController.TryResolverFor(under, out var theme) && SurfaceRule.TryFace(theme, token, out c), "precondition: " + token + " resolves");
             return c;
         }
 
@@ -319,8 +319,8 @@ namespace TileStories.Tests
                     Assert.AreEqual(r, corner, 0.5f, l + "OT-71/77: the raised row round at every corner, the top right too");
                 var rowStep = TsSurface.StepOf(view.Kinds.SecondRow);
                 Assert.AreNotEqual(SurfaceStep.Auto, rowStep, l + "OT-71: the raised row settles on a step");
-                Near(Tok(view.Root, rowStep == SurfaceStep.N1 ? SurfaceRule.N1Face : rowStep == SurfaceStep.N2 ? SurfaceRule.N2Face : SurfaceRule.N3Face),
-                    view.Kinds.SecondRow.hierarchy.Children().OfType<TsVolume>().First().FaceColour, l + "OT-71: the raised row on the bar, one level up");
+                Near(Tok(view.Root, SurfaceRule.GlassTint), view.Kinds.SecondRow.hierarchy.Children().OfType<TsVolume>().First().FaceColour,
+                    l + "OT-71: the raised row on the bar, one level up, wears the one glass");
             }
             else
             {
@@ -576,7 +576,7 @@ namespace TileStories.Tests
         private static IEnumerator Print(string name)
         {
             yield return new WaitForEndOfFrame();
-            var tex = ScreenCapture.CaptureScreenshotAsTexture(2);
+            var tex = ScreenPrint.Take();
             try { File.WriteAllBytes(TestEvidence.PathFor("Wall", "OnTap_" + name + ".png"), tex.EncodeToPNG()); }
             finally { Object.Destroy(tex); }
         }

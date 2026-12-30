@@ -77,7 +77,6 @@
 --ts-chip-height
 --ts-chip-pad-x
 --ts-chip-radius
---ts-chiprow-fade
 --ts-choice-border
 --ts-choice-disc
 --ts-choice-picture
@@ -398,7 +397,6 @@
 --ts-locate-cyan-rim
 --ts-locate-disc
 --ts-locate-disc-edge
---ts-locate-glass
 --ts-locate-glass-line
 --ts-locate-green-hi
 --ts-locate-green-lo
@@ -414,10 +412,6 @@
 --ts-map-ink
 --ts-map-water
 --ts-map-water-band
---ts-masked-dim
---ts-masked-rise
---ts-masked-scrim
---ts-masked-scrim-start
 --ts-media-bar-lift
 --ts-media-bleed-under
 --ts-media-column
@@ -460,7 +454,6 @@
 --ts-media-tile-wide-row
 --ts-media-wave-h
 --ts-media-wave-w
---ts-minimap-dot-edge
 --ts-navbar-bump-half
 --ts-navbar-chosen
 --ts-navbar-cradle-gap
@@ -543,7 +536,6 @@
 --ts-outline-width
 --ts-page-card-gap
 --ts-page-ground
---ts-panelbar-fade
 --ts-panelbar-fade-from
 --ts-path-bottom-room
 --ts-path-ink

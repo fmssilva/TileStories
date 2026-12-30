@@ -141,10 +141,6 @@
 .card-block-slot--framed {
     margin: 0 var(--ts-space-4) var(--ts-block-gap) var(--ts-space-4);
     padding: var(--ts-space-4);
-    background-color: var(--ts-surface);
-    border-width: var(--ts-line-width);
-    border-color: var(--ts-line);
-    border-radius: var(--ts-radius-l);
 }
 
 /* inside the frame its padding is the block's margin */
@@ -165,95 +161,12 @@
     margin-right: var(--ts-cmp-card-frame-bleed);
 }
 
-.card-block-frame__shadow,
-.card-block-frame__rim,
-.card-block-frame__groove {
-    display: none;
-    position: absolute;
-}
-
-/* the metal band just inside the outer line (_3.3 S4a): light where the light falls (top, left), shade opposite -- a bevel, as wide as
-   the mode's --ts-rim-band (3 on light metal, where the moving light rides it; a hairline on dark) */
-.card-block-slot--framed > .card-block-frame__rim {
-    display: flex;
-    left: 0;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    border-width: var(--ts-rim-band);
-    border-top-color: var(--ts-surface);
-    border-left-color: var(--ts-surface);
-    border-bottom-color: var(--ts-line);
-    border-right-color: var(--ts-line);
-    border-radius: var(--ts-radius-l);
-}
-
-/* the groove: one thin metal line just inside the band, against the surface -- the brushed bands (clear on dark metal) */
-.card-block-slot--framed > .card-block-frame__groove {
-    display: flex;
-    left: var(--ts-rim-band);
-    top: var(--ts-rim-band);
-    right: var(--ts-rim-band);
-    bottom: var(--ts-rim-band);
-    border-width: var(--ts-line-width);
-    border-color: var(--ts-hair);
-    border-radius: var(--ts-cmp-card-frame-groove-radius);
-}
-
-/* the shadow: an outer-only 9-slice (card_block_shadow.png: transparent over the block, so it never greys the surface) laid around
-   the slot; its corners are sliced at the texture's margin + the block radius */
-.card-block-slot--framed > .card-block-frame__shadow {
-    display: flex;
-    left: var(--ts-cmp-card-frame-shadow-out);
-    top: var(--ts-cmp-card-frame-shadow-out);
-    right: var(--ts-cmp-card-frame-shadow-out);
-    bottom: var(--ts-cmp-card-frame-shadow-out);
-    background-image: url("card_block_shadow.png");
-    -unity-background-image-tint-color: var(--ts-elevation-1);
-    -unity-slice-left: var(--ts-cmp-card-frame-shadow-slice);
-    -unity-slice-top: var(--ts-cmp-card-frame-shadow-slice);
-    -unity-slice-right: var(--ts-cmp-card-frame-shadow-slice);
-    -unity-slice-bottom: var(--ts-cmp-card-frame-shadow-slice);
-}
-
-/* featured: a deeper shadow and a larger title (the 1-2 blocks a wall pushes) */
-.card-block-slot--featured > .card-block-frame__shadow {
-    -unity-background-image-tint-color: var(--ts-elevation-2);
-}
-
-/* featured (a framed slot only): a larger label */
-.card-block-slot--featured > .card-block-heading {
-    font-size: var(--ts-size-title);
-}
-
-/* quiet: the hairline edge alone -- no rim band, no shadow (meta blocks such as sources); its label keeps the eyebrow's size, already the smallest */
-.card-block-slot--quiet > .card-block-frame__rim,
-.card-block-slot--quiet > .card-block-frame__groove,
-.card-block-slot--quiet > .card-block-frame__shadow {
-    display: none;
-}
-
 /* ---- the section sheets (_3.3 P4.4c1, R11, R10.7; SectionSheets): the scroll's blocks of one family on ONE sheet of tinted glass ----
    The sheet's tint is painted inline (the theme's --ts-family-<k>-glass, NavTint), its edges here. Padding: 16 at the sides -- the frame's
    old side margin, so a block keeps its width (358 at 390) and no track fit moves; 16 at the top over the opener; at the
    foot the block gap, so the space from a section's last block to the next opener is twice the gap (24 + 24 - 16 + 16, R10.7). */
 .card-section {
     padding: var(--ts-space-4) var(--ts-space-4) var(--ts-block-gap) var(--ts-space-4);
-    border-radius: var(--ts-radius-xl);
-}
-
-/* the sheet's edge -- a light line, lit along the top -- drawn by a part laid over the sheet, so the line takes none of the width the
-   blocks get (a border on the sheet itself cost them 2 px: The Lamp's vertical timeline wrapped one more line) */
-.card-section__edge {
-    position: absolute;
-    left: 0;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    border-width: var(--ts-line-width);
-    border-color: var(--ts-glass-edge);
-    border-top-color: var(--ts-glass-hi);
-    border-radius: var(--ts-radius-xl);
 }
 
 /* the living glass (_3.3 P4.4c2, TsLight): the soft lights drifting inside the sheet, a SIBLING layer under the edge, the opener and
@@ -265,8 +178,6 @@
     top: 0;
     right: 0;
     bottom: 0;
-    border-radius: var(--ts-radius-xl);
-    background-color: var(--ts-surface);
 }
 
 /* the navigation family's run is no sheet: no glass, no light */
@@ -290,37 +201,10 @@
     padding-bottom: 0;
 }
 
-.card-section--bare > .card-section__edge {
-    display: none;
-}
-
 /* inside a sheet its padding is a block's side margin */
 .card-section > .card-block-slot--framed {
     margin-left: 0;
     margin-right: 0;
-}
-
-/* the shadow a sheet LAID OVER another casts up over it: the blocks' outer-only 9-slice, reaching out above and at the sides (off the
-   screen) but never below the sheet's own foot -- a part reaching past the last sheet grew the scroll's real range by 16 px past the
-   content's layout height (PoiCardNavSceneTests: the drags ended 16 px past NavScrollRule.Range); its foot band sits under the next
-   sheet's overlap. The first sheet casts none: the glass starts below the hero, never shadows it (R11 v4) */
-.card-section__shadow {
-    display: none;
-    position: absolute;
-    left: var(--ts-cmp-card-frame-shadow-out);
-    top: var(--ts-cmp-card-frame-shadow-out);
-    right: var(--ts-cmp-card-frame-shadow-out);
-    bottom: 0;
-    background-image: url("card_block_shadow.png");
-    -unity-background-image-tint-color: var(--ts-glass-shadow);
-    -unity-slice-left: var(--ts-cmp-card-frame-shadow-slice);
-    -unity-slice-top: var(--ts-cmp-card-frame-shadow-slice);
-    -unity-slice-right: var(--ts-cmp-card-frame-shadow-slice);
-    -unity-slice-bottom: var(--ts-cmp-card-frame-shadow-slice);
-}
-
-.card-section--over > .card-section__shadow {
-    display: flex;
 }
 
 /* the opener (SectionOpenerView): the family's FILLED pill (icon, name in the display face, meta) and a full-width line in its colour;
@@ -336,7 +220,6 @@
     align-items: center;
     flex-shrink: 0;
     padding: var(--ts-space-2) var(--ts-space-4) var(--ts-space-2) var(--ts-space-3);
-    border-radius: var(--ts-pill-radius);
 }
 
 .card-section-opener__icon {
@@ -344,14 +227,11 @@
 }
 
 .card-section-opener__name {
-    font-size: var(--ts-size-heading);
-    -unity-font-style: bold;
     margin: 0 var(--ts-space-2) 0 0;
     padding: 0;
 }
 
 .card-section-opener__meta {
-    font-size: var(--ts-size-caption);
     margin: 0;
     padding: 0;
 }
@@ -413,7 +293,6 @@
 
 .poi-card__footer {
     flex-shrink: 0;
-    background-color: var(--ts-bar);
 }
 
 /* The bottom navigation slot (NavSlots): the kit's strip ruled at its top, so the content never reads as running into the bar. Its
@@ -457,10 +336,6 @@
    No glass, no frame, no opener: the stack on the dense open ground; each section its edge (divider, start), its tinted ground (the
    kit's TsWash), its eyebrow, then its blocks open -- the side gutter v6's 24, a hairline and space between two blocks.
    Off an open sheet the open parts never draw */
-.poi-card__stack--open {
-    background-image: none;
-}
-
 .card-section > .ts-wash__ground,
 .card-open-section__edge,
 .card-open-section__eyebrow {
@@ -470,12 +345,9 @@
 .card-section--open {
     padding: 0 0 var(--ts-cmp-card-open-section-foot) 0;
     margin-top: 0;
-    border-radius: 0;
 }
 
-.card-section--open > .card-section__shadow,
 .card-section--open > .card-section__light,
-.card-section--open > .card-section__edge,
 .card-section--open > .card-section-opener {
     display: none;
 }
@@ -513,23 +385,16 @@
     flex-shrink: 0;
     width: var(--ts-space-5);
     height: var(--ts-line-mark-width);
-    border-radius: var(--ts-line-mark-width);
     margin-right: var(--ts-space-2);
 }
 
 /* the name is the App tab's eyebrow (TsText): its caps and tracking are the look's; Playful reads at chip size (two classes: over the
    eyebrow role's own size) */
 .card-open-section__eyebrow > .card-open-section__name {
-    font-size: var(--ts-open-eyebrow);
-    -unity-font-style: bold;
     margin: 0;
     padding: 0;
     white-space: normal;
     flex-shrink: 1;
-}
-
-.ts-style-balloons .card-open-section__eyebrow > .card-open-section__name {
-    font-size: var(--ts-size-chip);
 }
 
 .card-section--open > .card-block-slot--open {
@@ -550,13 +415,6 @@
 
 /* the body inside an open section: v6's 17 pt prose (the theme's --ts-size-body-open; three classes, so a block sheet's own paragraph rule
    never undoes it), the lede keeping its own size; a composed block's paragraph keeps its row's Size option (Components.uss, four classes) */
-.card-section--open > .card-block-slot--open .card-text__paragraph {
-    font-size: var(--ts-size-body-open);
-}
-
-.card-section--open > .card-block-slot--open .card-text__lede {
-    font-size: var(--ts-size-lede);
-}
 .card-block-slot--open .card-block-bleed {
     margin-left: var(--ts-cmp-card-open-bleed);
     margin-right: var(--ts-cmp-card-open-bleed);
@@ -574,31 +432,6 @@
     padding-left: var(--ts-cmp-card-open-gutter);
     padding-right: var(--ts-cmp-card-open-gutter);
 }
-
-/* The time chip (WallTime's clock, the Lab's world/time-card.js C3): under the hero while the wall shows another year; its x takes the
-   wall home. A filter chip on the sheet, in the block column's inset */
-.ts-card-time-chip {
-    align-self: flex-start;
-    height: 36px;
-    margin: var(--ts-space-2) var(--ts-space-4) 0 var(--ts-space-4);
-    padding: 0 var(--ts-space-3);
-    border-width: var(--ts-line-width);
-    border-color: var(--ts-accent);
-    border-radius: var(--ts-radius-round);
-    background-color: var(--ts-bg);
-    color: var(--ts-ink);
-    font-size: var(--ts-size-caption);
-    -unity-font-style: bold;
-}
-
-/* Playful (M2.0, the Lab's components/card.css): a block card on the hand-drawn panel frame (panel-up per mode, a 9-slice that carries
-   the fill and the baked shadow); the metal rim, groove and soft shadow are Premium's */
-.ts-style-balloons .card-block-slot--framed { border-width: 0; background-color: var(--ts-clear); border-radius: 0; }
-.ts-style-balloons.ts-mode-light .card-block-slot--framed { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/panel-up.png#panel-up"); }
-.ts-style-balloons.ts-mode-dark .card-block-slot--framed { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/panel-up-d.png#panel-up-d"); }
-.ts-style-balloons .card-block-slot--framed > .card-block-frame__rim,
-.ts-style-balloons .card-block-slot--framed > .card-block-frame__groove,
-.ts-style-balloons .card-block-slot--framed > .card-block-frame__shadow { display: none; }
 
 /* The card's one head (CardFlowHeader: the kit Top bar): over the sheet's top, full width; its band is the bar's own */
 .poi-card-flow.ts-topbar {
@@ -624,9 +457,6 @@
 .poi-card__hero-piece--away { display: none; }
 .poi-card--piece-over-hero .poi-card__hero-piece { margin-top: var(--ts-cmp-card-hero-piece-over); }
 .poi-card--piece-over-hero .card-hero__foot { padding-bottom: var(--ts-cmp-card-hero-piece-room); }
-
-/* The block the guide shows (CardShowMark, DC-156/221, LY2-21): the gold bar at its left (placed and breathed in C#) */
-.card-show__bar { background-color: var(--ts-wall-mark); border-radius: var(--ts-space-1); }
 
 /* LY-10: a phone held sideways: the compact hero, no overline (it met the top row) */
 .poi-card--compact .card-hero__eyebrow {

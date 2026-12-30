@@ -8,53 +8,13 @@ namespace TileStories.Editor
     public partial class POIEditorToolWindow
     {
         private const string CardNavBarHelp =
-            "Navigation Bar: the visitor's main way round the card -- one bar of the card's groups. Set here where it sits, its shape and "
-            + "fill, how the chosen group shows, when it shows, and, in Bar Groups, each group it holds. It shows on a card with navigation "
+            "Navigation Bar: the visitor's main way round the card -- one bar of the card's groups at its foot, drawn as the app's own bar "
+            + "(its look is the App tab's). Set here when it shows and, in Bar Groups, each group it holds. It shows on a card with navigation "
             + "(Show Navigation From) and with blocks of two groups at least.";
 
         private const string CardNavBarEnabledHelp =
             "On (the default): every card with navigation shows the Navigation Bar. Off: no Navigation Bar; under Layout = Tabs "
             + "or Pages the card names the section being read between two arrows at its top, the way between its sections.";
-
-        private const string CardNavBarPositionHelp =
-            "Bottom (the default): floating over the foot of the screen, where a thumb reaches; the hero's words rise clear of it. Top: "
-            + "right under the card's top row (the close and settings marks, the title).";
-
-        private const string CardNavBarShapeHelp =
-            "Floating (the default): a rounded bar inset from the screen's sides, the picture or the card showing around it. Full Width: a "
-            + "bar from edge to edge with square corners, like a classic app bar.";
-
-        private const string CardNavBarFillHelp =
-            "Solid (the default): the theme's opaque bar colour, with a soft shadow under a floating bar. Glass: see-through; over the hero's "
-            + "picture it turns dark glass with white words. Clear: transparent over the hero's picture (white words on the picture), solid "
-            + "once the hero is read. Only Solid has a shadow: under glass a shadow shows through as a grey haze.";
-
-        private const string CardNavBarIndicatorHelp =
-            "How the chosen group (the one being read) is marked, besides its bolder word. Raised (the default): the bar's edge bends into a "
-            + "bump under the chosen group and its icon rides up in a filled disc; both slide to the next group with a small overshoot (at "
-            + "Top the bump hangs down). Pill: a soft wash behind it. Underline: a short line under it. None: only the word, icon and colour.";
-
-        private const string CardNavBarChosenIconHelp =
-            "Filled (the default): the chosen icon sits in a filled disc of the Chosen Colour at its own place, with any indicator. Plain: the "
-            + "icon alone, in the Chosen Colour. A bar of words alone (Labels: Text) has no disc.";
-
-        private const string CardNavBarLabelsHelp =
-            "What each group shows: Icon And Text (the default), the Icon alone, the Text alone, or every icon with the Text On The Chosen "
-            + "group only. A group with no icon always shows its word; an icon alone is still named for a screen reader.";
-
-        private const string CardNavBarIconColourHelp =
-            "The colour of the groups' icons on the bar. Group (the default): each icon in its group's own Colour (Bar Groups), in the "
-            + "darker tone of that colour made for reading on the bar. Accent: every icon in the theme's accent. Neutral: every icon in the "
-            + "quiet text colour. The groups' words always stay text colour. Over the hero's picture a see-through bar shows every icon "
-            + "white.";
-
-        private const string CardNavBarChosenColourHelp =
-            "The chosen group's colour (its disc, pill or underline, and a plain chosen icon). Group (the default): each group's own Colour "
-            + "from Bar Groups, the disc's icon in that colour's own ink; its word stays text colour, readable on the bar. Accent: the "
-            + "theme's accent. Ink: the theme's text colour.";
-
-        private const string CardNavBarBoldHelp =
-            "On (the default): the chosen group's icon is drawn with heavier lines.";
 
         private const string CardNavBarShowHelp =
             "Always (the default): the bar shows from the start, over the hero's picture. After The Hero: it comes once the visitor scrolls "
@@ -70,7 +30,7 @@ namespace TileStories.Editor
 
         private const string CardNavBarStickyHelp =
             "The card's sticky action: an Actions block in its Sticky look, drawn on the picture and pinned at the card's foot. Automatic (the " +
-            "default): left out while the bar is at the Bottom, where the bar stands; drawn with the bar at the Top. " +
+            "default): left out, where the bar stands. " +
             "Shown: always drawn. Hidden: never drawn.";
 
         private const string CardNavBarGroupsHelp =
@@ -87,12 +47,12 @@ namespace TileStories.Editor
             "The group's icon, from the card's icon set. Its Family's Icon: the first family's own.";
 
         private const string CardNavBarGroupChosenIconHelp =
-            "The icon the group wears while chosen (for example a fuller version of its icon). Same As Icon: no change, only the indicator, "
-            + "the disc, the colour and Bold Chosen Icon mark it.";
+            "The icon the group wears while chosen (for example a fuller version of its icon). Same As Icon: no change, only the bar's "
+            + "chosen disc and the colour mark it.";
 
         private const string CardNavBarGroupColourHelp =
-            "The group's colour, one of the theme's: its icon on the bar when Icon Colour is Group, and the chosen group's disc when Chosen "
-            + "Colour is Group (both the defaults). Its Family's Colour: the first family's own.";
+            "The group's colour, one of the theme's: its icon on the bar and the chosen group's disc. Its Family's Colour: the first "
+            + "family's own.";
 
         private const string CardNavBarGroupFamiliesHelp =
             "The families whose blocks this group leads to. Pick several to merge them into one group. A family in two groups belongs to "

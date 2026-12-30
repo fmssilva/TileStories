@@ -15,7 +15,6 @@ namespace TileStories.Services
         public static readonly string[] Kinds = { "text", "search", "button" };
         public static readonly string[] Sizes = { "regular", "compact" };
         public static readonly string[] Contexts = { "content", "chrome" };
-        public static readonly string[] Materials = { "glass", "solid" };
         public static readonly string[] States = { "focus", "error", "disabled", "loading" };
         public static readonly string[] Lifts = { "raised" };
 
@@ -26,8 +25,8 @@ namespace TileStories.Services
         private readonly TsIconButton _clear;
         private readonly TsSpinner _spinner = new() { name = "spinner" };
         private readonly VisualElement _message = new() { name = "message", pickingMode = PickingMode.Ignore };
-        private readonly TsText _messageWords = new("", "caption") { UnityBox = true, pickingMode = PickingMode.Ignore, Weight = "bold" };
-        private string _kind = "text", _context = "content", _material = "", _state = "", _error = "", _lift = "";
+        private readonly TsText _messageWords = new("", "caption-label") { UnityBox = true, pickingMode = PickingMode.Ignore };
+        private string _kind = "text", _context = "content", _state = "", _error = "", _lift = "";
         private string _placeholder = "", _placeholderShort = "";
         private int _lines = FieldLinesRule.One;
         private TsIconButton _ask;
@@ -55,7 +54,7 @@ namespace TileStories.Services
             _input.textEdition.placeholder = _placeholder;
             _input.textEdition.hidePlaceholderOnFocus = false;
             _tools.AddToClassList(Block + "__tools");
-            _clear = new TsIconButton(TsIcons.Close, "glass", "s", () => Value = "") { name = "clear" };
+            _clear = new TsIconButton(TsIcons.Close, clicked: () => Value = "") { Minor = true, name = "clear" };
             _clear.Context = "field";
             _clear.AddToClassList(Block + "__clear");
             _spinner.AddToClassList(Block + "__spinner");
@@ -72,7 +71,7 @@ namespace TileStories.Services
             _box.Add(_filter);
             _wordsBox.RegisterCallback<GeometryChangedEvent>(_ => ShowWords());
             _message.AddToClassList(Block + "__msg");
-            _message.Add(new TsIcon(TsIcons.Info));
+            _message.Add(new TsIcon(TsIcons.Error));
             _message.Add(_messageWords);
             Add(_box);
             Add(_message);
@@ -190,7 +189,6 @@ namespace TileStories.Services
 
         [UxmlAttribute] public string Kind { get => _kind; set { _kind = Array.IndexOf(Kinds, value) >= 0 ? value : "text"; TsParts.Modifier(_box, Block, Kinds, _kind); EnableInClassList(Block + "-group--button", _kind == "button"); ShowParts(); Wear(); } }
         [UxmlAttribute] public string Context { get => _context; set { _context = Array.IndexOf(Contexts, value) >= 0 ? value : "content"; TsParts.Modifier(_box, Block, Contexts, _context); Wear(); } }
-        [UxmlAttribute] public string Material { get => _material; set { _material = Array.IndexOf(Materials, value) >= 0 ? value : ""; TsParts.Option(_box, Block, "material", Materials, _material); } }
         [UxmlAttribute] public string State { get => _state; set { _state = Array.IndexOf(States, value) >= 0 ? value : ""; TsParts.Modifier(_box, Block, States, _state); _input.SetEnabled(_state != "disabled"); ShowParts(); } }
         [UxmlAttribute] public string Value { get => _input.value; set { _input.value = value ?? ""; ShowParts(); } }
         [UxmlAttribute] public string Placeholder { get => _placeholder; set { _placeholder = value ?? ""; Fit(); } }
@@ -246,7 +244,7 @@ namespace TileStories.Services
 
         public TsIconButton AddTool(string icon, string aria, Action clicked = null, bool bare = false)
         {
-            var tool = new TsIconButton(icon, bare ? "plain" : "glass", "s", clicked) { tooltip = aria };
+            var tool = new TsIconButton(icon, bare ? "plain" : null, clicked: clicked) { Minor = true, tooltip = aria }; // null: the disc's default kind
             tool.Context = "field";
             tool.AddToClassList(Block + "__tool");
             _box.AddToClassList(Block + "--tools");
@@ -273,7 +271,7 @@ namespace TileStories.Services
             if (_ask == null) return;
             bool send = FieldLinesRule.SendShown(_input.value);
             _ask.Icon = send ? TsIcons.Send : TsIcons.Mic;
-            _ask.Kind = send ? "main" : "glass";
+            _ask.Kind = send ? "main" : null; // null: the disc's default kind
             _ask.tooltip = AppWords.Get(send ? "vrec_send" : "vrec_mic");
         }
 

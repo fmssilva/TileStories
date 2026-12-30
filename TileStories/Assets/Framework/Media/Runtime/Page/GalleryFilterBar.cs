@@ -40,7 +40,7 @@ namespace TileStories.Media
         {
             Root = new VisualElement { name = Block };
             Root.AddToClassList(Block);
-            Order = new TsButton("", "outline", "s", StepOrder) { name = "order", Icon = TsIcons.Order };
+            Order = new TsButton("", clicked: StepOrder) { Act = TsButton.SecondaryAct, Minor = true, name = "order", Icon = TsIcons.Order };
         }
 
         public void Show(MediaSet set, GalleryFilter filter, TimeRule time, IReadOnlyList<string> kindsOrder, string ctaKind, int shown, bool innerOpen,

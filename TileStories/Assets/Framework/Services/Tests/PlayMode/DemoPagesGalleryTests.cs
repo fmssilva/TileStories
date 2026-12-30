@@ -1,4 +1,4 @@
-// The demo pages' prints and rects; the Sub-row frame's close.
+﻿// The demo pages' prints and rects; the Sub-row frame's close.
 using System.Collections;
 using System.Linq;
 using NUnit.Framework;
@@ -42,6 +42,96 @@ namespace TileStories.Tests
             var scene = SceneManager.GetSceneByPath(ScenePath);
             SceneManager.SetActiveScene(SceneManager.CreateScene("AfterDemoPagesGalleryTest"));
             if (scene.IsValid() && scene.isLoaded) yield return SceneManager.UnloadSceneAsync(scene);
+        }
+
+        // U-KIT-ONE-LOOK: every demo page in 4 looks, one batched run, with the part rects for the per-part sheets
+        [UnityTest, Explicit("prints"), Timeout(900000)]
+        public IEnumerator Prints_OneLook()
+        {
+            string from = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "DesignSystem");
+            string to = System.IO.Path.Combine(Application.dataPath, "..", "..", "TestEvidence", "rounds", "U-KIT-ONE-LOOK", "raw");
+            System.IO.Directory.CreateDirectory(to);
+            var pages = System.Enum.GetValues(typeof(ComponentGalleryHarness.Page)).Cast<ComponentGalleryHarness.Page>()
+                .Where(p => p.ToString().StartsWith("Demo") || p.ToString().StartsWith("Situation") || p.ToString().StartsWith("Tpl")
+                    || p == ComponentGalleryHarness.Page.Helpers || p == ComponentGalleryHarness.Page.Celebrations || p == ComponentGalleryHarness.Page.CardMarks
+                    || p == ComponentGalleryHarness.Page.Icons || p == ComponentGalleryHarness.Page.Nav || p == ComponentGalleryHarness.Page.PageBars).ToArray();
+            _harness.WriteRects = true;
+            _harness.Settle = 0.8f; // every entrance motion ends before the print (a page caught mid-slide showed a short, low band)
+            LogAssert.ignoreFailingMessages = true; // a page taller than the largest render texture prints blank; the sheets show it
+            try { yield return _harness.Capture(pages, null, null, new[] { "phone" }); }
+            finally { _harness.WriteRects = false; _harness.Settle = 0f; }
+            foreach (var p in pages)
+            foreach (var (style, mode) in ComponentGalleryHarness.Looks)
+            foreach (string ext in new[] { ".png", ".json" })
+            {
+                string stem = p.ToString().ToLowerInvariant() + "_" + style + "_" + mode + "_phone" + ext;
+                string file = System.IO.Path.Combine(from, stem);
+                if (System.IO.File.Exists(file)) System.IO.File.Copy(file, System.IO.Path.Combine(to, stem), true);
+            }
+        }
+
+        // his first check of the one glass (29 Dec): a button, a chip, the goal panel, the item text panel, the item bar, the main nav bar
+        [UnityTest, Explicit("prints"), Timeout(600000)]
+        public IEnumerator Prints_SurfaceCheck()
+        {
+            string from = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "DesignSystem");
+            string to = System.IO.Path.Combine(Application.dataPath, "..", "..", "TestEvidence", "rounds", "U-KIT-ONE-LOOK", "raw");
+            System.IO.Directory.CreateDirectory(to);
+            var pages = new[] { ComponentGalleryHarness.Page.DemoComponents, ComponentGalleryHarness.Page.DemoV12Item, ComponentGalleryHarness.Page.Celebrations,
+                ComponentGalleryHarness.Page.DemoSurface };
+            _harness.WriteRects = true;
+            _harness.Settle = 1.5f;
+            LogAssert.ignoreFailingMessages = true;
+            try { yield return _harness.Capture(pages, null, null, new[] { "phone" }); }
+            finally { _harness.WriteRects = false; _harness.Settle = 0f; }
+            foreach (var p in pages)
+            foreach (var (style, mode) in ComponentGalleryHarness.Looks)
+            foreach (string ext in new[] { ".png", ".json" })
+            {
+                string stem = p.ToString().ToLowerInvariant() + "_" + style + "_" + mode + "_phone" + ext;
+                string file = System.IO.Path.Combine(from, stem);
+                if (System.IO.File.Exists(file)) System.IO.File.Copy(file, System.IO.Path.Combine(to, stem), true);
+            }
+        }
+
+        // the item page at rest: Premium's page entrance is still moving at 0.8 s (its head was printed mid-slide, the title off the top)
+        [UnityTest, Explicit("prints"), Timeout(300000)]
+        public IEnumerator Prints_OneLookItem()
+        {
+            string from = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "DesignSystem");
+            string to = System.IO.Path.Combine(Application.dataPath, "..", "..", "TestEvidence", "rounds", "U-KIT-ONE-LOOK", "raw");
+            System.IO.Directory.CreateDirectory(to);
+            _harness.WriteRects = true;
+            _harness.Settle = 4f;
+            try { yield return _harness.Capture(new[] { ComponentGalleryHarness.Page.DemoItem }, null, null, new[] { "phone" }); }
+            finally { _harness.WriteRects = false; _harness.Settle = 0f; }
+            foreach (var (style, mode) in ComponentGalleryHarness.Looks)
+            foreach (string ext in new[] { ".png", ".json" })
+            {
+                string stem = "demoitem_" + style + "_" + mode + "_phone" + ext;
+                System.IO.File.Copy(System.IO.Path.Combine(from, stem), System.IO.Path.Combine(to, stem), true);
+            }
+        }
+
+        [UnityTest, Explicit("probe")]
+        public IEnumerator Probe_ItemPageChain()
+        {
+            var sb = new System.Text.StringBuilder();
+            var root = _harness.GetComponent<UIDocument>().rootVisualElement;
+            foreach (int look in new[] { 0, 2 })
+            {
+                _harness.Show(ComponentGalleryHarness.Page.DemoItem, look);
+                yield return new WaitForSecondsRealtime(2f);
+                sb.Append("look ").Append(look).Append('\n');
+                for (var e = root.Q("item-demo"); e != null; e = e.parent)
+                {
+                    var r = e.resolvedStyle;
+                    sb.Append(e.GetType().Name).Append(" #").Append(e.name).Append(" .").Append(string.Join(".", e.GetClasses().Take(4)))
+                        .Append(" wb=").Append(e.worldBound).Append(" lay=").Append(e.layout).Append(" scale=").Append(r.scale.value).Append(" tr=").Append(r.translate)
+                        .Append(" m=").Append(r.marginLeft).Append(",").Append(r.marginTop).Append(" pos=").Append(r.position).Append(" l/t=").Append(r.left).Append(",").Append(r.top).Append('\n');
+                }
+            }
+            System.IO.File.WriteAllText(System.IO.Path.Combine(Application.dataPath, "..", "..", "TestEvidence", "rounds", "U-KIT-ONE-LOOK", "probe_item.txt"), sb.ToString());
         }
 
         [UnityTest, Explicit("prints")]

@@ -1,0 +1,36 @@
+# U-KIT-LAYERS progress (newest on top)
+01:31 · W4 closed: PlayMode final stopped on order (deferred to U-KIT-LAYERS-2); EditMode 113/113; lock released; LivingRoom open; report sent
+01:27 · W4: PlayMode final selection still running (~55 min in) · next: XML, round_check, report
+01:09 · W4: PlayMode final selection still running (~30 min in) · next: XML, round_check, report
+00:51 · W4: PlayMode final selection running (36 fixtures + walk + world prints) · next: XML, round_check, report (open items → U-KIT-LAYERS-2)
+00:38 · W4: gear face fixed (ThemeController.Remark recolours volumes; PD print checked); EditMode selection 113/113 (GlobalSkinGuard allowances brought to the tree) · next: PlayMode final selection (~45 min) + walk/world re-shoot
+00:25 · W4: re-shoot 13/13 green (chrome_big range b+0.10/c+0.25 sent; choose preview card has its face); consent lines left (Entry.uss align-self); gear face stale after look switch: diagnosing (1 short run) · next: gear fix, final selection
+00:14 · W4: fixes at owners (stale face after a look switch: --surf-look; part over a picture inside a glass keeps its face; Beside words start left); top-bar case on Quick facts, range b+0.10/c+0.25 · next: re-shoot (world, entry, chrome, demo walk)
+00:02 · W4: chrome_big.jpg saved; lit Guide panel ignores face variants (limitation) · next: open worst items at owners, PD gear press release, re-shoot, final selection
+23:57 · W4c: sheets + re-shoot done (hero scrim + tplsheet fixed); worst-items status sent; waiting coordinator: who takes the still-open items, then final test selection
+23:44 · W4c: chrome sheet (a/b/c/d, no blur) done; fixes: hero scrim kept under a covered card (HeaderBlockView fits again when shown), tplsheet waits its entrance; re-shoot running (chosen_in_well w/ on-accent ink, demo walk, full page A/B, card sweep); worst-items check by 2 readers done
+23:16 · W4c: tree back; one compile (0 errors, lints green) + one batch running: chosen_in_well, every demo page (split + sheet settle + parts), DemoEqualsApp + full page A/B, chrome_over_content a/d/b/c, V8 sweep 16 (~40 min)
+23:12 · W4c-ground: done, code only (14 fixes; compile 0, lints clean on touched files, kit.md regen) · next: re-shoot listed screens · notes U-KIT-LAYERS.W4c-ground.md
+23:06 · W4c-layout done: 15 fixes at kit owners (+ search short words), lints green except V8Sweep (not mine) · next: compile + reprint the listed screens (owner of Unity) · report U-KIT-LAYERS.W4c-layout.md
+23:04 · W4c ink done: notice acts ink, positive pair, field error, downloads bar, EN/PT hug, Premium chosen key solid; PD gear = stuck press (not ink) · next: W4 prints · U-KIT-LAYERS.W4c-ink.md
+23:22 · W4c-ground: done: backdrop lays the screen's glass ground over its picture (entry/tplfull); plain glass ground seen at its token over the wall (linear fix); scroll page ground off glass; lit panel lights over its own glass (guide card/chat/recorder); demos: entry pages = app builder+picture, timeline on scroll page, sheet stops head on paper, helpers card on panel · next: demo≠app pairs · no sheet (code only)
+23:00 · W4c-layout: + recorder blur on attach, narrow ask bar 2/3, navbar discs clear words (worldBound + face) + 7 items share row, celebration goal frames phone-high in free room, tile empty chip hidden, picture link pill radius · next: level3 offline banner, write W4c-layout.md, lints · no sheet (code only)
+23:01 · W4c: chrome sheet now a/d/b/c (d = 8px blur only, b = +0.15 alpha + 8px blur); waiting for the tree hand-back to compile once and shoot
+22:58 · W4c-layout: done cardmarks width (pending), home search row on kit search row (TsTopBar.WearSearch, world inset) + AR pop clamp, topbarspage on TsScrollPage.Over · next: recorder blur on attach, nav disc label, card bar 7 items, celebrations, media tile, level3 banner · no sheet (code only)
+22:57 · W4c: chrome-over-content print test + print-tool items (sheet settle, split >16384, demo parts) written, compile.py 0 errors; holding Unity until the 3 fix agents hand back (no compile of their half edits)
+22:56 · W4c-ground: read walk + skeletons (TsScreen ground hidden under its backdrop = root cause of entry/tplfull text on photo) · next: ground over the backdrop, scroll page/sheet head grounds, demo=app items · no sheet (code only)
+22:52 · W4c ink: read W4c + 4 walks; tracing notice/toast act ink, CTA green, PD disc, segmented, error, progress, EN/PT · next: fixes at kit owners · no sheet (code only)
+22:51 · W4c-layout start: read 4 walks; slice = width-less text, clipping/safe areas, risen disc label, panels on bar, media corner disc, level3 banner · next: owners in kit · no sheet (code only)
+22:32 · W4b: one print batch running (DemoEqualsApp + full page A vs B + every demo page 4 looks + V8 sweep 16), ~25-30 min; then walk/ + index.json + fullpage_A_vs_B.jpg
+22:27 · W4: fixes at owners: TsVolume.Ground skips hidden/empty grounds (dock laid on hidden card page -> painted); TakeoverView hides the card under an open full page (coordinator A); CardGalleryHarness wall glass source + card demo = app POI; rerun DemoEqualsApp
+22:13 · W4: sheet sent; coordinator asks top_page (dark: app page over the card reads black) + dock_head (dark: app dock lighter than token) + card stand-in; diagnostic DemoEqualsApp run with page-over / glass-drawn fields
+22:01 · W4: real root of demo≠app glass: App glass source had no size (never rendered) → AppGlassHost stretches it; + AR ground guess; walk test timeout raised · next: re-shoot W4b batch · walk/ pending
+21:48 · W4: fix (A) done: App glass source keeps the wall's ground guess, TsVolume fallback uses it (AR seen glass = token); top_picture demo at rest (HeroRule.BarShowsTitle); on_tap demo = app stand-in data; DemoEqualsApp judges the seen ground · next: W4b walk batch · sheet pending
+21:37 · W4: coordinator review of sheet: demo dark near-opaque, top_picture title, demo data → fixing; DemoEqualsApp now compares seen alpha; V8 sweep 16/16 green · next: diagnose, then W4b walk · sheet demo_vs_app.jpg (v1)
+21:32 · W4: fixed TsVolume FacePainted-in-draw exception (K1 W3); DemoEqualsApp 2/2 green · next: V8 sweep prints, final selection · sheet TestEvidence/rounds/U-KIT-LAYERS/demo_vs_app.jpg
+21:20 · W4: Unity compiled clean (fixed K5 USS :first-child, unsupported); theme USS regenerated (9+13 new tokens, plus older asset drift) · next: EditMode guards run, then demo-vs-app prints · no sheet yet
+21:17 · W4: shared files done (kit_lint LOOK_KEYS, baselines, guard lists, allowance), kit.md regen, 1 brace fix, test edits; compile.py 0 · next: Unity refresh + theme regen · no sheet yet
+21:08 · W4 start: read round + 9 findings; ctx pack made · next: shared files, compile all · no sheet yet
+21:00 · W3b C2-C4 done: W3b sections written in C2/C3/C4.md · next: report · no sheet (code only)
+20:55 · W3b C2-C4: lists wired (suggestions, Explore, guide rows → TsList), guide tokens, DecidedButton narrowed, AR keep dead kind, video caption Align, transcript tap look · next: MediaItemPage:513, number→token sweep, findings · no sheet (code only)
+20:52 · W3b C2-C4: read K1-K4 W3 + C2-C4 findings · next: grep Weight/kinds/numbers in C2-C4 files · no sheet (code only)

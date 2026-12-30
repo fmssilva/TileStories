@@ -1,4 +1,5 @@
 using UnityEngine.UIElements;
+using TileStories.Services;
 
 namespace TileStories.Card
 {
@@ -28,9 +29,9 @@ namespace TileStories.Card
             Pill.AddToClassList(RootClass + "__pill");
             Icon = CardIconKeys.Slot();
             Icon.AddToClassList(RootClass + "__icon");
-            Name = new Label { name = "card-section-opener-name", pickingMode = PickingMode.Ignore };
+            Name = new TsText { name = "card-section-opener-name", pickingMode = PickingMode.Ignore };
             Name.AddToClassList(RootClass + "__name");
-            Meta = new Label { name = "card-section-opener-meta", pickingMode = PickingMode.Ignore };
+            Meta = new TsText { name = "card-section-opener-meta", pickingMode = PickingMode.Ignore };
             Meta.AddToClassList(RootClass + "__meta");
             Line = new VisualElement { name = "card-section-opener-line", pickingMode = PickingMode.Ignore };
             Line.AddToClassList(RootClass + "__line");

@@ -364,7 +364,7 @@ namespace TileStories.LivingRoom.Tests
         }
 
         [UnityTest]
-        public IEnumerator TheStyleSheet_IsWhatDrawsIt_TheShapesTakeTheirLookFromTheTokens()
+        public IEnumerator TheLayoutTakesItsSizesFromTheTokens_TheShapesAndNamesAreKitPartsAsTheyAre()
         {
             var c = CaseOf("phone");
             SizeComparisonBlockView view = null;
@@ -374,9 +374,12 @@ namespace TileStories.LivingRoom.Tests
             float onePixel = CardGalleryChecks.OnePixel(view.Stage) + 0.01f;
             Assert.AreEqual(CardTestInput.TokenPx("--ts-space-4"), view.ObjectSlot.resolvedStyle.marginLeft, onePixel, "the gap between them is --ts-space-4");
             Assert.AreEqual(view.ObjectSlot.resolvedStyle.marginLeft, view.ObjectName.resolvedStyle.marginLeft, onePixel, "the second name keeps the second slot's gap");
-            Assert.AreEqual(CardTestInput.TokenPx("--ts-size-caption"), view.PoiName.resolvedStyle.fontSize, onePixel, "a name is set in --ts-size-caption");
-            Assert.AreEqual(CardTestInput.TokenPx("--ts-choice-border"), view.PoiShape.resolvedStyle.borderTopWidth, onePixel, "the outline's width is --ts-choice-border");
+            Assert.AreEqual(CardTestInput.TokenPx("--ts-size-caption"), view.PoiName.resolvedStyle.fontSize, onePixel, "a name is the kit's caption text (--ts-size-caption)");
+            // - the look is the kit's: each shape the Panel as it is, so both wear the same outline (no look of the block's own, U-KIT-ONE-LOOK-CLIENTS)
+            Assert.IsInstanceOf<TsPanel>(view.PoiShape, "the point's shape is the kit's Panel");
+            Assert.IsInstanceOf<TsPanel>(view.ObjectShape, "the object's shape is the kit's Panel");
             Assert.AreEqual(view.PoiShape.resolvedStyle.borderTopWidth, view.ObjectShape.resolvedStyle.borderTopWidth, 0.01f, "one outline for both");
+            Assert.AreEqual(view.PoiShape.resolvedStyle.borderTopColor, view.ObjectShape.resolvedStyle.borderTopColor, "...in one colour");
         }
     }
 }

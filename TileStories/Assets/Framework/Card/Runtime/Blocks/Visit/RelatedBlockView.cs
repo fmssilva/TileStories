@@ -42,7 +42,7 @@ namespace TileStories.Card
             BlockFrame.Bleed(Track);
             Track.contentContainer.AddToClassList("card-related__track-content");
 
-            Next = new TsButton("", "tonal", "m", () => Pick(NextPoiId)) { name = "card-related-next", Full = true, Icon = TsIcons.Forward };
+            Next = new TsButton("", clicked: () => Pick(NextPoiId)) { Act = TsButton.SecondaryAct, name = "card-related-next", Full = true, Icon = TsIcons.Forward };
             NextRow = new VisualElement();
             NextRow.AddToClassList("card-related__next-row");
             NextRow.Add(Next);

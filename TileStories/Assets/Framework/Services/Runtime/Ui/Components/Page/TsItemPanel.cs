@@ -25,7 +25,7 @@ namespace TileStories.Services
 
         public TsItemPanel()
         {
-            Root = new TsPanel("glass") { name = "item-panel", Pick = ComponentPicks.PagePanel };
+            Root = new TsPanel() { name = "item-panel", Pick = ComponentPicks.PagePanel };
             Root.AddToClassList(Block);
             Grabber = new TsGrabber();
             Grabber.AddToClassList(Block + "__grabber");
@@ -80,7 +80,7 @@ namespace TileStories.Services
 
         public static VisualElement Card(string name, VisualElement thumb, VisualElement words, VisualElement action)
         {
-            var card = new TsPanel("glass") { name = name };
+            var card = new TsPanel() { name = name };
             card.AddToClassList(Block + "__card");
             thumb.AddToClassList(Block + "__card-thumb");
             words.AddToClassList(WordsClass);

@@ -1,6 +1,9 @@
 ﻿// The volume child: VolumeRule's layers for a surface.
 // An old kind's --ts-surf-<kind>-volume/-drop or a level-1 surface's relief, shadow, glass face, gradient, sunk layers, outline, ring
-// and halos (Unity's linear blend); follows the brush's HandShape (KIT-FIX); a top band: TopBarRule's flat-then-fall over its whole height.
+// and halos (Unity's linear blend); follows the brush's HandShape (KIT-FIX); a top band: the one glass in TopBarRule's flat-then-fall.
+// On the one glass the white top lights the glass's tint inside its opacity (VolumeRule.SheenInGlass), so the glass is seen at its token.
+// Every glass face (any step or depth, the CTA frost, the inverse tint) is SurfaceRule.TryGlass's one glass, never the sheet's --surf-face; a kind
+// surface keeps its kind's relief (--vol) under it. A lit part (CTA, live ground) shows its lights under a frost volume over the wall (OverWall).
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -25,7 +28,8 @@ namespace TileStories.Services
         private SurfaceLook? _surface;
         private LineSource? _lines;
         private TsGlassSource _source;
-        private Color _face = ThemeColour.None;
+        private Color _face = ThemeColour.None, _cssFace = ThemeColour.None;
+        private bool _glassFace, _solid;
         private float _gradient, _reach;
         private bool _top;
         private Color _topColour = ThemeColour.None;
@@ -52,19 +56,8 @@ namespace TileStories.Services
             set { if (Mathf.Abs(_topHold - value) < 0.01f) return; _topHold = value; MarkDirtyRepaint(); }
         }
 
-        public bool TopOverMedia
-        {
-            get => _topOverMedia;
-            set { if (_topOverMedia == value) return; _topOverMedia = value; _key = null; Refresh(); }
-        }
-        private bool _topOverMedia;
 
-        public bool TopGlass
-        {
-            get => _topGlass;
-            set { if (_topGlass == value) return; _topGlass = value; _key = null; Refresh(); }
-        }
-        private bool _topGlass;
+        public bool TopGlass { get; set; }
 
         public SurfaceLook? Surface
         {
@@ -86,7 +79,60 @@ namespace TileStories.Services
 
         public Color Composite { get; private set; }
 
-        public bool PaintsGlass => _surface is { Glass: true } && _source != null && _source.BlurredFor(SurfaceRule.GlassBlur) != null;
+        // The face as it was last painted (after VolumeRule.Seen): a part drawn beside this face (a bubble's tail) paints this colour, so both
+        // show the same alpha; None when no face is painted. FacePainted fires when the painted face changed, after the draw (a reader that
+        // repaints must not do it inside this generateVisualContent: UI Toolkit refuses render changes during the draw).
+        public Color SeenFace { get; private set; } = ThemeColour.None;
+        public event System.Action FacePainted;
+        private Color _toldFace = ThemeColour.None;
+
+        // A glass face inside another glass surface (an ancestor wearing a shown glass volume, the glass ground or a glass veil) paints its effect
+        // only (raised shadow, relief, sheen; sunk shading; lines) over the parent's glass, never a second glass face (U-KIT-LAYERS W3, one glass seen).
+        public bool OnGlass => _surface is { Glass: true } && !_solid && !_top && !OverWall && InsideGlass(parent);
+
+        // TsSurface.Solid: the glass face as the opaque glass (--ts-surf-glass-solid), drawn whole wherever it sits.
+        public bool Solid
+        {
+            get => _solid;
+            set { if (_solid == value) return; _solid = value; _key = null; Refresh(); }
+        }
+
+        // Whether a surface sits inside another glass: an ancestor with the glass ground, a shown glass volume, a glass veil or a hand frame that
+        // paints a face. The one test for both faces of a part (its volume here, its Playful hand frame in TsRoughFrame).
+        public static bool InsideGlass(VisualElement surface)
+        {
+            if (surface == null) return false;
+            VisualElement branch = surface;
+            for (var e = surface.parent; e != null; branch = e, e = e.parent)
+            {
+                if (e.ClassListContains(TsSurface.GlassGroundClass)) return true;
+                // a picture drawn under the part, inside that glass (a preview's photo), is its ground: the part keeps its own face over it
+                int at = e.hierarchy.IndexOf(branch);
+                for (int i = 0; i < at; i++)
+                    if (Picture(e.hierarchy[i]) && e.hierarchy[i].worldBound.Overlaps(surface.worldBound)) return false;
+                foreach (var child in e.hierarchy.Children())
+                {
+                    if (child == surface || child.resolvedStyle.display == DisplayStyle.None) continue;
+                    if (child is TsVolume v && v._surface is { Glass: true } && !v._top) return true;
+                    if (child is TsVeil && child.ClassListContains(TsSurface.GlassClass)) return true;
+                    if (child is TsRoughFrame { PaintsFace: true }) return true;
+                }
+            }
+            return false;
+        }
+
+        private static bool Picture(VisualElement e)
+        {
+            if (e is TsGlassSource || e.resolvedStyle.display == DisplayStyle.None || e.resolvedStyle.visibility == Visibility.Hidden) return false;
+            var b = e.resolvedStyle.backgroundImage;
+            return b.texture != null || b.renderTexture != null || b.sprite != null;
+        }
+
+        public bool PaintsGlass => !OverWall && !_solid && _surface is { Glass: true } && Ground() == null && _source?.GroundFor(SurfaceRule.GlassBlur) != null; // on the wall: the wall seen through the one glass; on another surface: stacked on it
+
+        public bool OverWall { get; set; }
+
+        private bool Lit => _surface is { Lit: true } || (parent != null && parent.hierarchy.Children().OfType<TsLiveGround>().Any());
 
         public int BuildCount { get; private set; }
         public int LayerCount => _inset.Count + _outer.Count;
@@ -126,9 +172,11 @@ namespace TileStories.Services
             MarkDirtyRepaint();
         }
 
-        private void Recolour()
+        // also called by ThemeController.Remark for every volume under a marked root: a volume kept across a static reset (tests) lost its
+        // ModeChanged handler and would keep the look before (U-KIT-LAYERS W4: the home gear in Premium dark kept the light face)
+        internal void Recolour()
         {
-            if (_top) schedule.Execute(() => { _key = null; Refresh(); });
+            if (_top || _surface != null) schedule.Execute(() => { _key = null; Refresh(); });
         }
 
         private void Moved(GeometryChangedEvent e)
@@ -141,8 +189,8 @@ namespace TileStories.Services
 
         private void FaceResolved(CustomStyleResolvedEvent e)
         {
-            _face = e.customStyle.TryGetValue(FaceProperty, out var c) ? c : ThemeColour.None;
-            if (e.customStyle.TryGetValue(FaceAlphaProperty, out float alpha)) _face.a *= alpha;
+            _cssFace = e.customStyle.TryGetValue(FaceProperty, out var c) ? c : ThemeColour.None;
+            if (e.customStyle.TryGetValue(FaceAlphaProperty, out float alpha)) _cssFace.a *= alpha;
             Refresh();
             MarkDirtyRepaint();
         }
@@ -184,9 +232,13 @@ namespace TileStories.Services
             _gradient = _reach = _topMask = 0f;
             _topColour = ThemeColour.None;
             _topMax = 0f;
+            _face = _cssFace;
+            _glassFace = false;
             if (ThemeController.TryResolverFor(this, out var theme))
             {
-                var tokens = _surface is { } s ? new[] { s.Relief, s.Shadow } : _kind != "" ? new[] { "--ts-surf-" + _kind + "-volume", "--ts-surf-" + _kind + "-drop" } : new string[0];
+                if (_surface is { } glass && SurfaceRule.TryGlass(theme, glass.Face, out var one)) { _face = one; _glassFace = true; }
+                if (_solid && _glassFace && theme.TryColour(SurfaceRule.GlassSolid, out var solid)) _face = solid;
+                var tokens = _surface is { } s ? new[] { s.Relief, s.Shadow }.Where(t => t != "").ToArray() : _kind != "" ? new[] { "--ts-surf-" + _kind + "-volume", "--ts-surf-" + _kind + "-drop" } : new string[0];
                 foreach (string token in tokens)
                     foreach (var l in Layers(theme, token)) (l.Inset ? inset : outer).Add(l);
                 if (_surface is { } look) Paint(theme, look, inset, outer);
@@ -200,7 +252,7 @@ namespace TileStories.Services
                 HandOn(Pick);
                 if (_top) Top(theme);
             }
-            string key = Pick + "#" + (Outline is { } o ? Key(o) : "") + "#" + string.Join("|", inset.ConvertAll(Key)) + "#" + string.Join("|", outer.ConvertAll(Key)) + "#" + _face + _gradient + _reach + "#" + _top + _topOverMedia + _topGlass + _topColour + _topMask + _topMax;
+            string key = Pick + "#" + (Outline is { } o ? Key(o) : "") + "#" + string.Join("|", inset.ConvertAll(Key)) + "#" + string.Join("|", outer.ConvertAll(Key)) + "#" + _face + _gradient + _reach + "#" + _top + _topColour + _topMask + _topMax;
             if (key == _key) return;
             _key = key;
             _inset = inset;
@@ -242,7 +294,7 @@ namespace TileStories.Services
             {
                 if (pick.Ring == LineRing.Chosen && theme.TryPixels(LineRule.ChosenWidth, out float ring))
                     outer.Insert(0, new ShadowLayer { Spread = ring, Colour = accent });
-                else if (pick.Ring == LineRing.Point && theme.TryPixels(LineRule.ChosenGap, out float gap) && theme.TryColour(SurfaceRule.N3Face, out var n3))
+                else if (pick.Ring == LineRing.Point && theme.TryPixels(LineRule.ChosenGap, out float gap) && SurfaceRule.TryGlass(theme, SurfaceRule.GlassTint, out var n3))
                 {
                     outer.Insert(0, new ShadowLayer { Spread = gap * 2f, Colour = accent });
                     outer.Insert(0, new ShadowLayer { Spread = gap, Colour = n3 });
@@ -262,19 +314,23 @@ namespace TileStories.Services
 
         private void Top(ThemeResolver theme)
         {
-            theme.TryColour(_topOverMedia ? SurfaceRule.TopOverMedia : _topGlass ? SurfaceRule.N1Face : SurfaceRule.PageTop, out _topColour);
+            theme.TryColour(SurfaceRule.GlassTint, out _topColour);
             theme.TryNumber(SurfaceRule.TopBlurMask, out _topMask);
-            if (!theme.TryNumber(SurfaceRule.TopMax, out _topMax)) _topMax = 0f;
+            if (!theme.TryNumber(SurfaceRule.GlassA, out _topMax)) _topMax = 0f;
         }
 
         private float Mask(float t) => t <= _topMask ? 1f : Mathf.Clamp01(1f - (t - _topMask) / Mathf.Max(0.001f, 1f - _topMask));
 
-        private void DrawTop(MeshGenerationContext mgc, RRect face)
+        private void DrawTop(MeshGenerationContext mgc, RRect face, Color ground, bool linear)
         {
             float max = TopMax;
             var blurred = _source?.BlurredFor(SurfaceRule.GlassBlur);
             if (blurred != null) Emit(mgc, VolumeRule.Fill(face, y => White(Mask(TopBarRule.Fall(y - face.Y, _topHold, face.H)))), blurred);
-            Emit(mgc, VolumeRule.Fill(face, y => ThemeColour.WithAlpha(_topColour, TopBarRule.Alpha(max, y - face.Y, _topHold, face.H))), null);
+            Emit(mgc, VolumeRule.Fill(face, y =>
+            {
+                var c = ThemeColour.WithAlpha(_topColour, TopBarRule.Alpha(max, y - face.Y, _topHold, face.H));
+                return linear ? VolumeRule.Seen(c, ground) : c;
+            }), null);
         }
 
         private static string Key(ShadowLayer l) => $"{l.X},{l.Y},{l.Blur},{l.Spread},{l.Colour},{l.Graded},{l.Mid},{l.MidAt},{l.Bottom}";
@@ -293,15 +349,26 @@ namespace TileStories.Services
 
         private Color? Ground()
         {
+            if (OverWall) return null;
             for (var e = parent?.parent; e != null; e = e.parent)
                 foreach (var child in e.hierarchy.Children())
-                    if (child is TsVolume v && v._surface != null && v.Composite.a > 0f) return v.Composite;
+                    if (child is TsVolume v && v._surface != null && v.Composite.a > 0f && Beneath(v)) return v.Composite;
             return null;
+        }
+
+        // a ground only while it is drawn under this part: a hidden or empty surface keeps its last composite (U-KIT-LAYERS W4: the media dock over a hidden card page)
+        private bool Beneath(TsVolume v)
+        {
+            if (!(v.worldBound.width > 0f && v.worldBound.height > 0f) || !v.worldBound.Overlaps(worldBound)) return false;
+            for (VisualElement e = v; e != null; e = e.parent)
+                if (e.resolvedStyle.display == DisplayStyle.None || e.resolvedStyle.visibility == Visibility.Hidden) return false;
+            return true;
         }
 
         private Color Under()
         {
-            if (_surface != null && _source?.GroundAt(worldBound) is { } wall) return wall;
+            if ((_surface != null || _top) && _source?.GroundAt(worldBound) is { } wall) return wall; // the top band too sees the wall it fades over
+            if ((_surface != null || _top) && _source is { HasWorld: false, GroundGuess: { } guess }) return guess; // no picture (AR): the wall's colour
             for (var e = parent?.parent; e != null; e = e.parent)
                 if (e.resolvedStyle.backgroundColor.a > 0.5f) return e.resolvedStyle.backgroundColor;
             return parent.resolvedStyle.backgroundColor;
@@ -328,27 +395,46 @@ namespace TileStories.Services
                 outer.AddRange(Follow(bands, _outer[i].Blur <= 0f));
             }
             Emit(mgc, outer, null, false);
-            if (_top) DrawTop(mgc, face);
-            if (_surface is { Glass: true } && _source != null)
+            if (_top) DrawTop(mgc, face, ground, linear);
+            if (OnGlass)
             {
-                if (PaintsGlass) Emit(mgc, VolumeRule.Fill(face, _ => Untinted), _source.FacedFor(SurfaceRule.GlassBlur, _surface.Value.Lit ? ThemeColour.None : _face));
-                else if (!_surface.Value.Lit && _face.a > 0f) Emit(mgc, VolumeRule.Fill(face, _ => _face), null);
-                faceGround = Composite = Color.Lerp(ThemeColour.Opaque(under), ThemeColour.Opaque(_face), _face.a);
+                // inside a glass the part is its effect only (U-KIT-LAYERS W3): no second face, the parent's glass seen through it
+                faceGround = Composite = ground;
+                SeenFace = ThemeColour.None;
+            }
+            else if (_surface is { Glass: true } && _source != null)
+            {
+                bool lit = Lit;
+                if (PaintsGlass) Emit(mgc, VolumeRule.Fill(face, _ => Untinted), _source.FacedFor(SurfaceRule.GlassBlur, lit ? ThemeColour.None : _face));
+                else if (!lit && _face.a > 0f) Emit(mgc, VolumeRule.Fill(face, _ => linear ? VolumeRule.Seen(_face, ground) : _face), null);
+                SeenFace = PaintsGlass || !linear ? _face : VolumeRule.Seen(_face, ground);
+                faceGround = Composite = Color.Lerp(PaintsGlass ? ThemeColour.Opaque(under) : ground, ThemeColour.Opaque(_face), _face.a);
             }
             else if (_surface != null && _face.a > 0f && Pick is not { Ring: LineRing.Path })
             {
                 var seen = _surface.Value.Wash ? _face : VolumeRule.Seen(_face, ground);
+                SeenFace = seen;
                 Emit(mgc, VolumeRule.Fill(face, _ => seen), null);
                 faceGround = Composite = Color.Lerp(ground, ThemeColour.Opaque(_face), _face.a);
             }
             if (_gradient > 0f && _reach > 0f && Pick is not { Ring: LineRing.Path })
             {
                 var lit = ThemeColour.Opaque(faceGround);
-                Emit(mgc, VolumeRule.Fill(face, y => VolumeRule.Seen(White(_gradient * Mathf.Clamp01(1f - (y - face.Y) / (_reach * face.H))), lit)), null);
+                bool glass = _glassFace && _face.a > 0f && !OnGlass;
+                Emit(mgc, VolumeRule.Fill(face, y =>
+                {
+                    float top = _gradient * Mathf.Clamp01(1f - (y - face.Y) / (_reach * face.H));
+                    return VolumeRule.Seen(White(glass ? VolumeRule.SheenInGlass(_face, lit, top) : top), lit);
+                }), null);
             }
             var inset = new List<VolumeQuad>();
             for (int i = _inset.Count - 1; i >= 0; i--) inset.AddRange(VolumeRule.Bands(linear ? VolumeRule.OverGround(_inset[i], faceGround) : _inset[i], face));
             Emit(mgc, inset, null);
+            if (FacePainted != null && SeenFace != _toldFace)
+            {
+                _toldFace = SeenFace;
+                schedule.Execute(() => FacePainted?.Invoke());
+            }
         }
 
         public void Bend(float[] edge, float step)

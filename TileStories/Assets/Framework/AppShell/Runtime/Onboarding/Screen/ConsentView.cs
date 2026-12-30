@@ -61,11 +61,11 @@ namespace TileStories.AppShell
             _acts = new TsButtonStack();
             _acts.AddToClassList(Block + "__acts");
             Foot.Add(_acts);
-            _no = Button(_acts, "outline-bold", () => Tap(ConsentTap.No), "__no");
-            _yes = Button(_acts, "positive", () => Tap(ConsentTap.Yes), "__yes");
+            _no = DecidedButton(_acts, BoldOutlineFace, () => Tap(ConsentTap.No), "__no");
+            _yes = DecidedButton(_acts, PositiveFace, () => Tap(ConsentTap.Yes), "__yes");
             _links = El(Foot, "__links");
-            _more = Button(_links, "text", more, "__more");
-            _child = Button(_links, "text", () => Tap(ConsentTap.Child), "__child");
+            _more = Button(_links, TsButton.QuietAct, more, "__more");
+            _child = Button(_links, TsButton.QuietAct, () => Tap(ConsentTap.Child), "__child");
             EntrancePart(Top, "fade");
             EntrancePart(_eyebrow, "fade");
             EntrancePart(_title, "rise");
@@ -147,12 +147,9 @@ namespace TileStories.AppShell
 
         private static VisualElement Line(string key, string icon)
         {
-            var row = new VisualElement { pickingMode = PickingMode.Ignore };
+            // the kit's Beside as it is: the line's icon beside its words
+            var row = new TsBeside(new TsIcon(icon)) { pickingMode = PickingMode.Ignore };
             row.AddToClassList(Block + "__line");
-            var disc = new VisualElement { pickingMode = PickingMode.Ignore };
-            disc.AddToClassList(Block + "__ic");
-            disc.Add(new TsIcon(icon));
-            row.Add(disc);
             var words = new TsText(Named(key), "body");
             words.AddToClassList(Block + "__line-words");
             row.Add(words);

@@ -66,7 +66,7 @@ namespace TileStories.Tests
                 var top = screen.Q<TsTopBar>("topbar");
                 Assert.IsNotNull(top, page + ": the kit's top bar");
                 Assert.AreEqual(DisplayStyle.Flex, top.TopBand.resolvedStyle.display, page + ": on level 1's top band");
-                Assert.IsNotNull(top.SearchRow, page + ": with its search row");
+                Assert.IsNull(top.SearchRow, page + ": no search under a top bar (search lives only on the wall, 29 Dec)");
                 Assert.IsNotNull(screen.Q<TsFilterPanel>("panel")?.Q<SubRowView>("rows"), page + ": the filters panel holds the kit sub-row");
                 Assert.IsNotNull(screen.Q<TsNavBar>("navbar"), page + ": the kit's card bar");
             }
@@ -96,14 +96,14 @@ namespace TileStories.Tests
                 for (int f = 0; f < 6; f++) yield return null;
                 foreach (var top in root.Q("level4").Query<TsTopBar>().ToList())
                     foreach (var b in top.Bar.Query<TsIconButton>().Where(b => b.resolvedStyle.display != DisplayStyle.None).ToList())
-                        Assert.AreEqual(ComponentPicks.TopBarDisc, b.HeadPick, page + " " + top.name + " " + b.name + ": the top bar's disc pick");
+                        Assert.AreEqual(ButtonStateRule.NoFace, b.HeadPick, page + " " + top.name + " " + b.name + ": on the band, no face of its own (one surface, 29 Dec)");
             }
-            _harness.Show(ComponentGalleryHarness.Page.DemoLevel4, 0);
+            // the search lives only on the wall (home), never under a top bar (29 Dec)
+            _harness.Show(ComponentGalleryHarness.Page.DemoV12HomeBar, 0);
             for (int f = 0; f < 6; f++) yield return null;
-            var search = root.Q("level4").Q<TsTopBar>("topbar");
-            Assert.AreEqual(ComponentPicks.Search, search.SearchField.PickToken, "the search field wears the search bar's pick");
-            foreach (var b in search.SearchRow.Children().OfType<TsIconButton>())
-                Assert.AreEqual(ComponentPicks.SearchDisc, b.HeadPick, b.name + ": the search row's disc pick");
+            var field = root.Q<TsField>("search-bar");
+            Assert.IsNotNull(field, "precondition: the home's search field");
+            Assert.AreEqual(ComponentPicks.Search, field.PickToken, "the search field wears the search bar's pick");
         }
 
         [UnityTest, Explicit("prints")]
@@ -124,6 +124,57 @@ namespace TileStories.Tests
                     n++;
                 }
             Assert.AreEqual(12, n, "three pages in the four looks");
+        }
+
+        // U-KIT-LAYERS W4b walk: every App tab demo page, phone, the 4 looks (TestEvidence/DesignSystem/<page>_<style>_<mode>_phone.png;
+        // the round's tools/walk copy them into rounds/U-KIT-LAYERS/walk/ beside the app's V8 sweep)
+        [UnityTest, Explicit("prints: U-KIT-LAYERS W4b walk"), Timeout(1800000)]
+        public IEnumerator Prints_Walk_EveryDemoPage_FourLooks()
+        {
+            var pages = (ComponentGalleryHarness.Page[])System.Enum.GetValues(typeof(ComponentGalleryHarness.Page));
+            _harness.WriteRects = true; // the parts of each print, for the walk's index.json
+            try { yield return _harness.Capture(pages, null, null, new[] { "phone" }); }
+            finally { _harness.WriteRects = false; }
+        }
+
+        // U-KIT-LAYERS W4c decision sheet «chosen in a well» (print-time variants, nothing kept): the segmented's chosen key and the off switch's
+        // track and knob inside a sunk well: (1) the effect only (W3 rule), (2) the solid face (W4c ink, --ts-surf-glass-solid), (3) the CTA accent fill.
+        [UnityTest, Explicit("prints: U-KIT-LAYERS W4c chosen in a well"), Timeout(900000)]
+        public IEnumerator Prints_ChosenInWell()
+        {
+            var face = typeof(TsVolume).GetField("_face", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+            Assert.IsNotNull(face, "TsVolume._face");
+            var pages = new[] { ComponentGalleryHarness.Page.Controls, ComponentGalleryHarness.Page.TplForm };
+            string from = Path.Combine(Application.dataPath, "..", "TestEvidence", "DesignSystem");
+            string to = Path.Combine(Application.dataPath, "..", "..", "TestEvidence", "rounds", "U-KIT-LAYERS", "walk", "chosen_in_well");
+            Directory.CreateDirectory(to);
+            foreach (string variant in new[] { "1_effect", "2_solid", "3_accent" })
+            {
+                _harness.AfterBuild = root =>
+                {
+                    var volumes = root.Query<TsSegmented>().ToList().SelectMany(seg => seg.Chosen >= 0 && seg.Chosen < seg.Items.Count ? seg.Items[seg.Chosen].hierarchy.Children().OfType<TsVolume>() : Enumerable.Empty<TsVolume>())
+                        .Concat(root.Query<TsSwitch>().ToList().Where(sw => !sw.value).SelectMany(sw => sw.Query<TsVolume>().ToList())).ToList();
+                    foreach (var v in volumes)
+                    {
+                        v.Solid = variant != "1_effect";
+                        if (variant == "3_accent" && ThemeController.TryResolverFor(v, out var theme) && theme.TryColour("--ts-accent", out var accent)) face.SetValue(v, accent);
+                        v.MarkDirtyRepaint();
+                    }
+                    // (3) the accent fill wears its on-accent ink, as the CTA does
+                    if (variant == "3_accent")
+                        foreach (var seg in root.Query<TsSegmented>().ToList())
+                            if (seg.Chosen >= 0 && seg.Chosen < seg.Items.Count && ThemeController.TryResolverFor(seg, out var t) && t.TryColour("--ts-on-accent", out var ink))
+                                seg.Items[seg.Chosen].Query<TextElement>().ForEach(l => l.style.color = ink);
+                };
+                try { yield return _harness.Capture(pages, null, null, new[] { "phone" }); }
+                finally { _harness.AfterBuild = null; }
+                foreach (var p in pages)
+                    foreach (var (style, mode) in ComponentGalleryHarness.Looks)
+                    {
+                        string stem = p.ToString().ToLowerInvariant() + "_" + style + "_" + mode + "_phone";
+                        File.Copy(Path.Combine(from, stem + ".png"), Path.Combine(to, p.ToString().ToLowerInvariant() + "_" + style + "_" + mode + "_" + variant + ".png"), true);
+                    }
+            }
         }
 
         [UnityTest, Explicit("prints")]

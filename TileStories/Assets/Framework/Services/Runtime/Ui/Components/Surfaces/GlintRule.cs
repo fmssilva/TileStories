@@ -1,6 +1,8 @@
 // The glass glints of the V8 page (AT-236/238/239) as pure geometry.
 // The lit line inside the top edge, the streak, the corner star, the low streak, a disc's star, Playful's shine strokes (never on a pill under
 // 44 pt: U-KIT-FIX-C). Level 2 (AT-274): the light line fades along its stops, a disc wears the 10 o'clock arc, a state's halo a lit line.
+// The light line is a curved glint (U-KIT-ONE-LOOK, 29 Dec): it runs along the part's top edge inset by its gap, bending down into the rounded
+// corners (TopAt), never a straight bar across a pill.
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -120,6 +122,20 @@ namespace TileStories.Services
             for (int i = 2; i < s.Length; i += 2)
                 if (d <= s[i]) return Mathf.Lerp(s[i - 1], s[i + 1], (d - s[i - 2]) / (s[i] - s[i - 2])) * b.Alpha;
             return s[s.Length - 1] * b.Alpha;
+        }
+
+        public static float TopAt(RRect edge, float x)
+        {
+            x = Mathf.Clamp(x, edge.X, edge.X + edge.W);
+            float dx = x < edge.X + edge.Tl ? edge.X + edge.Tl - x : x > edge.X + edge.W - edge.Tr ? x - (edge.X + edge.W - edge.Tr) : 0f;
+            float r = x < edge.X + edge.W / 2f ? edge.Tl : edge.Tr;
+            return dx <= 0f ? edge.Y : edge.Y + r - Mathf.Sqrt(Mathf.Max(0f, r * r - dx * dx));
+        }
+
+        public static RRect GlintEdge(float w, float h, float tl, float tr, GlintLine line)
+        {
+            float inset = Mathf.Max(0f, line.Y) + Mathf.Max(0.5f, line.Width) / 2f;
+            return new RRect(inset, inset, w - 2f * inset, h - 2f * inset, tl - inset, tr - inset, 0f, 0f);
         }
 
         public static float LineAlphaAt(GlintLine l, float x)

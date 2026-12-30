@@ -7,7 +7,7 @@
     --hand-lip-x: "--ts-outline-width";
     --hand-lip-col: var(--ts-shadow-hard);
 }
-.ts-full-balloon__body > .ts-frame { --hand-face: var(--ts-mat-balloon); --hand-volume: "on"; --hand-lip: "--ts-space-1"; --hand-lip-col: var(--ts-mat-balloon-lip); }
+.ts-full-balloon__body > .ts-frame { --hand-face: var(--ts-surf-glass-tint); --hand-face-alpha: var(--ts-surf-glass-a); --hand-volume: "on"; --hand-lip: "--ts-space-1"; --hand-lip-col: var(--ts-mat-balloon-lip); }
 .ts-full-balloon__words {
     padding: 0;
     margin: 0;

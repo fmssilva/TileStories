@@ -40,7 +40,7 @@ namespace TileStories.Services
             Add(ThenClip);
             Handle = new VisualElement { name = "handle", pickingMode = PickingMode.Ignore };
             Handle.AddToClassList(Block + "__handle");
-            Knob = new TsIconButton(TsIcons.Compare, "glass", "m") { name = "knob", pickingMode = PickingMode.Ignore, focusable = false };
+            Knob = new TsIconButton(TsIcons.Compare) { name = "knob", pickingMode = PickingMode.Ignore, focusable = false };
             Knob.AddToClassList(Block + "__knob");
             Knob.Query<VisualElement>().ForEach(e => e.pickingMode = PickingMode.Ignore);
             Handle.Add(Knob);
@@ -91,7 +91,7 @@ namespace TileStories.Services
 
         private TsBadge Tag(string part, string side)
         {
-            var tag = new TsBadge("", "tag") { name = part, Glass = true, pickingMode = PickingMode.Ignore };
+            var tag = new TsBadge("", "tag") { name = part, pickingMode = PickingMode.Ignore };
             tag.AddToClassList(Block + "__tag");
             tag.AddToClassList(side);
             Words(tag, "");

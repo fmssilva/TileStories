@@ -77,7 +77,7 @@ namespace TileStories.Tests
         {
             yield return new WaitForSecondsRealtime(settle);
             yield return new WaitForEndOfFrame();
-            var tex = ScreenCapture.CaptureScreenshotAsTexture(2);
+            var tex = ScreenPrint.Take();
             try { File.WriteAllBytes(TestEvidence.PathFor("U-DC21", name + ".png"), tex.EncodeToPNG()); }
             finally { Object.Destroy(tex); }
         }
@@ -232,7 +232,7 @@ namespace TileStories.Tests
         {
             yield return new WaitForSecondsRealtime(settle);
             yield return new WaitForEndOfFrame();
-            var tex = ScreenCapture.CaptureScreenshotAsTexture(2);
+            var tex = ScreenPrint.Take();
             try { File.WriteAllBytes(TestEvidence.PathFor("U-CL-GUIDE-WORLD", name + ".png"), tex.EncodeToPNG()); }
             finally { Object.Destroy(tex); }
         }
