@@ -8,3 +8,9 @@ Rule: `__AI_worker.md` §3 THE look rule. Decided: ONE glass (`--ts-surf-glass-t
 **C. Fix (parallel code agents by folder) from B's red list, then ONE compile + B green + prints 4 looks.**
 
 **Done = B green on every screen.** kit_lint green is not proof.
+
+## Go (30 Dez, Architect)
+- Plan part A (`U-ONE-SURFACE.plan.md`) accepted with its recommendations: §1 rows 1-10 and 12 as written; §2 decorations kept (paper tape, hills, reading light as an effect, azulejo illustration tiles); balloon knot follows the balloon's glass.
+- Row 11 (glass-solid, photo-plate) and the recorder veil 0.94 (decided 30 Dez): change only after prints of the default vs the one glass in the 4 looks; the developer picks from that sheet.
+- Over content: chrome step +0.25 stays (decision c).
+- Build A then B then C as written; one Unity owner; prints of every screen in 4 looks before the final tests.
