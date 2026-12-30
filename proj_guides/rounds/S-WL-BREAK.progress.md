@@ -1,0 +1,5 @@
+- 13:39 S-WL-BREAK started: reading v8.1, swarm, slice round
+- 13:43 web lane back (pre-cut + baked 2D tracks, curve-driven fire); building drafts
+- 13:50 break strip drafted (55 pieces, 2.5D, settles ~4 s); fire-life strip drafting
+- 13:52 contact sheet done, looked at; writing break_fire.md
+- 13:54 break_fire.md written; key scan + commit
