@@ -75,12 +75,14 @@ Estudos desta versão: `study/swarm/cinema.md` (`cin/contact.jpg`), `study/swarm
 - 🔵 Os tokens, elementos, componentes e animações servem as duas: uma animação corre em cima de qualquer uma.
 - 🔵 **Espreitar para dentro:** a parede vê-se de frente, mas o visitante pode aproximar-se e olhar de cima para baixo, para dentro da cidade (a reconstrução, os escombros). As simulações começam à face da parede e ganham fundo 2.5D.
 - **O espectro** (`cinema.md` F1): 4 paragens na mesma parede, no mesmo registo, com as juntas reais desenhadas por cima de todas:
-  | Paragem | O visitante vê | Feita por | Imagem |
-  |---|---|---|---|
-  | **S0 azulejos** | a parede como é | — | `cin/s0_tiles` |
-  | **S1 tingida** | o desenho da parede com a cor de volta ao vidrado | código (`LifeSurface`, modo placa) | `cin/s1_tinted` |
-  | **S2 pintada** | um óleo de época da mesma vista; os azulejos ainda se sentem | placa IA | `cin/s2_painted` |
-  | **S3 cinema** | matte painting vivo: luz, névoa, gente, fumo, emoção | placa IA + partes vivas por cima | `cin/s3_cinema` |
+
+| Paragem | O visitante vê | Feita por | Imagem |
+|---|---|---|---|
+| **S0 azulejos** | a parede como é | — | `cin/s0_tiles` |
+| **S1 tingida** | o desenho da parede com a cor de volta ao vidrado | código (`LifeSurface`, modo placa) | `cin/s1_tinted` |
+| **S2 pintada** | um óleo de época da mesma vista; os azulejos ainda se sentem | placa IA | `cin/s2_painted` |
+| **S3 cinema** | matte painting vivo: luz, névoa, gente, fumo, emoção | placa IA + partes vivas por cima | `cin/s3_cinema` |
+
 - S0 → S1 → S2 podem cruzar-se; **S2 → S3 nunca**, porque desenha duas torres (`cin/r1756_fade_ghost`). O S3 chega por uma frente que vira a parede azulejo a azulejo a partir da origem do momento (`cin/ramp_continuous`), ou só numa região (`cin/region_riverside`).
 - Em repouso a parede é S0; um momento cinemático sobe até S3, toca e assenta («entra, pico, assenta»). As animações estão sempre por cima: a placa é o degrau Repaint.
 - **Feita como:** Nano Banana 2.1 a editar o recorte original (nunca em cadeia), 2-4 tomas, escolha, upscale SeedVR2; registo conferido pelo traço da parede (`cin_overlay.py`). ≈ $0,15 por ato e paragem, ≈ 15 MB as 8 placas. «Hoje» não é IA: é a foto do então-e-agora. No tablet: uma passagem opaca ≈ a Superfície de hoje (< 0,5 ms no Mid).
@@ -160,8 +162,8 @@ Estudos desta versão: `study/swarm/cinema.md` (`cin/contact.jpg`), `study/swarm
 | 5 | **U-WL-SLICE-QUAKE · a batida do sismo, a partir a parede** | M | **sim** + prova curta | 1 | 31 Dez-2 Jan | 6 |
 | 5b | **U-WL-CANVAS · a tela da parede** | M | não (+ fecho) | 1 | 31 Dez-4 Jan | 11 (`MomentRule`) |
 | 6b | U-WL-ART-2 · peças a partir, curva do fogo, pó e gente finais, placas da tela | M | não | 1 | 31 Dez-4 Jan | 6, estudos |
-| 7 | U-WL-MEDIA-BUILD · a metade da média do conversor (U-TL-CONVERT, do Tempo, chama-a) | M | não | 1 | 31 Dez-2 Jan | 3 |
-| 8 | U-MD-RECORD-2 (Média) | L | não | 1 | 31 Dez-3 Jan | 3 |
+| 7 | U-WL-MEDIA-BUILD · a metade da média do conversor (U-TL-CONVERT, do Tempo, chama-a) | M | não | feito | ✓ eff8a5f | — |
+| 8 | U-MD-RECORD-2 (Média) | L | não | construída (relatório na ronda) | testes no fecho 1 | — |
 | 11 | U-WL-STAGE · desenhadores, assentos, `MomentRule` | M | não | 1 | 31 Dez-3 Jan | 1 |
 | 9 | U-WL-ELEMENTS · nível 2, a partir da fatia | L | não | 2 | 2-5 Jan | 5 |
 | 10 | U-WL-COMPONENTS · nível 3 (R8, partir, fogo com vida) | M | não | 2 | 2-5 Jan | 5 |
@@ -282,7 +284,7 @@ Estudos desta versão: `study/swarm/cinema.md` (`cin/contact.jpg`), `study/swarm
 - a placa por paragem e por ato no desenhador que já existe (`LifeSurface` em modo placa, degrau Repaint), com a máscara de azulejos e a frente entre duas placas (≤ 3 amostras);
 - o S1 calculado da própria parede; as juntas reais por cima de tudo (ténues no S3);
 - o componente «a tela sobe» (frente a partir da origem do momento, presa às juntas) e a parte do momento «tela → paragem»;
-- o registo `kind: plate` + `canvas.stop` (o campo é da Média, pedido à U-MD-RECORD-2).
+- o registo `kind: plate` + `canvas.stop` (campos da Média, já na U-MD-RECORD-2).
 - 🔵 Os níveis cinemáticos sobre a parede fazem-se desde o início, e as animações por cima (30 Dez, 14:29). A «barra cinemática» do visitante (SP1) é do `flow.md` e constrói-se no fim do domínio; aqui a paragem vem dos dados e a regra aceita já um nível escolhido. O espreitar é da ronda 16. Ficheiro: `rounds/U-WL-CANVAS.md`.
 - **7 dim.:** Design: a frente nos tokens `--ts-mat-life-*`; 1.2.7 › Elementos › Superfície › «Tela» ▶ pelas paragens · Código: `LifeSurface` (modo placa, máscara, frente) · Editor: 1.2.7 · Dados: registos `plate` com `canvas.stop` e `when`; usos `{recipe: canvas, target, record, when}` · Definições: nenhuma nova; `wall.life` off → S0; `motion.reduce` → fade de 1 s até S2, Reduced → corte · Navegação: um estado da parede · Tempo: uma placa por paragem do relógio (c. 1700 · 1 Nov 1755 · 1756-58 · hoje).
 
@@ -319,16 +321,16 @@ Estudos desta versão: `study/swarm/cinema.md` (`cin/contact.jpg`), `study/swarm
 - **7 dim.:** Código `hero/scripts` + `tools/` (verificação do registo) · Dados: `READY.json` + `when` + `sources.json` · Tempo: cada ficheiro com o seu `when` · o resto —.
 
 ## 7. U-WL-MEDIA-BUILD (+ U-TL-CONVERT do Tempo) · M · sem Unity · onda 1
-**Faz:** o conversor `tools/wall_content_build.py`. É a ronda do Tempo (`panorama_strategy.md`, 2-6 Jan), mais um passo S da vida da parede (6-7 Jan): atlas de flipbook, stacked-alpha, glTF meshopt, Vorbis e o LUT de cobalto.
+**Fez** (✓ eff8a5f): `tools/wall_content/media_build.py`: `SourceMedia/` + `READY.json` → `Content/Media/` + rascunhos de registo (juntados ao correr de novo); atlas de flipbook, stacked-alpha (alfa VP9), verificação GLB, Vorbis e o LUT de cobalto; 20 testes.
 - 🟢 Separada em duas (30 Dez): a parte da média é nossa e corre já (`rounds/U-WL-MEDIA-BUILD.md`: `tools/wall_content/media_build.py`, só escreve em `--out` enquanto o Unity está ocupado); a U-TL-CONVERT (lugares, eras, `time.json`) é do Tempo, espera a U-TL-SOURCE e importa este módulo.
-- Até ele existir, os leitores leem os ficheiros crus de `SourceMedia/` + `READY.json`.
+- Até a U-TL-CONVERT existir, corre-se o `media_build.py` sozinho.
 - Os ficheiros de saída numeram-se `nn` pela ordem dos nomes das fontes; se essa numeração fica fixa entre corridas decide-se no fecho 1.
 - 🔵 **GR1** (30 Dez, 14:29): **nem sempre se passa uma imagem ao azul da parede**; também se pode dar vida à parede e iluminá-la até ficar igual à imagem. Na Média, a barra de transparência da imagem sobre a parede passa a **barra de direção da fusão** (foto ↔ parede): de um lado a foto vira azulejo (o LUT de cobalto, com o esticar de níveis por percentis antes, `gr/engraving_02_lut`), do outro a parede ganha a cor e a luz da foto. Dono: Média; o desenho vem com o `flow.md`.
 - **7 dim.:** Código `tools/` · Dados: `Content/` + registos · Tempo: `when` passa da fonte ao registo · o resto —.
 
 ## 8. U-MD-RECORD-2 · o registo da Média · L · sem Unity (dono: Média) · onda 1 · `rounds/U-MD-RECORD-2.md`
 ![agora](study/img/v4/e2_photo_premium.jpg)
-**Faz:** o registo Unity ganha os campos do contrato, as linhas 5.1 e as verificações 9.2.
+**Construída** (relatório em `rounds/U-MD-RECORD-2.md`, testes no fecho 1): o registo Unity ganhou os campos do contrato (`record_contract.md`), as linhas 5.1 e as verificações 9.2.
 - **Campos:**
   - `still`, `fallback` (a receita gémea), `make`, `evidence {kind, sure, how}`, `review`, `tier`, `inputRights {scope, clean}`;
   - `kind` + `flipbook`, `clip3d`, `layers`, `sprite`, `sound`, `model`, `pieceset`, `plate` (+ `canvas.stop`); `role`; `play` (como se toca: fotogramas, fps, grelha, alfa…; o `format` de topo continua a ser o tipo do documento); `timing`;
