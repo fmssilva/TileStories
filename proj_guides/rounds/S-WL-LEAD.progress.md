@@ -1,4 +1,5 @@
 # S-WL-LEAD progress (wall life domain lead; newest on top)
+- 30 Dez: v9.2 applied (SP1/SP2/SP6/5b/F1-F3/B1 magic fill/GR1 merge bar blue; SP3-SP5, B2-B4 red pending immersive/break_fire_v2/flow); QUAKE/ART-2/CANVAS packs synced; page regenerated (6 red).
 15:25 · GR1 red added to round 7 (engraving cobalt tone; before/after print gr/engraving_02_lut.jpg made locally from media_build.apply_lut + p2-p98 stretch); nn numbering note; page 36 images, 14 reds · next: commit · —
 15:10 · v9.1: break_fire.md + cinema.md folded (13 reds SP1-6, B1-4, F1-3 with frames; R5 Architect call; peek = round 16 World-container sub-slice; play key + blend fix in the doc); round files U-WL-SLICE-QUAKE (final), U-WL-CANVAS, U-WL-ART-2; row crops in study/img/break; page rendered (35 images, 13 reds) · next: commit, report · —
 14:25 · P6 blue (b34b0d4), wall_sources docstring; wave-1 round files written: U-WL-MEDIA-BUILD (7, media half of the converter; Time keeps U-TL-CONVERT), U-MD-RECORD-2 (8), U-WL-STAGE (11; takes the validator rule; index lines as a patch for the close) · next: commit, report; wait for cinema.md / break_fire.md · —
