@@ -1,0 +1,496 @@
+# screen
+UIDocumentRootElement ComponentGallery-container
+  VisualElement
+    ScrollView
+      VisualElement unity-content-and-vertical-scroll-container
+        VisualElement unity-content-viewport
+          VisualElement unity-content-container
+            VisualElement
+              TsText "RING MARKS (C31): SOLID,"
+              VisualElement
+                VisualElement
+                  TsRingMark marks-ring-solid
+                  TsText "solid"
+                VisualElement
+                  TsRingMark marks-ring-dash_long
+                  TsText "dash_long"
+                VisualElement
+                  TsRingMark marks-ring-dash_medium
+                  TsText "dash_medium"
+                VisualElement
+                  TsRingMark marks-ring-dash_short
+                  TsText "dash_short"
+                VisualElement
+                  TsRingMark marks-ring-dotted
+                  TsText "dotted"
+              VisualElement
+                VisualElement
+                  TsRingMark marks-ring-s-solid
+                  TsText "s"
+                VisualElement
+                  TsRingMark marks-ring-s-dash_long
+                  TsText "s"
+                VisualElement
+                  TsRingMark marks-ring-s-dash_medium
+                  TsText "s"
+                VisualElement
+                  TsRingMark marks-ring-s-dash_short
+                  TsText "s"
+                VisualElement
+                  TsRingMark marks-ring-s-dotted
+                  TsText "s"
+              VisualElement
+                VisualElement
+                  TsRingMark marks-ring-ink
+                  TsText "No tone: ink"
+            VisualElement
+              TsText "FACT ROWS: THE VALUE AT "
+              VisualElement
+                TsList marks-facts
+                  TsListRow marks-fact-short
+                    VisualElement text
+                      TsText words "Royal home for"
+                    TsText value "About 250 years"
+                  TsListRow marks-fact-date
+                    VisualElement text
+                      TsText words "Lost"
+                    TsText value "1 November 1755"
+                  TsListRow marks-fact-long
+                    VisualElement text
+                      TsText words "Built for"
+                    TsText value "King Manuel I and the co"
+                TsText "Bare: no hairline betwee"
+                TsList marks-facts-bare
+                  TsListRow marks-fact-bare
+                    VisualElement text
+                      TsText words "Style"
+                    TsText value "Medieval fortress"
+                  TsListRow
+                    VisualElement text
+                      TsText words "Access"
+                    TsText value "On foot, tram 28 nearby"
+            VisualElement
+              TsText "READING LIGHT: THE BLOCK"
+              VisualElement marks-reading
+                VisualElement
+                  TsPanel marks-reading-about
+                    TsText "ABOUT"
+                    TsText "A block the visitor is r"
+                  TsText
+                VisualElement
+                  TsPanel marks-reading-stories
+                    VisualElement ts-reading-light
+                    TsText "STORIES"
+                    TsText "A block the visitor is r"
+                  TsText "being read"
+                VisualElement
+                  TsPanel marks-reading-media
+                    TsText "MEDIA"
+                    TsText "A block the visitor is r"
+                  TsText
+            VisualElement
+              TsText "WASH (U-CL-CARD-3-D2): A"
+              VisualElement marks-wash
+                VisualElement
+                  VisualElement
+                    VisualElement marks-wash-plain-about-family
+                      VisualElement ts-wash-ground
+                      VisualElement
+                      VisualElement
+                        VisualElement
+                        TsText "ABOUT"
+                      TsText "A section the visitor re"
+                    TsText "plain"
+                  VisualElement
+                    VisualElement marks-wash-bands-about-family
+                      VisualElement ts-wash-ground
+                      VisualElement
+                      VisualElement
+                        VisualElement
+                        TsText "ABOUT"
+                      TsText "A section the visitor re"
+                    TsText "bands"
+                  VisualElement
+                    VisualElement marks-wash-fade-about-family
+                      VisualElement ts-wash-ground
+                      VisualElement
+                      VisualElement
+                        VisualElement
+                        TsText "ABOUT"
+                      TsText "A section the visitor re"
+                    TsText "fade"
+                  VisualElement
+                    VisualElement marks-wash-wave-about-family
+                      VisualElement ts-wash-ground
+                      VisualElement
+                        VisualElement ts-wash-wave
+                      VisualElement
+                        VisualElement
+                        TsText "ABOUT"
+                      TsText "A section the visitor re"
+                    TsText "wave"
+                  VisualElement
+                    VisualElement marks-wash-tiles-about-family
+                      VisualElement ts-wash-ground
+                      VisualElement
+                        VisualElement ts-wash-tiles
+                          VisualElement ts-wash-tiles-row
+                      VisualElement
+                        VisualElement
+                        TsText "ABOUT"
+                      TsText "A section the visitor re"
+                    TsText "tiles"
+                VisualElement
+                  VisualElement
+                    VisualElement marks-wash-tiles-stories-family
+                      VisualElement ts-wash-ground
+                      VisualElement
+                        VisualElement ts-wash-tiles
+                          VisualElement ts-wash-tiles-row
+                      VisualElement
+                        VisualElement
+                        TsText "STORIES"
+                      TsText "A section the visitor re"
+                    TsText "family"
+                  VisualElement
+                    VisualElement marks-wash-tiles-stories-accent
+                      VisualElement ts-wash-ground
+                      VisualElement
+                        VisualElement ts-wash-tiles
+                          VisualElement ts-wash-tiles-row
+                      VisualElement
+                        VisualElement
+                        TsText "STORIES"
+                      TsText "A section the visitor re"
+                    TsText "accent"
+                  VisualElement
+                    VisualElement marks-wash-tiles-stories-neutral
+                      VisualElement ts-wash-ground
+                      VisualElement
+                        VisualElement ts-wash-tiles
+                          VisualElement ts-wash-tiles-row
+                      VisualElement
+                        VisualElement
+                        TsText "STORIES"
+                      TsText "A section the visitor re"
+                    TsText "neutral"
+                VisualElement
+                  VisualElement
+                    VisualElement marks-wash-wave-about-family
+                      VisualElement ts-wash-ground
+                      VisualElement
+                        VisualElement ts-wash-wave
+                      VisualElement
+                        VisualElement
+                        TsText "ABOUT"
+                      TsText "A section the visitor re"
+                    TsText "about"
+                  VisualElement
+                    VisualElement marks-wash-wave-stories-family
+                      VisualElement ts-wash-ground
+                      VisualElement
+                        VisualElement ts-wash-wave
+                      VisualElement
+                        VisualElement
+                        TsText "STORIES"
+                      TsText "A section the visitor re"
+                    TsText "stories"
+                  VisualElement
+                    VisualElement marks-wash-wave-media-family
+                      VisualElement ts-wash-ground
+                      VisualElement
+                        VisualElement ts-wash-wave
+                      VisualElement
+                        VisualElement
+                        TsText "MEDIA"
+                      TsText "A section the visitor re"
+                    TsText "media"
+                  VisualElement
+                    VisualElement marks-wash-wave-play-family
+                      VisualElement ts-wash-ground
+                      VisualElement
+                        VisualElement ts-wash-wave
+                      VisualElement
+                        VisualElement
+                        TsText "PLAY"
+                      TsText "A section the visitor re"
+                    TsText "play"
+                  VisualElement
+                    VisualElement marks-wash-wave-visit-family
+                      VisualElement ts-wash-ground
+                      VisualElement
+                        VisualElement ts-wash-wave
+                      VisualElement
+                        VisualElement
+                        TsText "VISIT"
+                      TsText "A section the visitor re"
+                    TsText "visit"
+            VisualElement
+              TsText "BLOCK PARTS (U-CL-CARD-3"
+              VisualElement
+                TsGrid marks-grid
+                  VisualElement
+                    TsText "Built"
+                    TsText "1500s"
+                  VisualElement
+                    TsText "Lost"
+                    TsText "1755"
+                  VisualElement
+                    TsText "Tiles"
+                    TsText "12 000"
+                  VisualElement
+                    TsText "Rooms"
+                    TsText "40"
+                TsText "Grid, 2 columns"
+              VisualElement
+                TsGrid marks-grid-lined
+                  VisualElement
+                    TsText "Built"
+                    TsText "1500s"
+                  VisualElement
+                    TsText "Lost"
+                    TsText "1755"
+                  VisualElement
+                    TsText "Tiles"
+                    TsText "12 000"
+                  VisualElement
+                    TsText "Rooms"
+                    TsText "40"
+                TsText "Lined grid"
+              VisualElement
+                VisualElement marks-steps
+                  TsBeside marks-step-1
+                    VisualElement mark-box
+                      TsBadge
+                        TsText words "1"
+                      TsDivider rail
+                    VisualElement body
+                      TsText "Step 1"
+                      TsText "What was done, in a line"
+                  TsBeside marks-step-2
+                    VisualElement mark-box
+                      TsBadge
+                        TsText words "2"
+                      TsDivider rail
+                    VisualElement body
+                      TsText "Step 2"
+                      TsText "What was done, in a line"
+                  TsBeside marks-step-3
+                    VisualElement mark-box
+                      TsBadge
+                        TsText words "3"
+                    VisualElement body
+                      TsText "Step 3"
+                      TsText "What was done, in a line"
+                TsText "Count badges on a rail"
+              VisualElement
+                TsBeside marks-beside-ring
+                  VisualElement mark-box
+                    TsRingMark
+                  VisualElement body
+                    TsText "Condition"
+                    TsText "Partial Damage"
+                TsText "Beside, centred"
+              VisualElement
+                TsPanel marks-panel-tilted
+                  TsText "A postcard: the panel a "
+                TsText "Tilted panel"
+              VisualElement
+                TsBeside
+                  VisualElement mark-box
+                    TsStatusDot marks-sample
+                  VisualElement body
+                    TsText "Cobalt blue"
+                TsText "Sample"
+              VisualElement
+                VisualElement
+                  TsStatusDot
+                  TsText "Event"
+                VisualElement
+                  TsStatusDot marks-event-marked
+                  TsText "Marked"
+                VisualElement
+                  TsStatusDot
+                  TsText "Now"
+            VisualElement
+              TsText "TALK AND STORIES PARTS ("
+              VisualElement
+                TsBeside
+                  VisualElement mark-box
+                    TsAvatarButton marks-initials
+                      VisualElement disc
+                        TsText initials "A"
+                  VisualElement body
+                    TsText "Afonso Henriques"
+                    TsText "First king of Portugal"
+                TsText "Initials"
+              VisualElement
+                TsGrid marks-grid-centred
+                  VisualElement
+                    TsText "St George's Castle"
+                  VisualElement
+                    TsText "Castle Keep"
+                TsText "Grid, centred"
+              VisualElement
+                VisualElement marks-thread
+                  TsBubble
+                    VisualElement in
+                      VisualElement sign
+                        TsText who "The stonemason"
+                      TsText words "Welcome to the castle."
+                      VisualElement actions
+                  TsBubble
+                    VisualElement in
+                      TsText words "No, tell me"
+                      VisualElement actions
+                TsText "Thread: plain and mine"
+              VisualElement
+                TsChoice marks-choice-verdict
+                  TsPressable
+                    VisualElement
+                      TsText "1095"
+                    VisualElement
+                      TsIcon
+                  TsPressable
+                    VisualElement
+                      TsText "1147"
+                    VisualElement
+                      TsIcon
+                  TsPressable
+                    VisualElement
+                      TsText "1255"
+                    VisualElement
+                      TsIcon
+                TsText "Verdict: right and wrong"
+              VisualElement
+                TsPager marks-pager
+                  VisualElement clip
+                    VisualElement track
+                      TsText "Chapter one: the siege."
+                      TsText "Chapter two: a royal pal"
+                  VisualElement nav
+                    TsButton previous
+                      TsText words "Previous"
+                    TsButton next
+                      TsText words "Next"
+                TsText "Pager"
+              VisualElement
+                VisualElement marks-page-links
+                  TsPageLink marks-page-link-previous
+                    TsChevron
+                      TsIconButton button
+                        VisualElement disc
+                          TsIcon
+                        VisualElement hit
+                    VisualElement column
+                      TsText label "Previous"
+                      TsText name "The keep"
+                  TsPageLink marks-page-link-next
+                    TsChevron
+                      TsIconButton button
+                        VisualElement disc
+                          TsIcon
+                        VisualElement hit
+                    VisualElement column
+                      TsText label "Next"
+                      TsText name "The royal palace, a long"
+                TsText "Page links: previous, ne"
+              VisualElement
+                TsGrid marks-grid-spaced
+                  TsRingMark
+                    TsIcon
+                  TsButton
+                    TsText words "Add to my story"
+                  TsProgress
+                    VisualElement track
+                      VisualElement fill
+                TsText "Grid, spaced (one column"
+            VisualElement
+              TsText "PLACE PARTS (U-CL-CARD-3"
+              VisualElement
+                VisualElement marks-button-hug
+                  TsButton
+                    TsIcon
+                    TsText words "Show me where it is"
+                  TsText "Point the camera at the "
+                TsText "Button, hug + text below"
+              VisualElement
+                TsAxis marks-axis
+                  TsDivider line
+                  TsStatusDot marks-axis-point
+                  TsStatusDot
+                  TsStatusDot
+                  TsStatusDot marks-axis-here
+                TsText "Axis"
+              VisualElement
+                TsListRow marks-row-mark
+                  TsStatusDot
+                    TsIcon
+                  VisualElement text
+                    TsText words "The siege"
+                  TsText "3 min"
+                TsText "Row with mark (a stop ho"
+            VisualElement marks-type-sizes
+              TsText "TYPE SIZES (U-CL-CARD-3 "
+              VisualElement
+                TsText marks-type-title-s "title s"
+                TsText marks-type-title-m "title m"
+                TsText marks-type-title-l "title l"
+              VisualElement
+                TsText marks-type-heading-s "heading s"
+                TsText marks-type-heading-m "heading m"
+                TsText marks-type-heading-l "heading l"
+              VisualElement
+                TsText marks-type-eyebrow-s "EYEBROW S"
+                TsText marks-type-eyebrow-m "EYEBROW M"
+                TsText marks-type-eyebrow-l "EYEBROW L"
+              VisualElement
+                TsText marks-type-lede-s "lede s"
+                TsText marks-type-lede-m "lede m"
+                TsText marks-type-lede-l "lede l"
+              VisualElement
+                TsText marks-type-body-s "body s"
+                TsText marks-type-body-m "body m"
+                TsText marks-type-body-l "body l"
+              VisualElement
+                TsText marks-type-quote-s "quote s"
+                TsText marks-type-quote-m "quote m"
+                TsText marks-type-quote-l "quote l"
+            VisualElement marks-reading-lists
+              TsText "READING LISTS AND STRONG"
+              TsList marks-list-bullet
+                TsListPoint
+                  VisualElement bullet
+                  TsText words "The library of the palac"
+                TsListPoint
+                  VisualElement bullet
+                  TsText words "A royal opera house, ope"
+                TsListPoint
+                  VisualElement bullet
+                  TsText words "The archive"
+              TsList marks-list-number
+                TsListPoint
+                  TsText number "1."
+                  TsText words "The library of the palac"
+                TsListPoint
+                  TsText number "2."
+                  TsText words "A royal opera house, ope"
+                TsListPoint
+                  TsText number "3."
+                  TsText words "The archive"
+              TsList marks-list-bullet-ink
+                TsListPoint
+                  VisualElement bullet
+                  TsText words "The library of the palac"
+                TsListPoint
+                  VisualElement bullet
+                  TsText words "A royal opera house, ope"
+                TsListPoint
+                  VisualElement bullet
+                  TsText words "The archive"
+              TsBeside marks-bar-beside
+                VisualElement mark-box
+                  TsDivider marks-bar-down
+                VisualElement body
+                  TsText "A strong bar beside its "
+              TsDivider marks-bar-across

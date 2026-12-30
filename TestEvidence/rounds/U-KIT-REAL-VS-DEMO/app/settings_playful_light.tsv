@@ -1,0 +1,4 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+settings_playful_light	-	by-design	screen		ts-mascot ts-mascot--explorer ts-mascot--explorer--idle	24	739	77	89	#00000000	#00000000	0	-	0	0	0	0
+settings_playful_light	-	off	screen	ts-time-entry	unity-text-element unity-button ts-time-entry	12	672	129	40	#FFF8ECFF	#FFFFFFBF	1	-	0	0	0	0
+settings_playful_light	-	kit-flat	screen	ts-topbar-top	ts-topbar__top ts-surf-top	0	843	390	69	#00000000	#00000000	0		0	0	0	0

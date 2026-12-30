@@ -68,7 +68,7 @@ namespace TileStories.Card
             Preview.Add(Clip);
             Preview.Add(OpenRow);
             Preview.RegisterCallback<PointerDownEvent>(e => _pressAt = e.position, TrickleDown.TrickleDown);
-            TsTap.Hook(Preview, () => { if (OpensAt(_pressAt)) OpenPage(); }, look: TsTap.Looks.None);
+            TsTap.Block(Preview, () => { if (OpensAt(_pressAt)) OpenPage(); });
 
             Page = new VisualElement { name = "ts-composed-page", pickingMode = PickingMode.Ignore };
             Page.AddToClassList(RootClass + "__page");

@@ -33,7 +33,7 @@ namespace TileStories.Services
             {
                 _tap = value;
                 focusable = value != null;
-                if (value != null && Answer == null) Answer = TsTap.Hook(this, () => _tap?.Invoke(), look: TsTap.Looks.None);
+                if (value != null && Answer == null) Answer = TsTap.Block(this, () => _tap?.Invoke());
                 if (value != null || Answer == null) return;
                 Answer.Unhook();
                 Answer = null;

@@ -1,0 +1,23 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+Avatar_playful_dark_1	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-dark ts-style-balloons ts-accent-marigold ts-roundness-round ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-frames-gen ts-touch-tape ts-touch-post ts-touch-catdot	0	0	390	844	#10173AFF	#00000000	0	-	0	0	0	0
+Avatar_playful_dark_1	-	by-design	screen		cg-pic	16	-110	358	220	#00000000	#00000000	0	-	0	0	0	0
+Avatar_playful_dark_1	-	by-design	screen		unity-text-element ts-avbtn ts-avbtn--m ts-avbtn--cta	28	44	54	54	#00000000	#00000000	0	cta	1	1	0	0
+Avatar_playful_dark_1	-	kit-flat	screen	disc	ts-avbtn__disc	28	44	54	54	#020414E0	#00000000	0	-	0	0	0	0
+Avatar_playful_dark_1	-	by-design	screen	face	ts-avbtn__face ts-mascot ts-mascot--explorer	28	48	54	71	#00000000	#00000000	0	-	0	0	0	0
+Avatar_playful_dark_1	-	kit-flat	screen	badge	ts-avbtn__badge	62	78	24	24	#F2B544FF	#111A48FB	2	-	0	0	0	1
+Avatar_playful_dark_1	-	by-design	screen		cg-pic	16	174	358	247	#00000000	#00000000	0	-	0	0	0	0
+Avatar_playful_dark_1	-	kit-v8	screen		ts-panel ts-panel--glass ts-surface ts-surface--glass ts-surface--size-m ts-surface--hand ts-panel--cta ts-panel--head	28	186	316	115	#020414E0	#060A22FF	0	glass	2	1	1	0
+Avatar_playful_dark_1	-	by-design	screen		unity-text-element ts-avbtn ts-avbtn--s ts-avbtn--talk ts-topbar__lead ts-avbtn--cta	36	188	44	44	#00000000	#00000000	0	cta	1	1	0	0
+Avatar_playful_dark_1	-	kit-flat	screen	disc	ts-avbtn__disc	36	188	44	44	#020414E0	#00000000	0	-	0	0	0	0
+Avatar_playful_dark_1	-	by-design	screen	face	ts-avbtn__face ts-mascot ts-mascot--explorer	36	191	44	58	#00000000	#00000000	0	-	0	0	0	0
+Avatar_playful_dark_1	-	kit-flat	screen	badge	ts-avbtn__badge	64	216	20	20	#F2B544FF	#111A48FB	2	-	0	0	0	1
+Avatar_playful_dark_1	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	290	188	44	44	#00000000	#00000000	0		3	1	1	0
+Avatar_playful_dark_1	-	kit-v8	screen		ts-panel ts-panel--glass ts-surface ts-surface--glass ts-surface--size-m ts-surface--hand ts-panel--head	28	309	183	92	#020414E0	#060A22FF	0	glass	2	1	1	0
+Avatar_playful_dark_1	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	38	311	44	44	#00000000	#00000000	0		3	1	1	0
+Avatar_playful_dark_1	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	157	311	44	44	#00000000	#00000000	0		3	1	1	0
+Avatar_playful_dark_1	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n2	16	465	56	56	#00000000	#00000000	0		1	1	0	0
+Avatar_playful_dark_1	-	kit-v8	screen		unity-text-element ts-btn ts-btn--cta ts-btn--s ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked ts-btn--tight	136	481	156	40	#00000000	#00000000	0		5	1	1	0
+Avatar_playful_dark_1	-	kit-v8	screen		unity-text-element ts-btn ts-btn--tonal ts-btn--s ts-surf ts-surf--raised ts-surf--size-round ts-surf--n3 ts-inked ts-btn--tight	16	553	69	40	#00000000	#00000000	0		3	1	1	0
+Avatar_playful_dark_1	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	26	695	338	56	#00000000	#00000000	0		3	1	1	0
+Avatar_playful_dark_1	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--chosen ts-surf--n2	67	675	44	44	#00000000	#00000000	0		1	1	0	0
+Avatar_playful_dark_1	-	kit-v8	screen	disc	ts-ibtn__disc ts-navbar__hi-face ts-surf ts-surf--size-m ts-surf--raised ts-surf--n1	171	679	48	48	#00000000	#00000000	0		5	1	1	0

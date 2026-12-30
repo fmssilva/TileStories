@@ -1,0 +1,21 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+Celebrations_playful_light_4	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-light ts-style-balloons ts-accent-marigold ts-roundness-round ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-frames-gen ts-touch-tape ts-touch-post ts-touch-catdot	0	0	390	844	#F4F0E8FF	#00000000	0	-	0	0	0	0
+Celebrations_playful_light_4	-	by-design	screen	celebrate-stars-1-wall	ts-glass-source	16	-168	358	300	#00000000	#00000000	0	-	0	0	0	0
+Celebrations_playful_light_4	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	24	96	310	56	#00000000	#00000000	0		4	1	1	0
+Celebrations_playful_light_4	-	kit-v8	screen	disc	ts-ibtn__disc ts-navbar__hi-face ts-surf ts-surf--size-m ts-surf--raised ts-surf--n1	155	80	48	48	#00000000	#00000000	0		6	1	1	0
+Celebrations_playful_light_4	-	kit-v8	screen	goal-panel	ts-panel ts-panel--glass ts-surface ts-surface--glass ts-surface--size-m ts-surface--hand ts-surf ts-surf--size-m ts-celebrate__panel ts-surf--raised ts-surf--n1	66	-121	258	208	#F4F0E899	#1B1446FF	0	glass	4	1	1	0
+Celebrations_playful_light_4	-	kit-v8	screen	goal-next	unity-text-element ts-btn ts-btn--cta ts-btn--m ts-celebrate__next ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	82	23	226	48	#00000000	#00000000	0		6	1	1	0
+Celebrations_playful_light_4	-	by-design	screen	celebrate-stars-0-wall	ts-glass-source	16	160	358	300	#00000000	#00000000	0	-	0	0	0	0
+Celebrations_playful_light_4	-	kit-v8	screen	box	ts-field ts-field--search ts-field--regular ts-field--chrome ts-surf ts-surf--raised ts-surf--size-round ts-inked ts-surf--n1	24	168	342	48	#00000000	#00000000	0		4	1	1	0
+Celebrations_playful_light_4	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	24	424	310	56	#00000000	#00000000	0		4	1	1	0
+Celebrations_playful_light_4	-	kit-v8	screen	disc	ts-ibtn__disc ts-navbar__hi-face ts-surf ts-surf--size-m ts-surf--raised ts-surf--n1	155	408	48	48	#00000000	#00000000	0		6	1	1	0
+Celebrations_playful_light_4	-	kit-v8	screen	goal-panel	ts-panel ts-panel--glass ts-surface ts-surface--glass ts-surface--size-m ts-surface--hand ts-surf ts-surf--size-m ts-celebrate__panel ts-surf--raised ts-surf--n1	66	207	258	208	#F4F0E899	#1B1446FF	0	glass	4	1	1	0
+Celebrations_playful_light_4	-	kit-v8	screen	goal-next	unity-text-element ts-btn ts-btn--cta ts-btn--m ts-celebrate__next ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	82	351	226	48	#00000000	#00000000	0		6	1	1	0
+Celebrations_playful_light_4	-	by-design	screen	celebrate-medal-wall	ts-glass-source	16	488	358	300	#00000000	#00000000	0	-	0	0	0	0
+Celebrations_playful_light_4	-	kit-v8	screen	box	ts-field ts-field--search ts-field--regular ts-field--chrome ts-surf ts-surf--raised ts-surf--size-round ts-inked ts-surf--n1	24	496	342	48	#00000000	#00000000	0		4	1	1	0
+Celebrations_playful_light_4	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	24	752	310	56	#00000000	#00000000	0		4	1	1	0
+Celebrations_playful_light_4	-	kit-v8	screen	disc	ts-ibtn__disc ts-navbar__hi-face ts-surf ts-surf--size-m ts-surf--raised ts-surf--n1	155	736	48	48	#00000000	#00000000	0		6	1	1	0
+Celebrations_playful_light_4	-	by-design	screen	chip	ts-badge ts-badge--tag ts-pill ts-pill--tag ts-badge--glass ts-celebrate__chip	133	655	125	27	#F4F0E899	#1E3A8AFF	0	-	0	0	0	0
+Celebrations_playful_light_4	-	kit-v8	screen	goal-next	unity-text-element ts-btn ts-btn--cta ts-btn--m ts-celebrate__next ts-celebrate__next--alone ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	88	682	214	48	#00000000	#00000000	0		6	1	1	0
+Celebrations_playful_light_4	-	by-design	screen	celebrate-confetti-wall	ts-glass-source	16	816	358	300	#00000000	#00000000	0	-	0	0	0	0
+Celebrations_playful_light_4	-	kit-v8	screen	box	ts-field ts-field--search ts-field--regular ts-field--chrome ts-surf ts-surf--raised ts-surf--size-round ts-inked ts-surf--n1	24	824	342	48	#00000000	#00000000	0		4	1	1	0

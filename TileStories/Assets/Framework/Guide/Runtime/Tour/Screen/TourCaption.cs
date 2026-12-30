@@ -9,19 +9,19 @@ namespace TileStories.Guide
     // label per word, so the line is never laid out again.
     public sealed class TourCaption : VisualElement
     {
-        public const string TextName = "ts-guide-cap-text";
+        public const string TextName = "guide-cap-text";
 
         private string[] _words = new string[0];
 
-        public TsBadge Plate { get; } = new TsBadge("", "caption") { name = "ts-guide-cap-plate" };
+        public TsBadge Plate { get; } = new TsBadge("", "caption") { name = "guide-cap-plate" };
         public TsText Text => Plate.Text;
         // The line's words (white-space split, as the voice splits it)
         public IReadOnlyList<string> Words => _words;
 
         public TourCaption()
         {
-            name = "ts-guide-cap";
-            AddToClassList("ts-guide-cap");
+            name = "guide-cap";
+            AddToClassList("guide-cap");
             pickingMode = PickingMode.Ignore;
             Text.name = TextName;
             Add(Plate);

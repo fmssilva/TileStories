@@ -1,0 +1,26 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+DemoV12Controls_playful_dark_0	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-dark ts-style-balloons ts-accent-marigold ts-roundness-round ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-frames-gen ts-touch-tape ts-touch-post ts-touch-catdot	0	0	390	844	#10173AFF	#00000000	0	-	0	0	0	0
+DemoV12Controls_playful_dark_0	-	by-design	screen	v12-controls-wall	ts-glass-source	0	0	390	720	#00000000	#00000000	0	-	0	0	0	0
+DemoV12Controls_playful_dark_0	-	kit-v8	screen	v12-head-band	ts-panelbar ts-panelbar--floating ts-panelbar--top ts-panelbar--row ts-panelbar--carries ts-surface--off ts-surf ts-surf--raised ts-surf--size-l ts-surf--n1	10	10	370	60	#00000000	#00000000	0	glass	3	1	1	0
+DemoV12Controls_playful_dark_0	-	kit-flat	screen	ts-topbar-top	ts-topbar__top ts-surf-top	10	10	370	74	#00000000	#00000000	0		0	0	0	0
+DemoV12Controls_playful_dark_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	20	18	44	44	#00000000	#00000000	0		3	1	1	0
+DemoV12Controls_playful_dark_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	326	18	44	44	#00000000	#00000000	0		3	1	1	0
+DemoV12Controls_playful_dark_0	-	kit-v8	screen	v12-settings	ts-panel ts-panel--glass ts-surface ts-surface--size-m ts-surface--hand ts-surf ts-surf--raised ts-surf--size-l ts-surf--n1	10	80	370	430	#020414E0	#3C3A37FF	0		3	1	1	0
+DemoV12Controls_playful_dark_0	-	kit-flat	screen	v12-seg-look	ts-seg ts-seg--selected-auto ts-seg--regular ts-surf ts-surf--sunk ts-surf--size-round ts-surf--n2 ts-inked	26	115	338	44	#00000000	#00000000	0		5	1	0	0
+DemoV12Controls_playful_dark_0	-	kit-v8	screen	segment-0	unity-text-element ts-seg__item ts-seg__item--on ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-inked ts-surf--n3	29	118	166	38	#00000000	#00000000	0		1	1	1	0
+DemoV12Controls_playful_dark_0	-	off	screen		unity-base-field__input unity-toggle__input ts-surf ts-surf--sunk ts-surf--chosen ts-surf--size-round ts-surf--n2	312	179	52	32	#00000000	#00000000	0		5	1	0	0
+DemoV12Controls_playful_dark_0	-	kit-v8	screen	knob	ts-switch__knob ts-surf ts-surf--raised ts-surf--size-round ts-surf--n3	337	183	24	24	#00000000	#00000000	0		3	1	1	0
+DemoV12Controls_playful_dark_0	-	off	screen		unity-base-field__input unity-toggle__input ts-surf ts-surf--sunk ts-surf--size-round ts-surf--n2	312	243	52	32	#00000000	#00000000	0		5	1	0	0
+DemoV12Controls_playful_dark_0	-	kit-v8	screen	knob	ts-switch__knob ts-surf ts-surf--raised ts-surf--size-round ts-surf--n3	315	247	24	24	#00000000	#00000000	0		3	1	1	0
+DemoV12Controls_playful_dark_0	-	kit-v8	screen	v12-settings-sub	ts-panel ts-panel--nested ts-surface ts-surface--size-m ts-surface--hand ts-surf ts-surf--raised ts-surf--size-l ts-surf--n2	26	287	338	168	#00000000	#3C3A37FF	0		3	1	1	0
+DemoV12Controls_playful_dark_0	-	off	screen	unity-tracker	unity-base-slider__tracker ts-surf ts-surf--size-round ts-surf--sunk ts-surf--n3	42	338	306	10	#00000000	#646464FF	0		5	1	0	0
+DemoV12Controls_playful_dark_0	-	off	screen	unity-fill	unity-base-slider__fill ts-surf ts-surf--flat ts-surf--chosen ts-surf--size-round ts-surf--n3	42	338	141	10	#00000000	#00000000	0		0	1	0	0
+DemoV12Controls_playful_dark_0	-	kit-v8	screen	knob	ts-slider__knob ts-surf ts-surf--size-round ts-surf--raised ts-surf--n3	170	329	28	28	#00000000	#00000000	0		3	1	1	0
+DemoV12Controls_playful_dark_0	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	306	385	36	36	#00000000	#00000000	0		3	1	0	0
+DemoV12Controls_playful_dark_0	-	kit-v8	screen	v12-save	unity-text-element ts-btn ts-btn--main ts-btn--s ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n2 ts-inked ts-btn--tight	26	455	66	40	#00000000	#00000000	0		1	1	1	0
+DemoV12Controls_playful_dark_0	-	kit-v8	screen	v12-map	unity-text-element ts-btn ts-btn--glass ts-btn--s ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked ts-btn--tight	92	455	89	40	#00000000	#00000000	0		3	1	1	0
+DemoV12Controls_playful_dark_0	-	kit-v8	screen	v12-ar	ts-panel ts-panel--glass ts-surface ts-surface--size-m ts-surface--hand ts-surf ts-surf--raised ts-surf--size-l ts-surf--n1	10	528	370	84	#020414E0	#3C3A37FF	0		3	1	1	0
+DemoV12Controls_playful_dark_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	28	548	44	44	#00000000	#00000000	0		3	1	1	0
+DemoV12Controls_playful_dark_0	-	by-design	screen	dot	ts-status-dot ts-status-dot--status ts-status-dot--corner ts-status-dot--ok	59	542	19	19	#2E9E4FFF	#FFF8ECFF	2	-	0	0	0	0
+DemoV12Controls_playful_dark_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	322	552	36	36	#00000000	#00000000	0		3	1	1	0
+DemoV12Controls_playful_dark_0	-	kit-v8	screen	v12-through-time	unity-text-element ts-btn ts-btn--glass ts-btn--s ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked ts-btn--tight	14	636	153	40	#00000000	#00000000	0		3	1	1	0

@@ -499,7 +499,7 @@ namespace TileStories.Media
             if (Playback != null)
             {
                 Keys = TimeRows.Build(KindRow, TimeRows.Keys(Record, Speeds, Playback.Speed), KeyTapped);
-                KindRow.AddToClassList(TsCommandRows.TimeRowClass);
+                TsCommandRows.TimeRow(KindRow);
                 KindRow.style.display = KindRow.childCount == 0 ? DisplayStyle.None : DisplayStyle.Flex;
                 ShowTime();
                 return;
@@ -512,14 +512,14 @@ namespace TileStories.Media
                     string words = string.Format(AppWords.Get("md_count"), AppWords.Get(parts ? "md_key_parts" : "md_key_tour"), command.Count);
                     var key = new TsButton(words, clicked: parts ? () => UseParts(!Model.PartsOn) : ToggleTour)
                         { Act = TsButton.SecondaryAct, Minor = true, name = parts ? "key-parts" : "key-tour", Icon = parts ? TsIcons.Points : TsIcons.GuidedTour, Toggle = true };
-                    key.AddToClassList(TsCommandRows.KeyClass);
+                    TsCommandRows.Key(key);
                     if (parts) PartsKey = key; else TourKey = key;
                     KindRow.Add(key);
                 }
                 else if (command.Id == KindCommandsRule.TurnWithPhone && Panorama != null)
                 {
                     TurnKey = new TsIconButton(TsIcons.TurnPhone, clicked: UseGyro) { name = "turn-with-phone", Label = AppWords.Get("md_turn_with_phone"), Toggle = true, Strong = Panorama.GyroOn };
-                    TurnKey.AddToClassList(TsCommandRows.KeyClass);
+                    TsCommandRows.Key(TurnKey);
                     KindRow.Add(TurnKey);
                 }
                 else if (command.Id == KindCommandsRule.SlideFade && ThenNow != null)

@@ -342,7 +342,6 @@ namespace TileStories.Card
                 b.Waits = NavOntologyRule.WaitsToBeRevealed(entry, IsRevealed);
                 ApplyDisplay(b);
                 b.Slot.Heading.Words = HeadingWords(entry, context);
-                b.Slot.Heading.style.color = StyleKeyword.Null;
                 b.Slot.Heading.EnableInClassList("card-block-heading--empty", b.Slot.Heading.Words.Length == 0);
                 b.Slot.Heading.EnableInClassList(OwnTitleClass, BlockSurfaces.Composes(entry.Definition));
                 var parent = header ? HeaderSlot

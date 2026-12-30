@@ -12,7 +12,9 @@ namespace TileStories.DevTools
     public static class ComponentGalleryLevels
     {
         public const float Width = 390f, Height = 844f;
-        private const float PictureHeight = 1180f, PictureAtX = 0.30f, PictureAtY = 0.22f, ChosenPoint = 24f, PlainPoint = 16f, DividerInset = 0.07f;
+        private const float PictureHeight = 1180f, PictureAtX = 0.30f, PictureAtY = 0.22f, DividerInset = 0.07f;
+        // the level-1 board's surface points (raw boxes at the decided print's places); the kit's TsStatusDot sizes itself (--ts-dot-event)
+        private const float ChosenPoint = 24f, PlainPoint = 16f;
 
         private static readonly Dictionary<Page, Vector4> Walls = new()
         {
@@ -100,12 +102,7 @@ namespace TileStories.DevTools
             if (kit == null) panel.Add(filters);
             var segmented = new TsSegmented(new[] { "Grid", "Timeline" }, 0) { name = "segmented" };
             var all = new TsField("button") { name = "field", Lead = "All", Rest = " · 12", Open = true };
-            if (kit != null)
-            {
-                segmented.style.width = 188f;
-                all.style.width = 118f;
-                kit.SetHead(segmented, all);
-            }
+            if (kit != null) kit.SetHead(segmented, all); // the kit's filter panel lays its head out
             else
             {
                 filters.Add(At(segmented, 10f, 10f, 188f));
@@ -116,7 +113,7 @@ namespace TileStories.DevTools
             float[] kindX = { 16f, 74f, 132f, 200f, 278f };
             for (int i = 0; i < kinds.Length; i++)
             {
-                var kind = Element(new TsIconButton(kinds[i]) { Minor = true, Named = true, Label = kindWords[i], Light = true, Selected = i == 0 }, i == 0 ? "kind-chosen" : "kind");
+                var kind = Element(new TsIconButton(kinds[i]) { Minor = true, Named = true, Label = kindWords[i], Selected = i == 0 }, i == 0 ? "kind-chosen" : "kind");
                 if (kit == null) filters.Add(At(kind, kindX[i], 66f));
             }
 
@@ -134,7 +131,7 @@ namespace TileStories.DevTools
                 well.Add(Word(years[i], 338f * points[i] / 100f, 74f, points[i] == 50f));
             }
             var day = Box(SurfaceDepth.Raised, SurfaceStep.Auto, "m", 8f, 104f, 322f, 82f, "day");
-            day.Add(At(Element(new TsChevron(TsChevron.Up, TsChevron.Secondary) { Line = ButtonStateRule.ChevronLine.Cta }, "chevron-path"), 146f, -15f));
+            day.Add(At(Element(new TsChevron(TsChevron.Up, TsChevron.Secondary), "chevron-path"), 146f, -15f));
             day.Add(At(new TsText("1 November 1755 · 4", "eyebrow") { name = "day-title" }, 12f, 8f));
             day.Add(Divider(44f, 322f));
             string[] hours = { "9:40", "10:00", "11:00", "2 Nov" };
@@ -165,9 +162,9 @@ namespace TileStories.DevTools
                 var notice = Tone(SurfaceTone.Inverse, 10f, 580f, 370f, 62f, "notice");
                 var state = new TsStatusDot("disc", "warn") { Icon = TsIcons.Offline, name = "notice-dot" };
                 notice.Add(At(state, 14f, 15f));
-                notice.Add(At(new TsText("You're offline", "label") { name = "notice-title", Weight = "bold" }, 60f, 12f));
+                notice.Add(At(new TsText("You're offline", "label") { name = "notice-title" }, 60f, 12f));
                 notice.Add(At(new TsText("The wall still works.", "small") { name = "notice-body" }, 60f, 34f));
-                notice.Add(At(new TsButton("OK") { Act = TsButton.QuietAct, name = "notice-ok", Tone = "system" }, 312f, 14f));
+                notice.Add(At(new TsButton("OK") { Act = TsButton.QuietAct, name = "notice-ok" }, 312f, 14f));
                 screen.Add(notice);
             }
 
@@ -186,7 +183,7 @@ namespace TileStories.DevTools
             var live = Tone(SurfaceTone.Cta, 10f, 654f, 370f, 66f, "live");
             live.Add(At(new TsAvatarButton() { name = "azu", BadgeShown = false }, 8f, 7f));
             live.Add(At(new TsText("Showing you", "eyebrow") { name = "live-eyebrow" }, 72f, 14f));
-            live.Add(At(new TsText("The tall tower was its Torreão.", "label") { name = "live-title", Weight = "bold" }, 72f, 32f));
+            live.Add(At(new TsText("The tall tower was its Torreão.", "label") { name = "live-title" }, 72f, 32f));
             live.Add(At(Element(new TsChevron(TsChevron.Up, TsChevron.Secondary), "live-chevron"), 322f, 15f));
             screen.Add(live);
 
@@ -199,7 +196,7 @@ namespace TileStories.DevTools
             for (int i = 0; i < items.Length; i++)
             {
                 bool chosen = i == 2;
-                var item = Element(new TsIconButton(items[i], chosen ? null : "plain") { Lead = chosen, Minor = !chosen, Named = true, Label = words[i], Group = groups[i], Strong = chosen }, chosen ? "nav-chosen" : "nav-item");
+                var item = Element(new TsIconButton(items[i]) { Act = chosen ? TsIconButton.SecondaryAct : TsIconButton.QuietAct, Lead = chosen, Minor = !chosen, Named = true, Label = words[i], Group = groups[i], Strong = chosen }, chosen ? "nav-chosen" : "nav-item");
                 bar.Add(At(item, itemX[i], chosen ? -25f : -3f));
             }
             screen.Add(bar);
@@ -209,10 +206,15 @@ namespace TileStories.DevTools
         private static VisualElement DiscStates(VisualElement screen)
         {
             var sheet = Box(SurfaceDepth.Raised, SurfaceStep.N1, "l", 8f, 136f, 374f, 500f, "states");
-            sheet.Add(At(Element(new TsChevron(TsChevron.Down) { Line = ButtonStateRule.ChevronLine.Accent }, "chevron-accent"), 30f, 20f));
-            sheet.Add(At(Element(new TsIconButton(TsIcons.Media) { Light = true, Selected = true }, "light-chosen"), 120f, 20f));
-            sheet.Add(At(Element(new TsIconButton(TsIcons.Model3d) { Light = true }, "light"), 210f, 20f));
-            sheet.Add(At(Element(new TsChevron(TsChevron.Up) { Line = ButtonStateRule.ChevronLine.Cta }, "chevron-cta"), 300f, 20f));
+            // the picks this page shows (App tab › Elements: disc-light, chevron-accent, chevron-cta): the chevron lines from the Options file,
+            // the light disc in its host (a sub-row's kinds wear the light step; the kit sets it, never this page)
+            sheet.Add(At(Element(ComponentGalleryOptions.ChevronLine(TsChevron.Down, ButtonStateRule.ChevronLine.Accent), "chevron-accent"), 30f, 20f));
+            var light = new SubRowView { Shown = true, name = "light-row" };
+            light.AddKind("Media", TsIcons.Media);
+            light.AddKind("3D", TsIcons.Model3d);
+            light.ChosenKind = 0;
+            sheet.Add(At(light, 100f, 6f, 180f));
+            sheet.Add(At(Element(ComponentGalleryOptions.ChevronLine(TsChevron.Up, ButtonStateRule.ChevronLine.Cta), "chevron-cta"), 300f, 20f));
             string[] names = { "normal", "coloured", "chosen", "cta", "disabled", "cta-chosen" };
             string[] glyphs = { TsIcons.Film, TsIcons.Sources, TsIcons.Play, TsIcons.Map, TsIcons.Film, TsIcons.Spark };
             for (int i = 0; i < names.Length; i++)
@@ -226,7 +228,7 @@ namespace TileStories.DevTools
             }
             string[] sizes = { "s", "m", "l" };
             for (int i = 0; i < sizes.Length; i++)
-                sheet.Add(At(Element(new TsIconButton(TsIcons.Media, size: sizes[i]) { Named = true, Label = sizes[i].ToUpperInvariant() }, "size-" + sizes[i]), 10f + i * 90f, 300f));
+                sheet.Add(At(Element(ComponentGalleryOptions.SizedDisc(TsIcons.Media, sizes[i]), "size-" + sizes[i]), 10f + i * 90f, 300f));
             sheet.Add(At(Element(new TsChip("Tiles"), "chip"), 16f, 430f));
             sheet.Add(At(Element(new TsChip("Azulejo", "filter", true), "chip-on"), 96f, 430f));
             sheet.Add(At(Element(new TsBadge("NEW", "strong"), "badge"), 206f, 436f));
@@ -243,25 +245,30 @@ namespace TileStories.DevTools
 
         private static VisualElement Key(string words, float x, float y, float w)
         {
-            var key = TsPeriodKey.Wear(new VisualElement { name = "era" });
-            key.style.justifyContent = Justify.Center;
-            key.style.alignItems = Align.Center;
-            key.style.height = 24f;
-            key.Add(new TsText(words.ToUpperInvariant(), "key") { pickingMode = PickingMode.Ignore, Weight = "bold" });
+            // the sub-row's period key as SubRowView.AddPeriodKey builds it: its frame, the key's pick, the key-label role; the kit sizes it
+            var key = new TsPressable(SubRowView.Block + "__key", null) { name = "era" };
+            key.Add(TsParts.Frame());
+            TsPeriodKey.Wear(key);
+            var label = new TsText(words, "key-label") { UnityBox = true, pickingMode = PickingMode.Ignore };
+            label.AddToClassList(SubRowView.Block + "__key-words");
+            key.Add(label);
             return At(key, x, y, w);
         }
 
         private static VisualElement TimePoint(float percent, float y, bool chosen, bool cta, float across)
         {
+            // the dot sizes itself (TsStatusDot: chosen or plain); the board only places its centre
             var dot = new TsStatusDot("event") { name = chosen ? "point-chosen" : "point", On = chosen, Cta = cta };
-            float size = chosen ? ChosenPoint : PlainPoint;
-            Place(dot, across * percent / 100f - size / 2f, y - size / 2f, size, size);
+            dot.style.position = Position.Absolute;
+            dot.style.left = across * percent / 100f;
+            dot.style.top = y;
+            dot.style.translate = new Translate(Length.Percent(-50f), Length.Percent(-50f));
             return dot;
         }
 
         private static VisualElement Word(string words, float centre, float y, bool chosen)
         {
-            var text = new TsText(words, "small") { name = "word", Weight = chosen ? "bold" : "role" };
+            var text = new TsText(words, chosen ? "small-label" : "small") { name = "word" }; // the chosen year in the bold small role
             text.style.position = Position.Absolute;
             text.style.left = centre;
             text.style.top = y;

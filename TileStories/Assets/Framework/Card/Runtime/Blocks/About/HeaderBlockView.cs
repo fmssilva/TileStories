@@ -332,7 +332,7 @@ namespace TileStories.Card
             {
                 Motion = BlockLibraryRule.Choice(context.Settings, BuiltInBlocks.Header, BuiltInBlocks.Header.Field(BuiltInBlocks.HeaderHeroMotionField), read);
                 Moving = HeroMotionRule.Moves(Motion, _loopStill);
-                if (Moving) _tick = HeroPart.schedule.Execute(Animate).Every(33);
+                if (Moving) _tick = HeroPart.schedule.Execute(Animate).Every(UiMotion.PaintMs);
             }
             else if (_variant == BuiltInBlocks.HeaderVideoLoop)
             {
@@ -432,7 +432,7 @@ namespace TileStories.Card
         {
             var title = (TsText)HeroTitle;
             var subtitle = (TsText)_subtitle;
-            title.Role = HasPicture ? "display-xl-label" : "title-label";
+            title.Role = HasPicture ? "hero-label" : "title-label";
             subtitle.Role = "body";
             title.On = HasPicture ? "scrim" : "";
             Eyebrow.On = HasPicture ? "scrim" : "";

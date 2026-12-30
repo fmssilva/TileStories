@@ -1,5 +1,5 @@
 // The Picture link: a link to a media item, picture first.
-// Stacked: a plate with the picture over the words, no arrow (a card in a strip of places).
+// Stacked: a plate with the picture over the words, no arrow (a card in a strip of places). At rest it wears the open row's plate.
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -21,7 +21,7 @@ namespace TileStories.Services
         public TsPictureLink(Texture2D picture, string tag, string words, Action clicked = null) : base(Block, clicked)
         {
             text = "";
-            TsSurface.Glass(this, true);
+            ComponentPicks.Wear(this, ComponentPicks.OpenRowPlate, "round");
             _picture.AddToClassList(Block + "__picture");
             _tag.AddToClassList(Block + "__tag");
             _words.AddToClassList(Block + "__words");

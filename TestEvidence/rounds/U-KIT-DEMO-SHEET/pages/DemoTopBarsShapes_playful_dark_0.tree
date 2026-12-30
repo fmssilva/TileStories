@@ -1,0 +1,65 @@
+# screen
+UIDocumentRootElement ComponentGallery-container
+  VisualElement
+    VisualElement level4
+      TsGlassSource wall
+      VisualElement top-large-host
+        TsTopBar top-large
+          VisualElement ts-topbar-top
+          VisualElement ts-topbar-row
+            TsIconButton ts-topbar-close
+              VisualElement disc
+                TsIcon
+              VisualElement hit
+            VisualElement ts-topbar-head
+          TsText ts-topbar-large "The Ribeira Palace"
+      VisualElement top-large-2-host
+        TsTopBar top-large-2
+          VisualElement ts-topbar-top
+          VisualElement ts-topbar-row
+            TsIconButton ts-topbar-close
+              VisualElement disc
+                TsIcon
+              VisualElement hit
+            VisualElement ts-topbar-head
+          TsText ts-topbar-large "The royal procession fro"
+      VisualElement top-max-host
+        TsTopBar top-max
+          VisualElement ts-topbar-top
+          VisualElement ts-topbar-row
+            TsIconButton ts-topbar-close
+              VisualElement disc
+                TsIcon
+              VisualElement hit
+            VisualElement ts-topbar-head
+              TsText ts-topbar-title "The royal procession"
+              PathLineView ts-path
+                TsText ts-path-base "Explore"
+                TsText "›"
+                TsText ts-path-place "Ribeira Palace"
+                TsText "›"
+                TsText ts-path-previous "Media"
+      VisualElement top-hold-host
+        TsTopBar top-hold
+          VisualElement ts-topbar-top
+          VisualElement ts-topbar-row
+            TsIconButton ts-topbar-close
+              VisualElement disc
+                TsIcon
+              VisualElement hit
+            VisualElement ts-topbar-head
+              TsText ts-topbar-title "The Ribeira Palace"
+      TsScreen top-onboarding-host
+        TsTopBar top-onboarding
+          VisualElement ts-topbar-row
+            TsIconButton ts-topbar-close
+              VisualElement disc
+                TsIcon
+              VisualElement hit
+            VisualElement ts-topbar-head
+              TsText ts-topbar-title "Before you start"
+            TsChevron ts-topbar-back-chevron
+              TsIconButton ts-topbar-back
+                VisualElement disc
+                  TsIcon
+                VisualElement hit

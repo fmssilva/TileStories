@@ -35,7 +35,7 @@ namespace TileStories.Tests
         private const float Pt = 0.75f, Fine = 0.01f, Channel = 0.02f;
         private const int Pad = 12;
 
-        public static readonly string[] Parts = { "main_bar", "card_bar", "top_page", "top_picture", "top_text", "dock_head", "search", "on_tap", "card_paper" };
+        public static readonly string[] Parts = { "main_bar", "card_bar", "top_page", "top_picture", "top_text", "dock_head", "search", "on_tap", "card_paper", "best_of" };
 
         // The canonical demo of each part (U-KIT-ONE-LOOK, ONE look per variant): its page and how to find it there
         private static readonly (string Part, Page Page, System.Func<VisualElement, VisualElement> Find)[] Demos =
@@ -46,6 +46,7 @@ namespace TileStories.Tests
             ("dock_head", Page.Sheet, r => r.Q<TsSheet>("sheet-media")), // the gallery's dock as the app shows it on the wall: its head line held, media in it (W4c)
             ("search", Page.DemoV12HomeBar, r => r.Q<TsField>("search-bar")),
             ("on_tap", Page.DemoV12OnTap, r => r.Q<TsPlaceFloat>("v12-place-float")),
+            ("best_of", Page.Media, r => r.Q("cg-best-of-" + BuiltInBlocks.MediaPreviewBestOf)), // the card's Best of through its own MediaPreviewView
         };
         // card_bar, card_paper and top_text: the card gallery (CardGalleryHarness, its wall the glass source) showing the app's own painting POI, its bar
         // the card's own NavBarView (U-KIT-LAYERS W4, W4c)
@@ -253,6 +254,7 @@ namespace TileStories.Tests
             var wall = JsonUtility.FromJson<WallConfigData>(JsonUtility.ToJson(Session.Config));
             var poi = wall.pois.First(p => p.id == Painting);
             wall.pois.Remove(poi);
+            _cards.AsTheApp = true; // the app's own parts around the card (its guide panel, map / ⌄ keys, ✦)
             _cards.ShowPoi(poi, wall, null, SheetStopRule.Stop.Full);
             var sheet = _cards.Sheet;
             yield return CardTestInput.UntilSettled(sheet, 0.6f);
@@ -326,6 +328,13 @@ namespace TileStories.Tests
             {
                 Sheet.Stack.Scroll.scrollOffset = new Vector2(0f, Sheet.Stack.HeaderView.HeroTitleBottom() + 120f);
                 return new Shown[] { new Shown("top_text", Sheet.Head) };
+            }, into, print);
+            yield return EachLook(look =>
+            {
+                Sheet.Stack.Scroll.scrollOffset = Vector2.zero;
+                var best = Sheet.Root.Q(className: MediaPreviewView.Block + "--" + BuiltInBlocks.MediaPreviewBestOf);
+                if (best != null) IntoView(best);
+                return new Shown[] { new Shown("best_of", best) };
             }, into, print);
             Sheet.Stack.Scroll.scrollOffset = Vector2.zero;
             yield return Frames(4);
@@ -567,6 +576,8 @@ namespace TileStories.Tests
                     if (!(d["shown"] is true) || !(a["shown"] is true)) { red.Add(key + ": not on the screen (" + (d["shown"] is true ? "app" : "demo") + ")"); continue; }
                     foreach (string field in d.Keys.Union(a.Keys))
                     {
+                        // the sheet a part sits in is its host's look: compared where both rows sit in one (a card block shown on a demo page has none)
+                        if (field == "sheet radius" && d.ContainsKey(field) != a.ContainsKey(field)) continue;
                         string differs = Differ(field, d.TryGetValue(field, out var x) ? x : null, a.TryGetValue(field, out var y) ? y : null);
                         if (differs != null) red.Add(key + " " + field + ": demo " + differs);
                     }

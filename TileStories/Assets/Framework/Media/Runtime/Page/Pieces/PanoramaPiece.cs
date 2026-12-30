@@ -13,7 +13,7 @@ namespace TileStories.Media
     public sealed class PanoramaPiece
     {
         public const string AspectToken = "--ts-media-pano-aspect";
-        private const float EaseShare = ModelPiece.EaseShare; // the one value (ModelPiece)
+        private static float EaseShare => ModelPiece.EaseShare; // the one value (ModelPiece)
         private const float SensorNoiseDegrees = 0.05f;
         private const long SensorMs = 33;
 
@@ -195,7 +195,7 @@ namespace TileStories.Media
             _target = target;
             _ease?.Pause();
             if (!UiMotion.Plays(Root, MotionRule.Travel)) { State = target; Render(); return; }
-            _ease = Root.schedule.Execute(Step).Every(16);
+            _ease = TsClock.Tick(Root, Step);
         }
 
         private void Step()

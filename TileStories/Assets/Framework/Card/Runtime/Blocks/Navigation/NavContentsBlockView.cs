@@ -13,7 +13,7 @@ namespace TileStories.Card
     public sealed class NavContentsBlockView : IBlockView
     {
         public const string ElementKey = BuiltInBlocks.NavContentsKind;
-        public const string ReadClass = "nav-contents__row--read";
+        public const string ReadClass = TsListRow.ReadClass;
 
         public sealed class Row
         {
@@ -24,7 +24,7 @@ namespace TileStories.Card
             public readonly TsText Minutes;
             public string BlockKey { get; internal set; }
             public string SectionKey { get; internal set; }
-            public bool IsRead => Button.ClassListContains(ReadClass);
+            public bool IsRead => Button.Read;
 
             internal Row(TsListRow button, TsStatusDot marker, TsIcon tick, Label heading, TsText minutes)
             {
@@ -61,7 +61,6 @@ namespace TileStories.Card
 
         private readonly ElementPool<Row> _rows;
         private readonly ElementPool<SectionTitle> _sections;
-        private readonly NavTint _tint;
         private readonly HashSet<string> _viewedHere = new();
         private readonly List<string> _openSections = new();
         private string _blockKey;
@@ -76,7 +75,6 @@ namespace TileStories.Card
             Root.AddToClassList("nav-contents");
             _rows = new ElementPool<Row>(NewRow, row => row.Button.RemoveFromHierarchy());
             _sections = new ElementPool<SectionTitle>(NewSection, section => section.Root.RemoveFromHierarchy());
-            _tint = new NavTint(Root);
         }
 
         public void Bind(BlockInstanceData instance, BlockBindContext context)
@@ -107,14 +105,12 @@ namespace TileStories.Card
             _viewedHere.Clear();
             _rows.ReleaseAll();
             _sections.ReleaseAll();
-            _tint.Clear();
         }
 
         private void Draw()
         {
             _rows.ReleaseAll();
             _sections.ReleaseAll();
-            _tint.Clear();
             var model = _nav?.Model;
             _drawn = model;
             bool shown = model != null && model.TargetCount > 0;
@@ -131,7 +127,7 @@ namespace TileStories.Card
                 title.Icon.style.display = section.IconKey != null && !SectionsFirst ? DisplayStyle.Flex : DisplayStyle.None;
                 title.Words.style.display = SectionsFirst ? DisplayStyle.None : DisplayStyle.Flex;
                 title.Header.Root.style.display = SectionsFirst ? DisplayStyle.Flex : DisplayStyle.None;
-                _tint.Icon(title.Icon, section.ColorToken);
+                CardIconKeys.GlyphOf(title.Icon).Ink = section.ColorToken;
                 foreach (string target in section.Targets)
                 {
                     var row = _rows.Take();
@@ -200,9 +196,8 @@ namespace TileStories.Card
 
         private void SetRead(Row row, bool read)
         {
-            row.Button.EnableInClassList(ReadClass, read);
             row.Marker.On = read;
-            row.Button.WordsPart.Weight = read ? "regular" : "bold";
+            row.Button.Read = read;
             row.Tick.style.visibility = read ? Visibility.Visible : Visibility.Hidden;
             string readWords = read ? Words(CardStrings.Keys.NavContentsRead, "") : "";
             row.Button.tooltip = readWords.Length > 0 ? row.Heading.text + " - " + readWords : row.Heading.text;

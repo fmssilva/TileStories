@@ -1,0 +1,13 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+PageMarks_playful_light_1	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-light ts-style-balloons ts-accent-marigold ts-roundness-round ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-frames-gen ts-touch-tape ts-touch-post ts-touch-catdot	0	0	390	844	#F4F0E8FF	#00000000	0	-	0	0	0	0
+PageMarks_playful_light_1	-	by-design	screen		cg-pic	16	-6	358	220	#00000000	#00000000	0	-	0	0	0	0
+PageMarks_playful_light_1	-	by-design	screen	disc	unity-text-element unity-label ts-type ts-type--caption ts-type--weight-bold ts-type--align-center ts-pointmarker__disc	66	46	28	28	#B25143FF	#FFFFFFFF	2	-	0	0	0	0
+PageMarks_playful_light_1	-	by-design	screen	disc	unity-text-element unity-label ts-type ts-type--caption ts-type--weight-bold ts-type--align-center ts-pointmarker__disc	271	62	28	28	#2F7B5DFF	#FFFFFFFF	2	-	0	0	0	0
+PageMarks_playful_light_1	-	by-design	screen	disc	unity-text-element unity-label ts-type ts-type--caption ts-type--weight-bold ts-type--align-center ts-pointmarker__disc	306	140	28	28	#3071B5FF	#FFFFFFFF	2	-	0	0	0	0
+PageMarks_playful_light_1	-	off	screen		cg-frame	16	298	358	233	#F4F0E8FF	#D9D2C6FF	1	-	0	0	0	0
+PageMarks_playful_light_1	-	kit-v8	screen	pill	ts-badge ts-badge--soon ts-pill ts-pill--round ts-empty__pill ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	17	299	134	27	#1E3A8A24	#1E3A8AFF	0		4	1	1	0
+PageMarks_playful_light_1	-	kit-v8	screen		unity-text-element ts-btn ts-btn--main ts-btn--m ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n1 ts-inked	17	470	212	48	#00000000	#00000000	0		2	1	1	0
+PageMarks_playful_light_1	-	kit-v8	screen		unity-text-element ts-btn ts-btn--glass ts-btn--m ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	241	470	107	48	#00000000	#00000000	0		4	1	1	0
+PageMarks_playful_light_1	-	by-design	screen		cg-pic	16	615	358	160	#00000000	#00000000	0	-	0	0	0	0
+PageMarks_playful_light_1	-	kit-v8	screen	cg-stage	ts-panel ts-panel--stage ts-surface ts-surface--stage ts-surface--size-m ts-surface--hand	28	627	325	60	#00000000	#1B1446FF	0	glass	3	1	1	0
+PageMarks_playful_light_1	-	kit-v8	screen		ts-panel ts-panel--glass ts-surface ts-surface--glass ts-surface--size-m ts-surface--hand	28	695	172	60	#F4F0E899	#1B1446FF	0	glass	3	1	1	0

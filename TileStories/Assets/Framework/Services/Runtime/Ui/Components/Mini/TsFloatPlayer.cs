@@ -12,7 +12,7 @@ namespace TileStories.Services
         public const string Block = "ts-float-player";
 
         public TsPanel Root { get; }
-        public Image Frame { get; }
+        public VisualElement Frame { get; }
         public TsIconButton PlayKey { get; }
         public TsProgress Progress { get; }
         public TsText Time { get; }
@@ -22,7 +22,7 @@ namespace TileStories.Services
         {
             Root = new TsPanel() { name = "float-player" };
             Root.AddToClassList(Block);
-            Frame = new Image { name = "frame", scaleMode = ScaleMode.ScaleAndCrop };
+            Frame = new VisualElement { name = "frame" };
             Frame.AddToClassList(Block + "__frame");
             Frame.AddToClassList(TsMediaFrame.Letterbox);
             if (poster != null) TsMediaFrame.Show(Frame, poster);

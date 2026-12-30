@@ -1,0 +1,239 @@
+# screen
+UIDocumentRootElement ComponentGallery-container
+  VisualElement
+    ScrollView
+      VisualElement unity-content-and-vertical-scroll-container
+        VisualElement unity-content-viewport
+          VisualElement unity-content-container
+            VisualElement
+              TsText "Media"
+              TsText "Media frame"
+              TsText "The app's frame: dim in "
+              TsMediaFrame
+                VisualElement frame
+                  TsMaskedImage picture
+              TsText "Plain: cover, contain, s"
+              VisualElement
+                TsMediaFrame plain-cover
+                  VisualElement frame
+                    VisualElement plain
+                TsMediaFrame plain-contain
+                  VisualElement frame
+                    VisualElement plain
+                TsMediaFrame plain-stretch
+                  VisualElement frame
+                    VisualElement plain
+                TsMediaFrame plain-missing
+                  VisualElement frame
+                    VisualElement plain
+                    TsText unavailable "Picture unavailable"
+                TsMediaFrame plain-crop
+                  VisualElement frame
+                    VisualElement plain
+              TsText "Media tile"
+              TsText "A grid's tile: big with "
+              VisualElement
+                TsMediaTile ts-media-tile
+                  VisualElement picture
+                  TsBadge tag
+                    TsIcon check
+                    TsText words "Playing"
+                  TsBadge chip
+                    TsText words
+                  TsIconButton full
+                    VisualElement disc
+                      TsIcon
+                    VisualElement hit
+                  TsStatusDot wall-dot
+                TsMediaTile ts-media-tile
+                  VisualElement picture
+                  TsBadge chip
+                    TsIcon check
+                    TsText words "0:55"
+                  TsIconButton play
+                    VisualElement disc
+                      TsIcon
+                    VisualElement hit
+                TsMediaTile ts-media-tile
+                  VisualElement picture
+                  TsBadge chip
+                    TsIcon check
+                    TsText words "360"
+                TsMediaTile ts-media-tile
+                  VisualElement picture
+                  TsBadge chip
+                    TsIcon check
+                    TsText words "3"
+              TsText "A mosaic (TsMediaGrid He"
+              TsMediaGrid mosaic
+                VisualElement
+                  TsMediaTile ts-media-tile
+                    VisualElement picture
+                    TsBadge chip
+                      TsText words
+                  VisualElement
+                    TsMediaTile ts-media-tile
+                      VisualElement picture
+                      TsBadge chip
+                        TsIcon check
+                        TsText words "Video"
+                    TsMediaTile ts-media-tile
+                      VisualElement picture
+                      TsBadge chip
+                        TsText words
+              TsText "A strip (Height cell); a"
+              VisualElement
+                TsMediaGrid mosaic-strip
+                  VisualElement
+                    TsMediaTile ts-media-tile
+                      VisualElement picture
+                      TsBadge chip
+                        TsText words
+                    TsMediaTile ts-media-tile
+                      VisualElement picture
+                      TsBadge chip
+                        TsText words
+                    TsMediaTile ts-media-tile
+                      VisualElement picture
+                      TsBadge chip
+                        TsText words
+                TsMediaGrid mosaic-wow
+                  VisualElement
+                    TsMediaTile ts-media-tile
+                      VisualElement picture
+                      TsBadge chip
+                        TsText words
+                      VisualElement corner
+                        TsAnimatedIcon
+              TsText "Flush: the tile fills it"
+              VisualElement flush-holder
+                TsMediaTile ts-media-tile
+                  VisualElement picture
+                  TsBadge chip
+                    TsText words
+              TsText "The audio's wide row"
+              VisualElement
+                TsMediaTile ts-media-tile
+                  VisualElement picture
+                  TsBadge chip
+                    TsText words
+                  VisualElement wide
+                    VisualElement wide-words
+                      TsText wide-line "Audio · 2:10"
+                      TsText wide-title "The bells of the chapel"
+                    TsIconButton wide-play
+                      VisualElement disc
+                        TsIcon
+                      VisualElement hit
+              TsText "Compare"
+              TsText "Then over now, cut at th"
+              TsCompare ts-compare
+                VisualElement now
+                VisualElement then-clip
+                  VisualElement then
+                VisualElement handle
+                  TsIconButton knob
+                    VisualElement disc
+                      TsIcon
+                    VisualElement hit
+                TsBadge then-tag
+                  TsText words "1750"
+                TsBadge now-tag
+                  TsText words "Today"
+              TsText "Transport"
+              TsText "Its keys: back 10, previ"
+              VisualElement cg-transport
+                TsIconButton
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                TsIconButton
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                TsIconButton
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                TsIconButton
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                TsIconButton
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                TsIconButton
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+              TsText "Stops and points"
+              TsText "A stop at rest, chosen, "
+              VisualElement
+                TsStatusDot
+                TsStatusDot
+                TsStatusDot
+                  TsRing
+                TsStatusDot
+                TsStatusDot
+              TsText "Picture link"
+              TsText "A link to a media item i"
+              TsPictureLink
+                VisualElement picture
+                TsText tag "3D"
+                TsText words "The palace in 3D"
+                TsIcon next
+              TsPictureLink
+                VisualElement picture
+                TsText words "on the wall"
+                TsIcon next
+              TsText "Stacked: a place's card "
+              VisualElement
+                TsPictureLink
+                  VisualElement picture
+                  TsText words "Castle Keep"
+              TsText "Surfaces (TsSurface): gl"
+              VisualElement
+                VisualElement
+                VisualElement
+                  VisualElement
+                    TsText "surface glass"
+                  VisualElement
+                    TsText "surface solid"
+                  VisualElement
+                    TsText "surface ink"
+                  VisualElement
+                    TsText "surface well"
+                  VisualElement
+                    TsText "surface stage"
+                  VisualElement
+                    TsText "surface card"
+                  VisualElement
+                    TsText "surface nested"
+                  VisualElement
+                    TsText "surface bar"
+                  VisualElement
+                    TsText "surface sheet"
+                  VisualElement
+                    TsText "surface stack"
+                  VisualElement
+                    TsText "balloon"
+                  VisualElement
+                    VisualElement
+                    TsText "frame"
+              TsText "Content motifs (TsMasked"
+              VisualElement
+                VisualElement
+                  TsMaskedImage
+                  TsText "soft"
+                VisualElement
+                  TsMaskedImage
+                  TsText "arch"
+                VisualElement
+                  TsMaskedImage
+                  TsText "scallop"
+                VisualElement
+                  TsMaskedImage
+                  TsText "cartouche"
+              TsText "The look's own motif, wi"
+              TsMaskedImage

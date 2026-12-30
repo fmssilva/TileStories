@@ -25,7 +25,7 @@ namespace TileStories.Find
         public const string ListenBarStyleName = SelectFilterSearchOptions.IndicatorListenBar;
 
         // Accessible label for the dedicated listen bar (listen_bar mode).
-        public const string ListenBarLabel = "Voice search in progress";
+        public static string ListenBarLabel => AppWords.Get("find_listening");
 
         private static bool s_unknownStyleLogged;
 

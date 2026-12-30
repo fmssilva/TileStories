@@ -63,7 +63,7 @@ namespace TileStories.Services
             Scroll.MaskFade(Rows, TsScroll.Mask.Edges);
             var foot = new VisualElement { name = "foot" };
             foot.AddToClassList(Block + "__foot");
-            Cancel = new TsButton("", "tonal", clicked: Close) { name = "cancel" };
+            Cancel = new TsButton("", TsButton.KindOf(TsButton.SecondaryAct), clicked: Close) { name = "cancel" };
             foot.Add(Cancel);
             foreach (var e in new VisualElement[] { Title, Current, Here, Section, Scroll, foot }) Panel.Add(e);
             Add(Veil);
@@ -109,7 +109,7 @@ namespace TileStories.Services
             Fill(rows);
             _head = head;
             Place(head, ground);
-            _follow ??= schedule.Execute(Follow).Every(16);
+            _follow ??= schedule.Execute(Follow).Every(UiMotion.FrameMs);
             _follow.Resume();
             style.display = DisplayStyle.Flex;
             UiEffects.Play(Panel, EffectRoles.EnterPanel);

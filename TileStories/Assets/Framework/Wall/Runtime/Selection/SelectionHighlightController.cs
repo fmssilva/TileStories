@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using TileStories.Data;
+using TileStories.Services;
 
 namespace TileStories.Wall
 {
@@ -14,7 +15,8 @@ namespace TileStories.Wall
     // independent of LOD visibility and the crowding fade (MarkerView.ComposeAlpha multiplies them).
     public sealed class SelectionHighlightController : IDisposable
     {
-        private const float DefaultFade = 0.15f;
+        private const string FadeToken = "--ts-duration-fade"; // the kit's fade time (was 0.15 s written here)
+        private static float DefaultFade => KitTheme.Number(FadeToken);
 
         private readonly WallSession _wallSession;
         private string _selectedId;

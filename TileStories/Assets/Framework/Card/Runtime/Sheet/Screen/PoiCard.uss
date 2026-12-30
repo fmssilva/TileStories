@@ -207,8 +207,8 @@
     margin-right: 0;
 }
 
-/* the opener (SectionOpenerView): the family's FILLED pill (icon, name in the display face, meta) and a full-width line in its colour;
-   the colours are painted inline (the family's fill and the ink on it) */
+/* the opener (SectionOpenerView): the kit's TsBadge filled in the family (icon, name in the display face, meta) and a kit TsDivider
+   line in its colour; place only, the colours are the kit's (TsBadge.Fill, TsText.Ink, TsDivider.Ink) */
 .card-section-opener {
     flex-direction: row;
     align-items: center;
@@ -216,14 +216,7 @@
 }
 
 .card-section-opener__pill {
-    flex-direction: row;
-    align-items: center;
     flex-shrink: 0;
-    padding: var(--ts-space-2) var(--ts-space-4) var(--ts-space-2) var(--ts-space-3);
-}
-
-.card-section-opener__icon {
-    margin-right: var(--ts-space-2);
 }
 
 .card-section-opener__name {

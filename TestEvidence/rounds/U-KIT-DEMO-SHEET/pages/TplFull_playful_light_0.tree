@@ -1,0 +1,67 @@
+# screen
+UIDocumentRootElement ComponentGallery-container
+  VisualElement
+    TsScreen tpl-full
+      TsBackdrop
+        VisualElement
+      VisualElement
+        VisualElement
+          TsPanelBar tpl-head-band
+            TsTopBar tpl-head
+              VisualElement ts-topbar-row
+                TsIconButton ts-topbar-close
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                VisualElement ts-topbar-head
+                  TsText ts-topbar-title "The Ribeira Palace"
+                TsChevron ts-topbar-down-chevron
+                  TsIconButton ts-topbar-down
+                    VisualElement disc
+                      TsIcon
+                    VisualElement hit
+        TsScroll
+          VisualElement unity-content-and-vertical-scroll-container
+            VisualElement unity-content-viewport
+              VisualElement unity-content-container
+                TsPanel tpl-full-panel
+                  TsText "About"
+                  TsText "A royal home by the rive"
+                  TsText "For about 250 years the "
+                  TsListRow
+                    VisualElement text
+                      TsText words "Built"
+                      TsText "From c. 1500"
+                  TsListRow
+                    VisualElement text
+                      TsText words "Lost"
+                      TsText "1 November 1755"
+        VisualElement
+          VisualElement
+            TsNavBar demo-navbar
+              VisualElement nav-bar-surface
+              VisualElement nav-bar-body
+              VisualElement nav-bar-row
+                TsPressable nav-bar-item-0
+                  TsIcon
+                  TsText "Guide"
+                TsPressable nav-bar-item-1
+                  TsIcon
+                  TsText "About"
+                TsPressable nav-bar-item-2
+                  TsIcon
+                  TsText "Stories"
+                TsPressable nav-bar-item-3
+                  TsIcon
+                  TsText "Media"
+                TsPressable nav-bar-item-4
+                  TsIcon
+                  TsText "Games"
+                TsPressable nav-bar-item-5
+                  TsIcon
+                  TsText "Visit"
+              VisualElement nav-bar-disc-blur
+              TsIconButton nav-bar-disc
+                VisualElement disc
+                  TsIcon
+                VisualElement hit

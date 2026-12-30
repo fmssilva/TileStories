@@ -1,5 +1,5 @@
 /* The time control's layout only: where its kit parts sit (TimeControlView). Every look is the kit part's own default. */
-.ts-time-root {
+.time-control-root {
     position: absolute;
     left: 0;
     right: 0;
@@ -8,13 +8,13 @@
 }
 
 /* the chip that opens it: low on the left, above the screen's bottom bar */
-.ts-time-entry {
+.time-control-entry {
     position: absolute;
     left: var(--ts-space-3);
     bottom: 132px;
 }
 
-.ts-time {
+.time-control {
     position: absolute;
     left: var(--ts-space-3);
     right: var(--ts-space-3);
@@ -22,11 +22,11 @@
     flex-direction: column;
 }
 
-.ts-time__ruler {
+.time-control__ruler {
     margin: var(--ts-space-2) var(--ts-space-3) 0 var(--ts-space-3);
 }
 
 /* the two acts are the kit's TsButtonStack (equal widths, stacked when words overflow); only the gap above is the control's */
-.ts-time__acts {
+.time-control__acts {
     margin-top: var(--ts-space-2);
 }

@@ -1,0 +1,34 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+States_playful_light_0	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-light ts-style-balloons ts-accent-marigold ts-roundness-round ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-frames-gen ts-touch-tape ts-touch-post ts-touch-catdot	0	0	390	844	#F4F0E8FF	#00000000	0	-	0	0	0	0
+States_playful_light_0	-	kit-v8	screen		unity-text-element ts-avbtn ts-avbtn--m ts-avbtn--normal	34	97	54	54	#00000000	#00000000	0	control	3	1	1	0
+States_playful_light_0	-	kit-flat	screen	disc	ts-avbtn__disc	34	97	54	54	#F4F0E899	#00000000	0	-	0	0	0	0
+States_playful_light_0	-	by-design	screen	face	ts-avbtn__face ts-mascot ts-mascot--explorer	34	101	54	71	#00000000	#00000000	0	-	0	0	0	0
+States_playful_light_0	-	kit-flat	screen	badge	ts-avbtn__badge	68	131	24	24	#F4F0E899	#FFF8ECB2	2	-	0	0	0	0
+States_playful_light_0	-	by-design	screen		unity-text-element ts-avbtn ts-avbtn--m ts-avbtn--cta	123	97	54	54	#00000000	#00000000	0	cta	2	1	0	0
+States_playful_light_0	-	kit-flat	screen	disc	ts-avbtn__disc	123	97	54	54	#F4F0E899	#00000000	0	-	0	0	0	0
+States_playful_light_0	-	by-design	screen	face	ts-avbtn__face ts-mascot ts-mascot--explorer	123	101	54	71	#00000000	#00000000	0	-	0	0	0	0
+States_playful_light_0	-	kit-flat	screen	badge	ts-avbtn__badge	157	131	24	24	#F2B544FF	#FFF8ECB2	2	-	0	0	0	1
+States_playful_light_0	-	kit-v8	screen		unity-text-element ts-avbtn ts-avbtn--m ts-avbtn--normal ts-avbtn--selected	213	97	54	54	#00000000	#00000000	0	control	3	1	1	0
+States_playful_light_0	-	kit-flat	screen	disc	ts-avbtn__disc	213	97	54	54	#1E3A8AFF	#00000000	0	-	0	0	0	0
+States_playful_light_0	-	by-design	screen	face	ts-avbtn__face ts-mascot ts-mascot--explorer	213	101	54	71	#00000000	#00000000	0	-	0	0	0	0
+States_playful_light_0	-	kit-flat	screen	badge	ts-avbtn__badge	247	131	24	24	#F4F0E899	#FFF8ECB2	2	-	0	0	0	0
+States_playful_light_0	-	by-design	screen		unity-text-element ts-avbtn ts-avbtn--m ts-avbtn--cta ts-avbtn--selected	302	97	54	54	#00000000	#00000000	0	cta	2	1	0	0
+States_playful_light_0	-	kit-flat	screen	disc	ts-avbtn__disc	302	97	54	54	#1E3A8AFF	#00000000	0	-	0	0	0	0
+States_playful_light_0	-	by-design	screen	face	ts-avbtn__face ts-mascot ts-mascot--explorer	302	101	54	71	#00000000	#00000000	0	-	0	0	0	0
+States_playful_light_0	-	kit-flat	screen	badge	ts-avbtn__badge	336	131	24	24	#F2B544FF	#FFF8ECB2	2	-	0	0	0	1
+States_playful_light_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	39	229	44	44	#00000000	#00000000	0		4	1	1	0
+States_playful_light_0	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	126	224	48	48	#00000000	#00000000	0		6	1	0	0
+States_playful_light_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	218	229	44	44	#00000000	#00000000	0		5	1	1	0
+States_playful_light_0	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	305	224	48	48	#00000000	#00000000	0		7	1	0	0
+States_playful_light_0	-	by-design	screen	dot	ts-status-dot ts-status-dot--status ts-status-dot--corner ts-status-dot--chosen	341	219	18	18	#1E3A8AFF	#FFF8ECFF	2	-	0	0	0	0
+States_playful_light_0	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	26	377	338	56	#00000000	#00000000	0		4	1	1	0
+States_playful_light_0	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--chosen ts-surf--n2 ts-surf--hue-about	279	357	44	44	#00000000	#00000000	0		2	1	0	0
+States_playful_light_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-navbar__hi-face ts-surf ts-surf--size-m ts-surf--raised ts-surf--n1	171	361	48	48	#00000000	#00000000	0		6	1	1	0
+States_playful_light_0	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	26	495	338	56	#00000000	#00000000	0		4	1	1	0
+States_playful_light_0	-	kit-flat	screen	disc	ts-ibtn__disc ts-navbar__hi-face ts-surf ts-surf--size-round ts-surf--raised ts-surf--chosen ts-surf--n2 ts-surf--hue-about	171	473	48	48	#00000000	#00000000	0		4	1	0	0
+States_playful_light_0	-	kit-v8	screen		unity-text-element ts-btn ts-btn--tonal ts-btn--m ts-surf ts-surf--raised ts-surf--size-round ts-surf--n3 ts-inked	25	619	72	48	#00000000	#00000000	0		4	1	1	0
+States_playful_light_0	-	kit-v8	screen		unity-text-element ts-btn ts-btn--tonal ts-btn--m ts-btn--cta ts-surf ts-surf--raised ts-surf--size-round ts-surf--n3 ts-inked	114	619	72	48	#00000000	#00000000	0		6	1	1	0
+States_playful_light_0	-	kit-v8	screen		unity-text-element ts-btn ts-btn--tonal ts-btn--m ts-btn--strong ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n3 ts-inked	204	619	72	48	#00000000	#00000000	0		2	1	1	0
+States_playful_light_0	-	kit-v8	screen		unity-text-element ts-btn ts-btn--tonal ts-btn--m ts-btn--cta ts-btn--strong ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n3 ts-inked	293	619	72	48	#00000000	#00000000	0		4	1	1	0
+States_playful_light_0	-	kit-flat	screen		ts-panel ts-panel--solid ts-surface ts-surface--solid ts-surface--size-m ts-surface--hand	24	743	74	55	#00000000	#D9D2C6FF	0		0	1	0	0
+States_playful_light_0	-	kit-flat	screen		ts-panel ts-panel--solid ts-surface ts-surface--solid ts-surface--size-m ts-surface--hand ts-panel--cta	113	743	74	55	#00000000	#D9D2C6FF	0		0	1	0	0

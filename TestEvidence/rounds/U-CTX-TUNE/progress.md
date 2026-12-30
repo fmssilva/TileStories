@@ -1,0 +1,4 @@
+- 00:37 started: verify green; read round, trial, round_check, ctx_levels; plan: rules block in round_check, kit parts from Paths files, print-fixture cards, card cut, novo: marker
+- 00:45 built: rules block (round_check.TOUCHED_RULES), kit parts in Paths, fixtures card, card cut + exit 1 when still over, novo: marker; 5 names marked; strict on Media+Services; tests green
+- 00:51 every open round's context regenerated (6), all fresh; trial replay: TsDivider, TsIllustration, MediaPagePrints, GalleryFixtures and both touched-file rules now in the context, under budget
+- 00:53 round_check U-CTX-TUNE green (7 done); added the missing design n/a row; test_fastcheck valores cell red at HEAD (not this round), reported

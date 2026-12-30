@@ -207,8 +207,8 @@ controls0-020	controls/0	pl	disc.knob		301,237,26,26	TsSwitch	TsSwitch	(inside c
 controls0-021	controls/0	pl	nested	Text size46 % LanguageEnglish	22,286,346,150	TsPanel	TsPanel		ts-panel--nested ts-surface--nested ts-surface--size-m ts-surface--hand	DemoV12Controls	TsPanel	v12-settings-sub	0	27,286,336,168	0.87	0	matched	
 controls0-022	controls/0	pl	row	Text size	36,300,63,20	TsSlider	TsSlider	label		DemoV12Controls	TsText	label	0	43,302,68,16	0.63	0	matched	
 controls0-023	controls/0	pl	value	46 %	316,300,38,20	TsSlider	TsSlider	value		DemoV12Controls	TsText	value	0	311,302,36,16	0.61	0	matched	
-controls0-024	controls/0	pl	deep.sl.trk.well		36,338,318,10	TsSlider	TsSlider	head		DemoV12Controls	VisualElement	head	0	43,302,304,16	0.30	0	matched	
-controls0-025	controls/0	pl	fill		38,340,146,6	TsSlider	TsSlider	label		DemoV12Controls	TsText	label	0	43,302,68,16	0.30	0	matched	
+controls0-024	controls/0	pl	deep.sl.trk.well		36,338,318,10	TsSlider	TsSlider	head		DemoV12Controls	TsVolume	track-volume	0	43,302,304,16	0.30	0	matched	AT-261 r3 crop: the track, not the label
+controls0-025	controls/0	pl	fill		38,340,146,6	TsSlider	TsSlider	label		DemoV12Controls	TsVolume	track-volume	0	43,302,68,16	0.30	0	matched	AT-261 r3 crop: the track, not the label
 controls0-026	controls/0	pl	disc.knob		168,328,28,28	TsSlider	TsSlider	knob		DemoV12Controls	VisualElement	knob	2	170,328,28,28	0.88	0	matched	
 controls0-027	controls/0	pl	ico		36,391,20,20	TsListRow	TsListRow	icon		DemoV12Controls	TsIcon		4	43,390,24,24	0.36	0	matched	
 controls0-028	controls/0	pl	row	Language	68,382,240,20	TsListRow	TsListRow	words		DemoV12Controls	TsText	words	4	79,380,208,21	0.72	0	matched	
@@ -453,17 +453,17 @@ ontap0-036	ontap/0	yl	balloon eyebrow	C. 1500 TO 1755	70,211,176,13	FullBalloonV
 ontap0-037	ontap/0	yl	title	RibeiraPalace	123,232,69,46	FullBalloonView	TsText			DemoV12OnTap			0		0.14	0	not built	the open balloon's eyebrow/title (AT-250); not built by the OnTap world
 ontap0-038	ontap/0	yl	disc		100,476,40,40	FullBalloonView	TsIconButton			DemoV12OnTap			0		0.01	0	not built	the open balloon's category discs (AT-250); not built
 ontap0-039	ontap/0	yl	ico		110,486,20,20	FullBalloonView	TsIconButton			DemoV12OnTap			0		0.00	0	not built	the open balloon's category discs (AT-250); not built
-ontap0-040	ontap/0	yl	ribbon	Guide	309,189,51,28	FullBalloonView	FullBalloonView			DemoV12OnTap			0		0.04	0	not built	the ribbon (tape) of a small balloon in the open-balloon cluster; Unity tapes are drawn only on the pin balloons
-ontap0-041	ontap/0	yl	hand		300,180,69,46	FullBalloonView	FullBalloonView			DemoV12OnTap			0		0.08	0	not built	the small balloons' strings (hand line) to the open balloon; not built
+ontap0-040	ontap/0	yl	ribbon	Guide	309,189,51,28	FullBalloonView	FullBalloonView			DemoV12OnTap	TsText	full-balloon-words	1	257,202,70,72	0.04	0	matched	AT-261 r3 crop: the tape of the same group (Guide, About, Media, Save in order)
+ontap0-041	ontap/0	yl	hand		300,180,69,46	FullBalloonView	FullBalloonView			DemoV12OnTap	VisualElement	full-balloon-tape	1	257,202,70,72	0.08	0	matched	AT-261 r3 crop: the tape of the same group (Guide, About, Media, Save in order)
 ontap0-042	ontap/0	yl	ico		296,231,22,22	FullBalloonView	TsIconButton			DemoV12OnTap			0		0.24	0	not built	the open balloon's category discs (AT-250); not built
-ontap0-043	ontap/0	yl	ribbon	About	325,245,51,28	FullBalloonView	TsText		ts-type--caption ts-type--weight-bold	DemoV12OnTap	TsText	full-balloon-words	1	330,232,44,24	0.30	0	matched	
-ontap0-044	ontap/0	yl	hand		316,236,70,46	FullBalloonView	TsRoughFrame		ts-full-balloon__tape	DemoV12OnTap	VisualElement	full-balloon-tape	1	324,232,57,22	0.33	0	matched	
+ontap0-043	ontap/0	yl	ribbon	About	325,245,51,28	FullBalloonView	FullBalloonView		ts-type--caption ts-type--weight-bold	DemoV12OnTap	TsText	full-balloon-words	2	330,232,44,24	0.30	0	matched	AT-261 r3 crop: the tape of the same group (Guide, About, Media, Save in order)
+ontap0-044	ontap/0	yl	hand		316,236,70,46	FullBalloonView	FullBalloonView		ts-full-balloon__tape	DemoV12OnTap	VisualElement	full-balloon-tape	2	324,232,57,22	0.33	0	matched	AT-261 r3 crop: the tape of the same group (Guide, About, Media, Save in order)
 ontap0-045	ontap/0	yl	ico		300,287,22,22	FullBalloonView	TsIconButton			DemoV12OnTap			0		0.16	0	not built	the open balloon's category discs (AT-250); not built
-ontap0-046	ontap/0	yl	ribbon	Media	329,301,52,28	FullBalloonView	TsText		ts-type--caption ts-type--weight-bold	DemoV12OnTap	TsText	full-balloon-words	2	330,286,44,24	0.30	0	matched	
-ontap0-047	ontap/0	yl	hand		320,292,70,46	FullBalloonView	FullBalloonView			DemoV12OnTap			0		0.29	0	not built	the small balloons' strings (hand line) to the open balloon; not built
+ontap0-046	ontap/0	yl	ribbon	Media	329,301,52,28	FullBalloonView	FullBalloonView		ts-type--caption ts-type--weight-bold	DemoV12OnTap	TsText	full-balloon-words	3	330,286,44,24	0.30	0	matched	AT-261 r3 crop: the tape of the same group (Guide, About, Media, Save in order)
+ontap0-047	ontap/0	yl	hand		320,292,70,46	FullBalloonView	FullBalloonView			DemoV12OnTap	VisualElement	full-balloon-tape	3	324,286,58,23	0.29	0	matched	AT-261 r3 crop: the tape of the same group (Guide, About, Media, Save in order)
 ontap0-048	ontap/0	yl	ico		288,343,22,22	FullBalloonView	TsIconButton			DemoV12OnTap			0		0.30	0	not built	the open balloon's category discs (AT-250); not built
-ontap0-049	ontap/0	yl	ribbon	Save	317,357,45,27	FullBalloonView	FullBalloonView			DemoV12OnTap			0		0.11	0	not built	the ribbon (tape) of a small balloon in the open-balloon cluster; Unity tapes are drawn only on the pin balloons
-ontap0-050	ontap/0	yl	hand		308,348,63,45	FullBalloonView	FullBalloonView			DemoV12OnTap			0		0.21	0	not built	the small balloons' strings (hand line) to the open balloon; not built
+ontap0-049	ontap/0	yl	ribbon	Save	317,357,45,27	FullBalloonView	FullBalloonView			DemoV12OnTap	TsText	full-balloon-words	4	330,340,46,24	0.11	0	matched	AT-261 r3 crop: the tape of the same group (Guide, About, Media, Save in order)
+ontap0-050	ontap/0	yl	hand		308,348,63,45	FullBalloonView	FullBalloonView			DemoV12OnTap	VisualElement	full-balloon-tape	4	324,340,59,23	0.21	0	matched	AT-261 r3 crop: the tape of the same group (Guide, About, Media, Save in order)
 media0-000	media/0	pl	bar	The Ribeira Palace	10,10,370,60	TsPanelBar	TsPanelBar		ts-panelbar--floating ts-panelbar--top ts-panelbar--row	DemoV12Media1	TsPanelBar	v12-head-band	0	10,10,370,60	0.94	-2	matched	
 media0-001	media/0	pl	disc		18,18,44,44	TsIconButton	TsIconButton	hit		DemoV12Media1	VisualElement	hit	0	18,16,48,48	0.84	-2	matched	
 media0-002	media/0	pl	ico		30,30,20,20	TsIconButton	TsIcon			DemoV12Media1	TsIcon		0	33,31,18,18	0.66	-2	matched	
@@ -479,7 +479,7 @@ media0-011	media/0	pl	deep.sg.trk.well	GridTimeline	24,130,186,44	TsSegmented	Ts
 media0-012	media/0	pl	seg chosen	Grid	27,133,88,38	TsSegmented	TsSegmented	item	ts-seg__item--on	DemoV12Media1	TsPressable	segment-0	0	42,133,90,38	0.64	-2	matched	
 media0-013	media/0	pl	seg	Timeline	118,133,88,38	TsSegmented	TsSegmented	item		DemoV12Media1	TsPressable	segment-1	0	132,133,90,38	0.66	-2	matched	
 media0-014	media/0	pl	nested.thin	All · 12	260,130,106,44	TsButton	TsButton		ts-btn--glass ts-btn--s	DemoV12Media1	TsButton	v12-media-all	0	271,130,80,40	0.69	-2	matched	
-media0-015	media/0	pl	field	All · 12	274,142,52,21	TsButton	TsButton	words		DemoV12Media1	TsText	words	2	288,141,46,18	0.57	-2	matched	
+media0-015	media/0	pl	field	All · 12	274,142,52,21	TsField	TsButton	words		DemoV12Media1	TsText	words	2	288,141,46,18	0.57	-2	matched	
 media0-016	media/0	pl	ico		334,143,18,18	TsButton	TsButton	(inside media0-014)	ts-btn--glass ts-btn--s	DemoV12Media1	TsButton	v12-media-all	0	271,130,80,40	0.10	-2	inside	
 media0-017	media/0	pl	disc		29,194,40,40	TsPanel	TsIconButton	hit		DemoV12Media1	VisualElement	hit	3	37,182,44,61	0.43	-2	matched	
 media0-018	media/0	pl	ico		40,205,18,18	TsPanel	TsIconButton	(inside media0-017)		DemoV12Media1	VisualElement	hit	3	37,182,44,61	0.20	-2	inside	
@@ -577,7 +577,7 @@ media1-011	media/1	pl	deep.sg.trk.well	GridTimeline	24,130,186,44	TsSegmented	Ts
 media1-012	media/1	pl	seg chosen	Grid	27,133,88,38	TsSegmented	TsSegmented	item	ts-seg__item--on	DemoV12Media2	TsPressable	segment-0	0	42,133,90,38	0.64	-2	matched	
 media1-013	media/1	pl	seg	Timeline	118,133,88,38	TsSegmented	TsSegmented	item		DemoV12Media2	TsPressable	segment-1	0	132,133,90,38	0.66	-2	matched	
 media1-014	media/1	pl	nested.thin	All · 12	260,130,106,44	TsButton	TsButton		ts-btn--glass ts-btn--s	DemoV12Media2	TsButton	v12-media-all	0	271,130,80,40	0.69	-2	matched	
-media1-015	media/1	pl	field	All · 12	274,142,52,21	TsButton	TsButton	words		DemoV12Media2	TsText	words	2	288,141,46,18	0.57	-2	matched	
+media1-015	media/1	pl	field	All · 12	274,142,52,21	TsField	TsButton	words		DemoV12Media2	TsText	words	2	288,141,46,18	0.57	-2	matched	
 media1-016	media/1	pl	ico		334,143,18,18	TsButton	TsButton	(inside media1-014)	ts-btn--glass ts-btn--s	DemoV12Media2	TsButton	v12-media-all	0	271,130,80,40	0.10	-2	inside	
 media1-017	media/1	pl	disc		29,194,40,40	TsPanel	TsIconButton	hit		DemoV12Media2	VisualElement	hit	3	37,182,44,61	0.43	-2	matched	
 media1-018	media/1	pl	ico		40,205,18,18	TsPanel	TsIconButton	(inside media1-017)		DemoV12Media2	VisualElement	hit	3	37,182,44,61	0.20	-2	inside	
@@ -824,7 +824,7 @@ chat0-039	chat/0	pl	chip.nested	Show me on the wall	26,668,183,38	GuidePanelView
 chat0-040	chat/0	pl	disc		32,673,28,28	TsChip	TsIcon			DemoV11Chat	TsIcon		8	32,661,28,28	0.40	0	matched	
 chat0-041	chat/0	pl	ico		38,679,16,16	TsChip	TsIcon	(inside chat0-040)		DemoV11Chat	TsIcon		8	32,661,28,28	0.18	0	inside	
 chat0-042	chat/0	pl	pill	Show me on the wall	68,678,127,18	TsChip	TsChip	words		DemoV11Chat	TsText	words	3	68,666,128,18	0.30	0	matched	
-chat0-043	chat/0	pl	suggestion	What happened in 1755?	217,668,173,38	TsChip	TsChip	hit		DemoV11Chat	VisualElement	hit	7	220,654,180,42	0.51	0	matched	
+chat0-043	chat/0	pl	suggestion	What happened in 1755?	217,668,173,38	TsChip	TsChip	hit		DemoV11Chat			0		0.51	0	not built	the chat demo holds both asks, but FitChipsRule hides a chip that does not fit the row (the mock clips it at the edge)
 chat0-044	chat/0	pl	nested	…or ask me anything and we'll 	26,712,338,44	TsField	TsField		ts-field--search ts-field--content ts-field--regular ts-field--multiline ts-field--lift-raised ts-field--tools	DemoV11Chat	VisualElement	box	1	25,705,340,50	0.84	0	matched	
 chat0-045	chat/0	pl	ico		40,725,18,18	TsField	TsField	glass		DemoV11Chat	TsIcon	glass	1	42,718,18,18	0.37	0	matched	
 chat0-046	chat/0	pl	ask bar	…or ask me anything and we'll 	68,724,257,19	TsField	TsField	input		DemoV11Chat	TextField	input	0	68,706,248,48	0.39	0	matched	

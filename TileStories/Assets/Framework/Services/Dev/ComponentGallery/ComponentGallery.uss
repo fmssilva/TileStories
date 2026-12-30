@@ -1,14 +1,14 @@
 /* The ComponentGallery's layout: four look columns or one look full screen. */
 .cg-root { flex-grow: 1; }
-.cg-col { --ts-demo-stage-s: var(--ts-pill-min-width); --ts-demo-stage-m: var(--ts-media-height); --ts-demo-stage-l: var(--ts-drawer-max-width); }
+.cg-col { --ts-demo-stage-m: var(--ts-media-height); --ts-demo-stage-l: var(--ts-drawer-max-width); }
 .cg-row { flex-direction: row; flex-grow: 1; }
 .cg-row--gap > * { margin-right: var(--ts-space-2); }
 .cg-row--gap-l > * { margin-right: var(--ts-space-4); }
-.cg-col { flex-grow: 1; flex-basis: 0; background-color: var(--ts-bg); overflow: hidden; }
+.cg-col { flex-grow: 1; flex-basis: 0; overflow: hidden; } /* no ground of its own: each page sits over its wall (the glass source) */
 .cg-col--full { flex-basis: auto; }
 .cg-page { flex-grow: 1; }
 .cg-page > .unity-scroll-view__content-and-vertical-scroll-container > .unity-scroll-view__content-viewport > .unity-scroll-view__content-container { padding: var(--ts-space-4); }
-.cg-section { margin-bottom: var(--ts-space-5); padding-bottom: var(--ts-space-4); border-bottom-width: var(--ts-line-width); border-bottom-color: var(--ts-hair); }
+.cg-section { margin-bottom: var(--ts-space-5); }
 .cg-section > * { margin-bottom: var(--ts-space-3); }
 .cg-line { flex-direction: row; flex-wrap: wrap; align-items: flex-end; }
 .cg-line > * { margin-right: var(--ts-space-3); margin-bottom: var(--ts-space-2); }
@@ -39,13 +39,13 @@
 .cg-fx-row { margin-bottom: var(--ts-space-3); }
 .cg-fx-row > * { margin-bottom: var(--ts-space-1); }
 .cg-fx-strip { flex-direction: row; }
-.cg-fx-stage { flex-grow: 1; flex-basis: 0; height: var(--ts-demo-stage-s); margin-right: var(--ts-space-1); overflow: hidden; align-items: center; justify-content: center; background-color: var(--ts-surface-2); border-width: var(--ts-line-width); border-color: var(--ts-hair); border-top-left-radius: var(--ts-radius-s); border-top-right-radius: var(--ts-radius-s); border-bottom-left-radius: var(--ts-radius-s); border-bottom-right-radius: var(--ts-radius-s); }
-.cg-fx-subject { width: 60%; height: 50%; background-color: var(--ts-accent); border-top-left-radius: var(--ts-radius-m); border-top-right-radius: var(--ts-radius-m); border-bottom-left-radius: var(--ts-radius-m); border-bottom-right-radius: var(--ts-radius-m); }
-.cg-fx-preview { position: absolute; left: 10%; bottom: 10%; width: 40%; height: 30%; background-color: var(--ts-accent); border-top-left-radius: var(--ts-radius-s); border-top-right-radius: var(--ts-radius-s); border-bottom-left-radius: var(--ts-radius-s); border-bottom-right-radius: var(--ts-radius-s); }
-.cg-fx-page { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: var(--ts-surface); border-width: var(--ts-line-width); border-color: var(--ts-hair); border-top-width: var(--ts-space-3); border-top-color: var(--ts-accent); }
-.cg-fx-slide { position: absolute; left: 10%; top: 10%; right: 10%; bottom: 10%; background-color: var(--ts-accent); border-top-left-radius: var(--ts-radius-m); border-top-right-radius: var(--ts-radius-m); border-bottom-left-radius: var(--ts-radius-m); border-bottom-right-radius: var(--ts-radius-m); }
-.cg-fx-slide--next { background-color: var(--ts-ink-3); }
-.cg-fx-picture { position: absolute; left: 0; right: 0; top: -50%; bottom: -50%; -unity-background-scale-mode: scale-and-crop; background-color: var(--ts-ink-3); }
+/* the effect stages and their pieces are the kit's one glass (TsPanel, ComponentGalleryEffects.Stage/Piece): these rules only place them */
+.cg-fx-stage { flex-grow: 1; flex-basis: 0; height: var(--ts-demo-stage-s); margin-right: var(--ts-space-1); overflow: hidden; align-items: center; justify-content: center; }
+.cg-fx-subject { width: 60%; height: 50%; }
+.cg-fx-preview { position: absolute; left: 10%; bottom: 10%; width: 40%; height: 30%; }
+.cg-fx-page { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.cg-fx-slide { position: absolute; left: 10%; top: 10%; right: 10%; bottom: 10%; }
+.cg-fx-picture { position: absolute; left: 0; right: 0; top: -50%; bottom: -50%; -unity-background-scale-mode: scale-and-crop; }
 .cg-navbar { margin-bottom: var(--ts-space-4); }
 .cg-field { margin-bottom: var(--ts-space-3); }
 .cg-col-gap { align-items: flex-start; }
@@ -54,8 +54,6 @@
 .cg-col-gap > .cg-shot { align-self: stretch; }
 .cg-shot--rec { height: var(--ts-demo-stage-l); padding: var(--ts-space-6) var(--ts-space-2) var(--ts-space-2) var(--ts-space-2); justify-content: flex-end; }
 .cg-shot--rec-auto { height: auto; min-height: var(--ts-demo-stage-l); }
-.cg-rec-panel { flex-grow: 1; padding: var(--ts-space-3); }
-.cg-rec-panel > * { margin-bottom: var(--ts-space-2); flex-shrink: 0; }
 .cg-rec-half { flex-grow: 1; flex-wrap: nowrap; align-items: stretch; }
 /* narrow: two thirds of the stage, so the ask bar takes its short words and the head still reads (half gave a word a line) */
 .cg-rec-half > .cg-rec-spare { flex-grow: 0.5; }
@@ -74,6 +72,11 @@
 .cg-md-panel > .cg-md-head { margin-bottom: var(--ts-space-2); }
 .cg-cell > .cg-fx-stage { flex-grow: 0; flex-basis: auto; width: var(--ts-demo-stage-s); height: var(--ts-demo-stage-s); }
 .cg-narrow { width: 50%; }
+/* the slot a client gives a part (a thumb cell, a hero holder, a side sheet's layer): the part fills it */
+.cg-thumb-cell { width: var(--ts-thumb-size); height: var(--ts-thumb-size); }
+.cg-thumb-cell > * { flex-grow: 1; }
+.cg-flush { align-self: stretch; height: var(--ts-media-height); }
+.cg-sheet-side { left: auto; width: var(--ts-drawer-max-width); }
 
 .cg-sheet-stage { overflow: hidden; margin-bottom: var(--ts-space-3); }
 .cg-sheet-line { flex-shrink: 0; flex-direction: row; align-items: flex-start; }

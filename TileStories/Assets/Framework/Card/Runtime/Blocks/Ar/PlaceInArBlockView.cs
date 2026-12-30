@@ -79,7 +79,7 @@ namespace TileStories.Card
             bool placed = IsPlaced;
             bool can = CanPlace;
             Button.Words = placed ? _removeWords : _placeWords;
-            Button.Kind = placed ? "tonal" : "main";
+            Button.Act = placed ? TsButton.SecondaryAct : TsButton.MainAct;
             Button.tooltip = Button.Words;
             Button.SetEnabled(placed || can);
             Note.Words = placed ? _placedNote : _notLocalisedNote;

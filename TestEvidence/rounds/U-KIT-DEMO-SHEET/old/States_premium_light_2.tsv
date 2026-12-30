@@ -1,0 +1,21 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+States_premium_light_2	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-light ts-style-glass ts-accent-heritage ts-roundness-soft ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-layered ts-voice-editorial ts-motif-arch ts-buttons-accent ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-glass-vol	0	0	390	844	#F4F0E8FF	#00000000	0	-	0	0	0	0
+States_premium_light_2	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	18	64	44	44	#00000000	#00000000	0		4	1	1	0
+States_premium_light_2	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	76	60	48	48	#00000000	#00000000	0		6	1	0	0
+States_premium_light_2	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n2	141	64	44	44	#00000000	#00000000	0		2	1	0	0
+States_premium_light_2	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n2	211	60	48	48	#00000000	#00000000	0		4	1	0	0
+States_premium_light_2	-	kit-v8	screen		unity-text-element ts-btn ts-btn--tonal ts-btn--s ts-btn--role ts-btn--role-guide ts-surf ts-surf--raised ts-surf--size-round ts-surf--n3 ts-inked ts-btn--tight	16	205	97	40	#00000000	#00000000	0		4	1	1	0
+States_premium_light_2	-	kit-v8	screen		unity-text-element ts-btn ts-btn--tonal ts-btn--s ts-btn--role ts-btn--role-guide ts-btn--cta ts-surf ts-surf--raised ts-surf--size-round ts-surf--n3 ts-inked ts-btn--tight	125	205	97	40	#00000000	#00000000	0		6	1	1	0
+States_premium_light_2	-	kit-v8	screen		unity-text-element ts-btn ts-btn--tonal ts-btn--s ts-btn--role ts-btn--role-guide ts-btn--strong ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n3 ts-inked ts-btn--tight	234	205	97	40	#00000000	#00000000	0		2	1	1	0
+States_premium_light_2	-	kit-v8	screen		unity-text-element ts-btn ts-btn--tonal ts-btn--s ts-btn--role ts-btn--role-guide ts-btn--cta ts-btn--strong ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n3 ts-inked ts-btn--tight	16	253	97	40	#00000000	#00000000	0		4	1	1	0
+States_premium_light_2	-	by-design	screen		cg-pic	16	344	358	133	#00000000	#00000000	0	-	0	0	0	0
+States_premium_light_2	-	kit-v8	screen		ts-panel ts-panel--glass ts-surface ts-surface--glass ts-surface--size-m ts-surface--hand	28	356	334	109	#F4F0E8B2	#00000000	1	glass	4	0	1	0
+States_premium_light_2	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	45	369	48	48	#00000000	#00000000	0		6	1	0	0
+States_premium_light_2	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	107	373	44	44	#00000000	#00000000	0		4	1	1	0
+States_premium_light_2	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n2	167	373	44	44	#00000000	#00000000	0		2	1	0	0
+States_premium_light_2	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	227	373	44	44	#00000000	#00000000	0		4	1	1	0
+States_premium_light_2	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	26	546	338	56	#00000000	#00000000	0		4	1	1	0
+States_premium_light_2	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--chosen ts-surf--n2	67	526	44	44	#00000000	#00000000	0		2	1	0	0
+States_premium_light_2	-	kit-v8	screen	disc	ts-ibtn__disc ts-navbar__hi-face ts-surf ts-surf--size-m ts-surf--raised ts-surf--n1	171	530	48	48	#00000000	#00000000	0		6	1	1	0
+States_premium_light_2	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	26	695	338	56	#00000000	#00000000	0		4	1	1	0
+States_premium_light_2	-	kit-flat	screen	disc	ts-ibtn__disc ts-navbar__hi-face ts-surf ts-surf--size-round ts-surf--raised ts-surf--chosen ts-surf--n2	171	673	48	48	#00000000	#00000000	0		4	1	0	0

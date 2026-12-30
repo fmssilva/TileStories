@@ -11,17 +11,15 @@ namespace TileStories.AppShell
     public sealed class CameraPageView : EntryPageView
     {
         public const string OffClass = "cam--off", DirectClass = "cam--direct";
-        public const string MarkOnClass = "cam-view__mk--shown", TagOnClass = "cam-view__tag--shown";
+        public const string MarkOnClass = "cam-view__mk--shown", TagOnClass = "cam-view__tag--shown", BandClass = "cam-view__pic";
         public const float ViewRatio = 9f / 16f;
-        public const long Beat = 600, Hold = 2400;
 
         private readonly VisualElement _art, _view, _off, _words;
         private readonly VisualElement[] _marks = new VisualElement[3];
         private readonly VisualElement _tag;
         private readonly TsText _tagWords, _title, _line;
         private readonly TsButton _allow, _later, _settings, _offGo;
-        private IVisualElementScheduledItem _demo;
-        private int _beat;
+        private TsClock.Stepper _demo;
 
         public bool Off { get; private set; }
         public bool Direct { get; private set; }
@@ -46,10 +44,7 @@ namespace TileStories.AppShell
             _art.AddToClassList("cam__art");
             _view = new VisualElement { pickingMode = PickingMode.Ignore };
             _view.AddToClassList("cam-view");
-            var pic = new VisualElement { pickingMode = PickingMode.Ignore };
-            pic.AddToClassList("cam-view__pic");
-            if (picture != null) pic.style.backgroundImage = new StyleBackground(picture);
-            _view.Add(pic);
+            _view.Add(BandPicture(picture));
             string[] at = { "a", "b", "c" };
             for (int i = 0; i < 3; i++)
             {
@@ -74,17 +69,27 @@ namespace TileStories.AppShell
             _title = Text(_words, "display", "__hello");
             _line = Text(_words, "body", "__line");
             _allow = Button(Foot, TsButton.MainAct, allow, "__go");
-            _later = DecidedButton(Foot, BoldOutlineFace, later, "__how");
+            _later = Button(Foot, TsButton.AnswerAct, later, "__how");
             _offGo = Button(Foot, TsButton.MainAct, offGo, "__go");
-            _settings = DecidedButton(Foot, BoldOutlineFace, settings, "__how");
+            _settings = Button(Foot, TsButton.AnswerAct, settings, "__how");
             EntrancePart(Body, "rise");
             EntrancePart(_art, "pop");
             EntrancePart(_title, "rise");
             EntrancePart(_line, "fade");
             EntrancePart(Foot, "rise");
             RegisterCallback<AttachToPanelEvent>(_ => StartDemo());
-            RegisterCallback<DetachFromPanelEvent>(_ => _demo?.Pause());
+            RegisterCallback<DetachFromPanelEvent>(_ => _demo?.Stop());
             Show(false, false);
+        }
+
+        // The band of the wall's picture (the picture scaled up, a strip of its middle in view): the one band the entry pages show,
+        // here and in the look page's preview (EntryPreview)
+        public static VisualElement BandPicture(Texture2D picture)
+        {
+            var pic = new VisualElement { pickingMode = PickingMode.Ignore };
+            pic.AddToClassList(BandClass);
+            if (picture != null) pic.style.backgroundImage = new StyleBackground(picture);
+            return pic;
         }
 
         public void Show(bool off, bool direct)
@@ -115,24 +120,11 @@ namespace TileStories.AppShell
             Say(_settings, AppWords.Get("gd_pg_settings"));
         }
 
+        // The demo: the marks pop in one a beat, then the tag, held, then again (the kit's stepper; still on the last step without motion)
         private void StartDemo()
         {
-            _demo?.Pause();
-            if (!UiMotion.Plays(this, MotionRule.AmbientLoop))
-            {
-                SetBeat(4);
-                return;
-            }
-            _beat = 0;
-            SetBeat(0);
-            _demo = schedule.Execute(Step).Every(Beat);
-        }
-
-        private void Step()
-        {
-            _beat++;
-            if (_beat > 4 + Hold / Beat) _beat = 0;
-            SetBeat(Mathf.Min(_beat, 4));
+            _demo ??= TsClock.Steps(this, 4, SetBeat);
+            _demo.Start();
         }
 
         public void SetBeat(int b)

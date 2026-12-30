@@ -1,0 +1,11 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+CardMarks_playful_light_3	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-light ts-style-balloons ts-accent-marigold ts-roundness-round ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-frames-gen ts-touch-tape ts-touch-post ts-touch-catdot	0	0	390	844	#F4F0E8FF	#00000000	0	-	0	0	0	0
+CardMarks_playful_light_3	-	kit-flat	screen	marks-wash-wave-play-family	cg-wash ts-sheet__paper	16	-72	96	220	#FFF8ECFF	#00000000	0	-	0	0	0	0
+CardMarks_playful_light_3	-	kit-flat	screen	marks-wash-wave-visit-family	cg-wash ts-sheet__paper	124	-72	96	220	#FFF8ECFF	#00000000	0	-	0	0	0	0
+CardMarks_playful_light_3	-	kit-flat	screen		ts-grid__cell ts-grid__cell--first	59	464	136	73	#00000000	#67658AFF	1	-	0	0	0	0
+CardMarks_playful_light_3	-	kit-flat	screen		ts-grid__cell	195	464	136	73	#00000000	#67658AFF	1	-	0	0	0	0
+CardMarks_playful_light_3	-	kit-flat	screen		ts-grid__cell	59	537	136	73	#00000000	#67658AFF	1	-	0	0	0	0
+CardMarks_playful_light_3	-	kit-flat	screen		ts-grid__cell	195	537	136	73	#00000000	#67658AFF	1	-	0	0	0	0
+CardMarks_playful_light_3	-	by-design	screen		ts-badge ts-badge--count ts-pill ts-pill--round ts-beside__mark	55	573	32	32	#1E3A8AFF	#1E3A8AFF	0	-	0	0	0	0
+CardMarks_playful_light_3	-	by-design	screen		ts-badge ts-badge--count ts-pill ts-pill--round ts-beside__mark	55	624	32	32	#1E3A8AFF	#1E3A8AFF	0	-	0	0	0	0
+CardMarks_playful_light_3	-	by-design	screen		ts-badge ts-badge--count ts-pill ts-pill--round ts-beside__mark	55	675	32	32	#1E3A8AFF	#1E3A8AFF	0	-	0	0	0	0

@@ -44,7 +44,7 @@ namespace TileStories.Guide
 
         public const float LandMaxS = 1.6f, LandMinS = 0.1f, LinkLandMinS = 0.45f;
         // A scroll shorter than this shows no pill
-        public const float PillFrom = 24f;
+        public static float PillFrom => KitTheme.Number("--ts-cmp-guide-pill-from");
 
         private List<ShowPathRule.Step> _steps;
         private ShowNode _leaf;

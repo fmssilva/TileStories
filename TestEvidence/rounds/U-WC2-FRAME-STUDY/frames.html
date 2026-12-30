@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>U-WC2-FRAME-STUDY · Moldura das peças no mundo</title>
+<style>
+/* Page chrome (study page only, not a kit look) */
+:root{--pg:#F4F1EC;--pgink:#1d1a16;--pgmut:#6b645a;--pgline:#e0d9cd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pg);color:var(--pgink);font:14px/1.45 -apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1340px;margin:0 auto;padding:10px 22px 80px}
+h1{font-size:24px;margin:18px 0 2px}
+h2{font-size:19px;margin:34px 0 6px;padding-top:8px;border-top:2px solid var(--pgline)}
+h3{font-size:15px;margin:16px 0 6px}
+p.sub{color:var(--pgmut);margin:0 0 10px}
+ul{margin:4px 0 8px 18px;padding:0} li{margin:2px 0}
+.tag{display:inline-block;background:#1d1a16;color:#fff;font-size:11px;font-weight:700;letter-spacing:.04em;border-radius:5px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+.dec{background:#fffaf0;border-left:4px solid #C2701B;padding:6px 12px;margin:10px 0;border-radius:6px}
+.dec li{list-style:none;margin-left:-14px}
+table{border-collapse:collapse;width:100%;font-size:12.5px;margin:6px 0 10px;background:#fff}
+th,td{border:1px solid var(--pgline);padding:4px 7px;text-align:left;vertical-align:top} th{background:#f7f3ec}
+.tree{font:12px/1.5 Consolas,monospace;background:#fff;border:1px solid var(--pgline);border-radius:8px;padding:10px 14px;white-space:pre;overflow:auto}
+.tree .n{color:#2F7A4B;font-weight:700}.tree .c{color:#C2701B;font-weight:700}.tree .x{text-decoration:line-through;color:#999}
+.fig{display:inline-block;background:#fff;border:1px solid var(--pgline);border-radius:14px;padding:12px}
+.fig.rec{border:2px solid #1d1a16}
+.figt{font-size:13px;font-weight:700;margin:0 0 8px}
+.row{display:flex;gap:12px;align-items:flex-start}
+.cap{font-size:11.5px;color:var(--pgmut);text-align:center;margin-top:5px;width:300px}
+.why{font-size:12.5px;margin:6px 0 0;max-width:1270px}
+
+/* ===== Looks: kit values (valores.md; Theme.default.uss) ===== */
+/* glass = --ts-surf-glass-tint at --ts-surf-glass-a · outline = --ts-line-outline · under = --ts-frame-under · cta = --ts-line-outline-cta · halo = --ts-halo-cta · drop = --ts-surf-raised-n2-shadow colour */
+.lk-pl{--glass:rgba(244,240,232,.70);--outline:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.55) 35%,rgba(20,17,13,.38) 100%);--under:rgba(20,17,13,.45);--drop:rgba(20,17,13,.36);--halo:rgba(242,181,68,.42);--rimw:3px;--tail:90deg;--runc:255,255,255;--lap:12s;--ease:linear}
+.lk-pd{--glass:rgba(0,0,0,.88);--outline:linear-gradient(180deg,rgba(255,255,255,.60) 0%,rgba(255,255,255,.12) 40%,rgba(0,0,0,.55) 100%);--under:rgba(0,0,0,.6);--drop:rgba(0,0,0,.7);--halo:rgba(242,181,68,.30);--rimw:3px;--tail:90deg;--runc:255,255,255;--lap:12s;--ease:linear}
+.lk-yl{--glass:rgba(244,240,232,.60);--outline:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.55) 35%,rgba(20,17,13,.38) 100%);--under:rgba(20,17,13,.45);--drop:rgba(20,17,13,.36);--halo:rgba(242,181,68,.42);--rimw:4px;--tail:60deg;--runc:255,255,255;--lap:9s;--ease:cubic-bezier(.45,.05,.55,.95)}
+.lk-yd{--glass:rgba(2,4,20,.88);--outline:linear-gradient(180deg,rgba(214,226,255,.70) 0%,rgba(214,226,255,.14) 40%,rgba(0,0,0,.5) 100%);--under:rgba(0,0,0,.6);--drop:rgba(0,0,0,.7);--halo:rgba(240,178,72,.32);--rimw:4px;--tail:60deg;--runc:214,226,255;--lap:9s;--ease:cubic-bezier(.45,.05,.55,.95)}
+:root{--cta:linear-gradient(180deg,#FFF1C8 0%,#F2B544 45%,#B8802C 100%);--gold:242,181,68}
+
+/* ===== Phone over the AR camera (same camera in the 4 looks: the look changes only the material) ===== */
+.phone{position:relative;width:300px;height:600px;border-radius:26px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.18);background:#000 url(assets/wall.jpg) center/cover}
+.phone .sb{position:absolute;left:0;right:0;top:0;height:26px;font:600 11px/26px "Segoe UI";color:#fff;padding:0 18px;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.phone .lbl{position:absolute;left:10px;bottom:10px;font:600 10.5px/1 "Segoe UI";color:#fff;background:rgba(20,17,13,.55);border-radius:6px;padding:4px 7px}
+
+/* ===== The piece (common) ===== */
+@property --a{syntax:'<angle>';inherits:true;initial-value:0deg}
+@keyframes lap{to{--a:360deg}}
+.pc{position:absolute;border-radius:7px}
+.pc .ph{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
+.pc .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.pc .run,.pc .glow{display:none}
+/* depth: 10 / 15 / 20 cm in front of the wall -> the shadow grows (PictureQuadContent shadow, PieceTransformRule.ShadowScale) */
+.d10{--sy:5px;--sb:12px}.d15{--sy:8px;--sb:16px}.d20{--sy:11px;--sb:20px}
+.pc{box-shadow:0 var(--sy) var(--sb) -3px var(--drop)}
+/* 3D model: never a frame; a contact shadow only */
+.m3d{position:absolute}
+.m3d img{width:100%;display:block;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35))}
+.m3d::before{content:"";position:absolute;left:8%;right:8%;bottom:-6px;height:18px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent)}
+
+/* ===== A · Glass rim + running light (recommended) ===== */
+.opA .pc{padding:var(--rimw);background:var(--glass);box-shadow:0 0 0 .75px var(--under),0 var(--sy) var(--sb) -3px var(--drop)}
+.opA .pc .ph{inset:var(--rimw);border-radius:4.5px;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.28)}
+.opA .pc::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:var(--outline);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.opA .pc,.opD .pc.ch{animation:lap var(--lap) var(--ease) infinite;animation-delay:var(--ph,0s)}
+.opA .pc .run,.opD .pc.ch .run{display:block;position:absolute;inset:0;border-radius:inherit;padding:calc(var(--rimw) - .5px);
+  background:conic-gradient(from var(--a),rgba(var(--runc),0) 0deg,rgba(var(--runc),0) calc(356deg - var(--tail)),rgba(var(--runc),.9) 356deg,#fff 359deg,rgba(var(--runc),0) 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.9;pointer-events:none}
+.opA .pc .glow,.opD .pc.ch .glow{display:block;position:absolute;inset:-7px;filter:blur(3px);opacity:1;pointer-events:none}
+.opA .pc .glow i,.opD .pc.ch .glow i{position:absolute;inset:0;border-radius:13px;padding:9px;background:conic-gradient(from var(--a),rgba(var(--runc),0) calc(356deg - var(--tail)),rgba(var(--runc),.95) 357deg,#fff 359deg,rgba(var(--runc),0) 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+/* chosen (last touched) = CTA: gold outline 2px, gold halo, gold comet with a white head, one lap 6 s */
+.opA .pc.ch,.opD .pc.ch{--runc:var(--gold);--lap:6s;--tail:110deg;box-shadow:0 0 0 .75px rgba(20,17,13,.18),0 0 14px 1px var(--halo),0 var(--sy) var(--sb) -3px var(--drop)}
+.opA .pc.ch::before{padding:2px;background:var(--cta)}
+.opA .pc.ch .run,.opD .pc.ch .run{opacity:1}
+.opA .pc.ch .glow,.opD .pc.ch .glow{opacity:.8}
+
+/* ===== B · Thin bright edge + depth shadow (no glass, no run) ===== */
+.opB .pc{box-shadow:0 0 0 .75px var(--under),0 calc(var(--sy) * 1.5) calc(var(--sb) * 1.4) -2px var(--drop)}
+.opB .pc .ph{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.92)}
+.opB .pc.ch{box-shadow:0 0 0 .75px rgba(20,17,13,.18),0 0 14px 1px var(--halo),0 calc(var(--sy) * 1.5) calc(var(--sb) * 1.4) -2px var(--drop)}
+.opB .pc.ch::before{content:"";position:absolute;inset:-1px;border-radius:8px;padding:2px;background:var(--cta);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;z-index:2}
+
+/* ===== C · Gold-tinted inner bevel (passe-partout) ===== */
+.opC .pc{padding:5px;background:linear-gradient(135deg,#FFF1C8,#F2B544 40%,#B8802C 75%,#E9C27A);box-shadow:0 0 0 .75px var(--under),0 var(--sy) var(--sb) -3px var(--drop)}
+.opC .pc .ph{inset:5px;border-radius:3px;box-shadow:inset 1px 1px 0 rgba(0,0,0,.45),inset -1px -1px 0 rgba(255,255,255,.5)}
+.opC .pc.ch{box-shadow:0 0 0 .75px rgba(20,17,13,.18),0 0 16px 3px var(--halo),0 var(--sy) var(--sb) -3px var(--drop);filter:brightness(1.06)}
+
+/* ===== D · Only the chosen glows; the others bare + shadow ===== */
+.opD .pc:not(.ch){box-shadow:0 var(--sy) var(--sb) -3px var(--drop)}
+.opD .pc.ch{padding:var(--rimw);background:var(--glass)}
+.opD .pc.ch .ph{inset:var(--rimw);border-radius:4.5px}
+.opD .pc.ch::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:var(--cta);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+
+/* Reduce motion / stills: stop every lap where it is */
+body.freeze .pc{animation-play-state:paused!important}
+
+/* ===== Strip (the run, 4 stills) and zoom ===== */
+</style>
+</head>
+<body>
+<main>
+<h1>Moldura das peças no mundo · estudo U-WC2-FRAME-STUDY</h1>
+<p class="sub">Decide o aspeto da moldura das fotos e vídeos pousados na parede (o 3D não leva), para separar imagens sobrepostas (~10 %, até 30-50 % quando aperta). ~5 min. Maquetas animadas; os prints são paragens da animação. Valores = tokens da tab App (`valores.md`); câmara igual nos 4 looks (o look muda só o material).</p>
+
+<h2>Moldura · Versão recomendada</h2>
+<ul>
+<li><b>Opção A · Vidro + luz que corre</b>: aro de vidro de 3 pt (Playful 4 pt) com o contorno do kit (luz em cima, sombra em baixo) e uma linha escura de 0,75 pt por fora; a imagem fica limpa dentro.</li>
+<li>A separação vem de 3 sinais juntos: <b>aro claro</b> + <b>linha escura</b> + <b>sombra da peça de cima sobre a de baixo</b> (cresce com a profundidade 10 / 15 / 20 cm).</li>
+<li><b>Peças normais:</b> uma luz branca ténue dá a volta devagar (12 s; Playful 9 s, cauda mais curta), cada peça em fase diferente. <b>Escolhida (última tocada):</b> contorno CTA dourado 2 pt + halo CTA + cometa dourado de cabeça branca (6 s).</li>
+<li><b>3D</b> (o explorador, à direita em baixo): sem moldura, só a sombra de contacto.</li>
+<li>Dono: <code>TsShowFrame</code> ganha o look <b>piece</b> (contorno inteiro); a luz é o <b>Cometa</b> do kit (1.2.7, `CometRule`); nada de desfoque.</li>
+</ul>
+<div class="fig rec"><p class="figt">Opção A · Vidro + luz que corre <span class="tag">RECOMENDADO</span> — 4 looks</p>
+<div class="row" id="REC4"></div></div>
+
+<h3>Quando aperta · sobreposição 40 % (Opção A)</h3>
+<div class="fig rec"><p class="figt">Opção A · 40 % tapada <span class="tag">RECOMENDADO</span></p><div class="row" id="TIGHT"></div></div>
+
+<h3>A luz a correr · 4 paragens de uma volta (escolhida + vizinha; efeito «Comet», 1.2.7)</h3>
+<div class="fig rec" id="STRIP"><p class="figt">Opção A · t = 0 · ¼ · ½ · ¾ da volta <span class="tag">RECOMENDADO</span></p><div class="row strip" id="STRIPROW"></div></div>
+
+<h2>Moldura · Opções também analisadas</h2>
+<p class="sub">Cada uma nos 4 looks (Premium claro · Premium escuro · Playful claro · Playful escuro), mesma cena: 4 fotos (a de baixo à direita é a escolhida) + 1 modelo 3D.</p>
+<h3>Opção A (recomendada) · Vidro + luz que corre</h3>
+<div class="fig rec"><p class="figt">Opção A · Vidro + luz que corre <span class="tag">RECOMENDADO</span></p><div class="row" id="OA"></div>
+<p class="why"><b>Separação</b> muito boa (aro claro + linha escura + sombra; lê-se em parede clara e escura). <b>Wow</b> alto: o vidro vivo, a escolhida em ouro. <b>Custo</b>: 1 malha de linha por peça (~80 vértices) + 1 material sem textura; a sombra já existe.</p></div>
+<h3>Opção B · Aresta fina clara + sombra funda</h3>
+<div class="fig"><p class="figt">Opção B · Aresta fina + sombra</p><div class="row" id="OB"></div>
+<p class="why"><b>Por que não:</b> separa bem pela sombra, mas parece um recorte de papel; nada vivo, pouco wow; numa foto clara sobre outra clara a aresta branca some-se.</p></div>
+<h3>Opção C · Bisel dourado (passe-partout)</h3>
+<div class="fig"><p class="figt">Opção C · Bisel dourado</p><div class="row" id="OC"></div>
+<p class="why"><b>Por que não:</b> separa muito, mas o ouro em todas tira o sentido ao CTA (a escolhida deixa de se distinguir), come 5 pt de imagem e parece moldura de museu antiga, não jogo.</p></div>
+<h3>Opção D · Só a escolhida brilha</h3>
+<div class="fig"><p class="figt">Opção D · Só a escolhida</p><div class="row" id="OD"></div>
+<p class="why"><b>Por que não:</b> a mais barata e calma, mas as fotos de azulejo azul sobre a parede de azulejo azul fundem-se (as normais só têm sombra) — falha o objetivo da separação.</p></div>
+
+<h3>Custo no telemóvel</h3>
+<table>
+<tr><th>Opção</th><th>Unity (URP, mundo)</th><th>Draw calls / peça</th><th>Desfoque?</th><th>Por frame</th></tr>
+<tr><td><b>A</b> <span class="tag">RECOMENDADO</span></td><td>malha de linha do retângulo redondo (uv.x = parte da volta, uv.y = através), shader Unlit transparente: aro + contorno em gradiente + cometa (`CometRule.Alpha` no shader, `_Time`); o brilho = mesma malha 2 tiras mais larga com alpha a cair</td><td>1 (+ a sombra que já existe); mesmo material em todas → SRP batcher</td><td>não (o «brilho» é alpha na malha)</td><td>só o tempo no shader; a malha refaz-se só quando muda o tamanho</td></tr>
+<tr><td>B</td><td>linha fina (mesma malha, sem cometa) + sombra maior</td><td>1</td><td>não</td><td>nada</td></tr>
+<tr><td>C</td><td>malha de 9 fatias com gradiente/bisel ou textura</td><td>1</td><td>não</td><td>nada</td></tr>
+<tr><td>D</td><td>A só na escolhida</td><td>0 (1 na escolhida)</td><td>não</td><td>só a escolhida</td></tr>
+</table>
+<p class="sub">Para comparar: o RimSweep (cometa do Live) já corre num material UI; o orçamento dos Helpers é ≤ 4 draw calls por festa. 10 peças com A = 10 malhas pequenas num lote. Reduzir movimento: a luz para (aro e ouro ficam).</p>
+
+<h2>Moldura · Decisões a confirmar</h2>
+<div class="dec"><ul>
+<li>1. Forma da moldura → <b>Recomendado: A · Vidro + luz que corre</b> (separa melhor, vivo, barato).</li>
+<li>2. Luz nas peças normais: corre sempre (ténue, 12 s) · uma volta ao pousar e para · nenhuma → <b>Recomendado: corre sempre, ténue, fases diferentes</b> (é o «glass glow» pedido; o custo é igual).</li>
+<li>3. Escolhida: contorno CTA + cometa dourado (sem os cantos do H13) → <b>Recomendado: sim, sem cantos</b> (os cantos dizem «olha aqui», a escolhida é um estado).</li>
+<li>4. Espessura do aro: 3 pt Premium · 4 pt Playful → <b>Recomendado: sim</b> (lê-se a 1-2 m sem comer a imagem).</li>
+<li>5. 3D escolhido: sem moldura, a barra da peça chega → <b>Recomendado: sim</b>.</li>
+<li>6. Vídeo: a mesma moldura; o cometa não corre enquanto toca → <b>Recomendado: sim</b> (não distrai do vídeo).</li>
+</ul></div>
+
+<h1>Maqueta final integrada</h1>
+<div class="fig rec"><p class="figt">Final · Opção A, Premium claro, peças a 10 / 15 / 20 cm <span class="tag">RECOMENDADO</span></p><div class="row" id="FINAL"></div></div>
+
+<h1>No Editor</h1>
+<h2>O que muda e detalhes importantes</h2>
+<ul>
+<li>Cada foto/vídeo tem a linha <b>Frame in the world</b> (U-WC2-8f2): vazio = herda (sim em foto/vídeo, não em 3D); 1 clique para Off/On no próprio item.</li>
+<li>A tab App mostra o look <b>piece</b> do Show frame (só leitura, como hoje) com o ▶ que pousa 3 peças sobrepostas na demo.</li>
+<li>Sem novos valores para o developer: a forma vem do kit, as durações do Cometa.</li>
+</ul>
+<h2>Estrutura recomendada da tab</h2>
+<div class="tree">1 · App
+ ▸ 1.1 Profiles
+ ▾ 1.2 Styles
+    ▸ 1.2.1 … 1.2.6
+    ▾ 1.2.7 Effects and motion
+       Comet (read only)                       <span class="c">~ + «the piece frame's light»</span>
+       Show frame (read only)                  <span class="c">~ + look piece: whole rim, glass · CTA when chosen; ▶ demo</span>
+    ▸ 1.2.8 In the world
+ ▸ 1.3 … 1.9
+5 · Library › 5.1 All media › &lt;item&gt; › In the world
+       <span class="n">+ Frame in the world   (empty = by kind: photo/video on, 3D off) — U-WC2-8f2</span></div>
+
+<h1>Na estrutura do código</h1>
+<h2>O que muda e detalhes importantes</h2>
+<ul>
+<li><code>ShowFrameRule</code> ganha a forma do look piece (raio, aro, contorno, onde vai o cometa); <code>TsShowFrame</code> desenha-o no ecrã (Painter2D); no mundo, <code>PieceFrameView</code> faz uma malha de linha com a mesma regra (a mesma malha que a HELPERS-3 planeia para o H13 na parede).</li>
+<li>Material único <code>PieceFrame</code> (URP Unlit, transparente): a luz do cometa é <code>CometRule.Alpha</code> em shader; sem textura, sem desfoque.</li>
+<li><code>PictureQuadContent</code> pede a moldura quando a peça a tem; a cor CTA quando a peça é a ativa (a mesma «peça ativa» da 8c); a sombra fica a de hoje.</li>
+<li>Camada: a moldura senta-se com a peça (<code>WorldLayers.Seat</code>, a ordem da peça + 0,5), nunca uma ordem própria.</li>
+</ul>
+<h2>Estrutura de pastas</h2>
+<div class="tree">TileStories/Assets/Framework/
+ ▸ Album · AppShell · Card · DevTools · Feedback · Find · Games · Geo · Guide · Media · PoiEditor · Routes · SharedPlay · Stories · TestKit · WallTime
+ ▾ Services/Runtime/Ui/
+    ▾ Components/Show/
+       ShowFrameRule.cs                        <span class="c">~ look piece (shape)</span>
+       TsShowFrame.cs                          <span class="c">~ look piece (screen)</span>
+    ▾ Effects/Comet/
+       CometRule.cs                            (read by the shader, unchanged)
+    ▾ Components/Surfaces/Light/
+       <span class="n">PieceFrame.shadergraph                  + world rim + comet</span>
+ ▾ Wall/Runtime/Panel/World/
+    PictureQuadContent.cs                      <span class="c">~ asks for the frame</span>
+    <span class="n">PieceFrameView.cs                          + the line mesh</span>
+ ▾ Media/Runtime/Data/
+    MediaKinds.cs                              <span class="c">~ MediaWorld.frame</span></div>
+
+<h1>Nos dados</h1>
+<h2>O que muda e detalhes importantes</h2>
+<ul>
+<li><b>framework:</b> por tipo (foto/vídeo = on, 3D = off) em código. <b>app / parede:</b> nada. <b>item:</b> <code>Data/media/&lt;home&gt;.json › items[id].world.frame</code> = "" (herda) · "on" · "off". <b>visitante:</b> nada (Reduzir movimento já para a luz).</li>
+<li>Sem migração: vazio = por tipo.</li>
+</ul>
+<h2>Estrutura dos dados</h2>
+<div class="tree">Assets/
+ ▾ Framework/Media/Runtime/Data/MediaKinds.cs   MediaWorld <span class="n">+ frame ("" | on | off)</span>
+ ▾ Apps/&lt;App&gt;/Data/media/&lt;home&gt;.json      items[id].world.<span class="n">frame</span></div>
+
+<h1>O que construir (Lab) · Caminho Unity</h1>
+<ul>
+<li>Lab: nada novo (o mundo do contentor é Unity); esta página é a referência do aspeto.</li>
+<li>Unity: aspeto + shader na <b>U-WC2-7</b> (ou HELPERS-3, que já faz a malha de linha do H13); a linha por peça na <b>U-WC2-8f2</b>.</li>
+<li><b>Depois de aprovado, atualizar</b> <code>EDITOR_INDEX.md</code> + <code>EditorIndex.json</code>, <code>PROTOTYPE_STRUCTURE.md</code> e a estrutura Unity em <code>_6.0_Unity_Implementation_Plan.md</code> / plano do bloco.</li>
+</ul>
+</main>
+
+<script>
+const LOOKS=[['lk-pl','Premium claro'],['lk-pd','Premium escuro'],['lk-yl','Playful claro'],['lk-yd','Playful escuro']];
+// The scene: gallery wall (STUDY5 B): 1st = main, 2nd 80 %, others 60 %; layers 10/15/20 cm; ~10-20 % overlap. The chosen = last touched.
+const NORMAL=[
+ {img:'castle_photo_1',x:26,y:150,w:190,h:142,d:10,ph:0},
+ {img:'lisbon_1755',x:150,y:92,w:128,h:86,d:20,ph:-4},
+ {img:'paco_gallery_3',x:12,y:272,w:92,h:122,d:20,ph:-8},
+ {img:'paco_before_1755',x:122,y:256,w:156,h:117,d:15,ph:-2,ch:1}];
+const TIGHT=[
+ {img:'castle_photo_1',x:26,y:170,w:190,h:142,d:10,ph:0},
+ {img:'lisbon_1755',x:120,y:118,w:128,h:86,d:20,ph:-4},
+ {img:'paco_gallery_3',x:20,y:248,w:92,h:122,d:20,ph:-8},
+ {img:'paco_before_1755',x:96,y:232,w:156,h:117,d:15,ph:-2,ch:1}];
+const MODEL={x:196,y:352,w:96};
+function piece(p){const order=p.d*10+(p.ch?5:0);
+ return `<div class="pc d${p.d}${p.ch?' ch':''}" style="left:${p.x}px;top:${p.y}px;width:${p.w}px;height:${p.h}px;z-index:${order};--ph:${p.ph}s"><div class="ph"><img src="assets/${p.img}.jpg"></div><i class="run"></i><i class="glow"><i></i></i></div>`}
+function scene(look,opt,set,label){
+ return `<div><div class="phone ${look} ${opt}"><div class="sb">9:41</div>${set.map(piece).join('')}
+ <div class="m3d" style="left:${MODEL.x}px;top:${MODEL.y}px;width:${MODEL.w}px;z-index:300"><img src="assets/model.png"></div>
+ <div class="lbl">${label}</div></div></div>`}
+function fill(id,opt,set,name){document.getElementById(id).innerHTML=LOOKS.map(([k,l])=>`<div>${scene(k,opt,set,name+' · '+l)}<div class="cap">${name} · ${l}</div></div>`).join('')}
+fill('REC4','opA',NORMAL,'A · Vidro + luz');
+fill('OA','opA',NORMAL,'A · Vidro + luz');
+fill('OB','opB',NORMAL,'B · Aresta + sombra');
+fill('OC','opC',NORMAL,'C · Bisel dourado');
+fill('OD','opD',NORMAL,'D · Só a escolhida');
+document.getElementById('TIGHT').innerHTML=[['lk-pl','Premium claro'],['lk-pd','Premium escuro'],['lk-yl','Playful claro'],['lk-yd','Playful escuro']].map(([k,l])=>`<div>${scene(k,'opA',TIGHT,'A · 40 % · '+l)}<div class="cap">A · 40 % tapada · ${l}</div></div>`).join('');
+document.getElementById('FINAL').innerHTML=scene('lk-pl','opA',NORMAL,'Final · A · Premium claro')+`<div style="width:520px;font-size:12.5px;padding-left:8px"><ul>
+<li>A principal (castelo, 10 cm) por baixo; Lisboa e o Paço (20 cm) por cima com sombra mais funda; a escolhida (Paço 1755, 15 cm) em ouro.</li>
+<li>O explorador 3D à frente, sem moldura, só sombra de contacto.</li>
+<li>Onde se tocam: aro claro + linha escura + sombra = cada imagem lê-se inteira.</li>
+<li>Ritmo: luz branca ténue (12 s) nas normais, dourada (6 s) na escolhida; Reduzir movimento = parada.</li></ul></div>`;
+// Strip: the chosen piece + its neighbour at 4 moments of the chosen's 6 s lap (stills by negative delay, paused)
+const ST=[0,1.5,3,4.5];
+document.getElementById('STRIPROW').innerHTML=ST.map(t=>`<div><div class="phone lk-pl opA" style="width:300px;height:220px;border-radius:14px">
+ ${[{img:'castle_photo_1',x:-30,y:-30,w:190,h:142,d:10,ph:-t},{img:'paco_before_1755',x:70,y:60,w:156,h:117,d:15,ph:-t,ch:1}].map(piece).join('')}</div><div class="cap">t = ${t} s / 6 s</div></div>`).join('');
+document.querySelectorAll('#STRIPROW .pc').forEach(e=>e.style.animationPlayState='paused');
+</script>
+</body>
+</html>

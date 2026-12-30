@@ -125,10 +125,6 @@ namespace TileStories.Editor.Tests
                 ["BakeK"] = "sampling: the baked face's pixels per design px (sharpness, no look value; U-CL-WALL)",
                 ["UnrollFrom"] = "motion: the kinds scroll's start height share as it unrolls (U-CL-WALL, OT-60)",
             },
-            ["Assets/Framework/Services/Runtime/Ui/Components/Buttons/AvatarBadgeRule.cs"] = new()
-            {
-                ["OutContrast"] = "a11y: the badge's least contrast",
-            },
             ["Assets/Framework/Services/Runtime/Ui/Components/Buttons/TsAvatarButton.cs"] = new()
             {
                 ["FrameMs"] = "behaviour: the button's clock tick",
@@ -228,7 +224,7 @@ namespace TileStories.Editor.Tests
             },
             ["Assets/Framework/Services/Runtime/Ui/Components/Show/DemoHandRule.cs"] = new()
             {
-                ["Width"] = "shape: the hand's drawn box and its tip (the finger path's own units)",
+                ["TipX"] = "shape: the hand's tip in its drawn box (the finger path's own units; the box: --ts-cmp-demo-hand-w/-h)",
                 ["From"] = "shape: the glide's arc (its start distance and bend)",
                 ["EdgeMargin"] = "behaviour: the start-angle search's margin and costs (where the hand comes from)",
                 ["Angles"] = "behaviour: the start angles tried, in order",
@@ -238,7 +234,7 @@ namespace TileStories.Editor.Tests
                 ["SmallShare"] = "behaviour: when a detail is small enough to zoom",
                 ["Fill"] = "behaviour: the zoom factor's fill and cap",
                 ["BarMinLeft"] = "behaviour: the bar's clip floors (screen edge, too short to draw)",
-                ["Settle"] = "motion: the fly-in's share spent settling, then the click's small bump (H13, U-KIT-HELPERS-4)",
+                ["Click"] = "motion: the click's small bump after the settle (H13, U-KIT-HELPERS-4; the settle share: --ts-cmp-show-frame-settle)",
                 ["Still"] = "contract: the still phase, scale 1, alpha 1, no run, no breath (H13, U-KIT-HELPERS-4)",
             },
             ["Assets/Framework/Services/Runtime/Ui/Components/Show/TsDemoArc.cs"] = new()
@@ -432,6 +428,11 @@ namespace TileStories.Editor.Tests
             {
                 ["LayoutTries"] = "behaviour: how many frames an effect waits for layout",
             },
+            ["Assets/Framework/Services/Runtime/Ui/Motion/UiMotion.cs"] = new()
+            {
+                ["FrameMs"] = "cost: the kit's one follow clock (a frame at 60 fps), every kit ticker that slides or follows (no look value; U-KIT-LAYERS-2)",
+                ["PaintMs"] = "cost: the kit's one repaint clock (30 fps) for a loop that only repaints (no look value; U-KIT-LAYERS-2)",
+            },
             ["Assets/Framework/Services/Runtime/Ui/Motion/EnterExitPresetRule.cs"] = new()
             {
                 ["StaggerCap"] = "behaviour: the stagger's item cap",
@@ -475,26 +476,15 @@ namespace TileStories.Editor.Tests
         {
             ["G-L"] = new()
             {
-                ["Assets/Framework/Card/Runtime/Blocks/About/HeroWordsOnPicture.cs"] = (1, "A6"),
-                ["Assets/Framework/Card/Runtime/Sheet/Screen/CardTextView.cs"] = (1, "A7"),
             },
             ["G-C"] = new()
             {
                 ["Assets/Framework/AppShell/Runtime/Main/ArPopHost.cs"] = (2, "A2"),
                 ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/CameraPageView.cs"] = (1, "A1"),
-                ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/EntryPreview.cs"] = (1, "A1"),
                 ["Assets/Framework/AppShell/Runtime/Router/AppScreensHost.cs"] = (2, "A1"),
                 ["Assets/Framework/Card/Runtime/Blocks/About/HeaderBlockView.cs"] = (8, "A6"),
-                ["Assets/Framework/Card/Runtime/Blocks/About/HeroWordsOnPicture.cs"] = (4, "A6"),
-                ["Assets/Framework/Card/Runtime/Elements/CalloutElement.cs"] = (1, "A8"),
                 ["Assets/Framework/Card/Runtime/Elements/ElementMotion.cs"] = (4, "A8"),
-                ["Assets/Framework/Card/Runtime/Elements/LineElement.cs"] = (2, "A8"),
-                ["Assets/Framework/Card/Runtime/Elements/ListElement.cs"] = (2, "A8"),
                 ["Assets/Framework/Card/Runtime/Elements/MediaFrame.cs"] = (4, "A8"),
-                ["Assets/Framework/Card/Runtime/Elements/ProseElement.cs"] = (2, "A8"),
-                ["Assets/Framework/Card/Runtime/Elements/PullQuoteElement.cs"] = (1, "A8"),
-                ["Assets/Framework/Card/Runtime/Navigation/Screen/NavTint.cs"] = (2, "A7"),
-                ["Assets/Framework/Card/Runtime/Sheet/Screen/BlockStackView.cs"] = (1, "A7"),
                 ["Assets/Framework/Card/Runtime/Sheet/Screen/CardImage.cs"] = (2, "A7"),
                 ["Assets/Framework/Find/Runtime/Screen/Minimap/MinimapView.cs"] = (7, "A14"),
                 ["Assets/Framework/Guide/Runtime/Mascot/Screen/AzuOnCardView.cs"] = (3, "A3"),
@@ -514,7 +504,7 @@ namespace TileStories.Editor.Tests
                 ["Assets/Framework/Card/Runtime/Navigation/Screen/NavSlots.cs"] = (2, "A7"),
                 ["Assets/Framework/Card/Runtime/Sheet/Screen/BlockStackView.cs"] = (2, "A7"),
                 ["Assets/Framework/Card/Runtime/Sheet/Screen/CardFlowHeader.cs"] = (1, "A6"),
-                ["Assets/Framework/Find/Runtime/Screen/Search/SearchUIHost.cs"] = (2, "A14"),
+                ["Assets/Framework/Find/Runtime/Screen/Search/SearchUIHost.cs"] = (1, "A14"),
                 ["Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanelView.cs"] = (2, "A3"),
                 ["Assets/Framework/Wall/Runtime/Session/Screen/ArStatusPanelView.cs"] = (2, "A2"),
             },

@@ -1,0 +1,23 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+DemoItem_playful_dark_0	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-dark ts-style-balloons ts-accent-marigold ts-roundness-round ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-frames-gen ts-touch-tape ts-touch-post ts-touch-catdot	0	0	390	844	#10173AFF	#00000000	0	-	0	0	0	0
+DemoItem_playful_dark_0	-	kit-v8	screen	item-block	ts-panel ts-panel--glass ts-surface ts-surface--glass ts-surface--size-m ts-surface--hand ts-surf ts-surf--size-m ts-item-page__block ts-surf--raised ts-surf--n1	8	48	374	388	#020414E0	#060A22FF	0	glass	3	1	1	0
+DemoItem_playful_dark_0	-	by-design	screen	demo-picture	unity-image ts-stage	8	48	374	312	#00000000	#00000000	0	-	0	0	0	0
+DemoItem_playful_dark_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	33	379	38	38	#00000000	#00000000	0		3	1	1	0
+DemoItem_playful_dark_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	319	379	38	38	#00000000	#00000000	0		3	1	1	0
+DemoItem_playful_dark_0	-	kit-v8	screen	item-panel	ts-panel ts-panel--glass ts-surface ts-surface--glass ts-surface--size-m ts-surface--hand ts-surf ts-surf--size-m ts-item-panel ts-item-page__panel ts-surf--raised ts-surf--n1	8	444	374	340	#020414E0	#060A22FF	0	glass	3	1	1	0
+DemoItem_playful_dark_0	-	by-design	screen	disc	unity-text-element unity-label ts-type ts-type--caption ts-type--weight-bold ts-type--align-center ts-pointmarker__disc	40	678	28	28	#B25143FF	#FFFFFFFF	2	-	0	0	0	0
+DemoItem_playful_dark_0	-	by-design	screen		ts-point-list__thumb ts-thumb ts-thumb--round ts-thumb--ground	76	668	48	48	#263070FF	#10173AFF	3	-	0	0	0	0
+DemoItem_playful_dark_0	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	318	674	36	36	#00000000	#00000000	0		3	1	0	0
+DemoItem_playful_dark_0	-	by-design	screen	disc	unity-text-element unity-label ts-type ts-type--caption ts-type--weight-bold ts-type--align-center ts-pointmarker__disc	39	766	28	28	#2F7B5DFF	#FFFFFFFF	2	-	0	0	0	0
+DemoItem_playful_dark_0	-	by-design	screen		ts-point-list__thumb ts-thumb ts-thumb--round ts-thumb--ground	74	756	48	48	#263070FF	#10173AFF	3	-	0	0	0	0
+DemoItem_playful_dark_0	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	319	762	36	36	#00000000	#00000000	0		3	1	0	0
+DemoItem_playful_dark_0	-	by-design	screen		ts-point-list__thumb ts-thumb ts-thumb--round ts-thumb--ground	80	834	48	48	#263070FF	#10173AFF	3	-	0	0	0	0
+DemoItem_playful_dark_0	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	316	840	36	36	#00000000	#00000000	0		3	1	0	0
+DemoItem_playful_dark_0	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	328	458	36	36	#00000000	#00000000	0		3	1	0	0
+DemoItem_playful_dark_0	-	kit-flat	screen	frame	ts-panel ts-panel--bar ts-surface ts-surface--bar ts-surface--size-m ts-surface--hand ts-itembar__frame	8	792	374	44	#020414E0	#060A22FF	0		0	1	0	0
+DemoItem_playful_dark_0	-	by-design	screen	guide	unity-text-element ts-avbtn ts-avbtn--s ts-avbtn--cta ts-avbtn--no-badge ts-itembar__guide	18	792	44	44	#00000000	#00000000	0	cta	1	1	0	0
+DemoItem_playful_dark_0	-	kit-flat	screen	disc	ts-avbtn__disc	18	792	44	44	#020414E0	#00000000	0	-	0	0	0	0
+DemoItem_playful_dark_0	-	by-design	screen	face	ts-avbtn__face ts-mascot ts-mascot--explorer	18	795	44	58	#00000000	#00000000	0	-	0	0	0	0
+DemoItem_playful_dark_0	-	kit-flat	screen	ts-topbar-top	ts-topbar__top ts-surf-top	0	0	390	68	#00000000	#00000000	0		0	0	0	0
+DemoItem_playful_dark_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	10	2	44	44	#00000000	#00000000	0		3	1	1	0
+DemoItem_playful_dark_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	336	2	44	44	#00000000	#00000000	0		3	1	1	0

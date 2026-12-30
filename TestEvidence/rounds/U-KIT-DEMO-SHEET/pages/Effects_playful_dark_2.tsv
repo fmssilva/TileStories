@@ -1,0 +1,55 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+Effects_playful_dark_2	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-dark ts-style-balloons ts-accent-marigold ts-roundness-round ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-frames-gen ts-touch-tape ts-touch-post ts-touch-catdot	0	0	390	844	#10173AFF	#00000000	0	-	0	0	0	0
+Effects_playful_dark_2	-	off	screen		cg-fx-stage	16	-81	68	96	#263070FF	#3C3A37FF	1	-	0	0	0	0
+Effects_playful_dark_2	-	off	screen		cg-fx-stage	88	-81	67	96	#263070FF	#3C3A37FF	1	-	0	0	0	0
+Effects_playful_dark_2	-	off	screen		cg-fx-stage	159	-81	68	96	#263070FF	#3C3A37FF	1	-	0	0	0	0
+Effects_playful_dark_2	-	off	screen		cg-fx-stage	231	-81	67	96	#263070FF	#3C3A37FF	1	-	0	0	0	0
+Effects_playful_dark_2	-	off	screen		cg-fx-stage	302	-81	68	96	#263070FF	#3C3A37FF	1	-	0	0	0	0
+Effects_playful_dark_2	-	off	screen		cg-fx-stage	16	51	68	96	#263070FF	#3C3A37FF	1	-	0	0	0	0
+Effects_playful_dark_2	-	off	screen		cg-fx-preview	24	108	26	29	#93B5EEFF	#00000000	0	-	0	0	0	0
+Effects_playful_dark_2	-	off	screen		cg-fx-stage	88	51	67	96	#263070FF	#3C3A37FF	1	-	0	0	0	0
+Effects_playful_dark_2	-	off	screen		cg-fx-preview	95	108	26	29	#93B5EEFF	#00000000	0	-	0	0	0	0
+Effects_playful_dark_2	-	off	screen		cg-fx-page	89	52	65	94	#263070FF	#93B5EEFF	12	-	0	0	0	0
+Effects_playful_dark_2	-	off	screen		cg-fx-stage	159	51	68	96	#263070FF	#3C3A37FF	1	-	0	0	0	0
+Effects_playful_dark_2	-	off	screen		cg-fx-preview	167	108	26	29	#93B5EEFF	#00000000	0	-	0	0	0	0
+Effects_playful_dark_2	-	off	screen		cg-fx-page	160	52	66	94	#263070FF	#93B5EEFF	12	-	0	0	0	0
+Effects_playful_dark_2	-	off	screen		cg-fx-stage	231	51	67	96	#263070FF	#3C3A37FF	1	-	0	0	0	0
+Effects_playful_dark_2	-	off	screen		cg-fx-preview	238	108	27	29	#93B5EEFF	#00000000	0	-	0	0	0	0
+Effects_playful_dark_2	-	off	screen		cg-fx-page	232	52	65	94	#263070FF	#93B5EEFF	12	-	0	0	0	0
+Effects_playful_dark_2	-	off	screen		cg-fx-stage	302	51	68	96	#263070FF	#3C3A37FF	1	-	0	0	0	0
+Effects_playful_dark_2	-	off	screen		cg-fx-preview	310	108	26	29	#93B5EEFF	#00000000	0	-	0	0	0	0
+Effects_playful_dark_2	-	off	screen		cg-fx-page	303	52	66	94	#263070FF	#93B5EEFF	12	-	0	0	0	0
+Effects_playful_dark_2	-	off	screen		cg-fx-stage	16	183	68	96	#263070FF	#3C3A37FF	1	-	0	0	0	0
+Effects_playful_dark_2	-	off	screen		cg-fx-slide cg-fx-slide--next	26	195	49	71	#C9C5E6FF	#00000000	0	-	0	0	0	0
+Effects_playful_dark_2	-	off	screen		cg-fx-slide	24	193	52	76	#93B5EEFF	#00000000	0	-	0	0	0	0
+Effects_playful_dark_2	-	off	screen		cg-fx-stage	88	183	67	96	#263070FF	#3C3A37FF	1	-	0	0	0	0
+Effects_playful_dark_2	-	off	screen		cg-fx-slide cg-fx-slide--next	96	194	52	74	#C9C5E6FF	#00000000	0	-	0	0	0	0
+Effects_playful_dark_2	-	off	screen		cg-fx-slide	47	191	59	80	#93B5EEFF	#00000000	0	-	0	0	0	0
+Effects_playful_dark_2	-	off	screen		cg-fx-stage	159	183	68	96	#263070FF	#3C3A37FF	1	-	0	0	0	0
+Effects_playful_dark_2	-	off	screen		cg-fx-slide cg-fx-slide--next	167	193	52	75	#C9C5E6FF	#00000000	0	-	0	0	0	0
+Effects_playful_dark_2	-	off	screen		cg-fx-slide	97	190	61	82	#93B5EEFF	#00000000	0	-	0	0	0	0
+Effects_playful_dark_2	-	off	screen		cg-fx-stage	231	183	67	96	#263070FF	#3C3A37FF	1	-	0	0	0	0
+Effects_playful_dark_2	-	off	screen		cg-fx-slide cg-fx-slide--next	238	193	53	76	#C9C5E6FF	#00000000	0	-	0	0	0	0
+Effects_playful_dark_2	-	off	screen		cg-fx-stage	302	183	68	96	#263070FF	#3C3A37FF	1	-	0	0	0	0
+Effects_playful_dark_2	-	off	screen		cg-fx-slide cg-fx-slide--next	310	193	52	76	#C9C5E6FF	#00000000	0	-	0	0	0	0
+Effects_playful_dark_2	-	off	screen		cg-fx-stage	16	315	68	96	#263070FF	#3C3A37FF	1	-	0	0	0	0
+Effects_playful_dark_2	-	by-design	screen		cg-fx-picture	17	259	66	188	#C9C5E6FF	#00000000	0	-	0	0	0	0
+Effects_playful_dark_2	-	off	screen		cg-fx-stage	88	315	67	96	#263070FF	#3C3A37FF	1	-	0	0	0	0
+Effects_playful_dark_2	-	by-design	screen		cg-fx-picture	89	264	65	188	#C9C5E6FF	#00000000	0	-	0	0	0	0
+Effects_playful_dark_2	-	off	screen		cg-fx-stage	159	315	68	96	#263070FF	#3C3A37FF	1	-	0	0	0	0
+Effects_playful_dark_2	-	by-design	screen		cg-fx-picture	160	269	66	188	#C9C5E6FF	#00000000	0	-	0	0	0	0
+Effects_playful_dark_2	-	off	screen		cg-fx-stage	231	315	67	96	#263070FF	#3C3A37FF	1	-	0	0	0	0
+Effects_playful_dark_2	-	by-design	screen		cg-fx-picture	232	274	65	188	#C9C5E6FF	#00000000	0	-	0	0	0	0
+Effects_playful_dark_2	-	off	screen		cg-fx-stage	302	315	68	96	#263070FF	#3C3A37FF	1	-	0	0	0	0
+Effects_playful_dark_2	-	by-design	screen		cg-fx-picture	303	279	66	188	#C9C5E6FF	#00000000	0	-	0	0	0	0
+Effects_playful_dark_2	-	off	screen		cg-fx-stage	16	447	68	96	#263070FF	#3C3A37FF	1	-	0	0	0	0
+Effects_playful_dark_2	-	off	screen		cg-fx-subject	30	472	39	47	#93B5EEFF	#00000000	0	-	0	0	0	0
+Effects_playful_dark_2	-	off	screen		cg-fx-stage	88	447	67	96	#263070FF	#3C3A37FF	1	-	0	0	0	0
+Effects_playful_dark_2	-	off	screen		cg-fx-subject	102	472	39	47	#93B5EEFF	#00000000	0	-	0	0	0	0
+Effects_playful_dark_2	-	off	screen		cg-fx-stage	159	447	68	96	#263070FF	#3C3A37FF	1	-	0	0	0	0
+Effects_playful_dark_2	-	off	screen		cg-fx-subject	173	472	40	47	#93B5EEFF	#00000000	0	-	0	0	0	0
+Effects_playful_dark_2	-	off	screen		cg-fx-stage	231	447	67	96	#263070FF	#3C3A37FF	1	-	0	0	0	0
+Effects_playful_dark_2	-	off	screen		cg-fx-subject	245	472	39	47	#93B5EEFF	#00000000	0	-	0	0	0	0
+Effects_playful_dark_2	-	kit-flat	screen	check	ts-celebrate__check	266	458	36	36	#F2B544FF	#00000000	0	-	0	0	0	1
+Effects_playful_dark_2	-	off	screen		cg-fx-stage	302	447	68	96	#263070FF	#3C3A37FF	1	-	0	0	0	0
+Effects_playful_dark_2	-	off	screen		cg-fx-subject	317	472	39	47	#93B5EEFF	#00000000	0	-	0	0	0	0

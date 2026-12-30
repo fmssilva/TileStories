@@ -1,0 +1,14 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+TplList_premium_dark_0	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-dark ts-style-glass ts-accent-heritage ts-roundness-soft ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-layered ts-voice-editorial ts-motif-arch ts-buttons-accent ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-glass-vol	0	0	390	844	#100F0DFF	#00000000	0	-	0	0	0	0
+TplList_premium_dark_0	-	by-design	screen	tpl-list	ts-screen ts-screen--page	0	0	390	844	#000000E0	#00000000	0	-	0	0	0	0
+TplList_premium_dark_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	10	2	44	44	#00000000	#00000000	0		4	1	1	0
+TplList_premium_dark_0	-	by-design	screen	picture	ts-row__pic ts-thumb ts-thumb--ground	16	99	56	56	#26231FFF	#00000000	0	-	0	0	0	0
+TplList_premium_dark_0	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	332	109	36	36	#00000000	#00000000	0		3	1	0	0
+TplList_premium_dark_0	-	by-design	screen	picture	ts-row__pic ts-thumb ts-thumb--ground	16	172	56	56	#26231FFF	#00000000	0	-	0	0	0	0
+TplList_premium_dark_0	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	332	182	36	36	#00000000	#00000000	0		3	1	0	0
+TplList_premium_dark_0	-	by-design	screen	picture	ts-row__pic ts-thumb ts-thumb--ground	16	245	56	56	#26231FFF	#00000000	0	-	0	0	0	0
+TplList_premium_dark_0	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	332	255	36	36	#00000000	#00000000	0		3	1	0	0
+TplList_premium_dark_0	-	by-design	screen	picture	ts-row__pic ts-thumb ts-thumb--ground	16	318	56	56	#26231FFF	#00000000	0	-	0	0	0	0
+TplList_premium_dark_0	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	332	328	36	36	#00000000	#00000000	0		3	1	0	0
+TplList_premium_dark_0	-	by-design	screen	picture	ts-row__pic ts-thumb ts-thumb--ground	16	391	56	56	#26231FFF	#00000000	0	-	0	0	0	0
+TplList_premium_dark_0	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	332	401	36	36	#00000000	#00000000	0		3	1	0	0

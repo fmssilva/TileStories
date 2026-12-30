@@ -1,0 +1,17 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+DemoSeparators_premium_dark_0	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-dark ts-style-glass ts-accent-heritage ts-roundness-soft ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-layered ts-voice-editorial ts-motif-arch ts-buttons-accent ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-glass-vol	0	0	390	844	#100F0DFF	#00000000	0	-	0	0	0	0
+DemoSeparators_premium_dark_0	-	by-design	screen	wall	ts-glass-source	0	0	390	844	#00000000	#00000000	0	-	0	0	0	0
+DemoSeparators_premium_dark_0	-	kit-v8	screen	glass-track	ts-surf ts-surf--raised ts-surf--size-l ts-surf--n1	10	6	370	54	#00000000	#00000000	0		4	1	1	0
+DemoSeparators_premium_dark_0	-	kit-v8	screen	open-track	ts-surf ts-surf--raised ts-surf--size-l ts-surf--n3	10	64	370	56	#00000000	#00000000	0		3	1	1	0
+DemoSeparators_premium_dark_0	-	kit-v8	screen	glass-light	ts-surf ts-surf--raised ts-surf--size-l ts-surf--n1	10	124	370	54	#00000000	#00000000	0		4	1	1	0
+DemoSeparators_premium_dark_0	-	kit-v8	screen	open-light	ts-surf ts-surf--raised ts-surf--size-l ts-surf--n3	10	182	370	56	#00000000	#00000000	0		3	1	1	0
+DemoSeparators_premium_dark_0	-	kit-v8	screen	glass-light-fine	ts-surf ts-surf--raised ts-surf--size-l ts-surf--n1	10	242	370	54	#00000000	#00000000	0		4	1	1	0
+DemoSeparators_premium_dark_0	-	kit-v8	screen	open-light-fine	ts-surf ts-surf--raised ts-surf--size-l ts-surf--n3	10	300	370	56	#00000000	#00000000	0		3	1	1	0
+DemoSeparators_premium_dark_0	-	kit-v8	screen	glass-symbol	ts-surf ts-surf--raised ts-surf--size-l ts-surf--n1	10	360	370	54	#00000000	#00000000	0		4	1	1	0
+DemoSeparators_premium_dark_0	-	kit-v8	screen	open-symbol	ts-surf ts-surf--raised ts-surf--size-l ts-surf--n3	10	418	370	56	#00000000	#00000000	0		3	1	1	0
+DemoSeparators_premium_dark_0	-	kit-v8	screen	glass-tiles	ts-surf ts-surf--raised ts-surf--size-l ts-surf--n1	10	478	370	54	#00000000	#00000000	0		4	1	1	0
+DemoSeparators_premium_dark_0	-	kit-v8	screen	open-tiles	ts-surf ts-surf--raised ts-surf--size-l ts-surf--n3	10	536	370	56	#00000000	#00000000	0		3	1	1	0
+DemoSeparators_premium_dark_0	-	kit-v8	screen	glass-mosaic-fine	ts-surf ts-surf--raised ts-surf--size-l ts-surf--n1	10	596	370	54	#00000000	#00000000	0		4	1	1	0
+DemoSeparators_premium_dark_0	-	kit-v8	screen	open-mosaic-fine	ts-surf ts-surf--raised ts-surf--size-l ts-surf--n3	10	654	370	56	#00000000	#00000000	0		3	1	1	0
+DemoSeparators_premium_dark_0	-	kit-v8	screen	glass-flourish	ts-surf ts-surf--raised ts-surf--size-l ts-surf--n1	10	714	370	54	#00000000	#00000000	0		4	1	1	0
+DemoSeparators_premium_dark_0	-	kit-v8	screen	open-flourish	ts-surf ts-surf--raised ts-surf--size-l ts-surf--n3	10	772	370	56	#00000000	#00000000	0		3	1	1	0

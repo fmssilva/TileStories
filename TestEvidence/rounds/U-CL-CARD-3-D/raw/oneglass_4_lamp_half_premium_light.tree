@@ -1,0 +1,155 @@
+# screen
+UIDocumentRootElement TimeControl-container
+  VisualElement ts-time-root
+    Button ts-time-entry "Through time"
+# screen
+UIDocumentRootElement PoiCard-container
+  TsSheet poi-card-layer
+    VisualElement poi-card
+      TsScroll poi-card-stack
+        VisualElement unity-content-and-vertical-scroll-container
+          VisualElement unity-content-viewport
+            VisualElement unity-content-container
+              VisualElement card-header-hero
+                VisualElement card-hero-foot
+                  VisualElement card-hero-text
+                    Label card-hero-title "Feira da Ladra"
+                    VisualElement card-hero-line
+                      Label card-header-subtitle "Lisbon's open-air flea m"
+              GuidePanelView guide-panel-card
+                TsLiveGround live-ground
+                  VisualElement live-ground-field
+                    VisualElement live-blob-0
+                    VisualElement live-blob-1
+                    VisualElement live-blob-2
+                  VisualElement live-ground-frost
+                VisualElement
+                VisualElement guide-panel-head
+                  TsAvatarButton guide-panel-avatar
+                    VisualElement ring
+                    VisualElement disc
+                      VisualElement face
+                    VisualElement badge
+                      TsIcon badge-icon
+                  VisualElement
+                    TsText guide-panel-line "<u color=#F2B54499>Ask m"
+                    TsText guide-panel-sub "Azu, your guide"
+                TsText guide-panel-try "TRY ASKING"
+                VisualElement guide-panel-chips
+                  TsChip
+                    TsText words "What makes this place so"
+                    VisualElement hit
+                  TsChip
+                    TsText words "What would I have seen h"
+                    VisualElement hit
+                VisualElement guide-panel-ask-row
+                  TsField guide-panel-ask
+                    VisualElement box
+                      TsIcon glass
+                      TextField input
+                        TextInput unity-text-input
+                          VisualElement
+                            TextElement
+                      VisualElement tools
+                        TsIconButton ask
+                          VisualElement disc
+                            TsIcon
+                          VisualElement hit
+              VisualElement card-section
+                VisualElement
+                  VisualElement card-media-preview
+                    TsText overline "MEDIA · 1"
+                    TsMediaGrid mosaic
+                      VisualElement
+                        TsMediaTile ts-media-tile
+                          VisualElement wide
+                            VisualElement wide-words
+                              TsText wide-line "AUDIO"
+                              TsText wide-title "Portugal, promotional au"
+                            TsIconButton wide-play
+                              VisualElement disc
+                                TsIcon
+                              VisualElement hit
+      VisualElement poi-card-bottom
+        VisualElement poi-card-footer
+      VisualElement poi-card-handle
+      VisualElement poi-card-header
+        VisualElement
+          VisualElement card-header
+      TsTopBar poi-card-flow
+        VisualElement ts-topbar-top
+        VisualElement ts-topbar-row
+          TsIconButton poi-card-close
+            VisualElement disc
+              TsIcon
+            VisualElement hit
+          VisualElement ts-topbar-head
+          TsIconButton poi-card-where
+            VisualElement disc
+              TsIcon
+            VisualElement hit
+          TsChevron ts-topbar-down-chevron
+            TsIconButton poi-card-down
+              VisualElement disc
+                TsIcon
+              VisualElement hit
+    VisualElement poi-card-guide
+# screen
+UIDocumentRootElement TourStep-container
+  VisualElement ts-guide-root
+# screen
+UIDocumentRootElement SearchUI-container
+  VisualElement search-ui
+    VisualElement search-bottom
+    VisualElement search-top
+      VisualElement search-row
+        TsField search-bar
+          VisualElement box
+            TsIcon glass
+            TextField search-field
+              TextInput unity-text-input
+                TextElement
+            VisualElement tools
+              TsIconButton search-mic
+                VisualElement disc
+                  TsIcon
+                VisualElement hit
+              TsIconButton search-filters
+                VisualElement disc
+                  TsIcon
+                VisualElement hit
+        VisualElement search-trailing
+          TsIconButton main-top-settings
+            VisualElement disc
+              TsIcon
+            VisualElement hit
+          TsIconButton main-top-arstatus
+            VisualElement disc
+              TsIcon
+              TsStatusDot dot
+            VisualElement hit
+# screen
+UIDocumentRootElement AppScreensDocument-container
+  TsGlassSource app-glass
+  VisualElement
+  VisualElement
+  VisualElement
+  VisualElement
+    SystemNoticeDock system-notices
+  VisualElement
+  AzuOnCardView azu-on-card
+    VisualElement azu-on-card-marks
+  VisualElement ar-pop
+  VisualElement azu-world
+  VisualElement mascot-jump
+# screen
+UIDocumentRootElement WorldAidsDocument-container
+  VisualElement chosen-place-guide
+    TsShowFrame
+    EdgeIndicatorView edge-indicator
+      VisualElement edge-glow
+      VisualElement edge-paint
+      VisualElement edge-streak
+      VisualElement edge-arrow
+      VisualElement edge-run-0
+      VisualElement edge-run-1

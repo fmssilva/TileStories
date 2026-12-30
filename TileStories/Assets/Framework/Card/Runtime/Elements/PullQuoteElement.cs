@@ -14,7 +14,6 @@ namespace TileStories.Card
         public TsText Attribution { get; }
         public TsDivider Bar { get; }
 
-        private readonly NavTint _tint;
         private float _leading;
         private ElementRow _row;
         private ElementBindContext _context;
@@ -25,7 +24,7 @@ namespace TileStories.Card
             Mark = CardIconKeys.Glyph(TsIcons.Quote);
             Mark.name = "ts-el-quote-mark";
             Mark.AddToClassList("ts-el-pull-quote__mark");
-            Quote = new CardTextView("ts-el__paragraph", TsText.Block, TsText.Block + "--quote");
+            Quote = new CardTextView("ts-el__paragraph", "quote");
             Quote.Root.AddToClassList("ts-el-pull-quote__words");
             Quote.Root.AddToClassList(ElementStyle.DisplayClass);
             Attribution = new TsText("", "caption") { name = "ts-el-quote-attribution", pickingMode = PickingMode.Ignore };
@@ -36,7 +35,6 @@ namespace TileStories.Card
             Root.Add(Quote.Root);
             Root.Add(Attribution);
             Root.Add(Bar);
-            _tint = new NavTint(Root);
             Root.RegisterCallback<CustomStyleResolvedEvent>(_ =>
             {
                 float leading = ElementStyle.LeadingOf(Root);
@@ -61,7 +59,7 @@ namespace TileStories.Card
             _context = null;
             Quote.Clear();
             Attribution.Words = "";
-            Unpaint();
+            Mark.Ink = null;
         }
 
         private void Show()
@@ -73,15 +71,8 @@ namespace TileStories.Card
             Quote.Bind(GlossaryMarkup.Paragraphs(read.ItemText(_row.Data, BuiltInElements.TextField)), _context.Block?.Glossary);
             Attribution.Words = read.ItemText(_row.Data, BuiltInElements.AttributionField);
             Attribution.style.display = Attribution.Words.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
-            Bar.Colour = BarInkOf(_context.StyleOf(BuiltInElements.ToneStyle, _row), _context.FamilyToken);
-            Unpaint();
-            if (ElementStyle.IsFamilyTone(_row, _context)) _tint.Ink(Mark, _context.FamilyToken);
-        }
-
-        private void Unpaint()
-        {
-            _tint.Clear();
-            Mark.style.color = StyleKeyword.Null;
+            Bar.Ink = BarInkOf(_context.StyleOf(BuiltInElements.ToneStyle, _row), _context.FamilyToken);
+            Mark.Ink = ElementStyle.IsFamilyTone(_row, _context) ? _context.FamilyToken : null;
         }
     }
 }

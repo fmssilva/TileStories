@@ -603,10 +603,10 @@ namespace TileStories.Wall
             var bars = layer.Rows(WorldRow.Bar);
             var bar = bars.FirstOrDefault(b => b.W > b.H);
             var rail = bars.FirstOrDefault(b => b.H > b.W);
-            dock.style.left = Length.Percent(3);
-            dock.style.right = rail.H > 0 && rootW > 0 ? rootW - (float)rail.L + gap : Length.Percent(3);
-            if (rootH <= 0) { dock.style.bottom = Length.Percent(2); dock.style.height = Length.Percent(heightPct); return; }
-            float bottom = bar.W > 0 ? rootH - (float)bar.T + gap : rootH * 0.02f;
+            dock.style.left = gap;
+            dock.style.right = rail.H > 0 && rootW > 0 ? rootW - (float)rail.L + gap : gap;
+            if (rootH <= 0) { dock.style.bottom = gap; dock.style.height = Length.Percent(heightPct); return; }
+            float bottom = bar.W > 0 ? rootH - (float)bar.T + gap : gap;
             float top = layer.Rows(WorldRow.Top).Select(t => (float)(t.T + t.H) + gap).DefaultIfEmpty(0f).Max();
             dock.style.bottom = bottom;
             dock.style.height = Mathf.Max(0f, Mathf.Min(rootH * heightPct / 100f, rootH - bottom - top));

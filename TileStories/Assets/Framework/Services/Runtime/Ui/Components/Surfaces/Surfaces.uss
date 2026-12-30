@@ -35,8 +35,7 @@
 .ts-surf.ts-surf--wash { --surf-face: var(--ts-accent); --surf-face-alpha: var(--ts-surf-tone-wash-alpha); }
 /* the inverse tone carries its ink (valores: --ts-system-ink) to every word on it, so words built on the plate never keep the look's own ink */
 .ts-surf.ts-surf--inverse { --ts-ink: var(--ts-system-ink); --ts-ink-2: var(--ts-system-ink-2); color: var(--ts-system-ink); }
-/* Premium: a raised chosen key inside a round well is the n3 key (level 1); a flat fill (slider, progress) keeps the coloured tone. */
-.ts-style-glass .ts-surf--sunk.ts-surf--size-round > .ts-surf--chosen.ts-surf--raised { --surf-face: var(--ts-surf-glass-tint); --surf-face-alpha: var(--ts-surf-glass-a); }
+/* a chosen key inside a well (segments, switch) is the accent fill with its on-accent ink in the 4 looks (his decision 30 Dec 00h: option 3) */
 .ts-surf.ts-surf--chosen.ts-surf--hue-about { --surf-face: var(--ts-family-about); }
 .ts-surf.ts-surf--chosen.ts-surf--hue-stories { --surf-face: var(--ts-family-stories); }
 .ts-surf.ts-surf--chosen.ts-surf--hue-media { --surf-face: var(--ts-family-media); }
@@ -300,7 +299,8 @@
 .ts-style-balloons.ts-fmt-tablet-l .ts-backdrop--figure > .ts-hills > .ts-hill { top: 27%; left: -8%; right: -8%; }
 .ts-style-balloons.ts-fmt-tablet-l .ts-backdrop--figure > .ts-hills > .ts-hill--back { top: 24%; }
 .ts-style-balloons.ts-fmt-phone-l .ts-backdrop--figure > .ts-hills > .ts-hill--back { top: 14%; }
-.ts-style-balloons .ts-over-content { --ts-surf-panel: var(--ts-surf-glass-tint); }
+/* Playful: chrome over content (bars, the sheet: TsSurface.ChromeClass) and the kit's over-content pages wear the glass tint */
+.ts-style-balloons .ts-chrome, .ts-style-balloons .ts-over-content { --ts-surf-panel: var(--ts-surf-glass-tint); }
 
 .ts-textpanel { padding: var(--ts-textpanel-pad-top) var(--ts-textpanel-pad-x) var(--ts-textpanel-pad-x) var(--ts-textpanel-pad-x); }
 .ts-textpanel > .ts-textpanel__grabber { position: absolute; top: 0; left: 50%; translate: -50% 0; }

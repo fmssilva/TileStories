@@ -1,6 +1,9 @@
 // The POI Detail Card's Phase A harness: one gallery entry at once.
-// Assets/Dev/CardGallery (not in Build Settings): one CardGalleryDefinitions entry on the real PoiCardSheetView in a phone-width frame; Left / Right step the entries in Play Mode, X or a drag below peek closes, Space reopens; CardGalleryTests drive Show(index). PlaceMedia: the media set ShowPoi gives; a tile's or a story picture's tap lands in OpenedMedia (no Media service here).
+// Assets/Dev/CardGallery (not in Build Settings): one CardGalleryDefinitions entry on the real PoiCardSheetView over the whole screen, as the app hosts it; Left / Right step the entries in Play Mode, X or a drag below peek closes, Space reopens; CardGalleryTests drive Show(index). PlaceMedia: the media set ShowPoi gives; a tile's or a story picture's tap lands in OpenedMedia (no Media service here).
 // Pictures, words and the card's memory are made in memory (no wall folder); the AR placement has no world container here, so it places nothing (U-MD-3D-WORLD).
+// AsTheApp: the app's own parts around the card (demo = app, U-KIT-LAYERS-2): the head's map and ⌄ at the card's place (CardFlowHeader, as
+// PoiCardHost.FlowChanged shows it), the guide's panel over the hero at Half and Full (GuidePanelView, as GuidePanelHost puts it) holding Azu,
+// so the bar's lit Guide is the ✦ (AvatarSlots, one Azu).
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
@@ -72,13 +75,8 @@ namespace TileStories.Card
             Wall.StretchToParentSize();
             root.Add(Wall);
             ShowWall(Resources.Load<Texture2D>(StockWall));
-            Frame = new VisualElement { name = "card-gallery-frame", pickingMode = PickingMode.Ignore };
-            Frame.style.position = Position.Absolute;
-            Frame.style.top = 0;
-            Frame.style.bottom = 0;
-            Frame.style.width = document.panelSettings.referenceResolution.x;
-            Frame.style.left = new Length(50, LengthUnit.Percent);
-            Frame.style.translate = new Translate(new Length(-50, LengthUnit.Percent), 0);
+            Frame = new VisualElement { name = "card-gallery-frame", pickingMode = PickingMode.Ignore }; // the screen, as the app's card host
+            Frame.StretchToParentSize();
             root.Add(Frame);
             Sheet = new PoiCardSheetView(Frame, BlockRegistry.Shared, CardStyleSheets.InOrder(cardStyle, blockStyles));
             Sheet.Root.style.transitionDuration = new StyleList<TimeValue>(new System.Collections.Generic.List<TimeValue> { new TimeValue(0f) });
@@ -87,6 +85,7 @@ namespace TileStories.Card
             PreviewStage = GetComponent<MediaPreviewStage>() != null ? GetComponent<MediaPreviewStage>() : gameObject.AddComponent<MediaPreviewStage>();
             PreviewService = new MediaPreviewService(PreviewStage, () => Media);
             ArPlacementService = new ArPlacementService(ArWall, () => Media, null);
+            Sheet.StopChanged += _ => ShowAsTheApp();
             Sheet.CloseRequested += () =>
             {
                 Sheet.Hide();
@@ -145,7 +144,43 @@ namespace TileStories.Card
             Sheet.Hide();
             Sheet.Show(stack.Entries, context, SheetStopRule.Stop.Peek, settings.container.half_max_ratio);
             Sheet.SetStop(stop);
+            _placeName = PlaceText.Name(poi, context.At);
+            ShowAsTheApp();
             VideoService.CardShown(poi.id);
+        }
+
+        public bool AsTheApp { get; set; }
+        public TileStories.Guide.GuidePanelView Guide { get; private set; }
+
+        private readonly AvatarSlots _slots = new();
+        private string _placeName = "";
+
+        private void ShowAsTheApp()
+        {
+            if (!AsTheApp || Sheet == null) return;
+            var place = CardFlowRule.Of(Sheet.Stop, false);
+            Sheet.Flow.Show(true, place);
+            Sheet.Slots.Bar.Root.style.display = !CardFlowRule.SectionBarShown(place) ? DisplayStyle.None : StyleKeyword.Null;
+            if (Guide == null)
+            {
+                Guide = new TileStories.Guide.GuidePanelView(TileStories.Guide.GuidePanelPlace.Card) { RoomCap = () => Sheet?.HeroPieceRoom ?? float.NaN };
+                TileStories.Guide.MascotProfile.Dress(Guide.Avatar.Face);
+            }
+            bool up = place == CardFlowRule.Place.Half || place == CardFlowRule.Place.Full;
+            Sheet.SetHeroPiece(up ? Guide : null, Guide.Head, Guide.FocusAsk, true);
+            if (up)
+            {
+                Guide.Show(new TileStories.Guide.GuidePanelState
+                {
+                    PlaceName = _placeName, Minutes = 3,
+                    Context = new TileStories.Guide.AskContext { Screen = TileStories.Guide.AskContextRule.ScreenCard },
+                });
+                Guide.FitCard();
+            }
+            _slots.Clear();
+            _slots.Put(AvatarSlots.Panel, Guide.Avatar);
+            _slots.Put(AvatarSlots.Bar, Sheet.Slots.Bar.Guide);
+            _slots.Hold(up ? Guide.Avatar : Sheet.Slots.Bar.Guide);
         }
 
         private void Update()

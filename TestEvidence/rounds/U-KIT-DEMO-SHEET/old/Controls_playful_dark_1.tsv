@@ -1,0 +1,20 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+Controls_playful_dark_1	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-dark ts-style-balloons ts-accent-marigold ts-roundness-round ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-frames-gen ts-touch-tape ts-touch-post ts-touch-catdot	0	0	390	844	#10173AFF	#00000000	0	-	0	0	0	0
+Controls_playful_dark_1	-	kit-flat	screen		ts-seg ts-seg--regular ts-surf ts-surf--sunk ts-surf--size-round ts-surf--n1 ts-inked ts-seg--selected-fill	16	15	358	44	#00000000	#00000000	0		5	1	0	0
+Controls_playful_dark_1	-	kit-v8	screen	segment-1	unity-text-element ts-seg__item ts-seg__item--on ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-inked ts-surf--n3	136	18	118	38	#00000000	#00000000	0		1	1	1	0
+Controls_playful_dark_1	-	kit-flat	screen		ts-seg ts-seg--regular ts-surf ts-surf--sunk ts-surf--size-round ts-surf--n1 ts-inked ts-seg--selected-fill	16	103	358	44	#00000000	#00000000	0		5	1	0	0
+Controls_playful_dark_1	-	kit-v8	screen	segment-0	unity-text-element ts-seg__item ts-seg__item--on ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-inked ts-surf--n3	19	106	176	38	#00000000	#00000000	0		1	1	1	0
+Controls_playful_dark_1	-	kit-flat	screen		ts-seg ts-seg--regular ts-surf ts-surf--sunk ts-surf--size-round ts-surf--n1 ts-inked ts-seg--selected-fill	16	191	358	51	#00000000	#00000000	0		5	1	0	0
+Controls_playful_dark_1	-	kit-v8	screen	segment-0	unity-text-element ts-seg__item ts-seg__item--on ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-inked ts-surf--n3	19	194	117	45	#00000000	#00000000	0		1	1	1	0
+Controls_playful_dark_1	-	by-design	screen	segment-0	unity-text-element ts-seg__item ts-seg__item--on ts-inked	16	286	358	48	#00000000	#3C3A37FF	1		0	0	0	0
+Controls_playful_dark_1	-	by-design	screen	segment-1	unity-text-element ts-seg__item	16	334	358	48	#00000000	#3C3A37FF	1		0	0	0	0
+Controls_playful_dark_1	-	by-design	screen	segment-2	unity-text-element ts-seg__item	16	382	358	48	#00000000	#3C3A37FF	1		0	0	0	0
+Controls_playful_dark_1	-	off	screen	unity-tracker	unity-base-slider__tracker ts-surf ts-surf--size-round ts-surf--sunk ts-surf--n1	16	528	358	10	#00000000	#646464FF	0		5	1	0	0
+Controls_playful_dark_1	-	off	screen	unity-fill	unity-base-slider__fill ts-surf ts-surf--flat ts-surf--chosen ts-surf--size-round ts-surf--n3	16	528	165	10	#00000000	#00000000	0		0	1	0	0
+Controls_playful_dark_1	-	kit-v8	screen	knob	ts-slider__knob ts-surf ts-surf--size-round ts-surf--raised ts-surf--n3	168	519	28	28	#00000000	#00000000	0		3	1	1	0
+Controls_playful_dark_1	-	off	screen	unity-tracker	unity-base-slider__tracker ts-surf ts-surf--size-round ts-surf--sunk ts-surf--n1	16	643	358	10	#00000000	#646464FF	0		5	1	0	0
+Controls_playful_dark_1	-	off	screen	unity-fill	unity-base-slider__fill ts-surf ts-surf--flat ts-surf--chosen ts-surf--size-round ts-surf--n3	16	643	165	10	#00000000	#00000000	0		0	1	0	0
+Controls_playful_dark_1	-	kit-v8	screen	knob	ts-slider__knob ts-surf ts-surf--size-round ts-surf--raised ts-surf--n3	168	634	28	28	#00000000	#00000000	0		3	1	1	0
+Controls_playful_dark_1	-	off	screen	unity-tracker	unity-base-slider__tracker ts-surf ts-surf--size-round ts-surf--sunk ts-surf--n1	16	746	358	10	#00000000	#646464FF	0		5	1	0	0
+Controls_playful_dark_1	-	off	screen	unity-fill	unity-base-slider__fill ts-surf ts-surf--flat ts-surf--chosen ts-surf--size-round ts-surf--n3	16	746	107	10	#00000000	#00000000	0		0	1	0	0
+Controls_playful_dark_1	-	kit-v8	screen	knob	ts-slider__knob ts-surf ts-surf--size-round ts-surf--raised ts-surf--n3	115	737	28	28	#00000000	#00000000	0		3	1	1	0

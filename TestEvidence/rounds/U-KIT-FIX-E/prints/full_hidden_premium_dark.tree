@@ -1,0 +1,140 @@
+# screen
+UIDocumentRootElement TimeControl-container
+  VisualElement ts-time-root
+    Button ts-time-entry "Through time"
+# screen
+UIDocumentRootElement WorldAidsDocument-container
+# screen
+UIDocumentRootElement TourStep-container
+  VisualElement ts-guide-root
+# screen
+UIDocumentRootElement SearchUI-container
+  VisualElement search-ui
+    VisualElement search-bottom
+# screen
+UIDocumentRootElement PoiCard-container
+  TsSheet poi-card-layer
+    VisualElement poi-card
+      TsScroll poi-card-stack
+        VisualElement unity-content-and-vertical-scroll-container
+          VisualElement unity-content-viewport
+            VisualElement unity-content-container
+      VisualElement poi-card-bottom
+        VisualElement poi-card-footer
+      VisualElement poi-card-handle
+      VisualElement poi-card-header
+      TsTopBar poi-card-flow
+        VisualElement ts-topbar-top
+        VisualElement ts-topbar-row
+          TsIconButton poi-card-close
+            VisualElement disc
+              TsIcon
+            VisualElement hit
+          VisualElement ts-topbar-head
+            TsText ts-topbar-title
+    VisualElement poi-card-guide
+# screen
+UIDocumentRootElement AppScreensDocument-container
+  TsGlassSource app-glass
+  VisualElement
+  VisualElement
+    TsScreen md-item
+      VisualElement md-item-page
+        TsGlassSource full-ground
+        VisualElement column
+          TsPanel item-block
+            VisualElement stage
+              VisualElement md-picture
+                TsMediaFrame frame
+                  VisualElement frame
+                    TsMaskedImage picture
+                TsPointLayer points
+                  TsShowFrame chosen
+                  TsPointMarker point-1
+                    TsText disc "1"
+                  TsPointMarker point-2
+                    TsText disc "2"
+              VisualElement animation
+            VisualElement over
+            TsCommandRows commands
+              VisualElement item-floor
+              VisualElement all-floor
+                VisualElement all
+                  TsIconButton slot-animate
+                    VisualElement disc
+                      TsAnimatedIcon
+                    VisualElement hit
+                    TsText "Animate · 3"
+                  TsIconButton slot-compose
+                    VisualElement disc
+                      TsAnimatedIcon
+                    VisualElement hit
+                    TsText "Compose"
+                  TsIconButton slot-on_the_wall
+                    VisualElement disc
+                      TsAnimatedIcon
+                    VisualElement hit
+                    TsText "On the wall"
+                  TsIconButton slot-full
+                    VisualElement disc
+                      TsIcon
+                      TsStatusDot dot
+                        TsIcon mark
+                    VisualElement hit
+                    TsText "Full"
+          TsItemBar item-bar
+            TsPanel frame
+              VisualElement content
+                TsAvatarButton guide
+                  VisualElement ring
+                  VisualElement disc
+                    VisualElement face
+                VisualElement thumbs
+                  TsPressable thumb-0
+                    VisualElement picture
+                  TsPressable thumb-1
+                    VisualElement picture
+                    TsBadge mark
+                      TsText words "0:55"
+                  TsPressable thumb-2
+                    VisualElement picture
+                    TsIcon mark
+                  TsPressable thumb-3
+                    VisualElement picture
+                TsText count "1 of 4"
+        TsChevron full-up
+          TsIconButton button
+            VisualElement disc
+              TsIcon
+            VisualElement hit
+      TsPanelBar ts-topbar-band
+        TsTopBar ts-topbar
+          VisualElement ts-topbar-top
+          VisualElement ts-topbar-row
+            TsIconButton ts-topbar-close
+              VisualElement disc
+                TsIcon
+              VisualElement hit
+            VisualElement ts-topbar-head
+              TsText ts-topbar-title "The royal procession"
+              TsText ts-topbar-spare "Photo · 1662"
+            TsIconButton ts-topbar-where
+              VisualElement disc
+                TsIcon
+              VisualElement hit
+            TsChevron ts-topbar-back-chevron
+              TsIconButton ts-topbar-back
+                VisualElement disc
+                  TsIcon
+                VisualElement hit
+  VisualElement
+  VisualElement
+    SystemNoticeDock system-notices
+  VisualElement
+  AzuOnCardView azu-on-card
+    VisualElement azu-on-card-marks
+  VisualElement mascot-jump
+  VisualElement ar-pop
+  VisualElement azu-world
+    VisualElement azu-world-figure
+      VisualElement

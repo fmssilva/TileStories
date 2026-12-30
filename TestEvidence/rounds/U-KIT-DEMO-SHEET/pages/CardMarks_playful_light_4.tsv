@@ -1,0 +1,12 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+CardMarks_playful_light_4	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-light ts-style-balloons ts-accent-marigold ts-roundness-round ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-frames-gen ts-touch-tape ts-touch-post ts-touch-catdot	0	0	390	844	#F4F0E8FF	#00000000	0	-	0	0	0	0
+CardMarks_playful_light_4	-	kit-flat	screen	marks-panel-tilted	ts-panel ts-panel--solid ts-surface ts-surface--solid ts-surface--size-m ts-surface--hand ts-panel--tilted	45	46	299	63	#00000000	#D9D2C6FF	0		0	1	0	0
+CardMarks_playful_light_4	-	by-design	screen	marks-sample	ts-status-dot ts-status-dot--sample ts-beside__mark	121	141	44	44	#1F3F8FFF	#67658AFF	1	-	0	0	0	0
+CardMarks_playful_light_4	-	by-design	screen	marks-initials	unity-text-element ts-avbtn ts-avbtn--s ts-avbtn--initials ts-avbtn--normal ts-beside__mark	79	407	44	44	#00000000	#00000000	0	control	3	1	0	0
+CardMarks_playful_light_4	-	kit-flat	screen	disc	ts-avbtn__disc	79	407	44	44	#F4F0E899	#1E3A8AFF	2	-	0	0	0	0
+CardMarks_playful_light_4	-	kit-flat	screen		ts-bubble ts-bubble--solid ts-surface ts-surface--card ts-surface--size-m ts-bubble--tail-none ts-bubble--plain	86	550	179	86	#00000000	#D9D2C6FF	0		0	1	0	0
+CardMarks_playful_light_4	-	kit-flat	screen		ts-bubble ts-bubble--solid ts-surface ts-surface--card ts-surface--size-m ts-bubble--tail-none ts-bubble--mine ts-surf ts-surf--size-m ts-surf--flat ts-surf--chosen ts-surf--n1	175	644	130	47	#00000000	#D9D2C6FF	0		0	1	0	0
+CardMarks_playful_light_4	-	kit-v8	screen		unity-text-element ts-choice__opt ts-choice__opt--wrong ts-surf ts-surf--raised ts-surf--size-m ts-surf--n2	16	735	358	48	#00000000	#00000000	0		4	1	1	0
+CardMarks_playful_light_4	-	by-design	screen		ts-choice__mark ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n3 ts-surf--hue-warn ts-inked	334	747	24	24	#00000000	#00000000	0		2	1	0	0
+CardMarks_playful_light_4	-	kit-v8	screen		unity-text-element ts-choice__opt ts-choice__opt--right ts-surf ts-surf--raised ts-surf--size-m ts-surf--n2	16	791	358	48	#00000000	#00000000	0		4	1	1	0
+CardMarks_playful_light_4	-	by-design	screen		ts-choice__mark ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n3 ts-surf--hue-ok ts-inked	334	803	24	24	#00000000	#00000000	0		2	1	0	0

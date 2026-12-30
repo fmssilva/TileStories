@@ -1,0 +1,82 @@
+# screen
+UIDocumentRootElement ComponentGallery-container
+  VisualElement
+    ScrollView
+      VisualElement unity-content-and-vertical-scroll-container
+        VisualElement unity-content-viewport
+          VisualElement unity-content-container
+            VisualElement
+              TsText "CONTROLS"
+              TsText "Segmented"
+              TsText "One of a few · tap"
+              TsSegmented
+                TsPressable segment-0
+                  TsText words "Then"
+                TsPressable segment-1
+                  TsText words "Both"
+                TsPressable segment-2
+                  TsText words "Now"
+              TsText "Two"
+              TsSegmented
+                TsPressable segment-0
+                  TsText words "Light"
+                TsPressable segment-1
+                  TsText words "Dark"
+              TsText "Long words: a word wraps"
+              TsSegmented
+                TsPressable segment-0
+                  TsText words "Português (Portugal)"
+                TsPressable segment-1
+                  TsText words "Phone"
+                TsPressable segment-2
+                  TsText words "English"
+              TsText "A word that does not fit"
+              TsSegmented
+                TsPressable segment-0
+                  TsIcon check
+                  TsText words "Internacionalização"
+                TsPressable segment-1
+                  TsIcon check
+                  TsText words "Phone"
+                TsPressable segment-2
+                  TsIcon check
+                  TsText words "English"
+              TsText "Slider"
+              TsSlider
+                VisualElement head
+                  TsText label "Then ⇄ Now"
+                  TsText value "46%"
+                Slider track
+                  VisualElement
+                    VisualElement unity-drag-container
+                      VisualElement unity-tracker
+                        VisualElement unity-fill
+                      VisualElement unity-dragger
+                        VisualElement knob
+              TsText "With marks (F8)"
+              TsSlider
+                VisualElement head
+                  TsText label "Your guess"
+                  TsText value "1684"
+                Slider track
+                  VisualElement
+                    VisualElement unity-drag-container
+                      VisualElement unity-tracker
+                        VisualElement unity-fill
+                      VisualElement unity-dragger
+                        VisualElement knob
+                      VisualElement pin
+                        TsText "1755"
+                VisualElement ends
+                  TsText "1500"
+                  TsText "1800"
+              TsSlider
+                VisualElement head
+                  TsText label "Its value hidden"
+                Slider track
+                  VisualElement
+                    VisualElement unity-drag-container
+                      VisualElement unity-tracker
+                        VisualElement unity-fill
+                      VisualElement unity-dragger
+                        VisualElement knob

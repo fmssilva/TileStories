@@ -1,0 +1,9 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+Sheet_playful_light_4	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-light ts-style-balloons ts-accent-marigold ts-roundness-round ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-frames-gen ts-touch-tape ts-touch-post ts-touch-catdot	0	0	390	844	#F4F0E8FF	#00000000	0	-	0	0	0	0
+Sheet_playful_light_4	-	by-design	screen		cg-pic	0	-157	390	504	#00000000	#00000000	0	-	0	0	0	0
+Sheet_playful_light_4	-	kit-flat	screen	surface	ts-sheet ts-sheet--dock ts-sheet--no-row	0	120	390	227	#F4F0E899	#D9D2C6FF	0		0	1	0	0
+Sheet_playful_light_4	-	by-design	screen		cg-pic	0	431	390	504	#00000000	#00000000	0	-	0	0	0	0
+Sheet_playful_light_4	-	kit-flat	screen	surface	ts-sheet ts-sheet--dock	0	746	390	189	#F4F0E899	#D9D2C6FF	0		0	1	0	0
+Sheet_playful_light_4	-	kit-flat	screen	md10-wall-seg	ts-seg ts-seg--selected-auto ts-seg--compact ts-surf ts-surf--sunk ts-surf--size-round ts-surf--n1 ts-inked	16	764	216	40	#00000000	#00000000	0		5	1	0	0
+Sheet_playful_light_4	-	kit-v8	screen	segment-0	unity-text-element ts-seg__item ts-seg__item--on ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-inked ts-surf--n3	16	764	73	40	#00000000	#00000000	0		2	1	1	0
+Sheet_playful_light_4	-	kit-v8	screen	box	ts-field ts-field--button ts-field--content ts-field--compact ts-surf ts-surf--raised ts-surf--size-round ts-inked ts-surf--n2	244	764	130	40	#00000000	#00000000	0		4	1	1	0

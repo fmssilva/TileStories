@@ -50,7 +50,7 @@ namespace TileStories.Services
 
         public static bool ShowsFace(bool slotOut) => !slotOut;
 
-        public const float OutContrast = 3.4f;
+        public static float OutContrast => KitTheme.Number("--ts-cmp-avatar-badge-contrast");
         public static float OutInkAlpha(Color ink, Color disc)
         {
             disc.a = 1f;

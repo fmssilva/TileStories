@@ -1,0 +1,233 @@
+# screen
+UIDocumentRootElement ComponentGallery-container
+  VisualElement
+    VisualElement level4
+      TsGlassSource wall
+      TsTopBar topbar
+        VisualElement ts-topbar-top
+        VisualElement ts-topbar-row
+          TsIconButton ts-topbar-close
+            VisualElement disc
+              TsIcon
+            VisualElement hit
+          VisualElement ts-topbar-head
+            TsText ts-topbar-title "The Ribeira Palace"
+          TsIconButton
+            VisualElement disc
+              TsIcon
+            VisualElement hit
+          TsIconButton
+            VisualElement disc
+              TsIcon
+            VisualElement hit
+        VisualElement ts-topbar-search
+          TsField search
+            VisualElement box
+              TsIcon glass
+              TextField input
+                TextInput unity-text-input
+                  TextElement
+              VisualElement tools
+                TsIconButton
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+          TsIconButton
+            VisualElement disc
+              TsIcon
+            VisualElement hit
+          TsIconButton
+            VisualElement disc
+              TsIcon
+            VisualElement hit
+      TsFilterPanel panel
+        TsText ts-filters-title "MEDIA"
+        VisualElement ts-filters-inner
+          VisualElement ts-filters-head
+            TsSegmented segmented
+              TsPressable segment-0
+                TsIcon check
+                TsText words "Grid"
+              TsPressable segment-1
+                TsText words "Timeline"
+            TsField field
+              VisualElement box
+                VisualElement tools
+                VisualElement words-box
+                  TsText words "<b>All</b> · 12"
+                TsIcon filter
+          VisualElement ts-filters-body
+            SubRowView rows
+              VisualElement row
+                ScrollView subrow-slide
+                  VisualElement unity-content-and-vertical-scroll-container
+                    VisualElement unity-content-viewport
+                      VisualElement unity-content-container
+                        VisualElement subs
+                          TsIconButton
+                            VisualElement disc
+                              TsIcon
+                            VisualElement hit
+                            TsText "All"
+                          TsIconButton
+                            VisualElement disc
+                              TsIcon
+                            VisualElement hit
+                            TsText "3D"
+                          TsIconButton
+                            VisualElement disc
+                              TsIcon
+                            VisualElement hit
+                            TsText "360°"
+                          TsIconButton
+                            VisualElement disc
+                              TsIcon
+                            VisualElement hit
+                            TsText "Animations"
+                          TsIconButton
+                            VisualElement disc
+                              TsIcon
+                            VisualElement hit
+                            TsText "Then & now"
+                VisualElement periods
+                  VisualElement keys
+                    TsPressable period-key-0
+                      TsText "MEDIEVAL"
+                    TsPressable period-key-1
+                      TsText "THE PALACE"
+                    TsPressable period-key-2
+                      TsText "POMBALINE"
+                    TsPressable period-key-3
+                      TsText "MODERN"
+                  VisualElement dots
+                    VisualElement track
+                      TsDivider track-line
+                    TsPressable period-dot-0
+                      VisualElement dot-cell
+                        TsStatusDot dot
+                      VisualElement stop-line
+                        TsText "1128"
+                    TsPressable period-dot-1
+                      VisualElement dot-cell
+                        TsStatusDot dot
+                      VisualElement stop-line
+                        TsText "1700"
+                    TsPressable period-dot-2
+                      VisualElement dot-cell
+                        TsStatusDot dot
+                          TsRing
+                      VisualElement stop-line
+                        TsText "1755"
+                        TsIcon
+                    TsPressable period-dot-3
+                      VisualElement dot-cell
+                        TsStatusDot dot
+                      VisualElement stop-line
+                        TsText "1800"
+                    TsPressable period-dot-4
+                      VisualElement dot-cell
+                        TsStatusDot dot
+                      VisualElement stop-line
+                        TsText "Today"
+                  VisualElement inner
+                    TsText inner-title "1 NOVEMBER 1755 · 4"
+                    VisualElement inner-body
+                      VisualElement track
+                        TsDivider track-line
+                      TsPressable
+                        VisualElement dot-cell
+                          TsStatusDot dot
+                        VisualElement stop-line
+                          TsText "9:40"
+                      TsPressable
+                        VisualElement dot-cell
+                          TsStatusDot dot
+                            TsRing
+                        VisualElement stop-line
+                          TsText "10:00"
+                      TsPressable
+                        VisualElement dot-cell
+                          TsStatusDot dot
+                        VisualElement stop-line
+                          TsText "11:00"
+                      TsPressable
+                        VisualElement dot-cell
+                          TsStatusDot dot
+                        VisualElement stop-line
+                          TsText "2 Nov"
+                    TsChevron inner-close
+                      TsIconButton button
+                        VisualElement disc
+                          TsIcon
+                        VisualElement hit
+          VisualElement ts-filters-foot
+            TsButton order
+              TsIcon
+              TsText words "Story order"
+            TsText ts-filters-count "12 shown"
+            TsChevron ts-filters-close
+              TsIconButton button
+                VisualElement disc
+                  TsIcon
+                VisualElement hit
+      TsNotice notice
+        TsStatusDot status
+          TsIcon mark
+        VisualElement text
+          TsText words "You're offline"
+          TsText sub "The wall still works."
+        VisualElement actions
+          TsButton act-0
+            TsText words "<u>OK</u>"
+      TsMini live
+        TsLiveGround lights
+          VisualElement live-ground-field
+            VisualElement live-blob-0
+            VisualElement live-blob-1
+            VisualElement live-blob-2
+            VisualElement live-blob-3
+            VisualElement live-blob-4
+          VisualElement live-ground-frost
+        VisualElement mini-row
+          TsAvatarButton azu
+            VisualElement ring
+            VisualElement disc
+              VisualElement face
+          TsPressable mini-open
+            VisualElement
+              TsText mini-eyebrow "SHOWING YOU"
+              TsText mini-title "The tall tower was its T"
+          VisualElement mini-controls
+            TsChevron mini-up
+              TsIconButton button
+                VisualElement disc
+                  TsIcon
+                VisualElement hit
+      TsNavBar navbar
+        VisualElement nav-bar-surface
+        VisualElement nav-bar-body
+        VisualElement nav-bar-row
+          TsPressable nav-bar-item-0
+            VisualElement face
+              VisualElement face-picture
+            TsText "Guide"
+          TsPressable nav-bar-item-1
+            TsIcon
+            TsText "About"
+          TsPressable nav-bar-item-2
+            TsIcon
+            TsText "Stories"
+          TsPressable nav-bar-item-3
+            TsIcon
+            TsText "Media"
+          TsPressable nav-bar-item-4
+            TsIcon
+            TsText "Games"
+          TsPressable nav-bar-item-5
+            TsIcon
+            TsText "Visit"
+        VisualElement nav-bar-disc-blur
+        TsIconButton nav-bar-disc
+          VisualElement disc
+            TsIcon
+          VisualElement hit

@@ -1,0 +1,106 @@
+# screen
+UIDocumentRootElement TourStep-container
+  VisualElement ts-guide-root
+# screen
+UIDocumentRootElement SearchUI-container
+  VisualElement search-ui
+    VisualElement search-bottom
+    VisualElement search-top
+      VisualElement search-row
+        TsField search-bar
+          VisualElement box
+            TsIcon glass
+            TextField search-field
+              TextInput unity-text-input
+                TextElement
+            VisualElement tools
+              TsIconButton search-mic
+                VisualElement disc
+                  TsIcon
+                VisualElement hit
+              TsIconButton search-filters
+                VisualElement disc
+                  TsIcon
+                VisualElement hit
+        VisualElement search-trailing
+          TsIconButton main-top-settings
+            VisualElement disc
+              TsIcon
+            VisualElement hit
+          TsIconButton main-top-arstatus
+            VisualElement disc
+              TsIcon
+              TsStatusDot dot
+            VisualElement hit
+# screen
+UIDocumentRootElement AppScreensDocument-container
+  TsGlassSource app-glass
+  VisualElement main-chrome
+    VisualElement main-foot
+      TsNavBar main-bar
+        VisualElement nav-bar-surface
+        VisualElement nav-bar-body
+        VisualElement nav-bar-row
+          TsPressable nav-bar-item-0
+            TsIcon
+            TsText "Explore"
+          TsPressable nav-bar-item-1
+            TsIcon
+            TsText "Guide"
+          TsPressable nav-bar-item-2
+            TsIcon
+            TsText "You"
+        TsIconButton nav-bar-hi
+          VisualElement disc
+            TsIcon
+          VisualElement hit
+  VisualElement
+  VisualElement
+  VisualElement
+  VisualElement
+    SystemNoticeDock system-notices
+      TsNotice net.notice
+        TsStatusDot status
+          TsIcon mark
+        VisualElement text
+          TsText words "You're offline"
+          TsText sub "Everything on your phone"
+        VisualElement actions
+          TsButton ok
+            TsText words "<u>OK</u>"
+  VisualElement
+  AzuOnCardView azu-on-card
+    VisualElement azu-on-card-marks
+  VisualElement mascot-jump
+  VisualElement ar-pop
+  VisualElement azu-world
+    VisualElement azu-world-figure
+      VisualElement
+# screen
+UIDocumentRootElement TimeControl-container
+  VisualElement ts-time-root
+    Button ts-time-entry "Through time"
+# screen
+UIDocumentRootElement PoiCard-container
+  TsSheet poi-card-layer
+    VisualElement poi-card
+      TsScroll poi-card-stack
+        VisualElement unity-content-and-vertical-scroll-container
+          VisualElement unity-content-viewport
+            VisualElement unity-content-container
+      VisualElement poi-card-bottom
+        VisualElement poi-card-footer
+      VisualElement poi-card-handle
+      VisualElement poi-card-header
+      TsTopBar poi-card-flow
+        VisualElement ts-topbar-top
+        VisualElement ts-topbar-row
+          TsIconButton poi-card-close
+            VisualElement disc
+              TsIcon
+            VisualElement hit
+          VisualElement ts-topbar-head
+            TsText ts-topbar-title
+    VisualElement poi-card-guide
+# screen
+UIDocumentRootElement WorldAidsDocument-container

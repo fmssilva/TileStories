@@ -21,7 +21,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(34f, DisplayFitRule.Size(34f, 330f, new[] { 120f, 200f }), "every word fits: its own size");
             Assert.AreEqual(34f, DisplayFitRule.Size(34f, 0f, new[] { 500f }), "no room measured yet: its own size");
             Assert.AreEqual(34f, DisplayFitRule.Size(34f, 330f, new float[0]), "no words: its own size");
-            CollectionAssert.AreEqual(new[] { "display-xl", "display" }, DisplayFitRule.Roles, "the display roles fit");
+            CollectionAssert.AreEqual(new[] { "display-xl", "display", "hero" }, DisplayFitRule.Roles, "the display roles fit");
         }
     }
 }

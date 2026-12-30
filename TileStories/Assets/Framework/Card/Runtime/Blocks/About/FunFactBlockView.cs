@@ -1,6 +1,6 @@
 // The fun_fact block: one TsPanel per fact, headed «Did you know?».
-// flip (DC-308): a nested panel; a tap turns a fact with a Back (the hint is a text TsButton with the Flip icon), its heading
-// turns it back. postcard: the fact at once on the theme's paper card (TsMaterial frame).
+// flip (DC-308): a nested panel; a tap turns a fact with a Back (the hint is a quiet TsButton with the Flip icon), its heading
+// turns it back. postcard: the fact at once on the kit panel's Postcard role (paper edge, tape and tilt, U-CL-CARD-3).
 using System.Collections.Generic;
 using UnityEngine.UIElements;
 using TileStories.Data;
@@ -59,9 +59,7 @@ namespace TileStories.Card
                 string own = read.ItemText(item, BuiltInBlocks.FunFactHeadingField);
                 fact.Heading.Words = own.Length > 0 ? own : cardHeading;
                 fact.Hint.Words = hint;
-                fact.Box.Kind = flips ? "nested" : "solid";
-                fact.Box.Tilted = !flips;
-                TsMaterial.Wear(fact.Box, flips ? "" : "frame");
+                fact.Box.Postcard = !flips;
                 fact.Text.Bind(paragraphs, context.Glossary);
                 fact.Back.Bind(back, context.Glossary);
                 fact.Turns = back.Count > 0;
@@ -101,9 +99,9 @@ namespace TileStories.Card
         {
             var fact = new Fact
             {
-                Box = new TsPanel("nested"), Heading = new TsText("", "eyebrow"),
-                Text = new CardTextView("card-fun__paragraph", TsText.Block, TsText.Block + "--lead", TsText.Block + "--weight-regular"),
-                Back = new CardTextView("card-fun__paragraph", TsText.Block, TsText.Block + "--lead", TsText.Block + "--weight-regular"),
+                Box = new TsPanel(), Heading = new TsText("", "eyebrow"),
+                Text = new CardTextView("card-fun__paragraph", "fact"),
+                Back = new CardTextView("card-fun__paragraph", "fact"),
             };
             fact.Hint = new TsButton("", clicked: () => OnTap(fact, false)) { Act = TsButton.QuietAct, Icon = TsIcons.Flip };
             fact.HintWords = fact.Hint.Q<TsText>(className: TsButton.Block + "__words");
@@ -114,8 +112,8 @@ namespace TileStories.Card
             fact.Box.Add(fact.Text.Root);
             fact.Box.Add(fact.Back.Root);
             fact.Box.Add(fact.Hint);
-            TsTap.Hook(fact.Box, () => OnTap(fact, false), look: TsTap.Looks.None);
-            TsTap.Hook(fact.Heading, () => OnTap(fact, true), look: TsTap.Looks.None);
+            TsTap.Block(fact.Box, () => OnTap(fact, false));
+            TsTap.Block(fact.Heading, () => OnTap(fact, true));
             return fact;
         }
     }

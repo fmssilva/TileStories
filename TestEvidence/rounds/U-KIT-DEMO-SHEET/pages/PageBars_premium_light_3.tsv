@@ -1,0 +1,20 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+PageBars_premium_light_3	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-light ts-style-glass ts-accent-heritage ts-roundness-soft ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-layered ts-voice-editorial ts-motif-arch ts-buttons-accent ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-glass-vol	0	0	390	844	#F4F0E8FF	#00000000	0	-	0	0	0	0
+PageBars_premium_light_3	-	off	screen		cg-frame cg-shot cg-shot--tall cg-shot--top	16	-204	358	360	#F4F0E8FF	#D9D2C6FF	1	-	0	0	0	0
+PageBars_premium_light_3	-	by-design	screen	cg-scroll-over-0-screen	ts-screen ts-screen--paper	17	-203	356	358	#F8F6F2FF	#00000000	0	-	0	0	0	0
+PageBars_premium_light_3	-	by-design	screen	ts-page-next	unity-text-element ts-page-link ts-page-link--end	33	61	324	60	#00000000	#6F665AFF	2	-	0	0	0	0
+PageBars_premium_light_3	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	301	73	36	36	#00000000	#00000000	0		4	1	0	0
+PageBars_premium_light_3	-	off	screen		cg-frame cg-shot cg-shot--tall cg-shot--top	16	168	358	360	#F4F0E8FF	#D9D2C6FF	1	-	0	0	0	0
+PageBars_premium_light_3	-	by-design	screen	cg-scroll-over-1-screen	ts-screen ts-screen--paper	17	169	356	358	#F8F6F2FF	#00000000	0	-	0	0	0	0
+PageBars_premium_light_3	-	by-design	screen	ts-page-previous	unity-text-element ts-page-link ts-page-foot__card	33	373	324	60	#00000000	#6F665AFF	2	-	0	0	0	0
+PageBars_premium_light_3	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	53	385	36	36	#00000000	#00000000	0		4	1	0	0
+PageBars_premium_light_3	-	by-design	screen	ts-page-next	unity-text-element ts-page-link ts-page-link--end	33	433	324	60	#00000000	#6F665AFF	2	-	0	0	0	0
+PageBars_premium_light_3	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	301	445	36	36	#00000000	#00000000	0		4	1	0	0
+PageBars_premium_light_3	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	31	175	36	36	#00000000	#00000000	0		4	1	1	0
+PageBars_premium_light_3	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	323	175	36	36	#00000000	#00000000	0		4	1	1	0
+PageBars_premium_light_3	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	33	230	54	36	#00000000	#00000000	0		4	1	1	0
+PageBars_premium_light_3	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter ts-chip--on ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n2 ts-inked	95	230	222	36	#00000000	#00000000	0		2	1	1	0
+PageBars_premium_light_3	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	325	230	54	36	#00000000	#00000000	0		4	1	1	0
+PageBars_premium_light_3	-	by-design	screen		cg-pic	16	644	358	220	#00000000	#00000000	0	-	0	0	0	0
+PageBars_premium_light_3	-	kit-v8	screen	surface	ts-sheet ts-sheet--dock ts-sheet--no-row	16	675	358	189	#F4F0E8B2	#D9D2C6FF	1	solid	4	0	1	0
+PageBars_premium_light_3	-	by-design	screen	demo-printed-picture	unity-image ts-stage	16	644	358	220	#00000000	#00000000	0	-	0	0	0	0

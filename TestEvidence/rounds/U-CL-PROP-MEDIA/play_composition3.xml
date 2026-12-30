@@ -1,0 +1,481 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="11" result="Failed(Child)" total="11" passed="10" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-21 14:39:36Z" end-time="2026-12-21 14:44:15Z" duration="279.0303884">
+  <test-suite type="TestSuite" id="3156" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="1824" result="Failed" site="Child" start-time="2026-12-21 14:39:36Z" end-time="2026-12-21 14:44:15Z" duration="279.030388" total="11" passed="10" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="SetUpFixture" id="1052" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="1790" result="Failed" site="Child" start-time="2026-12-21 14:39:36Z" end-time="2026-12-21 14:44:15Z" duration="279.003679" total="11" passed="10" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="9620" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="3151" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="1790" result="Failed" site="Child" start-time="2026-12-21 14:39:36Z" end-time="2026-12-21 14:44:15Z" duration="278.977264" total="11" passed="10" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="3152" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="1790" result="Failed" site="Child" start-time="2026-12-21 14:39:36Z" end-time="2026-12-21 14:44:15Z" duration="278.965706" total="11" passed="10" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="2652" name="CompositionTests" fullname="TileStories.Tests.CompositionTests" classname="TileStories.Tests.CompositionTests" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2026-12-21 14:39:36Z" end-time="2026-12-21 14:40:18Z" duration="41.749020" total="3" passed="2" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Services" />
+            </properties>
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="2653" name="EveryDemoPage_TopBarsAreTsTopBar_TapsAreKitControls_ButtonsWearTheGlass" fullname="TileStories.Tests.CompositionTests.EveryDemoPage_TopBarsAreTsTopBar_TapsAreKitControls_ButtonsWearTheGlass" methodname="EveryDemoPage_TopBarsAreTsTopBar_TapsAreKitControls_ButtonsWearTheGlass" classname="TileStories.Tests.CompositionTests" runstate="Runnable" seed="1185867439" result="Passed" start-time="2026-12-21 14:39:36Z" end-time="2026-12-21 14:40:08Z" duration="31.795827" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2655" name="TheMediaPrints_HoldNoNewComposition" fullname="TileStories.Tests.CompositionTests.TheMediaPrints_HoldNoNewComposition" methodname="TheMediaPrints_HoldNoNewComposition" classname="TileStories.Tests.CompositionTests" runstate="Runnable" seed="1593885512" result="Failed" start-time="2026-12-21 14:40:08Z" end-time="2026-12-21 14:40:12Z" duration="4.883660" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  ## Findings: 40 new, 11 known (allowance with owner and proposal) (composition.md: every new finding names a page and an element)
+  Expected: True
+  But was:  False
+]]></message>
+                <stack-trace><![CDATA[at TileStories.Tests.CompositionTests.TheMediaPrints_HoldNoNewComposition () [0x00092] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Services\Tests\PlayMode\CompositionTests.cs:125
+]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="2654" name="TheTapProbe_SeesAClickHandler" fullname="TileStories.Tests.CompositionTests.TheTapProbe_SeesAClickHandler" methodname="TheTapProbe_SeesAClickHandler" classname="TileStories.Tests.CompositionTests" runstate="Runnable" seed="1001538089" result="Passed" start-time="2026-12-21 14:40:12Z" end-time="2026-12-21 14:40:18Z" duration="5.051049" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1234" name="MediaBestOfPrintsTests" fullname="TileStories.Tests.MediaBestOfPrintsTests" classname="TileStories.Tests.MediaBestOfPrintsTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-21 14:40:18Z" end-time="2026-12-21 14:40:33Z" duration="15.351806" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="AppShell" />
+              <property name="Category" value="Media" />
+            </properties>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 229ms.
+]]></output>
+            <test-suite type="ParameterizedMethod" id="1237" name="Prints_PropMediaG4" fullname="TileStories.Tests.MediaBestOfPrintsTests.Prints_PropMediaG4" classname="TileStories.Tests.MediaBestOfPrintsTests" runstate="Explicit" testcasecount="1" result="Passed" start-time="2026-12-21 14:40:20Z" end-time="2026-12-21 14:40:31Z" duration="10.793143" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <test-case id="1236" name="Prints_PropMediaG4(&quot;final&quot;)" fullname="TileStories.Tests.MediaBestOfPrintsTests.Prints_PropMediaG4(&quot;final&quot;)" methodname="Prints_PropMediaG4" classname="TileStories.Tests.MediaBestOfPrintsTests" runstate="Runnable" seed="1668270073" result="Passed" start-time="2026-12-21 14:40:20Z" end-time="2026-12-21 14:40:31Z" duration="10.781096" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+[Card] default media key not found: azulejo_arch
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=media_best_of variant= value=about
+[GLASS] s25_entries premium_light normal: world True, last render 2.37 ms CPU, renders 2
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=media_best_of variant= value=about
+[GLASS] s25_entries premium_dark normal: world True, last render 2.25 ms CPU, renders 5
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=media_best_of variant= value=about
+[GLASS] s25_entries playful_light normal: world True, last render 2.14 ms CPU, renders 7
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=media_best_of variant= value=about
+[GLASS] s25_entries playful_dark normal: world True, last render 2.28 ms CPU, renders 9
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 38ms.
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestFixture" id="1262" name="MediaGallerySceneTests" fullname="TileStories.Tests.MediaGallerySceneTests" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" testcasecount="53" result="Passed" start-time="2026-12-21 14:40:33Z" end-time="2026-12-21 14:41:24Z" duration="50.760284" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="AppShell" />
+              <property name="Category" value="Media" />
+            </properties>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 35ms.
+]]></output>
+            <test-suite type="ParameterizedMethod" id="1320" name="Prints_PropMedia" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_PropMedia" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Explicit" testcasecount="1" result="Passed" start-time="2026-12-21 14:40:35Z" end-time="2026-12-21 14:41:22Z" duration="47.088173" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <test-case id="1319" name="Prints_PropMedia(&quot;final&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_PropMedia(&quot;final&quot;)" methodname="Prints_PropMedia" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1899135603" result="Passed" start-time="2026-12-21 14:40:35Z" end-time="2026-12-21 14:41:22Z" duration="47.078455" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+[Card] default media key not found: azulejo_arch
+[GLASS] s01_gallery premium_light normal: world True, last render 2.25 ms CPU, renders 11
+[GLASS] s02_filters premium_light normal: world True, last render 2.25 ms CPU, renders 11
+[GLASS] s04_dock premium_light normal: world True, last render 2.25 ms CPU, renders 11
+[GLASS] s05_dock_low premium_light normal: world True, last render 2.25 ms CPU, renders 11
+[GLASS] s01_gallery premium_dark normal: world True, last render 2.53 ms CPU, renders 13
+[GLASS] s02_filters premium_dark normal: world True, last render 2.53 ms CPU, renders 13
+[GLASS] s04_dock premium_dark normal: world True, last render 2.53 ms CPU, renders 13
+[GLASS] s05_dock_low premium_dark normal: world True, last render 2.53 ms CPU, renders 13
+[GLASS] s01_gallery playful_light normal: world True, last render 2.13 ms CPU, renders 16
+[GLASS] s02_filters playful_light normal: world True, last render 2.13 ms CPU, renders 16
+[GLASS] s04_dock playful_light normal: world True, last render 2.13 ms CPU, renders 16
+[GLASS] s05_dock_low playful_light normal: world True, last render 2.13 ms CPU, renders 16
+[GLASS] s01_gallery playful_dark normal: world True, last render 2.34 ms CPU, renders 19
+[GLASS] s02_filters playful_dark normal: world True, last render 2.34 ms CPU, renders 19
+[GLASS] s04_dock playful_dark normal: world True, last render 2.34 ms CPU, renders 19
+[GLASS] s05_dock_low playful_dark normal: world True, last render 2.34 ms CPU, renders 19
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 39ms.
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestFixture" id="1322" name="MediaItemPageSceneTests" fullname="TileStories.Tests.MediaItemPageSceneTests" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Runnable" testcasecount="40" result="Passed" start-time="2026-12-21 14:41:24Z" end-time="2026-12-21 14:42:42Z" duration="78.847492" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="AppShell" />
+              <property name="Category" value="Media" />
+            </properties>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 38ms.
+]]></output>
+            <test-suite type="ParameterizedMethod" id="1331" name="Prints_PropMedia" fullname="TileStories.Tests.MediaItemPageSceneTests.Prints_PropMedia" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Explicit" testcasecount="1" result="Passed" start-time="2026-12-21 14:41:26Z" end-time="2026-12-21 14:41:56Z" duration="30.166153" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <test-case id="1330" name="Prints_PropMedia(&quot;final&quot;)" fullname="TileStories.Tests.MediaItemPageSceneTests.Prints_PropMedia(&quot;final&quot;)" methodname="Prints_PropMedia" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Runnable" seed="1405823023" result="Passed" start-time="2026-12-21 14:41:26Z" end-time="2026-12-21 14:41:56Z" duration="30.154921" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+[GLASS] s06_item premium_light normal: world True, last render 2.31 ms CPU, renders 20
+[GLASS] s13_points premium_light normal: world True, last render 2.31 ms CPU, renders 20
+[GLASS] s15_full premium_light normal: world True, last render 2.31 ms CPU, renders 20
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+[GLASS] s11_then_now premium_light normal: world True, last render 2.31 ms CPU, renders 22
+[GLASS] s06_item premium_dark normal: world True, last render 2.31 ms CPU, renders 23
+[GLASS] s13_points premium_dark normal: world True, last render 2.31 ms CPU, renders 23
+[GLASS] s15_full premium_dark normal: world True, last render 2.31 ms CPU, renders 23
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+[GLASS] s11_then_now premium_dark normal: world True, last render 2.16 ms CPU, renders 25
+[GLASS] s06_item playful_light normal: world True, last render 2.12 ms CPU, renders 26
+[GLASS] s13_points playful_light normal: world True, last render 2.12 ms CPU, renders 26
+[GLASS] s15_full playful_light normal: world True, last render 2.12 ms CPU, renders 26
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+[GLASS] s11_then_now playful_light normal: world True, last render 2.24 ms CPU, renders 28
+[GLASS] s06_item playful_dark normal: world True, last render 2.22 ms CPU, renders 29
+[GLASS] s13_points playful_dark normal: world True, last render 2.22 ms CPU, renders 29
+[GLASS] s15_full playful_dark normal: world True, last render 2.22 ms CPU, renders 29
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+[GLASS] s11_then_now playful_dark normal: world True, last render 2.19 ms CPU, renders 31
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="1335" name="Prints_PropMediaG4" fullname="TileStories.Tests.MediaItemPageSceneTests.Prints_PropMediaG4" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Explicit" testcasecount="1" result="Passed" start-time="2026-12-21 14:41:56Z" end-time="2026-12-21 14:42:11Z" duration="15.490242" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <test-case id="1334" name="Prints_PropMediaG4(&quot;final&quot;)" fullname="TileStories.Tests.MediaItemPageSceneTests.Prints_PropMediaG4(&quot;final&quot;)" methodname="Prints_PropMediaG4" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Runnable" seed="475249661" result="Passed" start-time="2026-12-21 14:41:56Z" end-time="2026-12-21 14:42:11Z" duration="15.475019" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+[GLASS] s23_soon premium_light normal: world True, last render 2.52 ms CPU, renders 35
+[GLASS] s23_soon premium_dark normal: world True, last render 2.42 ms CPU, renders 39
+[GLASS] s23_soon playful_light normal: world True, last render 3.25 ms CPU, renders 41
+[GLASS] s23_soon playful_dark normal: world True, last render 2.17 ms CPU, renders 43
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="1333" name="Prints_PropMediaWall" fullname="TileStories.Tests.MediaItemPageSceneTests.Prints_PropMediaWall" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Explicit" testcasecount="1" result="Passed" start-time="2026-12-21 14:42:11Z" end-time="2026-12-21 14:42:41Z" duration="29.315757" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <test-case id="1332" name="Prints_PropMediaWall(&quot;final&quot;)" fullname="TileStories.Tests.MediaItemPageSceneTests.Prints_PropMediaWall(&quot;final&quot;)" methodname="Prints_PropMediaWall" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Runnable" seed="1992808653" result="Passed" start-time="2026-12-21 14:42:11Z" end-time="2026-12-21 14:42:41Z" duration="29.300641" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+[GLASS] s16_lay premium_light normal: world True, last render 2.42 ms CPU, renders 44
+[GLASS] s17_lost premium_light normal: world True, last render 2.42 ms CPU, renders 44
+[GLASS] s20_link premium_light normal: world True, last render 2.42 ms CPU, renders 44
+[GLASS] s21_guide premium_light normal: world True, last render 2.42 ms CPU, renders 44
+[GLASS] s16_lay premium_dark normal: world True, last render 2.42 ms CPU, renders 44
+[GLASS] s17_lost premium_dark normal: world True, last render 2.42 ms CPU, renders 44
+[GLASS] s20_link premium_dark normal: world True, last render 2.42 ms CPU, renders 44
+[GLASS] s21_guide premium_dark normal: world True, last render 2.42 ms CPU, renders 44
+[GLASS] s16_lay playful_light normal: world True, last render 2.42 ms CPU, renders 44
+[GLASS] s17_lost playful_light normal: world True, last render 2.42 ms CPU, renders 44
+[GLASS] s20_link playful_light normal: world True, last render 2.42 ms CPU, renders 44
+[GLASS] s21_guide playful_light normal: world True, last render 2.42 ms CPU, renders 44
+[GLASS] s16_lay playful_dark normal: world True, last render 2.42 ms CPU, renders 44
+[GLASS] s17_lost playful_dark normal: world True, last render 2.42 ms CPU, renders 44
+[GLASS] s20_link playful_dark normal: world True, last render 2.42 ms CPU, renders 44
+[GLASS] s21_guide playful_dark normal: world True, last render 2.42 ms CPU, renders 44
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 34ms.
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestFixture" id="1390" name="MediaItemTimeSceneTests" fullname="TileStories.Tests.MediaItemTimeSceneTests" classname="TileStories.Tests.MediaItemTimeSceneTests" runstate="Runnable" testcasecount="21" result="Passed" start-time="2026-12-21 14:42:42Z" end-time="2026-12-21 14:43:38Z" duration="55.032867" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="AppShell" />
+              <property name="Category" value="Media" />
+            </properties>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 36ms.
+]]></output>
+            <test-suite type="ParameterizedMethod" id="1400" name="Prints_PropMedia" fullname="TileStories.Tests.MediaItemTimeSceneTests.Prints_PropMedia" classname="TileStories.Tests.MediaItemTimeSceneTests" runstate="Explicit" testcasecount="1" result="Passed" start-time="2026-12-21 14:42:44Z" end-time="2026-12-21 14:43:21Z" duration="37.006198" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <test-case id="1399" name="Prints_PropMedia(&quot;final&quot;)" fullname="TileStories.Tests.MediaItemTimeSceneTests.Prints_PropMedia(&quot;final&quot;)" methodname="Prints_PropMedia" classname="TileStories.Tests.MediaItemTimeSceneTests" runstate="Runnable" seed="1561040334" result="Passed" start-time="2026-12-21 14:42:44Z" end-time="2026-12-21 14:43:21Z" duration="36.995829" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+[GLASS] s07_video premium_light normal: world True, last render 2.22 ms CPU, renders 46
+[GLASS] s08_audio premium_light normal: world True, last render 2.22 ms CPU, renders 46
+[GLASS] s12_animation premium_light normal: world True, last render 2.22 ms CPU, renders 46
+[GLASS] s07_video premium_dark normal: world True, last render 2.22 ms CPU, renders 49
+[GLASS] s08_audio premium_dark normal: world True, last render 2.22 ms CPU, renders 49
+[GLASS] s12_animation premium_dark normal: world True, last render 2.22 ms CPU, renders 49
+[GLASS] s07_video playful_light normal: world True, last render 2.17 ms CPU, renders 52
+[GLASS] s08_audio playful_light normal: world True, last render 2.17 ms CPU, renders 52
+[GLASS] s12_animation playful_light normal: world True, last render 2.17 ms CPU, renders 52
+[GLASS] s07_video playful_dark normal: world True, last render 2.47 ms CPU, renders 55
+[GLASS] s08_audio playful_dark normal: world True, last render 2.47 ms CPU, renders 55
+[GLASS] s12_animation playful_dark normal: world True, last render 2.47 ms CPU, renders 55
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="1398" name="Prints_PropMediaG4" fullname="TileStories.Tests.MediaItemTimeSceneTests.Prints_PropMediaG4" classname="TileStories.Tests.MediaItemTimeSceneTests" runstate="Explicit" testcasecount="1" result="Passed" start-time="2026-12-21 14:43:21Z" end-time="2026-12-21 14:43:36Z" duration="14.253440" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <test-case id="1397" name="Prints_PropMediaG4(&quot;final&quot;)" fullname="TileStories.Tests.MediaItemTimeSceneTests.Prints_PropMediaG4(&quot;final&quot;)" methodname="Prints_PropMediaG4" classname="TileStories.Tests.MediaItemTimeSceneTests" runstate="Runnable" seed="557332590" result="Passed" start-time="2026-12-21 14:43:21Z" end-time="2026-12-21 14:43:36Z" duration="14.242716" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+[GLASS] s22_mini premium_light normal: world True, last render 2.13 ms CPU, renders 59
+[GLASS] s22_mini premium_dark normal: world True, last render 2.17 ms CPU, renders 63
+[GLASS] s22_mini playful_light normal: world True, last render 2.31 ms CPU, renders 66
+[GLASS] s22_mini playful_dark normal: world True, last render 2.09 ms CPU, renders 69
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 36ms.
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestFixture" id="2723" name="OneGlassCensusTests" fullname="TileStories.Tests.OneGlassCensusTests" classname="TileStories.Tests.OneGlassCensusTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-21 14:43:38Z" end-time="2026-12-21 14:44:15Z" duration="37.216215" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Services" />
+            </properties>
+            <test-case id="2724" name="EveryFaceIsTheGlass" fullname="TileStories.Tests.OneGlassCensusTests.EveryFaceIsTheGlass" methodname="EveryFaceIsTheGlass" classname="TileStories.Tests.OneGlassCensusTests" runstate="Runnable" seed="186391477" result="Passed" start-time="2026-12-21 14:43:38Z" end-time="2026-12-21 14:44:15Z" duration="37.198812" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Waits] UntilSettled hit its cap 17 times: SearchSceneFixture's ready wait: 9 markers revealing || TileStories.Tests.MediaBestOfPrintsTests.Prints_PropMediaG4("final") (cap 0.45 s): 0.0,797.0,390.0,47.0,1.00;0.0|0.0,798.0,390.0,844.0,1.00;0.0,798.0,0.0,0.0,1.00;0.0,1658.0,390.0,3892.0,1.00;0.0,5550.0,390.0,1932.0,1.00;0.0,7482.0,390.0,3110.0,1.00;0.0,10592.0,390.0,1579.0,1.00;0.0,12171.0,390.0,1230.0,1.00;0.0,13401.0,390.0,657.0,1.00;0.0,797.0,0.0,0.0,0.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing || TileStories.Tests.MediaGallerySceneTests.Prints_PropMedia("final") (cap 0.45 s): 0.0,798.0,390.0,46.0,1.00;0.0|0.0,799.0,390.0,844.0,1.00;0.0,799.0,0.0,0.0,1.00;0.0,1659.0,390.0,3892.0,1.00;0.0,5551.0,390.0,1932.0,1.00;0.0,7483.0,390.0,3110.0,1.00;0.0,10593.0,390.0,1579.0,1.00;0.0,12172.0,390.0,1230.0,1.00;0.0,13402.0,390.0,657.0,1.00;0.0,798.0,0.0,0.0,0.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.MediaGallerySceneTests.Prints_PropMedia("final") (cap 0.45 s): 0.0,13.0,390.0,831.0,1.00;0.0|0.0,14.0,390.0,466.0,1.00;8.0,400.0,374.0,225.0,1.00;0.0,14.0,0.0,0.0,1.00;0.0,641.0,390.0,4107.0,1.00;0.0,4748.0,390.0,2060.0,1.00;0.0,6808.0,390.0,3165.0,1.00;0.0,9973.0,390.0,1627.0,1.00;0.0,11600.0,390.0,1259.0,1.00;0.0,12859.0,390.0,708.0,1.00;0.0,13.0,0.0,0.0,0.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;0.12| || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 9 markers revealing || TileStories.Tests.MediaItemPageSceneTests.Prints_PropMedia("final") (cap 0.45 s): 0.0,797.0,0.0,0.0,1.00;0.0|0.0,798.0,0.0,0.0,1.00;0.0,798.0,0.0,0.0,1.00;0.0,1658.0,0.0,0.0,1.00;0.0,5550.0,0.0,0.0,1.00;0.0,7482.0,0.0,0.0,1.00;0.0,10592.0,0.0,0.0,1.00;0.0,12171.0,0.0,0.0,1.00;0.0,13401.0,0.0,0.0,1.00;0.0,797.0,0.0,0.0,0.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,0.0,0.0,1.00;1.00| || TileStories.Tests.MediaItemPageSceneTests.Prints_PropMedia("final") (cap 0.45 s): 0.0,797.0,0.0,0.0,1.00;0.0|0.0,798.0,0.0,0.0,1.00;0.0,798.0,0.0,0.0,1.00;0.0,1658.0,0.0,0.0,1.00;0.0,5765.0,0.0,0.0,1.00;0.0,7825.0,0.0,0.0,1.00;0.0,10990.0,0.0,0.0,1.00;0.0,12617.0,0.0,0.0,1.00;0.0,13876.0,0.0,0.0,1.00;0.0,797.0,0.0,0.0,0.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,0.0,0.0,1.00;1.00| || TileStories.Tests.MediaItemPageSceneTests.Prints_PropMediaG4("final") (cap 0.45 s): 0.0,13.0,390.0,831.0,1.00;0.0|0.0,14.0,390.0,466.0,1.00;8.0,400.0,374.0,222.0,1.00;0.0,14.0,0.0,0.0,1.00;0.0,638.0,390.0,3892.0,1.00;0.0,4530.0,390.0,1932.0,1.00;0.0,6462.0,390.0,3110.0,1.00;0.0,9572.0,390.0,1579.0,1.00;0.0,11151.0,390.0,1230.0,1.00;0.0,12381.0,390.0,657.0,1.00;0.0,13.0,0.0,0.0,0.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;0.11| || TileStories.Tests.MediaItemPageSceneTests.Prints_PropMediaG4("final") (cap 0.45 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,225.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,628.0,390.0,4107.0,1.00;0.0,4735.0,390.0,2060.0,1.00;0.0,6795.0,390.0,3165.0,1.00;0.0,9960.0,390.0,1627.0,1.00;0.0,11587.0,390.0,1259.0,1.00;0.0,12846.0,390.0,708.0,1.00;0.0,0.0,0.0,0.0,0.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;0.00| || TileStories.Tests.MediaItemPageSceneTests.Prints_PropMediaG4("final") (cap 0.45 s): 0.0,798.0,390.0,46.0,1.00;0.0|0.0,799.0,390.0,844.0,1.00;0.0,799.0,0.0,0.0,1.00;0.0,1659.0,390.0,4107.0,1.00;0.0,5766.0,390.0,2060.0,1.00;0.0,7826.0,390.0,3165.0,1.00;0.0,10991.0,390.0,1627.0,1.00;0.0,12618.0,390.0,1259.0,1.00;0.0,13877.0,390.0,708.0,1.00;0.0,798.0,0.0,0.0,0.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing || TileStories.Tests.MediaItemTimeSceneTests.Prints_PropMedia("final") (cap 0.45 s): 0.0,797.0,390.0,47.0,1.00;0.0|0.0,798.0,390.0,844.0,1.00;0.0,798.0,0.0,0.0,1.00;0.0,1658.0,390.0,4107.0,1.00;0.0,5765.0,390.0,2060.0,1.00;0.0,7825.0,390.0,3165.0,1.00;0.0,10990.0,390.0,1627.0,1.00;0.0,12617.0,390.0,1259.0,1.00;0.0,13876.0,390.0,708.0,1.00;0.0,797.0,0.0,0.0,0.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 12 markers revealing
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 6 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

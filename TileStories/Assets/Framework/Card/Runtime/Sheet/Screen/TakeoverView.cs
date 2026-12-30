@@ -96,7 +96,7 @@ namespace TileStories.Card
 
         public void ApplyChrome(PageChromeChoice chrome) => Chrome = chrome;
 
-        public void ShowTitle(bool shown) => Bar.SetLook(shown, false);
+        public void ShowTitle(bool shown) { Bar.ShowTitle(shown); Bar.PathOnPicture = false; }
 
         public void Named(CardStrings strings)
         {

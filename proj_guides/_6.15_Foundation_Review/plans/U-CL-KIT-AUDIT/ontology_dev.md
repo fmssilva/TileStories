@@ -3,7 +3,7 @@
 Each section: **mockup first, Unity second** (the same instance on the paired demo page, 4 looks: Premium light, Premium dark, Playful light, Playful dark), then the verdict.
 «sem maquete» = the type is drawn on none of the 11 final screens (`onscreen_types.tsv`); «não construído» = the mock draws it, the demo page does not build it. ✓ only where both images show the same element and they were compared.
 
-Sections: 103 · sem maquete 39 · ≠ corrigir 34 · ✓ igual 18 · 🔴 decisão 11 · não construído 1
+Sections: 103 · sem maquete 38 · ≠ corrigir 34 · ✓ igual 18 · 🔴 decisão 11 ·  1 · não construído 1
 
 ## type:FullBalloonView · FullBalloonView
 ![mockup](review/dev/FullBalloonView_mock.png)
@@ -17,7 +17,7 @@ Diferenças: Map rows ontap0-043/044/046 (reviewer): the ribbons now take the pa
 |---|---|---|
 | A construir o balão aberto no FullBalloonView | the on-tap cluster becomes the AT-250 mock | Recomendado: the decided mock is the open balloon |
 | B manter os balões-pino e mudar a maquete | the mock follows Unity | Não recomendado: reverses a decision |
-Como: compared: the same instances (map rows ontap0-044, ontap0-046, ontap0-043, ontap0-037, ontap0-034, ontap0-036, ontap0-038, ontap0-040), mockup row over Unity row, 4 looks
+Como: compared: the same instances (map rows ontap0-044, ontap0-046, ontap0-040, ontap0-043, ontap0-049, ontap0-037, ontap0-034, ontap0-036), mockup row over Unity row, 4 looks
 Inclui (12): uss:ts-full-balloon, uss:ts-full-balloon__body, uss:ts-full-balloon__line, uss:ts-full-balloon__words, uss:ts-full-balloon__words--ink, uss:ts-full-balloon__words--role-destructive, uss:ts-full-balloon__words--role-guide, uss:ts-full-balloon__words--role-media, uss:ts-full-balloon__words--role-play, uss:ts-full-balloon__words--role-save, uss:ts-full-balloon__words--role-saved, uss:ts-full-balloon__words--role-story
 
 ## type:GuidePanelView · GuidePanelView
@@ -138,7 +138,7 @@ Diferenças: Map rows card0-024..027, chat0-040/041 (reviewer): Premium suggesti
 |---|---|---|
 | A apagar Value | removes the value slot | Recomendado: no use, no mockup |
 | B manter como catálogo | keeps it | Não recomendado: no use |
-Como: compared: the same instances (map rows chat0-043, card0-024, card0-026, card0-027, chat0-042, chat0-040, card0-025, chat0-041), mockup row over Unity row, 4 looks
+Como: compared: the same instances (map rows card0-024, card0-026, card0-027, chat0-042, chat0-040, card0-025, chat0-043, chat0-041), mockup row over Unity row, 4 looks
 Inclui (17): const:Block, const:Kinds, variant:Kind, variant:On, variant:Icon, const:FamilyPrefix, variant:Value, uss:ts-chip, uss:ts-chip--filter, uss:ts-chip--icon-disc, uss:ts-chip--on, uss:ts-chip--suggestion, uss:ts-chip__check, uss:ts-chip__dot, uss:ts-chip__hit, uss:ts-chip__value, uss:ts-chip__words
 
 ## type:TsChipRow · TsChipRow
@@ -604,10 +604,10 @@ Inclui (13): const:LayerClass, const:HeadToken, const:TailToken, const:Underline
 ## type:TsRing · TsRing
 ![mockup](review/dev/TsRing_mock.png)
 
-![unity](crops/sheets/type_TsRing_unity.png)
+![unity](review/dev/TsRing_unity.png)
 
-Verdict: sem maquete
-Como: no mockup instance: judged on the code (clients), the demo page and the plan
+Verdict: 
+Como: compared: the same instances (map rows media1-103, media1-008, media1-009, media1-104), mockup row over Unity row, 4 looks
 
 ## type:TsRoughFrame · TsRoughFrame
 ![mockup](review/dev/TsRoughFrame_mock.png)
@@ -838,39 +838,27 @@ Como: compared: the same instances (map rows media0-008, media0-010, bars2-027, 
 Inclui (3): const:Block, const:Chosen, uss:ts-volume
 
 ## tokgroup:faces · Faces: glass, panel, sheet, stack, nested, well, surface, card, scrim, veil
-![mockup](review/dev/tok_faces_mock.png)
 
-![unity](review/dev/tok_faces_unity.png)
-
-Verdict: ✓ igual
+Verdict: ✓ por valor (parity_after.tsv)
 Diferenças: parity_after.tsv: =d 9, =s 12, equal 121, no-mock 4, retired 26 · retired = token retired by AT-261 (one token per role) · no-mock = token without a mock TK value (judged on the type sections)
 Como: compared by value: every token against the mock's TK tables in the 4 looks (parity_after.tsv; =s seen-equal alpha, =d decided ahead with its AT)
 Inclui (14): --ts-app-*, --ts-bg-*, --ts-card-*, --ts-clear-*, --ts-glass-*, --ts-nested-*, --ts-panel-*, --ts-result-*, --ts-scrim-*, --ts-sheet-*, --ts-surface-*, --ts-tint-*, --ts-veil-*, --ts-well-*
 
 ## tokgroup:accent · Accent and role colours
-![mockup](review/dev/tok_accent_mock.png)
 
-![unity](review/dev/tok_accent_unity.png)
-
-Verdict: ✓ igual
+Verdict: ✓ por valor (parity_after.tsv)
 Diferenças: parity_after.tsv: =d 3, equal 105, no-mock 12 · no-mock = token without a mock TK value (judged on the type sections)
 Como: compared by value: every token against the mock's TK tables in the 4 looks (parity_after.tsv; =s seen-equal alpha, =d decided ahead with its AT)
 Inclui (12): --ts-accent-*, --ts-action-*, --ts-correct-*, --ts-cta-*, --ts-danger-*, --ts-gold-*, --ts-positive-*, --ts-role-*, --ts-system-*, --ts-tonal-*, --ts-warning-*, --ts-wrong-*
 
 ## tokgroup:ink · Ink and text colours
-![mockup](review/dev/tok_ink_mock.png)
 
-![unity](review/dev/tok_ink_unity.png)
-
-Verdict: ✓ igual
+Verdict: ✓ por valor (parity_after.tsv)
 Diferenças: parity_after.tsv: equal 56, no-mock 4 · no-mock = token without a mock TK value (judged on the type sections)
 Como: compared by value: every token against the mock's TK tables in the 4 looks (parity_after.tsv; =s seen-equal alpha, =d decided ahead with its AT)
 Inclui (8): --ts-display-*, --ts-eyebrow-*, --ts-highlight-*, --ts-ink-*, --ts-label-*, --ts-link-*, --ts-on-*, --ts-text-*
 
 ## tokgroup:read · Read-along
-![mockup](review/dev/tok_read_mock.png)
-
-![unity](review/dev/tok_read_unity.png)
 
 Verdict: ≠ corrigir
 Diferenças: --ts-read-head/-tail have no mock TK value in parity_after.tsv. The mock's .58/.44 were stored as Unity alpha, which blends in linear and reads paler; AT-261 set light .735/.60 (seen-equal). Dark .24/.18 kept for the 4.5:1 word contrast (LY2-07).
@@ -879,19 +867,13 @@ Como: compared by value: every token against the mock's TK tables in the 4 looks
 Inclui (2): --ts-read-*, --ts-readalong-*
 
 ## tokgroup:type · Type: fonts, families, sizes, formats
-![mockup](review/dev/tok_type_mock.png)
 
-![unity](review/dev/tok_type_unity.png)
-
-Verdict: ✓ igual
+Verdict: ✓ por valor (parity_after.tsv)
 Diferenças: parity_after.tsv: equal 100, no-mock 8, size 4 · size = AT-260 decided: sizes are not targets · no-mock = token without a mock TK value (judged on the type sections)
 Como: compared by value: every token against the mock's TK tables in the 4 looks (parity_after.tsv; =s seen-equal alpha, =d decided ahead with its AT)
 Inclui (4): --ts-family-*, --ts-fmt-*, --ts-font-*, --ts-size-*
 
 ## tokgroup:space · Space, radius, pill, rows, sections
-![mockup](review/dev/tok_space_mock.png)
-
-![unity](review/dev/tok_space_unity.png)
 
 Verdict: sem maquete
 Diferenças: parity_after.tsv: no-mock 12 · no-mock = token without a mock TK value (judged on the type sections)
@@ -899,139 +881,97 @@ Como: no mock value for these tokens
 Inclui (9): --ts-block-*, --ts-head-*, --ts-pill-*, --ts-radius-*, --ts-row-*, --ts-section-*, --ts-space-*, --ts-top-*, --ts-touch-*
 
 ## tokgroup:motion · Motion: durations, easing, springs, stagger
-![mockup](review/dev/tok_motion_mock.png)
 
-![unity](review/dev/tok_motion_unity.png)
-
-Verdict: ✓ igual
+Verdict: ✓ por valor (parity_after.tsv)
 Diferenças: parity_after.tsv: equal 84
 Como: compared by value: every token against the mock's TK tables in the 4 looks (parity_after.tsv; =s seen-equal alpha, =d decided ahead with its AT)
 Inclui (10): --ts-duration-*, --ts-ease-*, --ts-fade-*, --ts-gone-*, --ts-press-*, --ts-scrub-*, --ts-spring-*, --ts-stagger-*, --ts-tap-*, --ts-wow-*
 
 ## tokgroup:volume · Volume and relief: elevation, shadow, depth, lip, rim
-![mockup](review/dev/tok_volume_mock.png)
 
-![unity](review/dev/tok_volume_unity.png)
-
-Verdict: ✓ igual
+Verdict: ✓ por valor (parity_after.tsv)
 Diferenças: parity_after.tsv: =d 1, equal 63
 Como: compared by value: every token against the mock's TK tables in the 4 looks (parity_after.tsv; =s seen-equal alpha, =d decided ahead with its AT)
 Inclui (5): --ts-depth-*, --ts-elevation-*, --ts-lip-*, --ts-rim-*, --ts-shadow-*
 
 ## tokgroup:glint · Glints, shine, glow, halo, light
-![mockup](review/dev/tok_glint_mock.png)
 
-![unity](review/dev/tok_glint_unity.png)
-
-Verdict: ✓ igual
+Verdict: ✓ por valor (parity_after.tsv)
 Diferenças: parity_after.tsv: =d 48, equal 104, no-mock 49 · no-mock = token without a mock TK value (judged on the type sections)
 Como: compared by value: every token against the mock's TK tables in the 4 looks (parity_after.tsv; =s seen-equal alpha, =d decided ahead with its AT)
 Inclui (10): --ts-aurora-*, --ts-glint-*, --ts-glow-*, --ts-halo-*, --ts-light-*, --ts-live-*, --ts-shine-*, uss:ts-celebrate, uss:ts-celebrate__chip, uss:ts-celebrate__stamp
 
 ## tokgroup:hand · Playful hand line: hand, outline, wobble, line, hair, tilt
-![mockup](review/dev/tok_hand_mock.png)
 
-![unity](review/dev/tok_hand_unity.png)
-
-Verdict: ✓ igual
+Verdict: ✓ por valor (parity_after.tsv)
 Diferenças: parity_after.tsv: =d 1, equal 70, no-mock 4 · no-mock = token without a mock TK value (judged on the type sections)
 Como: compared by value: every token against the mock's TK tables in the 4 looks (parity_after.tsv; =s seen-equal alpha, =d decided ahead with its AT)
 Inclui (6): --ts-hair-*, --ts-hand-*, --ts-line-*, --ts-outline-*, --ts-tilt-*, --ts-wobble-*
 
 ## tokgroup:bars · Bars: bar, navbar, topbar, panelbar, itembar, tab, statusrow, chrome
-![mockup](review/dev/tok_bars_mock.png)
 
-![unity](review/dev/tok_bars_unity.png)
-
-Verdict: ✓ igual
+Verdict: ✓ por valor (parity_after.tsv)
 Diferenças: parity_after.tsv: =d 3, equal 131, no-mock 12, retired 24, size 8 · size = AT-260 decided: sizes are not targets · retired = token retired by AT-261 (one token per role) · no-mock = token without a mock TK value (judged on the type sections)
 Como: compared by value: every token against the mock's TK tables in the 4 looks (parity_after.tsv; =s seen-equal alpha, =d decided ahead with its AT)
 Inclui (9): --ts-bar-*, --ts-chrome-*, --ts-commands-*, --ts-itembar-*, --ts-navbar-*, --ts-panelbar-*, --ts-statusrow-*, --ts-tab-*, --ts-topbar-*
 
 ## tokgroup:subrow · Sub-row, periods, era keys, timeline
-![mockup](review/dev/tok_subrow_mock.png)
 
-![unity](review/dev/tok_subrow_unity.png)
-
-Verdict: ✓ igual
+Verdict: ✓ por valor (parity_after.tsv)
 Diferenças: parity_after.tsv: =d 1, =s 1, equal 142, no-mock 64 · no-mock = token without a mock TK value (judged on the type sections)
 Como: compared by value: every token against the mock's TK tables in the 4 looks (parity_after.tsv; =s seen-equal alpha, =d decided ahead with its AT)
 Inclui (4): --ts-era-*, --ts-period-*, --ts-subrow-*, --ts-timeline-*
 
 ## tokgroup:buttons · Buttons and chips
-![mockup](review/dev/tok_buttons_mock.png)
 
-![unity](review/dev/tok_buttons_unity.png)
-
-Verdict: ✓ igual
+Verdict: ✓ por valor (parity_after.tsv)
 Diferenças: parity_after.tsv: =d 11, =s 1, equal 40, no-mock 24, retired 6, size 12 · size = AT-260 decided: sizes are not targets · retired = token retired by AT-261 (one token per role) · no-mock = token without a mock TK value (judged on the type sections)
 Como: compared by value: every token against the mock's TK tables in the 4 looks (parity_after.tsv; =s seen-equal alpha, =d decided ahead with its AT)
 Inclui (8): --ts-button-*, --ts-chevron-*, --ts-chip-*, --ts-choice-*, --ts-chosen-*, --ts-focus-*, --ts-state-*, --ts-tag-*
 
 ## tokgroup:controls · Controls: switch, slider, segmented, track, field, handle
-![mockup](review/dev/tok_controls_mock.png)
 
-![unity](review/dev/tok_controls_unity.png)
-
-Verdict: ✓ igual
+Verdict: ✓ por valor (parity_after.tsv)
 Diferenças: parity_after.tsv: equal 28, no-mock 48 · no-mock = token without a mock TK value (judged on the type sections)
 Como: compared by value: every token against the mock's TK tables in the 4 looks (parity_after.tsv; =s seen-equal alpha, =d decided ahead with its AT)
 Inclui (9): --ts-control-*, --ts-field-*, --ts-grabber-*, --ts-handle-*, --ts-seg-*, --ts-segment-*, --ts-slider-*, --ts-switch-*, --ts-track-*
 
 ## tokgroup:guide · Guide and talk: avatar, bubble, wave, recorder, comet
-![mockup](review/dev/tok_guide_mock.png)
 
-![unity](review/dev/tok_guide_unity.png)
-
-Verdict: ✓ igual
+Verdict: ✓ por valor (parity_after.tsv)
 Diferenças: parity_after.tsv: equal 56
 Como: compared by value: every token against the mock's TK tables in the 4 looks (parity_after.tsv; =s seen-equal alpha, =d decided ahead with its AT)
 Inclui (7): --ts-avatar-*, --ts-bubble-*, --ts-comet-*, --ts-guide-*, --ts-recorder-*, --ts-talk-*, --ts-wave-*
 
 ## tokgroup:wall · Wall, world, on-tap balloons, tape
-![mockup](review/dev/tok_wall_mock.png)
 
-![unity](review/dev/tok_wall_unity.png)
-
-Verdict: ✓ igual
+Verdict: ✓ por valor (parity_after.tsv)
 Diferenças: parity_after.tsv: =d 1, equal 303, no-mock 16, retired 8 · retired = token retired by AT-261 (one token per role) · no-mock = token without a mock TK value (judged on the type sections)
 Como: compared by value: every token against the mock's TK tables in the 4 looks (parity_after.tsv; =s seen-equal alpha, =d decided ahead with its AT)
 Inclui (24): --ts-arch-*, --ts-balloon-*, --ts-best-*, --ts-contact-*, --ts-edge-*, --ts-fullballoon-*, --ts-hills-*, --ts-locate-*, --ts-map-*, --ts-mat-*, --ts-minimap-*, --ts-ontap-*, --ts-path-*, --ts-point-*, --ts-tape-*, --ts-wall-*, --ts-world-*, uss:ts-edge-indicator, uss:ts-edge-indicator__name, uss:ts-edge-indicator__paint, uss:ts-edge-indicator__photo, uss:ts-edge-indicator__photo-clip, uss:ts-edge-indicator__ring, uss:ts-edge-indicator__small
 
 ## tokgroup:media · Media: picture, video, thumb, tile, compare, show frame
-![mockup](review/dev/tok_media_mock.png)
 
-![unity](review/dev/tok_media_unity.png)
-
-Verdict: ✓ igual
+Verdict: ✓ por valor (parity_after.tsv)
 Diferenças: parity_after.tsv: =d 1, equal 53, no-mock 4 · no-mock = token without a mock TK value (judged on the type sections)
 Como: compared by value: every token against the mock's TK tables in the 4 looks (parity_after.tsv; =s seen-equal alpha, =d decided ahead with its AT)
 Inclui (11): --ts-audio-*, --ts-compare-*, --ts-frame-*, --ts-illustration-*, --ts-media-*, --ts-picture-*, --ts-show-*, --ts-thumb-*, --ts-tile-*, --ts-time-*, --ts-video-*
 
 ## tokgroup:messages · Messages: progress, dots, status, notice
-![mockup](review/dev/tok_messages_mock.png)
 
-![unity](review/dev/tok_messages_unity.png)
-
-Verdict: ✓ igual
+Verdict: ✓ por valor (parity_after.tsv)
 Diferenças: parity_after.tsv: equal 8, no-mock 40 · no-mock = token without a mock TK value (judged on the type sections)
 Como: compared by value: every token against the mock's TK tables in the 4 looks (parity_after.tsv; =s seen-equal alpha, =d decided ahead with its AT)
 Inclui (5): --ts-dot-*, --ts-notice-*, --ts-notify-*, --ts-progress-*, --ts-status-*
 
 ## tokgroup:surfaces2 · Backdrop, hero, entry, dock, drawer, open, lean, alpha
-![mockup](review/dev/tok_surfaces2_mock.png)
 
-![unity](review/dev/tok_surfaces2_unity.png)
-
-Verdict: ✓ igual
+Verdict: ✓ por valor (parity_after.tsv)
 Diferenças: parity_after.tsv: equal 184, no-mock 8 · no-mock = token without a mock TK value (judged on the type sections)
 Como: compared by value: every token against the mock's TK tables in the 4 looks (parity_after.tsv; =s seen-equal alpha, =d decided ahead with its AT)
 Inclui (16): --ts-alpha-*, --ts-backdrop-*, --ts-demo-*, --ts-dock-*, --ts-drawer-*, --ts-entry-*, --ts-hero-*, --ts-icon-*, --ts-lean-*, --ts-open-*, --ts-scroll-*, --ts-textpanel-*, uss:ts-pageview, uss:ts-pageview--sheet, uss:ts-pageview__page, uss:ts-pageview__row
 
 ## tokgroup:palette · The palette (--ts-pal-*)
-![mockup](review/dev/tok_palette_mock.png)
-
-![unity](review/dev/tok_palette_unity.png)
 
 Verdict: sem maquete
 Diferenças: no token of the group is in parity_after.tsv (colour/face families only)

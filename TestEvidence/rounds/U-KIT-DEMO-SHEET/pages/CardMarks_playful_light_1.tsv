@@ -1,0 +1,12 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+CardMarks_playful_light_1	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-light ts-style-balloons ts-accent-marigold ts-roundness-round ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-frames-gen ts-touch-tape ts-touch-post ts-touch-catdot	0	0	390	844	#F4F0E8FF	#00000000	0	-	0	0	0	0
+CardMarks_playful_light_1	-	kit-flat	screen	marks-facts-bare	ts-list	16	-61	358	113	#00000000	#00000000	3	-	0	1	0	0
+CardMarks_playful_light_1	-	kit-flat	screen	marks-reading-about	ts-panel ts-panel--solid ts-surface ts-surface--solid ts-surface--size-m ts-surface--hand	71	154	249	74	#00000000	#D9D2C6FF	0		0	1	0	0
+CardMarks_playful_light_1	-	kit-flat	screen	marks-reading-stories	ts-panel ts-panel--solid ts-surface ts-surface--solid ts-surface--size-m ts-surface--hand	71	232	249	74	#00000000	#D9D2C6FF	0		0	1	0	0
+CardMarks_playful_light_1	-	kit-flat	screen	ts-reading-light	ts-reading-light ts-reading-light--still	71	232	249	74	#FFFFFFFF	#00000000	0	-	0	0	0	0
+CardMarks_playful_light_1	-	kit-flat	screen	marks-reading-media	ts-panel ts-panel--solid ts-surface ts-surface--solid ts-surface--size-m ts-surface--hand	71	330	249	74	#00000000	#D9D2C6FF	0		0	1	0	0
+CardMarks_playful_light_1	-	kit-flat	screen	marks-wash-plain-about-family	cg-wash ts-sheet__paper	16	528	96	220	#FFF8ECFF	#00000000	0	-	0	0	0	0
+CardMarks_playful_light_1	-	kit-flat	screen	marks-wash-bands-about-family	cg-wash ts-sheet__paper	124	528	96	220	#FFF8ECFF	#00000000	0	-	0	0	0	0
+CardMarks_playful_light_1	-	kit-flat	screen	marks-wash-fade-about-family	cg-wash ts-sheet__paper	232	528	96	220	#FFF8ECFF	#00000000	0	-	0	0	0	0
+CardMarks_playful_light_1	-	kit-flat	screen	marks-wash-wave-about-family	cg-wash ts-sheet__paper	16	780	96	220	#FFF8ECFF	#00000000	0	-	0	0	0	0
+CardMarks_playful_light_1	-	kit-flat	screen	marks-wash-tiles-about-family	cg-wash ts-sheet__paper	124	780	96	220	#FFF8ECFF	#00000000	0	-	0	0	0	0

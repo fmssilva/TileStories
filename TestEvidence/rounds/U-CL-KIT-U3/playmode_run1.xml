@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="8" result="Failed(Child)" total="8" passed="3" failed="4" inconclusive="0" skipped="1" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-19 01:47:17Z" end-time="2026-12-19 01:47:32Z" duration="14.9471947">
+  <test-suite type="TestSuite" id="8616" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="1796" result="Failed" site="Child" start-time="2026-12-19 01:47:17Z" end-time="2026-12-19 01:47:32Z" duration="14.947195" total="8" passed="3" failed="4" inconclusive="0" skipped="1" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="SetUpFixture" id="6554" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="1762" result="Failed" site="Child" start-time="2026-12-19 01:47:17Z" end-time="2026-12-19 01:47:32Z" duration="14.923190" total="8" passed="3" failed="4" inconclusive="0" skipped="1" asserts="0">
+      <properties>
+        <property name="_PID" value="29992" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="8611" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="1762" result="Failed" site="Child" start-time="2026-12-19 01:47:17Z" end-time="2026-12-19 01:47:32Z" duration="14.897919" total="8" passed="3" failed="4" inconclusive="0" skipped="1" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="8612" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="1762" result="Failed" site="Child" start-time="2026-12-19 01:47:17Z" end-time="2026-12-19 01:47:32Z" duration="14.880689" total="8" passed="3" failed="4" inconclusive="0" skipped="1" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="8075" name="ButtonStatesSceneTests" fullname="TileStories.Tests.ButtonStatesSceneTests" classname="TileStories.Tests.ButtonStatesSceneTests" runstate="Runnable" testcasecount="5" result="Failed" site="Child" start-time="2026-12-19 01:47:17Z" end-time="2026-12-19 01:47:20Z" duration="2.031724" total="5" passed="1" failed="4" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Services" />
+            </properties>
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="8076" name="Cta_TheGoldHaloWithTheLooksGlows_ATouchBigger_NormalAndSelectedUnlit" fullname="TileStories.Tests.ButtonStatesSceneTests.Cta_TheGoldHaloWithTheLooksGlows_ATouchBigger_NormalAndSelectedUnlit" methodname="Cta_TheGoldHaloWithTheLooksGlows_ATouchBigger_NormalAndSelectedUnlit" classname="TileStories.Tests.ButtonStatesSceneTests" runstate="Runnable" seed="1725493869" result="Failed" start-time="2026-12-19 01:47:17Z" end-time="2026-12-19 01:47:18Z" duration="0.736524" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  premium light: CTA: lit = True
+  Expected: True
+  But was:  False
+]]></message>
+                <stack-trace><![CDATA[at TileStories.Tests.ButtonStatesSceneTests.Cta_TheGoldHaloWithTheLooksGlows_ATouchBigger_NormalAndSelectedUnlit () [0x00082] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Services\Tests\PlayMode\ButtonStatesSceneTests.cs:154
+]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="8079" name="PlayfulCtaSelected_OneBoldLine_TheGlowOutside_NoSecondRing" fullname="TileStories.Tests.ButtonStatesSceneTests.PlayfulCtaSelected_OneBoldLine_TheGlowOutside_NoSecondRing" methodname="PlayfulCtaSelected_OneBoldLine_TheGlowOutside_NoSecondRing" classname="TileStories.Tests.ButtonStatesSceneTests" runstate="Runnable" seed="1806719644" result="Failed" start-time="2026-12-19 01:47:18Z" end-time="2026-12-19 01:47:18Z" duration="0.268627" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  playful light: CTA + Selected: the gold glow
+  Expected: not null
+  But was:  null
+]]></message>
+                <stack-trace><![CDATA[at TileStories.Tests.ButtonStatesSceneTests.PlayfulCtaSelected_OneBoldLine_TheGlowOutside_NoSecondRing () [0x000fe] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Services\Tests\PlayMode\ButtonStatesSceneTests.cs:221
+]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="8080" name="Prints_TheStatesPage_InTheFourLooks" fullname="TileStories.Tests.ButtonStatesSceneTests.Prints_TheStatesPage_InTheFourLooks" methodname="Prints_TheStatesPage_InTheFourLooks" classname="TileStories.Tests.ButtonStatesSceneTests" runstate="Runnable" seed="210409160" result="Passed" start-time="2026-12-19 01:47:18Z" end-time="2026-12-19 01:47:19Z" duration="0.493467" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <reason>
+                <message><![CDATA[printed]]></message>
+              </reason>
+            </test-case>
+            <test-case id="8077" name="Selected_TheStrongFace_PremiumTheAccent_PlayfulItsRolesStrongTone" fullname="TileStories.Tests.ButtonStatesSceneTests.Selected_TheStrongFace_PremiumTheAccent_PlayfulItsRolesStrongTone" methodname="Selected_TheStrongFace_PremiumTheAccent_PlayfulItsRolesStrongTone" classname="TileStories.Tests.ButtonStatesSceneTests" runstate="Runnable" seed="2028383625" result="Failed" start-time="2026-12-19 01:47:19Z" end-time="2026-12-19 01:47:19Z" duration="0.261903" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  premium light: Premium (hues off): the accent (AT-25): expected RGBA(0.118, 0.227, 0.541, 1.000), got RGBA(0.000, 0.000, 0.000, 0.000)
+  Expected: less than 0.0599999987f
+  But was:  0.886274517f
+]]></message>
+                <stack-trace><![CDATA[at TileStories.Tests.ButtonStatesSceneTests.Near (UnityEngine.Color expected, UnityEngine.Color actual, System.String what) [0x00000] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Services\Tests\PlayMode\ButtonStatesSceneTests.cs:134
+at TileStories.Tests.ButtonStatesSceneTests.Selected_TheStrongFace_PremiumTheAccent_PlayfulItsRolesStrongTone () [0x0012a] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Services\Tests\PlayMode\ButtonStatesSceneTests.cs:186
+]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="8078" name="TheBarsLitItem_LitIsTheCta_ChosenTooIsTheStrongFaceStillLit" fullname="TileStories.Tests.ButtonStatesSceneTests.TheBarsLitItem_LitIsTheCta_ChosenTooIsTheStrongFaceStillLit" methodname="TheBarsLitItem_LitIsTheCta_ChosenTooIsTheStrongFaceStillLit" classname="TileStories.Tests.ButtonStatesSceneTests" runstate="Runnable" seed="426020832" result="Failed" start-time="2026-12-19 01:47:19Z" end-time="2026-12-19 01:47:20Z" duration="0.261096" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  premium light: lit: the gold halo
+  Expected: not null
+  But was:  null
+]]></message>
+                <stack-trace><![CDATA[at TileStories.Tests.ButtonStatesSceneTests.TheBarsLitItem_LitIsTheCta_ChosenTooIsTheStrongFaceStillLit () [0x00049] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Services\Tests\PlayMode\ButtonStatesSceneTests.cs:201
+]]></stack-trace>
+              </failure>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="8138" name="ElementsLevelSceneTests" fullname="TileStories.Tests.ElementsLevelSceneTests" classname="TileStories.Tests.ElementsLevelSceneTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-19 01:47:20Z" end-time="2026-12-19 01:47:29Z" duration="9.212939" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Services" />
+            </properties>
+            <test-case id="8139" name="Prints_Level3_FourLooks_ThreeWalls" fullname="TileStories.Tests.ElementsLevelSceneTests.Prints_Level3_FourLooks_ThreeWalls" methodname="Prints_Level3_FourLooks_ThreeWalls" classname="TileStories.Tests.ElementsLevelSceneTests" runstate="Explicit" seed="634096312" result="Passed" start-time="2026-12-19 01:47:20Z" end-time="2026-12-19 01:47:29Z" duration="9.207367" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="8195" name="SurfaceLevelSceneTests" fullname="TileStories.Tests.SurfaceLevelSceneTests" classname="TileStories.Tests.SurfaceLevelSceneTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-19 01:47:29Z" end-time="2026-12-19 01:47:32Z" duration="3.632310" total="2" passed="1" failed="0" inconclusive="0" skipped="1" asserts="0">
+            <properties>
+              <property name="Category" value="Services" />
+            </properties>
+            <test-case id="8197" name="Level1_StepsSettle_AndTheN1FacesPaintTheBlurredWall" fullname="TileStories.Tests.SurfaceLevelSceneTests.Level1_StepsSettle_AndTheN1FacesPaintTheBlurredWall" methodname="Level1_StepsSettle_AndTheN1FacesPaintTheBlurredWall" classname="TileStories.Tests.SurfaceLevelSceneTests" runstate="Runnable" seed="1522486012" result="Passed" start-time="2026-12-19 01:47:29Z" end-time="2026-12-19 01:47:32Z" duration="3.628458" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="8196" name="Prints_Level1_FourLooks_ThreeWalls" fullname="TileStories.Tests.SurfaceLevelSceneTests.Prints_Level1_FourLooks_ThreeWalls" methodname="Prints_Level1_FourLooks_ThreeWalls" classname="TileStories.Tests.SurfaceLevelSceneTests" runstate="Explicit" seed="893451979" result="Skipped" label="Explicit" start-time="2026-12-19 01:47:32Z" end-time="2026-12-19 01:47:32Z" duration="0.000280" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <reason>
+                <message><![CDATA[prints]]></message>
+              </reason>
+              <output><![CDATA[[Waits] UntilSettled hit its cap 0 times
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 3 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

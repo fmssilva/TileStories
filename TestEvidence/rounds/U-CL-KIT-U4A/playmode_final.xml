@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="10" result="Failed(Child)" total="10" passed="9" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-19 04:50:46Z" end-time="2026-12-19 04:56:25Z" duration="338.6380275">
+  <test-suite type="TestSuite" id="3118" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="1798" result="Failed" site="Child" start-time="2026-12-19 04:50:46Z" end-time="2026-12-19 04:56:25Z" duration="338.638028" total="10" passed="9" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="SetUpFixture" id="1052" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="1764" result="Failed" site="Child" start-time="2026-12-19 04:50:46Z" end-time="2026-12-19 04:56:25Z" duration="338.599337" total="10" passed="9" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="29992" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="3113" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="1764" result="Failed" site="Child" start-time="2026-12-19 04:50:46Z" end-time="2026-12-19 04:56:25Z" duration="338.566563" total="10" passed="9" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="3114" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="1764" result="Failed" site="Child" start-time="2026-12-19 04:50:46Z" end-time="2026-12-19 04:56:25Z" duration="338.544385" total="10" passed="9" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="2585" name="CommandRowsLayoutTests" fullname="TileStories.Tests.CommandRowsLayoutTests" classname="TileStories.Tests.CommandRowsLayoutTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-19 04:50:46Z" end-time="2026-12-19 04:50:52Z" duration="5.954890" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Services" />
+            </properties>
+            <test-case id="2586" name="TwoTiers_NoDivider_132High_InTheFourLooks" fullname="TileStories.Tests.CommandRowsLayoutTests.TwoTiers_NoDivider_132High_InTheFourLooks" methodname="TwoTiers_NoDivider_132High_InTheFourLooks" classname="TileStories.Tests.CommandRowsLayoutTests" runstate="Runnable" seed="441694194" result="Passed" start-time="2026-12-19 04:50:46Z" end-time="2026-12-19 04:50:52Z" duration="5.932629" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2618" name="ComponentsLevelSceneTests" fullname="TileStories.Tests.ComponentsLevelSceneTests" classname="TileStories.Tests.ComponentsLevelSceneTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-19 04:50:52Z" end-time="2026-12-19 04:51:11Z" duration="19.058919" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Services" />
+            </properties>
+            <test-case id="2620" name="Prints_Level4_FourLooks_ThreeWalls" fullname="TileStories.Tests.ComponentsLevelSceneTests.Prints_Level4_FourLooks_ThreeWalls" methodname="Prints_Level4_FourLooks_ThreeWalls" classname="TileStories.Tests.ComponentsLevelSceneTests" runstate="Explicit" seed="287712164" result="Passed" start-time="2026-12-19 04:50:52Z" end-time="2026-12-19 04:51:07Z" duration="15.008093" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2619" name="TheDemoScreen_OpensOverTheThreeWalls_WithTheKitsBarsAndRows" fullname="TileStories.Tests.ComponentsLevelSceneTests.TheDemoScreen_OpensOverTheThreeWalls_WithTheKitsBarsAndRows" methodname="TheDemoScreen_OpensOverTheThreeWalls_WithTheKitsBarsAndRows" classname="TileStories.Tests.ComponentsLevelSceneTests" runstate="Runnable" seed="1843662041" result="Passed" start-time="2026-12-19 04:51:07Z" end-time="2026-12-19 04:51:11Z" duration="4.026054" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2621" name="DemoPagesGalleryTests" fullname="TileStories.Tests.DemoPagesGalleryTests" classname="TileStories.Tests.DemoPagesGalleryTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-19 04:51:11Z" end-time="2026-12-19 04:55:23Z" duration="251.902288" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Services" />
+            </properties>
+            <test-suite type="ParameterizedMethod" id="2625" name="Prints_KitAudit" fullname="TileStories.Tests.DemoPagesGalleryTests.Prints_KitAudit" classname="TileStories.Tests.DemoPagesGalleryTests" runstate="Explicit" testcasecount="3" result="Passed" start-time="2026-12-19 04:51:11Z" end-time="2026-12-19 04:55:18Z" duration="247.348027" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <test-case id="2622" name="Prints_KitAudit(&quot;before&quot;)" fullname="TileStories.Tests.DemoPagesGalleryTests.Prints_KitAudit(&quot;before&quot;)" methodname="Prints_KitAudit" classname="TileStories.Tests.DemoPagesGalleryTests" runstate="Runnable" seed="967648573" result="Passed" start-time="2026-12-19 04:51:11Z" end-time="2026-12-19 04:52:53Z" duration="101.869507" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Words] no word file holds the key 'Light': the key is shown
+[Words] no word file holds the key 'M': the key is shown
+]]></output>
+              </test-case>
+              <test-case id="2623" name="Prints_KitAudit(&quot;after&quot;)" fullname="TileStories.Tests.DemoPagesGalleryTests.Prints_KitAudit(&quot;after&quot;)" methodname="Prints_KitAudit" classname="TileStories.Tests.DemoPagesGalleryTests" runstate="Runnable" seed="1207120322" result="Passed" start-time="2026-12-19 04:52:53Z" end-time="2026-12-19 04:54:37Z" duration="103.920286" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2624" name="Prints_KitAudit(&quot;demo&quot;)" fullname="TileStories.Tests.DemoPagesGalleryTests.Prints_KitAudit(&quot;demo&quot;)" methodname="Prints_KitAudit" classname="TileStories.Tests.DemoPagesGalleryTests" runstate="Runnable" seed="1759244832" result="Passed" start-time="2026-12-19 04:54:37Z" end-time="2026-12-19 04:55:18Z" duration="41.471402" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="2626" name="SubRowFrame_TheLightCloseSitsOnTheLine_ARealTapClosesTheRow" fullname="TileStories.Tests.DemoPagesGalleryTests.SubRowFrame_TheLightCloseSitsOnTheLine_ARealTapClosesTheRow" methodname="SubRowFrame_TheLightCloseSitsOnTheLine_ARealTapClosesTheRow" classname="TileStories.Tests.DemoPagesGalleryTests" runstate="Runnable" seed="1282966177" result="Passed" start-time="2026-12-19 04:55:18Z" end-time="2026-12-19 04:55:23Z" duration="4.539067" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2663" name="KitV12GalleryTests" fullname="TileStories.Tests.KitV12GalleryTests" classname="TileStories.Tests.KitV12GalleryTests" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2026-12-19 04:55:23Z" end-time="2026-12-19 04:56:25Z" duration="61.541890" total="3" passed="2" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Services" />
+            </properties>
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="2664" name="EveryFrame_WearsTheV12dKinds_AndNothingIsClipped" fullname="TileStories.Tests.KitV12GalleryTests.EveryFrame_WearsTheV12dKinds_AndNothingIsClipped" methodname="EveryFrame_WearsTheV12dKinds_AndNothingIsClipped" classname="TileStories.Tests.KitV12GalleryTests" runstate="Runnable" seed="1396935669" result="Failed" start-time="2026-12-19 04:55:23Z" end-time="2026-12-19 04:55:34Z" duration="11.300664" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  nothing clipped, collapsed or under another control:
+0 DemoSub1 'outline-bold' does not fit its own box on one line
+0 DemoSub1 'outline-bold': the word 'outline-bold' does not fit its box (a collapsed control)
+0 DemoSub1b 'Not now, maybe another day' does not fit its own box on one line
+0 DemoSub1b 'Yes, put the story on the wall' does not fit its own box on one line
+1 DemoSub1 'outline-bold' does not fit its own box on one line
+1 DemoSub1 'outline-bold': the word 'outline-bold' does not fit its box (a collapsed control)
+1 DemoSub1b 'Not now, maybe another day' does not fit its own box on one line
+1 DemoSub1b 'Yes, put the story on the wall' does not fit its own box on one line
+2 DemoSub1 'outline-bold' does not fit its own box on one line
+2 DemoSub1 'outline-bold': the word 'outline-bold' does not fit its box (a collapsed control)
+2 DemoSub1b 'Not now, maybe another day' does not fit its own box on one line
+2 DemoSub1b 'Yes, put the story on the wall' does not fit its own box on one line
+3 DemoSub1 'outline-bold' does not fit its own box on one line
+3 DemoSub1 'outline-bold': the word 'outline-bold' does not fit its box (a collapsed control)
+3 DemoSub1b 'Not now, maybe another day' does not fit its own box on one line
+3 DemoSub1b 'Yes, put the story on the wall' does not fit its own box on one line
+  Expected: <empty>
+  But was:  < "0 DemoSub1 'outline-bold' does not fit its own box on one line", "0 DemoSub1 'outline-bold': the word 'outline-bold' does not fit its box (a collapsed control)", "0 DemoSub1b 'Not now, maybe another day' does not fit its own box on one line", "0 DemoSub1b 'Yes, put the story on the wall' does not fit its own box on one line", "1 DemoSub1 'outline-bold' does not fit its own box on one line", "1 DemoSub1 'outline-bold': the word 'outline-bold' does not fit its box (a collapsed control)", "1 DemoSub1b 'Not now, maybe another day' does not fit its own box on one line", "1 DemoSub1b 'Yes, put the story on the wall' does not fit its own box on one line", "2 DemoSub1 'outline-bold' does not fit its own box on one line", "2 DemoSub1 'outline-bold': the word 'outline-bold' does not fit its box (a collapsed control)"... >
+]]></message>
+                <stack-trace><![CDATA[at TileStories.Tests.KitV12GalleryTests+<EveryFrame_WearsTheV12dKinds_AndNothingIsClipped>d__5.MoveNext () [0x00aac] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Services\Tests\PlayMode\KitV12GalleryTests.cs:132
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="2667" name="Prints_V12" fullname="TileStories.Tests.KitV12GalleryTests.Prints_V12" classname="TileStories.Tests.KitV12GalleryTests" runstate="Explicit" testcasecount="2" result="Passed" start-time="2026-12-19 04:55:34Z" end-time="2026-12-19 04:56:25Z" duration="50.214371" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <test-case id="2665" name="Prints_V12(&quot;before&quot;)" fullname="TileStories.Tests.KitV12GalleryTests.Prints_V12(&quot;before&quot;)" methodname="Prints_V12" classname="TileStories.Tests.KitV12GalleryTests" runstate="Runnable" seed="817243030" result="Passed" start-time="2026-12-19 04:55:34Z" end-time="2026-12-19 04:55:59Z" duration="25.055315" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2666" name="Prints_V12(&quot;after&quot;)" fullname="TileStories.Tests.KitV12GalleryTests.Prints_V12(&quot;after&quot;)" methodname="Prints_V12" classname="TileStories.Tests.KitV12GalleryTests" runstate="Runnable" seed="1150455274" result="Passed" start-time="2026-12-19 04:55:59Z" end-time="2026-12-19 04:56:25Z" duration="25.150347" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Waits] UntilSettled hit its cap 0 times
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 4 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

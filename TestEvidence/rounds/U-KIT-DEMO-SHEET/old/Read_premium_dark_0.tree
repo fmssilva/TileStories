@@ -1,0 +1,106 @@
+# screen
+UIDocumentRootElement ComponentGallery-container
+  VisualElement
+    ScrollView
+      VisualElement unity-content-and-vertical-scroll-container
+        VisualElement unity-content-viewport
+          VisualElement unity-content-container
+            VisualElement
+              TsText "READ-ALONG ON A BLOCK"
+              TsText "Comet: head mid-line 2, "
+              VisualElement
+                VisualElement
+                VisualElement
+                  TsText "LISBON · C. 1500 TO 1755"
+                  TsText "Two hundred and fifty ye"
+                  VisualElement ts-read-along
+                  TsText "For about 250 years the "
+              TsText "Strip 1: the head on "of"
+              VisualElement
+                VisualElement
+                VisualElement
+                  TsText "LISBON · C. 1500 TO 1755"
+                  TsText "Two hundred and fifty ye"
+                  VisualElement ts-read-along
+                  TsText "For about 250 years the "
+              TsText "Strip 2: gliding Portuga"
+              VisualElement
+                VisualElement
+                VisualElement
+                  TsText "LISBON · C. 1500 TO 1755"
+                  TsText "Two hundred and fifty ye"
+                  VisualElement ts-read-along
+                  TsText "For about 250 years the "
+              TsText "Strip 3: "by", the end o"
+              VisualElement
+                VisualElement
+                VisualElement
+                  TsText "LISBON · C. 1500 TO 1755"
+                  TsText "Two hundred and fifty ye"
+                  VisualElement ts-read-along
+                  TsText "For about 250 years the "
+              TsText "Strip 4: the light passe"
+              VisualElement
+                VisualElement
+                VisualElement
+                  TsText "LISBON · C. 1500 TO 1755"
+                  TsText "Two hundred and fifty ye"
+                  VisualElement ts-read-along
+                  TsText "For about 250 years the "
+              TsText "The line said: the tail "
+              VisualElement
+                VisualElement
+                VisualElement
+                  TsText "LISBON · C. 1500 TO 1755"
+                  TsText "Two hundred and fifty ye"
+                  VisualElement ts-read-along
+                  TsText "For about 250 years the "
+            VisualElement
+              TsText "HIGHLIGHT STYLES"
+              TsText "Sentence"
+              VisualElement
+                VisualElement
+                VisualElement
+                  TsText "LISBON · C. 1500 TO 1755"
+                  TsText "Two hundred and fifty ye"
+                  VisualElement ts-read-along
+                  TsText "For about 250 years the "
+              TsText "Fill"
+              VisualElement
+                VisualElement
+                VisualElement
+                  TsText "LISBON · C. 1500 TO 1755"
+                  TsText "Two hundred and fifty ye"
+                  VisualElement ts-read-along
+                  TsText "For about 250 years the "
+              TsText "Word (Reduce Motion: wor"
+              VisualElement
+                VisualElement
+                VisualElement
+                  TsText "LISBON · C. 1500 TO 1755"
+                  TsText "Two hundred and fifty ye"
+                  VisualElement ts-read-along
+                  TsText "For about 250 years the "
+              TsText "Trail 2"
+              VisualElement
+                VisualElement
+                VisualElement
+                  TsText "LISBON · C. 1500 TO 1755"
+                  TsText "Two hundred and fifty ye"
+                  VisualElement ts-read-along
+                  TsText "For about 250 years the "
+              TsText "Trail 14"
+              VisualElement
+                VisualElement
+                VisualElement
+                  TsText "LISBON · C. 1500 TO 1755"
+                  TsText "Two hundred and fifty ye"
+                  VisualElement ts-read-along
+                  TsText "For about 250 years the "
+            VisualElement
+              TsText "CAPTIONS ON DARK GLASS"
+              VisualElement
+                VisualElement
+                VisualElement
+                  VisualElement ts-read-along
+                  TsText "For about 250 years the "

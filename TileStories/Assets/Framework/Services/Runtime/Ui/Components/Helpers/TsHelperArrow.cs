@@ -10,7 +10,8 @@ namespace TileStories.Services
     {
         public const string SizeToken = "--ts-cmp-arrow-cm", LeanToken = "--ts-cmp-arrow-lean", EchoToken = "--ts-cmp-arrow-echo";
         public const string GoldToken = "--ts-wall-mark", ShadowToken = "--ts-cmp-arrow-shadow", InkToken = "--ts-line-ink", ShineToken = "--ts-shine";
-        public const string DropToken = "--ts-cmp-arrow-shadow-drop", FaceShineToken = "--ts-cmp-arrow-face-shine";
+        public const string DropToken = "--ts-cmp-arrow-shadow-drop", FaceShineToken = "--ts-cmp-arrow-face-shine",
+            EdgeToken = "--ts-cmp-arrow-edge", SolidToken = "--ts-cmp-arrow-solid";
         public const float Thick = 0.36f;
         public const float HeadW = 0.8f;
         public const float HeadL = 0.46f;
@@ -61,11 +62,11 @@ namespace TileStories.Services
             int echo = Mathf.Clamp(Mathf.RoundToInt(Number(EchoToken)), 0, 2);
             bool playful = Playful;
             var gold = Colour(GoldToken, default);
-            var edge = playful ? Colour(InkToken, gold) : gold;
-            var key = (len, echo, gold, edge, OutlineFor(playful));
+            var edge = Colour(EdgeToken, gold);
+            var key = (len, echo, gold, edge, Outline);
             if (!key.Equals(_built)) Build(len, echo, gold, playful, key);
             Place(t.At, Quaternion.LookRotation(-face, dir));
-            Wear(edge, Colour(ShineToken, gold), playful ? 1f : Number(SurfaceRule.GlassA)); // Premium: the one glass
+            Wear(edge, Colour(ShineToken, gold), Mathf.Lerp(Number(SurfaceRule.GlassA), 1f, LookNumber(SolidToken))); // Premium: the one glass, Playful solid
             Light(age, gold);
             PlaceShadow(t, dir, face, len);
             Show(true);
@@ -79,7 +80,7 @@ namespace TileStories.Services
             Shapes.Begin();
             Shapes.Outline = key.Item5;
             _copies.Clear();
-            var face = playful ? gold : Color.Lerp(gold, Colour(ShineToken, gold), Number(FaceShineToken));
+            var face = Color.Lerp(gold, Colour(ShineToken, gold), LookNumber(FaceShineToken));
             for (int c = echo; c >= 0; c--)
             {
                 float k = Mathf.Pow(EchoShrink, c), l = len * k;

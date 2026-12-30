@@ -55,7 +55,6 @@ namespace TileStories.Services
             _input.textEdition.hidePlaceholderOnFocus = false;
             _tools.AddToClassList(Block + "__tools");
             _clear = new TsIconButton(TsIcons.Close, clicked: () => Value = "") { Minor = true, name = "clear" };
-            _clear.Context = "field";
             _clear.AddToClassList(Block + "__clear");
             _spinner.AddToClassList(Block + "__spinner");
             _box.Add(_glass);
@@ -244,8 +243,7 @@ namespace TileStories.Services
 
         public TsIconButton AddTool(string icon, string aria, Action clicked = null, bool bare = false)
         {
-            var tool = new TsIconButton(icon, bare ? "plain" : null, clicked: clicked) { Minor = true, tooltip = aria }; // null: the disc's default kind
-            tool.Context = "field";
+            var tool = new TsIconButton(icon, clicked: clicked) { Minor = true, Act = bare ? TsIconButton.QuietAct : TsIconButton.SecondaryAct, tooltip = aria };
             tool.AddToClassList(Block + "__tool");
             _box.AddToClassList(Block + "--tools");
             _tools.Add(tool);
@@ -271,7 +269,7 @@ namespace TileStories.Services
             if (_ask == null) return;
             bool send = FieldLinesRule.SendShown(_input.value);
             _ask.Icon = send ? TsIcons.Send : TsIcons.Mic;
-            _ask.Kind = send ? "main" : null; // null: the disc's default kind
+            _ask.Act = send ? TsIconButton.MainAct : TsIconButton.SecondaryAct;
             _ask.tooltip = AppWords.Get(send ? "vrec_send" : "vrec_mic");
         }
 

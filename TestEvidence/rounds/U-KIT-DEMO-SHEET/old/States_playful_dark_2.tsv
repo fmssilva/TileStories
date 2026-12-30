@@ -1,0 +1,21 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+States_playful_dark_2	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-dark ts-style-balloons ts-accent-marigold ts-roundness-round ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-frames-gen ts-touch-tape ts-touch-post ts-touch-catdot	0	0	390	844	#10173AFF	#00000000	0	-	0	0	0	0
+States_playful_dark_2	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	19	57	44	44	#00000000	#00000000	0		3	1	1	0
+States_playful_dark_2	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	77	52	48	48	#00000000	#00000000	0		5	1	0	0
+States_playful_dark_2	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--hue-about ts-surf--n2	144	57	44	44	#00000000	#00000000	0		1	1	0	0
+States_playful_dark_2	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--hue-about ts-surf--n2	218	52	48	48	#00000000	#00000000	0		3	1	0	0
+States_playful_dark_2	-	kit-v8	screen		unity-text-element ts-btn ts-btn--tonal ts-btn--s ts-btn--role ts-btn--role-guide ts-surf ts-surf--raised ts-surf--size-round ts-surf--n3 ts-inked ts-btn--tight	16	202	100	40	#00000000	#00000000	0		3	1	1	0
+States_playful_dark_2	-	kit-v8	screen		unity-text-element ts-btn ts-btn--tonal ts-btn--s ts-btn--role ts-btn--role-guide ts-btn--cta ts-surf ts-surf--raised ts-surf--size-round ts-surf--n3 ts-inked ts-btn--tight	128	202	100	40	#00000000	#00000000	0		5	1	1	0
+States_playful_dark_2	-	kit-v8	screen		unity-text-element ts-btn ts-btn--tonal ts-btn--s ts-btn--role ts-btn--role-guide ts-btn--strong ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n3 ts-inked ts-btn--tight	240	202	100	40	#00000000	#00000000	0		1	1	1	0
+States_playful_dark_2	-	kit-v8	screen		unity-text-element ts-btn ts-btn--tonal ts-btn--s ts-btn--role ts-btn--role-guide ts-btn--cta ts-btn--strong ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n3 ts-inked ts-btn--tight	16	250	100	40	#00000000	#00000000	0		3	1	1	0
+States_playful_dark_2	-	by-design	screen		cg-pic	16	342	358	133	#00000000	#00000000	0	-	0	0	0	0
+States_playful_dark_2	-	kit-v8	screen		ts-panel ts-panel--glass ts-surface ts-surface--glass ts-surface--size-m ts-surface--hand	28	354	334	109	#020414E0	#060A22FF	0	glass	2	1	1	0
+States_playful_dark_2	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	44	365	48	48	#00000000	#00000000	0		5	1	0	0
+States_playful_dark_2	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	106	370	44	44	#00000000	#00000000	0		3	1	1	0
+States_playful_dark_2	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--hue-media ts-surf--n2	166	370	44	44	#00000000	#00000000	0		1	1	0	0
+States_playful_dark_2	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	226	370	44	44	#00000000	#00000000	0		3	1	1	0
+States_playful_dark_2	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	26	545	338	56	#00000000	#00000000	0		3	1	1	0
+States_playful_dark_2	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--chosen ts-surf--n2	67	525	44	44	#00000000	#00000000	0		1	1	0	0
+States_playful_dark_2	-	kit-v8	screen	disc	ts-ibtn__disc ts-navbar__hi-face ts-surf ts-surf--size-m ts-surf--raised ts-surf--n1	171	529	48	48	#00000000	#00000000	0		5	1	1	0
+States_playful_dark_2	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	26	695	338	56	#00000000	#00000000	0		3	1	1	0
+States_playful_dark_2	-	kit-flat	screen	disc	ts-ibtn__disc ts-navbar__hi-face ts-surf ts-surf--size-round ts-surf--raised ts-surf--chosen ts-surf--n2	171	673	48	48	#00000000	#00000000	0		3	1	0	0

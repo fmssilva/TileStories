@@ -25,8 +25,8 @@ namespace TileStories.Card
             Root = new VisualElement { name = "card-pull-quote" };
             Root.AddToClassList("card-block");
             Root.AddToClassList("card-quote");
-            _serif = new CardTextView("card-quote__paragraph", TsText.Block, TsText.Block + "--title", TsText.Block + "--italic", TsText.Block + "--weight-regular");
-            _minimal = new CardTextView("card-quote__paragraph", TsText.Block, TsText.Block + "--body", TsText.Block + "--italic");
+            _serif = new CardTextView("card-quote__paragraph", "quote-serif");
+            _minimal = new CardTextView("card-quote__paragraph", "quote-minimal");
             _beside = new TsBeside(new TsDivider(TsDivider.Track, true));
             Root.Add(_beside);
             Author = new TsText("", "caption-label");

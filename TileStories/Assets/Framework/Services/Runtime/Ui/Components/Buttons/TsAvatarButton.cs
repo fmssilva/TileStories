@@ -20,7 +20,6 @@ namespace TileStories.Services
         private static float RippleFarA => KitTheme.Number("--ts-avatar-ripple-far-alpha");
         private static float PausedFace => KitTheme.Number("--ts-avatar-paused-face");
         private static float ThinkTurnS => KitTheme.Number("--ts-duration-avatar-think-turn");
-        private const long FrameMs = 33;
 
         private readonly VisualElement _disc = new() { name = "disc", pickingMode = PickingMode.Ignore };
         private readonly VisualElement _ring = new() { name = "ring", pickingMode = PickingMode.Ignore };
@@ -59,7 +58,7 @@ namespace TileStories.Services
             Add(TsParts.Frame());
             _badge.Add(_icon);
             Add(_badge);
-            _spin = schedule.Execute(() => { _turn = (_turn + FrameMs / 1000f / ThinkTurnS) % 1f; _ring.MarkDirtyRepaint(); }).Every(FrameMs);
+            _spin = schedule.Execute(() => { _turn = (_turn + UiMotion.PaintMs / 1000f / ThinkTurnS) % 1f; _ring.MarkDirtyRepaint(); }).Every(UiMotion.PaintMs);
             _spin.Pause();
             Presses(_disc);
             RegisterCallback<AttachToPanelEvent>(_ => { ThemeController.ModeChanged -= Repaint; ThemeController.ModeChanged += Repaint; Show(); Repaint(); });

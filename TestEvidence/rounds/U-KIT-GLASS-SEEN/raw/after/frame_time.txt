@@ -1,0 +1,4 @@
+premium_light median 17.04 ms p90 18.53 ms
+premium_dark median 16.94 ms p90 17.90 ms
+playful_light median 20.68 ms p90 22.18 ms
+playful_dark median 19.51 ms p90 21.99 ms

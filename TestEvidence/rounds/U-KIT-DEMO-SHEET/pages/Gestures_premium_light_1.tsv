@@ -1,0 +1,10 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+Gestures_premium_light_1	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-light ts-style-glass ts-accent-heritage ts-roundness-soft ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-layered ts-voice-editorial ts-motif-arch ts-buttons-accent ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-glass-vol	0	0	390	844	#F4F0E8FF	#00000000	0	-	0	0	0	0
+Gestures_premium_light_1	-	kit-v8	screen	gestures-swipe-stage	cg-tap-stage ts-surf ts-surf--sunk ts-surf--size-m ts-swipe-area ts-surf--n1	16	29	358	96	#00000000	#00000000	0		5	1	1	0
+Gestures_premium_light_1	-	kit-v8	screen	gestures-swipe-thing	cg-tap-cell ts-surf ts-surf--raised ts-surf--size-m ts-surf--n3	24	37	338	80	#00000000	#00000000	0		4	1	1	0
+Gestures_premium_light_1	-	off	screen	gestures-press-stage	cg-tap-stage ts-surf ts-surf--sunk ts-surf--size-m ts-surf--n1	16	236	358	96	#00000000	#00000000	0		5	1	0	0
+Gestures_premium_light_1	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	173	246	44	44	#00000000	#00000000	0		4	1	1	0
+Gestures_premium_light_1	-	kit-v8	screen	gestures-pinch-stage	cg-tap-stage ts-surf ts-surf--sunk ts-surf--size-m ts-surf--n1	16	460	358	96	#00000000	#00000000	0		5	1	1	0
+Gestures_premium_light_1	-	kit-v8	screen	gestures-pinch-thing	cg-tap-cell ts-surf ts-surf--raised ts-surf--size-m ts-surf--n3	24	468	338	80	#00000000	#00000000	0		4	1	1	0
+Gestures_premium_light_1	-	kit-v8	screen	gestures-carry-stage	cg-tap-stage ts-surf ts-surf--sunk ts-surf--size-m ts-surf--n1	16	667	358	96	#00000000	#00000000	0		5	1	1	0
+Gestures_premium_light_1	-	kit-v8	screen	gestures-carry-token	cg-tap-cell ts-surf ts-surf--raised ts-surf--size-m ts-surf--n3	24	675	338	80	#00000000	#00000000	0		4	1	1	0

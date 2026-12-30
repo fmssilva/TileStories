@@ -46,7 +46,7 @@ namespace TileStories.AppShell
             Top = El(_safe, "__top");
             Strip = new TsTopBar(null, null, null) { name = "entry-page-strip" };
             Strip.AddToClassList(Block + "__strip");
-            Strip.SetLook(false, false);
+            Strip.ShowTitle(false);
             Strip.SetEnd(false, false);
             Top.Add(Strip);
             DotsPill = El(null, "__dots");
@@ -54,8 +54,8 @@ namespace TileStories.AppShell
             Strip.Lead(DotsPill);
             LangSlot = El(null, "__lang");
             Strip.AddTrail(LangSlot);
-            // the panel kind's body is the kit's Panel as it is (the one glass); a page's body is a plain column
-            Body = kind == TsBackdrop.Panel ? new TsPanel { pickingMode = PickingMode.Ignore } : new VisualElement { pickingMode = PickingMode.Ignore };
+            // the panel kind's body is the kit's Panel as it is (the one glass), floating over the camera; a page's body is a plain column
+            Body = kind == TsBackdrop.Panel ? new TsPanel { pickingMode = PickingMode.Ignore, Floating = true, OverWorld = true } : new VisualElement { pickingMode = PickingMode.Ignore };
             Body.AddToClassList(Block + "__body");
             _safe.Add(Body);
             Mid = new TsScroll { FillPage = kind != TsBackdrop.Panel, Centre = true };
@@ -95,16 +95,6 @@ namespace TileStories.AppShell
             var b = new TsButton("", clicked: tap) { Act = act, Full = true };
             b.AddToClassList(Block + name);
             parent.Add(b);
-            return b;
-        }
-
-        // The decided faces only (EN-22, AT-109: the consent's Yes positive and No the bold outline, the camera's Later / Open Settings the
-        // bold outline; ConsentViewTests): the foot button above wearing one of these two kit kinds; any other kind keeps the act's look.
-        public const string PositiveFace = "positive", BoldOutlineFace = "outline-bold";
-        protected static TsButton DecidedButton(VisualElement parent, string face, Action tap, string name)
-        {
-            var b = Button(parent, TsButton.MainAct, tap, name);
-            if (face == PositiveFace || face == BoldOutlineFace) b.Kind = face;
             return b;
         }
 

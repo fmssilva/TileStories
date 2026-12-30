@@ -1,0 +1,49 @@
+{
+ "face": "print_v2_b",
+ "mode": "world",
+ "note": "Fill x, y, z in metres (Unity world / Immersal map), e.g. by placing a marker on each point in the Editor or tapping it on the phone. For tape measures on the poster use mode 'poster' with x, y in cm from the top-left corner (z not needed). Rows left null are ignored; 3 filled points are the minimum, the 4 corners are best.",
+ "points": [
+  {
+   "ref": "corner_tl",
+   "x": null,
+   "y": null,
+   "z": null,
+   "how": "the printed image's corner"
+  },
+  {
+   "ref": "corner_tr",
+   "x": null,
+   "y": null,
+   "z": null,
+   "how": "the printed image's corner"
+  },
+  {
+   "ref": "corner_bl",
+   "x": null,
+   "y": null,
+   "z": null,
+   "how": "the printed image's corner"
+  },
+  {
+   "ref": "corner_br",
+   "x": null,
+   "y": null,
+   "z": null,
+   "how": "the printed image's corner"
+  },
+  {
+   "ref": "cruz_de_buenos_aires",
+   "x": null,
+   "y": null,
+   "z": null,
+   "how": "check point: the centre of Cruz de Buenos Aires (face cm 36.3, 23.8, sheet L1-C1)"
+  },
+  {
+   "ref": "noviciado_da_cotovia",
+   "x": null,
+   "y": null,
+   "z": null,
+   "how": "check point: the centre of Noviciado da Cotovia (face cm 228.6, 30.0, sheet L2-C6)"
+  }
+ ]
+}

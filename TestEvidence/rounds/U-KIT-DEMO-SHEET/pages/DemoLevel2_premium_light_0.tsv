@@ -1,0 +1,42 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+DemoLevel2_premium_light_0	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-light ts-style-glass ts-accent-heritage ts-roundness-soft ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-layered ts-voice-editorial ts-motif-arch ts-buttons-accent ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-glass-vol	0	0	390	844	#F4F0E8FF	#00000000	0	-	0	0	0	0
+DemoLevel2_premium_light_0	-	by-design	screen	wall	ts-glass-source	0	0	390	844	#00000000	#00000000	0	-	0	0	0	0
+DemoLevel2_premium_light_0	-	off	screen	top-band	ts-surf-top	0	0	390	132	#00000000	#00000000	0		0	0	0	0
+DemoLevel2_premium_light_0	-	kit-v8	screen	disc	ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	12	14	42	42	#00000000	#00000000	0		4	1	1	0
+DemoLevel2_premium_light_0	-	kit-v8	screen	disc	ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	286	14	42	42	#00000000	#00000000	0		4	1	1	0
+DemoLevel2_premium_light_0	-	kit-v8	screen	disc	ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	336	14	42	42	#00000000	#00000000	0		4	1	1	0
+DemoLevel2_premium_light_0	-	kit-v8	screen	search	ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	10	72	268	46	#00000000	#00000000	0		4	1	1	0
+DemoLevel2_premium_light_0	-	kit-v8	screen	disc	ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	288	73	44	44	#00000000	#00000000	0		4	1	1	0
+DemoLevel2_premium_light_0	-	kit-v8	screen	disc	ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	336	73	44	44	#00000000	#00000000	0		4	1	1	0
+DemoLevel2_premium_light_0	-	kit-v8	screen	panel	ts-surf ts-surf--raised ts-surf--size-l ts-surf--n1	8	136	374	432	#00000000	#00000000	0		4	1	1	0
+DemoLevel2_premium_light_0	-	kit-v8	screen	filters	ts-surf ts-surf--raised ts-surf--size-l ts-surf--n2	16	176	358	382	#00000000	#00000000	0		4	1	1	0
+DemoLevel2_premium_light_0	-	off	screen	segmented	ts-surf ts-surf--sunk ts-surf--size-round ts-surf--n3	26	186	188	44	#00000000	#00000000	0		5	1	0	0
+DemoLevel2_premium_light_0	-	kit-v8	screen	chosen	ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n3	29	189	90	38	#00000000	#00000000	0		2	1	1	0
+DemoLevel2_premium_light_0	-	kit-v8	screen	field	ts-surf ts-surf--raised ts-surf--size-round ts-surf--n3	246	186	118	44	#00000000	#00000000	0		5	1	1	0
+DemoLevel2_premium_light_0	-	off	screen	light	ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	32	242	40	40	#00000000	#00000000	0		5	1	0	0
+DemoLevel2_premium_light_0	-	off	screen	light	ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	90	242	40	40	#00000000	#00000000	0		4	1	0	0
+DemoLevel2_premium_light_0	-	off	screen	light	ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	148	242	40	40	#00000000	#00000000	0		4	1	0	0
+DemoLevel2_premium_light_0	-	off	screen	light	ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	216	242	40	40	#00000000	#00000000	0		4	1	0	0
+DemoLevel2_premium_light_0	-	off	screen	light	ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	294	242	40	40	#00000000	#00000000	0		4	1	0	0
+DemoLevel2_premium_light_0	-	kit-v8	screen	timeline	ts-surf ts-surf--sunk ts-surf--size-l ts-surf--n3	26	300	338	196	#00000000	#00000000	0		5	1	1	0
+DemoLevel2_premium_light_0	-	kit-v8	screen	era	ts-surf ts-surf--raised ts-surf--size-s ts-surf--n3	34	308	69	26	#00000000	#00000000	0		4	1	1	0
+DemoLevel2_premium_light_0	-	kit-v8	screen	era	ts-surf ts-surf--raised ts-surf--size-s ts-surf--n3	108	308	88	26	#00000000	#00000000	0		4	1	1	0
+DemoLevel2_premium_light_0	-	kit-v8	screen	era	ts-surf ts-surf--raised ts-surf--size-s ts-surf--n3	201	308	72	26	#00000000	#00000000	0		4	1	1	0
+DemoLevel2_premium_light_0	-	kit-v8	screen	era	ts-surf ts-surf--raised ts-surf--size-s ts-surf--n3	278	308	72	26	#00000000	#00000000	0		4	1	1	0
+DemoLevel2_premium_light_0	-	off	screen	point-chosen	ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n3	183	346	24	24	#00000000	#00000000	0		6	1	0	0
+DemoLevel2_premium_light_0	-	kit-v8	screen	day	ts-surf ts-surf--raised ts-surf--size-m ts-surf--n3	34	404	322	82	#00000000	#00000000	0		4	1	1	0
+DemoLevel2_premium_light_0	-	off	screen	light	ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	180	389	30	30	#00000000	#00000000	0		0	1	0	0
+DemoLevel2_premium_light_0	-	off	screen	point-chosen	ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n3	141	436	24	24	#00000000	#00000000	0		4	1	0	0
+DemoLevel2_premium_light_0	-	kit-v8	screen	order	ts-surf ts-surf--raised ts-surf--size-round ts-surf--n3	26	508	136	36	#00000000	#00000000	0		4	1	1	0
+DemoLevel2_premium_light_0	-	off	screen	light	ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	328	508	36	36	#00000000	#00000000	0		4	1	0	0
+DemoLevel2_premium_light_0	-	kit-v8	screen	notice	ts-surf ts-surf--raised ts-surf--inverse ts-surf--size-l ts-surf--n1	10	580	370	62	#00000000	#00000000	0		2	1	1	0
+DemoLevel2_premium_light_0	-	kit-v8	screen	live	ts-surf ts-surf--raised ts-surf--cta ts-surf--size-l ts-surf--n1	10	654	370	66	#00000000	#00000000	0		4	1	1	0
+DemoLevel2_premium_light_0	-	by-design	screen	live-blob-0	ts-live-ground__blob	-86	618	422	352	#00000000	#00000000	0	-	0	0	0	0
+DemoLevel2_premium_light_0	-	by-design	screen	live-blob-1	ts-live-ground__blob	104	688	392	342	#00000000	#00000000	0	-	0	0	0	0
+DemoLevel2_premium_light_0	-	by-design	screen	live-blob-2	ts-live-ground__blob	34	548	352	282	#00000000	#00000000	0	-	0	0	0	0
+DemoLevel2_premium_light_0	-	kit-flat	screen	live-ground-frost	ts-live-ground__frost	10	654	370	66	#F4F0E8B2	#00000000	0	-	0	0	0	0
+DemoLevel2_premium_light_0	-	off	screen	disc	ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	18	661	52	52	#00000000	#00000000	0		6	1	0	0
+DemoLevel2_premium_light_0	-	kit-v8	screen	disc	ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	332	669	36	36	#00000000	#00000000	0		4	1	1	0
+DemoLevel2_premium_light_0	-	kit-v8	screen	navbar	ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	10	782	370	56	#00000000	#00000000	0		4	1	1	0
+DemoLevel2_premium_light_0	-	off	screen	disc	ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	17	791	38	38	#00000000	#00000000	0		6	1	0	0
+DemoLevel2_premium_light_0	-	off	screen	nav-chosen	ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n2	183	757	50	50	#00000000	#00000000	0		2	1	0	0

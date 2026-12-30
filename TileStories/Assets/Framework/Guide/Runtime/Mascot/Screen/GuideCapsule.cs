@@ -12,7 +12,6 @@ namespace TileStories.Guide
     public sealed class GuideCapsule : TsAvatarButton
     {
         public const string Block = "guide-capsule";
-        private const long FrameMs = 60;
 
         public GuideCapsule() : base() => DressAsGuide();
 
@@ -24,7 +23,7 @@ namespace TileStories.Guide
             AddToClassList(Block);
             MascotProfile.Dress(Face);
             State = AvatarState.Talk;
-            schedule.Execute(() => { if (State == AvatarState.Talk) Level = LevelNow(); }).Every(FrameMs);
+            TsClock.Tick(this, () => { if (State == AvatarState.Talk) Level = LevelNow(); }, paint: true);
         }
 
         // The voice's level now (0..1; the host hands the tour's player): its clip's loudness, else the wave's pattern

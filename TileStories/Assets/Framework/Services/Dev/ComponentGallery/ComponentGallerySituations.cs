@@ -14,7 +14,7 @@ namespace TileStories.DevTools
         public const string MainBar = "main", CardBar = "card", DockHead = "dock";
         public static readonly string[] Spots = { "tiles", "sky", "busy" };
         private static readonly Vector3[] SpotAt = { new(3000f, 0.84f, 0.13f), new(1900f, 0.20f, 0.14f), new(1500f, 0.42f, 0.66f) };
-        private const float Width = 390f, Height = 844f, BarAt = 756f, Inset = 10f, DockCm = 4f;
+        private const float Width = 390f, Height = 844f, BarAt = 756f, Inset = 10f;
 
         public static string Bar = MainBar;
         public static int Spot;
@@ -70,7 +70,7 @@ namespace TileStories.DevTools
         private static void Dock(VisualElement screen)
         {
             screen.Add(ComponentGalleryLevel4.TopBar(Width));
-            var dock = new TsSheet(true) { name = "situation-dock", BlockCm = _ => DockCm };
+            var dock = new TsSheet(true) { name = "situation-dock" };
             dock.Seat(null, ComponentGallerySheet.MediaLine("situation-dock"), Services.DockHead.FilterRow);
             screen.Add(dock);
             dock.Open("demo");

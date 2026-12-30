@@ -41,7 +41,7 @@ namespace TileStories.Card
             Down.name = DownName;
             Back.name = BackName;
             Path.name = PathName;
-            sheet.AddToClassList(TsTopBar.HostClass);
+            TsTopBar.HostOn(sheet);
             sheet.AddToClassList(ShownClass);
             sheet.Add(Bar);
             Path.Drawn += () => { if (_on) Show(true, _place); };
@@ -58,7 +58,8 @@ namespace TileStories.Card
             bool flow = Shown;
             Where.style.display = flow ? DisplayStyle.Flex : DisplayStyle.None;
             bool half = flow && place == CardFlowRule.Place.Half;
-            Bar.SetLook(!half, half);
+            Bar.ShowTitle(!half);
+            Bar.PathOnPicture = half;
             bool root = Path.Pages <= 1;
             Bar.SetEnd(flow && CardFlowRule.BackShown(place, root), flow && CardFlowRule.DownShown(place, root));
             Bar.BringToFront();

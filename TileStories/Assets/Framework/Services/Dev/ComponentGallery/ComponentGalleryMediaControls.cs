@@ -13,8 +13,7 @@ namespace TileStories.DevTools
 
         public static VisualElement Build(Texture2D backdrop)
         {
-            var page = new TsScroll();
-            page.AddToClassList("cg-page");
+            var page = ComponentGalleryPages.Page(backdrop);
             page.Add(Section("md-10: the head row, compact (on the kit's glass panel)", Plate(Head("Grid", "Timeline", "All" + Dot + "12", Dot + "all time" + Dot + "story", "md10-media")),
                 Plate(Head3()), Plate(Head("List", "Timeline", "All" + Dot + "5", Dot + "the wall around it", "md10-animate"))));
             page.Add(Section("Field button: normal, pressed, chosen, open",
@@ -23,10 +22,9 @@ namespace TileStories.DevTools
                 Line(Cell("Regular size", new TsField("button") { name = "field-regular", Lead = "Any time" })),
                 Line(Cell("Too long: whole parts drop, last first", El("cg-narrow", Field("field-fading", false, false, false))))));
             page.Add(Section("md-22: the filters open", Open()));
-            page.Add(Section("Sub-row: the well's looks", Line(Well("raised"), Well("sunk"), Well("glow"))));
-            page.Add(Section("Sub-row: the period keys' looks", Keys("raised"), Keys("glow_underline"), Keys("outline")));
             page.Add(Section("Animated icons (MD-341, 626) and the to-screen pair (MD-625)", Icons()));
             page.Add(Section("Celebration (MD-144, 624): gold seal, confetti pop, still", Celebrations()));
+            page.Add(ComponentGalleryOptions.SubRows());
             return page;
         }
 
@@ -81,27 +79,6 @@ namespace TileStories.DevTools
             return panel;
         }
 
-        private static VisualElement Well(string look)
-        {
-            var sub = new SubRowView { Shown = true, WellLook = look, name = "well-" + look };
-            sub.AddKind("All", TsIcons.Grid);
-            sub.AddKind("360\u00b0", TsIcons.View360);
-            foreach (string year in new[] { "1128", "1755", "Today" }) sub.AddPeriodDot(year);
-            sub.ChosenDot = 1;
-            return Cell(look, sub);
-        }
-
-        private static VisualElement Keys(string look)
-        {
-            var sub = new SubRowView { Shown = true, PeriodLook = look, name = "period-" + look };
-            foreach (string era in new[] { "MEDIEVAL", "THE PALACE", "POMBALINE" }) sub.AddPeriodKey(era);
-            foreach (string year in new[] { "1128", "1755", "Today" }) sub.AddPeriodDot(year);
-            sub.ChosenKey = 1;
-            sub.ChosenDot = 1;
-            sub.MomentDot = 1;
-            return Cell(look, sub);
-        }
-
         private static VisualElement Icons()
         {
             var moving = Line();
@@ -133,8 +110,8 @@ namespace TileStories.DevTools
 
         private static VisualElement Stage(string look, double t, bool still)
         {
-            var stage = El("cg-fx-stage" + (still ? " ts-motion-reduced" : ""));
-            var subject = El(ComponentGalleryEffects.SubjectClass);
+            var stage = ComponentGalleryEffects.Stage(still ? "ts-motion-reduced" : "");
+            var subject = ComponentGalleryEffects.Piece(ComponentGalleryEffects.SubjectClass);
             stage.Add(subject);
             bool played = false;
             subject.RegisterCallback<GeometryChangedEvent>(_ =>

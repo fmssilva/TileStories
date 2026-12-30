@@ -1,0 +1,425 @@
+# screen
+UIDocumentRootElement ComponentGallery-container
+  VisualElement
+    ScrollView
+      VisualElement unity-content-and-vertical-scroll-container
+        VisualElement unity-content-viewport
+          VisualElement unity-content-container
+            VisualElement
+              TsText "Panel bar: Gradient on t"
+              VisualElement
+                VisualElement
+                TsPanelBar
+                  TsTopBar ts-topbar
+                    VisualElement ts-topbar-top
+                    VisualElement ts-topbar-row
+                      TsIconButton
+                        VisualElement disc
+                          TsIcon
+                        VisualElement hit
+                      VisualElement ts-topbar-head
+                      TsIconButton
+                        VisualElement disc
+                          TsIcon
+                        VisualElement hit
+                    TsText ts-topbar-large "Ribeira Palace"
+              VisualElement
+                VisualElement
+                TsPanelBar
+                  TsTopBar ts-topbar
+                    VisualElement ts-topbar-top
+                    VisualElement ts-topbar-row
+                      TsIconButton ts-topbar-close
+                        VisualElement disc
+                          TsIcon
+                        VisualElement hit
+                      VisualElement ts-topbar-head
+                        TsText ts-topbar-title "The royal procession"
+                      TsIconButton ts-topbar-where
+                        VisualElement disc
+                          TsIcon
+                        VisualElement hit
+                      TsChevron ts-topbar-back-chevron
+                        TsIconButton ts-topbar-back
+                          VisualElement disc
+                            TsIcon
+                          VisualElement hit
+              VisualElement
+                VisualElement
+                TsPanelBar
+                  TsTopBar ts-topbar
+                    VisualElement ts-topbar-top
+                    VisualElement ts-topbar-row
+                      TsIconButton ts-topbar-close
+                        VisualElement disc
+                          TsIcon
+                        VisualElement hit
+                      VisualElement ts-topbar-head
+                        TsText ts-topbar-title "The royal procession"
+                      TsIconButton ts-topbar-where
+                        VisualElement disc
+                          TsIcon
+                        VisualElement hit
+                      TsChevron ts-topbar-back-chevron
+                        TsIconButton ts-topbar-back
+                          VisualElement disc
+                            TsIcon
+                          VisualElement hit
+              VisualElement
+                TsPanelBar
+                  TsTopBar ts-topbar
+                    VisualElement ts-topbar-top
+                    VisualElement ts-topbar-row
+                      TsIconButton ts-topbar-close
+                        VisualElement disc
+                          TsIcon
+                        VisualElement hit
+                      VisualElement ts-topbar-head
+                        TsText ts-topbar-title "The royal procession"
+                      TsIconButton ts-topbar-where
+                        VisualElement disc
+                          TsIcon
+                        VisualElement hit
+                      TsChevron ts-topbar-back-chevron
+                        TsIconButton ts-topbar-back
+                          VisualElement disc
+                            TsIcon
+                          VisualElement hit
+              VisualElement
+                VisualElement
+                TsPanelBar
+                  VisualElement fade
+                  VisualElement
+                    TsIconButton
+                      VisualElement disc
+                        TsIcon
+                      VisualElement hit
+            VisualElement
+              TsText "Top bar in a panel (the "
+              TsPanel
+                TsTopBar ts-topbar
+                  VisualElement ts-topbar-row
+                    TsAvatarButton
+                      VisualElement ring
+                      VisualElement disc
+                        VisualElement face
+                      VisualElement badge
+                        TsIcon badge-icon
+                    VisualElement ts-topbar-head
+                      TsText ts-topbar-heading "Tap and I'll show you th"
+                      TsText ts-topbar-subtitle "3 min · Azu, your guide"
+              VisualElement
+                VisualElement
+                TsTopBar ts-topbar
+                  VisualElement
+                    TsSegmented
+                      TsPressable segment-0
+                        TsText words "Grid"
+                      TsPressable segment-1
+                        TsText words "Timeline"
+                    TsField
+                      VisualElement box
+                        VisualElement tools
+                        VisualElement words-box
+                          TsText words "<b>All · 12</b>"
+                        TsIcon filter
+            VisualElement
+              TsText "Scroll page (L5): the ey"
+              VisualElement
+                VisualElement cg-scroll-page
+                  TsScroll scroll
+                    VisualElement unity-content-and-vertical-scroll-container
+                      VisualElement unity-content-viewport
+                        VisualElement unity-content-container
+                          TsText overline "MEDIA"
+                          TsListRow
+                            TsIcon
+                            VisualElement text
+                              TsText words "Ribeira Palace"
+                              TsText "12 things to see"
+                            TsIcon
+                          TsListRow
+                            TsIcon
+                            VisualElement text
+                              TsText words "The great earthquake"
+                              TsText "1 November 1755"
+                            TsIcon
+                          TsListRow
+                            TsIcon
+                            VisualElement text
+                              TsText words "The new square"
+                              TsText "Pombaline"
+                            TsIcon
+                  TsDots dots
+                    VisualElement
+                    VisualElement
+                    VisualElement
+                    VisualElement
+                    VisualElement
+                    VisualElement
+              VisualElement
+                VisualElement cg-scroll-page
+                  TsScroll scroll
+                    VisualElement unity-content-and-vertical-scroll-container
+                      VisualElement unity-content-viewport
+                        VisualElement unity-content-container
+                          TsText overline "MEDIA"
+                          TsListRow
+                            TsIcon
+                            VisualElement text
+                              TsText words "Ribeira Palace"
+                              TsText "12 things to see"
+                            TsIcon
+                          TsListRow
+                            TsIcon
+                            VisualElement text
+                              TsText words "The great earthquake"
+                              TsText "1 November 1755"
+                            TsIcon
+                          TsListRow
+                            TsIcon
+                            VisualElement text
+                              TsText words "The new square"
+                              TsText "Pombaline"
+                            TsIcon
+                  TsTopBar pinned
+                    VisualElement
+                      TsSegmented
+                        TsPressable segment-0
+                          TsText words "Grid"
+                        TsPressable segment-1
+                          TsText words "Timeline"
+                      TsField
+                        VisualElement box
+                          VisualElement tools
+                          VisualElement words-box
+                            TsText words "<b>All · 12</b>"
+                          TsIcon filter
+            VisualElement
+              TsText "Scroll page Over a layer"
+              VisualElement
+                TsScreen cg-scroll-over-0-screen
+                  VisualElement cg-scroll-over-0-page
+                    VisualElement cg-scroll-over-0
+                      TsScroll scroll
+                        VisualElement unity-content-and-vertical-scroll-container
+                          VisualElement unity-content-viewport
+                            VisualElement unity-content-container
+                              VisualElement body
+                                TsText "For about 250 years the "
+                                VisualElement ts-page-foot
+                                  TsPageLink ts-page-previous
+                                    TsChevron
+                                      TsIconButton button
+                                        VisualElement disc
+                                          TsIcon
+                                        VisualElement hit
+                                    VisualElement column
+                                      TsText label "Previous"
+                                      TsText name
+                                  TsPageLink ts-page-next
+                                    TsChevron
+                                      TsIconButton button
+                                        VisualElement disc
+                                          TsIcon
+                                        VisualElement hit
+                                    VisualElement column
+                                      TsText label "Next"
+                                      TsText name "The great earthquake"
+                  TsPanelBar ts-topbar-band
+                    TsTopBar ts-topbar
+                      VisualElement ts-topbar-row
+                        TsIconButton ts-topbar-close
+                          VisualElement disc
+                            TsIcon
+                          VisualElement hit
+                        VisualElement ts-topbar-head
+                          TsText ts-topbar-title "The royal procession"
+                          PathLineView ts-path
+                            TsText ts-path-base "Explore"
+                            TsText "›"
+                            TsText ts-path-place "Ribeira Palace"
+                            TsText "›"
+                            TsText ts-path-previous "Stories"
+                        TsChevron ts-topbar-back-chevron
+                          TsIconButton ts-topbar-back
+                            VisualElement disc
+                              TsIcon
+                            VisualElement hit
+                      VisualElement ts-topbar-filters
+                        TsDivider ts-topbar-filters-line
+                        TsChipRow
+                          ScrollView scroll
+                            VisualElement unity-content-and-vertical-scroll-container
+                              VisualElement unity-content-viewport
+                                VisualElement unity-content-container
+                                  TsChip
+                                    TsIcon check
+                                    TsIcon
+                                    TsText words "The royal procession"
+                                    VisualElement hit
+                                  TsChip
+                                    TsIcon
+                                    TsText words
+                                    VisualElement hit
+                                  TsChip
+                                    TsIcon
+                                    TsText words
+                                    VisualElement hit
+                          VisualElement fade
+              VisualElement
+                TsScreen cg-scroll-over-1-screen
+                  VisualElement cg-scroll-over-1-page
+                    VisualElement cg-scroll-over-1
+                      TsScroll scroll
+                        VisualElement unity-content-and-vertical-scroll-container
+                          VisualElement unity-content-viewport
+                            VisualElement unity-content-container
+                              VisualElement body
+                                TsText "On 1 November 1755 the g"
+                                VisualElement ts-page-foot
+                                  TsPageLink ts-page-previous
+                                    TsChevron
+                                      TsIconButton button
+                                        VisualElement disc
+                                          TsIcon
+                                        VisualElement hit
+                                    VisualElement column
+                                      TsText label "Previous"
+                                      TsText name "The royal procession"
+                                  TsPageLink ts-page-next
+                                    TsChevron
+                                      TsIconButton button
+                                        VisualElement disc
+                                          TsIcon
+                                        VisualElement hit
+                                    VisualElement column
+                                      TsText label "Next"
+                                      TsText name "The new square"
+                  TsPanelBar ts-topbar-band
+                    TsTopBar ts-topbar
+                      VisualElement ts-topbar-row
+                        TsIconButton ts-topbar-close
+                          VisualElement disc
+                            TsIcon
+                          VisualElement hit
+                        VisualElement ts-topbar-head
+                          TsText ts-topbar-title "The great earthquake"
+                          PathLineView ts-path
+                            TsText ts-path-base "Explore"
+                            TsText "›"
+                            TsText ts-path-place "Ribeira Palace"
+                            TsText "›"
+                            TsText ts-path-previous "Stories"
+                        TsChevron ts-topbar-back-chevron
+                          TsIconButton ts-topbar-back
+                            VisualElement disc
+                              TsIcon
+                            VisualElement hit
+                      VisualElement ts-topbar-filters
+                        TsDivider ts-topbar-filters-line
+                        TsChipRow
+                          ScrollView scroll
+                            VisualElement unity-content-and-vertical-scroll-container
+                              VisualElement unity-content-viewport
+                                VisualElement unity-content-container
+                                  TsChip
+                                    TsIcon
+                                    TsText words
+                                    VisualElement hit
+                                  TsChip
+                                    TsIcon check
+                                    TsIcon
+                                    TsText words "The great earthquake"
+                                    VisualElement hit
+                                  TsChip
+                                    TsIcon
+                                    TsText words
+                                    VisualElement hit
+                          VisualElement fade
+            VisualElement
+              TsText "Scroll page in the world"
+              VisualElement cg-scroll-world
+                VisualElement
+                TsSheet cg-scroll-dock
+                  VisualElement surface
+                    TsGrabber grabber
+                      VisualElement bar
+                    VisualElement body
+                      VisualElement cg-scroll-page
+                        TsScroll scroll
+                          VisualElement unity-content-and-vertical-scroll-container
+                            VisualElement unity-content-viewport
+                              VisualElement unity-content-container
+                                TsText overline "MEDIA"
+                                TsListRow
+                                  TsIcon
+                                  VisualElement text
+                                    TsText words "Ribeira Palace"
+                                    TsText "12 things to see"
+                                TsListRow
+                                  TsIcon
+                                  VisualElement text
+                                    TsText words "The great earthquake"
+                                    TsText "1 November 1755"
+                                TsListRow
+                                  TsIcon
+                                  VisualElement text
+                                    TsText words "The new square"
+                                    TsText "Pombaline"
+                VisualElement demo-printed
+                  Image demo-printed-picture
+            VisualElement
+              TsText "Item bar: 1 of 12"
+              VisualElement
+                VisualElement
+                TsItemBar
+                  TsPanel frame
+                    VisualElement content
+                      TsAvatarButton guide
+                        VisualElement ring
+                        VisualElement disc
+                          VisualElement face
+                      VisualElement thumbs
+                        TsPressable thumb-0
+                          VisualElement picture
+                        TsPressable thumb-1
+                          VisualElement picture
+                          TsBadge mark
+                            TsText words "0:55"
+                        TsPressable thumb-2
+                          VisualElement picture
+                          TsBadge mark
+                            TsText words "3D"
+                        TsPressable thumb-3
+                          VisualElement picture
+                          TsBadge mark
+                            TsText words "360°"
+                      TsText count "1 of 12"
+            VisualElement
+              TsText "Item bar: the filtered l"
+              VisualElement
+                VisualElement
+                TsItemBar
+                  TsPanel frame
+                    VisualElement content
+                      TsAvatarButton guide
+                        VisualElement ring
+                        VisualElement disc
+                          VisualElement face
+                      VisualElement thumbs
+                        TsPressable thumb-0
+                          VisualElement picture
+                        TsPressable thumb-1
+                          VisualElement picture
+                          TsBadge mark
+                            TsText words "0:55"
+                        TsPressable thumb-2
+                          VisualElement picture
+                          TsBadge mark
+                            TsText words "3D"
+                        TsPressable thumb-3
+                          VisualElement picture
+                          TsBadge mark
+                            TsText words "360°"
+                      TsText count "2 of 5"

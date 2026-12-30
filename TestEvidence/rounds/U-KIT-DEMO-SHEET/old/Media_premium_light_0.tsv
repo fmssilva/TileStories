@@ -1,0 +1,33 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+Media_premium_light_0	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-light ts-style-glass ts-accent-heritage ts-roundness-soft ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-layered ts-voice-editorial ts-motif-arch ts-buttons-accent ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-glass-vol	0	0	390	844	#F4F0E8FF	#00000000	0	-	0	0	0	0
+Media_premium_light_0	-	by-design	screen	frame	ts-media__frame	16	116	358	220	#000000FF	#00000000	0	-	0	0	0	0
+Media_premium_light_0	-	by-design	screen	picture	ts-masked ts-media__picture	16	116	358	220	#000000FF	#00000000	0	-	0	0	0	0
+Media_premium_light_0	-	by-design	screen	plain-cover	ts-media ts-media--plain	16	397	69	72	#F4F0E8FF	#00000000	0	-	0	0	0	0
+Media_premium_light_0	-	by-design	screen	plain	ts-media__plain	16	397	69	72	#00000000	#00000000	0	-	0	0	0	0
+Media_premium_light_0	-	by-design	screen	plain-contain	ts-media ts-media--plain ts-media--contain	93	397	68	72	#F4F0E8FF	#00000000	0	-	0	0	0	0
+Media_premium_light_0	-	by-design	screen	plain	ts-media__plain	93	397	68	72	#00000000	#00000000	0	-	0	0	0	0
+Media_premium_light_0	-	by-design	screen	plain-stretch	ts-media ts-media--plain ts-media--stretch	169	397	69	72	#F4F0E8FF	#00000000	0	-	0	0	0	0
+Media_premium_light_0	-	by-design	screen	plain	ts-media__plain	169	397	69	72	#00000000	#00000000	0	-	0	0	0	0
+Media_premium_light_0	-	by-design	screen	plain-missing	ts-media ts-media--plain ts-media--missing	246	397	69	72	#F4F0E8FF	#00000000	0	-	0	0	0	0
+Media_premium_light_0	-	by-design	screen	plain-crop	ts-media ts-media--plain ts-media--stretch	323	397	51	72	#F4F0E8FF	#00000000	0	-	0	0	0	0
+Media_premium_light_0	-	by-design	screen	plain	ts-media__plain	283	347	216	216	#00000000	#00000000	0	-	0	0	0	0
+Media_premium_light_0	-	kit-flat	screen	ts-media-tile	ts-media-tile ts-media-tile--big ts-media-tile--gallery	16	570	99	120	#F4F0E8FF	#00000000	0	-	0	0	0	0
+Media_premium_light_0	-	by-design	screen	picture	ts-media-tile__picture	16	570	99	120	#00000000	#00000000	0	-	0	0	0	0
+Media_premium_light_0	-	by-design	screen	tag	ts-badge ts-badge--tag ts-pill ts-pill--tag ts-badge--glass ts-media-tile__tag ts-badge--icon	24	578	78	25	#F4F0E8B2	#1E3A8AFF	0	-	0	0	0	0
+Media_premium_light_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	65	640	36	36	#00000000	#00000000	0		4	1	1	0
+Media_premium_light_0	-	by-design	screen	wall-dot	ts-status-dot ts-status-dot--wall ts-media-tile__wall-dot	91	574	20	20	#F2B544FF	#FFFFFFFF	2	-	0	0	0	1
+Media_premium_light_0	-	kit-flat	screen	ts-media-tile	ts-media-tile ts-media-tile--gallery	123	570	75	120	#F4F0E8FF	#00000000	0	-	0	0	0	0
+Media_premium_light_0	-	by-design	screen	picture	ts-media-tile__picture	123	570	75	120	#00000000	#00000000	0	-	0	0	0	0
+Media_premium_light_0	-	by-design	screen	chip	ts-badge ts-badge--tag ts-pill ts-pill--tag ts-media-tile__chip ts-badge--icon	131	578	60	25	#F4F0E8FF	#1E3A8AFF	0	-	0	0	0	0
+Media_premium_light_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	134	611	52	52	#00000000	#00000000	0		4	1	1	0
+Media_premium_light_0	-	kit-flat	screen	ts-media-tile	ts-media-tile ts-media-tile--mark ts-media-tile--stage	206	570	76	120	#E2DACDFF	#00000000	0	-	0	0	0	0
+Media_premium_light_0	-	by-design	screen	picture	ts-media-tile__picture	206	570	76	120	#00000000	#00000000	0	-	0	0	0	0
+Media_premium_light_0	-	by-design	screen	chip	ts-badge ts-badge--tag ts-pill ts-pill--tag ts-media-tile__chip ts-badge--glass ts-badge--icon	214	657	57	25	#F4F0E8FF	#1E3A8AFF	0	-	0	0	0	0
+Media_premium_light_0	-	kit-flat	screen	ts-media-tile	ts-media-tile ts-media-tile--s	290	570	76	120	#F4F0E8FF	#00000000	0	-	0	0	0	0
+Media_premium_light_0	-	by-design	screen	picture	ts-media-tile__picture	290	570	76	120	#00000000	#00000000	0	-	0	0	0	0
+Media_premium_light_0	-	by-design	screen	chip	ts-badge ts-badge--tag ts-pill ts-pill--tag ts-media-tile__chip ts-badge--icon	298	657	40	25	#F4F0E8FF	#1E3A8AFF	0	-	0	0	0	0
+Media_premium_light_0	-	kit-flat	screen	ts-media-tile	ts-media-tile ts-media-tile--big	16	759	198	212	#F4F0E8FF	#00000000	0	-	0	0	0	0
+Media_premium_light_0	-	by-design	screen	picture	ts-media-tile__picture	16	759	198	212	#00000000	#00000000	0	-	0	0	0	0
+Media_premium_light_0	-	kit-flat	screen	ts-media-tile	ts-media-tile ts-media-tile--s	222	759	152	102	#F4F0E8FF	#00000000	0	-	0	0	0	0
+Media_premium_light_0	-	by-design	screen	picture	ts-media-tile__picture	222	759	152	102	#00000000	#00000000	0	-	0	0	0	0
+Media_premium_light_0	-	by-design	screen	chip	ts-badge ts-badge--tag ts-pill ts-pill--tag ts-media-tile__chip ts-badge--icon	230	828	67	25	#F4F0E8FF	#1E3A8AFF	0	-	0	0	0	0

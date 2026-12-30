@@ -1,0 +1,21 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+Celebrations_playful_dark_1	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-dark ts-style-balloons ts-accent-marigold ts-roundness-round ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-frames-gen ts-touch-tape ts-touch-post ts-touch-catdot	0	0	390	844	#10173AFF	#00000000	0	-	0	0	0	0
+Celebrations_playful_dark_1	-	by-design	screen	celebrate-rim-90-wall	ts-glass-source	16	-72	358	300	#00000000	#00000000	0	-	0	0	0	0
+Celebrations_playful_dark_1	-	by-design	screen	frame	ts-media__frame	131	37	128	61	#000000FF	#00000000	0	-	0	1	0	0
+Celebrations_playful_dark_1	-	by-design	screen	picture	ts-masked ts-media__picture	131	37	128	61	#000000FF	#00000000	0	-	0	0	0	0
+Celebrations_playful_dark_1	-	kit-flat	screen	check	ts-celebrate__check	241	21	36	36	#F2B544FF	#00000000	0	-	0	0	0	1
+Celebrations_playful_dark_1	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	24	192	310	56	#00000000	#00000000	0		3	1	1	0
+Celebrations_playful_dark_1	-	kit-v8	screen	disc	ts-ibtn__disc ts-navbar__hi-face ts-surf ts-surf--size-m ts-surf--raised ts-surf--n1	155	176	48	48	#00000000	#00000000	0		5	1	1	0
+Celebrations_playful_dark_1	-	by-design	screen	celebrate-resnap-wall	ts-glass-source	16	256	358	300	#00000000	#00000000	0	-	0	0	0	0
+Celebrations_playful_dark_1	-	by-design	screen	frame	ts-media__frame	131	365	128	61	#000000FF	#00000000	0	-	0	1	0	0
+Celebrations_playful_dark_1	-	by-design	screen	picture	ts-masked ts-media__picture	131	365	128	61	#000000FF	#00000000	0	-	0	0	0	0
+Celebrations_playful_dark_1	-	kit-flat	screen	check	ts-celebrate__check	239	347	40	40	#F2B544FF	#00000000	0	-	0	0	0	1
+Celebrations_playful_dark_1	-	kit-v8	screen	box	ts-field ts-field--search ts-field--regular ts-field--chrome ts-surf ts-surf--raised ts-surf--size-round ts-inked ts-surf--n1	24	264	342	48	#00000000	#00000000	0		3	1	1	0
+Celebrations_playful_dark_1	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	24	520	310	56	#00000000	#00000000	0		3	1	1	0
+Celebrations_playful_dark_1	-	kit-v8	screen	disc	ts-ibtn__disc ts-navbar__hi-face ts-surf ts-surf--size-m ts-surf--raised ts-surf--n1	155	504	48	48	#00000000	#00000000	0		5	1	1	0
+Celebrations_playful_dark_1	-	by-design	screen	celebrate-seal-wall	ts-glass-source	16	584	358	300	#00000000	#00000000	0	-	0	0	0	0
+Celebrations_playful_dark_1	-	by-design	screen	frame	ts-media__frame	131	693	128	61	#000000FF	#00000000	0	-	0	1	0	0
+Celebrations_playful_dark_1	-	by-design	screen	picture	ts-masked ts-media__picture	131	693	128	61	#000000FF	#00000000	0	-	0	0	0	0
+Celebrations_playful_dark_1	-	by-design	screen	chip	ts-badge ts-badge--wall ts-pill ts-pill--round ts-celebrate__chip	160	737	70	27	#F2B544FF	#93B5EEFF	0	-	0	0	0	1
+Celebrations_playful_dark_1	-	kit-v8	screen	box	ts-field ts-field--search ts-field--regular ts-field--chrome ts-surf ts-surf--raised ts-surf--size-round ts-inked ts-surf--n1	24	592	342	48	#00000000	#00000000	0		3	1	1	0
+Celebrations_playful_dark_1	-	kit-v8	screen	disc	ts-ibtn__disc ts-navbar__hi-face ts-surf ts-surf--size-m ts-surf--raised ts-surf--n1	155	832	48	48	#00000000	#00000000	0		5	1	1	0

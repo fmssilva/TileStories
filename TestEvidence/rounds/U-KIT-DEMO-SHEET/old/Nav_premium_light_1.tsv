@@ -1,0 +1,17 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+Nav_premium_light_1	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-light ts-style-glass ts-accent-heritage ts-roundness-soft ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-layered ts-voice-editorial ts-motif-arch ts-buttons-accent ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-glass-vol	0	0	390	844	#F4F0E8FF	#00000000	0	-	0	0	0	0
+Nav_premium_light_1	-	by-design	screen		cg-pic	16	-71	358	220	#00000000	#00000000	0	-	0	0	0	0
+Nav_premium_light_1	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	38	45	314	56	#00000000	#00000000	0		4	1	1	0
+Nav_premium_light_1	-	kit-flat	screen	nav-bar-pill	ts-navbar__pill ts-surf ts-surf--flat ts-surf--wash ts-surf--size-m ts-surf--n1	51	45	53	56	#00000000	#00000000	0		0	0	0	0
+Nav_premium_light_1	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--chosen ts-surf--n2	62	47	32	32	#00000000	#00000000	0		2	1	0	0
+Nav_premium_light_1	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	16	218	358	52	#00000000	#00000000	0		4	1	1	0
+Nav_premium_light_1	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	26	343	338	56	#00000000	#00000000	0		4	1	1	0
+Nav_premium_light_1	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--chosen ts-surf--n2 ts-surf--hue-animate	173	323	44	44	#00000000	#00000000	0		2	1	0	0
+Nav_premium_light_1	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	26	461	338	56	#00000000	#00000000	0		4	1	1	0
+Nav_premium_light_1	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--chosen ts-surf--n2 ts-surf--hue-play	279	441	44	44	#00000000	#00000000	0		2	1	0	0
+Nav_premium_light_1	-	kit-v8	screen	row	ts-subrow__row ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	16	636	358	96	#00000000	#00000000	0		4	1	1	0
+Nav_premium_light_1	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--light	36	660	38	38	#00000000	#00000000	0		5	1	0	0
+Nav_premium_light_1	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--light	118	660	38	38	#00000000	#00000000	0		4	1	0	0
+Nav_premium_light_1	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--light	195	660	38	38	#00000000	#00000000	0		4	1	0	0
+Nav_premium_light_1	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--light	255	660	38	38	#00000000	#00000000	0		4	1	0	0
+Nav_premium_light_1	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	328	631	26	26	#00000000	#00000000	1		4	1	0	0

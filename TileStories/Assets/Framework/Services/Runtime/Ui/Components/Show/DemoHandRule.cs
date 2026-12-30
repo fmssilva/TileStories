@@ -6,7 +6,9 @@ namespace TileStories.Services
 {
     public static class DemoHandRule
     {
-        public const float Width = 30f, Height = 39f, TipX = 10.5f, TipY = 3f;
+        public static float Width => KitTheme.Number("--ts-cmp-demo-hand-w");
+        public static float Height => KitTheme.Number("--ts-cmp-demo-hand-h");
+        public const float TipX = 10.5f, TipY = 3f;
         public const float From = 88f, Bend = 14f;
         public static float MaxOpacity => KitTheme.Number("--ts-demo-hand-opacity");
         public static float PressScale => KitTheme.Number("--ts-demo-hand-press-scale");

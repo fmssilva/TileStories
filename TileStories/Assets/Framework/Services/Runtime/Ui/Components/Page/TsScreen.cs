@@ -14,6 +14,16 @@ namespace TileStories.Services
         public static readonly string[] Forms = { PageForm, PaperForm, SheetForm, OverForm };
         public const string GroundToken = "--ts-page-ground";
 
+        // The foot over the world (the main screen's bar and its foot controls over the wall or the camera): the kit marks it over the
+        // world, so the glass of what it holds keeps no chrome step; the client places it, adds its parts and its own name class only.
+        public static VisualElement WorldFoot(string name)
+        {
+            var foot = new VisualElement { name = name, pickingMode = PickingMode.Ignore };
+            foot.AddToClassList(Block + "__world-foot");
+            foot.AddToClassList(TsSurface.OverWorldClass);
+            return foot;
+        }
+
         private string _form = PageForm;
         private TsBackdrop _backdrop;
         private VisualElement _safe, _head, _foot;

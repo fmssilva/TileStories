@@ -16,6 +16,7 @@ namespace TileStories.DevTools
         {
             var sheet = new VisualElement { name = name };
             sheet.AddToClassList("cg-section");
+            sheet.Add(new TsDivider());
             sheet.Add(new TsText(Caption + " · " + part, "eyebrow"));
             foreach (var row in rows) sheet.Add(row);
             return sheet;
@@ -85,6 +86,158 @@ namespace TileStories.DevTools
             line.AddToClassList("cg-line");
             foreach (var p in parts) line.Add(p);
             return line;
+        }
+
+        // Notice (default: the kit's look for a notice): each of TsNotice.Looks, a banner and its compact row
+        public static VisualElement Notices()
+        {
+            var rows = new List<VisualElement>();
+            foreach (string look in TsNotice.Looks)
+            {
+                rows.Add(new TsText("Look: " + look, "caption"));
+                var banner = new TsNotice("You are offline: the stories you saved still play.", "system", "warn") { Icon = TsIcons.Cloud, Sub = "What you send goes later.", Wide = true, Look = look, name = "opt-notice-" + look };
+                banner.AddAction("OK", null);
+                rows.Add(banner);
+                rows.Add(Line(new TsNotice("Offline", "system", "warn") { Icon = TsIcons.Cloud, Compact = true, Tapped = () => { }, Look = look },
+                    new TsNotice("Saved to your album.", "system", "ok") { Icon = TsIcons.Check, Look = look }));
+            }
+            return Sheet("opt-notice", "Notice", rows.ToArray());
+        }
+
+        // Top bar band (default: --ts-surf-top-max, --ts-surf-top-hold, the App tab's Surfaces rows): the values a default is chosen from
+        public const float TopMaxPick = 0.6f, TopHoldPick = 0.6f;
+
+        public static void TopBandPicks(TsTopBar max, TsTopBar hold)
+        {
+            if (max != null) max.MaxOpacity = TopMaxPick;
+            if (hold != null) hold.HoldPoint = TopHoldPick;
+        }
+
+        // Sub-row (default: its well and period keys by the kit): the well's looks and the period keys' looks
+        public static VisualElement SubRows()
+        {
+            VisualElement Cell(string words, VisualElement part)
+            {
+                var cell = new VisualElement();
+                cell.AddToClassList("cg-cell");
+                cell.Add(part);
+                cell.Add(ComponentGalleryPages.Under(words));
+                return cell;
+            }
+            var wells = Line();
+            foreach (string look in new[] { "raised", "sunk", "glow" })
+            {
+                var sub = new SubRowView { Shown = true, WellLook = look, name = "well-" + look };
+                sub.AddKind("All", TsIcons.Grid);
+                sub.AddKind("360\u00b0", TsIcons.View360);
+                foreach (string year in new[] { "1128", "1755", "Today" }) sub.AddPeriodDot(year);
+                sub.ChosenDot = 1;
+                wells.Add(Cell(look, sub));
+            }
+            var keys = new List<VisualElement> { new TsText("The well's looks", "caption"), wells, new TsText("The period keys' looks", "caption") };
+            foreach (string look in new[] { "raised", "glow_underline", "outline" })
+            {
+                var sub = new SubRowView { Shown = true, PeriodLook = look, name = "period-" + look };
+                foreach (string era in new[] { "MEDIEVAL", "THE PALACE", "POMBALINE" }) sub.AddPeriodKey(era);
+                foreach (string year in new[] { "1128", "1755", "Today" }) sub.AddPeriodDot(year);
+                sub.ChosenKey = 1;
+                sub.ChosenDot = 1;
+                sub.MomentDot = 1;
+                keys.Add(Cell(look, sub));
+            }
+            return Sheet("opt-subrow", "Sub-row", keys.ToArray());
+        }
+
+        // Button and disc catalogue (default: the main act, the glass disc; acts by role): every kind, tone, size and form, on the DemoSub1 board
+        public static VisualElement ButtonCatalogue(VisualElement phone, System.Func<VisualElement, float, float, float, float, VisualElement> At)
+        {
+            var discs = new (string name, System.Func<TsIconButton> make)[]
+            {
+                ("glass", () => new TsIconButton(TsIcons.Film)), ("solid", () => new TsIconButton(TsIcons.Film)), ("main", () => new TsIconButton(TsIcons.Play, "main")),
+                ("plain", () => new TsIconButton(TsIcons.Film, "plain")), ("cta", () => new TsIconButton(TsIcons.Film) { Cta = true }), ("selected", () => new TsIconButton(TsIcons.Film) { Selected = true }),
+                ("cta-selected", () => new TsIconButton(TsIcons.Film) { Cta = true, Selected = true }), ("strong", () => new TsIconButton(TsIcons.Film) { Strong = true }),
+                ("fixed", () => new TsIconButton(TsIcons.Film) { Fixed = true }), ("pressed", () => new TsIconButton(TsIcons.Film) { ShowPressed = true }),
+                ("focus", () => new TsIconButton(TsIcons.Film) { ShowFocus = true }), ("disabled", () => Off(new TsIconButton(TsIcons.Film))),
+                ("role-story", () => new TsIconButton(TsIcons.Film) { Role = "story" }), ("tone-danger", () => new TsIconButton(TsIcons.Film) { Tone = "danger" }),
+                ("size-s", () => new TsIconButton(TsIcons.Film) { Minor = true }), ("size-l", () => new TsIconButton(TsIcons.Film) { Lead = true }),
+                ("label", () => new TsIconButton(TsIcons.GuidedTour) { Named = true, Label = "Tour" }), ("status", () => new TsIconButton(TsIcons.Ar) { Status = "ok" }),
+            };
+            for (int i = 0; i < discs.Length; i++)
+            {
+                var d = discs[i].make();
+                d.name = "sub1-disc-" + discs[i].name;
+                phone.Add(At(d, 12f + (i % 7) * 54f, 10f + (i / 7) * 70f, float.NaN, float.NaN));
+            }
+            var buttons = new (string name, System.Func<TsButton> make)[]
+            {
+                ("main", () => new TsButton("main")), ("tonal", () => new TsButton("tonal", "tonal")), ("glass", () => new TsButton("glass", "glass")),
+                ("outline", () => new TsButton("outline", "outline")), ("outline-bold", () => new TsButton("outline-bold", "outline-bold")), ("text", () => new TsButton("text", "text")),
+                ("positive", () => new TsButton("positive", "positive")), ("cta-kind", () => new TsButton("cta", "cta")), ("cta-flag", () => new TsButton("Cta flag") { Cta = true }),
+                ("strong", () => new TsButton("Strong", "glass") { Strong = true }),
+                ("role-story", () => new TsButton("role story", "glass") { Role = "story" }), ("tone-danger", () => new TsButton("danger", "glass") { Tone = "danger" }),
+                ("tone-system", () => new TsButton("system", "glass") { Tone = "system" }), ("pressed", () => new TsButton("pressed") { ShowPressed = true }),
+                ("focus", () => new TsButton("focus") { ShowFocus = true }), ("disabled", () => Off(new TsButton("disabled"))), ("size-s", () => new TsButton("size s", "main") { Minor = true }),
+                ("icon", () => new TsButton("icon", "glass") { Icon = TsIcons.Save }),
+            };
+            for (int i = 0; i < buttons.Length; i++)
+            {
+                var b = buttons[i].make();
+                b.name = "sub1-btn-" + buttons[i].name;
+                phone.Add(At(b, 8f + (i % 3) * 126f, 222f + (i / 3) * 52f, 118f, float.NaN));
+            }
+            var full = new TsButton("full") { Full = true, name = "sub1-btn-full" };
+            phone.Add(At(full, 134f, 534f, 244f, float.NaN));
+            return phone;
+        }
+
+        private static T Off<T>(T e) where T : VisualElement
+        {
+            e.SetEnabled(false);
+            return e;
+        }
+
+        // Divider (default: the track; Strong a heavier track, no role decided): the strong bars down and across, in a section family's hue (data)
+        public static VisualElement StrongBars(string family)
+        {
+            var beside = new TsBeside(new TsDivider(TsDivider.Track, true) { Strong = true, Colour = TsSurface.HueFace(family), name = "marks-bar-down" }) { name = "marks-bar-beside" };
+            beside.Add(new TsText("A strong bar beside its words", "body"));
+            return Sheet("opt-divider", "Divider", beside, new TsDivider(TsDivider.Track) { Strong = true, Colour = TsSurface.HueFace(family), name = "marks-bar-across" });
+        }
+
+        // Chevron and disc picks on the Disc states page (App tab › Elements: chevron-accent, chevron-cta; icon-button sizes, no decision yet)
+        public static TsChevron ChevronLine(string direction, ButtonStateRule.ChevronLine line) => new TsChevron(direction) { Line = line };
+
+        public static TsIconButton SizedDisc(string icon, string size) => new TsIconButton(icon, size: size) { Named = true, Label = size.ToUpperInvariant() };
+
+        // Marks (U-CL K5; default: the kit's progress, dots and badge): clocks, listening, round and pill dots, the status dot
+        // kinds, the badge forms; scrim is the picture the round dots sit over
+        public static VisualElement Marks(VisualElement scrim)
+        {
+            VisualElement Cell(string under, VisualElement part)
+            {
+                var cell = new VisualElement();
+                cell.AddToClassList("cg-cell");
+                cell.Add(part);
+                cell.Add(ComponentGalleryPages.Under(under));
+                return cell;
+            }
+            var clocks = new TsProgress("bar", 0.35f) { name = "marks-clocks" };
+            clocks.Clocks("1:05", "3:10");
+            var over = new TsDots(4, 1, "round") { name = "marks-dots-scrim", OnScrim = true };
+            over.AddToClassList("cg-marks-over");
+            scrim.Add(over);
+            var walls = Line(Cell("Wall", new TsStatusDot("wall") { name = "marks-wall-m" }), Cell("Wall s", new TsStatusDot("wall") { name = "marks-wall-s" }));
+            var tones = Line();
+            foreach (string f in TsStatusDot.Families) tones.Add(Cell(f, new TsStatusDot("family", f) { name = "marks-family-" + f }));
+            var notices = Line();
+            foreach (string t in TsStatusDot.NoticeTones) notices.Add(Cell(t, new TsStatusDot("notice", t) { name = "marks-notice-" + t }));
+            return Sheet("opt-marks", "Marks",
+                Line(Cell("Bar with clocks", clocks),
+                    Cell("Listening", new TsProgress("bar", 0f) { Listening = true, name = "marks-listening" })),
+                Line(Cell("Round", new TsDots(5, 2, "round") { name = "marks-dots-round" }), Cell("Pill, up to", new TsDots(6, 2, "round") { Pill = true, Upto = true, name = "marks-dots-pill" })),
+                scrim, new TsText("Round dots over a picture", "caption"), walls, tones, notices,
+                Line(Cell("Wall", new TsBadge("In place", "wall") { name = "marks-badge-wall" }), Cell("Strong", new TsBadge("now", "strong") { name = "marks-badge-strong" }),
+                    Cell("Strong, tight", new TsBadge("now \u00b7 1700", "strong") { Tight = true, name = "marks-badge-tight" })));
         }
 
         // Badge (default: the tag on its own ink): the glass tag

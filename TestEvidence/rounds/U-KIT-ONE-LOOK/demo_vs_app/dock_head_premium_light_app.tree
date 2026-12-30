@@ -1,24 +1,4 @@
 # screen
-UIDocumentRootElement AppScreensDocument-container
-  TsGlassSource app-glass
-  VisualElement
-  VisualElement
-  VisualElement
-  VisualElement
-    SystemNoticeDock system-notices
-  VisualElement
-  AzuOnCardView azu-on-card
-    VisualElement azu-on-card-marks
-  VisualElement ar-pop
-  VisualElement azu-world
-  VisualElement mascot-jump
-# screen
-UIDocumentRootElement TimeControl-container
-  VisualElement ts-time-root
-    TsChip ts-time-entry
-      TsText words "Through time"
-      VisualElement hit
-# screen
 UIDocumentRootElement WorldAidsDocument-container
   VisualElement piece-controls
   VisualElement placing-aids
@@ -27,7 +7,13 @@ UIDocumentRootElement WorldAidsDocument-container
       VisualElement edge-paint
 # screen
 UIDocumentRootElement TourStep-container
-  VisualElement ts-guide-root
+  VisualElement guide-root
+# screen
+UIDocumentRootElement TimeControl-container
+  VisualElement ts-time-root
+    TsChip ts-time-entry
+      TsText words "Through time"
+      VisualElement hit
 # screen
 UIDocumentRootElement PoiCard-container
   TsSheet poi-card-layer
@@ -43,7 +29,6 @@ UIDocumentRootElement PoiCard-container
                       VisualElement frame
                         VisualElement plain
                 VisualElement card-hero-tone
-                  VisualElement card-hero-halo
                 VisualElement card-hero-foot
                   VisualElement card-hero-text
                     TsText card-hero-eyebrow "LISBON · C. 1500 TO 1755"
@@ -445,7 +430,7 @@ UIDocumentRootElement PoiCard-container
                 VisualElement
                   TsText "DIALOGUE"
                   VisualElement card-dialogue
-                    VisualElement
+                    VisualElement thread
                       TsBubble
                         VisualElement in
                           VisualElement sign
@@ -877,6 +862,20 @@ UIDocumentRootElement PoiCard-container
                 TsIcon
               VisualElement hit
     VisualElement poi-card-guide
+# screen
+UIDocumentRootElement AppScreensDocument-container
+  TsGlassSource app-glass
+  VisualElement
+  VisualElement
+  VisualElement
+  VisualElement
+    SystemNoticeDock system-notices
+  VisualElement
+  AzuOnCardView azu-on-card
+    VisualElement azu-on-card-marks
+  VisualElement ar-pop
+  VisualElement azu-world
+  VisualElement mascot-jump
 # screen
 UIDocumentRootElement SearchUI-container
   TsScreen search-ui

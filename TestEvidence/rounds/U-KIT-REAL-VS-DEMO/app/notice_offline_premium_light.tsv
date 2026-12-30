@@ -1,0 +1,14 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+notice_offline_premium_light	-	kit-v8	screen	box	ts-field ts-field--search ts-field--regular ts-field--chrome ts-field--material-glass ts-field--tools ts-surf ts-surf--raised ts-surf--size-round ts-inked ts-surf--n1	12	12	254	48	#00000000	#00000000	0		4	1	1	0
+notice_offline_premium_light	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	176	18	36	36	#00000000	#00000000	0		4	1	1	0
+notice_offline_premium_light	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n2	224	18	36	36	#00000000	#00000000	0		4	1	1	0
+notice_offline_premium_light	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	276	14	44	44	#00000000	#00000000	0		4	1	1	0
+notice_offline_premium_light	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n2	332	14	44	44	#00000000	#00000000	0		4	1	1	0
+notice_offline_premium_light	-	by-design	screen	dot	ts-status-dot ts-status-dot--status ts-status-dot--corner ts-status-dot--beat ts-status-dot--ok	364	8	18	18	#2E9E4FFF	#FFFFFFFF	2	-	0	0	0	0
+notice_offline_premium_light	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	10	768	370	56	#00000000	#00000000	0		4	1	1	0
+notice_offline_premium_light	-	kit-v8	screen	disc	ts-ibtn__disc ts-navbar__hi-face ts-surf ts-surf--size-m ts-surf--raised ts-surf--n1	171	752	48	48	#00000000	#00000000	0		6	1	1	0
+notice_offline_premium_light	-	kit-v8	screen	net.notice	ts-message ts-message--system ts-surf ts-surf--size-m ts-message--warn ts-message--notice-disc ts-message--icon ts-message--wide app-notices__item ts-surf--raised ts-surf--inverse ts-surf--hue-warn ts-surf--n1	12	68	254	88	#00000000	#00000000	0		2	1	1	0
+notice_offline_premium_light	-	by-design	screen	status	ts-status-dot ts-status-dot--disc ts-message__status ts-status-dot--tone-warn ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n2 ts-surf--hue-warn ts-inked	24	95	34	34	#00000000	#00000000	0		2	1	0	0
+notice_offline_premium_light	-	by-design	screen		ts-mascot ts-mascot--explorer ts-mascot--explorer--idle	24	581	77	89	#00000000	#00000000	0	-	0	0	0	0
+notice_offline_premium_light	-	off	screen	ts-time-entry	unity-text-element unity-button ts-time-entry	12	672	123	40	#F8F6F2FF	#FFFFFFBF	1	-	0	0	0	0
+notice_offline_premium_light	-	kit-flat	screen	ts-topbar-top	ts-topbar__top ts-surf-top	0	843	390	69	#00000000	#00000000	0		0	0	0	0

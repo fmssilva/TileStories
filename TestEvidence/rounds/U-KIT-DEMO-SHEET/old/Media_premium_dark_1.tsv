@@ -1,0 +1,23 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+Media_premium_dark_1	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-dark ts-style-glass ts-accent-heritage ts-roundness-soft ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-layered ts-voice-editorial ts-motif-arch ts-buttons-accent ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-glass-vol	0	0	390	844	#100F0DFF	#00000000	0	-	0	0	0	0
+Media_premium_dark_1	-	kit-flat	screen	ts-media-tile	ts-media-tile ts-media-tile--big	16	-45	198	212	#26231FFF	#00000000	0	-	0	0	0	0
+Media_premium_dark_1	-	by-design	screen	picture	ts-media-tile__picture	16	-45	198	212	#00000000	#00000000	0	-	0	0	0	0
+Media_premium_dark_1	-	kit-flat	screen	ts-media-tile	ts-media-tile ts-media-tile--s	222	-45	152	102	#26231FFF	#00000000	0	-	0	0	0	0
+Media_premium_dark_1	-	by-design	screen	picture	ts-media-tile__picture	222	-45	152	102	#00000000	#00000000	0	-	0	0	0	0
+Media_premium_dark_1	-	by-design	screen	chip	ts-badge ts-badge--tag ts-pill ts-pill--tag ts-media-tile__chip ts-badge--icon	230	24	67	25	#000000FF	#E2D8C6FF	0	-	0	0	0	0
+Media_premium_dark_1	-	kit-flat	screen	ts-media-tile	ts-media-tile ts-media-tile--s ts-media-grid__tile--next	222	65	152	102	#26231FFF	#00000000	0	-	0	0	0	0
+Media_premium_dark_1	-	by-design	screen	picture	ts-media-tile__picture	222	65	152	102	#00000000	#00000000	0	-	0	0	0	0
+Media_premium_dark_1	-	kit-flat	screen	ts-media-tile	ts-media-tile ts-media-tile--s	16	236	114	120	#26231FFF	#00000000	0	-	0	0	0	0
+Media_premium_dark_1	-	by-design	screen	picture	ts-media-tile__picture	16	236	114	120	#00000000	#00000000	0	-	0	0	0	0
+Media_premium_dark_1	-	kit-flat	screen	ts-media-tile	ts-media-tile ts-media-tile--s ts-media-grid__tile--next	138	236	114	120	#26231FFF	#00000000	0	-	0	0	0	0
+Media_premium_dark_1	-	by-design	screen	picture	ts-media-tile__picture	138	236	114	120	#00000000	#00000000	0	-	0	0	0	0
+Media_premium_dark_1	-	kit-flat	screen	ts-media-tile	ts-media-tile ts-media-tile--s ts-media-grid__tile--next	260	236	114	120	#26231FFF	#00000000	0	-	0	0	0	0
+Media_premium_dark_1	-	by-design	screen	picture	ts-media-tile__picture	260	236	114	120	#00000000	#00000000	0	-	0	0	0	0
+Media_premium_dark_1	-	kit-flat	screen	ts-media-tile	ts-media-tile ts-media-tile--big	16	364	358	150	#26231FFF	#00000000	0	-	0	0	0	0
+Media_premium_dark_1	-	by-design	screen	picture	ts-media-tile__picture	16	364	358	150	#00000000	#00000000	0	-	0	0	0	0
+Media_premium_dark_1	-	kit-flat	screen	corner	ts-media-tile__corner	318	458	44	44	#E2D8C6FF	#00000000	0	-	0	0	0	0
+Media_premium_dark_1	-	kit-flat	screen	ts-media-tile	ts-media-tile ts-media-tile--flush	16	575	200	120	#26231FFF	#00000000	0	-	0	0	0	0
+Media_premium_dark_1	-	by-design	screen	picture	ts-media-tile__picture	16	575	200	120	#00000000	#00000000	0	-	0	0	0	0
+Media_premium_dark_1	-	kit-flat	screen	ts-media-tile	ts-media-tile ts-media-tile--wide ts-media-tile--gallery	16	738	358	76	#26231FFF	#00000000	0	-	0	0	0	0
+Media_premium_dark_1	-	by-design	screen	picture	ts-media-tile__picture	24	746	64	60	#00000000	#00000000	0	-	0	0	0	0
+Media_premium_dark_1	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n2	320	754	44	44	#00000000	#00000000	0		2	1	0	0

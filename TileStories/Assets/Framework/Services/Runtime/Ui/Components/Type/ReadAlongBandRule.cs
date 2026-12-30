@@ -27,10 +27,17 @@ namespace TileStories.Services
             }
         }
 
-        public static Look Light => new Look(KitTheme.Number("--ts-readalong-head-light"), KitTheme.Number("--ts-readalong-tail"));
-        public static Look Dark => new Look(KitTheme.Number("--ts-readalong-head-dark"), KitTheme.Number("--ts-readalong-tail"));
+        // the head's alpha is the mode's own token (--ts-cmp-readalong-head: lighter in the dark), the tail the same in both
+        public const string HeadToken = "--ts-cmp-readalong-head", TailToken = "--ts-readalong-tail";
 
-        public static Look LookFor(bool dark) => dark ? Dark : Light;
+        public static Look For(string mode)
+        {
+            var theme = ThemeController.Load(ThemeController.DefaultThemeKey)?.ResolverFor(mode);
+            return new Look(theme != null && theme.TryNumber(HeadToken, out float head) ? head : 0f, KitTheme.Number(TailToken));
+        }
+
+        public static Look Light => For("light");
+        public static Look Dark => For("dark");
 
         public readonly struct Band
         {

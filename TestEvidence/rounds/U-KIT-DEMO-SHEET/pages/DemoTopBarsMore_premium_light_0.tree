@@ -1,0 +1,107 @@
+# screen
+UIDocumentRootElement ComponentGallery-container
+  VisualElement
+    VisualElement level4
+      TsGlassSource wall
+      VisualElement top-filters-host
+        TsTopBar top-filters
+          VisualElement ts-topbar-top
+          VisualElement ts-topbar-row
+            TsIconButton ts-topbar-close
+              VisualElement disc
+                TsIcon
+              VisualElement hit
+            VisualElement ts-topbar-head
+              TsText ts-topbar-title "The royal procession"
+              PathLineView ts-path
+                TsText ts-path-base "Explore"
+                TsText "›"
+                TsText ts-path-place "Ribeira Palace"
+                TsText "›"
+                TsText ts-path-previous "Media"
+            TsIconButton
+              VisualElement disc
+                TsIcon
+              VisualElement hit
+            TsIconButton
+              VisualElement disc
+                TsIcon
+              VisualElement hit
+          VisualElement ts-topbar-filters
+            TsDivider ts-topbar-filters-line
+            TsChipRow top-filters-row
+              ScrollView scroll
+                VisualElement unity-content-and-vertical-scroll-container
+                  VisualElement unity-content-viewport
+                    VisualElement unity-content-container
+                      TsChip
+                        TsIcon check
+                        TsText words "All"
+                        VisualElement hit
+                      TsChip
+                        TsText words "Pictures"
+                        VisualElement hit
+                      TsChip
+                        TsText words "Video"
+                        VisualElement hit
+                      TsChip
+                        TsText words "Sound"
+                        VisualElement hit
+      VisualElement top-card-host
+        TsTopBar top-card
+          VisualElement ts-topbar-top
+          VisualElement ts-topbar-row
+            TsIconButton ts-topbar-close
+              VisualElement disc
+                TsIcon
+              VisualElement hit
+            VisualElement ts-topbar-head
+              TsText ts-topbar-title "Ribeira Palace"
+            TsIconButton ts-topbar-where
+              VisualElement disc
+                TsIcon
+              VisualElement hit
+            TsChevron ts-topbar-down-chevron
+              TsIconButton ts-topbar-down
+                VisualElement disc
+                  TsIcon
+                VisualElement hit
+      VisualElement top-dock-host
+        TsTopBar top-dock
+          VisualElement ts-topbar-top
+          VisualElement ts-topbar-row
+            TsIconButton ts-topbar-close
+              VisualElement disc
+                TsIcon
+              VisualElement hit
+            VisualElement ts-topbar-head
+              TsText ts-topbar-title "Ribeira Palace"
+            TsIconButton ts-topbar-where
+              VisualElement disc
+                TsIcon
+              VisualElement hit
+            TsChevron ts-topbar-down-chevron
+              TsIconButton ts-topbar-down
+                VisualElement disc
+                  TsIcon
+                VisualElement hit
+          VisualElement ts-topbar-filters
+            TsDivider ts-topbar-filters-line
+            TsChipRow top-dock-row
+              ScrollView scroll
+                VisualElement unity-content-and-vertical-scroll-container
+                  VisualElement unity-content-viewport
+                    VisualElement unity-content-container
+                      TsChip
+                        TsIcon check
+                        TsText words "All"
+                        VisualElement hit
+                      TsChip
+                        TsText words "Pictures"
+                        VisualElement hit
+                      TsChip
+                        TsText words "Video"
+                        VisualElement hit
+                      TsChip
+                        TsText words "Sound"
+                        VisualElement hit

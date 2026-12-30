@@ -1,41 +1,4 @@
 # screen
-UIDocumentRootElement AppScreensDocument-container
-  TsGlassSource app-glass
-  VisualElement main-chrome
-    VisualElement main-foot
-      TsNavBar main-bar
-        VisualElement nav-bar-surface
-        VisualElement nav-bar-body
-        VisualElement nav-bar-row
-          TsPressable nav-bar-item-0
-            TsIcon
-            TsText "Explore"
-          TsPressable nav-bar-item-1
-            TsIcon
-            TsText "Guide"
-          TsPressable nav-bar-item-2
-            TsIcon
-            TsText "You"
-        TsIconButton nav-bar-hi
-          VisualElement hit
-          TsAvatarButton main-bar-guide
-            VisualElement ring
-            VisualElement disc
-              VisualElement face
-            VisualElement badge
-              TsIcon badge-icon
-  VisualElement
-  VisualElement
-  VisualElement
-  VisualElement
-    SystemNoticeDock system-notices
-  VisualElement
-  AzuOnCardView azu-on-card
-    VisualElement azu-on-card-marks
-  VisualElement ar-pop
-  VisualElement azu-world
-  VisualElement mascot-jump
-# screen
 UIDocumentRootElement CardGallery-container
   TsGlassSource card-gallery-wall
   VisualElement card-gallery-frame
@@ -52,7 +15,6 @@ UIDocumentRootElement CardGallery-container
                         VisualElement frame
                           VisualElement plain
                   VisualElement card-hero-tone
-                    VisualElement card-hero-halo
                   VisualElement card-hero-foot
                     VisualElement card-hero-text
                       TsText card-hero-eyebrow "Lisbon · c. 1500 to 1755"
@@ -60,6 +22,40 @@ UIDocumentRootElement CardGallery-container
                       VisualElement card-hero-line
                         TsIcon card-hero-line-symbol
                         TsText card-header-subtitle "Royal Government · Lost"
+                GuidePanelView guide-panel-card
+                  TsLiveGround live-ground
+                    VisualElement live-ground-field
+                      VisualElement live-blob-0
+                      VisualElement live-blob-1
+                      VisualElement live-blob-2
+                      VisualElement live-blob-3
+                      VisualElement live-blob-4
+                    VisualElement live-ground-frost
+                  VisualElement
+                  TsIcon live-star
+                  VisualElement guide-panel-head
+                    TsAvatarButton guide-panel-avatar
+                      VisualElement ring
+                      VisualElement disc
+                        VisualElement face
+                      VisualElement badge
+                        TsIcon badge-icon
+                    VisualElement
+                      TsText guide-panel-line "<u color=#F2B54499>Tap a"
+                      TsText guide-panel-sub "3 min · Azu, your guide"
+                  VisualElement guide-panel-ask-row
+                    TsField guide-panel-ask
+                      VisualElement box
+                        TsIcon glass
+                        TextField input
+                          TextInput unity-text-input
+                            VisualElement
+                              TextElement
+                        VisualElement tools
+                          TsIconButton ask
+                            VisualElement disc
+                              TsIcon
+                            VisualElement hit
                 VisualElement card-section
                   VisualElement ts-wash-ground
                   VisualElement card-open-section-edge
@@ -98,7 +94,7 @@ UIDocumentRootElement CardGallery-container
                           TsText value "Today's Praça do Comérci"
                   VisualElement
                     VisualElement card-media-preview
-                      TsText overline "Media · 10"
+                      TsText overline "MEDIA · 10"
                       TsText sentence "Discover every video, an"
                       TsMediaGrid mosaic
                         VisualElement
@@ -390,7 +386,7 @@ UIDocumentRootElement CardGallery-container
                   VisualElement
                     TsText "Dialogue"
                     VisualElement card-dialogue
-                      VisualElement
+                      VisualElement thread
                         TsBubble
                           VisualElement in
                             VisualElement sign
@@ -736,7 +732,7 @@ UIDocumentRootElement CardGallery-container
                 TsAvatarButton nav-bar-guide
                   VisualElement ring
                   VisualElement disc
-                    VisualElement face
+                    TsIcon out-star
                   VisualElement badge
                     TsIcon badge-icon
         VisualElement poi-card-handle
@@ -752,18 +748,25 @@ UIDocumentRootElement CardGallery-container
               VisualElement hit
             VisualElement ts-topbar-head
               TsText ts-topbar-title "Ribeira Palace"
+            TsIconButton poi-card-where
+              VisualElement disc
+                TsIcon
+              VisualElement hit
+            TsChevron ts-topbar-down-chevron
+              TsIconButton poi-card-down
+                VisualElement disc
+                  TsIcon
+                VisualElement hit
       VisualElement poi-card-guide
+# screen
+UIDocumentRootElement TourStep-container
+  VisualElement guide-root
 # screen
 UIDocumentRootElement TimeControl-container
   VisualElement ts-time-root
     TsChip ts-time-entry
       TsText words "Through time"
       VisualElement hit
-# screen
-UIDocumentRootElement WorldAidsDocument-container
-# screen
-UIDocumentRootElement TourStep-container
-  VisualElement ts-guide-root
 # screen
 UIDocumentRootElement PoiCard-container
   TsSheet poi-card-layer
@@ -784,8 +787,45 @@ UIDocumentRootElement PoiCard-container
               TsIcon
             VisualElement hit
           VisualElement ts-topbar-head
-            TsText ts-topbar-title "Ribeira Palace"
+            TsText ts-topbar-title
     VisualElement poi-card-guide
+# screen
+UIDocumentRootElement AppScreensDocument-container
+  TsGlassSource app-glass
+  VisualElement main-chrome
+    VisualElement main-foot
+      TsNavBar main-bar
+        VisualElement nav-bar-surface
+        VisualElement nav-bar-body
+        VisualElement nav-bar-row
+          TsPressable nav-bar-item-0
+            TsIcon
+            TsText "Explore"
+          TsPressable nav-bar-item-1
+            TsIcon
+            TsText "Guide"
+          TsPressable nav-bar-item-2
+            TsIcon
+            TsText "You"
+        TsIconButton nav-bar-hi
+          VisualElement hit
+          TsAvatarButton main-bar-guide
+            VisualElement ring
+            VisualElement disc
+              VisualElement face
+            VisualElement badge
+              TsIcon badge-icon
+  VisualElement
+  VisualElement
+  VisualElement
+  VisualElement
+    SystemNoticeDock system-notices
+  VisualElement
+  AzuOnCardView azu-on-card
+    VisualElement azu-on-card-marks
+  VisualElement mascot-jump
+  VisualElement ar-pop
+  VisualElement azu-world
 # screen
 UIDocumentRootElement SearchUI-container
   TsScreen search-ui

@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="19" result="Failed(Child)" total="19" passed="18" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-30 02:49:33Z" end-time="2026-12-30 02:59:44Z" duration="611.4054922">
+  <test-suite type="TestSuite" id="3529" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2123" result="Failed" site="Child" start-time="2026-12-30 02:49:33Z" end-time="2026-12-30 02:59:44Z" duration="611.405492" total="19" passed="18" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="SetUpFixture" id="1052" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="2089" result="Failed" site="Child" start-time="2026-12-30 02:49:33Z" end-time="2026-12-30 02:59:44Z" duration="611.358893" total="19" passed="18" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="1248" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="3524" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2089" result="Failed" site="Child" start-time="2026-12-30 02:49:33Z" end-time="2026-12-30 02:59:44Z" duration="611.290546" total="19" passed="18" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="3525" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="2089" result="Failed" site="Child" start-time="2026-12-30 02:49:33Z" end-time="2026-12-30 02:59:44Z" duration="611.267604" total="19" passed="18" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="2662" name="ComponentsLevelSceneTests" fullname="TileStories.Tests.ComponentsLevelSceneTests" classname="TileStories.Tests.ComponentsLevelSceneTests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-30 02:49:33Z" end-time="2026-12-30 02:54:45Z" duration="312.384203" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Services" />
+            </properties>
+            <test-case id="2667" name="Prints_Walk_EveryDemoPage_FourLooks" fullname="TileStories.Tests.ComponentsLevelSceneTests.Prints_Walk_EveryDemoPage_FourLooks" methodname="Prints_Walk_EveryDemoPage_FourLooks" classname="TileStories.Tests.ComponentsLevelSceneTests" runstate="Explicit" seed="684748914" result="Passed" start-time="2026-12-30 02:49:33Z" end-time="2026-12-30 02:54:45Z" duration="312.360605" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints: U-KIT-LAYERS W4b walk" />
+                <property name="Timeout" value="1800000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Words] no word file holds the key 'Light': the key is shown
+[Words] no word file holds the key 'M': the key is shown
+[Words] no word file holds the key 'md_kind_': the key is shown
+TsIcons: 'onWall_4' is no icon function, alias, symbol or drawing; it draws nothing.
+TsIcons: 'onWall_5' is no icon function, alias, symbol or drawing; it draws nothing.
+TsIcons: 'onWall_6' is no icon function, alias, symbol or drawing; it draws nothing.
+TsIcons: 'onWall_7' is no icon function, alias, symbol or drawing; it draws nothing.
+TsIcons: 'compose_6' is no icon function, alias, symbol or drawing; it draws nothing.
+TsIcons: 'compose_7' is no icon function, alias, symbol or drawing; it draws nothing.
+TileStories: theme: this look holds no --ts-surf-category-3 (its part draws nothing for it)
+TsIcons: 'place' is no icon function, alias, symbol or drawing; it draws nothing.
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1207" name="DemoEqualsAppSceneTests" fullname="TileStories.Tests.DemoEqualsAppSceneTests" classname="TileStories.Tests.DemoEqualsAppSceneTests" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2026-12-30 02:54:45Z" end-time="2026-12-30 02:58:18Z" duration="212.900789" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="AppShell" />
+            </properties>
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 251ms.
+]]></output>
+            <test-case id="1208" name="EachPart_ResolvesTheSameStyle_InItsDemoRow_AndInTheRealApp_InTheFourLooks" fullname="TileStories.Tests.DemoEqualsAppSceneTests.EachPart_ResolvesTheSameStyle_InItsDemoRow_AndInTheRealApp_InTheFourLooks" methodname="EachPart_ResolvesTheSameStyle_InItsDemoRow_AndInTheRealApp_InTheFourLooks" classname="TileStories.Tests.DemoEqualsAppSceneTests" runstate="Runnable" seed="1677752181" result="Failed" start-time="2026-12-30 02:54:48Z" end-time="2026-12-30 02:56:20Z" duration="91.846829" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  demo row = real page, per part and look:
+main_bar|premium_light face colour: demo #F4F0E8FC vs #F4F0E8BD
+main_bar|premium_dark face colour: demo #000000F0 vs #000000B0
+main_bar|playful_light face colour: demo #F4F0E8E3 vs #F4F0E8A3
+main_bar|playful_dark face colour: demo #020414FF vs #020414BF
+best_of|premium_light sheet radius: demo (none) vs 20
+best_of|premium_dark sheet radius: demo (none) vs 20
+best_of|playful_light sheet radius: demo (none) vs 30
+best_of|playful_dark sheet radius: demo (none) vs 30
+  Expected: <empty>
+  But was:  < "main_bar|premium_light face colour: demo #F4F0E8FC vs #F4F0E8BD", "main_bar|premium_dark face colour: demo #000000F0 vs #000000B0", "main_bar|playful_light face colour: demo #F4F0E8E3 vs #F4F0E8A3", "main_bar|playful_dark face colour: demo #020414FF vs #020414BF", "best_of|premium_light sheet radius: demo (none) vs 20", "best_of|premium_dark sheet radius: demo (none) vs 20", "best_of|playful_light sheet radius: demo (none) vs 30", "best_of|playful_dark sheet radius: demo (none) vs 30" >
+]]></message>
+                <stack-trace><![CDATA[at TileStories.Tests.DemoEqualsAppSceneTests+<EachPart_ResolvesTheSameStyle_InItsDemoRow_AndInTheRealApp_InTheFourLooks>d__24.MoveNext () [0x000e4] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\AppShell\Tests\PlayMode\DemoEqualsAppSceneTests.cs:117
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: theme: this look holds no --ts-cmp-ring (its part draws nothing for it)
+TileStories: theme: this look holds no --ts-cmp-worked-contrast (its part draws nothing for it)
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1209" name="Prints_DemoVsApp" fullname="TileStories.Tests.DemoEqualsAppSceneTests.Prints_DemoVsApp" methodname="Prints_DemoVsApp" classname="TileStories.Tests.DemoEqualsAppSceneTests" runstate="Explicit" seed="1066842424" result="Passed" start-time="2026-12-30 02:56:20Z" end-time="2026-12-30 02:58:18Z" duration="118.323668" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints: U-KIT-ONE-LOOK demo vs app" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 66ms.
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1753" name="V8SweepPrintsTests" fullname="TileStories.Tests.V8SweepPrintsTests" classname="TileStories.Tests.V8SweepPrintsTests" runstate="Runnable" testcasecount="36" result="Passed" start-time="2026-12-30 02:58:18Z" end-time="2026-12-30 02:59:44Z" duration="85.964512" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="AppShell" />
+            </properties>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 72ms.
+]]></output>
+            <test-suite type="ParameterizedMethod" id="1780" name="Sweep_Card" fullname="TileStories.Tests.V8SweepPrintsTests.Sweep_Card" classname="TileStories.Tests.V8SweepPrintsTests" runstate="Explicit" testcasecount="8" result="Passed" start-time="2026-12-30 02:58:20Z" end-time="2026-12-30 02:58:41Z" duration="21.053586" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <test-case id="1776" name="Sweep_Card(&quot;after&quot;,&quot;premium_light&quot;)" fullname="TileStories.Tests.V8SweepPrintsTests.Sweep_Card(&quot;after&quot;,&quot;premium_light&quot;)" methodname="Sweep_Card" classname="TileStories.Tests.V8SweepPrintsTests" runstate="Runnable" seed="874253000" result="Passed" start-time="2026-12-30 02:58:20Z" end-time="2026-12-30 02:58:24Z" duration="4.647371" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1777" name="Sweep_Card(&quot;after&quot;,&quot;premium_dark&quot;)" fullname="TileStories.Tests.V8SweepPrintsTests.Sweep_Card(&quot;after&quot;,&quot;premium_dark&quot;)" methodname="Sweep_Card" classname="TileStories.Tests.V8SweepPrintsTests" runstate="Runnable" seed="1177022526" result="Passed" start-time="2026-12-30 02:58:24Z" end-time="2026-12-30 02:58:29Z" duration="4.987382" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1778" name="Sweep_Card(&quot;after&quot;,&quot;playful_light&quot;)" fullname="TileStories.Tests.V8SweepPrintsTests.Sweep_Card(&quot;after&quot;,&quot;playful_light&quot;)" methodname="Sweep_Card" classname="TileStories.Tests.V8SweepPrintsTests" runstate="Runnable" seed="884123687" result="Passed" start-time="2026-12-30 02:58:29Z" end-time="2026-12-30 02:58:35Z" duration="5.160394" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1779" name="Sweep_Card(&quot;after&quot;,&quot;playful_dark&quot;)" fullname="TileStories.Tests.V8SweepPrintsTests.Sweep_Card(&quot;after&quot;,&quot;playful_dark&quot;)" methodname="Sweep_Card" classname="TileStories.Tests.V8SweepPrintsTests" runstate="Runnable" seed="28991695" result="Passed" start-time="2026-12-30 02:58:35Z" end-time="2026-12-30 02:58:41Z" duration="6.245326" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="1762" name="Sweep_Entry" fullname="TileStories.Tests.V8SweepPrintsTests.Sweep_Entry" classname="TileStories.Tests.V8SweepPrintsTests" runstate="Explicit" testcasecount="8" result="Passed" start-time="2026-12-30 02:58:41Z" end-time="2026-12-30 02:59:00Z" duration="19.038639" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <test-case id="1758" name="Sweep_Entry(&quot;after&quot;,&quot;premium_light&quot;)" fullname="TileStories.Tests.V8SweepPrintsTests.Sweep_Entry(&quot;after&quot;,&quot;premium_light&quot;)" methodname="Sweep_Entry" classname="TileStories.Tests.V8SweepPrintsTests" runstate="Runnable" seed="430777942" result="Passed" start-time="2026-12-30 02:58:41Z" end-time="2026-12-30 02:58:45Z" duration="3.886944" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1759" name="Sweep_Entry(&quot;after&quot;,&quot;premium_dark&quot;)" fullname="TileStories.Tests.V8SweepPrintsTests.Sweep_Entry(&quot;after&quot;,&quot;premium_dark&quot;)" methodname="Sweep_Entry" classname="TileStories.Tests.V8SweepPrintsTests" runstate="Runnable" seed="616435858" result="Passed" start-time="2026-12-30 02:58:45Z" end-time="2026-12-30 02:58:49Z" duration="4.492313" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1760" name="Sweep_Entry(&quot;after&quot;,&quot;playful_light&quot;)" fullname="TileStories.Tests.V8SweepPrintsTests.Sweep_Entry(&quot;after&quot;,&quot;playful_light&quot;)" methodname="Sweep_Entry" classname="TileStories.Tests.V8SweepPrintsTests" runstate="Runnable" seed="538020882" result="Passed" start-time="2026-12-30 02:58:49Z" end-time="2026-12-30 02:58:54Z" duration="5.108749" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1761" name="Sweep_Entry(&quot;after&quot;,&quot;playful_dark&quot;)" fullname="TileStories.Tests.V8SweepPrintsTests.Sweep_Entry(&quot;after&quot;,&quot;playful_dark&quot;)" methodname="Sweep_Entry" classname="TileStories.Tests.V8SweepPrintsTests" runstate="Runnable" seed="1401513863" result="Passed" start-time="2026-12-30 02:58:54Z" end-time="2026-12-30 02:59:00Z" duration="5.535157" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="1794" name="Sweep_Media" fullname="TileStories.Tests.V8SweepPrintsTests.Sweep_Media" classname="TileStories.Tests.V8SweepPrintsTests" runstate="Explicit" testcasecount="8" result="Passed" start-time="2026-12-30 02:59:00Z" end-time="2026-12-30 02:59:20Z" duration="19.852395" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <test-case id="1790" name="Sweep_Media(&quot;after&quot;,&quot;premium_light&quot;)" fullname="TileStories.Tests.V8SweepPrintsTests.Sweep_Media(&quot;after&quot;,&quot;premium_light&quot;)" methodname="Sweep_Media" classname="TileStories.Tests.V8SweepPrintsTests" runstate="Runnable" seed="629151369" result="Passed" start-time="2026-12-30 02:59:00Z" end-time="2026-12-30 02:59:04Z" duration="4.480569" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1791" name="Sweep_Media(&quot;after&quot;,&quot;premium_dark&quot;)" fullname="TileStories.Tests.V8SweepPrintsTests.Sweep_Media(&quot;after&quot;,&quot;premium_dark&quot;)" methodname="Sweep_Media" classname="TileStories.Tests.V8SweepPrintsTests" runstate="Runnable" seed="750551646" result="Passed" start-time="2026-12-30 02:59:04Z" end-time="2026-12-30 02:59:09Z" duration="4.627148" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1792" name="Sweep_Media(&quot;after&quot;,&quot;playful_light&quot;)" fullname="TileStories.Tests.V8SweepPrintsTests.Sweep_Media(&quot;after&quot;,&quot;playful_light&quot;)" methodname="Sweep_Media" classname="TileStories.Tests.V8SweepPrintsTests" runstate="Runnable" seed="1908806896" result="Passed" start-time="2026-12-30 02:59:09Z" end-time="2026-12-30 02:59:14Z" duration="5.173905" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1793" name="Sweep_Media(&quot;after&quot;,&quot;playful_dark&quot;)" fullname="TileStories.Tests.V8SweepPrintsTests.Sweep_Media(&quot;after&quot;,&quot;playful_dark&quot;)" methodname="Sweep_Media" classname="TileStories.Tests.V8SweepPrintsTests" runstate="Runnable" seed="478029870" result="Passed" start-time="2026-12-30 02:59:14Z" end-time="2026-12-30 02:59:20Z" duration="5.554365" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="1771" name="Sweep_World" fullname="TileStories.Tests.V8SweepPrintsTests.Sweep_World" classname="TileStories.Tests.V8SweepPrintsTests" runstate="Explicit" testcasecount="8" result="Passed" start-time="2026-12-30 02:59:20Z" end-time="2026-12-30 02:59:42Z" duration="22.304707" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <test-case id="1767" name="Sweep_World(&quot;after&quot;,&quot;premium_light&quot;)" fullname="TileStories.Tests.V8SweepPrintsTests.Sweep_World(&quot;after&quot;,&quot;premium_light&quot;)" methodname="Sweep_World" classname="TileStories.Tests.V8SweepPrintsTests" runstate="Runnable" seed="566819043" result="Passed" start-time="2026-12-30 02:59:20Z" end-time="2026-12-30 02:59:25Z" duration="5.167941" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1768" name="Sweep_World(&quot;after&quot;,&quot;premium_dark&quot;)" fullname="TileStories.Tests.V8SweepPrintsTests.Sweep_World(&quot;after&quot;,&quot;premium_dark&quot;)" methodname="Sweep_World" classname="TileStories.Tests.V8SweepPrintsTests" runstate="Runnable" seed="776583744" result="Passed" start-time="2026-12-30 02:59:25Z" end-time="2026-12-30 02:59:30Z" duration="5.030076" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1769" name="Sweep_World(&quot;after&quot;,&quot;playful_light&quot;)" fullname="TileStories.Tests.V8SweepPrintsTests.Sweep_World(&quot;after&quot;,&quot;playful_light&quot;)" methodname="Sweep_World" classname="TileStories.Tests.V8SweepPrintsTests" runstate="Runnable" seed="2125263719" result="Passed" start-time="2026-12-30 02:59:30Z" end-time="2026-12-30 02:59:36Z" duration="6.192052" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1770" name="Sweep_World(&quot;after&quot;,&quot;playful_dark&quot;)" fullname="TileStories.Tests.V8SweepPrintsTests.Sweep_World(&quot;after&quot;,&quot;playful_dark&quot;)" methodname="Sweep_World" classname="TileStories.Tests.V8SweepPrintsTests" runstate="Runnable" seed="191195624" result="Passed" start-time="2026-12-30 02:59:36Z" end-time="2026-12-30 02:59:42Z" duration="5.897702" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 63ms.
+[Waits] UntilSettled hit its cap 13 times: SearchSceneFixture's ready wait: 9 markers revealing || TileStories.Tests.DemoEqualsAppSceneTests.EachPart_ResolvesTheSameStyle_InItsDemoRow_AndInTheRealApp_InTheFourLooks (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,4235.0,1.00;0.0,5890.0,390.0,2035.0,1.00;0.0,7925.0,390.0,1548.0,1.00;0.0,9473.0,390.0,1524.0,1.00;0.0,10997.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 9 markers revealing || TileStories.Tests.DemoEqualsAppSceneTests.Prints_DemoVsApp (cap 0.60 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,154.0,1.00;0.0,557.0,390.0,4081.0,1.00;0.0,4638.0,390.0,2035.0,1.00;0.0,6673.0,390.0,1548.0,1.00;0.0,8221.0,390.0,1496.0,1.00;0.0,9717.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,742.0,390.0,102.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.DemoEqualsAppSceneTests.Prints_DemoVsApp (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,4235.0,1.00;0.0,5890.0,390.0,2035.0,1.00;0.0,7925.0,390.0,1548.0,1.00;0.0,9473.0,390.0,1524.0,1.00;0.0,10997.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 9 markers revealing || TileStories.Tests.V8SweepPrintsTests.Sweep_Card("after","premium_light") (cap 0.60 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,224.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,627.0,390.0,3951.0,1.00;0.0,4578.0,390.0,1932.0,1.00;0.0,6510.0,390.0,1489.0,1.00;0.0,7999.0,390.0,1469.0,1.00;0.0,9468.0,390.0,728.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,742.0,390.0,102.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.V8SweepPrintsTests.Sweep_Card("after","playful_light") (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,4235.0,1.00;0.0,5890.0,390.0,2035.0,1.00;0.0,7925.0,390.0,1548.0,1.00;0.0,9473.0,390.0,1496.0,1.00;0.0,10969.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.V8SweepPrintsTests.Sweep_Card("after","playful_dark") (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,4235.0,1.00;0.0,5890.0,390.0,2035.0,1.00;0.0,7925.0,390.0,1548.0,1.00;0.0,9473.0,390.0,1496.0,1.00;0.0,10969.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.V8SweepPrintsTests.Sweep_Card("after","playful_dark") (cap 0.60 s): 0.0,506.0,390.0,338.0,1.00;0.0|0.0,507.0,390.0,338.0,1.00;8.0,765.0,374.0,225.0,1.00;0.0,507.0,0.0,0.0,1.00;0.0,1006.0,390.0,4235.0,1.00;0.0,5241.0,390.0,2035.0,1.00;0.0,7276.0,390.0,1548.0,1.00;0.0,8824.0,390.0,1496.0,1.00;0.0,10320.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.V8SweepPrintsTests.Sweep_Media("after","playful_light") (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,4235.0,1.00;0.0,5890.0,390.0,2035.0,1.00;0.0,7925.0,390.0,1548.0,1.00;0.0,9473.0,390.0,1496.0,1.00;0.0,10969.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.V8SweepPrintsTests.Sweep_Media("after","playful_dark") (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,4235.0,1.00;0.0,5890.0,390.0,2035.0,1.00;0.0,7925.0,390.0,1548.0,1.00;0.0,9473.0,390.0,1496.0,1.00;0.0,10969.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 12 markers revealing
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 3 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

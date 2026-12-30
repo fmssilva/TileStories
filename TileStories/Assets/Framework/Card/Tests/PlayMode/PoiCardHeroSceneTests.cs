@@ -38,7 +38,7 @@ namespace TileStories.Tests
 
         protected const string Domain = "Hero";
 
-        protected const float HeroWordsMinRatio = HeroWordsOnPicture.WordsRatio;
+        protected static float HeroWordsMinRatio => HeroWordsOnPicture.WordsRatio;
 
         protected ManualAudioOutput _out;
 
@@ -441,140 +441,6 @@ namespace TileStories.Tests
             Assert.Less(m.FarSide, 0.01f, $"{poi} {stop}: the tone's alpha at the far side ~0 ({m.FarSide:0.0000})");
         }
 
-        [Ignore("redesign: the hero halo's two layers on the render; the card onto the global tokens G1-G43, M2b")]
-        [UnityTest]
-        public IEnumerator TheHalo_IsTwoLayers_ABackLabelUnderEveryWord_AndOnTheRenderItDarkensTheRingRoundTheTitle([Values("lamp", "painting")] string poi)
-        {
-            yield return Open(poi, "en", SheetStopRule.Stop.Full);
-            Header.Clock = () => 0f;
-            Header.Animate();
-            yield return null;
-            yield return null;
-            var words = new List<Label>();
-            InkRects.ShownLabels(Header.Text, words);
-            InkRects.ShownLabels(Header.Actions, words);
-            Assert.GreaterOrEqual(words.Count, 2, "precondition: the hero's words (at least the eyebrow and the title)");
-            var backs = Header.Words.HaloLabels;
-            Assert.AreEqual(words.Count, backs.Count, "a back label under every word");
-            Assert.AreEqual(Header.ToneLayer, Header.Words.HaloLayer.parent, "...in the tone layer: it rises and fades with the words");
-            for (int i = 0; i < words.Count; i++)
-            {
-                var front = words[i];
-                var back = backs[i];
-                Assert.AreEqual(front.text, back.text, "the same words");
-                Assert.IsTrue(back.ClassListContains(HeroWordsOnPicture.HaloClass), "...drawn as the halo");
-                Assert.AreEqual(CardTestInput.TokenPx("--ts-text-halo-wide-width"), back.resolvedStyle.unityTextOutlineWidth, 0.01f,
-                    "'" + front.text + "': the back label's close outline");
-                Assert.AreEqual(front.resolvedStyle.fontSize, back.resolvedStyle.fontSize, 0.01f, "'" + front.text + "': the same size");
-                var frontFace = front.resolvedStyle.unityFontDefinition.fontAsset;
-                var backFace = back.resolvedStyle.unityFontDefinition.fontAsset;
-                Assert.IsNotNull(frontFace, "precondition: '" + front.text + "' draws a UI Toolkit font asset");
-                Assert.AreEqual(frontFace.name + " Halo", backFace?.name, "'" + front.text + "': the back label draws the word's face's halo twin");
-                var box = front.LocalToWorld(front.contentRect);
-                var under = back.LocalToWorld(back.contentRect);
-                Assert.AreEqual(box.xMin, under.xMin, OnePixel, "'" + front.text + "': the back label lies under the word");
-                Assert.AreEqual(box.yMin, under.yMin, OnePixel);
-                Assert.AreEqual(box.width, under.width, OnePixel);
-                Assert.AreEqual(box.height, under.height, OnePixel);
-            }
-
-            yield return Push(c => SetHeaderField(c, poi, BuiltInBlocks.HeaderWordsOnPictureField, HeroWordsRule.HaloOnly));
-            SelectionEventBus.Clear();
-            yield return CardTestInput.Settle();
-            yield return Open(poi, "en", SheetStopRule.Stop.Full);
-            Header.Clock = () => 0f;
-            Header.Animate();
-            yield return null;
-            Assert.IsNull(Header.Words.Painter.Options, "precondition: Halo Only lays no tone");
-            words.Clear();
-            InkRects.ShownLabels(Header.Text, words);
-            InkRects.ShownLabels(Header.Actions, words);
-            Assert.AreEqual(words.Count, Header.Words.HaloLabels.Count, "Halo Only: a back label under every word");
-            var colours = words.ToDictionary(l => l, l => l.resolvedStyle.color);
-            Texture2D drawn = null, haloed = null, bare = null;
-            var report = new List<string>();
-            float title = float.NaN;
-            try
-            {
-                yield return ThemePixelSet.GrabStill($"halo_{poi}", null, r => drawn = r);
-                foreach (var l in words) l.style.color = new Color(colours[l].r, colours[l].g, colours[l].b, 0f);
-                yield return ThemePixelSet.GrabStill($"halo_clear_{poi}", null, r => haloed = r);
-                Header.HeroPart.AddToClassList(HeroWordsOnPicture.NoHaloClass);
-                yield return null;
-                yield return ThemePixelSet.GrabStill($"halo_off_{poi}", null, r => bare = r);
-                Assert.IsTrue(CardTokenColours.TryResolve(Header.HeroPart, "--ts-text-halo", out Color halo), "precondition: the theme's halo colour");
-                float haloY = ToneRule.Luminance(new Color(halo.r, halo.g, halo.b, 1f));
-                foreach (var l in words)
-                {
-                    var (cover, ring) = RingCover(drawn, haloed, bare, ThemePixelSet.ScreenRectOf(l, drawn), colours[l], haloY);
-                    Assert.Greater(ring, 20, "precondition: '" + l.text + "' has a ring of picture bright enough to read the halo on");
-                    report.Add($"{poi} Full '{l.text}': the halo takes {cover:0.000} off the ring's brightest pixel ({ring} px in the ring)");
-                    if (l == Header.HeroTitle) title = cover;
-                }
-                System.IO.File.WriteAllBytes(TestEvidence.PathFor("Premium/P3c/halo", $"{poi}_Full_halo.png"), drawn.EncodeToPNG());
-                System.IO.File.WriteAllBytes(TestEvidence.PathFor("Premium/P3c/halo", $"{poi}_Full_halo_clear.png"), haloed.EncodeToPNG());
-                System.IO.File.WriteAllBytes(TestEvidence.PathFor("Premium/P3c/halo", $"{poi}_Full_halo_off.png"), bare.EncodeToPNG());
-            }
-            finally
-            {
-                Header.HeroPart.RemoveFromClassList(HeroWordsOnPicture.NoHaloClass);
-                foreach (var l in words) l.style.color = StyleKeyword.Null;
-                if (drawn != null) Object.Destroy(drawn);
-                if (haloed != null) Object.Destroy(haloed);
-                if (bare != null) Object.Destroy(bare);
-            }
-            System.IO.File.AppendAllText(TestEvidence.PathFor("Premium/P3c/halo", "cover.txt"), string.Join("\n", report) + "\n");
-            Debug.Log("[Card] Halo cover " + poi + ": the title " + title.ToString("0.000") + "\n" + string.Join("\n", report));
-            Assert.IsFalse(float.IsNaN(title), "precondition: the title was measured");
-            Assert.GreaterOrEqual(title, 0.05f, "the two-layer halo darkens the ring round the title's letters\n" + string.Join("\n", report));
-
-            yield return Push(c => SetHeaderField(c, poi, BuiltInBlocks.HeaderWordsOnPictureField, HeroWordsRule.EdgeScrim));
-            SelectionEventBus.Clear();
-            yield return CardTestInput.Settle();
-            yield return Open(poi, "en", SheetStopRule.Stop.Full);
-            Assert.AreEqual(HeroWordsRule.EdgeScrim, Header.WordsOnPicture, "precondition: the look pushed live");
-            Assert.AreEqual(DisplayStyle.None, Header.Words.HaloLayer.resolvedStyle.display, "Edge Scrim: no second layer");
-            Assert.AreEqual(0, Header.Words.HaloLabels.Count, "...and no back label");
-        }
-
-        private static (float Cover, int Ring) RingCover(Texture2D drawn, Texture2D haloed, Texture2D bare, RectInt area, Color ink, float haloY)
-        {
-            Color32[] a = drawn.GetPixels32(), h = haloed.GetPixels32(), b = bare.GetPixels32();
-            Color32 ink32 = ink;
-            int ToInk(Color32 c) => Mathf.Abs(c.r - ink32.r) + Mathf.Abs(c.g - ink32.g) + Mathf.Abs(c.b - ink32.b);
-            var inked = new bool[area.width * area.height];
-            for (int y = 0; y < area.height; y++)
-                for (int x = 0; x < area.width; x++)
-                {
-                    int i = (area.y + y) * drawn.width + area.x + x;
-                    bool changed = Mathf.Abs(a[i].r - h[i].r) + Mathf.Abs(a[i].g - h[i].g) + Mathf.Abs(a[i].b - h[i].b) > 60;
-                    if (changed && ToInk(a[i]) < ToInk(h[i]) - 60) inked[y * area.width + x] = true;
-                }
-            bool Within(int x, int y, int reach)
-            {
-                for (int dy = -reach; dy <= reach; dy++)
-                    for (int dx = -reach; dx <= reach; dx++)
-                    {
-                        int nx = x + dx, ny = y + dy;
-                        if (nx >= 0 && ny >= 0 && nx < area.width && ny < area.height && inked[ny * area.width + nx]) return true;
-                    }
-                return false;
-            }
-            float brightestBare = 0f, brightestHaloed = 0f;
-            int ring = 0;
-            for (int y = 0; y < area.height; y++)
-                for (int x = 0; x < area.width; x++)
-                {
-                    if (inked[y * area.width + x] || Within(x, y, 1) || !Within(x, y, 3)) continue;
-                    int i = (area.y + y) * drawn.width + area.x + x;
-                    ring++;
-                    brightestBare = Mathf.Max(brightestBare, ToneRule.Luminance((Color)b[i]));
-                    brightestHaloed = Mathf.Max(brightestHaloed, ToneRule.Luminance((Color)h[i]));
-                }
-            if (brightestBare - haloY < 0.1f) return (0f, 0);
-            return (Mathf.Clamp01((brightestBare - brightestHaloed) / (brightestBare - haloY)), ring);
-        }
-
         [Ignore("redesign: every Words On Picture look on the render; the card onto the global tokens G1-G43, M2b")]
         [UnityTest]
         public IEnumerator EveryWordsOnPictureLook_DrawsWhatItSays()
@@ -625,7 +491,6 @@ namespace TileStories.Tests
             Assert.AreEqual(0f, Header.ToneLayer.resolvedStyle.translate.y, 0.01f, "the layer itself never rises");
             Assert.AreEqual(Header.HeroPart.worldBound.yMax, Header.ToneLayer.worldBound.yMax, OnePixel, "...it covers the hero to its foot");
             Assert.AreEqual(Header.TextRise, Header.Words.Risen, 0.01f, "its gradient rises with the words");
-            Assert.AreEqual(Header.TextRise, Header.Words.HaloLayer.resolvedStyle.translate.y, 0.01f, "...and the halo with them");
 
             float cut = Header.HeroPart.worldBound.yMax + Header.TextRise;
             Assert.Less(cut, Sheet.Root.worldBound.yMax - 20f, "precondition: the old cut line lies on the screen");

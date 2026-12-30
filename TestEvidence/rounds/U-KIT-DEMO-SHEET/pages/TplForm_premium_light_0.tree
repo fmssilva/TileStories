@@ -1,0 +1,55 @@
+# screen
+UIDocumentRootElement ComponentGallery-container
+  VisualElement
+    TsScreen tpl-form
+      VisualElement
+        VisualElement
+          TsPanelBar tpl-head-band
+            TsTopBar tpl-head
+              VisualElement ts-topbar-row
+                TsIconButton ts-topbar-close
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                VisualElement ts-topbar-head
+                  TsText ts-topbar-title "Your visit"
+        TsScroll
+          VisualElement unity-content-and-vertical-scroll-container
+            VisualElement unity-content-viewport
+              VisualElement unity-content-container
+                TsText "WHO'S EXPLORING"
+                TsSegmented
+                  TsPressable segment-0
+                    TsText words "Expert"
+                  TsPressable segment-1
+                    TsText words "Fun"
+                TsText "HOW LONG DO YOU HAVE"
+                TsSegmented
+                  TsPressable segment-0
+                    TsText words "Quick"
+                  TsPressable segment-1
+                    TsText words "Normal"
+                  TsPressable segment-2
+                    TsText words "Deep"
+                TsListRow
+                  TsIcon
+                  VisualElement text
+                    TsText words "Reduce motion"
+                    TsText "Calm fades instead of mo"
+                  TsSwitch
+                    VisualElement
+                      VisualElement knob
+                TsListRow
+                  TsIcon
+                  VisualElement text
+                    TsText words "Sound"
+                  TsSwitch
+                    VisualElement
+                      VisualElement fill
+                      VisualElement knob
+        VisualElement
+          TsButtonStack tpl-form-stack
+            TsButton
+              TsText words "Not now"
+            TsButton
+              TsText words "Save"

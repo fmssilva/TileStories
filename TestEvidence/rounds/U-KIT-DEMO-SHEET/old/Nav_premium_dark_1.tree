@@ -1,0 +1,160 @@
+# screen
+UIDocumentRootElement ComponentGallery-container
+  VisualElement
+    ScrollView
+      VisualElement unity-content-and-vertical-scroll-container
+        VisualElement unity-content-viewport
+          VisualElement unity-content-container
+            VisualElement
+              TsText "NAV"
+              TsText "Navigation bar"
+              TsText "Raised, filled, the sect"
+              VisualElement
+                TsNavBar nav-bar
+                  VisualElement nav-bar-surface
+                  VisualElement nav-bar-body
+                  VisualElement nav-bar-row
+                    TsPressable nav-bar-item-0
+                      TsIcon
+                      TsText "About"
+                    TsPressable nav-bar-item-1
+                      TsIcon
+                      TsText "Stories"
+                    TsPressable nav-bar-item-2
+                      TsIcon
+                      TsText "Media"
+                    TsPressable nav-bar-item-3
+                      TsIcon
+                      TsText "Listen"
+                    TsPressable nav-bar-item-4
+                      TsIcon
+                      TsText "Play"
+                  VisualElement nav-bar-disc-blur
+                  TsIconButton nav-bar-disc
+                    VisualElement disc
+                      TsIcon
+                    VisualElement hit
+              TsText "Pill, the accent, glass "
+              VisualElement
+                VisualElement
+                VisualElement
+                  TsNavBar nav-bar
+                    VisualElement nav-bar-surface
+                    VisualElement nav-bar-body
+                    VisualElement nav-bar-row
+                      VisualElement nav-bar-pill
+                      TsPressable nav-bar-item-0
+                        TsIcon
+                        TsText "About"
+                      TsPressable nav-bar-item-1
+                        TsIcon
+                        TsText "Stories"
+                      TsPressable nav-bar-item-2
+                        TsIcon
+                        TsText "Media"
+                      TsPressable nav-bar-item-3
+                        TsIcon
+                        TsText "Listen"
+                      TsPressable nav-bar-item-4
+                        TsIcon
+                        TsText "Play"
+                    VisualElement nav-bar-disc-blur
+                    TsIconButton nav-bar-disc
+                      VisualElement disc
+                        TsIcon
+                      VisualElement hit
+              TsText "Underline, full width, w"
+              VisualElement
+                TsNavBar nav-bar
+                  VisualElement nav-bar-surface
+                  VisualElement nav-bar-body
+                  VisualElement nav-bar-row
+                    VisualElement nav-bar-underline
+                    TsPressable nav-bar-item-0
+                      TsIcon
+                    TsPressable nav-bar-item-1
+                      TsIcon
+                    TsPressable nav-bar-item-2
+                      TsIcon
+                      TsText "Media"
+                    TsPressable nav-bar-item-3
+                      TsIcon
+                    TsPressable nav-bar-item-4
+                      TsIcon
+              TsText "The card bar: Animate be"
+              VisualElement
+                VisualElement
+                  TsNavBar nav-bar
+                    VisualElement nav-bar-surface
+                    VisualElement nav-bar-body
+                    VisualElement nav-bar-row
+                      TsPressable nav-bar-item-0
+                        TsIcon
+                        TsText "Media"
+                      TsPressable nav-bar-item-1
+                        TsIcon
+                        TsText "Animate"
+                      TsPressable nav-bar-item-2
+                        TsIcon
+                        TsText "Games"
+                    VisualElement nav-bar-disc-blur
+                    TsIconButton nav-bar-disc
+                      VisualElement disc
+                        TsIcon
+                      VisualElement hit
+                VisualElement
+                  TsNavBar nav-bar
+                    VisualElement nav-bar-surface
+                    VisualElement nav-bar-body
+                    VisualElement nav-bar-row
+                      TsPressable nav-bar-item-0
+                        TsIcon
+                        TsText "Media"
+                      TsPressable nav-bar-item-1
+                        TsIcon
+                        TsText "Animate"
+                      TsPressable nav-bar-item-2
+                        TsIcon
+                        TsText "Games"
+                    VisualElement nav-bar-disc-blur
+                    TsIconButton nav-bar-disc
+                      VisualElement disc
+                        TsIcon
+                      VisualElement hit
+              TsText "Sub-row"
+              TsText "Media's kinds, Gallery c"
+              SubRowView
+                VisualElement row
+                  SubRowArc
+                  ScrollView subrow-slide
+                    VisualElement unity-content-and-vertical-scroll-container
+                      VisualElement unity-content-viewport
+                        VisualElement unity-content-container
+                          VisualElement subs
+                            TsIconButton
+                              VisualElement disc
+                                TsIcon
+                              VisualElement hit
+                              TsText "Gallery"
+                            TsIconButton
+                              VisualElement disc
+                                TsIcon
+                              VisualElement hit
+                              TsText "Then & now"
+                            TsIconButton
+                              VisualElement disc
+                                TsIcon
+                              VisualElement hit
+                              TsText "3D"
+                            TsIconButton
+                              VisualElement disc
+                                TsIcon
+                              VisualElement hit
+                              TsText "360°"
+                  TsChevron subrow-close
+                    TsIconButton button
+                      VisualElement disc
+                        TsIcon
+                      VisualElement hit
+              TsText "Closed"
+              SubRowView

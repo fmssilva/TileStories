@@ -1,0 +1,42 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+Recorder_premium_light_4	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-light ts-style-glass ts-accent-heritage ts-roundness-soft ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-layered ts-voice-editorial ts-motif-arch ts-buttons-accent ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-glass-vol	0	0	390	844	#F4F0E8FF	#00000000	0	-	0	0	0	0
+Recorder_premium_light_4	-	by-design	screen		cg-pic	16	-249	358	360	#00000000	#00000000	0	-	0	0	0	0
+Recorder_premium_light_4	-	kit-v8	screen	guide-panel-card	ts-panel ts-surface ts-surface--hand ts-panel--size-l ts-surface--solid ts-surface--size-l guide-panel guide-panel--card cg-rec-panel ts-panel--live ts-live ts-surf ts-surf--size-l ts-panel--cta ts-panel--solid ts-surf--raised ts-surf--cta ts-surf--n1	24	-217	342	320	#00000000	#00000000	0	live	4	1	1	0
+Recorder_premium_light_4	-	by-design	screen	live-blob-0	ts-live-ground__blob	-72	-253	422	352	#00000000	#00000000	0	-	0	0	0	0
+Recorder_premium_light_4	-	by-design	screen	live-blob-1	ts-live-ground__blob	118	-183	392	342	#00000000	#00000000	0	-	0	0	0	0
+Recorder_premium_light_4	-	kit-flat	screen	live-ground-frost	ts-live-ground__frost	24	-217	342	312	#F4F0E8B2	#00000000	0	-	0	0	0	0
+Recorder_premium_light_4	-	by-design	screen		ts-live__rim	14	-227	362	332	#00000000	#00000000	0	-	0	0	0	0
+Recorder_premium_light_4	-	kit-v8	screen	box	ts-field ts-field--search ts-field--regular ts-field--multiline ts-field--lift-raised ts-field--chrome ts-field--tools ts-surf ts-surf--raised ts-surf--size-round ts-inked ts-surf--n1	36	-59	318	81	#00000000	#00000000	0		4	1	1	0
+Recorder_premium_light_4	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n2	308	-24	44	44	#00000000	#00000000	0		2	1	0	0
+Recorder_premium_light_4	-	by-design	screen		cg-pic	16	154	358	360	#00000000	#00000000	0	-	0	0	0	0
+Recorder_premium_light_4	-	kit-v8	screen	guide-panel-card	ts-panel ts-surface ts-surface--hand ts-panel--size-l ts-surface--solid ts-surface--size-l guide-panel guide-panel--card cg-rec-panel ts-panel--live ts-live ts-surf ts-surf--size-l ts-panel--cta ts-panel--solid ts-surf--raised ts-surf--cta ts-surf--n1	24	186	171	312	#00000000	#00000000	0	live	4	1	1	0
+Recorder_premium_light_4	-	by-design	screen	live-blob-0	ts-live-ground__blob	-72	150	422	352	#00000000	#00000000	0	-	0	0	0	0
+Recorder_premium_light_4	-	by-design	screen	live-blob-1	ts-live-ground__blob	118	220	392	342	#00000000	#00000000	0	-	0	0	0	0
+Recorder_premium_light_4	-	by-design	screen	live-blob-2	ts-live-ground__blob	48	80	352	282	#00000000	#00000000	0	-	0	0	0	0
+Recorder_premium_light_4	-	kit-flat	screen	live-ground-frost	ts-live-ground__frost	24	186	171	304	#F4F0E8B2	#00000000	0	-	0	0	0	0
+Recorder_premium_light_4	-	by-design	screen		ts-live__rim	14	176	191	324	#00000000	#00000000	0	-	0	0	0	0
+Recorder_premium_light_4	-	by-design	screen	guide-panel-avatar	unity-text-element ts-avbtn ts-avbtn--l ts-avbtn--cta	36	198	58	58	#00000000	#00000000	0	cta	4	0	0	0
+Recorder_premium_light_4	-	kit-flat	screen	disc	ts-avbtn__disc	36	198	58	58	#F4F0E8B2	#00000000	0	-	0	0	0	0
+Recorder_premium_light_4	-	by-design	screen	face	ts-avbtn__face ts-mascot ts-mascot--explorer	36	202	58	77	#00000000	#00000000	0	-	0	0	0	0
+Recorder_premium_light_4	-	kit-flat	screen	badge	ts-avbtn__badge	72	234	26	26	#F2B544FF	#F8F6F2FF	2	-	0	0	0	1
+Recorder_premium_light_4	-	kit-v8	screen		unity-text-element ts-chip ts-chip--suggestion guide-panel__chip guide-panel__chip--first ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	36	377	139	36	#00000000	#00000000	0		4	1	1	0
+Recorder_premium_light_4	-	kit-v8	screen	box	ts-field ts-field--search ts-field--regular ts-field--multiline ts-field--lift-raised ts-field--chrome ts-field--tools ts-surf ts-surf--raised ts-surf--size-round ts-inked ts-surf--n1	36	425	147	48	#00000000	#00000000	0		4	1	1	0
+Recorder_premium_light_4	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	141	431	36	36	#00000000	#00000000	0		4	1	1	0
+Recorder_premium_light_4	-	kit-flat	screen	box	ts-field ts-field--search ts-field--content ts-field--regular ts-field--multiline ts-field--lift-raised ts-field--tools ts-surf ts-surf--sunk ts-surf--size-round ts-inked ts-surf--n1	16	627	358	48	#00000000	#00000000	0		5	1	0	0
+Recorder_premium_light_4	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n2	328	629	44	44	#00000000	#00000000	0		2	1	0	0
+Recorder_premium_light_4	-	by-design	screen		cg-pic	16	718	358	360	#00000000	#00000000	0	-	0	0	0	0
+Recorder_premium_light_4	-	kit-v8	screen	guide-panel-card	ts-panel ts-surface ts-surface--hand ts-panel--size-l ts-surface--solid ts-surface--size-l guide-panel guide-panel--card cg-rec-panel ts-panel--live ts-live ts-surf ts-surf--size-l ts-panel--cta ts-panel--solid ts-surf--raised ts-surf--cta ts-surf--n1	24	750	342	320	#00000000	#00000000	0	live	4	1	1	0
+Recorder_premium_light_4	-	by-design	screen	live-blob-0	ts-live-ground__blob	-72	714	422	352	#00000000	#00000000	0	-	0	0	0	0
+Recorder_premium_light_4	-	by-design	screen	live-blob-1	ts-live-ground__blob	118	784	392	342	#00000000	#00000000	0	-	0	0	0	0
+Recorder_premium_light_4	-	by-design	screen	live-blob-2	ts-live-ground__blob	48	644	352	282	#00000000	#00000000	0	-	0	0	0	0
+Recorder_premium_light_4	-	kit-flat	screen	live-ground-frost	ts-live-ground__frost	24	750	342	312	#F4F0E8B2	#00000000	0	-	0	0	0	0
+Recorder_premium_light_4	-	by-design	screen		ts-live__rim	14	740	362	332	#00000000	#00000000	0	-	0	0	0	0
+Recorder_premium_light_4	-	by-design	screen	guide-panel-avatar	unity-text-element ts-avbtn ts-avbtn--l ts-avbtn--cta	36	762	58	58	#00000000	#00000000	0	cta	4	0	0	0
+Recorder_premium_light_4	-	kit-flat	screen	disc	ts-avbtn__disc	36	762	58	58	#F4F0E8B2	#00000000	0	-	0	0	0	0
+Recorder_premium_light_4	-	by-design	screen	face	ts-avbtn__face ts-mascot ts-mascot--explorer	36	766	58	77	#00000000	#00000000	0	-	0	0	0	0
+Recorder_premium_light_4	-	kit-flat	screen	badge	ts-avbtn__badge	72	798	26	26	#F2B544FF	#F8F6F2FF	2	-	0	0	0	1
+Recorder_premium_light_4	-	by-design	screen	veil	ts-veil ts-veil--glass ts-vrec__veil	24	750	342	312	#FBF8F2B8	#00000000	0	-	0	0	0	0
+Recorder_premium_light_4	-	by-design	screen	avatar	unity-text-element ts-avbtn ts-avbtn--l ts-avbtn--listen ts-avbtn--accent-badge ts-avbtn--cta	166	790	58	58	#00000000	#00000000	0	cta	4	0	0	0
+Recorder_premium_light_4	-	kit-flat	screen	disc	ts-avbtn__disc	166	790	58	58	#F4F0E8B2	#00000000	0	-	0	0	0	0
+Recorder_premium_light_4	-	by-design	screen	face	ts-avbtn__face ts-mascot ts-mascot--explorer	166	794	58	76	#00000000	#00000000	0	-	0	0	0	0
+Recorder_premium_light_4	-	kit-flat	screen	badge	ts-avbtn__badge	202	826	26	26	#1E3A8AFF	#F8F6F2FF	2	-	0	0	0	0

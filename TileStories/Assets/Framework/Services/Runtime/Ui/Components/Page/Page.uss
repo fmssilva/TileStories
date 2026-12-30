@@ -104,7 +104,7 @@
     overflow: hidden;
     -unity-text-align: middle-center;
 }
-.ts-itembar__thumb--current { border-width: var(--ts-itembar-ring); border-color: var(--ts-accent); background-color: var(--ts-surface); }
+.ts-itembar__thumb--current { border-width: var(--ts-itembar-ring); border-color: var(--ts-accent); background-color: var(--ts-clear); }
 .ts-itembar__thumb--current > .ts-itembar__picture { left: var(--ts-itembar-ring-gap); top: var(--ts-itembar-ring-gap); right: var(--ts-itembar-ring-gap); bottom: var(--ts-itembar-ring-gap); border-radius: var(--ts-radius-s); }
 .ts-itembar__picture { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-size: cover; }
 .ts-itembar__mark { position: absolute; left: var(--ts-space-1); bottom: var(--ts-space-1); margin: 0; }
@@ -223,7 +223,7 @@
 .ts-illustration { padding: var(--ts-space-2); border-radius: var(--ts-radius-m); }
 .ts-illustration__grid { width: var(--ts-illustration-grid); flex-direction: row; flex-wrap: wrap; }
 .ts-illustration__tile, .ts-illustration__hole { width: var(--ts-illustration-tile); height: var(--ts-illustration-tile); margin: var(--ts-illustration-gap) 0 0 var(--ts-illustration-gap); }
-.ts-illustration__tile { background-color: var(--ts-surface); color: var(--ts-accent-text); border-radius: var(--ts-radius-s); }
+.ts-illustration__tile { background-color: var(--ts-surf-glass-tint); color: var(--ts-accent-text); border-radius: var(--ts-radius-s); }
 .ts-illustration__hole { border-width: var(--ts-line-width); border-color: var(--ts-wall-mark); border-radius: var(--ts-radius-s); }
 .ts-illustration__flying { position: absolute; left: var(--ts-illustration-hole-at); top: var(--ts-illustration-hole-at); transition-property: translate, rotate; transition-duration: var(--ts-duration-blink); }
 .ts-illustration__flying { translate: var(--ts-illustration-fly-x) var(--ts-illustration-fly-y); rotate: var(--ts-illustration-fly-turn); }
@@ -233,7 +233,7 @@
 .ts-illustration__ring--1 { width: var(--ts-illustration-ring-1); height: var(--ts-illustration-ring-1); border-width: var(--ts-illustration-ring-1-line); opacity: var(--ts-illustration-ring-1-alpha); }
 .ts-illustration__ring--2 { width: var(--ts-illustration-ring-2); height: var(--ts-illustration-ring-2); border-width: var(--ts-illustration-ring-line); opacity: var(--ts-illustration-ring-2-alpha); }
 .ts-illustration__ring--3 { width: var(--ts-illustration-ring-3); height: var(--ts-illustration-ring-3); border-width: var(--ts-illustration-ring-line); opacity: var(--ts-illustration-ring-3-alpha); }
-.ts-illustration__disc { width: var(--ts-illustration-disc); height: var(--ts-illustration-disc); border-radius: var(--ts-radius-round); border-width: var(--ts-illustration-ring-1-line); border-color: var(--ts-on-accent); background-size: cover; background-color: var(--ts-surface); }
+.ts-illustration__disc { width: var(--ts-illustration-disc); height: var(--ts-illustration-disc); border-radius: var(--ts-radius-round); border-width: var(--ts-illustration-ring-1-line); border-color: var(--ts-on-accent); background-size: cover; background-color: var(--ts-clear); }
 .ts-illustration__disc--material { background-color: var(--ts-accent); }
 .ts-illustration--camera-off {
     align-items: center; justify-content: center; padding: var(--ts-space-3);
@@ -372,3 +372,6 @@
 .ts-point-list__highlight { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .ts-point-list__text { margin-top: var(--ts-space-2); }
 .ts-point-list__thumb { width: var(--ts-media-thumb); height: var(--ts-media-thumb); }
+
+/* the world card's page fills the card frame, its content clipped at the frame */
+.ts-world-card__page { flex-grow: 1; overflow: hidden; }

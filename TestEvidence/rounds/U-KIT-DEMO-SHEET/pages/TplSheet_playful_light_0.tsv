@@ -1,0 +1,15 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+TplSheet_playful_light_0	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-light ts-style-balloons ts-accent-marigold ts-roundness-round ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-frames-gen ts-touch-tape ts-touch-post ts-touch-catdot	0	0	390	844	#F4F0E8FF	#00000000	0	-	0	0	0	0
+TplSheet_playful_light_0	-	by-design	screen		cg-pic	0	0	390	844	#00000000	#00000000	0	-	0	0	0	0
+TplSheet_playful_light_0	-	kit-flat	screen	ts-topbar-top	ts-topbar__top ts-surf-top	0	0	345	68	#00000000	#00000000	0		0	0	0	0
+TplSheet_playful_light_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	10	2	44	44	#00000000	#00000000	0		4	1	1	0
+TplSheet_playful_light_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	288	2	44	44	#00000000	#00000000	0		4	1	1	0
+TplSheet_playful_light_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	336	2	44	44	#00000000	#00000000	0		4	1	1	0
+TplSheet_playful_light_0	-	off	screen	tpl-sheet-page-row	ts-pageview__row	0	48	390	40	#F4F0E899	#00000000	0	-	0	0	0	0
+TplSheet_playful_light_0	-	kit-flat	screen		ts-seg ts-seg--selected-auto ts-seg--compact ts-surf ts-surf--sunk ts-surf--size-round ts-surf--n1 ts-inked	16	48	138	40	#00000000	#00000000	0		5	1	0	0
+TplSheet_playful_light_0	-	kit-v8	screen	segment-0	unity-text-element ts-seg__item ts-seg__item--on ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-inked ts-surf--n3	16	48	69	40	#00000000	#00000000	0		2	1	1	0
+TplSheet_playful_light_0	-	off	screen	tpl-sheet-content	ts-pageview__page	0	88	390	756	#F4F0E899	#00000000	0	-	0	0	0	0
+TplSheet_playful_light_0	-	by-design	screen	picture	ts-row__pic ts-thumb ts-thumb--ground	16	96	56	56	#F4F0E8FF	#00000000	0	-	0	0	0	0
+TplSheet_playful_light_0	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	332	106	36	36	#00000000	#00000000	0		4	1	0	0
+TplSheet_playful_light_0	-	by-design	screen	picture	ts-row__pic ts-thumb ts-thumb--ground	16	169	56	56	#F4F0E8FF	#00000000	0	-	0	0	0	0
+TplSheet_playful_light_0	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	332	179	36	36	#00000000	#00000000	0		4	1	0	0

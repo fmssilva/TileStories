@@ -24,7 +24,7 @@ namespace TileStories.Services
             name = "ts-filters";
             AddToClassList(Block);
             ComponentPicks.Wear(this, ComponentPicks.FiltersBody, worn: () => !Flat);
-            Title = new TsText(title ?? "", "eyebrow") { name = "ts-filters-title", pickingMode = PickingMode.Ignore, Caps = true, LeadRule = true };
+            Title = new TsText(title ?? "", "overline") { name = "ts-filters-title", pickingMode = PickingMode.Ignore };
             Title.AddToClassList(Block + "__title");
             Add(Title);
             Inner = Part("inner");

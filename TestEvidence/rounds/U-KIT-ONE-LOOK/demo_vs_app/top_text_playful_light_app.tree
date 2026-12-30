@@ -1,28 +1,14 @@
 # screen
-UIDocumentRootElement AppScreensDocument-container
-  TsGlassSource app-glass
-  VisualElement
-  VisualElement
-  VisualElement
-  VisualElement
-    SystemNoticeDock system-notices
-  VisualElement
-  AzuOnCardView azu-on-card
-    VisualElement azu-on-card-marks
-  VisualElement ar-pop
-  VisualElement azu-world
-  VisualElement mascot-jump
+UIDocumentRootElement WorldAidsDocument-container
+# screen
+UIDocumentRootElement TourStep-container
+  VisualElement guide-root
 # screen
 UIDocumentRootElement TimeControl-container
   VisualElement ts-time-root
     TsChip ts-time-entry
       TsText words "Through time"
       VisualElement hit
-# screen
-UIDocumentRootElement WorldAidsDocument-container
-# screen
-UIDocumentRootElement TourStep-container
-  VisualElement ts-guide-root
 # screen
 UIDocumentRootElement PoiCard-container
   TsSheet poi-card-layer
@@ -38,7 +24,6 @@ UIDocumentRootElement PoiCard-container
                       VisualElement frame
                         VisualElement plain
                 VisualElement card-hero-tone
-                  VisualElement card-hero-halo
                 VisualElement card-hero-foot
                   VisualElement card-hero-text
                     TsText card-hero-eyebrow "Lisbon · c. 1500 to 1755"
@@ -153,7 +138,7 @@ UIDocumentRootElement PoiCard-container
                                     TsText "today"
                 VisualElement
                   VisualElement card-media-preview
-                    TsText overline "Media · 10"
+                    TsText overline "MEDIA · 10"
                     TsText sentence "Discover every video, an"
                     TsMediaGrid mosaic
                       VisualElement
@@ -441,7 +426,7 @@ UIDocumentRootElement PoiCard-container
                 VisualElement
                   TsText "Dialogue"
                   VisualElement card-dialogue
-                    VisualElement
+                    VisualElement thread
                       TsBubble
                         VisualElement in
                           VisualElement sign
@@ -814,6 +799,40 @@ UIDocumentRootElement PoiCard-container
                 TsIcon
               VisualElement hit
     VisualElement poi-card-guide
+    TsBubble card-ask-offer
+      TsLiveGround live-ground
+        VisualElement live-ground-field
+          VisualElement live-blob-0
+          VisualElement live-blob-1
+          VisualElement live-blob-2
+        VisualElement live-ground-frost
+      VisualElement
+      TsIcon live-star
+      VisualElement in
+        VisualElement sign
+          TsIcon
+          TsText who "Azu"
+        TsText words "Something caught your ey"
+        VisualElement actions
+          TsChip card-ask-offer-chip
+            TsText words "When was the palace buil"
+            VisualElement hit
+          TsButton card-ask-offer-notnow
+            TsText words "Not now"
+# screen
+UIDocumentRootElement AppScreensDocument-container
+  TsGlassSource app-glass
+  VisualElement
+  VisualElement
+  VisualElement
+  VisualElement
+    SystemNoticeDock system-notices
+  VisualElement
+  AzuOnCardView azu-on-card
+    VisualElement azu-on-card-marks
+  VisualElement ar-pop
+  VisualElement azu-world
+  VisualElement mascot-jump
 # screen
 UIDocumentRootElement SearchUI-container
   TsScreen search-ui

@@ -16,8 +16,6 @@ Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss: color: var(--ts-gold-i
 Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss: color: var(--ts-ink) (client look) | why: DC-48/DC-72 ask-offer look, put back by U-KIT-LAYERS C4 W3-5; leaves when TsBubble has an offer role
 
 ## 9 domain UI classes · today's domain UI (U-KIT-CLEAN); a line leaves when its domain uses the kit part
-Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss: .ask-offer (domain USS block) | why: DC-48/DC-72 ask-offer look (U-KIT-LAYERS C4 W3-5); leaves with a TsBubble offer role
-Assets/Framework/Guide/Runtime/Mascot/Screen/Mascot.uss: .mascot-figure (domain USS block) | why: in the committed baseline; leaves with a kit «figure still» part (U-KIT-LAYERS C4 W3-6)
 Assets/Apps/LivingRoom/Scripts/SizeComparison/SizeComparison.uss: .card-size (domain USS block) | why: layout only, restored by U-KIT-LAYERS C4 W3-9; leaves with a kit shape part (round form)
 Assets/Framework/AppShell/Runtime/Explore/Screen/ExploreView.cs: class ExploreView (domain UI class)
 Assets/Framework/AppShell/Runtime/Main/Main.uss: .main-chrome (domain USS block)
@@ -69,18 +67,23 @@ Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: .poi-card (domain USS bl
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: .poi-card-flow (domain USS block)
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: .poi-card-guide (domain USS block)
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: .poi-card-mini (domain USS block)
+Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss: .ask-offer (domain USS block) | why: DC-48/DC-72 ask-offer look (U-KIT-LAYERS C4 W3-5); leaves with a TsBubble offer role
 Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss: .guide-panel (domain USS block)
 Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanelView.cs: class GuidePanelView (domain UI class)
 Assets/Framework/Guide/Runtime/Mascot/Screen/AzuOnCardView.cs: class AzuOnCardView (domain UI class)
 Assets/Framework/Guide/Runtime/Mascot/Screen/GuideCapsule.cs: class GuideCapsule (domain UI class)
+Assets/Framework/Guide/Runtime/Mascot/Screen/Mascot.uss: .mascot-figure (domain USS block) | why: in the committed baseline; leaves with a kit «figure still» part (U-KIT-LAYERS C4 W3-6)
 Assets/Framework/Guide/Runtime/Mascot/Screen/MascotFigureView.cs: class MascotFigureView (domain UI class)
 Assets/Framework/Guide/Runtime/Tour/Screen/GuideCardStrip.cs: class GuideCardStrip (domain UI class)
 Assets/Framework/Guide/Runtime/Tour/Screen/GuideOptionsSheet.cs: class GuideOptionsSheet (domain UI class)
 Assets/Framework/Guide/Runtime/Tour/Screen/GuideStrip.uss: .guide-options (domain USS block)
 Assets/Framework/Guide/Runtime/Tour/Screen/TourCaption.cs: class TourCaption (domain UI class)
+Assets/Framework/Guide/Runtime/Tour/Screen/TourCaption.uss: .guide-cap (domain USS block)
+Assets/Framework/Guide/Runtime/Tour/Screen/TourCaption.uss: .guide-root (domain USS block)
 Assets/Framework/Media/Runtime/Page/MediaGallery.uss: .md-filters (domain USS block)
 Assets/Framework/Media/Runtime/Page/MediaGallery.uss: .md-gallery (domain USS block)
 Assets/Framework/Wall/Runtime/Session/Screen/ArStatus.uss: .ar-pop (domain USS block)
+Assets/Framework/WallTime/Runtime/Control/Screen/TimeControl.uss: .time-control-root (domain USS block)
 
 ## 10 path by hand · the path and Back outside the router (U-KIT-PAGE, U-KIT-GUARD2); a reason a line
 

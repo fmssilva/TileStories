@@ -81,7 +81,6 @@ namespace TileStories.AppShell
             _bubble.Live = true;
             _bubble.LiveLayer.Mood = GuideMood.Offer;
             _bubble.style.position = Position.Absolute;
-            _bubble.style.maxWidth = Length.Percent(80);
             _bubble.Add(new TsChip(_question, "suggestion", false, Taken) { name = ChipName });
             var notNow = new TsButton(AppWords.Get(GuideAskOfferRule.NotNowKey), clicked: () => Close(UnpromptedOutcome.NotNow)) { Act = TsButton.QuietAct, Minor = true, name = NotNowName };
             _bubble.Add(notNow);

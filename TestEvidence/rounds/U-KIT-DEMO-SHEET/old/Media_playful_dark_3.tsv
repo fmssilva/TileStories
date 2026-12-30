@@ -1,0 +1,20 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+Media_playful_dark_3	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-dark ts-style-balloons ts-accent-marigold ts-roundness-round ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-frames-gen ts-touch-tape ts-touch-post ts-touch-catdot	0	0	390	844	#10173AFF	#00000000	0	-	0	0	0	0
+Media_playful_dark_3	-	kit-flat	screen		unity-text-element ts-plink	16	-29	358	48	#263070FF	#C9C5E6FF	1	-	0	0	0	0
+Media_playful_dark_3	-	by-design	screen	picture	ts-plink__picture	17	-28	48	46	#263070FF	#00000000	0	-	0	0	0	0
+Media_playful_dark_3	-	kit-flat	screen		unity-text-element ts-plink	16	31	358	48	#263070FF	#C9C5E6FF	1	-	0	0	0	0
+Media_playful_dark_3	-	by-design	screen	picture	ts-plink__picture	17	32	48	46	#263070FF	#00000000	0	-	0	0	0	0
+Media_playful_dark_3	-	kit-flat	screen		unity-text-element ts-plink ts-plink--stacked	16	143	140	139	#263070FF	#C9C5E6FF	0	-	0	0	0	0
+Media_playful_dark_3	-	by-design	screen	picture	ts-plink__picture	24	151	124	96	#263070FF	#00000000	0	-	0	0	0	0
+Media_playful_dark_3	-	by-design	screen		cg-pic	16	346	358	600	#00000000	#00000000	0	-	0	0	0	0
+Media_playful_dark_3	-	kit-v8	screen		cg-material ts-surface ts-surface--glass ts-surface--size-m ts-surface--hand	28	358	138	39	#00000000	#060A22FF	0	glass	2	1	1	0
+Media_playful_dark_3	-	kit-flat	screen		cg-material ts-surface ts-surface--solid ts-surface--size-m ts-surface--hand	28	405	135	39	#00000000	#3C3A37FF	0		0	1	0	0
+Media_playful_dark_3	-	kit-flat	screen		cg-material ts-surface ts-surface--ink ts-surface--size-m ts-surface--hand	28	452	121	39	#020414E0	#060A22FF	0		0	1	0	0
+Media_playful_dark_3	-	kit-flat	screen		cg-material ts-surface ts-surface--well ts-surface--size-m ts-surface--hand	28	499	129	39	#00000000	#3C3A37FF	0	well	4	1	0	0
+Media_playful_dark_3	-	kit-v8	screen		cg-material ts-surface ts-surface--stage ts-surface--size-m ts-surface--hand	28	546	140	39	#00000000	#060A22FF	0	glass	2	1	1	0
+Media_playful_dark_3	-	kit-flat	screen		cg-material ts-surface ts-surface--card ts-surface--size-m ts-surface--hand	28	593	131	39	#00000000	#3C3A37FF	0		0	1	0	0
+Media_playful_dark_3	-	kit-v8	screen		cg-material ts-surface ts-surface--nested ts-surface--size-m ts-surface--hand	28	640	150	39	#00000000	#3C3A37FF	0	nested	2	1	1	0
+Media_playful_dark_3	-	kit-flat	screen		cg-material ts-surface ts-surface--bar ts-surface--size-m ts-surface--hand	28	687	122	39	#020414E0	#060A22FF	0		0	1	0	0
+Media_playful_dark_3	-	kit-flat	screen		cg-material ts-surface ts-surface--sheet ts-surface--size-m ts-surface--hand	28	734	140	39	#00000000	#3C3A37FF	0		0	1	0	0
+Media_playful_dark_3	-	kit-flat	screen		cg-material ts-surface ts-surface--stack ts-surface--size-m ts-surface--hand	28	781	139	39	#00000000	#060A22FF	0		0	1	0	0
+Media_playful_dark_3	-	off	screen		cg-material ts-mat-balloon	28	828	98	45	#00000000	#00000000	3		0	1	0	0

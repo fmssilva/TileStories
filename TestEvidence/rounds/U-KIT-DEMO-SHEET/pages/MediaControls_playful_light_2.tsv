@@ -1,0 +1,33 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+MediaControls_playful_light_2	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-light ts-style-balloons ts-accent-marigold ts-roundness-round ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-frames-gen ts-touch-tape ts-touch-post ts-touch-catdot	0	0	390	844	#F4F0E8FF	#00000000	0	-	0	0	0	0
+MediaControls_playful_light_2	-	kit-v8	screen	row	ts-subrow__row ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	16	-22	220	175	#00000000	#00000000	0		4	1	1	0
+MediaControls_playful_light_2	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--light	31	2	38	38	#00000000	#00000000	0		4	1	0	0
+MediaControls_playful_light_2	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--light	91	2	38	38	#00000000	#00000000	0		4	1	0	0
+MediaControls_playful_light_2	-	kit-flat	screen	periods	ts-subrow__periods ts-surf ts-surf--sunk ts-surf--size-m ts-surf--n2	28	73	196	66	#00000000	#00000000	0		5	1	0	0
+MediaControls_playful_light_2	-	by-design	screen	dot	ts-status-dot ts-status-dot--stop ts-subrow__dot ts-status-dot--on	111	83	30	30	#1E3A8AFF	#67658AFF	0	-	0	0	0	0
+MediaControls_playful_light_2	-	kit-v8	screen	row	ts-subrow__row ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	16	185	220	175	#00000000	#00000000	0		4	1	1	0
+MediaControls_playful_light_2	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--light	31	209	38	38	#00000000	#00000000	0		4	1	0	0
+MediaControls_playful_light_2	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--light	91	209	38	38	#00000000	#00000000	0		4	1	0	0
+MediaControls_playful_light_2	-	kit-flat	screen	periods	ts-subrow__periods ts-surf ts-surf--sunk ts-surf--size-m ts-surf--n2	28	280	196	66	#00000000	#00000000	0		5	1	0	0
+MediaControls_playful_light_2	-	by-design	screen	dot	ts-status-dot ts-status-dot--stop ts-subrow__dot ts-status-dot--on	111	290	30	30	#1E3A8AFF	#67658AFF	0	-	0	0	0	0
+MediaControls_playful_light_2	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	190	180	26	26	#00000000	#00000000	1		4	1	0	0
+MediaControls_playful_light_2	-	kit-v8	screen	row	ts-subrow__row ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	16	476	358	126	#00000000	#00000000	0		4	1	1	0
+MediaControls_playful_light_2	-	kit-flat	screen	periods	ts-subrow__periods ts-surf ts-surf--sunk ts-surf--size-m ts-surf--n2	28	494	334	94	#00000000	#00000000	0		5	1	0	0
+MediaControls_playful_light_2	-	kit-v8	screen	period-key-0	unity-text-element ts-subrow__key ts-period-key ts-surf ts-surf--raised ts-surf--size-s ts-surf--n3 ts-inked	36	496	97	28	#00000000	#00000000	1		4	1	1	0
+MediaControls_playful_light_2	-	kit-v8	screen	period-key-1	unity-text-element ts-subrow__key ts-period-key ts-subrow__key--on ts-surf ts-surf--raised ts-surf--size-s ts-surf--n3 ts-inked	137	496	107	28	#00000000	#00000000	1		4	1	1	0
+MediaControls_playful_light_2	-	kit-v8	screen	period-key-2	unity-text-element ts-subrow__key ts-period-key ts-surf ts-surf--raised ts-surf--size-s ts-surf--n3 ts-inked	248	496	106	28	#00000000	#00000000	1		4	1	1	0
+MediaControls_playful_light_2	-	by-design	screen	dot	ts-status-dot ts-status-dot--stop ts-subrow__dot ts-status-dot--on ts-status-dot--moment	180	532	30	30	#1E3A8AFF	#67658AFF	0	-	0	0	0	0
+MediaControls_playful_light_2	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	328	471	26	26	#00000000	#00000000	1		4	1	0	0
+MediaControls_playful_light_2	-	kit-v8	screen	row	ts-subrow__row ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	16	638	358	126	#00000000	#00000000	0		4	1	1	0
+MediaControls_playful_light_2	-	kit-flat	screen	periods	ts-subrow__periods ts-surf ts-surf--sunk ts-surf--size-m ts-surf--n2	28	656	334	94	#00000000	#00000000	0		5	1	0	0
+MediaControls_playful_light_2	-	kit-v8	screen	period-key-0	unity-text-element ts-subrow__key ts-period-key ts-surf ts-surf--raised ts-surf--size-s ts-surf--n3 ts-inked	36	658	97	28	#00000000	#00000000	1		4	1	1	0
+MediaControls_playful_light_2	-	kit-v8	screen	period-key-1	unity-text-element ts-subrow__key ts-period-key ts-subrow__key--on ts-surf ts-surf--raised ts-surf--size-s ts-surf--n3 ts-inked	137	658	107	28	#00000000	#00000000	1		4	1	1	0
+MediaControls_playful_light_2	-	kit-v8	screen	period-key-2	unity-text-element ts-subrow__key ts-period-key ts-surf ts-surf--raised ts-surf--size-s ts-surf--n3 ts-inked	248	658	106	28	#00000000	#00000000	1		4	1	1	0
+MediaControls_playful_light_2	-	by-design	screen	dot	ts-status-dot ts-status-dot--stop ts-subrow__dot ts-status-dot--on ts-status-dot--moment	180	694	30	30	#1E3A8AFF	#67658AFF	0	-	0	0	0	0
+MediaControls_playful_light_2	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	328	633	26	26	#00000000	#00000000	1		4	1	0	0
+MediaControls_playful_light_2	-	kit-v8	screen	row	ts-subrow__row ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	16	800	358	126	#00000000	#00000000	0		4	1	1	0
+MediaControls_playful_light_2	-	kit-flat	screen	periods	ts-subrow__periods ts-surf ts-surf--sunk ts-surf--size-m ts-surf--n2	28	818	334	94	#00000000	#00000000	0		5	1	0	0
+MediaControls_playful_light_2	-	kit-v8	screen	period-key-0	unity-text-element ts-subrow__key ts-period-key ts-surf ts-surf--raised ts-surf--size-s ts-surf--n3 ts-inked	36	820	97	28	#00000000	#00000000	1		4	1	1	0
+MediaControls_playful_light_2	-	kit-v8	screen	period-key-1	unity-text-element ts-subrow__key ts-period-key ts-subrow__key--on ts-surf ts-surf--raised ts-surf--size-s ts-surf--n3 ts-inked	137	820	107	28	#00000000	#00000000	1		4	1	1	0
+MediaControls_playful_light_2	-	kit-v8	screen	period-key-2	unity-text-element ts-subrow__key ts-period-key ts-surf ts-surf--raised ts-surf--size-s ts-surf--n3 ts-inked	248	820	106	28	#00000000	#00000000	1		4	1	1	0
+MediaControls_playful_light_2	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	328	795	26	26	#00000000	#00000000	1		4	1	0	0

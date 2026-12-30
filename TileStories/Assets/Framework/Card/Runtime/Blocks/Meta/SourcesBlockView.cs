@@ -47,7 +47,7 @@ namespace TileStories.Card
             Confidence.Words = !chip ? "" : context.Strings?.Get(verified ? CardStrings.Keys.SourcesVerified : CardStrings.Keys.SourcesDraft) ?? "";
             Confidence.style.display = chip ? DisplayStyle.Flex : DisplayStyle.None;
             Confidence.Icon = verified ? TsIcons.Check : "";
-            Confidence.Form = verified ? "strong" : "tag";
+            Confidence.Verified = verified;
             foreach (var item in read.Items(BuiltInBlocks.SourcesItemsField))
             {
                 string title = read.ItemText(item, BuiltInBlocks.SourcesTitleField);

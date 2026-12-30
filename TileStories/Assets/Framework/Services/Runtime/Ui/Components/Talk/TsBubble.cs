@@ -12,6 +12,14 @@ namespace TileStories.Services
     {
         public const string Block = "ts-bubble";
         public const string ThreadClass = Block + "-thread";
+
+        // The holder of a conversation's bubbles (a dialogue block, the guide's talk): the kit's thread column.
+        public static VisualElement ThreadHolder(string name = "thread")
+        {
+            var holder = new VisualElement { name = name };
+            holder.AddToClassList(ThreadClass);
+            return holder;
+        }
         public static readonly string[] Tails = { "none", "down" };
 
         private readonly TsRoughFrame _frame = new() { name = "rough" };
@@ -44,7 +52,7 @@ namespace TileStories.Services
             _who.AddToClassList(Block + "__who");
             _sign.Add(_who);
             _picture.AddToClassList(Block + "__picture");
-            TsMediaFrame.Thumb(_picture, "s", false);
+            TsMediaFrame.InlineThumb(_picture);
             _picture.style.display = DisplayStyle.None;
             _in.Add(_sign);
             _words.AddToClassList(Block + "__text");
@@ -101,12 +109,13 @@ namespace TileStories.Services
         }
         private Texture2D _pictureTexture;
 
-        [UxmlAttribute] public bool Flat { get => ClassListContains(Block + "--flat"); set { EnableInClassList(Block + "--flat", value); Face(); } }
+        // Its role: a line of a conversation thread (the guide panel's talk) wears the guide bubble's face, no tail; the kit owns the face.
+        [UxmlAttribute] public bool Thread { get => ClassListContains(Block + "--thread"); set { EnableInClassList(Block + "--thread", value); Face(); } }
 
         private void Face()
         {
             if (Mine) TsSurface.Wear(this, ComponentPicks.Of(this, ComponentPicks.BubbleMine), "m");
-            else if (Flat || Note) TsSurface.Wear(this, ComponentPicks.Of(this, ComponentPicks.BubbleGuide), "m");
+            else if (Thread || Note) TsSurface.Wear(this, ComponentPicks.Of(this, ComponentPicks.BubbleGuide), "m");
             _tail.MarkDirtyRepaint();
         }
         private void ShowWords() => _words.Role = Note ? "caption" : "body";

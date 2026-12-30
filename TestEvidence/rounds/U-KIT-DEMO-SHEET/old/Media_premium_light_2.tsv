@@ -1,0 +1,21 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+Media_premium_light_2	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-light ts-style-glass ts-accent-heritage ts-roundness-soft ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-layered ts-voice-editorial ts-motif-arch ts-buttons-accent ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-glass-vol	0	0	390	844	#F4F0E8FF	#00000000	0	-	0	0	0	0
+Media_premium_light_2	-	kit-flat	screen	ts-media-tile	ts-media-tile ts-media-tile--wide ts-media-tile--gallery	16	-66	358	76	#F4F0E8FF	#00000000	0	-	0	0	0	0
+Media_premium_light_2	-	by-design	screen	picture	ts-media-tile__picture	24	-58	64	60	#00000000	#00000000	0	-	0	0	0	0
+Media_premium_light_2	-	kit-flat	screen	ts-compare	ts-compare ts-compare--framed	16	111	358	220	#F4F0E8FF	#00000000	0	-	0	0	0	0
+Media_premium_light_2	-	by-design	screen	now	ts-compare__picture ts-compare__picture--now	16	111	358	220	#00000000	#00000000	0	-	0	0	0	0
+Media_premium_light_2	-	by-design	screen	then	ts-compare__picture ts-compare__picture--then	16	111	358	220	#00000000	#00000000	0	-	0	0	0	0
+Media_premium_light_2	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	137	199	44	44	#00000000	#00000000	0		4	1	1	0
+Media_premium_light_2	-	by-design	screen	then-tag	ts-badge ts-badge--tag ts-pill ts-pill--tag ts-badge--glass ts-compare__tag ts-compare__tag--then	28	123	46	25	#F4F0E8B2	#1E3A8AFF	0	-	0	0	0	0
+Media_premium_light_2	-	by-design	screen	now-tag	ts-badge ts-badge--tag ts-pill ts-pill--tag ts-badge--glass ts-compare__tag ts-compare__tag--now	308	123	54	25	#F4F0E8B2	#1E3A8AFF	0	-	0	0	0	0
+Media_premium_light_2	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	22	438	36	36	#00000000	#00000000	0		4	1	1	0
+Media_premium_light_2	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	84	438	36	36	#00000000	#00000000	0		4	1	1	0
+Media_premium_light_2	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n2	142	434	44	44	#00000000	#00000000	0		2	1	0	0
+Media_premium_light_2	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	208	438	36	36	#00000000	#00000000	0		4	1	1	0
+Media_premium_light_2	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	270	438	36	36	#00000000	#00000000	0		4	1	1	0
+Media_premium_light_2	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	332	438	36	36	#00000000	#00000000	0		4	1	1	0
+Media_premium_light_2	-	by-design	screen		ts-status-dot ts-status-dot--stop ts-status-dot--on	48	581	30	30	#1E3A8AFF	#6F665AFF	0	-	0	0	0	0
+Media_premium_light_2	-	kit-flat	screen		unity-text-element ts-plink	16	712	358	48	#FFFFFFFF	#4F473CFF	1	-	0	0	0	0
+Media_premium_light_2	-	by-design	screen	picture	ts-plink__picture	17	713	48	46	#F4F0E8FF	#00000000	0	-	0	0	0	0
+Media_premium_light_2	-	kit-flat	screen		unity-text-element ts-plink	16	772	358	48	#FFFFFFFF	#4F473CFF	1	-	0	0	0	0
+Media_premium_light_2	-	by-design	screen	picture	ts-plink__picture	17	773	48	46	#F4F0E8FF	#00000000	0	-	0	0	0	0

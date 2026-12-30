@@ -150,7 +150,7 @@ namespace TileStories.Services
             var inner = Part("inner");
             ComponentPicks.Wear(inner, ComponentPicks.SubRowDay, "m");
             inner.Add(Part("inner-rule"));
-            var head = new TsText(title, "key-label") { name = "inner-title", pickingMode = PickingMode.Ignore, Caps = true };
+            var head = new TsText(title, "key-caps") { name = "inner-title", pickingMode = PickingMode.Ignore };
             head.AddToClassList(Block + "__inner-title");
             inner.Add(head);
             var body = Part("inner-body");
@@ -250,7 +250,7 @@ namespace TileStories.Services
 
         public TsIconButton AddKind(string words, string icon, Action clicked = null)
         {
-            var kind = new TsIconButton(icon, clicked: clicked) { Minor = true, Named = true, Label = words, Form = ButtonStateRule.FormChecked };
+            var kind = new TsIconButton(icon, clicked: clicked) { Minor = true, Named = true, Label = words, Toggle = true };
             kind.AddToClassList(Block + "__kind");
             kind.EnableInClassList(KindOnPaperClass, _layout == "scroll");
             _subs.Add(kind);
@@ -325,7 +325,7 @@ namespace TileStories.Services
             if (_row.panel != null && _layout == "row" && !Head) TsSurface.Wear(_row, ComponentPicks.Of(this, ComponentPicks.SubRowBody), "l");
             else if (_row.panel != null) TsSurface.Bare(_row);
             bool scroll = _layout == "scroll";
-            foreach (var kind in _kinds) { kind.Face = ""; kind.Light = true; kind.EnableInClassList(KindOnPaperClass, scroll); }
+            foreach (var kind in _kinds) { kind.OnPart = true; kind.EnableInClassList(KindOnPaperClass, scroll); }
             Chevron.Wear(TsChevron.OnPaper, scroll);
         }
 

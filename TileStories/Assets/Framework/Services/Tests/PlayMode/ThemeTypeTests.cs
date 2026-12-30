@@ -44,7 +44,6 @@ namespace TileStories.Tests
                 for (var e = text; e != null; e = e.parent) if (displayClasses.Any(e.ClassListContains)) return true;
                 return false;
             }
-            int haloCopies = 0;
             foreach (var document in documents)
             {
                 var app = document.rootVisualElement.ClassListContains("ts-app") ? document.rootVisualElement : document.rootVisualElement.Q(className: "ts-app");
@@ -67,7 +66,6 @@ namespace TileStories.Tests
                         isDisplay = IsDisplay(front);
                         expected = isDisplay ? displayHalo : bodyHalo;
                         Assert.IsNotNull(expected, "precondition: the theme names its " + (isDisplay ? "display" : "body") + " halo twin");
-                        haloCopies++;
                     }
                     else
                     {
@@ -82,7 +80,6 @@ namespace TileStories.Tests
             }
             Assert.Greater(checkedTexts, 100, "precondition: the open Lamp card, search and zoom hold many texts");
             Assert.Greater(displayed, 3, "precondition: the card's title and block headings are display roles");
-            Assert.Greater(haloCopies, 0, "precondition: the open Lamp's hero draws its words' halo copies (Words On Picture's default look)");
             Assert.IsEmpty(wrong, wrong.Count + " text(s) drawn in another face: " + string.Join("; ", wrong.Take(10)));
         }
 

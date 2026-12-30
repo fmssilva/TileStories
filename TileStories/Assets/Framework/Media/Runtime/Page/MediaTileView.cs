@@ -32,12 +32,16 @@ namespace TileStories.Media
         public TsStatusDot WallDot => Root.WallDot;
         public TileShape TileShape { get; private set; } = TileShape.Square;
 
-        public MediaTileView(string size = "m")
+        public MediaTileView()
         {
-            Root = new TsMediaTile { Size = size };
+            Root = new TsMediaTile();
             Root.Tapped += () => Tapped?.Invoke(this);
             Root.FullTapped += () => FullTapped?.Invoke(this);
         }
+
+        // THE look rule: the tile's size is the kit's default; the old size key is ignored until its last caller (Card MediaPreviewView) drops it.
+        [Obsolete("No look argument: use new MediaTileView().")]
+        public MediaTileView(string size) : this() { }
 
         public void Bind(MediaRecord record, Texture2D picture, string chip, string tag = "")
         {

@@ -45,7 +45,7 @@ namespace TileStories.Card
             Root = new VisualElement { name = "card-collect" };
             Root.AddToClassList("card-block");
             Root.AddToClassList("card-collect");
-            Tile = new TsPanel("nested");
+            Tile = new TsPanel();
             Stamp = new TsRingMark(RingMarkRule.Solid) { pickingMode = PickingMode.Ignore };
             StampStar = new TsIcon(TsIcons.Rating);
             Stamp.Add(StampStar);

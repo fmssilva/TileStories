@@ -74,21 +74,21 @@ namespace TileStories.WallTime
             _ticks = TimeControlRule.TickIndices(axis, TimeRule.Visible(axis, "", "").Select(s => s.id).ToList());
 
             _root = new VisualElement { name = RootName, pickingMode = PickingMode.Ignore };
-            _root.AddToClassList("ts-time-root");
+            _root.AddToClassList("time-control-root");
             if (styleSheet != null) _root.styleSheets.Add(styleSheet);
 
             _entry = new TsChip(Word(CardStrings.Keys.TimeOpen), clicked: Open) { name = "ts-time-entry" };
-            _entry.AddToClassList("ts-time-entry");
+            _entry.AddToClassList("time-control-entry");
             _root.Add(_entry);
 
             _panel = new TsPanel { name = "ts-time" };
-            _panel.AddToClassList("ts-time");
+            _panel.AddToClassList("time-control");
             _panel.style.display = DisplayStyle.None;
             _value = new TsText("", "lede") { name = "ts-time-value" };
             _panel.Add(_value);
             _panel.Add(BuildRuler(axis));
             var acts = new TsButtonStack { name = "ts-time-acts" };
-            acts.AddToClassList("ts-time__acts");
+            acts.AddToClassList("time-control__acts");
             _home = new TsButton(Word(CardStrings.Keys.TimeHome), clicked: GoHome) { Act = TsButton.SecondaryAct, name = "ts-time-home" };
             _done = new TsButton(Word(CardStrings.Keys.TimeDone), clicked: Close) { name = "ts-time-done" };
             acts.Add(_home);
@@ -168,7 +168,7 @@ namespace TileStories.WallTime
         private VisualElement BuildRuler(TimeAxisDefinition axis)
         {
             _ruler = new TsProgress("time", 0f) { name = "ts-time-ruler" };
-            _ruler.AddToClassList("ts-time__ruler");
+            _ruler.AddToClassList("time-control__ruler");
             _ruler.Band.pickingMode = PickingMode.Ignore;
             foreach (int t in _ticks) _tickWords.Add(TimeControlRule.TickWord(_state.Rule, axis.stops[t], _language, AppWords.Audience));
             _ruler.Resized += _ => Draw();
@@ -224,7 +224,6 @@ namespace TileStories.WallTime
                 _ruler.ShowKnob(at);
             }
             bool atHome = System.Math.Abs(v - TimeRule.Home(axis)) < 0.001;
-            _home.EnableInClassList("ts-time__chip--quiet", atHome);
             _home.SetEnabled(!atHome);
         }
 

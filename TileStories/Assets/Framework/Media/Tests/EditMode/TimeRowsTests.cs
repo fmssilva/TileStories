@@ -55,7 +55,7 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(cc.Checked, "off: no check");
             TimeRows.ShowOn(cc, true);
             Assert.IsTrue(cc.Checked, "on: the kit's Checked form (MD-594/607)");
-            Assert.AreEqual("outline", cc.Kind, "on: the outlined pill (md-03)");
+            Assert.AreEqual(TsButton.SecondaryAct, cc.Act, "on: the same secondary act, the kit's checked state shows it (no kind swap)");
             Assert.IsTrue(cc.ClassListContains("ts-btn--checked"), "on: the chosen look (md-03)");
             TimeRows.ShowOn(cc, true);
             Assert.Less(cc.IndexOf(cc.Q<TsIcon>("check")), cc.IndexOf(cc.Q(className: "ts-btn__words")), "shown every tick, the check stays before the words (md-04's Words)");

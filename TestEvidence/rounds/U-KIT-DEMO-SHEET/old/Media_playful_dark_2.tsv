@@ -1,0 +1,22 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+Media_playful_dark_2	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-dark ts-style-balloons ts-accent-marigold ts-roundness-round ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-frames-gen ts-touch-tape ts-touch-post ts-touch-catdot	0	0	390	844	#10173AFF	#00000000	0	-	0	0	0	0
+Media_playful_dark_2	-	kit-flat	screen	ts-media-tile	ts-media-tile ts-media-tile--wide ts-media-tile--gallery	16	-39	358	76	#263070FF	#00000000	0	-	0	0	0	0
+Media_playful_dark_2	-	by-design	screen	picture	ts-media-tile__picture	24	-31	64	60	#00000000	#00000000	0	-	0	0	0	0
+Media_playful_dark_2	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n2	310	-29	56	56	#00000000	#00000000	0		1	1	0	0
+Media_playful_dark_2	-	kit-flat	screen	ts-compare	ts-compare ts-compare--framed	16	145	358	220	#263070FF	#00000000	0	-	0	0	0	0
+Media_playful_dark_2	-	by-design	screen	now	ts-compare__picture ts-compare__picture--now	16	145	358	220	#00000000	#00000000	0	-	0	0	0	0
+Media_playful_dark_2	-	by-design	screen	then	ts-compare__picture ts-compare__picture--then	16	145	358	220	#00000000	#00000000	0	-	0	0	0	0
+Media_playful_dark_2	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	137	233	44	44	#00000000	#00000000	0		3	1	1	0
+Media_playful_dark_2	-	by-design	screen	then-tag	ts-badge ts-badge--tag ts-pill ts-pill--tag ts-badge--glass ts-compare__tag ts-compare__tag--then	28	157	48	27	#020414E0	#93B5EEFF	0	-	0	0	0	0
+Media_playful_dark_2	-	by-design	screen	now-tag	ts-badge ts-badge--tag ts-pill ts-pill--tag ts-badge--glass ts-compare__tag ts-compare__tag--now	306	157	56	27	#020414E0	#93B5EEFF	0	-	0	0	0	0
+Media_playful_dark_2	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	22	483	36	36	#00000000	#00000000	0		3	1	1	0
+Media_playful_dark_2	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	82	483	36	36	#00000000	#00000000	0		3	1	1	0
+Media_playful_dark_2	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n2	137	473	56	56	#00000000	#00000000	0		1	1	0	0
+Media_playful_dark_2	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	211	483	36	36	#00000000	#00000000	0		3	1	1	0
+Media_playful_dark_2	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	272	483	36	36	#00000000	#00000000	0		3	1	1	0
+Media_playful_dark_2	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	332	483	36	36	#00000000	#00000000	0		3	1	1	0
+Media_playful_dark_2	-	by-design	screen		ts-status-dot ts-status-dot--stop ts-status-dot--on	48	637	30	30	#93B5EEFF	#8F8DB8FF	0	-	0	0	0	0
+Media_playful_dark_2	-	kit-flat	screen		unity-text-element ts-plink	16	775	358	48	#263070FF	#C9C5E6FF	1	-	0	0	0	0
+Media_playful_dark_2	-	by-design	screen	picture	ts-plink__picture	17	776	48	46	#263070FF	#00000000	0	-	0	0	0	0
+Media_playful_dark_2	-	kit-flat	screen		unity-text-element ts-plink	16	835	358	48	#263070FF	#C9C5E6FF	1	-	0	0	0	0
+Media_playful_dark_2	-	by-design	screen	picture	ts-plink__picture	17	836	48	46	#263070FF	#00000000	0	-	0	0	0	0

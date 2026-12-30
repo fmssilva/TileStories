@@ -1,0 +1,203 @@
+{
+"phone": {
+"x": 410,
+"y": 5265.40625,
+"w": 390,
+"h": 390
+},
+"screen": "downloads",
+"elements": [
+{
+"key": "eyebrow",
+"kind": "data-m",
+"parent": null,
+"tag": "div",
+"text": "Settings \u203a Your visit",
+"rx": 20,
+"ry": 22,
+"w": 159.296875,
+"h": 16,
+"n": 0
+},
+{
+"key": "glass",
+"kind": "class",
+"parent": null,
+"tag": "div",
+"text": "Downloads The visit \u00b7 50 MBNot on your p",
+"rx": 14,
+"ry": 48,
+"w": 362,
+"h": 158,
+"n": 0
+},
+{
+"key": "ico",
+"kind": "class",
+"parent": "glass",
+"tag": "svg",
+"text": "",
+"rx": 30,
+"ry": 66.5,
+"w": 19,
+"h": 19,
+"n": 0
+},
+{
+"key": "card title",
+"kind": "data-m",
+"parent": "glass",
+"tag": "span",
+"text": "Downloads",
+"rx": 57,
+"ry": 64,
+"w": 102.125,
+"h": 24,
+"n": 0
+},
+{
+"key": "row",
+"kind": "data-m",
+"parent": "glass",
+"tag": "div",
+"text": "The visit \u00b7 50 MB",
+"rx": 30,
+"ry": 100,
+"w": 227.890625,
+"h": 20,
+"n": 0
+},
+{
+"key": "row line",
+"kind": "data-m",
+"parent": "glass",
+"tag": "div",
+"text": "Not on your phone yet",
+"rx": 30,
+"ry": 120,
+"w": 227.890625,
+"h": 17,
+"n": 0
+},
+{
+"key": "button",
+"kind": "data-m",
+"parent": "glass",
+"tag": "div",
+"text": "Download",
+"rx": 267.890625,
+"ry": 100.5,
+"w": 92.109375,
+"h": 36,
+"n": 0
+},
+{
+"key": "row line",
+"kind": "data-m",
+"parent": "glass",
+"tag": "div",
+"text": "Every picture, 3D and sound, so the visi",
+"rx": 30,
+"ry": 162,
+"w": 330,
+"h": 34,
+"n": 1
+},
+{
+"key": "glass",
+"kind": "class",
+"parent": null,
+"tag": "div",
+"text": "Downloads The visit \u00b7 50 MBDownloading\u2026 ",
+"rx": 14,
+"ry": 220,
+"w": 362,
+"h": 158,
+"n": 1
+},
+{
+"key": "ico",
+"kind": "class",
+"parent": "glass",
+"tag": "svg",
+"text": "",
+"rx": 30,
+"ry": 238.5,
+"w": 19,
+"h": 19,
+"n": 1
+},
+{
+"key": "card title",
+"kind": "data-m",
+"parent": "glass",
+"tag": "span",
+"text": "Downloads",
+"rx": 57,
+"ry": 236,
+"w": 102.125,
+"h": 24,
+"n": 1
+},
+{
+"key": "row",
+"kind": "data-m",
+"parent": "glass",
+"tag": "div",
+"text": "The visit \u00b7 50 MB",
+"rx": 30,
+"ry": 272,
+"w": 330,
+"h": 20,
+"n": 1
+},
+{
+"key": "row line",
+"kind": "data-m",
+"parent": "glass",
+"tag": "div",
+"text": "Downloading\u2026 40 %",
+"rx": 30,
+"ry": 292,
+"w": 330,
+"h": 17,
+"n": 2
+},
+{
+"key": "trk.well",
+"kind": "class",
+"parent": "glass",
+"tag": "div",
+"text": "",
+"rx": 30,
+"ry": 316,
+"w": 330,
+"h": 10,
+"n": 0
+},
+{
+"key": "fill",
+"kind": "class",
+"parent": "trk.well",
+"tag": "i",
+"text": "",
+"rx": 32,
+"ry": 318,
+"w": 132,
+"h": 6,
+"n": 0
+},
+{
+"key": "row line",
+"kind": "data-m",
+"parent": "glass",
+"tag": "div",
+"text": "Every picture, 3D and sound, so the visi",
+"rx": 30,
+"ry": 334,
+"w": 330,
+"h": 34,
+"n": 3
+}
+]
+}

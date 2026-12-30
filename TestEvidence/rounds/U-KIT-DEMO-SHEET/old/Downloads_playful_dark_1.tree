@@ -1,0 +1,112 @@
+# screen
+UIDocumentRootElement ComponentGallery-container
+  VisualElement
+    ScrollView
+      VisualElement unity-content-and-vertical-scroll-container
+        VisualElement unity-content-viewport
+          VisualElement unity-content-container
+            VisualElement
+              TsText "Settings › Downloads"
+              VisualElement
+                VisualElement
+                  DownloadsView downloads
+                    VisualElement head
+                      TsIcon
+                      TsText title "Downloads"
+                    TsListRow visit-pack
+                      VisualElement text
+                        TsText words "The visit · 50.0 MB"
+                        TsText "Not on your phone yet"
+                      TsButton pack-button
+                        TsText words "Download"
+                    TsText line "Every picture, 3D and so"
+                TsText "Not on the phone: Downlo"
+              VisualElement
+                VisualElement
+                  DownloadsView downloads
+                    VisualElement head
+                      TsIcon
+                      TsText title "Downloads"
+                    TsListRow visit-pack
+                      VisualElement text
+                        TsText words "The visit · 50.0 MB"
+                        TsText "Waiting for Wi-Fi"
+                    TsText line "Every picture, 3D and so"
+                TsText "Waiting for Wi-Fi"
+              VisualElement
+                VisualElement
+                  DownloadsView downloads
+                    VisualElement head
+                      TsIcon
+                      TsText title "Downloads"
+                    TsListRow visit-pack
+                      VisualElement text
+                        TsText words "The visit · 50.0 MB"
+                        TsText "Downloading… 40 %"
+                    TsText line "Every picture, 3D and so"
+                TsText "Downloading"
+              VisualElement
+                VisualElement
+                  DownloadsView downloads
+                    VisualElement head
+                      TsIcon
+                      TsText title "Downloads"
+                    TsListRow visit-pack
+                      VisualElement text
+                        TsText words "The visit · 50.0 MB"
+                        TsText "Paused at 40 %: it goes "
+                    TsText line "Every picture, 3D and so"
+                TsText "Paused at 40 %"
+              VisualElement
+                VisualElement
+                  DownloadsView downloads
+                    VisualElement head
+                      TsIcon
+                      TsText title "Downloads"
+                    TsListRow visit-pack
+                      VisualElement text
+                        TsText words "The visit · 50.0 MB"
+                        TsText "Not enough space: it nee"
+                      TsButton pack-button
+                        TsText words "Try again"
+                    TsText line "Every picture, 3D and so"
+                TsText "Not enough space: Try ag"
+              VisualElement
+                VisualElement
+                  DownloadsView downloads
+                    VisualElement head
+                      TsIcon
+                      TsText title "Downloads"
+                    TsListRow visit-pack
+                      VisualElement text
+                        TsText words "The visit · 50.0 MB"
+                        TsText "On your phone"
+                      TsButton pack-button
+                        TsText words "Remove"
+                    TsText line "Every picture, 3D and so"
+                TsText "Downloaded: Remove"
+              VisualElement
+                VisualElement
+                  DownloadsView downloads
+                    VisualElement head
+                      TsIcon
+                      TsText title "Downloads"
+                    TsListRow visit-pack
+                      VisualElement text
+                        TsText words "The visit"
+                        TsText "On your phone"
+                    TsText line "Every picture, 3D and so"
+                TsText "Every medium installed ("
+            VisualElement
+              TsText "The offer before the vis"
+              VisualElement
+                VisualElement
+                TsNotice
+                  VisualElement text
+                    TsText words "Take the visit with you?"
+                    TsText sub "Download it now (50.0 MB"
+                  VisualElement actions
+                    TsButton download
+                      TsText words "Download"
+                    TsButton not-now
+                      TsText words "Not now"

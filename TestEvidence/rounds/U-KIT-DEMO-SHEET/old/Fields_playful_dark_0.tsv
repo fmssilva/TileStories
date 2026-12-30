@@ -1,0 +1,18 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+Fields_playful_dark_0	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-dark ts-style-balloons ts-accent-marigold ts-roundness-round ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-frames-gen ts-touch-tape ts-touch-post ts-touch-catdot	0	0	390	844	#10173AFF	#00000000	0	-	0	0	0	0
+Fields_playful_dark_0	-	by-design	screen		cg-pic	16	99	358	220	#00000000	#00000000	0	-	0	0	0	0
+Fields_playful_dark_0	-	kit-v8	screen	box	ts-field ts-field--search ts-field--regular ts-field--chrome ts-field--tools ts-surf ts-surf--raised ts-surf--size-round ts-inked ts-surf--n1	16	99	358	48	#00000000	#00000000	0		3	1	1	0
+Fields_playful_dark_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	284	105	36	36	#00000000	#00000000	0		3	1	1	0
+Fields_playful_dark_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	332	105	36	36	#00000000	#00000000	0		4	1	1	0
+Fields_playful_dark_0	-	kit-flat	screen	box	ts-field ts-field--search ts-field--regular ts-field--content ts-field--tools ts-surf ts-surf--sunk ts-surf--size-round ts-inked ts-surf--n1	16	363	358	48	#00000000	#00000000	0		5	1	0	0
+Fields_playful_dark_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	284	369	36	36	#00000000	#00000000	0		3	1	1	0
+Fields_playful_dark_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	332	369	36	36	#00000000	#00000000	0		3	1	1	0
+Fields_playful_dark_0	-	kit-flat	screen	box	ts-field ts-field--text ts-field--regular ts-field--content ts-surf ts-surf--sunk ts-surf--size-s ts-inked ts-surf--n1	16	455	358	48	#00000000	#00000000	0		5	1	0	0
+Fields_playful_dark_0	-	kit-flat	screen	box	ts-field ts-field--text ts-field--regular ts-field--focus ts-field--content ts-surf ts-surf--sunk ts-surf--size-s ts-inked ts-surf--n1	16	515	358	48	#00000000	#93B5EEFF	0		5	1	0	0
+Fields_playful_dark_0	-	kit-flat	screen	box	ts-field ts-field--text ts-field--regular ts-field--content ts-surf ts-surf--sunk ts-surf--size-s ts-inked ts-surf--n1	16	575	358	48	#00000000	#00000000	0		5	1	0	0
+Fields_playful_dark_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	324	581	36	36	#00000000	#00000000	0		3	1	1	0
+Fields_playful_dark_0	-	kit-flat	screen	box	ts-field ts-field--text ts-field--regular ts-field--error ts-field--content ts-surf ts-surf--sunk ts-surf--size-s ts-inked ts-surf--n1	16	667	358	48	#00000000	#F2867EFF	0		5	1	0	0
+Fields_playful_dark_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	324	673	36	36	#00000000	#00000000	0		3	1	1	0
+Fields_playful_dark_0	-	kit-flat	screen	box	ts-field ts-field--text ts-field--regular ts-field--disabled ts-field--content ts-surf ts-surf--sunk ts-surf--size-s ts-inked ts-surf--n1	16	751	358	48	#00000000	#00000000	0		5	1	0	0
+Fields_playful_dark_0	-	kit-flat	screen	box	ts-field ts-field--search ts-field--regular ts-field--loading ts-field--content ts-surf ts-surf--sunk ts-surf--size-round ts-inked ts-surf--n1	16	811	358	48	#00000000	#00000000	0		5	1	0	0
+Fields_playful_dark_0	-	kit-flat	screen	spinner	ts-spinner ts-field__spinner ts-spinner--turn	306	805	60	60	#00000000	#93B5EEFF	4	-	0	0	0	0

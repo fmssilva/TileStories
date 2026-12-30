@@ -1,0 +1,3 @@
+(b) tap outside a kit control | TsText .unity-text-element .unity-label .ts-type in .guide-panel__head-words
+(b) tap outside a kit control | VisualElement .ts-item-page__stage in .ts-panel
+(b) tap outside a kit control | TsPanel .ts-panel .ts-panel--glass .ts-surface in .ts-item-page__column

@@ -1,0 +1,22 @@
+# M0b move.py asmdefs, project C:\Users\franc\Desktop\TileStories\TileStories
+# phase 2, the two new asmdefs: TileStories.Services (3f24dde17f4a2f3ae723341928fca91d), TileStories.DevTools (56d57c1c461d4ef14ae9f01a9a5cefca)
+git rm -q -f -- Assets/Framework/Services/Runtime/Services.Runtime.asmref Assets/Framework/Services/Runtime/Services.Runtime.asmref.meta
+git rm -q -f -- Assets/Framework/DevTools/DevTools.asmref Assets/Framework/DevTools/DevTools.asmref.meta
+write Assets/Framework/Wall/Dev/Wall.Dev.asmref
+write Assets/Framework/Find/Dev/Find.Dev.asmref
+write Assets/Framework/Card/Dev/Card.Dev.asmref
+write Assets/Framework/Services/Runtime/TileStories.Services.asmdef
+write Assets/Framework/Services/Runtime/TileStories.Services.asmdef.meta
+write Assets/Framework/DevTools/TileStories.DevTools.asmdef
+write Assets/Framework/DevTools/TileStories.DevTools.asmdef.meta
+write Assets/Framework/DevTools/AssemblyInfo.cs
+write Assets/Framework/DevTools/AssemblyInfo.cs.meta
+references + ['TileStories.Services'] in Assets/Framework/Wall/Runtime/TileStories.asmdef
+references + ['TileStories.Services', 'TileStories.DevTools'] in Assets/Framework/PoiEditor/Editor/TileStories.Editor.asmdef
+references + ['TileStories.Services', 'TileStories.DevTools'] in Assets/Framework/TestKit/EditMode/TileStories.Editor.Tests.asmdef
+references + ['TileStories.Services', 'TileStories.DevTools'] in Assets/Framework/Card/Tests/Live/TileStories.Editor.Tests.Live.asmdef
+references + ['TileStories.Services', 'TileStories.DevTools'] in Assets/Framework/TestKit/PlayMode/TileStories.Tests.asmdef
+references + ['TileStories.Services'] in Assets/Apps/LivingRoom/Tests/EditMode/TileStories.LivingRoom.Editor.Tests.asmdef
+references + ['TileStories.Services', 'TileStories.DevTools'] in Assets/Apps/LivingRoom/Tests/PlayMode/TileStories.LivingRoom.Tests.asmdef
+git add -- Assets/Framework/Wall/Dev/Wall.Dev.asmref Assets/Framework/Find/Dev/Find.Dev.asmref Assets/Framework/Card/Dev/Card.Dev.asmref Assets/Framework/Services/Runtime/TileStories.Services.asmdef Assets/Framework/DevTools/TileStories.DevTools.asmdef Assets/Framework/Services/Runtime/TileStories.Services.asmdef.meta Assets/Framework/DevTools/TileStories.DevTools.asmdef.meta Assets/Framework/DevTools/AssemblyInfo.cs Assets/Framework/DevTools/AssemblyInfo.cs.meta Assets/Framework/Wall/Runtime/TileStories.asmdef Assets/Framework/PoiEditor/Editor/TileStories.Editor.asmdef Assets/Framework/TestKit/EditMode/TileStories.Editor.Tests.asmdef Assets/Framework/Card/Tests/Live/TileStories.Editor.Tests.Live.asmdef Assets/Framework/TestKit/PlayMode/TileStories.Tests.asmdef Assets/Apps/LivingRoom/Tests/EditMode/TileStories.LivingRoom.Editor.Tests.asmdef Assets/Apps/LivingRoom/Tests/PlayMode/TileStories.LivingRoom.Tests.asmdef
+# phase 2 done. Next: open Unity, compile (0 error CS, assemblies fresh), the gates, commit

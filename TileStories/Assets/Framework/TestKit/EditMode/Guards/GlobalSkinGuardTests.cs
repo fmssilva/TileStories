@@ -153,7 +153,6 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss"] = (14, "U-CL PROPAGATE: swapped for kit parts"),
             ["Assets/Framework/Card/Runtime/Blocks/Media/Media.uss"] = (1, "U-CL PROPAGATE: swapped for kit parts"),
             ["Assets/Framework/Card/Runtime/Elements/Components.uss"] = (3, "U-CL PROPAGATE: swapped for kit parts"),
-            ["Assets/Framework/Card/Runtime/Sheet/Screen/CardParts.uss"] = (3, "U-CL PROPAGATE: swapped for kit parts"),
             ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss"] = (4, "U-CL PROPAGATE: swapped for kit parts"),
             ["Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss"] = (2, "U-CL PROPAGATE: swapped for kit parts; the offer bubble's signature ink (A3)"),
             ["Assets/Framework/Guide/Runtime/Mascot/Screen/Mascots.uss"] = (4, "U-CL PROPAGATE: swapped for kit parts"),
@@ -570,13 +569,7 @@ namespace TileStories.Editor.Tests
         public const string GallerySheet = "Assets/Framework/Services/Dev/ComponentGallery/ComponentGallery.uss";
         private static readonly Dictionary<string, string> GalleryPaints = new()
         {
-            [".cg-col"] = "D-1: the gallery's own column ground (dev chrome, not a demo)",
-            [".cg-section"] = "D-1: the gallery's own section rule (dev chrome, not a demo)",
             [".cg-shot"] = "A5 P3 (KIT-30: the demo stage part)", [".cg-sheet-shot"] = "A5 P3 (KIT-30: the demo stage part)",
-            [".cg-fx-stage"] = "A5 P3 (KIT-30: the demo stage part)", [".cg-fx-subject"] = "A5 P3 (KIT-30: the demo stage part)",
-            [".cg-fx-preview"] = "A5 P3 (KIT-30: the demo stage part)", [".cg-fx-page"] = "A5 P3 (KIT-30: the demo stage part)",
-            [".cg-fx-slide"] = "A5 P3 (KIT-30: the demo stage part)", [".cg-fx-slide--next"] = "A5 P3 (KIT-30: the demo stage part)",
-            [".cg-fx-picture"] = "A5 P3 (KIT-30: the demo stage part)",
         };
         private static readonly Regex GalleryPaint = new(@"(?<![\w-])(?:background-color|border(?:-top|-right|-bottom|-left)?-color|border(?:-top|-bottom)-(?:left|right)-radius)\s*:(?>\s*)(?!var\(--ts-clear\))");
 

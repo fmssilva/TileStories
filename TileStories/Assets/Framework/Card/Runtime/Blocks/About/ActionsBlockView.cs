@@ -1,5 +1,5 @@
 // The actions block: buttons that do something for the visitor (ActionsRule).
-// circles: a TsGrid of named TsIconButtons; pill_row: wrapped tonal TsButtons; sticky_cta: one full-width CTA TsButton,
+// circles: a TsGrid of named TsIconButtons; pill_row: wrapped secondary-act TsButtons; sticky_cta: one full-width TsButton on the CTA act (the decided lit gold),
 // pinned to the footer. A button with no words reads its action's card text; an unknown action is left out.
 using System.Collections.Generic;
 using UnityEngine.UIElements;
@@ -60,7 +60,7 @@ namespace TileStories.Card
                 else
                 {
                     bool cta = variant != BuiltInBlocks.ActionsPillRow;
-                    var pill = cta ? new TsButton(words, "cta", clicked: () => Run(action)) { Icon = icon, Full = true }
+                    var pill = cta ? new TsButton(words, clicked: () => Run(action)) { Act = TsButton.CtaAct, Icon = icon, Full = true }
                         : new TsButton(words, clicked: () => Run(action)) { Icon = icon, Act = TsButton.SecondaryAct };
                     _box.Add(pill);
                     (action.Button, action.Icon, action.Label) = (pill, pill.Q<TsIcon>(), pill.Q<TsText>(className: TsButton.Block + "__words"));

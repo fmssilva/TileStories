@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-21 12:27:06Z" end-time="2026-12-21 12:27:41Z" duration="35.2627075">
+  <test-suite type="TestSuite" id="3143" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="1816" result="Passed" start-time="2026-12-21 12:27:06Z" end-time="2026-12-21 12:27:41Z" duration="35.262708" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1052" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="1782" result="Passed" start-time="2026-12-21 12:27:06Z" end-time="2026-12-21 12:27:41Z" duration="35.241392" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="9620" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="3138" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="1782" result="Passed" start-time="2026-12-21 12:27:06Z" end-time="2026-12-21 12:27:41Z" duration="35.216659" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="3139" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="1782" result="Passed" start-time="2026-12-21 12:27:06Z" end-time="2026-12-21 12:27:41Z" duration="35.204308" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1320" name="MediaItemPageSceneTests" fullname="TileStories.Tests.MediaItemPageSceneTests" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Runnable" testcasecount="39" result="Passed" start-time="2026-12-21 12:27:06Z" end-time="2026-12-21 12:27:41Z" duration="35.201600" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="AppShell" />
+              <property name="Category" value="Media" />
+            </properties>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 188ms.
+]]></output>
+            <test-suite type="ParameterizedMethod" id="1331" name="Prints_PropMediaWall" fullname="TileStories.Tests.MediaItemPageSceneTests.Prints_PropMediaWall" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Explicit" testcasecount="1" result="Passed" start-time="2026-12-21 12:27:09Z" end-time="2026-12-21 12:27:39Z" duration="30.123627" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <test-case id="1330" name="Prints_PropMediaWall(&quot;final&quot;)" fullname="TileStories.Tests.MediaItemPageSceneTests.Prints_PropMediaWall(&quot;final&quot;)" methodname="Prints_PropMediaWall" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Runnable" seed="1589115313" result="Passed" start-time="2026-12-21 12:27:09Z" end-time="2026-12-21 12:27:39Z" duration="30.097890" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+[GLASS] s16_lay premium_light normal: world True, last render 5.49 ms CPU, renders 1
+[GLASS] s17_lost premium_light normal: world True, last render 5.49 ms CPU, renders 1
+[GLASS] s20_link premium_light normal: world True, last render 5.49 ms CPU, renders 1
+[GLASS] s21_guide premium_light normal: world True, last render 5.49 ms CPU, renders 1
+[GLASS] s16_lay premium_dark normal: world True, last render 5.49 ms CPU, renders 1
+[GLASS] s17_lost premium_dark normal: world True, last render 5.49 ms CPU, renders 1
+[GLASS] s20_link premium_dark normal: world True, last render 5.49 ms CPU, renders 1
+[GLASS] s21_guide premium_dark normal: world True, last render 5.49 ms CPU, renders 1
+[GLASS] s16_lay playful_light normal: world True, last render 5.49 ms CPU, renders 1
+[GLASS] s17_lost playful_light normal: world True, last render 5.49 ms CPU, renders 1
+[GLASS] s20_link playful_light normal: world True, last render 5.49 ms CPU, renders 1
+[GLASS] s21_guide playful_light normal: world True, last render 5.49 ms CPU, renders 1
+[GLASS] s16_lay playful_dark normal: world True, last render 5.49 ms CPU, renders 1
+[GLASS] s17_lost playful_dark normal: world True, last render 5.49 ms CPU, renders 1
+[GLASS] s20_link playful_dark normal: world True, last render 5.49 ms CPU, renders 1
+[GLASS] s21_guide playful_dark normal: world True, last render 5.49 ms CPU, renders 1
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 42ms.
+[Waits] UntilSettled hit its cap 2 times: SearchSceneFixture's ready wait: 9 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 1 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

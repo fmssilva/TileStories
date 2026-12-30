@@ -21,7 +21,7 @@ namespace TileStories.Card
         {
             on.EnableInClassList("card-tap", key.Length > 0);
             if (key.Length == 0) return null;
-            return TsTap.Hook(on, () => context.Block?.OpenMedia?.Invoke(key, on), look: TsTap.Looks.None);
+            return TsTap.Block(on, () => context.Block?.OpenMedia?.Invoke(key, on));
         }
 
         public static void Unhook(VisualElement on, ref TsTap tap)

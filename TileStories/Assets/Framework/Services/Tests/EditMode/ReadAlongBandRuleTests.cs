@@ -24,7 +24,7 @@ namespace TileStories.Editor.Tests
         }
 
         private static ReadAlongBandRule.Paint Comet(double head, int trail = 6, bool glide = true, bool dark = false) =>
-            ReadAlongBandRule.Of(TwoLines(), head, Mode.Comet, trail, glide, ReadAlongBandRule.LookFor(dark));
+            ReadAlongBandRule.Of(TwoLines(), head, Mode.Comet, trail, glide, ReadAlongBandRule.For(dark ? "dark" : "light"));
 
         [Test]
         public void OneLine_OneBand_FromTheTailsStartToTheHead_SpacesLitToo()

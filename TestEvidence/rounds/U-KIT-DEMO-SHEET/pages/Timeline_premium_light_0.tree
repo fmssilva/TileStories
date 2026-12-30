@@ -1,0 +1,330 @@
+# screen
+UIDocumentRootElement ComponentGallery-container
+  VisualElement
+    ScrollView
+      VisualElement unity-content-and-vertical-scroll-container
+        VisualElement unity-content-viewport
+          VisualElement unity-content-container
+            VisualElement
+              TsText "AT-209: PERIODS, ONE GRI"
+              VisualElement tl-periods-stage
+                ScrollView
+                  VisualElement unity-content-and-vertical-scroll-container
+                    VisualElement unity-content-viewport
+                      VisualElement unity-content-container
+                        TsTimeline tl-periods
+                          VisualElement period
+                            TsPeriodHead period-head
+                              VisualElement key
+                                TsText date "c. 1500"
+                              TsText name "The court moves to the r"
+                              TsText count "· 2"
+                              TsDivider rule
+                            TsMediaGrid period-grid
+                              VisualElement
+                                TsMediaTile tile
+                                  VisualElement picture
+                                  TsBadge chip
+                                    TsText words
+                                TsMediaTile tile
+                                  VisualElement picture
+                                  TsBadge chip
+                                    TsText words
+                                VisualElement
+                                VisualElement
+                          VisualElement period
+                            TsPeriodHead period-head
+                              VisualElement key
+                                TsText date "1580s"
+                              TsText name "The Torreão rises"
+                              TsText count "· 3"
+                              TsDivider rule
+                            TsMediaGrid period-grid
+                              VisualElement
+                                TsMediaTile tile
+                                  VisualElement picture
+                                  TsBadge chip
+                                    TsText words
+                                TsMediaTile tile
+                                  VisualElement picture
+                                  TsBadge chip
+                                    TsText words
+                                TsMediaTile tile
+                                  VisualElement picture
+                                  TsBadge chip
+                                    TsText words
+                                VisualElement
+                          VisualElement period
+                            TsPeriodHead period-head
+                              VisualElement key
+                                TsText date "c. 1700"
+                              TsText name "As painted"
+                              TsText count "· 4"
+                              TsDivider rule
+                            TsMediaGrid period-grid
+                              VisualElement
+                                TsMediaTile tile
+                                  VisualElement picture
+                                  TsBadge chip
+                                    TsText words
+                                TsMediaTile tile
+                                  VisualElement picture
+                                  TsBadge chip
+                                    TsText words
+                                TsMediaTile tile
+                                  VisualElement picture
+                                  TsBadge chip
+                                    TsText words
+                                TsMediaTile tile
+                                  VisualElement picture
+                                  TsBadge chip
+                                    TsText words
+                          VisualElement period
+                            TsPeriodHead period-head
+                              VisualElement key
+                                TsText date "1755"
+                              TsText name "The earthquake"
+                              TsText count "· 4"
+                              TsDivider rule
+                            TsMediaGrid period-grid
+                              VisualElement
+                                TsMediaTile tile
+                                  VisualElement picture
+                                  TsBadge chip
+                                    TsText words
+                                TsMediaTile tile
+                                  VisualElement picture
+                                  TsBadge chip
+                                    TsText words
+                                TsMediaTile tile
+                                  VisualElement picture
+                                  TsBadge chip
+                                    TsText words
+                                TsMediaTile tile
+                                  VisualElement picture
+                                  TsBadge chip
+                                    TsText words
+                          VisualElement period
+                            TsPeriodHead period-head
+                              VisualElement key
+                                TsText date "1758"
+                              TsText name "The rebuilding"
+                              TsText count "· 2"
+                              TsDivider rule
+                            TsMediaGrid period-grid
+                              VisualElement
+                                TsMediaTile tile
+                                  VisualElement picture
+                                  TsBadge chip
+                                    TsText words
+                                TsMediaTile tile
+                                  VisualElement picture
+                                  TsBadge chip
+                                    TsText words
+                                VisualElement
+                                VisualElement
+                          VisualElement period
+                            TsPeriodHead period-head
+                              VisualElement key
+                                TsText date "Today"
+                              TsText name "Today"
+                              TsText count "· 3"
+                              TsDivider rule
+                            TsMediaGrid period-grid
+                              VisualElement
+                                TsMediaTile tile
+                                  VisualElement picture
+                                  TsBadge chip
+                                    TsText words
+                                TsMediaTile tile
+                                  VisualElement picture
+                                  TsBadge chip
+                                    TsText words
+                                TsMediaTile tile
+                                  VisualElement picture
+                                  TsBadge chip
+                                    TsText words
+                                VisualElement
+            VisualElement
+              TsText "MD-11: LANES, THE NOW LA"
+              VisualElement tl-lanes-stage
+                ScrollView
+                  VisualElement unity-content-and-vertical-scroll-container
+                    VisualElement unity-content-viewport
+                      VisualElement unity-content-container
+                        TsTimeline tl-lanes
+                          TsDivider rail
+                          VisualElement lead
+                          VisualElement lane
+                            VisualElement
+                              VisualElement
+                                TsStatusDot lane-point
+                            VisualElement
+                              VisualElement
+                                TsText "c. 1500"
+                                TsText "The court moves to the r"
+                          VisualElement lane
+                            VisualElement
+                              VisualElement
+                                TsStatusDot lane-point
+                            VisualElement
+                              VisualElement
+                                TsText "1580s"
+                                TsText "The Torreão rises · 2"
+                          VisualElement lane
+                            VisualElement
+                              VisualElement
+                                TsStatusDot lane-point
+                            VisualElement
+                              VisualElement
+                                TsText "c. 1700"
+                                TsText "As painted · 3"
+                              VisualElement
+                                VisualElement tile
+                                VisualElement tile
+                                VisualElement tile
+                          VisualElement lane
+                            VisualElement
+                              VisualElement
+                                TsStatusDot lane-point
+                            VisualElement
+                              VisualElement
+                                TsText "1755"
+                                TsText "The earthquake · 3"
+                          VisualElement lane
+                            VisualElement
+                              VisualElement
+                                TsStatusDot lane-point
+                            VisualElement
+                              VisualElement
+                                TsText "1758"
+                                TsText "The rebuilding · 1"
+                          VisualElement lane
+                            VisualElement
+                              VisualElement
+                                TsStatusDot lane-point
+                            VisualElement
+                              VisualElement
+                                TsText "Today"
+                                TsText "Today · 2"
+                VisualElement now-line
+                  VisualElement dash
+                  TsBadge now-tag
+                    TsText words "now · c. 1700"
+            VisualElement
+              TsText "LANES, NONE OPEN"
+              TsTimeline tl-closed
+                TsDivider rail
+                VisualElement lead
+                VisualElement lane
+                  VisualElement
+                    VisualElement
+                      TsStatusDot lane-point
+                  VisualElement
+                    VisualElement
+                      TsText "c. 1500"
+                      TsText "The court moves to the r"
+                VisualElement lane
+                  VisualElement
+                    VisualElement
+                      TsStatusDot lane-point
+                  VisualElement
+                    VisualElement
+                      TsText "1580s"
+                      TsText "The Torreão rises · 2"
+                VisualElement lane
+                  VisualElement
+                    VisualElement
+                      TsStatusDot lane-point
+                  VisualElement
+                    VisualElement
+                      TsText "c. 1700"
+                      TsText "As painted · 3"
+                VisualElement lane
+                  VisualElement
+                    VisualElement
+                      TsStatusDot lane-point
+                  VisualElement
+                    VisualElement
+                      TsText "1755"
+                      TsText "The earthquake · 3"
+                VisualElement lane
+                  VisualElement
+                    VisualElement
+                      TsStatusDot lane-point
+                  VisualElement
+                    VisualElement
+                      TsText "1758"
+                      TsText "The rebuilding · 1"
+                VisualElement lane
+                  VisualElement
+                    VisualElement
+                      TsStatusDot lane-point
+                  VisualElement
+                    VisualElement
+                      TsText "Today"
+                      TsText "Today · 2"
+            VisualElement
+              TsText "EVENTS, VERTICAL (THE ST"
+              TsTimeline tl-events
+                VisualElement
+                  VisualElement
+                    TsStatusDot
+                    TsDivider
+                  VisualElement
+                    TsText "1147"
+                    TsText "The siege"
+                VisualElement
+                  VisualElement
+                    TsStatusDot
+                    TsDivider
+                  VisualElement
+                    TsText "c. 1500"
+                    TsText "The court leaves"
+                VisualElement
+                  VisualElement
+                    TsStatusDot
+                    TsDivider
+                  VisualElement
+                    TsText "1755"
+                    TsText "The earthquake"
+                VisualElement
+                  VisualElement
+                    TsStatusDot
+                    TsDivider
+                  VisualElement
+                    TsText "Now"
+            VisualElement
+              TsText "EVENTS, HORIZONTAL"
+              TsTimeline tl-events-h
+                ScrollView track
+                  VisualElement unity-content-and-vertical-scroll-container
+                    VisualElement unity-content-viewport
+                      VisualElement unity-content-container
+                        VisualElement
+                          VisualElement
+                            TsStatusDot
+                            TsDivider
+                          VisualElement
+                            TsText "1147"
+                            TsText "The siege"
+                        VisualElement
+                          VisualElement
+                            TsStatusDot
+                            TsDivider
+                          VisualElement
+                            TsText "c. 1500"
+                            TsText "The court leaves"
+                        VisualElement
+                          VisualElement
+                            TsStatusDot
+                            TsDivider
+                          VisualElement
+                            TsText "1755"
+                            TsText "The earthquake"
+                        VisualElement
+                          VisualElement
+                            TsStatusDot
+                            TsDivider
+                          VisualElement
+                            TsText "Now"

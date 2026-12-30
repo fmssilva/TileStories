@@ -1,0 +1,57 @@
+# screen
+UIDocumentRootElement ComponentGallery-container
+  VisualElement
+    VisualElement level2
+      TsGlassSource wall
+      VisualElement glass-track
+        TsText label-track "1 · Base line"
+        TsDivider sep-track-glass
+      VisualElement open-track
+        TsText "Stories"
+        TsDivider sep-track-open
+      VisualElement glass-light
+        TsText label-light "2 · Light line"
+        TsDivider sep-light-glass
+      VisualElement open-light
+        TsText "Stories"
+        TsDivider sep-light-open
+      VisualElement glass-light-fine
+        TsText label-light-fine "2 · Light line, fine (to"
+        TsDivider sep-light-fine-glass
+      VisualElement open-light-fine
+        TsText "Stories"
+        TsDivider sep-light-fine-open
+      VisualElement glass-symbol
+        TsText label-symbol "3 · Line with symbol"
+        TsDivider sep-symbol-glass
+          TsIcon symbol
+      VisualElement open-symbol
+        TsText "Stories"
+        TsDivider sep-symbol-open
+          TsIcon symbol
+      VisualElement glass-tiles
+        TsText label-tiles "4 · Tile line"
+        TsDivider sep-tiles-glass
+          VisualElement tiles
+      VisualElement open-tiles
+        TsText "Stories"
+        TsDivider sep-tiles-open
+          VisualElement tiles
+      VisualElement glass-mosaic-fine
+        TsText label-mosaic-fine "4 · Fine mosaic"
+        TsDivider sep-mosaic-fine-glass
+          VisualElement dots
+      VisualElement open-mosaic-fine
+        TsText "Stories"
+        TsDivider sep-mosaic-fine-open
+          VisualElement dots
+      VisualElement glass-flourish
+        TsText label-flourish "5 · Important line"
+        TsDivider sep-flourish-glass
+          VisualElement curls
+          TsIcon symbol
+      VisualElement open-flourish
+        TsText "Stories"
+        TsDivider sep-flourish-open
+          VisualElement curls
+          TsIcon symbol

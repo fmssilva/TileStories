@@ -94,10 +94,7 @@ namespace TileStories.Tests
             var onDisk = new[] { cards, FrameworkPaths.CardNavigation, blocks, components }.SelectMany(folder => System.IO.Directory.GetFiles(folder, "*.uss", System.IO.SearchOption.AllDirectories))
                 .Select(p => p.Replace('\\', '/'))
                 .Where(p => p != cards + "/PoiCard.uss")
-                .Where(p => p != FrameworkPaths.ElementTokensUss)
                 .OrderBy(p => p).ToList();
-            StringAssert.Contains("@import url(\"ElementTokens.uss\")", System.IO.File.ReadAllText(FrameworkPaths.ComponentsUss),
-                "the element tokens come with the components' sheet (AT-49), so no host lists them");
             Assert.GreaterOrEqual(onDisk.Count, 5, "not vacuous: CardParts + the About, Stories, Visit and Meta families");
 
             foreach (var (path, type) in new[]

@@ -64,10 +64,19 @@ namespace TileStories.Services
         // Its act (THE look rule, U-KIT-LAYERS W3; same names as TsIconButton.Act): main = the one main act, secondary = a second act
         // beside it (the one glass), quiet = a quiet act (dismiss, later, more). Clients pass the act, never a kind; KindOf is the one
         // place that maps an act to its kind.
-        public const string MainAct = "main", SecondaryAct = "secondary", QuietAct = "quiet";
-        public static readonly string[] Acts = { MainAct, SecondaryAct, QuietAct };
-        public static string KindOf(string act) => act == SecondaryAct ? "glass" : act == QuietAct ? "text" : "main";
-        [UxmlAttribute] public string Act { get => _kind == "glass" ? SecondaryAct : _kind == "text" ? QuietAct : MainAct; set => Kind = KindOf(value); }
+        // cta = the screen's one call to action (a card's sticky action, a goal's Next): the decided CTA face, the glass lit gold (AT-217).
+        // agree = a consent's Yes (the decided positive face, EN-22); answer = a plain answer to the screen's question (a consent's No,
+        // the camera's Later / Open Settings: the decided bold outline, EN-22 / AT-109).
+        public const string MainAct = "main", SecondaryAct = "secondary", QuietAct = "quiet", CtaAct = "cta", AgreeAct = "agree", AnswerAct = "answer";
+        public static readonly string[] Acts = { MainAct, SecondaryAct, QuietAct, CtaAct, AgreeAct, AnswerAct };
+        public static string KindOf(string act) => act == SecondaryAct ? "glass" : act == QuietAct ? "text" : act == CtaAct ? "cta"
+            : act == AgreeAct ? "positive" : act == AnswerAct ? "outline-bold" : "main";
+        [UxmlAttribute] public string Act
+        {
+            get => _kind == "glass" ? SecondaryAct : _kind == "text" ? QuietAct : _kind == "cta" ? CtaAct
+                : _kind == "positive" ? AgreeAct : _kind == "outline-bold" ? AnswerAct : MainAct;
+            set => Kind = KindOf(value);
+        }
 
         public string Size
         {

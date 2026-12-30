@@ -1,0 +1,41 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+best_of_premium_light_demo	-	by-design	screen		ts-glass-source cg-pic	0	0	390	844	#00000000	#00000000	0	-	0	0	0	0
+best_of_premium_light_demo	-	by-design	screen	frame	ts-media__frame	16	-181	358	220	#000000FF	#00000000	0	-	0	0	0	0
+best_of_premium_light_demo	-	by-design	screen	picture	ts-masked ts-media__picture	16	-181	358	220	#000000FF	#00000000	0	-	0	0	0	0
+best_of_premium_light_demo	-	by-design	screen	plain	ts-media__plain	16	100	64	64	#00000000	#00000000	0	-	0	0	0	0
+best_of_premium_light_demo	-	by-design	screen	plain	ts-media__plain	88	100	63	64	#00000000	#00000000	0	-	0	0	0	0
+best_of_premium_light_demo	-	by-design	screen	plain	ts-media__plain	159	100	64	64	#00000000	#00000000	0	-	0	0	0	0
+best_of_premium_light_demo	-	by-design	screen	plain	ts-media__plain	277	55	192	192	#00000000	#00000000	0	-	0	0	0	0
+best_of_premium_light_demo	-	by-design	screen	picture	ts-media-tile__picture	16	273	101	120	#00000000	#00000000	0	-	0	0	0	0
+best_of_premium_light_demo	-	by-design	screen	tag	ts-badge ts-badge--tag ts-pill ts-pill--tag ts-glass-face ts-media-tile__tag ts-badge--icon	24	281	78	25	#00000000	#1E3A8AFF	0		0	0	0	0
+best_of_premium_light_demo	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	67	343	36	36	#00000000	#00000000	0		4	1	1	0
+best_of_premium_light_demo	-	by-design	screen	wall-dot	ts-status-dot ts-status-dot--wall ts-media-tile__wall-dot	93	277	20	20	#F2B544FF	#FFFFFFFF	2	-	0	0	0	1
+best_of_premium_light_demo	-	by-design	screen	picture	ts-media-tile__picture	125	273	78	120	#00000000	#00000000	0	-	0	0	0	0
+best_of_premium_light_demo	-	by-design	screen	chip	ts-badge ts-badge--tag ts-pill ts-pill--tag ts-glass-face ts-media-tile__chip ts-badge--icon	133	281	60	25	#F4F0E8FF	#1E3A8AFF	0		0	0	0	0
+best_of_premium_light_demo	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	138	314	52	52	#00000000	#00000000	0		4	1	1	0
+best_of_premium_light_demo	-	kit-flat	screen	ts-media-tile	ts-media-tile ts-media-tile--mark ts-media-tile--stage ts-media-grid__tile--next	211	273	77	120	#E2DACDFF	#00000000	0	-	0	0	0	0
+best_of_premium_light_demo	-	by-design	screen	picture	ts-media-tile__picture	211	273	77	120	#00000000	#00000000	0	-	0	0	0	0
+best_of_premium_light_demo	-	by-design	screen	chip	ts-badge ts-badge--tag ts-pill ts-pill--tag ts-glass-face ts-media-tile__chip ts-badge--icon	219	360	57	25	#F4F0E8FF	#1E3A8AFF	0		0	0	0	0
+best_of_premium_light_demo	-	by-design	screen	picture	ts-media-tile__picture	296	273	78	120	#00000000	#00000000	0	-	0	0	0	0
+best_of_premium_light_demo	-	by-design	screen	chip	ts-badge ts-badge--tag ts-pill ts-pill--tag ts-glass-face ts-media-tile__chip ts-badge--icon	304	360	40	25	#F4F0E8FF	#1E3A8AFF	0		0	0	0	0
+best_of_premium_light_demo	-	by-design	screen	picture	ts-media-tile__picture	16	580	198	212	#00000000	#00000000	0	-	0	0	0	0
+best_of_premium_light_demo	-	by-design	screen	chip	ts-badge ts-badge--tag ts-pill ts-pill--tag ts-glass-face ts-media-tile__chip ts-badge--icon	24	759	127	25	#F4F0E8FF	#1E3A8AFF	0		0	0	0	0
+best_of_premium_light_demo	-	kit-flat	screen	ts-media-tile	ts-media-tile card-tap ts-media-tile--stage	222	580	152	102	#E2DACDFF	#00000000	0	-	0	0	0	0
+best_of_premium_light_demo	-	by-design	screen	picture	ts-media-tile__picture	222	580	152	102	#00000000	#00000000	0	-	0	0	0	0
+best_of_premium_light_demo	-	by-design	screen	chip	ts-badge ts-badge--tag ts-pill ts-pill--tag ts-glass-face ts-media-tile__chip ts-badge--icon	230	649	49	25	#F4F0E8FF	#1E3A8AFF	0		0	0	0	0
+best_of_premium_light_demo	-	kit-flat	screen	ts-media-tile	ts-media-tile card-tap ts-media-tile--stage ts-media-grid__tile--next	222	690	152	102	#E2DACDFF	#00000000	0	-	0	0	0	0
+best_of_premium_light_demo	-	by-design	screen	picture	ts-media-tile__picture	222	690	152	102	#00000000	#00000000	0	-	0	0	0	0
+best_of_premium_light_demo	-	by-design	screen	chip	ts-badge ts-badge--tag ts-pill ts-pill--tag ts-glass-face ts-media-tile__chip ts-badge--icon	230	759	62	25	#F4F0E8FF	#1E3A8AFF	0		0	0	0	0
+best_of_premium_light_demo	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	332	802	36	36	#00000000	#00000000	0		4	1	0	0
+best_of_premium_light_demo	-	kit-v8	screen	ts-time-entry	unity-text-element ts-chip ts-chip--filter time-control-entry ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	12	676	111	36	#00000000	#00000000	0		4	1	1	0
+best_of_premium_light_demo	-	kit-flat	screen	ts-topbar-top	ts-topbar__top ts-surf-top	0	843	390	69	#00000000	#00000000	0		0	0	0	0
+best_of_premium_light_demo	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	10	768	370	56	#00000000	#00000000	0		4	1	1	0
+best_of_premium_light_demo	-	by-design	screen	main-bar-guide	unity-text-element ts-avbtn ts-avbtn--cta ts-avbtn--s	173	752	44	44	#00000000	#00000000	0	cta	4	0	0	0
+best_of_premium_light_demo	-	kit-flat	screen	disc	ts-avbtn__disc ts-glass-face	173	752	44	44	#00000000	#00000000	0		0	0	0	0
+best_of_premium_light_demo	-	by-design	screen	face	ts-avbtn__face ts-mascot ts-mascot--explorer	173	755	44	58	#00000000	#00000000	0	-	0	0	0	0
+best_of_premium_light_demo	-	kit-flat	screen	badge	ts-avbtn__badge	201	780	20	20	#F2B544FF	#F8F6F2FF	2	-	0	0	0	1
+best_of_premium_light_demo	-	kit-v8	screen	box	ts-field ts-field--search ts-field--regular ts-field--tools ts-field--chrome ts-surf ts-surf--size-round ts-inked ts-surf--raised ts-surf--n1	12	8	262	48	#00000000	#00000000	0		4	1	1	0
+best_of_premium_light_demo	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n2	184	14	36	36	#00000000	#00000000	0		4	1	1	0
+best_of_premium_light_demo	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n2	232	14	36	36	#00000000	#00000000	0		4	1	1	0
+best_of_premium_light_demo	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	284	10	44	44	#00000000	#00000000	0		4	1	1	0
+best_of_premium_light_demo	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n2	332	10	44	44	#00000000	#00000000	0		4	1	1	0

@@ -62,14 +62,13 @@ namespace TileStories.Media
             Panel = panel;
             Points = points;
             Animations = animations;
-            FirstLine = Text("first-line", "caption", TsItemPanel.FirstClass);
-            Group = Text("group", "eyebrow", null);
-            Heading = Text("heading", "title", TsItemPanel.HeadingClass);
-            Feature = new VisualElement { name = "feature" };
-            Feature.AddToClassList(TsItemPanel.FeatureClass);
+            FirstLine = Placed(TsItemPanel.FirstLine("first-line"));
+            Group = Placed(new TsText("", "eyebrow") { name = "group", pickingMode = PickingMode.Ignore });
+            Heading = Placed(TsItemPanel.Heading("heading"));
+            Feature = TsItemPanel.Feature("feature");
             Feature.style.display = DisplayStyle.None;
             Scroll.Add(Feature);
-            Chapter = Text("chapter", "eyebrow", TsItemPanel.ChapterClass);
+            Chapter = Placed(TsItemPanel.Chapter("chapter"));
             Scroll.Insert(Scroll.IndexOf(Heading), Chapter);
             Caption = new TsText("", "body") { name = "caption", pickingMode = PickingMode.Ignore };
             CaptionPoint = new TsPointMarker(1) { name = "caption-point", pickingMode = PickingMode.Ignore };
@@ -93,8 +92,7 @@ namespace TileStories.Media
             Transcript = TsItemPanel.Section("transcript");
             TranscriptTitle = new TsText("", "eyebrow") { name = "transcript-title", pickingMode = PickingMode.Ignore };
             Transcript.Add(TranscriptTitle);
-            TranscriptHeading = new TsText("", "heading") { name = "transcript-heading", pickingMode = PickingMode.Ignore };
-            TranscriptHeading.AddToClassList(TsItemPanel.HeadingClass);
+            TranscriptHeading = TsItemPanel.Heading("transcript-heading", "heading");
             Transcript.Add(TranscriptHeading);
             Transcript.style.display = DisplayStyle.None;
             Scroll.Add(Transcript);
@@ -261,8 +259,7 @@ namespace TileStories.Media
             foreach (var cue in cues)
             {
                 float start = cue.Start;
-                var line = new TsText(cue.Text, "body") { name = "line-" + (Lines.Count + 1), Quiet = true };
-                line.AddToClassList(TsItemPanel.LineClass);
+                var line = TsItemPanel.TranscriptLine("line-" + (Lines.Count + 1), cue.Text);
                 TsTap.Hook(line, () => LineTapped?.Invoke(start));
                 Transcript.Add(line);
                 Lines.Add(line);
@@ -280,15 +277,13 @@ namespace TileStories.Media
             {
                 if (LitLine >= 0 && LitLine < Lines.Count)
                 {
-                    Lines[LitLine].RemoveFromClassList(TsItemPanel.LitClass);
-                    Lines[LitLine].Quiet = true;
+                    TsItemPanel.Light(Lines[LitLine], false);
                     TsReadAlong.Of(Lines[LitLine])?.Clear();
                 }
                 LitLine = index;
                 if (index >= 0 && index < Lines.Count)
                 {
-                    Lines[index].AddToClassList(TsItemPanel.LitClass);
-                    Lines[index].Quiet = false;
+                    TsItemPanel.Light(Lines[index], true);
                     _follow = true;
                 }
             }
@@ -316,10 +311,8 @@ namespace TileStories.Media
 
         public void MarkAnimation(int playing, float progress, bool paused) => Animations.Mark(playing, progress, paused);
 
-        private TsText Text(string name, string role, string cls)
+        private TsText Placed(TsText t)
         {
-            var t = new TsText("", role) { name = name, pickingMode = PickingMode.Ignore };
-            if (cls != null) t.AddToClassList(cls);
             t.style.display = DisplayStyle.None;
             Scroll.Add(t);
             return t;
@@ -343,14 +336,7 @@ namespace TileStories.Media
 
         private VisualElement Card(string id, Texture2D picture, string eyebrow, string line, string icon, bool cta)
         {
-            var thumb = new VisualElement { name = "thumb", pickingMode = PickingMode.Ignore };
-            TsMediaFrame.Thumb(thumb, "m", false);
-            if (picture != null) TsMediaFrame.Show(thumb, picture);
-            else thumb.style.display = DisplayStyle.None;
-            var words = new VisualElement { pickingMode = PickingMode.Ignore };
-            words.Add(new TsText(eyebrow, "eyebrow") { pickingMode = PickingMode.Ignore });
-            words.Add(new TsText(line, "body") { pickingMode = PickingMode.Ignore });
-            return TsItemPanel.Card("invite-" + id, thumb, words, new TsIconButton(icon, clicked: () => Invited?.Invoke(id)) { Lead = true, Cta = cta });
+            return TsItemPanel.Card("invite-" + id, picture, eyebrow, line, new TsIconButton(icon, clicked: () => Invited?.Invoke(id)) { Lead = true, Cta = cta });
         }
     }
 }

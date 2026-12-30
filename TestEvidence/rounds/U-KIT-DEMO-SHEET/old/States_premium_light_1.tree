@@ -1,0 +1,287 @@
+# screen
+UIDocumentRootElement ComponentGallery-container
+  VisualElement
+    ScrollView
+      VisualElement unity-content-and-vertical-scroll-container
+        VisualElement unity-content-viewport
+          VisualElement unity-content-container
+            VisualElement
+              TsText "THE BOARD (R13): NORMAL,"
+              TsText "Avatar button"
+              VisualElement
+                VisualElement
+                  TsAvatarButton
+                    VisualElement ring
+                    VisualElement disc
+                      VisualElement face
+                    VisualElement badge
+                      TsIcon badge-icon
+                  TsText "Normal"
+                VisualElement
+                  TsAvatarButton
+                    VisualElement ring
+                    VisualElement disc
+                      VisualElement face
+                    VisualElement badge
+                      TsIcon badge-icon
+                  TsText "CTA"
+                VisualElement
+                  TsAvatarButton
+                    VisualElement ring
+                    VisualElement disc
+                      VisualElement face
+                    VisualElement badge
+                      TsIcon badge-icon
+                  TsText "Selected"
+                VisualElement
+                  TsAvatarButton
+                    VisualElement ring
+                    VisualElement disc
+                      VisualElement face
+                    VisualElement badge
+                      TsIcon badge-icon
+                  TsText "CTA + Sel."
+              TsText "Icon button"
+              VisualElement
+                VisualElement
+                  TsIconButton
+                    VisualElement disc
+                      TsIcon
+                    VisualElement hit
+                  TsText "Normal"
+                VisualElement
+                  TsIconButton
+                    VisualElement disc
+                      TsIcon
+                    VisualElement hit
+                  TsText "CTA"
+                VisualElement
+                  TsIconButton
+                    VisualElement disc
+                      TsIcon
+                      TsStatusDot dot
+                        TsIcon mark
+                    VisualElement hit
+                  TsText "Selected"
+                VisualElement
+                  TsIconButton
+                    VisualElement disc
+                      TsIcon
+                      TsStatusDot dot
+                        TsIcon mark
+                    VisualElement hit
+                  TsText "CTA + Sel."
+              TsText "Bar item: Normal, CTA, S"
+              VisualElement
+                TsNavBar nav-bar
+                  VisualElement nav-bar-surface
+                  VisualElement nav-bar-body
+                  VisualElement nav-bar-row
+                    TsPressable nav-bar-item-0
+                      TsIcon
+                      TsText "About"
+                    TsPressable nav-bar-item-1
+                      TsIcon
+                      TsText "About"
+                    TsPressable nav-bar-item-2
+                      TsIcon
+                      TsText "About"
+                  VisualElement nav-bar-disc-blur
+                  TsIconButton nav-bar-disc
+                    VisualElement disc
+                      TsIcon
+                    VisualElement hit
+                  TsIconButton nav-bar-hi
+                    VisualElement disc
+                      TsIcon
+                    VisualElement hit
+              VisualElement
+                TsNavBar nav-bar
+                  VisualElement nav-bar-surface
+                  VisualElement nav-bar-body
+                  VisualElement nav-bar-row
+                    TsPressable nav-bar-item-0
+                      TsIcon
+                      TsText "About"
+                  TsIconButton nav-bar-hi
+                    VisualElement disc
+                      TsIcon
+                    VisualElement hit
+              TsText "Button"
+              VisualElement
+                VisualElement
+                  TsButton
+                    TsText words "Ask"
+                  TsText "Normal"
+                VisualElement
+                  TsButton
+                    TsText words "Ask"
+                  TsText "CTA"
+                VisualElement
+                  TsButton
+                    TsText words "Ask"
+                  TsText "Selected"
+                VisualElement
+                  TsButton
+                    TsText words "Ask"
+                  TsText "CTA + Sel."
+              TsText "Panel"
+              VisualElement
+                VisualElement
+                  TsPanel
+                    TsText "Panel"
+                  TsText "Normal"
+                VisualElement
+                  TsPanel
+                    TsText "Panel"
+                  TsText "CTA"
+                VisualElement
+                  TsText "-"
+                  TsText "Selected"
+                VisualElement
+                  TsText "-"
+                  TsText "CTA + Sel."
+            VisualElement
+              TsText "STATES"
+              TsText "Icon button: Normal, CTA"
+              VisualElement
+                VisualElement
+                  TsIconButton
+                    VisualElement disc
+                      TsIcon
+                    VisualElement hit
+                    TsText "Media"
+                  TsText "Normal"
+                VisualElement
+                  TsIconButton
+                    VisualElement disc
+                      TsIcon
+                    VisualElement hit
+                    TsText "Media"
+                  TsText "CTA"
+                VisualElement
+                  TsIconButton
+                    VisualElement disc
+                      TsIcon
+                    VisualElement hit
+                    TsText "Media"
+                  TsText "Selected"
+                VisualElement
+                  TsIconButton
+                    VisualElement disc
+                      TsIcon
+                    VisualElement hit
+                    TsText "Media"
+                  TsText "CTA + Sel."
+              TsText "Icon button, the Guide"
+              VisualElement
+                VisualElement
+                  TsIconButton
+                    VisualElement disc
+                      TsIcon
+                    VisualElement hit
+                    TsText "Guide"
+                  TsText "Normal"
+                VisualElement
+                  TsIconButton
+                    VisualElement disc
+                      TsIcon
+                    VisualElement hit
+                    TsText "Guide"
+                  TsText "CTA"
+                VisualElement
+                  TsIconButton
+                    VisualElement disc
+                      TsIcon
+                    VisualElement hit
+                    TsText "Guide"
+                  TsText "Selected"
+                VisualElement
+                  TsIconButton
+                    VisualElement disc
+                      TsIcon
+                    VisualElement hit
+                    TsText "Guide"
+                  TsText "CTA + Sel."
+              TsText "Button, the Guide"
+              VisualElement
+                TsButton
+                  TsIcon
+                  TsText words "Guide"
+                TsButton
+                  TsIcon
+                  TsText words "Guide"
+                TsButton
+                  TsIcon
+                  TsText words "Guide"
+                TsButton
+                  TsIcon
+                  TsText words "Guide"
+              TsText "In place: On tap's row ("
+              VisualElement
+                VisualElement
+                TsPanel
+                  VisualElement
+                    TsIconButton
+                      VisualElement disc
+                        TsIcon
+                      VisualElement hit
+                      TsText "Guide"
+                    TsIconButton
+                      VisualElement disc
+                        TsIcon
+                      VisualElement hit
+                      TsText "About"
+                    TsIconButton
+                      VisualElement disc
+                        TsIcon
+                      VisualElement hit
+                      TsText "Media"
+                    TsIconButton
+                      VisualElement disc
+                        TsIcon
+                      VisualElement hit
+                      TsText "Save"
+              TsText "Bar: Explore chosen, the"
+              VisualElement
+                TsNavBar nav-bar
+                  VisualElement nav-bar-surface
+                  VisualElement nav-bar-body
+                  VisualElement nav-bar-row
+                    TsPressable nav-bar-item-0
+                      TsIcon
+                      TsText "Explore"
+                    TsPressable nav-bar-item-1
+                      TsIcon
+                      TsText
+                    TsPressable nav-bar-item-2
+                      TsIcon
+                      TsText "You"
+                  VisualElement nav-bar-disc-blur
+                  TsIconButton nav-bar-disc
+                    VisualElement disc
+                      TsIcon
+                    VisualElement hit
+                  TsIconButton nav-bar-hi
+                    VisualElement disc
+                      TsIcon
+                    VisualElement hit
+              TsText "Bar: the ✦ chosen (lit a"
+              VisualElement
+                TsNavBar nav-bar
+                  VisualElement nav-bar-surface
+                  VisualElement nav-bar-body
+                  VisualElement nav-bar-row
+                    TsPressable nav-bar-item-0
+                      TsIcon
+                      TsText "Explore"
+                    TsPressable nav-bar-item-1
+                      TsIcon
+                      TsText
+                    TsPressable nav-bar-item-2
+                      TsIcon
+                      TsText "You"
+                  TsIconButton nav-bar-hi
+                    VisualElement disc
+                      TsIcon
+                    VisualElement hit

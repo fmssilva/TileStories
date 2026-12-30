@@ -1,0 +1,627 @@
+{
+ "Elevador da Bica": {
+  "l": "Elevador da Bica",
+  "item": "http://www.wikidata.org/entity/Q99630",
+  "coord": "Point(-9.146783 38.708704)",
+  "sl": "14",
+  "opened": "1892-01-01T00:00:00Z",
+  "desc": "funicular in Lisbon, Portugal",
+  "lon": -9.146783,
+  "lat": 38.708704
+ },
+ "Teatro Nacional D. Maria II": {
+  "l": "Teatro Nacional D. Maria II",
+  "item": "http://www.wikidata.org/entity/Q116125",
+  "coord": "Point(-9.139794 38.714807)",
+  "sl": "14",
+  "opened": "1846-01-01T00:00:00Z",
+  "desc": "dramatic theatre in Lisbon, Portugal",
+  "lon": -9.139794,
+  "lat": 38.714807
+ },
+ "Elevador de Santa Justa": {
+  "l": "Elevador de Santa Justa",
+  "item": "http://www.wikidata.org/entity/Q168001",
+  "coord": "Point(-9.13917 38.71194)",
+  "sl": "26",
+  "desc": "cultural heritage monument in Lisboa, Portugal",
+  "inception": "1901-01-01T00:00:00Z",
+  "lon": -9.13917,
+  "lat": 38.71194
+ },
+ "Museu Nacional de Arte Antiga": {
+  "l": "Museu Nacional de Arte Antiga",
+  "item": "http://www.wikidata.org/entity/Q212459",
+  "coord": "Point(-9.16072 38.7053)",
+  "sl": "26",
+  "opened": "2026-11-21T00:00:00Z",
+  "desc": "museum in Lisboa, Portugal",
+  "inception": "1884-01-01T00:00:00Z",
+  "lon": -9.16072,
+  "lat": 38.7053
+ },
+ "Torre de Belém": {
+  "l": "Torre de Belém",
+  "item": "http://www.wikidata.org/entity/Q215003",
+  "coord": "Point(-9.215833333 38.691388888)",
+  "sl": "57",
+  "desc": "fortified tower located in the civil parish of Santa Maria de Belém in the municipality of Lisbon, Portugal",
+  "inception": "1515-01-01T00:00:00Z",
+  "lon": -9.215833333,
+  "lat": 38.691388888
+ },
+ "Ponte Vasco da Gama": {
+  "l": "Ponte Vasco da Gama",
+  "item": "http://www.wikidata.org/entity/Q233737",
+  "coord": "Point(-9.043305555 38.762194444)",
+  "sl": "52",
+  "opened": "1998-03-29T00:00:00Z",
+  "desc": "bridge in Portugal",
+  "inception": "1995-01-01T00:00:00Z",
+  "lon": -9.043305555,
+  "lat": 38.762194444
+ },
+ "Praça de Touros do Campo Pequeno": {
+  "l": "Praça de Touros do Campo Pequeno",
+  "item": "http://www.wikidata.org/entity/Q784174",
+  "coord": "Point(-9.14527778 38.7425)",
+  "sl": "11",
+  "desc": "building in Lisbon, Lisbon District, Portugal",
+  "inception": "1892-01-01T00:00:00Z",
+  "lon": -9.14527778,
+  "lat": 38.7425
+ },
+ "Avenida da Liberdade": {
+  "l": "Avenida da Liberdade",
+  "item": "http://www.wikidata.org/entity/Q790492",
+  "coord": "Point(-9.145311 38.719565)",
+  "sl": "17",
+  "opened": "1886-04-28T00:00:00Z",
+  "desc": "cultural heritage monument in Lisboa, Portugal",
+  "inception": "1882-01-01T00:00:00Z",
+  "lon": -9.145311,
+  "lat": 38.719565
+ },
+ "Avenida da República": {
+  "l": "Avenida da República",
+  "item": "http://www.wikidata.org/entity/Q790493",
+  "coord": "Point(-9.14614167 38.73926944)",
+  "sl": "2",
+  "desc": "street in Lisbon, Portugal",
+  "lon": -9.14614167,
+  "lat": 38.73926944
+ },
+ "Santuário de Cristo Rei": {
+  "l": "Santuário de Cristo Rei",
+  "item": "http://www.wikidata.org/entity/Q805446",
+  "coord": "Point(-9.171388888 38.678611111)",
+  "sl": "19",
+  "desc": "monument and Catholic shrine dedicated to the Sacred Heart of Jesus situated in Almada, Portugal",
+  "inception": "1959-05-17T00:00:00Z",
+  "lon": -9.171388888,
+  "lat": 38.678611111
+ },
+ "Alfama": {
+  "l": "Alfama",
+  "item": "http://www.wikidata.org/entity/Q985517",
+  "coord": "Point(-9.132385 38.710662)",
+  "sl": "34",
+  "desc": "City district of Lisbon, Portugal",
+  "lon": -9.132385,
+  "lat": 38.710662
+ },
+ "Mouraria": {
+  "l": "Mouraria",
+  "item": "http://www.wikidata.org/entity/Q987548",
+  "coord": "Point(-9.135479 38.715939)",
+  "sl": "7",
+  "desc": "neighborhood in Lisbon, Portugal",
+  "lon": -9.135479,
+  "lat": 38.715939
+ },
+ "Praça do Comércio": {
+  "l": "Praça do Comércio",
+  "item": "http://www.wikidata.org/entity/Q999002",
+  "coord": "Point(-9.136388888 38.7075)",
+  "sl": "32",
+  "desc": "square in Lisbon, Portugal",
+  "lon": -9.136388888,
+  "lat": 38.7075
+ },
+ "Centro Colombo": {
+  "l": "Centro Colombo",
+  "item": "http://www.wikidata.org/entity/Q1054260",
+  "coord": "Point(-9.188611 38.754444)",
+  "sl": "8",
+  "opened": "1997-09-01T00:00:00Z",
+  "desc": "shopping center in Lisbon, Portugal",
+  "lon": -9.188611,
+  "lat": 38.754444
+ },
+ "Centro Cultural de Belém": {
+  "l": "Centro Cultural de Belém",
+  "item": "http://www.wikidata.org/entity/Q1054277",
+  "coord": "Point(-9.207778 38.695556)",
+  "sl": "13",
+  "opened": "1993-03-21T00:00:00Z",
+  "desc": "arts and convention center in Lisbon, Portugal",
+  "inception": "1993-09-01T00:00:00Z",
+  "lon": -9.207778,
+  "lat": 38.695556
+ },
+ "Coliseu dos Recreios": {
+  "l": "Coliseu dos Recreios",
+  "item": "http://www.wikidata.org/entity/Q1108805",
+  "coord": "Point(-9.14016667 38.71675)",
+  "sl": "6",
+  "desc": "multi-purpose auditiorium in Lisbon, Portugal",
+  "inception": "1890-08-14T00:00:00Z",
+  "lon": -9.14016667,
+  "lat": 38.71675
+ },
+ "Universidade de Lisboa": {
+  "l": "Universidade de Lisboa",
+  "item": "http://www.wikidata.org/entity/Q1122926",
+  "coord": "Point(-9.158888888 38.7525)",
+  "sl": "43",
+  "desc": "public research university in Lisbon, Portugal",
+  "inception": "1290-01-01T00:00:00Z",
+  "lon": -9.158888888,
+  "lat": 38.7525
+ },
+ "Padrão dos Descobrimentos": {
+  "l": "Padrão dos Descobrimentos",
+  "item": "http://www.wikidata.org/entity/Q1133712",
+  "coord": "Point(-9.20569 38.693676)",
+  "sl": "32",
+  "desc": "memorial in Lisbon, Portugal",
+  "inception": "1960-10-10T00:00:00Z",
+  "lon": -9.20569,
+  "lat": 38.693676
+ },
+ "Praça da Figueira": {
+  "l": "Praça da Figueira",
+  "item": "http://www.wikidata.org/entity/Q1305091",
+  "coord": "Point(-9.13786769 38.71373985)",
+  "sl": "15",
+  "desc": "square in Lisbon",
+  "lon": -9.13786769,
+  "lat": 38.71373985
+ },
+ "Aqueduto das Águas Livres": {
+  "l": "Aqueduto das Águas Livres",
+  "item": "http://www.wikidata.org/entity/Q623228",
+  "coord": "Point(-9.16666667 38.72666667)",
+  "sl": "19",
+  "desc": "historic aqueduct in Lisbon, Portugal",
+  "lon": -9.16666667,
+  "lat": 38.72666667
+ },
+ "Castelo de São Jorge": {
+  "l": "Castelo de São Jorge",
+  "item": "http://www.wikidata.org/entity/Q636780",
+  "coord": "Point(-9.13333 38.71389)",
+  "sl": "31",
+  "desc": "Moorish castle in Lisbon, Portugal",
+  "lon": -9.13333,
+  "lat": 38.71389
+ },
+ "Arco da Rua Augusta": {
+  "l": "Arco da Rua Augusta",
+  "item": "http://www.wikidata.org/entity/Q637590",
+  "coord": "Point(-9.1368 38.7084)",
+  "sl": "18",
+  "desc": "triumphal arch in Lisbon, Portugal",
+  "inception": "1873-01-01T00:00:00Z",
+  "lon": -9.1368,
+  "lat": 38.7084
+ },
+ "Bairro Alto": {
+  "l": "Bairro Alto",
+  "item": "http://www.wikidata.org/entity/Q652613",
+  "coord": "Point(-9.145193 38.713746)",
+  "sl": "19",
+  "desc": "neighborhood in Lisbon, Portugal",
+  "lon": -9.145193,
+  "lat": 38.713746
+ },
+ "Oceanário de Lisboa": {
+  "l": "Oceanário de Lisboa",
+  "item": "http://www.wikidata.org/entity/Q652806",
+  "coord": "Point(-9.09375 38.763526)",
+  "sl": "17",
+  "opened": "1998-01-01T00:00:00Z",
+  "desc": "oceanarium in Lisbon, Portugal",
+  "inception": "1998-01-01T00:00:00Z",
+  "lon": -9.09375,
+  "lat": 38.763526
+ },
+ "Ponte 25 de Abril": {
+  "l": "Ponte 25 de Abril",
+  "item": "http://www.wikidata.org/entity/Q721152",
+  "coord": "Point(-9.178146 38.694183)",
+  "sl": "34",
+  "opened": "1966-08-06T00:00:00Z",
+  "desc": "suspension bridge in Portugal",
+  "inception": "1966-08-06T00:00:00Z",
+  "lon": -9.178146,
+  "lat": 38.694183
+ },
+ "Assembleia da República": {
+  "l": "Assembleia da República",
+  "item": "http://www.wikidata.org/entity/Q740564",
+  "coord": "Point(-9.15387796 38.71269519)",
+  "sl": "33",
+  "desc": "legislature of Portugal",
+  "inception": "1976-01-01T00:00:00Z",
+  "lon": -9.15387796,
+  "lat": 38.71269519
+ },
+ "Metropolitano de Lisboa": {
+  "l": "Metropolitano de Lisboa",
+  "item": "http://www.wikidata.org/entity/Q746032",
+  "coord": "Point(-9.15 38.716666666)",
+  "sl": "44",
+  "opened": "1959-12-29T00:00:00Z",
+  "desc": "rapid transit railway in Lisbon, Portugal",
+  "inception": "1959-12-29T00:00:00Z",
+  "lon": -9.15,
+  "lat": 38.716666666
+ },
+ "Biblioteca Nacional de Portugal": {
+  "l": "Biblioteca Nacional de Portugal",
+  "item": "http://www.wikidata.org/entity/Q245966",
+  "coord": "Point(-9.152573 38.75108)",
+  "sl": "27",
+  "desc": "Portuguese national library, fulfilling the function of legal deposit and copyright",
+  "inception": "1796-02-29T00:00:00Z",
+  "lon": -9.152573,
+  "lat": 38.75108
+ },
+ "Mosteiro dos Jerónimos": {
+  "l": "Mosteiro dos Jerónimos",
+  "item": "http://www.wikidata.org/entity/Q272781",
+  "coord": "Point(-9.205601 38.697846)",
+  "sl": "53",
+  "opened": "1601-01-01T00:00:00Z",
+  "desc": "building in Santa Maria de Belém, Lisbon District, Portugal",
+  "inception": "1502-01-01T00:00:00Z",
+  "lon": -9.205601,
+  "lat": 38.697846
+ },
+ "Estádio José Alvalade": {
+  "l": "Estádio José Alvalade",
+  "item": "http://www.wikidata.org/entity/Q287359",
+  "coord": "Point(-9.160783333 38.761194444)",
+  "sl": "39",
+  "opened": "2003-08-06T00:00:00Z",
+  "desc": "football stadium in Lisbon, Portugal",
+  "inception": "2003-01-01T00:00:00Z",
+  "lon": -9.160783333,
+  "lat": 38.761194444
+ },
+ "Estação Ferroviária do Rossio": {
+  "l": "Estação Ferroviária do Rossio",
+  "item": "http://www.wikidata.org/entity/Q431458",
+  "coord": "Point(-9.142222 38.714722)",
+  "sl": "18",
+  "opened": "1891-01-01T00:00:00Z",
+  "desc": "railway station in Portugal",
+  "inception": "1890-09-23T00:00:00Z",
+  "lon": -9.142222,
+  "lat": 38.714722
+ },
+ "Sé de Lisboa": {
+  "l": "Sé de Lisboa",
+  "item": "http://www.wikidata.org/entity/Q432290",
+  "coord": "Point(-9.132983333 38.70985)",
+  "sl": "32",
+  "desc": "Roman Catholic Cathedral located in Lisbon, Portugal",
+  "inception": "1150-01-01T00:00:00Z",
+  "lon": -9.132983333,
+  "lat": 38.70985
+ },
+ "Chiado": {
+  "l": "Chiado",
+  "item": "http://www.wikidata.org/entity/Q601430",
+  "coord": "Point(-9.142222 38.710556)",
+  "sl": "14",
+  "desc": "square in Lisbon, Portugal",
+  "lon": -9.142222,
+  "lat": 38.710556
+ },
+ "Parque das Nações": {
+  "l": "Parque das Nações",
+  "item": "http://www.wikidata.org/entity/Q1428475",
+  "coord": "Point(-9.09528 38.76889)",
+  "sl": "18",
+  "desc": "civil parish in the municipality of Lisboa, Portugal",
+  "inception": "2012-11-08T00:00:00Z",
+  "lon": -9.09528,
+  "lat": 38.76889
+ },
+ "Convento do Carmo": {
+  "l": "Convento do Carmo",
+  "item": "http://www.wikidata.org/entity/Q1470414",
+  "coord": "Point(-9.14 38.71222222)",
+  "sl": "18",
+  "desc": "former monastery of the Carmelite Order in Lisbon",
+  "inception": "1401-01-01T00:00:00Z",
+  "lon": -9.14,
+  "lat": 38.71222222
+ },
+ "Palácio Nacional da Ajuda": {
+  "l": "Palácio Nacional da Ajuda",
+  "item": "http://www.wikidata.org/entity/Q1478288",
+  "coord": "Point(-9.197777777 38.7075)",
+  "sl": "19",
+  "desc": "building in Lisbon, Lisbon District, Portugal",
+  "lon": -9.197777777,
+  "lat": 38.7075
+ },
+ "Mercado da Ribeira": {
+  "l": "Mercado da Ribeira",
+  "item": "http://www.wikidata.org/entity/Q1517035",
+  "coord": "Point(-9.145718 38.707089)",
+  "sl": "6",
+  "desc": "marketplace",
+  "lon": -9.145718,
+  "lat": 38.707089
+ },
+ "Museu Nacional dos Coches": {
+  "l": "Museu Nacional dos Coches",
+  "item": "http://www.wikidata.org/entity/Q1659559",
+  "coord": "Point(-9.198172 38.696685)",
+  "sl": "12",
+  "desc": "museum in Lisbon, Lisbon District, Portugal",
+  "lon": -9.198172,
+  "lat": 38.696685
+ },
+ "Torre Vasco da Gama": {
+  "l": "Torre Vasco da Gama",
+  "item": "http://www.wikidata.org/entity/Q1756313",
+  "coord": "Point(-9.09138889 38.77472222)",
+  "sl": "22",
+  "desc": "building in Lisbon, Lisbon District, Portugal",
+  "inception": "1998-01-01T00:00:00Z",
+  "lon": -9.09138889,
+  "lat": 38.77472222
+ },
+ "Rua Augusta": {
+  "l": "Rua Augusta",
+  "item": "http://www.wikidata.org/entity/Q2304451",
+  "coord": "Point(-9.13779167 38.710975)",
+  "sl": "8",
+  "desc": "street in Lisbon, Portugal",
+  "lon": -9.13779167,
+  "lat": 38.710975
+ },
+ "Estádio Universitário de Lisboa": {
+  "l": "Estádio Universitário de Lisboa",
+  "item": "http://www.wikidata.org/entity/Q2645332",
+  "coord": "Point(-9.161882 38.75193)",
+  "sl": "9",
+  "opened": "1956-05-27T00:00:00Z",
+  "desc": "building in Lisbon, Lisbon District, Portugal",
+  "inception": "1989-08-22T00:00:00Z",
+  "lon": -9.161882,
+  "lat": 38.75193
+ },
+ "Basílica da Estrela": {
+  "l": "Basílica da Estrela",
+  "item": "http://www.wikidata.org/entity/Q2657972",
+  "coord": "Point(-9.160555555 38.713333333)",
+  "sl": "18",
+  "desc": "church building in Lisbon, Lisbon District, Portugal",
+  "inception": "1790-01-01T00:00:00Z",
+  "lon": -9.160555555,
+  "lat": 38.713333333
+ },
+ "Casa dos Bicos": {
+  "l": "Casa dos Bicos",
+  "item": "http://www.wikidata.org/entity/Q2700618",
+  "coord": "Point(-9.1327 38.7091)",
+  "sl": "9",
+  "desc": "building in Lisbon",
+  "lon": -9.1327,
+  "lat": 38.7091
+ },
+ "Estádio da Luz": {
+  "l": "Estádio da Luz",
+  "item": "http://www.wikidata.org/entity/Q7875112",
+  "coord": "Point(-9.184722222 38.752777777)",
+  "sl": "49",
+  "opened": "2003-10-25T00:00:00Z",
+  "desc": "football stadium in Lisbon, Portugal",
+  "inception": "2003-01-01T00:00:00Z",
+  "lon": -9.184722222,
+  "lat": 38.752777777
+ },
+ "Amoreiras Shopping Center": {
+  "l": "Amoreiras Shopping Center",
+  "item": "http://www.wikidata.org/entity/Q2843878",
+  "coord": "Point(-9.162211 38.723036)",
+  "sl": "3",
+  "desc": "shopping center in Lisbon, Portugal",
+  "lon": -9.162211,
+  "lat": 38.723036
+ },
+ "Igreja de Santo António de Lisboa": {
+  "l": "Igreja de Santo António de Lisboa",
+  "item": "http://www.wikidata.org/entity/Q2976487",
+  "coord": "Point(-9.133888888 38.71)",
+  "sl": "12",
+  "desc": "church building in Lisbon, Portugal",
+  "lon": -9.133888888,
+  "lat": 38.71
+ },
+ "Fundação Calouste Gulbenkian": {
+  "l": "Fundação Calouste Gulbenkian",
+  "item": "http://www.wikidata.org/entity/Q3052794",
+  "coord": "Point(-9.15417 38.73722)",
+  "sl": "14",
+  "desc": "Portuguese foundation dedicated to the promotion of the arts, philanthropy, science, and education",
+  "inception": "1956-07-18T00:00:00Z",
+  "lon": -9.15417,
+  "lat": 38.73722
+ },
+ "Miradouro da Senhora do Monte": {
+  "l": "Miradouro da Senhora do Monte",
+  "item": "http://www.wikidata.org/entity/Q6813351",
+  "coord": "Point(-9.13277778 38.71888889)",
+  "sl": "5",
+  "desc": "viewpoint in Lisbon, Portugal",
+  "lon": -9.13277778,
+  "lat": 38.71888889
+ },
+ "Miradouro de Santa Luzia": {
+  "l": "Miradouro de Santa Luzia",
+  "item": "http://www.wikidata.org/entity/Q6837314",
+  "coord": "Point(-9.130208772 38.711689219)",
+  "sl": "8",
+  "desc": "viewpoint in Alfama, Lisbon, Portugal",
+  "lon": -9.130208772,
+  "lat": 38.711689219
+ },
+ "Avenidas Novas": {
+  "l": "Avenidas Novas",
+  "item": "http://www.wikidata.org/entity/Q9640593",
+  "coord": "Point(-9.15083333 38.73916667)",
+  "sl": "10",
+  "desc": "civil parish in the municipality of Lisboa, Portugal",
+  "inception": "2013-01-01T00:00:00Z",
+  "lon": -9.15083333,
+  "lat": 38.73916667
+ },
+ "Jardim da Estrela": {
+  "l": "Jardim da Estrela",
+  "item": "http://www.wikidata.org/entity/Q10306236",
+  "coord": "Point(-9.15927 38.7146)",
+  "sl": "7",
+  "opened": "1852-04-03T00:00:00Z",
+  "desc": "urban park in Lisbon, Portugal",
+  "inception": "1842-01-01T00:00:00Z",
+  "lon": -9.15927,
+  "lat": 38.7146
+ },
+ "Tapada da Ajuda": {
+  "l": "Tapada da Ajuda",
+  "item": "http://www.wikidata.org/entity/Q10378125",
+  "coord": "Point(-9.180634 38.708167)",
+  "sl": "3",
+  "desc": "cultural heritage monument in Lisboa, Portugal",
+  "lon": -9.180634,
+  "lat": 38.708167
+ },
+ "Torre do Tombo": {
+  "l": "Torre do Tombo",
+  "item": "http://www.wikidata.org/entity/Q10383777",
+  "coord": "Point(-9.1564 38.7547)",
+  "sl": "1",
+  "opened": "1990-12-21T00:00:00Z",
+  "desc": "building in Lisbon, Lisbon District, Portugal",
+  "inception": "1990-01-01T00:00:00Z",
+  "lon": -9.1564,
+  "lat": 38.7547
+ },
+ "Parque Florestal de Monsanto": {
+  "l": "Parque Florestal de Monsanto",
+  "item": "http://www.wikidata.org/entity/Q14040866",
+  "coord": "Point(-9.194064 38.72975)",
+  "sl": "14",
+  "opened": "1934-01-01T00:00:00Z",
+  "desc": "protected forest in Lisbon, Portugal",
+  "inception": "1934-01-01T00:00:00Z",
+  "lon": -9.194064,
+  "lat": 38.72975
+ },
+ "Belém": {
+  "l": "Belém",
+  "item": "http://www.wikidata.org/entity/Q18500330",
+  "coord": "Point(-9.2 38.7)",
+  "sl": "22",
+  "desc": "civil parish in the municipality of Lisboa, Portugal",
+  "inception": "2013-01-01T00:00:00Z",
+  "lon": -9.2,
+  "lat": 38.7
+ },
+ "Paços do Concelho de Lisboa": {
+  "l": "Paços do Concelho de Lisboa",
+  "item": "http://www.wikidata.org/entity/Q20059161",
+  "coord": "Point(-9.138539 38.708207)",
+  "sl": "10",
+  "desc": "building in Lisbon, Lisbon District, Portugal",
+  "lon": -9.138539,
+  "lat": 38.708207
+ },
+ "Café Nicola": {
+  "l": "Café Nicola",
+  "item": "http://www.wikidata.org/entity/Q26794408",
+  "coord": "Point(-9.13971 38.713034)",
+  "sl": "3",
+  "opened": "1929-10-01T00:00:00Z",
+  "desc": "café in Lisbon, Portugal",
+  "inception": "1787-01-01T00:00:00Z",
+  "lon": -9.13971,
+  "lat": 38.713034
+ },
+ "Museu de Arte, Arquitetura e Tecnologia": {
+  "l": "Museu de Arte, Arquitetura e Tecnologia",
+  "item": "http://www.wikidata.org/entity/Q27522479",
+  "coord": "Point(-9.193504 38.695908)",
+  "sl": "12",
+  "desc": "museum in Lisbon",
+  "inception": "2016-10-04T00:00:00Z",
+  "lon": -9.193504,
+  "lat": 38.695908
+ },
+ "Galerias Romanas da Rua da Prata": {
+  "l": "Galerias Romanas da Rua da Prata",
+  "item": "http://www.wikidata.org/entity/Q10288100",
+  "coord": "Point(-9.13691 38.70969)",
+  "sl": "3",
+  "lon": -9.13691,
+  "lat": 38.70969
+ },
+ "Praça do Município": {
+  "l": "Praça do Município",
+  "item": "http://www.wikidata.org/entity/Q10353497",
+  "coord": "Point(-9.139138888 38.708055555)",
+  "sl": "4",
+  "lon": -9.139138888,
+  "lat": 38.708055555
+ },
+ "Feira Popular de Lisboa": {
+  "l": "Feira Popular de Lisboa",
+  "item": "http://www.wikidata.org/entity/Q18477561",
+  "coord": "Point(-9.14888889 38.74638889)",
+  "sl": "1",
+  "lon": -9.14888889,
+  "lat": 38.74638889
+ },
+ "Jardim Botânico da Ajuda": {
+  "l": "Jardim Botânico da Ajuda",
+  "item": "http://www.wikidata.org/entity/Q107183486",
+  "coord": "Point(-9.200806 38.706206)",
+  "sl": "6",
+  "opened": "1768-01-01T00:00:00Z",
+  "lon": -9.200806,
+  "lat": 38.706206
+ },
+ "Cais do Sodré": {
+  "l": "Cais do Sodré",
+  "item": "http://www.wikidata.org/entity/Q122688193",
+  "coord": "Point(-9.1441138 38.7073384)",
+  "sl": "3",
+  "lon": -9.1441138,
+  "lat": 38.7073384
+ },
+ "Ascensor da Glória": {
+  "l": "Ascensor da Glória",
+  "item": "http://www.wikidata.org/entity/Q136648790",
+  "coord": "Point(-9.144446 38.714854)",
+  "sl": "0",
+  "lon": -9.144446,
+  "lat": 38.714854
+ }
+}

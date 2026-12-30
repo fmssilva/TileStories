@@ -1,0 +1,1425 @@
+# screen
+UIDocumentRootElement ComponentGallery-container
+  VisualElement
+    ScrollView
+      VisualElement unity-content-and-vertical-scroll-container
+        VisualElement unity-content-viewport
+          VisualElement unity-content-container
+            VisualElement
+              TsText "Icons by function (104) "
+              VisualElement fn-model_3d
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "model_3d"
+                  TsText "3D model"
+                  TsText "media · model3d"
+              VisualElement fn-view_360
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "view_360"
+                  TsText "360 view"
+                  TsText "media · view360"
+              VisualElement fn-before_after
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "before_after"
+                  TsText "Before and after"
+                  TsText "media · beforeAfter"
+              VisualElement fn-media
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "media"
+                  TsText "Media"
+                  TsText "media · image"
+              VisualElement fn-gallery
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "gallery"
+                  TsText "Gallery"
+                  TsText "media · gallery"
+              VisualElement fn-animate
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsAnimatedIcon
+                VisualElement
+                  TsText "animate"
+                  TsText "Animate"
+                  TsText "media · animate · loop"
+              VisualElement fn-compose
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsAnimatedIcon
+                VisualElement
+                  TsText "compose"
+                  TsText "Compose"
+                  TsText "media · compose · loop"
+              VisualElement fn-on_the_wall
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsAnimatedIcon
+                VisualElement
+                  TsText "on_the_wall"
+                  TsText "On the wall"
+                  TsText "ar · onWall · action pai"
+              VisualElement fn-to_screen
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "to_screen"
+                  TsText "To the screen"
+                  TsText "ar · toScreen"
+              VisualElement fn-full_screen
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "full_screen"
+                  TsText "Full screen"
+                  TsText "media · expand · action "
+              VisualElement fn-fit
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "fit"
+                  TsText "Fit"
+                  TsText "media · fit"
+              VisualElement fn-points
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "points"
+                  TsText "Points"
+                  TsText "media · points"
+              VisualElement fn-guided_tour
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "guided_tour"
+                  TsText "Guided tour"
+                  TsText "guides · tour"
+              VisualElement fn-see_through
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "see_through"
+                  TsText "See through"
+                  TsText "media · eye"
+              VisualElement fn-turn_phone
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "turn_phone"
+                  TsText "Turn the phone"
+                  TsText "ar · turnPhone"
+              VisualElement fn-play
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "play"
+                  TsText "Play"
+                  TsText "media · play · action pa"
+              VisualElement fn-cc
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "cc"
+                  TsText "Captions"
+                  TsText "media · cc · toggle pair"
+              VisualElement fn-video
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "video"
+                  TsText "Video"
+                  TsText "media · video"
+              VisualElement fn-about
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "about"
+                  TsText "About"
+                  TsText "about · info"
+              VisualElement fn-story
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "story"
+                  TsText "Story"
+                  TsText "stories · storyBookStars"
+              VisualElement fn-guide
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "guide"
+                  TsText "Guide"
+                  TsText "cta · guideStar"
+              VisualElement fn-listen
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "listen"
+                  TsText "Listen"
+                  TsText "guides · headphones"
+              VisualElement fn-games
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "games"
+                  TsText "Games"
+                  TsText "play · knight"
+              VisualElement fn-visit
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "visit"
+                  TsText "Visit"
+                  TsText "visit · pin"
+              VisualElement fn-community
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "community"
+                  TsText "Community"
+                  TsText "community · people"
+              VisualElement fn-sources
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "sources"
+                  TsText "Sources"
+                  TsText "meta · sources"
+              VisualElement fn-search
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "search"
+                  TsText "Search"
+                  TsText "nav · search"
+              VisualElement fn-send
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "send"
+                  TsText "Send"
+                  TsText "cta · send"
+              VisualElement fn-filter
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "filter"
+                  TsText "Filter"
+                  TsText "nav · filters"
+              VisualElement fn-order
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "order"
+                  TsText "Order"
+                  TsText "stories · sort"
+              VisualElement fn-map
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "map"
+                  TsText "Map"
+                  TsText "visit · map"
+              VisualElement fn-explore
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "explore"
+                  TsText "Explore"
+                  TsText "nav · binoculars"
+              VisualElement fn-history
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "history"
+                  TsText "History"
+                  TsText "nav · history"
+              VisualElement fn-back
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "back"
+                  TsText "Back"
+                  TsText "nav · back"
+              VisualElement fn-close
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "close"
+                  TsText "Close"
+                  TsText "nav · close"
+              VisualElement fn-minimise
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "minimise"
+                  TsText "Minimise"
+                  TsText "nav · down · shares down"
+              VisualElement fn-save
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "save"
+                  TsText "Save"
+                  TsText "community · heart"
+              VisualElement fn-share
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "share"
+                  TsText "Share"
+                  TsText "community · share"
+              VisualElement fn-download
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "download"
+                  TsText "Download"
+                  TsText "app · download"
+              VisualElement fn-cloud
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "cloud"
+                  TsText "Cloud content"
+                  TsText "app · cloud"
+              VisualElement fn-ar
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "ar"
+                  TsText "AR"
+                  TsText "ar · arLetters"
+              VisualElement fn-you
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "you"
+                  TsText "You"
+                  TsText "app · user"
+              VisualElement fn-settings
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "settings"
+                  TsText "Settings"
+                  TsText "app · gear"
+              VisualElement fn-language
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "language"
+                  TsText "Language"
+                  TsText "app · language"
+              VisualElement fn-text_size
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "text_size"
+                  TsText "Text size"
+                  TsText "app · textSize"
+              VisualElement fn-mode
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "mode"
+                  TsText "Light or dark"
+                  TsText "app · moon · action pair"
+              VisualElement fn-sound
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "sound"
+                  TsText "Sound"
+                  TsText "media · sound · state pa"
+              VisualElement fn-offline
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "offline"
+                  TsText "Offline"
+                  TsText "mood · offline · mood of"
+              VisualElement fn-warning
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "warning"
+                  TsText "Warning"
+                  TsText "mood · warning · mood wa"
+              VisualElement fn-error
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "error"
+                  TsText "Error"
+                  TsText "mood · error · mood erro"
+              VisualElement fn-info
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "info"
+                  TsText "Information"
+                  TsText "nav · info · shares abou"
+              VisualElement fn-ar_searching
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsAnimatedIcon
+                VisualElement
+                  TsText "ar_searching"
+                  TsText "AR searching"
+                  TsText "ar · arSearching · loop"
+              VisualElement fn-ar_point
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "ar_point"
+                  TsText "AR point at the wall"
+                  TsText "ar · arWall"
+              VisualElement fn-ar_found
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "ar_found"
+                  TsText "AR wall found"
+                  TsText "ar · arFound"
+              VisualElement fn-ar_limited
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "ar_limited"
+                  TsText "AR limited"
+                  TsText "ar · arLimited · mood wa"
+              VisualElement fn-ar_relocalising
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "ar_relocalising"
+                  TsText "AR finding the wall agai"
+                  TsText "ar · arRelocal"
+              VisualElement fn-ar_lost
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "ar_lost"
+                  TsText "AR lost"
+                  TsText "ar · arLost · mood error"
+              VisualElement fn-scale
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "scale"
+                  TsText "Scale"
+                  TsText "ar · scale"
+              VisualElement fn-move
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "move"
+                  TsText "Move"
+                  TsText "ar · move"
+              VisualElement fn-reset
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "reset"
+                  TsText "Reset"
+                  TsText "ar · again"
+              VisualElement fn-undo
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "undo"
+                  TsText "Undo"
+                  TsText "nav · undo"
+              VisualElement fn-check
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "check"
+                  TsText "Done"
+                  TsText "nav · check"
+              VisualElement fn-up
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "up"
+                  TsText "Up"
+                  TsText "nav · up"
+              VisualElement fn-down
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "down"
+                  TsText "Down"
+                  TsText "nav · down"
+              VisualElement fn-forward
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "forward"
+                  TsText "Forward"
+                  TsText "nav · chev"
+              VisualElement fn-more
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "more"
+                  TsText "More"
+                  TsText "nav · more"
+              VisualElement fn-add
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "add"
+                  TsText "Add"
+                  TsText "nav · add"
+              VisualElement fn-mic
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "mic"
+                  TsText "Speak"
+                  TsText "app · mic"
+              VisualElement fn-trash
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "trash"
+                  TsText "Delete"
+                  TsText "app · trash"
+              VisualElement fn-lock
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "lock"
+                  TsText "Locked"
+                  TsText "app · lock"
+              VisualElement fn-spark
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "spark"
+                  TsText "The guide's spark"
+                  TsText "cta · spark"
+              VisualElement fn-sparkles
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "sparkles"
+                  TsText "Something new"
+                  TsText "cta · sparkles"
+              VisualElement fn-pause
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "pause"
+                  TsText "Pause"
+                  TsText "media · pause"
+              VisualElement fn-stop
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "stop"
+                  TsText "Stop"
+                  TsText "media · stop"
+              VisualElement fn-prev
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "prev"
+                  TsText "Previous"
+                  TsText "media · prev"
+              VisualElement fn-next
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "next"
+                  TsText "Next"
+                  TsText "media · next"
+              VisualElement fn-back10
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "back10"
+                  TsText "Back 10 seconds"
+                  TsText "media · back10"
+              VisualElement fn-fwd10
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "fwd10"
+                  TsText "Forward 10 seconds"
+                  TsText "media · fwd10"
+              VisualElement fn-compare
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "compare"
+                  TsText "Compare"
+                  TsText "media · compare"
+              VisualElement fn-arrow
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "arrow"
+                  TsText "This way"
+                  TsText "nav · arrow"
+              VisualElement fn-camera_off
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "camera_off"
+                  TsText "Camera off"
+                  TsText "app · cameraOff"
+              VisualElement fn-camera
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "camera"
+                  TsText "Camera"
+                  TsText "app · camera"
+              VisualElement fn-turn_model
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "turn_model"
+                  TsText "Turn the model"
+                  TsText "media · turn3d"
+              VisualElement fn-style
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "style"
+                  TsText "Style"
+                  TsText "media · sparkle"
+              VisualElement fn-flip
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "flip"
+                  TsText "Turn over"
+                  TsText "nav · turn"
+              VisualElement fn-thumb_up
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "thumb_up"
+                  TsText "I like it"
+                  TsText "community · thumbUp"
+              VisualElement fn-thumb_down
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "thumb_down"
+                  TsText "I don't like it"
+                  TsText "community · thumbDown"
+              VisualElement fn-rating
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "rating"
+                  TsText "Rating"
+                  TsText "community · star"
+              VisualElement fn-quote
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "quote"
+                  TsText "Quote"
+                  TsText "stories · quote"
+              VisualElement fn-read
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "read"
+                  TsText "Read"
+                  TsText "about · lines"
+              VisualElement fn-time
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "time"
+                  TsText "Opening hours"
+                  TsText "visit · clock"
+              VisualElement fn-accessibility
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "accessibility"
+                  TsText "Getting in"
+                  TsText "visit · access"
+              VisualElement fn-tickets
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "tickets"
+                  TsText "Tickets"
+                  TsText "visit · ticket"
+              VisualElement fn-light
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "light"
+                  TsText "Best light"
+                  TsText "visit · sun"
+              VisualElement fn-jump_to
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "jump_to"
+                  TsText "Go to"
+                  TsText "nav · jumpTo"
+              VisualElement fn-grid
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "grid"
+                  TsText "Grid"
+                  TsText "nav · grid"
+              VisualElement fn-timeline
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "timeline"
+                  TsText "Timeline"
+                  TsText "stories · timeline"
+              VisualElement fn-chat
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "chat"
+                  TsText "Conversation"
+                  TsText "community · chat"
+              VisualElement fn-chart
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "chart"
+                  TsText "Figures"
+                  TsText "about · chart"
+              VisualElement fn-film
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "film"
+                  TsText "Film"
+                  TsText "media · film"
+              VisualElement fn-magic
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "magic"
+                  TsText "Magic touch"
+                  TsText "app · wand"
+              VisualElement fn-phone
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "phone"
+                  TsText "Your phone"
+                  TsText "ar · phone"
+              VisualElement fn-royal
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "royal"
+                  TsText "Kings and queens"
+                  TsText "stories · crown"
+              VisualElement fn-motion
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  TsText "motion"
+                  TsText "Motion"
+                  TsText "app · motion"
+            VisualElement
+              TsText "Disc states · bold only "
+              VisualElement
+                TsIconButton disc-normal
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "normal"
+                TsIconButton disc-chosen
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "chosen"
+                TsIconButton disc-disabled
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "disabled"
+                TsIconButton disc-disabled-and-chosen
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "disabled + chosen"
+              VisualElement
+                TsIconButton disc-toggle-off
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "toggle off"
+                TsIconButton disc-toggle-on
+                  VisualElement disc
+                    TsIcon
+                    TsStatusDot dot
+                      TsIcon mark
+                  VisualElement hit
+                  TsText "toggle on"
+                TsIconButton disc-action
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "action"
+                TsIconButton disc-action-on
+                  VisualElement disc
+                    TsIcon
+                    TsStatusDot dot
+                      TsIcon mark
+                  VisualElement hit
+                  TsText "action on"
+              VisualElement
+                TsIconButton disc-wall
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "wall"
+                TsIconButton disc-wall-on
+                  VisualElement disc
+                    TsIcon
+                    TsStatusDot dot
+                      TsIcon mark
+                  VisualElement hit
+                  TsText "wall on"
+                TsIconButton disc-state
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "state"
+                TsIconButton disc-muted
+                  VisualElement disc
+                    TsIcon
+                    TsStatusDot dot
+                      TsIcon mark
+                  VisualElement hit
+                  TsText "muted"
+            VisualElement colour
+              TsText "Colour · normal, chosen,"
+              VisualElement colour-media
+                TsIconButton colour-media-normal
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "normal"
+                TsIconButton colour-media-chosen
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "chosen"
+                TsIconButton colour-media-cta
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "CTA"
+                TsIconButton colour-media-cta-chosen
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "CTA + chosen"
+                TsIconButton colour-media-disabled
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "disabled"
+              VisualElement colour-story
+                TsIconButton colour-story-normal
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "normal"
+                TsIconButton colour-story-chosen
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "chosen"
+                TsIconButton colour-story-cta
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "CTA"
+                TsIconButton colour-story-cta-chosen
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "CTA + chosen"
+                TsIconButton colour-story-disabled
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "disabled"
+              VisualElement colour-about
+                TsIconButton colour-about-normal
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "normal"
+                TsIconButton colour-about-chosen
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "chosen"
+                TsIconButton colour-about-cta
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "CTA"
+                TsIconButton colour-about-cta-chosen
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "CTA + chosen"
+                TsIconButton colour-about-disabled
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "disabled"
+              VisualElement colour-games
+                TsIconButton colour-games-normal
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "normal"
+                TsIconButton colour-games-chosen
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "chosen"
+                TsIconButton colour-games-cta
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "CTA"
+                TsIconButton colour-games-cta-chosen
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "CTA + chosen"
+                TsIconButton colour-games-disabled
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "disabled"
+              VisualElement colour-visit
+                TsIconButton colour-visit-normal
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "normal"
+                TsIconButton colour-visit-chosen
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "chosen"
+                TsIconButton colour-visit-cta
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "CTA"
+                TsIconButton colour-visit-cta-chosen
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "CTA + chosen"
+                TsIconButton colour-visit-disabled
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "disabled"
+              VisualElement colour-search
+                TsIconButton colour-search-normal
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "normal"
+                TsIconButton colour-search-chosen
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "chosen"
+                TsIconButton colour-search-cta
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "CTA"
+                TsIconButton colour-search-cta-chosen
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "CTA + chosen"
+                TsIconButton colour-search-disabled
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "disabled"
+              VisualElement colour-settings
+                TsIconButton colour-settings-normal
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "normal"
+                TsIconButton colour-settings-chosen
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "chosen"
+                TsIconButton colour-settings-cta
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "CTA"
+                TsIconButton colour-settings-cta-chosen
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "CTA + chosen"
+                TsIconButton colour-settings-disabled
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "disabled"
+              VisualElement colour-close
+                TsIconButton colour-close-normal
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "normal"
+                TsIconButton colour-close-chosen
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "chosen"
+                TsIconButton colour-close-cta
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "CTA"
+                TsIconButton colour-close-cta-chosen
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "CTA + chosen"
+                TsIconButton colour-close-disabled
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "disabled"
+              VisualElement colour-offline
+                TsIconButton colour-offline-normal
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "normal"
+                TsIconButton colour-offline-chosen
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "chosen"
+                TsIconButton colour-offline-cta
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "CTA"
+                TsIconButton colour-offline-cta-chosen
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "CTA + chosen"
+                TsIconButton colour-offline-disabled
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "disabled"
+              VisualElement
+                TsIconButton colour-guide-cta
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "Guide"
+                TsIconButton colour-guide-open
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "Open"
+                TsIconButton colour-wall-cta
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                  TsText "Wall"
+                TsButton colour-cta-words
+                  TsIcon
+                  TsText words "Start the tour"
+            VisualElement
+              TsText "Nav bar line · today (na"
+              TsText "Today"
+              VisualElement navbar-today
+                TsIcon
+                TsIcon
+                TsIcon
+                TsIcon
+                TsIcon
+              TsText "Option: the icon stroke"
+              VisualElement navbar-option
+                TsIcon
+                TsIcon
+                TsIcon
+                TsIcon
+                TsIcon
+            VisualElement
+              TsText "Line symbols (29) · word"
+              VisualElement symbols
+                TsIcon
+                TsIcon
+                TsIcon
+                TsIcon
+                TsIcon
+                TsIcon
+                TsIcon
+                TsIcon
+                TsIcon
+                TsIcon
+                TsIcon
+                TsIcon
+                TsIcon
+                TsIcon
+                TsIcon
+                TsIcon
+                TsIcon
+                TsIcon
+                TsIcon
+                TsIcon
+                TsIcon
+                TsIcon
+                TsIcon
+                TsIcon
+                TsIcon
+                TsIcon
+                TsIcon
+                TsIcon
+                TsIcon

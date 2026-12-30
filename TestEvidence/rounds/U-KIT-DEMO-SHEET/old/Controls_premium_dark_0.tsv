@@ -1,0 +1,20 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+Controls_premium_dark_0	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-dark ts-style-glass ts-accent-heritage ts-roundness-soft ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-layered ts-voice-editorial ts-motif-arch ts-buttons-accent ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-glass-vol	0	0	390	844	#100F0DFF	#00000000	0	-	0	0	0	0
+Controls_premium_dark_0	-	kit-flat	screen		ts-seg ts-seg--selected-thumb ts-seg--regular ts-surf ts-surf--sunk ts-surf--size-round ts-surf--n1 ts-inked	16	116	358	44	#00000000	#00000000	0		5	1	0	0
+Controls_premium_dark_0	-	kit-v8	screen	segment-1	unity-text-element ts-seg__item ts-seg__item--on ts-surf ts-surf--raised ts-surf--size-round ts-inked ts-surf--n2	136	119	118	38	#00000000	#00000000	0		4	1	1	0
+Controls_premium_dark_0	-	kit-flat	screen		ts-seg ts-seg--selected-thumb ts-seg--regular ts-surf ts-surf--sunk ts-surf--size-round ts-surf--n1 ts-inked	16	203	358	44	#00000000	#00000000	0		5	1	0	0
+Controls_premium_dark_0	-	kit-v8	screen	segment-0	unity-text-element ts-seg__item ts-seg__item--on ts-surf ts-surf--raised ts-surf--size-round ts-inked ts-surf--n2	19	206	176	38	#00000000	#00000000	0		4	1	1	0
+Controls_premium_dark_0	-	kit-flat	screen		ts-seg ts-seg--selected-thumb ts-seg--regular ts-surf ts-surf--sunk ts-surf--size-round ts-surf--n1 ts-inked	16	290	358	51	#00000000	#00000000	0		5	1	0	0
+Controls_premium_dark_0	-	kit-v8	screen	segment-0	unity-text-element ts-seg__item ts-seg__item--on ts-surf ts-surf--raised ts-surf--size-round ts-inked ts-surf--n2	19	293	117	45	#00000000	#00000000	0		4	1	1	0
+Controls_premium_dark_0	-	by-design	screen	segment-0	unity-text-element ts-seg__item ts-seg__item--on ts-inked	16	384	358	48	#00000000	#3C3A37FF	1		0	0	0	0
+Controls_premium_dark_0	-	by-design	screen	segment-1	unity-text-element ts-seg__item	16	432	358	48	#00000000	#3C3A37FF	1		0	0	0	0
+Controls_premium_dark_0	-	by-design	screen	segment-2	unity-text-element ts-seg__item	16	480	358	48	#00000000	#3C3A37FF	1		0	0	0	0
+Controls_premium_dark_0	-	off	screen	unity-tracker	unity-base-slider__tracker ts-surf ts-surf--size-round ts-surf--sunk ts-surf--n1	16	620	358	10	#00000000	#646464FF	0		5	1	0	0
+Controls_premium_dark_0	-	off	screen	unity-fill	unity-base-slider__fill ts-surf ts-surf--flat ts-surf--chosen ts-surf--size-round ts-surf--n3	16	620	165	10	#00000000	#00000000	0		0	1	0	0
+Controls_premium_dark_0	-	kit-v8	screen	knob	ts-slider__knob ts-surf ts-surf--size-round ts-surf--raised ts-surf--n3	168	611	28	28	#00000000	#00000000	0		3	1	1	0
+Controls_premium_dark_0	-	off	screen	unity-tracker	unity-base-slider__tracker ts-surf ts-surf--size-round ts-surf--sunk ts-surf--n1	16	732	358	10	#00000000	#646464FF	0		5	1	0	0
+Controls_premium_dark_0	-	off	screen	unity-fill	unity-base-slider__fill ts-surf ts-surf--flat ts-surf--chosen ts-surf--size-round ts-surf--n3	16	732	165	10	#00000000	#00000000	0		0	1	0	0
+Controls_premium_dark_0	-	kit-v8	screen	knob	ts-slider__knob ts-surf ts-surf--size-round ts-surf--raised ts-surf--n3	168	723	28	28	#00000000	#00000000	0		3	1	1	0
+Controls_premium_dark_0	-	off	screen	unity-tracker	unity-base-slider__tracker ts-surf ts-surf--size-round ts-surf--sunk ts-surf--n1	16	832	358	10	#00000000	#646464FF	0		5	1	0	0
+Controls_premium_dark_0	-	off	screen	unity-fill	unity-base-slider__fill ts-surf ts-surf--flat ts-surf--chosen ts-surf--size-round ts-surf--n3	16	832	107	10	#00000000	#00000000	0		0	1	0	0
+Controls_premium_dark_0	-	kit-v8	screen	knob	ts-slider__knob ts-surf ts-surf--size-round ts-surf--raised ts-surf--n3	115	823	28	28	#00000000	#00000000	0		3	1	1	0

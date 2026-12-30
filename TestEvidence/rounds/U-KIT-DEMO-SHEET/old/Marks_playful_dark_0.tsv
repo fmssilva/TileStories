@@ -1,0 +1,25 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+Marks_playful_dark_0	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-dark ts-style-balloons ts-accent-marigold ts-roundness-round ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-frames-gen ts-touch-tape ts-touch-post ts-touch-catdot	0	0	390	844	#10173AFF	#00000000	0	-	0	0	0	0
+Marks_playful_dark_0	-	by-design	screen	track	ts-progress__track ts-surf ts-surf--sunk ts-surf--size-s ts-inked ts-surf--n1	16	47	358	6	#00000000	#00000000	0		5	1	0	0
+Marks_playful_dark_0	-	by-design	screen	fill	ts-progress__fill ts-surf ts-surf--flat ts-surf--chosen ts-surf--size-s ts-inked ts-surf--n3	16	47	222	6	#00000000	#00000000	0		0	1	0	0
+Marks_playful_dark_0	-	by-design	screen	track	ts-progress__track ts-surf ts-surf--sunk ts-surf--size-s ts-inked ts-surf--n1	16	89	358	4	#00000000	#00000000	0		5	1	0	0
+Marks_playful_dark_0	-	by-design	screen	fill	ts-progress__fill ts-surf ts-surf--flat ts-surf--chosen ts-surf--size-s ts-inked ts-surf--n3	16	89	143	4	#00000000	#00000000	0		0	1	0	0
+Marks_playful_dark_0	-	by-design	screen		ts-progress__seg ts-progress__seg--read	16	129	86	4	#93B5EEFF	#00000000	0	-	0	0	0	0
+Marks_playful_dark_0	-	by-design	screen		ts-progress__seg ts-progress__seg--on	106	129	85	4	#EEEBFBFF	#00000000	0	-	0	0	0	0
+Marks_playful_dark_0	-	by-design	screen		ts-progress__seg	195	129	86	4	#3C3A37FF	#00000000	0	-	0	0	0	0
+Marks_playful_dark_0	-	by-design	screen		ts-progress__seg	285	129	85	4	#3C3A37FF	#00000000	0	-	0	0	0	0
+Marks_playful_dark_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	18	403	44	44	#00000000	#00000000	0		3	1	1	0
+Marks_playful_dark_0	-	by-design	screen	dot	ts-status-dot ts-status-dot--status ts-status-dot--corner ts-status-dot--ok ts-status-dot--beat	49	396	20	20	#2E9E4FFF	#FFF8ECFF	2	-	0	0	0	0
+Marks_playful_dark_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	78	403	44	44	#00000000	#00000000	0		3	1	1	0
+Marks_playful_dark_0	-	by-design	screen	dot	ts-status-dot ts-status-dot--status ts-status-dot--corner ts-status-dot--look	108	395	22	22	#FFF8ECFF	#D86A00FF	2	-	0	0	0	1
+Marks_playful_dark_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	138	403	44	44	#00000000	#00000000	0		3	1	1	0
+Marks_playful_dark_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	198	403	44	44	#00000000	#00000000	0		3	1	1	0
+Marks_playful_dark_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	258	403	44	44	#00000000	#00000000	0		3	1	1	0
+Marks_playful_dark_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	18	483	44	44	#00000000	#00000000	0		3	1	1	0
+Marks_playful_dark_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	78	483	44	44	#00000000	#00000000	0		3	1	1	0
+Marks_playful_dark_0	-	kit-v8	screen	marks-chip-dot	unity-text-element ts-chip ts-chip--filter ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	16	573	82	36	#00000000	#00000000	0		3	1	1	0
+Marks_playful_dark_0	-	kit-v8	screen	marks-notice	ts-message ts-message--system ts-surf ts-surf--size-m ts-message--info ts-message--notice-disc ts-surf--raised ts-surf--inverse ts-surf--hue-info ts-surf--n1	87	653	217	52	#00000000	#00000000	0		1	1	1	0
+Marks_playful_dark_0	-	by-design	screen	status	ts-status-dot ts-status-dot--disc ts-message__status ts-status-dot--tone-info ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n2 ts-surf--hue-info ts-inked	99	662	34	34	#00000000	#00000000	0		1	1	0	0
+Marks_playful_dark_0	-	by-design	screen		ts-badge ts-badge--tag ts-pill ts-pill--tag	16	813	49	27	#020414E0	#93B5EEFF	0	-	0	0	0	0
+Marks_playful_dark_0	-	by-design	screen		ts-badge ts-badge--tag ts-pill ts-pill--tag ts-badge--glass	77	813	35	27	#020414E0	#93B5EEFF	0	-	0	0	0	0
+Marks_playful_dark_0	-	kit-v8	screen		ts-badge ts-badge--soon ts-pill ts-pill--round ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	151	813	118	27	#93B5EE29	#93B5EEFF	0		3	1	1	0

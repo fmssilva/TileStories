@@ -131,7 +131,7 @@ namespace TileStories.Services
             Name(words, "", null);
             if (_eyebrow == null)
             {
-                _eyebrow = new TsText("", "eyebrow") { UnityBox = true, name = "mini-eyebrow", pickingMode = PickingMode.Ignore, Gold = true, Caps = true };
+                _eyebrow = new TsText("", "gold-eyebrow") { UnityBox = true, name = "mini-eyebrow", pickingMode = PickingMode.Ignore };
                 _eyebrow.AddToClassList(Block + "__eyebrow");
                 _title.parent.Insert(0, _eyebrow);
             }

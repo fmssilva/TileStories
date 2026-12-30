@@ -74,7 +74,7 @@ namespace TileStories.Card
             Explanation = new TsText("", "body");
             VerdictRow = new TsBeside(VerdictMark, centred: true);
             VerdictRow.Add(Verdict);
-            Result = new TsPanel("nested");
+            Result = new TsPanel();
             Result.Add(VerdictRow);
             Result.Add(Explanation);
             Nav = new TsPager();

@@ -1,0 +1,14 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+TplForm_premium_light_0	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-light ts-style-glass ts-accent-heritage ts-roundness-soft ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-layered ts-voice-editorial ts-motif-arch ts-buttons-accent ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-glass-vol	0	0	390	844	#F4F0E8FF	#00000000	0	-	0	0	0	0
+TplForm_premium_light_0	-	by-design	screen	tpl-form	ts-screen ts-screen--paper	0	0	390	844	#F8F6F2FF	#00000000	0	-	0	0	0	0
+TplForm_premium_light_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	10	2	44	44	#00000000	#00000000	0		4	1	1	0
+TplForm_premium_light_0	-	kit-flat	screen		ts-seg ts-seg--selected-auto ts-seg--regular ts-surf ts-surf--sunk ts-surf--size-round ts-surf--n1 ts-inked	16	65	358	44	#00000000	#00000000	0		5	1	0	0
+TplForm_premium_light_0	-	kit-v8	screen	segment-0	unity-text-element ts-seg__item ts-seg__item--on ts-surf ts-surf--raised ts-surf--size-round ts-inked ts-surf--n2	19	68	176	38	#00000000	#00000000	0		4	1	1	0
+TplForm_premium_light_0	-	kit-flat	screen		ts-seg ts-seg--selected-auto ts-seg--regular ts-surf ts-surf--sunk ts-surf--size-round ts-surf--n1 ts-inked	16	126	358	44	#00000000	#00000000	0		5	1	0	0
+TplForm_premium_light_0	-	kit-v8	screen	segment-1	unity-text-element ts-seg__item ts-seg__item--on ts-surf ts-surf--raised ts-surf--size-round ts-inked ts-surf--n2	136	129	118	38	#00000000	#00000000	0		4	1	1	0
+TplForm_premium_light_0	-	off	screen		unity-base-field__input unity-toggle__input ts-surf ts-surf--sunk ts-surf--size-round ts-surf--n1	322	190	52	32	#00000000	#00000000	0		5	1	0	0
+TplForm_premium_light_0	-	kit-v8	screen	knob	ts-switch__knob ts-surf ts-surf--raised ts-surf--size-round ts-surf--n3	325	194	24	24	#00000000	#00000000	0		4	1	1	0
+TplForm_premium_light_0	-	off	screen		unity-base-field__input unity-toggle__input ts-surf ts-surf--sunk ts-surf--chosen ts-surf--size-round ts-surf--n1	322	254	52	32	#00000000	#00000000	0		5	1	0	0
+TplForm_premium_light_0	-	kit-v8	screen	knob	ts-switch__knob ts-surf ts-surf--raised ts-surf--size-round ts-surf--n3	347	258	24	24	#00000000	#00000000	0		4	1	1	0
+TplForm_premium_light_0	-	kit-v8	screen		unity-text-element ts-btn ts-btn--outline-bold ts-btn--m ts-btn--full ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked ts-button-stack__first	16	780	175	48	#00000000	#00000000	0		4	1	1	0
+TplForm_premium_light_0	-	kit-v8	screen		unity-text-element ts-btn ts-btn--main ts-btn--m ts-btn--full ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n1 ts-inked	199	780	175	48	#00000000	#00000000	0		2	1	1	0

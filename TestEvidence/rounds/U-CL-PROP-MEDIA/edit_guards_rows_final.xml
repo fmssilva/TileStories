@@ -1,0 +1,1303 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="196" result="Passed" total="196" passed="196" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-21 14:51:17Z" end-time="2026-12-21 14:51:33Z" duration="16.0959788">
+  <test-suite type="TestSuite" id="3159" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="4890" result="Passed" start-time="2026-12-21 14:51:17Z" end-time="2026-12-21 14:51:33Z" duration="16.095979" total="196" passed="196" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="3161" name="TileStories.Editor.Tests.dll" fullname="EditModeRunSetUp" classname="EditModeRunSetUp" runstate="Runnable" testcasecount="4844" result="Passed" start-time="2026-12-21 14:51:17Z" end-time="2026-12-21 14:51:33Z" duration="15.998810" total="196" passed="196" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="9620" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="8740" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="4844" result="Passed" start-time="2026-12-21 14:51:17Z" end-time="2026-12-21 14:51:33Z" duration="15.895239" total="196" passed="196" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="8742" name="Editor" fullname="TileStories.Editor" runstate="Runnable" testcasecount="4005" result="Passed" start-time="2026-12-21 14:51:17Z" end-time="2026-12-21 14:51:33Z" duration="15.803595" total="196" passed="196" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="8743" name="Tests" fullname="TileStories.Editor.Tests" runstate="Runnable" testcasecount="4005" result="Passed" start-time="2026-12-21 14:51:17Z" end-time="2026-12-21 14:51:33Z" duration="15.701911" total="196" passed="196" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="6156" name="EditorRowBindingTests" fullname="TileStories.Editor.Tests.EditorRowBindingTests" classname="TileStories.Editor.Tests.EditorRowBindingTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-21 14:51:17Z" end-time="2026-12-21 14:51:18Z" duration="0.167466" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="PoiEditor" />
+              </properties>
+              <test-case id="6159" name="ADecidedRow_OfABlockNotBuiltYet_NeedsNoBinding_ButOfABuiltBlock_Does" fullname="TileStories.Editor.Tests.EditorRowBindingTests.ADecidedRow_OfABlockNotBuiltYet_NeedsNoBinding_ButOfABuiltBlock_Does" methodname="ADecidedRow_OfABlockNotBuiltYet_NeedsNoBinding_ButOfABuiltBlock_Does" classname="TileStories.Editor.Tests.EditorRowBindingTests" runstate="Runnable" seed="1755254208" result="Passed" start-time="2026-12-21 14:51:17Z" end-time="2026-12-21 14:51:17Z" duration="0.013477" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="6157" name="ARowBoundOnce_ByItsFieldOrByItsDrawer_IsFine" fullname="TileStories.Editor.Tests.EditorRowBindingTests.ARowBoundOnce_ByItsFieldOrByItsDrawer_IsFine" methodname="ARowBoundOnce_ByItsFieldOrByItsDrawer_IsFine" classname="TileStories.Editor.Tests.EditorRowBindingTests" runstate="Runnable" seed="463379153" result="Passed" start-time="2026-12-21 14:51:17Z" end-time="2026-12-21 14:51:17Z" duration="0.002504" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="6158" name="EachRed_IsReportedOnce_ByName" fullname="TileStories.Editor.Tests.EditorRowBindingTests.EachRed_IsReportedOnce_ByName" methodname="EachRed_IsReportedOnce_ByName" classname="TileStories.Editor.Tests.EditorRowBindingTests" runstate="Runnable" seed="1650603343" result="Passed" start-time="2026-12-21 14:51:17Z" end-time="2026-12-21 14:51:17Z" duration="0.001486" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="6160" name="IndexParts_AreExactlyThePartsWithNoHandDrawer" fullname="TileStories.Editor.Tests.EditorRowBindingTests.IndexParts_AreExactlyThePartsWithNoHandDrawer" methodname="IndexParts_AreExactlyThePartsWithNoHandDrawer" classname="TileStories.Editor.Tests.EditorRowBindingTests" runstate="Runnable" seed="16441518" result="Passed" start-time="2026-12-21 14:51:17Z" end-time="2026-12-21 14:51:17Z" duration="0.000403" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="6161" name="TheRealTree_BindsEveryRowOfItsIndexParts_Once" fullname="TileStories.Editor.Tests.EditorRowBindingTests.TheRealTree_BindsEveryRowOfItsIndexParts_Once" methodname="TheRealTree_BindsEveryRowOfItsIndexParts_Once" classname="TileStories.Editor.Tests.EditorRowBindingTests" runstate="Runnable" seed="684410887" result="Passed" start-time="2026-12-21 14:51:17Z" end-time="2026-12-21 14:51:18Z" duration="0.049636" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="7818" name="GlobalSkinGuardTests" fullname="TileStories.Editor.Tests.GlobalSkinGuardTests" classname="TileStories.Editor.Tests.GlobalSkinGuardTests" runstate="Runnable" testcasecount="33" result="Passed" start-time="2026-12-21 14:51:18Z" end-time="2026-12-21 14:51:22Z" duration="4.590930" total="33" passed="33" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="TestKit" />
+              </properties>
+              <test-case id="7845" name="AControl_StaysGreen_UnderTheMarksGuard" fullname="TileStories.Editor.Tests.GlobalSkinGuardTests.AControl_StaysGreen_UnderTheMarksGuard" methodname="AControl_StaysGreen_UnderTheMarksGuard" classname="TileStories.Editor.Tests.GlobalSkinGuardTests" runstate="Runnable" seed="1970265620" result="Passed" start-time="2026-12-21 14:51:18Z" end-time="2026-12-21 14:51:18Z" duration="0.002868" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="7852" name="AFullBleedScrimOrAnInsetGround_StaysGreen" fullname="TileStories.Editor.Tests.GlobalSkinGuardTests.AFullBleedScrimOrAnInsetGround_StaysGreen" methodname="AFullBleedScrimOrAnInsetGround_StaysGreen" classname="TileStories.Editor.Tests.GlobalSkinGuardTests" runstate="Runnable" seed="368150777" result="Passed" start-time="2026-12-21 14:51:18Z" end-time="2026-12-21 14:51:18Z" duration="0.000928" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="7833" name="APaintedSubclassBlock_TurnsTheGuardRed_ItsOwnElementsAndPlacementStayGreen" fullname="TileStories.Editor.Tests.GlobalSkinGuardTests.APaintedSubclassBlock_TurnsTheGuardRed_ItsOwnElementsAndPlacementStayGreen" methodname="APaintedSubclassBlock_TurnsTheGuardRed_ItsOwnElementsAndPlacementStayGreen" classname="TileStories.Editor.Tests.GlobalSkinGuardTests" runstate="Runnable" seed="1456923387" result="Passed" start-time="2026-12-21 14:51:18Z" end-time="2026-12-21 14:51:18Z" duration="0.414248" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="7851" name="APlantedGround_TurnsTheGroundGuardRed" fullname="TileStories.Editor.Tests.GlobalSkinGuardTests.APlantedGround_TurnsTheGroundGuardRed" classname="TileStories.Editor.Tests.GlobalSkinGuardTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-21 14:51:18Z" end-time="2026-12-21 14:51:18Z" duration="0.004590" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="7847" name="APlantedGround_TurnsTheGroundGuardRed(&quot;.x-page { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: var(--ts-bg); }&quot;)" fullname="TileStories.Editor.Tests.GlobalSkinGuardTests.APlantedGround_TurnsTheGroundGuardRed(&quot;.x-page { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: var(--ts-bg); }&quot;)" methodname="APlantedGround_TurnsTheGroundGuardRed" classname="TileStories.Editor.Tests.GlobalSkinGuardTests" runstate="Runnable" seed="1708759287" result="Passed" start-time="2026-12-21 14:51:18Z" end-time="2026-12-21 14:51:18Z" duration="0.001162" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7848" name="APlantedGround_TurnsTheGroundGuardRed(&quot;.x-page { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: var(--ts-sheet-open); }&quot;)" fullname="TileStories.Editor.Tests.GlobalSkinGuardTests.APlantedGround_TurnsTheGroundGuardRed(&quot;.x-page { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: var(--ts-sheet-open); }&quot;)" methodname="APlantedGround_TurnsTheGroundGuardRed" classname="TileStories.Editor.Tests.GlobalSkinGuardTests" runstate="Runnable" seed="1061474286" result="Passed" start-time="2026-12-21 14:51:18Z" end-time="2026-12-21 14:51:18Z" duration="0.000650" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7849" name="APlantedGround_TurnsTheGroundGuardRed(&quot;.x-page { --ts-page-ground: var(--ts-surface); }&quot;)" fullname="TileStories.Editor.Tests.GlobalSkinGuardTests.APlantedGround_TurnsTheGroundGuardRed(&quot;.x-page { --ts-page-ground: var(--ts-surface); }&quot;)" methodname="APlantedGround_TurnsTheGroundGuardRed" classname="TileStories.Editor.Tests.GlobalSkinGuardTests" runstate="Runnable" seed="1111722649" result="Passed" start-time="2026-12-21 14:51:18Z" end-time="2026-12-21 14:51:18Z" duration="0.000660" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7850" name="APlantedGround_TurnsTheGroundGuardRed(&quot;.x-page__band { background-color: var(--ts-page-ground); }&quot;)" fullname="TileStories.Editor.Tests.GlobalSkinGuardTests.APlantedGround_TurnsTheGroundGuardRed(&quot;.x-page__band { background-color: var(--ts-page-ground); }&quot;)" methodname="APlantedGround_TurnsTheGroundGuardRed" classname="TileStories.Editor.Tests.GlobalSkinGuardTests" runstate="Runnable" seed="1625176422" result="Passed" start-time="2026-12-21 14:51:18Z" end-time="2026-12-21 14:51:18Z" duration="0.000595" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="7844" name="APlantedMark_TurnsTheMarksGuardRed" fullname="TileStories.Editor.Tests.GlobalSkinGuardTests.APlantedMark_TurnsTheMarksGuardRed" classname="TileStories.Editor.Tests.GlobalSkinGuardTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-21 14:51:18Z" end-time="2026-12-21 14:51:18Z" duration="0.100445" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="7841" name="APlantedMark_TurnsTheMarksGuardRed(&quot;.x-y__dot { width: var(--ts-dot-size); height: var(--ts-dot-size); background-color: var(--ts-accent); }&quot;,&quot;dot&quot;)" fullname="TileStories.Editor.Tests.GlobalSkinGuardTests.APlantedMark_TurnsTheMarksGuardRed(&quot;.x-y__dot { width: var(--ts-dot-size); height: var(--ts-dot-size); background-color: var(--ts-accent); }&quot;,&quot;dot&quot;)" methodname="APlantedMark_TurnsTheMarksGuardRed" classname="TileStories.Editor.Tests.GlobalSkinGuardTests" runstate="Runnable" seed="1416850764" result="Passed" start-time="2026-12-21 14:51:18Z" end-time="2026-12-21 14:51:18Z" duration="0.002298" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7842" name="APlantedMark_TurnsTheMarksGuardRed(&quot;.x-y__tag { padding: 4px 8px; border-radius: var(--ts-pill-radius); background-color: var(--ts-accent); }&quot;,&quot;pill&quot;)" fullname="TileStories.Editor.Tests.GlobalSkinGuardTests.APlantedMark_TurnsTheMarksGuardRed(&quot;.x-y__tag { padding: 4px 8px; border-radius: var(--ts-pill-radius); background-color: var(--ts-accent); }&quot;,&quot;pill&quot;)" methodname="APlantedMark_TurnsTheMarksGuardRed" classname="TileStories.Editor.Tests.GlobalSkinGuardTests" runstate="Runnable" seed="1352112385" result="Passed" start-time="2026-12-21 14:51:18Z" end-time="2026-12-21 14:51:18Z" duration="0.000867" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7843" name="APlantedMark_TurnsTheMarksGuardRed(&quot;.x-y__progress { height: var(--ts-progress-height); background-color: var(--ts-accent); }&quot;,&quot;line&quot;)" fullname="TileStories.Editor.Tests.GlobalSkinGuardTests.APlantedMark_TurnsTheMarksGuardRed(&quot;.x-y__progress { height: var(--ts-progress-height); background-color: var(--ts-accent); }&quot;,&quot;line&quot;)" methodname="APlantedMark_TurnsTheMarksGuardRed" classname="TileStories.Editor.Tests.GlobalSkinGuardTests" runstate="Runnable" seed="1468464459" result="Passed" start-time="2026-12-21 14:51:18Z" end-time="2026-12-21 14:51:18Z" duration="0.000877" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="7838" name="AThumb_WearsTheKitsThumb" fullname="TileStories.Editor.Tests.GlobalSkinGuardTests.AThumb_WearsTheKitsThumb" methodname="AThumb_WearsTheKitsThumb" classname="TileStories.Editor.Tests.GlobalSkinGuardTests" runstate="Runnable" seed="412727069" result="Passed" start-time="2026-12-21 14:51:18Z" end-time="2026-12-21 14:51:18Z" duration="0.052643" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="7837" name="ATransport_IsTheKits" fullname="TileStories.Editor.Tests.GlobalSkinGuardTests.ATransport_IsTheKits" methodname="ATransport_IsTheKits" classname="TileStories.Editor.Tests.GlobalSkinGuardTests" runstate="Runnable" seed="1852047852" result="Passed" start-time="2026-12-21 14:51:18Z" end-time="2026-12-21 14:51:19Z" duration="0.399288" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="7819" name="EveryDomainSheet_PlacesKitParts_ButNeverPaintsThem_OrDrawsItsOwnChosenLook" fullname="TileStories.Editor.Tests.GlobalSkinGuardTests.EveryDomainSheet_PlacesKitParts_ButNeverPaintsThem_OrDrawsItsOwnChosenLook" methodname="EveryDomainSheet_PlacesKitParts_ButNeverPaintsThem_OrDrawsItsOwnChosenLook" classname="TileStories.Editor.Tests.GlobalSkinGuardTests" runstate="Runnable" seed="741652995" result="Passed" start-time="2026-12-21 14:51:19Z" end-time="2026-12-21 14:51:19Z" duration="0.633430" asserts="0">
+                <properties>
+                  <property name="Category" value="Core" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="7854" name="LayoutOnAKitPart_IsPlacement_AndStaysGreen" fullname="TileStories.Editor.Tests.GlobalSkinGuardTests.LayoutOnAKitPart_IsPlacement_AndStaysGreen" methodname="LayoutOnAKitPart_IsPlacement_AndStaysGreen" classname="TileStories.Editor.Tests.GlobalSkinGuardTests" runstate="Runnable" seed="1263784949" result="Passed" start-time="2026-12-21 14:51:19Z" end-time="2026-12-21 14:51:19Z" duration="0.060347" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="7821" name="LookLines_CountsATokenColourAndAPlantedLiteral_NotLayout" fullname="TileStories.Editor.Tests.GlobalSkinGuardTests.LookLines_CountsATokenColourAndAPlantedLiteral_NotLayout" methodname="LookLines_CountsATokenColourAndAPlantedLiteral_NotLayout" classname="TileStories.Editor.Tests.GlobalSkinGuardTests" runstate="Runnable" seed="143237793" result="Passed" start-time="2026-12-21 14:51:19Z" end-time="2026-12-21 14:51:19Z" duration="0.000846" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="7820" name="NoDomainSheet_CarriesALookProperty_BeyondItsAllowance" fullname="TileStories.Editor.Tests.GlobalSkinGuardTests.NoDomainSheet_CarriesALookProperty_BeyondItsAllowance" methodname="NoDomainSheet_CarriesALookProperty_BeyondItsAllowance" classname="TileStories.Editor.Tests.GlobalSkinGuardTests" runstate="Runnable" seed="1401140065" result="Passed" start-time="2026-12-21 14:51:19Z" end-time="2026-12-21 14:51:19Z" duration="0.075345" asserts="0">
+                <properties>
+                  <property name="Category" value="Core" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="7846" name="NoDomainSheet_PaintsAPageGround_TheFrameDoes" fullname="TileStories.Editor.Tests.GlobalSkinGuardTests.NoDomainSheet_PaintsAPageGround_TheFrameDoes" methodname="NoDomainSheet_PaintsAPageGround_TheFrameDoes" classname="TileStories.Editor.Tests.GlobalSkinGuardTests" runstate="Runnable" seed="980749904" result="Passed" start-time="2026-12-21 14:51:19Z" end-time="2026-12-21 14:51:19Z" duration="0.058086" asserts="0">
+                <properties>
+                  <property name="Category" value="Core" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="7822" name="NoDomainSheet_SwitchesOnTheLook_BeyondItsAllowance" fullname="TileStories.Editor.Tests.GlobalSkinGuardTests.NoDomainSheet_SwitchesOnTheLook_BeyondItsAllowance" methodname="NoDomainSheet_SwitchesOnTheLook_BeyondItsAllowance" classname="TileStories.Editor.Tests.GlobalSkinGuardTests" runstate="Runnable" seed="1381071974" result="Passed" start-time="2026-12-21 14:51:19Z" end-time="2026-12-21 14:51:20Z" duration="0.601820" asserts="0">
+                <properties>
+                  <property name="Category" value="Core" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="7832" name="OnePlantedLine_InADomainSheet_TurnsTheGuardRed" fullname="TileStories.Editor.Tests.GlobalSkinGuardTests.OnePlantedLine_InADomainSheet_TurnsTheGuardRed" classname="TileStories.Editor.Tests.GlobalSkinGuardTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-21 14:51:20Z" end-time="2026-12-21 14:51:21Z" duration="1.353332" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="7823" name="OnePlantedLine_InADomainSheet_TurnsTheGuardRed(&quot;Assets/Framework/Media/Runtime/Page/MediaPage.uss&quot;,&quot;.md-x .ts-subrow__close { opacity: 0.9; }&quot;,&quot;paint&quot;)" fullname="TileStories.Editor.Tests.GlobalSkinGuardTests.OnePlantedLine_InADomainSheet_TurnsTheGuardRed(&quot;Assets/Framework/Media/Runtime/Page/MediaPage.uss&quot;,&quot;.md-x .ts-subrow__close { opacity: 0.9; }&quot;,&quot;paint&quot;)" methodname="OnePlantedLine_InADomainSheet_TurnsTheGuardRed" classname="TileStories.Editor.Tests.GlobalSkinGuardTests" runstate="Runnable" seed="403276504" result="Passed" start-time="2026-12-21 14:51:20Z" end-time="2026-12-21 14:51:20Z" duration="0.067035" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7824" name="OnePlantedLine_InADomainSheet_TurnsTheGuardRed(&quot;Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss&quot;,&quot;.card-x--on { background-color: var(--ts-ink); }&quot;,&quot;state&quot;)" fullname="TileStories.Editor.Tests.GlobalSkinGuardTests.OnePlantedLine_InADomainSheet_TurnsTheGuardRed(&quot;Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss&quot;,&quot;.card-x--on { background-color: var(--ts-ink); }&quot;,&quot;state&quot;)" methodname="OnePlantedLine_InADomainSheet_TurnsTheGuardRed" classname="TileStories.Editor.Tests.GlobalSkinGuardTests" runstate="Runnable" seed="1250514066" result="Passed" start-time="2026-12-21 14:51:20Z" end-time="2026-12-21 14:51:20Z" duration="0.071477" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7825" name="OnePlantedLine_InADomainSheet_TurnsTheGuardRed(&quot;Assets/Framework/Media/Runtime/Page/MediaGallery.uss&quot;,&quot;.md-x { --hand-lw: 1.2; }&quot;,&quot;hand&quot;)" fullname="TileStories.Editor.Tests.GlobalSkinGuardTests.OnePlantedLine_InADomainSheet_TurnsTheGuardRed(&quot;Assets/Framework/Media/Runtime/Page/MediaGallery.uss&quot;,&quot;.md-x { --hand-lw: 1.2; }&quot;,&quot;hand&quot;)" methodname="OnePlantedLine_InADomainSheet_TurnsTheGuardRed" classname="TileStories.Editor.Tests.GlobalSkinGuardTests" runstate="Runnable" seed="485687038" result="Passed" start-time="2026-12-21 14:51:20Z" end-time="2026-12-21 14:51:20Z" duration="0.060507" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7826" name="OnePlantedLine_InADomainSheet_TurnsTheGuardRed(&quot;Assets/Framework/Media/Runtime/Page/MediaPage.uss&quot;,&quot;.md-x .ts-bubble--solid { background-color: var(--ts-ink); }&quot;,&quot;paint&quot;)" fullname="TileStories.Editor.Tests.GlobalSkinGuardTests.OnePlantedLine_InADomainSheet_TurnsTheGuardRed(&quot;Assets/Framework/Media/Runtime/Page/MediaPage.uss&quot;,&quot;.md-x .ts-bubble--solid { background-color: var(--ts-ink); }&quot;,&quot;paint&quot;)" methodname="OnePlantedLine_InADomainSheet_TurnsTheGuardRed" classname="TileStories.Editor.Tests.GlobalSkinGuardTests" runstate="Runnable" seed="346400491" result="Passed" start-time="2026-12-21 14:51:20Z" end-time="2026-12-21 14:51:20Z" duration="0.064570" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7827" name="OnePlantedLine_InADomainSheet_TurnsTheGuardRed(&quot;Assets/Framework/Media/Runtime/Page/MediaPage.uss&quot;,&quot;.md-x &gt; .ts-icon { color: var(--ts-ink); }&quot;,&quot;paint&quot;)" fullname="TileStories.Editor.Tests.GlobalSkinGuardTests.OnePlantedLine_InADomainSheet_TurnsTheGuardRed(&quot;Assets/Framework/Media/Runtime/Page/MediaPage.uss&quot;,&quot;.md-x &gt; .ts-icon { color: var(--ts-ink); }&quot;,&quot;paint&quot;)" methodname="OnePlantedLine_InADomainSheet_TurnsTheGuardRed" classname="TileStories.Editor.Tests.GlobalSkinGuardTests" runstate="Runnable" seed="1235738888" result="Passed" start-time="2026-12-21 14:51:20Z" end-time="2026-12-21 14:51:20Z" duration="0.067903" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7828" name="OnePlantedLine_InADomainSheet_TurnsTheGuardRed(&quot;Assets/Framework/Media/Runtime/Page/MediaPage.uss&quot;,&quot;.md-x--lit { opacity: 0.5; }&quot;,&quot;state&quot;)" fullname="TileStories.Editor.Tests.GlobalSkinGuardTests.OnePlantedLine_InADomainSheet_TurnsTheGuardRed(&quot;Assets/Framework/Media/Runtime/Page/MediaPage.uss&quot;,&quot;.md-x--lit { opacity: 0.5; }&quot;,&quot;state&quot;)" methodname="OnePlantedLine_InADomainSheet_TurnsTheGuardRed" classname="TileStories.Editor.Tests.GlobalSkinGuardTests" runstate="Runnable" seed="1664593265" result="Passed" start-time="2026-12-21 14:51:20Z" end-time="2026-12-21 14:51:21Z" duration="0.834186" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7829" name="OnePlantedLine_InADomainSheet_TurnsTheGuardRed(&quot;Assets/Framework/Media/Runtime/Page/MediaGallery.uss&quot;,&quot;.md-x--in { opacity: 0.5; }&quot;,&quot;state&quot;)" fullname="TileStories.Editor.Tests.GlobalSkinGuardTests.OnePlantedLine_InADomainSheet_TurnsTheGuardRed(&quot;Assets/Framework/Media/Runtime/Page/MediaGallery.uss&quot;,&quot;.md-x--in { opacity: 0.5; }&quot;,&quot;state&quot;)" methodname="OnePlantedLine_InADomainSheet_TurnsTheGuardRed" classname="TileStories.Editor.Tests.GlobalSkinGuardTests" runstate="Runnable" seed="516755058" result="Passed" start-time="2026-12-21 14:51:21Z" end-time="2026-12-21 14:51:21Z" duration="0.061333" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7830" name="OnePlantedLine_InADomainSheet_TurnsTheGuardRed(&quot;Assets/Framework/Media/Runtime/Page/MediaGallery.uss&quot;,&quot;.ts-style-balloons .md-x { margin-top: var(--ts-space-2); }&quot;,&quot;look&quot;)" fullname="TileStories.Editor.Tests.GlobalSkinGuardTests.OnePlantedLine_InADomainSheet_TurnsTheGuardRed(&quot;Assets/Framework/Media/Runtime/Page/MediaGallery.uss&quot;,&quot;.ts-style-balloons .md-x { margin-top: var(--ts-space-2); }&quot;,&quot;look&quot;)" methodname="OnePlantedLine_InADomainSheet_TurnsTheGuardRed" classname="TileStories.Editor.Tests.GlobalSkinGuardTests" runstate="Runnable" seed="41049146" result="Passed" start-time="2026-12-21 14:51:21Z" end-time="2026-12-21 14:51:21Z" duration="0.060839" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7831" name="OnePlantedLine_InADomainSheet_TurnsTheGuardRed(&quot;Assets/Framework/Media/Runtime/Page/MediaGallery.uss&quot;,&quot;.ts-voice-editorial .md-x { margin-top: var(--ts-space-2); }&quot;,&quot;look&quot;)" fullname="TileStories.Editor.Tests.GlobalSkinGuardTests.OnePlantedLine_InADomainSheet_TurnsTheGuardRed(&quot;Assets/Framework/Media/Runtime/Page/MediaGallery.uss&quot;,&quot;.ts-voice-editorial .md-x { margin-top: var(--ts-space-2); }&quot;,&quot;look&quot;)" methodname="OnePlantedLine_InADomainSheet_TurnsTheGuardRed" classname="TileStories.Editor.Tests.GlobalSkinGuardTests" runstate="Runnable" seed="659145403" result="Passed" start-time="2026-12-21 14:51:21Z" end-time="2026-12-21 14:51:21Z" duration="0.059756" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="7835" name="OnlyAControlsOwnSheet_PaintsTheControl" fullname="TileStories.Editor.Tests.GlobalSkinGuardTests.OnlyAControlsOwnSheet_PaintsTheControl" methodname="OnlyAControlsOwnSheet_PaintsTheControl" classname="TileStories.Editor.Tests.GlobalSkinGuardTests" runstate="Runnable" seed="942014982" result="Passed" start-time="2026-12-21 14:51:21Z" end-time="2026-12-21 14:51:21Z" duration="0.035965" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="7840" name="OnlyTheKitOwners_DrawDotsPillsAndProgressLines" fullname="TileStories.Editor.Tests.GlobalSkinGuardTests.OnlyTheKitOwners_DrawDotsPillsAndProgressLines" methodname="OnlyTheKitOwners_DrawDotsPillsAndProgressLines" classname="TileStories.Editor.Tests.GlobalSkinGuardTests" runstate="Runnable" seed="1132709399" result="Passed" start-time="2026-12-21 14:51:21Z" end-time="2026-12-21 14:51:21Z" duration="0.093580" asserts="0">
+                <properties>
+                  <property name="Category" value="Core" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="7834" name="OnlyTheSurfaceSheets_PaintASurface" fullname="TileStories.Editor.Tests.GlobalSkinGuardTests.OnlyTheSurfaceSheets_PaintASurface" methodname="OnlyTheSurfaceSheets_PaintASurface" classname="TileStories.Editor.Tests.GlobalSkinGuardTests" runstate="Runnable" seed="875988487" result="Passed" start-time="2026-12-21 14:51:21Z" end-time="2026-12-21 14:51:22Z" duration="0.045189" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="7853" name="TheGallerySheet_PaintsNoSurfaceOfItsOwn_ButTheNamedOnes" fullname="TileStories.Editor.Tests.GlobalSkinGuardTests.TheGallerySheet_PaintsNoSurfaceOfItsOwn_ButTheNamedOnes" methodname="TheGallerySheet_PaintsNoSurfaceOfItsOwn_ButTheNamedOnes" classname="TileStories.Editor.Tests.GlobalSkinGuardTests" runstate="Runnable" seed="1864458186" result="Passed" start-time="2026-12-21 14:51:22Z" end-time="2026-12-21 14:51:22Z" duration="0.004076" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="7836" name="TheSubRowLine_AndItsLightClose_AreTheKits" fullname="TileStories.Editor.Tests.GlobalSkinGuardTests.TheSubRowLine_AndItsLightClose_AreTheKits" methodname="TheSubRowLine_AndItsLightClose_AreTheKits" classname="TileStories.Editor.Tests.GlobalSkinGuardTests" runstate="Runnable" seed="1698386963" result="Passed" start-time="2026-12-21 14:51:22Z" end-time="2026-12-21 14:51:22Z" duration="0.571832" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="7839" name="TheThemesMaterialClasses_AreASurfaceKind_OrAWearMaterial" fullname="TileStories.Editor.Tests.GlobalSkinGuardTests.TheThemesMaterialClasses_AreASurfaceKind_OrAWearMaterial" methodname="TheThemesMaterialClasses_AreASurfaceKind_OrAWearMaterial" classname="TileStories.Editor.Tests.GlobalSkinGuardTests" runstate="Runnable" seed="1372186378" result="Passed" start-time="2026-12-21 14:51:22Z" end-time="2026-12-21 14:51:22Z" duration="0.040601" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="7855" name="KitUseGuardTests" fullname="TileStories.Editor.Tests.KitUseGuardTests" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" testcasecount="150" result="Passed" start-time="2026-12-21 14:51:22Z" end-time="2026-12-21 14:51:33Z" duration="10.832030" total="150" passed="150" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="TestKit" />
+              </properties>
+              <test-suite type="ParameterizedMethod" id="7975" name="AKeptRule_OrAClearOrAnInk_LeavesG_E_Green" fullname="TileStories.Editor.Tests.KitUseGuardTests.AKeptRule_OrAClearOrAnInk_LeavesG_E_Green" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-21 14:51:22Z" end-time="2026-12-21 14:51:22Z" duration="0.108254" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="7970" name="AKeptRule_OrAClearOrAnInk_LeavesG_E_Green(&quot;.ts-chip--on { background-color: var(--ts-clear); }&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.AKeptRule_OrAClearOrAnInk_LeavesG_E_Green(&quot;.ts-chip--on { background-color: var(--ts-clear); }&quot;)" methodname="AKeptRule_OrAClearOrAnInk_LeavesG_E_Green" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1673436779" result="Passed" start-time="2026-12-21 14:51:22Z" end-time="2026-12-21 14:51:22Z" duration="0.003832" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7971" name="AKeptRule_OrAClearOrAnInk_LeavesG_E_Green(&quot;.ts-btn--tone-system.ts-btn--main { background-color: var(--ts-notice-main-face); }&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.AKeptRule_OrAClearOrAnInk_LeavesG_E_Green(&quot;.ts-btn--tone-system.ts-btn--main { background-color: var(--ts-notice-main-face); }&quot;)" methodname="AKeptRule_OrAClearOrAnInk_LeavesG_E_Green" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="407303066" result="Passed" start-time="2026-12-21 14:51:22Z" end-time="2026-12-21 14:51:22Z" duration="0.001649" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7972" name="AKeptRule_OrAClearOrAnInk_LeavesG_E_Green(&quot;.ts-field--focus { border-color: var(--ts-accent-ring); }&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.AKeptRule_OrAClearOrAnInk_LeavesG_E_Green(&quot;.ts-field--focus { border-color: var(--ts-accent-ring); }&quot;)" methodname="AKeptRule_OrAClearOrAnInk_LeavesG_E_Green" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1771675058" result="Passed" start-time="2026-12-21 14:51:22Z" end-time="2026-12-21 14:51:22Z" duration="0.001626" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7973" name="AKeptRule_OrAClearOrAnInk_LeavesG_E_Green(&quot;.ts-chiprow__fade { background-color: var(--ts-surface); }&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.AKeptRule_OrAClearOrAnInk_LeavesG_E_Green(&quot;.ts-chiprow__fade { background-color: var(--ts-surface); }&quot;)" methodname="AKeptRule_OrAClearOrAnInk_LeavesG_E_Green" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1984419149" result="Passed" start-time="2026-12-21 14:51:22Z" end-time="2026-12-21 14:51:22Z" duration="0.001670" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7974" name="AKeptRule_OrAClearOrAnInk_LeavesG_E_Green(&quot;.ts-chip--on { color: var(--ts-accent); }&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.AKeptRule_OrAClearOrAnInk_LeavesG_E_Green(&quot;.ts-chip--on { color: var(--ts-accent); }&quot;)" methodname="AKeptRule_OrAClearOrAnInk_LeavesG_E_Green" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="447133070" result="Passed" start-time="2026-12-21 14:51:22Z" end-time="2026-12-21 14:51:22Z" duration="0.001556" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="7996" name="ALayoutLine_OrAResetOrAnInk_LeavesG_E_Green" fullname="TileStories.Editor.Tests.KitUseGuardTests.ALayoutLine_OrAResetOrAnInk_LeavesG_E_Green" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-21 14:51:22Z" end-time="2026-12-21 14:51:22Z" duration="0.146115" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="7990" name="ALayoutLine_OrAResetOrAnInk_LeavesG_E_Green(&quot;.ts-topbar__title--out { opacity: 0; }&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.ALayoutLine_OrAResetOrAnInk_LeavesG_E_Green(&quot;.ts-topbar__title--out { opacity: 0; }&quot;)" methodname="ALayoutLine_OrAResetOrAnInk_LeavesG_E_Green" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="325643454" result="Passed" start-time="2026-12-21 14:51:22Z" end-time="2026-12-21 14:51:22Z" duration="0.011606" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7991" name="ALayoutLine_OrAResetOrAnInk_LeavesG_E_Green(&quot;.ts-navbar__item:hover { background-color: var(--ts-clear); }&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.ALayoutLine_OrAResetOrAnInk_LeavesG_E_Green(&quot;.ts-navbar__item:hover { background-color: var(--ts-clear); }&quot;)" methodname="ALayoutLine_OrAResetOrAnInk_LeavesG_E_Green" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="223946675" result="Passed" start-time="2026-12-21 14:51:22Z" end-time="2026-12-21 14:51:22Z" duration="0.008417" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7992" name="ALayoutLine_OrAResetOrAnInk_LeavesG_E_Green(&quot;.ts-filters__inner { border-width: var(--ts-line-width); }&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.ALayoutLine_OrAResetOrAnInk_LeavesG_E_Green(&quot;.ts-filters__inner { border-width: var(--ts-line-width); }&quot;)" methodname="ALayoutLine_OrAResetOrAnInk_LeavesG_E_Green" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="674480764" result="Passed" start-time="2026-12-21 14:51:22Z" end-time="2026-12-21 14:51:22Z" duration="0.007818" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7993" name="ALayoutLine_OrAResetOrAnInk_LeavesG_E_Green(&quot;.ts-subrow__key-words { color: var(--ts-ink); }&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.ALayoutLine_OrAResetOrAnInk_LeavesG_E_Green(&quot;.ts-subrow__key-words { color: var(--ts-ink); }&quot;)" methodname="ALayoutLine_OrAResetOrAnInk_LeavesG_E_Green" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="876344427" result="Passed" start-time="2026-12-21 14:51:22Z" end-time="2026-12-21 14:51:22Z" duration="0.010100" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7994" name="ALayoutLine_OrAResetOrAnInk_LeavesG_E_Green(&quot;.ts-btn--main { background-color: var(--ts-accent); }&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.ALayoutLine_OrAResetOrAnInk_LeavesG_E_Green(&quot;.ts-btn--main { background-color: var(--ts-accent); }&quot;)" methodname="ALayoutLine_OrAResetOrAnInk_LeavesG_E_Green" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1674763434" result="Passed" start-time="2026-12-21 14:51:22Z" end-time="2026-12-21 14:51:22Z" duration="0.007804" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7995" name="ALayoutLine_OrAResetOrAnInk_LeavesG_E_Green(&quot;_title.style.opacity = 0f;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.ALayoutLine_OrAResetOrAnInk_LeavesG_E_Green(&quot;_title.style.opacity = 0f;&quot;)" methodname="ALayoutLine_OrAResetOrAnInk_LeavesG_E_Green" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="406677410" result="Passed" start-time="2026-12-21 14:51:22Z" end-time="2026-12-21 14:51:22Z" duration="0.011441" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="8014" name="ALevel4MeasureOrReset_LeavesG_E_Green" fullname="TileStories.Editor.Tests.KitUseGuardTests.ALevel4MeasureOrReset_LeavesG_E_Green" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-21 14:51:22Z" end-time="2026-12-21 14:51:22Z" duration="0.082850" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="8005" name="ALevel4MeasureOrReset_LeavesG_E_Green(&quot;.ts-message__close { border-width: var(--ts-line-outline-chosen-width); }&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.ALevel4MeasureOrReset_LeavesG_E_Green(&quot;.ts-message__close { border-width: var(--ts-line-outline-chosen-width); }&quot;)" methodname="ALevel4MeasureOrReset_LeavesG_E_Green" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1375743077" result="Passed" start-time="2026-12-21 14:51:22Z" end-time="2026-12-21 14:51:22Z" duration="0.004547" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="8006" name="ALevel4MeasureOrReset_LeavesG_E_Green(&quot;.ts-message { border-left-width: var(--ts-notice-bar); }&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.ALevel4MeasureOrReset_LeavesG_E_Green(&quot;.ts-message { border-left-width: var(--ts-notice-bar); }&quot;)" methodname="ALevel4MeasureOrReset_LeavesG_E_Green" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1385751634" result="Passed" start-time="2026-12-21 14:51:22Z" end-time="2026-12-21 14:51:22Z" duration="0.003591" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="8007" name="ALevel4MeasureOrReset_LeavesG_E_Green(&quot;.ts-full-balloon__thumb { border-width: var(--ts-fullballoon-ring); }&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.ALevel4MeasureOrReset_LeavesG_E_Green(&quot;.ts-full-balloon__thumb { border-width: var(--ts-fullballoon-ring); }&quot;)" methodname="ALevel4MeasureOrReset_LeavesG_E_Green" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="796017128" result="Passed" start-time="2026-12-21 14:51:22Z" end-time="2026-12-21 14:51:22Z" duration="0.003613" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="8008" name="ALevel4MeasureOrReset_LeavesG_E_Green(&quot;.ts-choice__opt { border-width: var(--ts-space-1); }&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.ALevel4MeasureOrReset_LeavesG_E_Green(&quot;.ts-choice__opt { border-width: var(--ts-space-1); }&quot;)" methodname="ALevel4MeasureOrReset_LeavesG_E_Green" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="145358593" result="Passed" start-time="2026-12-21 14:51:22Z" end-time="2026-12-21 14:51:22Z" duration="0.003526" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="8009" name="ALevel4MeasureOrReset_LeavesG_E_Green(&quot;.ts-mini { opacity: var(--ts-surf-disabled-alpha); }&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.ALevel4MeasureOrReset_LeavesG_E_Green(&quot;.ts-mini { opacity: var(--ts-surf-disabled-alpha); }&quot;)" methodname="ALevel4MeasureOrReset_LeavesG_E_Green" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="797028284" result="Passed" start-time="2026-12-21 14:51:22Z" end-time="2026-12-21 14:51:22Z" duration="0.006685" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="8010" name="ALevel4MeasureOrReset_LeavesG_E_Green(&quot;.ts-timeline__ring { opacity: 1; }&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.ALevel4MeasureOrReset_LeavesG_E_Green(&quot;.ts-timeline__ring { opacity: 1; }&quot;)" methodname="ALevel4MeasureOrReset_LeavesG_E_Green" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1338287383" result="Passed" start-time="2026-12-21 14:51:22Z" end-time="2026-12-21 14:51:22Z" duration="0.006835" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="8011" name="ALevel4MeasureOrReset_LeavesG_E_Green(&quot;.ts-open-row__plate { opacity: var(--ts-avatar-ripple-near-alpha); }&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.ALevel4MeasureOrReset_LeavesG_E_Green(&quot;.ts-open-row__plate { opacity: var(--ts-avatar-ripple-near-alpha); }&quot;)" methodname="ALevel4MeasureOrReset_LeavesG_E_Green" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="829853892" result="Passed" start-time="2026-12-21 14:51:22Z" end-time="2026-12-21 14:51:22Z" duration="0.004367" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="8012" name="ALevel4MeasureOrReset_LeavesG_E_Green(&quot;.ts-bubble { background-color: var(--ts-clear); }&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.ALevel4MeasureOrReset_LeavesG_E_Green(&quot;.ts-bubble { background-color: var(--ts-clear); }&quot;)" methodname="ALevel4MeasureOrReset_LeavesG_E_Green" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1457989333" result="Passed" start-time="2026-12-21 14:51:22Z" end-time="2026-12-21 14:51:22Z" duration="0.003765" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="8013" name="ALevel4MeasureOrReset_LeavesG_E_Green(&quot;.ts-vrec__wave { opacity: var(--ts-alpha-faint); }&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.ALevel4MeasureOrReset_LeavesG_E_Green(&quot;.ts-vrec__wave { opacity: var(--ts-alpha-faint); }&quot;)" methodname="ALevel4MeasureOrReset_LeavesG_E_Green" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="196702081" result="Passed" start-time="2026-12-21 14:51:22Z" end-time="2026-12-21 14:51:22Z" duration="0.003548" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="7960" name="ALineTokenRead_LeavesG_W_Green" fullname="TileStories.Editor.Tests.KitUseGuardTests.ALineTokenRead_LeavesG_W_Green" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-21 14:51:22Z" end-time="2026-12-21 14:51:23Z" duration="0.104726" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="7956" name="ALineTokenRead_LeavesG_W_Green(&quot;p.strokeColor = _line;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.ALineTokenRead_LeavesG_W_Green(&quot;p.strokeColor = _line;&quot;)" methodname="ALineTokenRead_LeavesG_W_Green" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="263280601" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:23Z" duration="0.019122" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7957" name="ALineTokenRead_LeavesG_W_Green(&quot;private const string Width = LineRule.OutlineWidth;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.ALineTokenRead_LeavesG_W_Green(&quot;private const string Width = LineRule.OutlineWidth;&quot;)" methodname="ALineTokenRead_LeavesG_W_Green" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1493563366" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:23Z" duration="0.008676" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7958" name="ALineTokenRead_LeavesG_W_Green(&quot;p.lineWidth = pick.Width;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.ALineTokenRead_LeavesG_W_Green(&quot;p.lineWidth = pick.Width;&quot;)" methodname="ALineTokenRead_LeavesG_W_Green" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="541233074" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:23Z" duration="0.009444" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7959" name="ALineTokenRead_LeavesG_W_Green(&quot;var c = Color.clear;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.ALineTokenRead_LeavesG_W_Green(&quot;var c = Color.clear;&quot;)" methodname="ALineTokenRead_LeavesG_W_Green" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="122374596" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:23Z" duration="0.008554" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="7915" name="AnAllowedLine_LeavesItsGuardGreen" fullname="TileStories.Editor.Tests.KitUseGuardTests.AnAllowedLine_LeavesItsGuardGreen" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" testcasecount="20" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:23Z" duration="0.497382" total="20" passed="20" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="7895" name="AnAllowedLine_LeavesItsGuardGreen(&quot;G-L&quot;,&quot;Assets/Framework/Services/Runtime/Ui/Components/Fields/TsField.cs&quot;,&quot;private readonly TextField _other = new();&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.AnAllowedLine_LeavesItsGuardGreen(&quot;G-L&quot;,&quot;Assets/Framework/Services/Runtime/Ui/Components/Fields/TsField.cs&quot;,&quot;private readonly TextField _other = new();&quot;)" methodname="AnAllowedLine_LeavesItsGuardGreen" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="153306242" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:23Z" duration="0.004473" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7896" name="AnAllowedLine_LeavesItsGuardGreen(&quot;G-C&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;x.style.width = w;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.AnAllowedLine_LeavesItsGuardGreen(&quot;G-C&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;x.style.width = w;&quot;)" methodname="AnAllowedLine_LeavesItsGuardGreen" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1415787728" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:23Z" duration="0.001813" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7897" name="AnAllowedLine_LeavesItsGuardGreen(&quot;G-C&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;// x.style.color = c;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.AnAllowedLine_LeavesItsGuardGreen(&quot;G-C&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;// x.style.color = c;&quot;)" methodname="AnAllowedLine_LeavesItsGuardGreen" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="606905363" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:23Z" duration="0.001763" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7898" name="AnAllowedLine_LeavesItsGuardGreen(&quot;G-P&quot;,&quot;Assets/Framework/Services/Runtime/Ui/Components/Buttons/TsButton.cs&quot;,&quot;x.generateVisualContent += Draw;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.AnAllowedLine_LeavesItsGuardGreen(&quot;G-P&quot;,&quot;Assets/Framework/Services/Runtime/Ui/Components/Buttons/TsButton.cs&quot;,&quot;x.generateVisualContent += Draw;&quot;)" methodname="AnAllowedLine_LeavesItsGuardGreen" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="452957288" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:23Z" duration="0.000502" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7899" name="AnAllowedLine_LeavesItsGuardGreen(&quot;G-H&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;x.AddToClassList(\&quot;md-x__title\&quot;);&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.AnAllowedLine_LeavesItsGuardGreen(&quot;G-H&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;x.AddToClassList(\&quot;md-x__title\&quot;);&quot;)" methodname="AnAllowedLine_LeavesItsGuardGreen" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="793982791" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:23Z" duration="0.003155" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7900" name="AnAllowedLine_LeavesItsGuardGreen(&quot;G-H&quot;,&quot;Assets/Framework/Services/Runtime/Ui/Components/Page/TsTopBar.cs&quot;,&quot;var x = new TsIconButton(\&quot;close\&quot;, \&quot;glass\&quot;, \&quot;s\&quot;);&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.AnAllowedLine_LeavesItsGuardGreen(&quot;G-H&quot;,&quot;Assets/Framework/Services/Runtime/Ui/Components/Page/TsTopBar.cs&quot;,&quot;var x = new TsIconButton(\&quot;close\&quot;, \&quot;glass\&quot;, \&quot;s\&quot;);&quot;)" methodname="AnAllowedLine_LeavesItsGuardGreen" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1849068597" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:23Z" duration="0.001003" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7901" name="AnAllowedLine_LeavesItsGuardGreen(&quot;G-H&quot;,&quot;Assets/Framework/Services/Runtime/Ui/Components/Fields/TsField.cs&quot;,&quot;var x = new TsIconButton(\&quot;close\&quot;, \&quot;glass\&quot;, \&quot;s\&quot;);&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.AnAllowedLine_LeavesItsGuardGreen(&quot;G-H&quot;,&quot;Assets/Framework/Services/Runtime/Ui/Components/Fields/TsField.cs&quot;,&quot;var x = new TsIconButton(\&quot;close\&quot;, \&quot;glass\&quot;, \&quot;s\&quot;);&quot;)" methodname="AnAllowedLine_LeavesItsGuardGreen" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1491749968" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:23Z" duration="0.001204" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7902" name="AnAllowedLine_LeavesItsGuardGreen(&quot;G-I&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;var i = new TsIcon(\&quot;close\&quot;);&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.AnAllowedLine_LeavesItsGuardGreen(&quot;G-I&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;var i = new TsIcon(\&quot;close\&quot;);&quot;)" methodname="AnAllowedLine_LeavesItsGuardGreen" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1161765795" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:23Z" duration="0.065101" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7903" name="AnAllowedLine_LeavesItsGuardGreen(&quot;G-I&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;var k = CardIconKeys.Glyph(\&quot;star\&quot;);&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.AnAllowedLine_LeavesItsGuardGreen(&quot;G-I&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;var k = CardIconKeys.Glyph(\&quot;star\&quot;);&quot;)" methodname="AnAllowedLine_LeavesItsGuardGreen" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="212501055" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:23Z" duration="0.063934" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7904" name="AnAllowedLine_LeavesItsGuardGreen(&quot;G-I&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;var s = \&quot;Tap ✦ for help\&quot;;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.AnAllowedLine_LeavesItsGuardGreen(&quot;G-I&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;var s = \&quot;Tap ✦ for help\&quot;;&quot;)" methodname="AnAllowedLine_LeavesItsGuardGreen" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1889048252" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:23Z" duration="0.064026" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7905" name="AnAllowedLine_LeavesItsGuardGreen(&quot;G-I&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;var s = \&quot;Loading…\&quot;;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.AnAllowedLine_LeavesItsGuardGreen(&quot;G-I&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;var s = \&quot;Loading…\&quot;;&quot;)" methodname="AnAllowedLine_LeavesItsGuardGreen" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1310032912" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:23Z" duration="0.066499" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7906" name="AnAllowedLine_LeavesItsGuardGreen(&quot;G-I&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;_photo.style.backgroundImage = new StyleBackground(s);&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.AnAllowedLine_LeavesItsGuardGreen(&quot;G-I&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;_photo.style.backgroundImage = new StyleBackground(s);&quot;)" methodname="AnAllowedLine_LeavesItsGuardGreen" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="702107935" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:23Z" duration="0.069212" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7907" name="AnAllowedLine_LeavesItsGuardGreen(&quot;G-I&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;var i = new TsIcon { Sprite = art };&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.AnAllowedLine_LeavesItsGuardGreen(&quot;G-I&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;var i = new TsIcon { Sprite = art };&quot;)" methodname="AnAllowedLine_LeavesItsGuardGreen" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1584457111" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:23Z" duration="0.072493" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7908" name="AnAllowedLine_LeavesItsGuardGreen(&quot;G-I&quot;,&quot;Assets/Framework/Services/Runtime/Ui/Components/Icons/UiIcons.cs&quot;,&quot;var s = \&quot;✦\&quot;;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.AnAllowedLine_LeavesItsGuardGreen(&quot;G-I&quot;,&quot;Assets/Framework/Services/Runtime/Ui/Components/Icons/UiIcons.cs&quot;,&quot;var s = \&quot;✦\&quot;;&quot;)" methodname="AnAllowedLine_LeavesItsGuardGreen" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1654384665" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:23Z" duration="0.001427" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7909" name="AnAllowedLine_LeavesItsGuardGreen(&quot;G-T&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;private const float Gap = 6f;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.AnAllowedLine_LeavesItsGuardGreen(&quot;G-T&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;private const float Gap = 6f;&quot;)" methodname="AnAllowedLine_LeavesItsGuardGreen" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="285157933" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:23Z" duration="0.001075" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7910" name="AnAllowedLine_LeavesItsGuardGreen(&quot;G-T&quot;,&quot;Assets/Framework/Services/Runtime/Ui/Components/Icons/IconPathRule.cs&quot;,&quot;private const float Kappa = 0.55f;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.AnAllowedLine_LeavesItsGuardGreen(&quot;G-T&quot;,&quot;Assets/Framework/Services/Runtime/Ui/Components/Icons/IconPathRule.cs&quot;,&quot;private const float Kappa = 0.55f;&quot;)" methodname="AnAllowedLine_LeavesItsGuardGreen" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1499090883" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:23Z" duration="0.003362" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7911" name="AnAllowedLine_LeavesItsGuardGreen(&quot;G-T&quot;,&quot;Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsHalo.cs&quot;,&quot;// private const float Gap = 6f;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.AnAllowedLine_LeavesItsGuardGreen(&quot;G-T&quot;,&quot;Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsHalo.cs&quot;,&quot;// private const float Gap = 6f;&quot;)" methodname="AnAllowedLine_LeavesItsGuardGreen" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1017130145" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:23Z" duration="0.003244" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7912" name="AnAllowedLine_LeavesItsGuardGreen(&quot;G-T&quot;,&quot;Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsHalo.cs&quot;,&quot;private const string Token = \&quot;--ts-glow-drop-1\&quot;;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.AnAllowedLine_LeavesItsGuardGreen(&quot;G-T&quot;,&quot;Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsHalo.cs&quot;,&quot;private const string Token = \&quot;--ts-glow-drop-1\&quot;;&quot;)" methodname="AnAllowedLine_LeavesItsGuardGreen" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1864814469" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:23Z" duration="0.004301" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7913" name="AnAllowedLine_LeavesItsGuardGreen(&quot;G-T&quot;,&quot;Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsHalo.cs&quot;,&quot;float w = theme.TryPixels(T, out var v) ? v : Width;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.AnAllowedLine_LeavesItsGuardGreen(&quot;G-T&quot;,&quot;Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsHalo.cs&quot;,&quot;float w = theme.TryPixels(T, out var v) ? v : Width;&quot;)" methodname="AnAllowedLine_LeavesItsGuardGreen" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="777462678" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:23Z" duration="0.005564" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7914" name="AnAllowedLine_LeavesItsGuardGreen(&quot;G-T&quot;,&quot;Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsHalo.cs&quot;,&quot;float w = theme.TryPixels(T, out var v) ? v : 0f;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.AnAllowedLine_LeavesItsGuardGreen(&quot;G-T&quot;,&quot;Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsHalo.cs&quot;,&quot;float w = theme.TryPixels(T, out var v) ? v : 0f;&quot;)" methodname="AnAllowedLine_LeavesItsGuardGreen" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1852975898" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:23Z" duration="0.005592" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="7982" name="APlantedComponentLook_TurnsG_E_Red" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedComponentLook_TurnsG_E_Red" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:23Z" duration="0.087933" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="7977" name="APlantedComponentLook_TurnsG_E_Red(&quot;.ts-topbar { background-color: #F2B544; }&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedComponentLook_TurnsG_E_Red(&quot;.ts-topbar { background-color: #F2B544; }&quot;)" methodname="APlantedComponentLook_TurnsG_E_Red" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1600149006" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:23Z" duration="0.016079" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7978" name="APlantedComponentLook_TurnsG_E_Red(&quot;.ts-commands__rule { border-bottom-color: rgba(0, 0, 0, 0.2); }&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedComponentLook_TurnsG_E_Red(&quot;.ts-commands__rule { border-bottom-color: rgba(0, 0, 0, 0.2); }&quot;)" methodname="APlantedComponentLook_TurnsG_E_Red" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1173226855" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:23Z" duration="0.020352" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7979" name="APlantedComponentLook_TurnsG_E_Red(&quot;.ts-style-glass .ts-navbar__item { background-color: var(--ts-accent); }&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedComponentLook_TurnsG_E_Red(&quot;.ts-style-glass .ts-navbar__item { background-color: var(--ts-accent); }&quot;)" methodname="APlantedComponentLook_TurnsG_E_Red" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="260515588" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:23Z" duration="0.013995" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7980" name="APlantedComponentLook_TurnsG_E_Red(&quot;.ts-subrow__mist { opacity: 0.6; }&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedComponentLook_TurnsG_E_Red(&quot;.ts-subrow__mist { opacity: 0.6; }&quot;)" methodname="APlantedComponentLook_TurnsG_E_Red" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1063078476" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:23Z" duration="0.014785" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7981" name="APlantedComponentLook_TurnsG_E_Red(&quot;.ts-filters__inner { border-width: 2px; }&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedComponentLook_TurnsG_E_Red(&quot;.ts-filters__inner { border-width: 2px; }&quot;)" methodname="APlantedComponentLook_TurnsG_E_Red" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1674006414" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:23Z" duration="0.020141" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="7989" name="APlantedComponentPaint_TurnsG_E_Red" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedComponentPaint_TurnsG_E_Red" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:23Z" duration="0.086388" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="7983" name="APlantedComponentPaint_TurnsG_E_Red(&quot;_band.style.backgroundColor = face;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedComponentPaint_TurnsG_E_Red(&quot;_band.style.backgroundColor = face;&quot;)" methodname="APlantedComponentPaint_TurnsG_E_Red" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="824713276" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:23Z" duration="0.012259" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7984" name="APlantedComponentPaint_TurnsG_E_Red(&quot;KitPaint.Face(_band, face);&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedComponentPaint_TurnsG_E_Red(&quot;KitPaint.Face(_band, face);&quot;)" methodname="APlantedComponentPaint_TurnsG_E_Red" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1262686918" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:23Z" duration="0.011173" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7985" name="APlantedComponentPaint_TurnsG_E_Red(&quot;var c = new Color(0.2f, 0.2f, 0.2f, 1f);&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedComponentPaint_TurnsG_E_Red(&quot;var c = new Color(0.2f, 0.2f, 0.2f, 1f);&quot;)" methodname="APlantedComponentPaint_TurnsG_E_Red" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="742054628" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:23Z" duration="0.012664" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7986" name="APlantedComponentPaint_TurnsG_E_Red(&quot;p.fillColor = _fill;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedComponentPaint_TurnsG_E_Red(&quot;p.fillColor = _fill;&quot;)" methodname="APlantedComponentPaint_TurnsG_E_Red" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="2023629243" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:23Z" duration="0.011304" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7987" name="APlantedComponentPaint_TurnsG_E_Red(&quot;_title.style.opacity = 0.6f;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedComponentPaint_TurnsG_E_Red(&quot;_title.style.opacity = 0.6f;&quot;)" methodname="APlantedComponentPaint_TurnsG_E_Red" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="12940827" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:23Z" duration="0.012802" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7988" name="APlantedComponentPaint_TurnsG_E_Red(&quot;private static readonly CustomStyleProperty&lt;Color&gt; Shine = new(\&quot;--ts-open-row-shine\&quot;);&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedComponentPaint_TurnsG_E_Red(&quot;private static readonly CustomStyleProperty&lt;Color&gt; Shine = new(\&quot;--ts-open-row-shine\&quot;);&quot;)" methodname="APlantedComponentPaint_TurnsG_E_Red" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1629387169" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:23Z" duration="0.011495" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="7965" name="APlantedElementColour_TurnsG_E_Red" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedElementColour_TurnsG_E_Red" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:23Z" duration="0.054611" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="7962" name="APlantedElementColour_TurnsG_E_Red(&quot;.ts-chip--on { background-color: var(--ts-accent); }&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedElementColour_TurnsG_E_Red(&quot;.ts-chip--on { background-color: var(--ts-accent); }&quot;)" methodname="APlantedElementColour_TurnsG_E_Red" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="171543809" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:23Z" duration="0.010218" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7963" name="APlantedElementColour_TurnsG_E_Red(&quot;.ts-style-glass .ts-btn--main { border-color: var(--ts-line); }&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedElementColour_TurnsG_E_Red(&quot;.ts-style-glass .ts-btn--main { border-color: var(--ts-line); }&quot;)" methodname="APlantedElementColour_TurnsG_E_Red" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1413892363" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:23Z" duration="0.008342" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7964" name="APlantedElementColour_TurnsG_E_Red(&quot;.ts-switch:checked &gt; .unity-toggle__input { border-left-color: #F2B544; }&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedElementColour_TurnsG_E_Red(&quot;.ts-switch:checked &gt; .unity-toggle__input { border-left-color: #F2B544; }&quot;)" methodname="APlantedElementColour_TurnsG_E_Red" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="646297779" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:23Z" duration="0.009191" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="7969" name="APlantedElementPaint_TurnsG_E_Red" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedElementPaint_TurnsG_E_Red" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:23Z" duration="0.078088" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="7966" name="APlantedElementPaint_TurnsG_E_Red(&quot;KitPaint.Face(this, face);&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedElementPaint_TurnsG_E_Red(&quot;KitPaint.Face(this, face);&quot;)" methodname="APlantedElementPaint_TurnsG_E_Red" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1300382315" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:23Z" duration="0.002513" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7967" name="APlantedElementPaint_TurnsG_E_Red(&quot;_knob.style.backgroundColor = Color.white;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedElementPaint_TurnsG_E_Red(&quot;_knob.style.backgroundColor = Color.white;&quot;)" methodname="APlantedElementPaint_TurnsG_E_Red" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1994643488" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:23Z" duration="0.001557" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7968" name="APlantedElementPaint_TurnsG_E_Red(&quot;style.borderTopColor = edge;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedElementPaint_TurnsG_E_Red(&quot;style.borderTopColor = edge;&quot;)" methodname="APlantedElementPaint_TurnsG_E_Red" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1030870364" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:23Z" duration="0.001500" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="7940" name="APlantedFaceLiteral_TurnsItRed" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedFaceLiteral_TurnsItRed" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:24Z" duration="0.144888" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="7934" name="APlantedFaceLiteral_TurnsItRed(&quot;var c = new Color(0.96f, 0.94f, 0.91f, 0.66f);&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedFaceLiteral_TurnsItRed(&quot;var c = new Color(0.96f, 0.94f, 0.91f, 0.66f);&quot;)" methodname="APlantedFaceLiteral_TurnsItRed" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="748844410" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:23Z" duration="0.009470" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7935" name="APlantedFaceLiteral_TurnsItRed(&quot;private const float FaceAlpha = 0.66f;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedFaceLiteral_TurnsItRed(&quot;private const float FaceAlpha = 0.66f;&quot;)" methodname="APlantedFaceLiteral_TurnsItRed" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1830623143" result="Passed" start-time="2026-12-21 14:51:23Z" end-time="2026-12-21 14:51:24Z" duration="0.007778" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7936" name="APlantedFaceLiteral_TurnsItRed(&quot;private static readonly float BlurPx = 22f;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedFaceLiteral_TurnsItRed(&quot;private static readonly float BlurPx = 22f;&quot;)" methodname="APlantedFaceLiteral_TurnsItRed" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1117187956" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.008773" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7937" name="APlantedFaceLiteral_TurnsItRed(&quot;box.style.backgroundColor = new Color(1f, 1f, 1f, .8f);&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedFaceLiteral_TurnsItRed(&quot;box.style.backgroundColor = new Color(1f, 1f, 1f, .8f);&quot;)" methodname="APlantedFaceLiteral_TurnsItRed" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="341467582" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.008230" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7938" name="APlantedFaceLiteral_TurnsItRed(&quot;box.style.opacity = 0.9f;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedFaceLiteral_TurnsItRed(&quot;box.style.opacity = 0.9f;&quot;)" methodname="APlantedFaceLiteral_TurnsItRed" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="2113855620" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.007869" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7939" name="APlantedFaceLiteral_TurnsItRed(&quot;const string Face = \&quot;rgba(244,240,232,.66)\&quot;;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedFaceLiteral_TurnsItRed(&quot;const string Face = \&quot;rgba(244,240,232,.66)\&quot;;&quot;)" methodname="APlantedFaceLiteral_TurnsItRed" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="676022448" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.007852" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="7930" name="APlantedIconPicture_IsCounted" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedIconPicture_IsCounted" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.052080" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="7925" name="APlantedIconPicture_IsCounted(&quot;Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss&quot;,&quot;.ts-ontap__icon { background-image: url('x.png'); }&quot;,1)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedIconPicture_IsCounted(&quot;Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss&quot;,&quot;.ts-ontap__icon { background-image: url('x.png'); }&quot;,1)" methodname="APlantedIconPicture_IsCounted" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="989427779" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.002110" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7926" name="APlantedIconPicture_IsCounted(&quot;Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss&quot;,&quot;.minimap-glyph { width: 4px; background-image: resource('x'); }&quot;,1)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedIconPicture_IsCounted(&quot;Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss&quot;,&quot;.minimap-glyph { width: 4px; background-image: resource('x'); }&quot;,1)" methodname="APlantedIconPicture_IsCounted" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1854642389" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.000134" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7927" name="APlantedIconPicture_IsCounted(&quot;Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss&quot;,&quot;.ts-ontap__photo { background-image: url('x.png'); }&quot;,0)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedIconPicture_IsCounted(&quot;Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss&quot;,&quot;.ts-ontap__photo { background-image: url('x.png'); }&quot;,0)" methodname="APlantedIconPicture_IsCounted" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1111070390" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.000096" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7928" name="APlantedIconPicture_IsCounted(&quot;Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss&quot;,&quot;.ts-ontap__icon { -unity-background-image-tint-color: red; }&quot;,0)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedIconPicture_IsCounted(&quot;Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss&quot;,&quot;.ts-ontap__icon { -unity-background-image-tint-color: red; }&quot;,0)" methodname="APlantedIconPicture_IsCounted" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="476541589" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.000094" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7929" name="APlantedIconPicture_IsCounted(&quot;Assets/Framework/Services/Runtime/Ui/Components/Icons/Icons.uss&quot;,&quot;.ts-icon { background-image: url('x.png'); }&quot;,0)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedIconPicture_IsCounted(&quot;Assets/Framework/Services/Runtime/Ui/Components/Icons/Icons.uss&quot;,&quot;.ts-icon { background-image: url('x.png'); }&quot;,0)" methodname="APlantedIconPicture_IsCounted" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1644772864" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.000075" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="8022" name="APlantedKitPaintFace_IsCounted" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedKitPaintFace_IsCounted" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.106223" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="8017" name="APlantedKitPaintFace_IsCounted(&quot;Assets/Framework/Services/Runtime/Ui/Components/Messages/TsNotice.cs&quot;,&quot;KitPaint.Face(this, face);&quot;,1)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedKitPaintFace_IsCounted(&quot;Assets/Framework/Services/Runtime/Ui/Components/Messages/TsNotice.cs&quot;,&quot;KitPaint.Face(this, face);&quot;,1)" methodname="APlantedKitPaintFace_IsCounted" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1064319586" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.002980" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="8018" name="APlantedKitPaintFace_IsCounted(&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;TileStories.Services.KitPaint.Face (x, c);&quot;,1)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedKitPaintFace_IsCounted(&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;TileStories.Services.KitPaint.Face (x, c);&quot;,1)" methodname="APlantedKitPaintFace_IsCounted" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="858143503" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.003368" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="8019" name="APlantedKitPaintFace_IsCounted(&quot;Assets/Framework/Services/Runtime/Ui/Components/Messages/TsNotice.cs&quot;,&quot;// KitPaint.Face(this, face);&quot;,0)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedKitPaintFace_IsCounted(&quot;Assets/Framework/Services/Runtime/Ui/Components/Messages/TsNotice.cs&quot;,&quot;// KitPaint.Face(this, face);&quot;,0)" methodname="APlantedKitPaintFace_IsCounted" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1172584373" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.001003" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="8020" name="APlantedKitPaintFace_IsCounted(&quot;Assets/Framework/Services/Runtime/Ui/Components/Messages/TsNotice.cs&quot;,&quot;var s = \&quot;KitPaint.Face(\&quot;;&quot;,0)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedKitPaintFace_IsCounted(&quot;Assets/Framework/Services/Runtime/Ui/Components/Messages/TsNotice.cs&quot;,&quot;var s = \&quot;KitPaint.Face(\&quot;;&quot;,0)" methodname="APlantedKitPaintFace_IsCounted" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1332247852" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.001000" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="8021" name="APlantedKitPaintFace_IsCounted(&quot;Assets/Framework/Services/Runtime/Ui/Components/Messages/TsNotice.cs&quot;,&quot;KitPaint.Ink(this, ink);&quot;,0)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedKitPaintFace_IsCounted(&quot;Assets/Framework/Services/Runtime/Ui/Components/Messages/TsNotice.cs&quot;,&quot;KitPaint.Ink(this, ink);&quot;,0)" methodname="APlantedKitPaintFace_IsCounted" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="203174750" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.000989" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="8004" name="APlantedLevel4Look_TurnsG_E_Red" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedLevel4Look_TurnsG_E_Red" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.162598" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="7997" name="APlantedLevel4Look_TurnsG_E_Red(&quot;.ts-message { background-color: var(--ts-surf-raised-n1-face); }&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedLevel4Look_TurnsG_E_Red(&quot;.ts-message { background-color: var(--ts-surf-raised-n1-face); }&quot;)" methodname="APlantedLevel4Look_TurnsG_E_Red" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="981296533" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.012418" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7998" name="APlantedLevel4Look_TurnsG_E_Red(&quot;.ts-bubble--mine { border-color: var(--ts-accent); }&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedLevel4Look_TurnsG_E_Red(&quot;.ts-bubble--mine { border-color: var(--ts-accent); }&quot;)" methodname="APlantedLevel4Look_TurnsG_E_Red" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1878291683" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.010776" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7999" name="APlantedLevel4Look_TurnsG_E_Red(&quot;.ts-choice__opt--on { border-width: var(--ts-chosen-border); }&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedLevel4Look_TurnsG_E_Red(&quot;.ts-choice__opt--on { border-width: var(--ts-chosen-border); }&quot;)" methodname="APlantedLevel4Look_TurnsG_E_Red" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="241758170" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.008989" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="8000" name="APlantedLevel4Look_TurnsG_E_Red(&quot;.ts-full-balloon__thumb { border-width: var(--ts-notice-gap); }&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedLevel4Look_TurnsG_E_Red(&quot;.ts-full-balloon__thumb { border-width: var(--ts-notice-gap); }&quot;)" methodname="APlantedLevel4Look_TurnsG_E_Red" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="846229240" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.009395" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="8001" name="APlantedLevel4Look_TurnsG_E_Red(&quot;.ts-mini { opacity: var(--ts-alpha-faint); }&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedLevel4Look_TurnsG_E_Red(&quot;.ts-mini { opacity: var(--ts-alpha-faint); }&quot;)" methodname="APlantedLevel4Look_TurnsG_E_Red" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1131520247" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.008928" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="8002" name="APlantedLevel4Look_TurnsG_E_Red(&quot;.ts-timeline__card { opacity: 0.5; }&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedLevel4Look_TurnsG_E_Red(&quot;.ts-timeline__card { opacity: 0.5; }&quot;)" methodname="APlantedLevel4Look_TurnsG_E_Red" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="721021108" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.009081" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="8003" name="APlantedLevel4Look_TurnsG_E_Red(&quot;.ts-open-row__plate { -unity-background-image-tint-color: var(--ts-avatar-track-alpha); }&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedLevel4Look_TurnsG_E_Red(&quot;.ts-open-row__plate { -unity-background-image-tint-color: var(--ts-avatar-track-alpha); }&quot;)" methodname="APlantedLevel4Look_TurnsG_E_Red" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1209692933" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.011493" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="7955" name="APlantedLineLiteral_TurnsG_W_Red" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedLineLiteral_TurnsG_W_Red" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.205632" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="7947" name="APlantedLineLiteral_TurnsG_W_Red(&quot;private const float OutlineWidth = 1.5f;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedLineLiteral_TurnsG_W_Red(&quot;private const float OutlineWidth = 1.5f;&quot;)" methodname="APlantedLineLiteral_TurnsG_W_Red" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="2069258650" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.019952" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7948" name="APlantedLineLiteral_TurnsG_W_Red(&quot;private static readonly float HaloAlpha = .42f;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedLineLiteral_TurnsG_W_Red(&quot;private static readonly float HaloAlpha = .42f;&quot;)" methodname="APlantedLineLiteral_TurnsG_W_Red" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="722083302" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.022706" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7949" name="APlantedLineLiteral_TurnsG_W_Red(&quot;private const float GlintInset = 0.09f;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedLineLiteral_TurnsG_W_Red(&quot;private const float GlintInset = 0.09f;&quot;)" methodname="APlantedLineLiteral_TurnsG_W_Red" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="165855978" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.019205" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7950" name="APlantedLineLiteral_TurnsG_W_Red(&quot;var rim = new Color(1f, 0.85f, 0.4f, 0.8f);&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedLineLiteral_TurnsG_W_Red(&quot;var rim = new Color(1f, 0.85f, 0.4f, 0.8f);&quot;)" methodname="APlantedLineLiteral_TurnsG_W_Red" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1860516635" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.030622" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7951" name="APlantedLineLiteral_TurnsG_W_Red(&quot;p.strokeColor = Color.white;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedLineLiteral_TurnsG_W_Red(&quot;p.strokeColor = Color.white;&quot;)" methodname="APlantedLineLiteral_TurnsG_W_Red" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1767798580" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.023681" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7952" name="APlantedLineLiteral_TurnsG_W_Red(&quot;p.fillColor = Color.yellow;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedLineLiteral_TurnsG_W_Red(&quot;p.fillColor = Color.yellow;&quot;)" methodname="APlantedLineLiteral_TurnsG_W_Red" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1245361480" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.018819" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7953" name="APlantedLineLiteral_TurnsG_W_Red(&quot;p.lineWidth = 2.5f;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedLineLiteral_TurnsG_W_Red(&quot;p.lineWidth = 2.5f;&quot;)" methodname="APlantedLineLiteral_TurnsG_W_Red" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1716212275" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.018089" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7954" name="APlantedLineLiteral_TurnsG_W_Red(&quot;const string Ring = \&quot;#F2B544\&quot;;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedLineLiteral_TurnsG_W_Red(&quot;const string Ring = \&quot;#F2B544\&quot;;&quot;)" methodname="APlantedLineLiteral_TurnsG_W_Red" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1421772445" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.021930" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="7894" name="APlantedLookTable_CountsEveryNumber" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedLookTable_CountsEveryNumber" methodname="APlantedLookTable_CountsEveryNumber" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="511628361" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.005816" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="7923" name="APlantedTypeLine_IsCounted" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedTypeLine_IsCounted" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.010085" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="7917" name="APlantedTypeLine_IsCounted(&quot;.ts-chip__words { font-size: 12px; }&quot;,1)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedTypeLine_IsCounted(&quot;.ts-chip__words { font-size: 12px; }&quot;,1)" methodname="APlantedTypeLine_IsCounted" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1677555889" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.002633" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7918" name="APlantedTypeLine_IsCounted(&quot;.ts-chip__words { -unity-font-style: bold; letter-spacing: 1px; }&quot;,2)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedTypeLine_IsCounted(&quot;.ts-chip__words { -unity-font-style: bold; letter-spacing: 1px; }&quot;,2)" methodname="APlantedTypeLine_IsCounted" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="255913725" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.001335" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7919" name="APlantedTypeLine_IsCounted(&quot;.ts-chip__words { text-overflow: ellipsis; }&quot;,1)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedTypeLine_IsCounted(&quot;.ts-chip__words { text-overflow: ellipsis; }&quot;,1)" methodname="APlantedTypeLine_IsCounted" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="180658343" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.001109" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7920" name="APlantedTypeLine_IsCounted(&quot;.ts-field .unity-text-field__input { font-size: 12px; }&quot;,0)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedTypeLine_IsCounted(&quot;.ts-field .unity-text-field__input { font-size: 12px; }&quot;,0)" methodname="APlantedTypeLine_IsCounted" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1671924752" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.001115" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7921" name="APlantedTypeLine_IsCounted(&quot;.ts-chip { --ts-font-size: 12px; color: red; }&quot;,0)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedTypeLine_IsCounted(&quot;.ts-chip { --ts-font-size: 12px; color: red; }&quot;,0)" methodname="APlantedTypeLine_IsCounted" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="894142205" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.001082" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7922" name="APlantedTypeLine_IsCounted(&quot;/* font-size: 12px; */ .ts-chip { margin: 0; }&quot;,0)" fullname="TileStories.Editor.Tests.KitUseGuardTests.APlantedTypeLine_IsCounted(&quot;/* font-size: 12px; */ .ts-chip { margin: 0; }&quot;,0)" methodname="APlantedTypeLine_IsCounted" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1664704891" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.001064" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="7945" name="ATokenRead_LeavesItGreen" fullname="TileStories.Editor.Tests.KitUseGuardTests.ATokenRead_LeavesItGreen" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.124403" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="7941" name="ATokenRead_LeavesItGreen(&quot;var c = Color.clear;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.ATokenRead_LeavesItGreen(&quot;var c = Color.clear;&quot;)" methodname="ATokenRead_LeavesItGreen" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="723203524" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.008605" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7942" name="ATokenRead_LeavesItGreen(&quot;private const string Face = SurfaceRule.N1Face;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.ATokenRead_LeavesItGreen(&quot;private const string Face = SurfaceRule.N1Face;&quot;)" methodname="ATokenRead_LeavesItGreen" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1049436589" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.008100" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7943" name="ATokenRead_LeavesItGreen(&quot;box.style.left = 12f;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.ATokenRead_LeavesItGreen(&quot;box.style.left = 12f;&quot;)" methodname="ATokenRead_LeavesItGreen" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="877954396" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.007696" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7944" name="ATokenRead_LeavesItGreen(&quot;box.style.backgroundColor = face;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.ATokenRead_LeavesItGreen(&quot;box.style.backgroundColor = face;&quot;)" methodname="ATokenRead_LeavesItGreen" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1783938907" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.008263" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="8023" name="DevToolsAndDevGalleries_AreExempt" fullname="TileStories.Editor.Tests.KitUseGuardTests.DevToolsAndDevGalleries_AreExempt" methodname="DevToolsAndDevGalleries_AreExempt" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="542046038" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.000972" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="7864" name="EveryAllowance_NamesTheUclRoundThatClosesIt" fullname="TileStories.Editor.Tests.KitUseGuardTests.EveryAllowance_NamesTheUclRoundThatClosesIt" methodname="EveryAllowance_NamesTheUclRoundThatClosesIt" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="2131365419" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.002444" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="8015" name="EveryKeptComponentToken_SaysWhyAndWhen" fullname="TileStories.Editor.Tests.KitUseGuardTests.EveryKeptComponentToken_SaysWhyAndWhen" methodname="EveryKeptComponentToken_SaysWhyAndWhen" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1299481495" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:24Z" duration="0.000861" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="7863" name="EveryRuntimeFile_HoldsNoMoreThanItsAllowance" fullname="TileStories.Editor.Tests.KitUseGuardTests.EveryRuntimeFile_HoldsNoMoreThanItsAllowance" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:32Z" duration="7.291810" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="Core" />
+                </properties>
+                <test-case id="7856" name="EveryRuntimeFile_HoldsNoMoreThanItsAllowance(&quot;G-L&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.EveryRuntimeFile_HoldsNoMoreThanItsAllowance(&quot;G-L&quot;)" methodname="EveryRuntimeFile_HoldsNoMoreThanItsAllowance" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1737412161" result="Passed" start-time="2026-12-21 14:51:24Z" end-time="2026-12-21 14:51:25Z" duration="0.397504" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7857" name="EveryRuntimeFile_HoldsNoMoreThanItsAllowance(&quot;G-C&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.EveryRuntimeFile_HoldsNoMoreThanItsAllowance(&quot;G-C&quot;)" methodname="EveryRuntimeFile_HoldsNoMoreThanItsAllowance" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="2111522940" result="Passed" start-time="2026-12-21 14:51:25Z" end-time="2026-12-21 14:51:25Z" duration="0.338494" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7858" name="EveryRuntimeFile_HoldsNoMoreThanItsAllowance(&quot;G-P&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.EveryRuntimeFile_HoldsNoMoreThanItsAllowance(&quot;G-P&quot;)" methodname="EveryRuntimeFile_HoldsNoMoreThanItsAllowance" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1211376054" result="Passed" start-time="2026-12-21 14:51:25Z" end-time="2026-12-21 14:51:25Z" duration="0.476895" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7859" name="EveryRuntimeFile_HoldsNoMoreThanItsAllowance(&quot;G-H&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.EveryRuntimeFile_HoldsNoMoreThanItsAllowance(&quot;G-H&quot;)" methodname="EveryRuntimeFile_HoldsNoMoreThanItsAllowance" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="860225676" result="Passed" start-time="2026-12-21 14:51:25Z" end-time="2026-12-21 14:51:26Z" duration="0.392169" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7860" name="EveryRuntimeFile_HoldsNoMoreThanItsAllowance(&quot;G-I&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.EveryRuntimeFile_HoldsNoMoreThanItsAllowance(&quot;G-I&quot;)" methodname="EveryRuntimeFile_HoldsNoMoreThanItsAllowance" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1957926355" result="Passed" start-time="2026-12-21 14:51:26Z" end-time="2026-12-21 14:51:31Z" duration="4.874587" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7861" name="EveryRuntimeFile_HoldsNoMoreThanItsAllowance(&quot;G-K&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.EveryRuntimeFile_HoldsNoMoreThanItsAllowance(&quot;G-K&quot;)" methodname="EveryRuntimeFile_HoldsNoMoreThanItsAllowance" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="92527857" result="Passed" start-time="2026-12-21 14:51:31Z" end-time="2026-12-21 14:51:31Z" duration="0.307573" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7862" name="EveryRuntimeFile_HoldsNoMoreThanItsAllowance(&quot;G-T&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.EveryRuntimeFile_HoldsNoMoreThanItsAllowance(&quot;G-T&quot;)" methodname="EveryRuntimeFile_HoldsNoMoreThanItsAllowance" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="159381899" result="Passed" start-time="2026-12-21 14:51:31Z" end-time="2026-12-21 14:51:32Z" duration="0.441378" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="8016" name="NoRuntimeFile_PaintsAFace_WithKitPaint" fullname="TileStories.Editor.Tests.KitUseGuardTests.NoRuntimeFile_PaintsAFace_WithKitPaint" methodname="NoRuntimeFile_PaintsAFace_WithKitPaint" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="664700759" result="Passed" start-time="2026-12-21 14:51:32Z" end-time="2026-12-21 14:51:32Z" duration="0.495062" asserts="0">
+                <properties>
+                  <property name="Category" value="Core" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="7931" name="NoSheet_DefinesAMarkToken_OutsideTheTheme" fullname="TileStories.Editor.Tests.KitUseGuardTests.NoSheet_DefinesAMarkToken_OutsideTheTheme" methodname="NoSheet_DefinesAMarkToken_OutsideTheTheme" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1873145563" result="Passed" start-time="2026-12-21 14:51:32Z" end-time="2026-12-21 14:51:32Z" duration="0.096972" asserts="0">
+                <properties>
+                  <property name="Category" value="Core" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="7924" name="NoSheet_PaintsAnIcon_AsAPicture" fullname="TileStories.Editor.Tests.KitUseGuardTests.NoSheet_PaintsAnIcon_AsAPicture" methodname="NoSheet_PaintsAnIcon_AsAPicture" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="2101712493" result="Passed" start-time="2026-12-21 14:51:32Z" end-time="2026-12-21 14:51:32Z" duration="0.067944" asserts="0">
+                <properties>
+                  <property name="Category" value="Core" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="7916" name="NoUiSheet_SetsType_OutsideTypeUss" fullname="TileStories.Editor.Tests.KitUseGuardTests.NoUiSheet_SetsType_OutsideTypeUss" methodname="NoUiSheet_SetsType_OutsideTypeUss" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="2029762292" result="Passed" start-time="2026-12-21 14:51:32Z" end-time="2026-12-21 14:51:32Z" duration="0.029768" asserts="0">
+                <properties>
+                  <property name="Category" value="Core" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="7893" name="OnePlantedLine_TurnsItsGuardRed" fullname="TileStories.Editor.Tests.KitUseGuardTests.OnePlantedLine_TurnsItsGuardRed" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" testcasecount="28" result="Passed" start-time="2026-12-21 14:51:32Z" end-time="2026-12-21 14:51:33Z" duration="0.598808" total="28" passed="28" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="7865" name="OnePlantedLine_TurnsItsGuardRed(&quot;G-L&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;var x = new Label(\&quot;a\&quot;);&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.OnePlantedLine_TurnsItsGuardRed(&quot;G-L&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;var x = new Label(\&quot;a\&quot;);&quot;)" methodname="OnePlantedLine_TurnsItsGuardRed" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="476587250" result="Passed" start-time="2026-12-21 14:51:32Z" end-time="2026-12-21 14:51:32Z" duration="0.006057" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7866" name="OnePlantedLine_TurnsItsGuardRed(&quot;G-K&quot;,&quot;Assets/Framework/Services/Runtime/Ui/Components/Buttons/TsButton.cs&quot;,&quot;_words.style.color = ink;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.OnePlantedLine_TurnsItsGuardRed(&quot;G-K&quot;,&quot;Assets/Framework/Services/Runtime/Ui/Components/Buttons/TsButton.cs&quot;,&quot;_words.style.color = ink;&quot;)" methodname="OnePlantedLine_TurnsItsGuardRed" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="176670521" result="Passed" start-time="2026-12-21 14:51:32Z" end-time="2026-12-21 14:51:32Z" duration="0.000910" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7867" name="OnePlantedLine_TurnsItsGuardRed(&quot;G-K&quot;,&quot;Assets/Framework/Services/Runtime/Ui/Components/Messages/TsNotice.cs&quot;,&quot;style.backgroundColor = c;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.OnePlantedLine_TurnsItsGuardRed(&quot;G-K&quot;,&quot;Assets/Framework/Services/Runtime/Ui/Components/Messages/TsNotice.cs&quot;,&quot;style.backgroundColor = c;&quot;)" methodname="OnePlantedLine_TurnsItsGuardRed" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="824109863" result="Passed" start-time="2026-12-21 14:51:32Z" end-time="2026-12-21 14:51:32Z" duration="0.001159" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7868" name="OnePlantedLine_TurnsItsGuardRed(&quot;G-L&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;TextField t = new();&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.OnePlantedLine_TurnsItsGuardRed(&quot;G-L&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;TextField t = new();&quot;)" methodname="OnePlantedLine_TurnsItsGuardRed" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1886409977" result="Passed" start-time="2026-12-21 14:51:32Z" end-time="2026-12-21 14:51:32Z" duration="0.005683" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7869" name="OnePlantedLine_TurnsItsGuardRed(&quot;G-L&quot;,&quot;Assets/Framework/Services/Runtime/Ui/Components/Buttons/TsButton.cs&quot;,&quot;var x = new Label(\&quot;a\&quot;);&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.OnePlantedLine_TurnsItsGuardRed(&quot;G-L&quot;,&quot;Assets/Framework/Services/Runtime/Ui/Components/Buttons/TsButton.cs&quot;,&quot;var x = new Label(\&quot;a\&quot;);&quot;)" methodname="OnePlantedLine_TurnsItsGuardRed" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="65383495" result="Passed" start-time="2026-12-21 14:51:32Z" end-time="2026-12-21 14:51:32Z" duration="0.001259" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7870" name="OnePlantedLine_TurnsItsGuardRed(&quot;G-L&quot;,&quot;Assets/Framework/Services/Runtime/Ui/Components/Talk/TsChoice.cs&quot;,&quot;var w = new Label(\&quot;x\&quot;);&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.OnePlantedLine_TurnsItsGuardRed(&quot;G-L&quot;,&quot;Assets/Framework/Services/Runtime/Ui/Components/Talk/TsChoice.cs&quot;,&quot;var w = new Label(\&quot;x\&quot;);&quot;)" methodname="OnePlantedLine_TurnsItsGuardRed" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1111988124" result="Passed" start-time="2026-12-21 14:51:32Z" end-time="2026-12-21 14:51:32Z" duration="0.000866" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7871" name="OnePlantedLine_TurnsItsGuardRed(&quot;G-I&quot;,&quot;Assets/Framework/Services/Runtime/Ui/Path/PathListView.cs&quot;,&quot;var i = new TsIcon(\&quot;chev\&quot;);&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.OnePlantedLine_TurnsItsGuardRed(&quot;G-I&quot;,&quot;Assets/Framework/Services/Runtime/Ui/Path/PathListView.cs&quot;,&quot;var i = new TsIcon(\&quot;chev\&quot;);&quot;)" methodname="OnePlantedLine_TurnsItsGuardRed" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="156216228" result="Passed" start-time="2026-12-21 14:51:32Z" end-time="2026-12-21 14:51:32Z" duration="0.015947" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7872" name="OnePlantedLine_TurnsItsGuardRed(&quot;G-C&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;x.style.backgroundColor = c;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.OnePlantedLine_TurnsItsGuardRed(&quot;G-C&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;x.style.backgroundColor = c;&quot;)" methodname="OnePlantedLine_TurnsItsGuardRed" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1858331740" result="Passed" start-time="2026-12-21 14:51:32Z" end-time="2026-12-21 14:51:32Z" duration="0.001923" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7873" name="OnePlantedLine_TurnsItsGuardRed(&quot;G-C&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;string s = \&quot;&lt;color=#FFF&gt;\&quot;;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.OnePlantedLine_TurnsItsGuardRed(&quot;G-C&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;string s = \&quot;&lt;color=#FFF&gt;\&quot;;&quot;)" methodname="OnePlantedLine_TurnsItsGuardRed" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="616737706" result="Passed" start-time="2026-12-21 14:51:32Z" end-time="2026-12-21 14:51:32Z" duration="0.001774" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7874" name="OnePlantedLine_TurnsItsGuardRed(&quot;G-P&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;x.generateVisualContent += Draw;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.OnePlantedLine_TurnsItsGuardRed(&quot;G-P&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;x.generateVisualContent += Draw;&quot;)" methodname="OnePlantedLine_TurnsItsGuardRed" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="118592570" result="Passed" start-time="2026-12-21 14:51:32Z" end-time="2026-12-21 14:51:32Z" duration="0.004706" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7875" name="OnePlantedLine_TurnsItsGuardRed(&quot;G-H&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;x.AddToClassList(\&quot;md-x__head\&quot;);&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.OnePlantedLine_TurnsItsGuardRed(&quot;G-H&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;x.AddToClassList(\&quot;md-x__head\&quot;);&quot;)" methodname="OnePlantedLine_TurnsItsGuardRed" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1304215921" result="Passed" start-time="2026-12-21 14:51:32Z" end-time="2026-12-21 14:51:32Z" duration="0.002179" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7876" name="OnePlantedLine_TurnsItsGuardRed(&quot;G-H&quot;,&quot;Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsPanel.cs&quot;,&quot;var x = new TsIconButton(\&quot;close\&quot;, \&quot;glass\&quot;, \&quot;s\&quot;);&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.OnePlantedLine_TurnsItsGuardRed(&quot;G-H&quot;,&quot;Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsPanel.cs&quot;,&quot;var x = new TsIconButton(\&quot;close\&quot;, \&quot;glass\&quot;, \&quot;s\&quot;);&quot;)" methodname="OnePlantedLine_TurnsItsGuardRed" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="2134457041" result="Passed" start-time="2026-12-21 14:51:32Z" end-time="2026-12-21 14:51:32Z" duration="0.000837" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7877" name="OnePlantedLine_TurnsItsGuardRed(&quot;G-I&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;var i = new TsIcon(\&quot;chev\&quot;);&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.OnePlantedLine_TurnsItsGuardRed(&quot;G-I&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;var i = new TsIcon(\&quot;chev\&quot;);&quot;)" methodname="OnePlantedLine_TurnsItsGuardRed" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="278630656" result="Passed" start-time="2026-12-21 14:51:32Z" end-time="2026-12-21 14:51:32Z" duration="0.071879" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7878" name="OnePlantedLine_TurnsItsGuardRed(&quot;G-I&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;var i = CardIcons.Create();&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.OnePlantedLine_TurnsItsGuardRed(&quot;G-I&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;var i = CardIcons.Create();&quot;)" methodname="OnePlantedLine_TurnsItsGuardRed" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="60082371" result="Passed" start-time="2026-12-21 14:51:32Z" end-time="2026-12-21 14:51:32Z" duration="0.063673" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7879" name="OnePlantedLine_TurnsItsGuardRed(&quot;G-I&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;var i = new TsIcon(\&quot;down\&quot;);&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.OnePlantedLine_TurnsItsGuardRed(&quot;G-I&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;var i = new TsIcon(\&quot;down\&quot;);&quot;)" methodname="OnePlantedLine_TurnsItsGuardRed" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="36737596" result="Passed" start-time="2026-12-21 14:51:32Z" end-time="2026-12-21 14:51:32Z" duration="0.068559" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7880" name="OnePlantedLine_TurnsItsGuardRed(&quot;G-I&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;var s = \&quot;✦\&quot;;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.OnePlantedLine_TurnsItsGuardRed(&quot;G-I&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;var s = \&quot;✦\&quot;;&quot;)" methodname="OnePlantedLine_TurnsItsGuardRed" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="748004131" result="Passed" start-time="2026-12-21 14:51:32Z" end-time="2026-12-21 14:51:33Z" duration="0.064568" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7881" name="OnePlantedLine_TurnsItsGuardRed(&quot;G-I&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;char c = '→';&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.OnePlantedLine_TurnsItsGuardRed(&quot;G-I&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;char c = '→';&quot;)" methodname="OnePlantedLine_TurnsItsGuardRed" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="345457635" result="Passed" start-time="2026-12-21 14:51:33Z" end-time="2026-12-21 14:51:33Z" duration="0.063285" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7882" name="OnePlantedLine_TurnsItsGuardRed(&quot;G-I&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;_kindIcon.style.backgroundImage = new StyleBackground(s);&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.OnePlantedLine_TurnsItsGuardRed(&quot;G-I&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;_kindIcon.style.backgroundImage = new StyleBackground(s);&quot;)" methodname="OnePlantedLine_TurnsItsGuardRed" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="766014640" result="Passed" start-time="2026-12-21 14:51:33Z" end-time="2026-12-21 14:51:33Z" duration="0.064113" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7883" name="OnePlantedLine_TurnsItsGuardRed(&quot;G-I&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;var i = new TsIcon(\&quot;nosuchdrawing\&quot;);&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.OnePlantedLine_TurnsItsGuardRed(&quot;G-I&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;var i = new TsIcon(\&quot;nosuchdrawing\&quot;);&quot;)" methodname="OnePlantedLine_TurnsItsGuardRed" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1576927286" result="Passed" start-time="2026-12-21 14:51:33Z" end-time="2026-12-21 14:51:33Z" duration="0.063250" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7884" name="OnePlantedLine_TurnsItsGuardRed(&quot;G-I&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;var b = new TsIconButton(\&quot;nosuchdrawing\&quot;, \&quot;glass\&quot;, \&quot;s\&quot;);&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.OnePlantedLine_TurnsItsGuardRed(&quot;G-I&quot;,&quot;Assets/Framework/Media/Runtime/Page/MediaItemPage.cs&quot;,&quot;var b = new TsIconButton(\&quot;nosuchdrawing\&quot;, \&quot;glass\&quot;, \&quot;s\&quot;);&quot;)" methodname="OnePlantedLine_TurnsItsGuardRed" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="765448071" result="Passed" start-time="2026-12-21 14:51:33Z" end-time="2026-12-21 14:51:33Z" duration="0.061310" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7885" name="OnePlantedLine_TurnsItsGuardRed(&quot;G-T&quot;,&quot;Assets/Framework/Services/Runtime/Ui/Components/Buttons/TsButton.cs&quot;,&quot;private const float Gap = 6f;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.OnePlantedLine_TurnsItsGuardRed(&quot;G-T&quot;,&quot;Assets/Framework/Services/Runtime/Ui/Components/Buttons/TsButton.cs&quot;,&quot;private const float Gap = 6f;&quot;)" methodname="OnePlantedLine_TurnsItsGuardRed" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="526051072" result="Passed" start-time="2026-12-21 14:51:33Z" end-time="2026-12-21 14:51:33Z" duration="0.002269" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7886" name="OnePlantedLine_TurnsItsGuardRed(&quot;G-T&quot;,&quot;Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsHalo.cs&quot;,&quot;private const float GlowAlpha = 0.3f;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.OnePlantedLine_TurnsItsGuardRed(&quot;G-T&quot;,&quot;Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsHalo.cs&quot;,&quot;private const float GlowAlpha = 0.3f;&quot;)" methodname="OnePlantedLine_TurnsItsGuardRed" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="177987478" result="Passed" start-time="2026-12-21 14:51:33Z" end-time="2026-12-21 14:51:33Z" duration="0.003452" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7887" name="OnePlantedLine_TurnsItsGuardRed(&quot;G-T&quot;,&quot;Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsHalo.cs&quot;,&quot;p.lineWidth = 2f;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.OnePlantedLine_TurnsItsGuardRed(&quot;G-T&quot;,&quot;Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsHalo.cs&quot;,&quot;p.lineWidth = 2f;&quot;)" methodname="OnePlantedLine_TurnsItsGuardRed" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="2058716387" result="Passed" start-time="2026-12-21 14:51:33Z" end-time="2026-12-21 14:51:33Z" duration="0.003328" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7888" name="OnePlantedLine_TurnsItsGuardRed(&quot;G-T&quot;,&quot;Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsHalo.cs&quot;,&quot;float w = theme.TryPixels(T, out var v) ? v : 2f;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.OnePlantedLine_TurnsItsGuardRed(&quot;G-T&quot;,&quot;Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsHalo.cs&quot;,&quot;float w = theme.TryPixels(T, out var v) ? v : 2f;&quot;)" methodname="OnePlantedLine_TurnsItsGuardRed" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="337524548" result="Passed" start-time="2026-12-21 14:51:33Z" end-time="2026-12-21 14:51:33Z" duration="0.003081" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7889" name="OnePlantedLine_TurnsItsGuardRed(&quot;G-T&quot;,&quot;Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsHalo.cs&quot;,&quot;var c = new Color(1f, 0.8f, 0.2f);&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.OnePlantedLine_TurnsItsGuardRed(&quot;G-T&quot;,&quot;Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsHalo.cs&quot;,&quot;var c = new Color(1f, 0.8f, 0.2f);&quot;)" methodname="OnePlantedLine_TurnsItsGuardRed" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1768449634" result="Passed" start-time="2026-12-21 14:51:33Z" end-time="2026-12-21 14:51:33Z" duration="0.003034" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7890" name="OnePlantedLine_TurnsItsGuardRed(&quot;G-T&quot;,&quot;Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsHalo.cs&quot;,&quot;p.strokeColor = Color.white;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.OnePlantedLine_TurnsItsGuardRed(&quot;G-T&quot;,&quot;Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsHalo.cs&quot;,&quot;p.strokeColor = Color.white;&quot;)" methodname="OnePlantedLine_TurnsItsGuardRed" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1369065316" result="Passed" start-time="2026-12-21 14:51:33Z" end-time="2026-12-21 14:51:33Z" duration="0.003215" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7891" name="OnePlantedLine_TurnsItsGuardRed(&quot;G-T&quot;,&quot;Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsHalo.cs&quot;,&quot;private static readonly GlowLook Lit = new(0.42f);&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.OnePlantedLine_TurnsItsGuardRed(&quot;G-T&quot;,&quot;Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsHalo.cs&quot;,&quot;private static readonly GlowLook Lit = new(0.42f);&quot;)" methodname="OnePlantedLine_TurnsItsGuardRed" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="343441680" result="Passed" start-time="2026-12-21 14:51:33Z" end-time="2026-12-21 14:51:33Z" duration="0.003654" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="7892" name="OnePlantedLine_TurnsItsGuardRed(&quot;G-T&quot;,&quot;Assets/Framework/Services/LookKit/TileRow.cs&quot;,&quot;private const float PetalAlpha = 0.5f;&quot;)" fullname="TileStories.Editor.Tests.KitUseGuardTests.OnePlantedLine_TurnsItsGuardRed(&quot;G-T&quot;,&quot;Assets/Framework/Services/LookKit/TileRow.cs&quot;,&quot;private const float PetalAlpha = 0.5f;&quot;)" methodname="OnePlantedLine_TurnsItsGuardRed" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="43887022" result="Passed" start-time="2026-12-21 14:51:33Z" end-time="2026-12-21 14:51:33Z" duration="0.002900" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="7932" name="TheKit_HasOneHead_TheTopBar" fullname="TileStories.Editor.Tests.KitUseGuardTests.TheKit_HasOneHead_TheTopBar" methodname="TheKit_HasOneHead_TheTopBar" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1743588069" result="Passed" start-time="2026-12-21 14:51:33Z" end-time="2026-12-21 14:51:33Z" duration="0.001555" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="7933" name="TheLevel1FacePainters_AndTheDemo_HoldNoFaceLiteral" fullname="TileStories.Editor.Tests.KitUseGuardTests.TheLevel1FacePainters_AndTheDemo_HoldNoFaceLiteral" methodname="TheLevel1FacePainters_AndTheDemo_HoldNoFaceLiteral" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="918766835" result="Passed" start-time="2026-12-21 14:51:33Z" end-time="2026-12-21 14:51:33Z" duration="0.024747" asserts="0">
+                <properties>
+                  <property name="Category" value="Core" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="7946" name="TheLevel2LinePainters_AndTheDemo_HoldNoLineLiteral" fullname="TileStories.Editor.Tests.KitUseGuardTests.TheLevel2LinePainters_AndTheDemo_HoldNoLineLiteral" methodname="TheLevel2LinePainters_AndTheDemo_HoldNoLineLiteral" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="159990988" result="Passed" start-time="2026-12-21 14:51:33Z" end-time="2026-12-21 14:51:33Z" duration="0.068500" asserts="0">
+                <properties>
+                  <property name="Category" value="Core" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="7961" name="TheLevel3Elements_WearTheirPick_HoldNoFaceOrEdgeColourOfTheirOwn" fullname="TileStories.Editor.Tests.KitUseGuardTests.TheLevel3Elements_WearTheirPick_HoldNoFaceOrEdgeColourOfTheirOwn" methodname="TheLevel3Elements_WearTheirPick_HoldNoFaceOrEdgeColourOfTheirOwn" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1534970916" result="Passed" start-time="2026-12-21 14:51:33Z" end-time="2026-12-21 14:51:33Z" duration="0.015819" asserts="0">
+                <properties>
+                  <property name="Category" value="Core" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="7976" name="TheLevel4Components_WearTheirPicks_HoldLayoutOnly" fullname="TileStories.Editor.Tests.KitUseGuardTests.TheLevel4Components_WearTheirPicks_HoldLayoutOnly" methodname="TheLevel4Components_WearTheirPicks_HoldLayoutOnly" classname="TileStories.Editor.Tests.KitUseGuardTests" runstate="Runnable" seed="1304811492" result="Passed" start-time="2026-12-21 14:51:33Z" end-time="2026-12-21 14:51:33Z" duration="0.061063" asserts="0">
+                <properties>
+                  <property name="Category" value="Core" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="5655" name="MediaKitRuleTests" fullname="TileStories.Editor.Tests.MediaKitRuleTests" classname="TileStories.Editor.Tests.MediaKitRuleTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-21 14:51:33Z" end-time="2026-12-21 14:51:33Z" duration="0.013399" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="Media" />
+              </properties>
+              <test-case id="5661" name="ABlocksCaptions_OwnOnOrOff_ElseTheKits" fullname="TileStories.Editor.Tests.MediaKitRuleTests.ABlocksCaptions_OwnOnOrOff_ElseTheKits" methodname="ABlocksCaptions_OwnOnOrOff_ElseTheKits" classname="TileStories.Editor.Tests.MediaKitRuleTests" runstate="Runnable" seed="118324042" result="Passed" start-time="2026-12-21 14:51:33Z" end-time="2026-12-21 14:51:33Z" duration="0.000588" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="5662" name="ABlocksSpeeds_OwnPreset_ElseTheKits" fullname="TileStories.Editor.Tests.MediaKitRuleTests.ABlocksSpeeds_OwnPreset_ElseTheKits" methodname="ABlocksSpeeds_OwnPreset_ElseTheKits" classname="TileStories.Editor.Tests.MediaKitRuleTests" runstate="Runnable" seed="712331098" result="Passed" start-time="2026-12-21 14:51:33Z" end-time="2026-12-21 14:51:33Z" duration="0.001650" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="5663" name="BestOfAutoplayAndHandDemo_OnByDefault_TheWallsOffWins" fullname="TileStories.Editor.Tests.MediaKitRuleTests.BestOfAutoplayAndHandDemo_OnByDefault_TheWallsOffWins" methodname="BestOfAutoplayAndHandDemo_OnByDefault_TheWallsOffWins" classname="TileStories.Editor.Tests.MediaKitRuleTests" runstate="Runnable" seed="462199286" result="Passed" start-time="2026-12-21 14:51:33Z" end-time="2026-12-21 14:51:33Z" duration="0.002262" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="5658" name="ColumnsAreClamped_AndWorldBreaksNeedTwoValues" fullname="TileStories.Editor.Tests.MediaKitRuleTests.ColumnsAreClamped_AndWorldBreaksNeedTwoValues" methodname="ColumnsAreClamped_AndWorldBreaksNeedTwoValues" classname="TileStories.Editor.Tests.MediaKitRuleTests" runstate="Runnable" seed="1774265966" result="Passed" start-time="2026-12-21 14:51:33Z" end-time="2026-12-21 14:51:33Z" duration="0.001951" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="5657" name="NoFiles_GiveTheFrameworksValues_ForEveryField" fullname="TileStories.Editor.Tests.MediaKitRuleTests.NoFiles_GiveTheFrameworksValues_ForEveryField" methodname="NoFiles_GiveTheFrameworksValues_ForEveryField" classname="TileStories.Editor.Tests.MediaKitRuleTests" runstate="Runnable" seed="179075816" result="Passed" start-time="2026-12-21 14:51:33Z" end-time="2026-12-21 14:51:33Z" duration="0.001452" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="5659" name="PointLabel_AndFullControls_ResolveThroughTheLayers_EmptyIsEntryAndTwoSeconds_SecondsClamped" fullname="TileStories.Editor.Tests.MediaKitRuleTests.PointLabel_AndFullControls_ResolveThroughTheLayers_EmptyIsEntryAndTwoSeconds_SecondsClamped" methodname="PointLabel_AndFullControls_ResolveThroughTheLayers_EmptyIsEntryAndTwoSeconds_SecondsClamped" classname="TileStories.Editor.Tests.MediaKitRuleTests" runstate="Runnable" seed="1140848338" result="Passed" start-time="2026-12-21 14:51:33Z" end-time="2026-12-21 14:51:33Z" duration="0.001153" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="5656" name="TheBriefsKit_ColumnsFromThisWall_SubrowFromTheAppTab_TheRestFromTheFramework" fullname="TileStories.Editor.Tests.MediaKitRuleTests.TheBriefsKit_ColumnsFromThisWall_SubrowFromTheAppTab_TheRestFromTheFramework" methodname="TheBriefsKit_ColumnsFromThisWall_SubrowFromTheAppTab_TheRestFromTheFramework" classname="TileStories.Editor.Tests.MediaKitRuleTests" runstate="Runnable" seed="1225175145" result="Passed" start-time="2026-12-21 14:51:33Z" end-time="2026-12-21 14:51:33Z" duration="0.000915" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="5660" name="TheResolvedValues_AreCopies_NeverTheFilesOwnLists" fullname="TileStories.Editor.Tests.MediaKitRuleTests.TheResolvedValues_AreCopies_NeverTheFilesOwnLists" methodname="TheResolvedValues_AreCopies_NeverTheFilesOwnLists" classname="TileStories.Editor.Tests.MediaKitRuleTests" runstate="Runnable" seed="499096029" result="Passed" start-time="2026-12-21 14:51:33Z" end-time="2026-12-21 14:51:33Z" duration="0.000530" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 4 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

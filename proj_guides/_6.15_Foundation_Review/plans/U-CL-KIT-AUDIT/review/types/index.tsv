@@ -1,6 +1,6 @@
 type	shown	all	rows
 (sheet number)	7	7	parts0-001,parts0-005,parts0-012,parts0-018,parts0-020,parts0-021,parts0-030
-FullBalloonView	8	20	ontap0-044,ontap0-046,ontap0-043,ontap0-037,ontap0-034,ontap0-036,ontap0-038,ontap0-040
+FullBalloonView	8	20	ontap0-044,ontap0-046,ontap0-040,ontap0-043,ontap0-049,ontap0-037,ontap0-034,ontap0-036
 GuidePanelView	8	29	chat0-013,chat0-014,chat0-015,chat0-016,chat0-018,chat0-020,card0-004,card0-005
 SubRowView	8	43	media1-035,bars2-000,media0-035,media1-045,bars2-015,media0-037,media1-037,media0-036
 TsAvatarButton	7	7	card0-012,cta0-000,item0-035,item1-035,chat0-021,cards0-031,cta0-001
@@ -8,7 +8,7 @@ TsBadge	3	3	chat0-011,parts0-004,chat0-012
 TsBubble	8	9	chat0-031,chat0-034,chat0-036,chat0-037,chat0-033,chat0-035,chat0-032,chat0-024
 TsButton	8	42	cards0-041,ontap0-017,cta0-002,alerts0-008,controls0-043,bars1-008,ontap0-014,media0-014
 TsChevron	8	22	item0-007,item1-007,controls0-004,media0-006,media1-006,media1-046,bars2-001,item0-008
-TsChip	8	8	chat0-043,card0-024,card0-026,card0-027,chat0-042,chat0-040,card0-025,chat0-041
+TsChip	8	8	card0-024,card0-026,card0-027,chat0-042,chat0-040,card0-025,chat0-043,chat0-041
 TsChipRow	3	5	chat0-038,card0-054,card0-058
 TsChoice	8	18	cards0-030,cards0-036,cards0-007,cards0-014,cards0-039,cards0-032,cards0-040,cards0-033
 TsComet	2	2	chat0-017,card0-008
@@ -30,6 +30,7 @@ TsPanelBar	5	5	item0-000,item1-000,controls0-000,media0-000,media1-000
 TsPeriodKey	5	5	media0-037,media0-036,bars2-021,bars2-020,bars2-019
 TsProgress	1	1	cards1-014
 TsReadAlong	1	1	chat0-037
+TsRing	4	5	media1-103,media1-008,media1-009,media1-104
 TsRoughFrame	5	5	card0-051,bars2-027,bars0-000,alerts0-013,bars2-028
 TsSegmented	8	20	cards0-020,cards0-024,controls0-008,media0-011,media1-011,cards0-021,cards0-022,controls0-009
 TsShowFrame	1	1	parts0-019

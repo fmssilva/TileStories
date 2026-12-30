@@ -100,7 +100,7 @@ namespace TileStories.Card
             Gap.style.display = WashRule.Drawn(style.Start) && shown ? DisplayStyle.Flex : DisplayStyle.None;
 
             Wash.Show(style.Start, family, ToneOf(style.Colour), style.Intensity, style.TintDepth, position % 2 == 1);
-            Divider.Colour = Wash.TintToken;
+            Divider.Ink = Wash.TintToken;
             Progress = Reveals ? 0f : 1f;
             ApplyReveal();
         }

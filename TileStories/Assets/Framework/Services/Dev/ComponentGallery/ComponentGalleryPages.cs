@@ -20,7 +20,7 @@ namespace TileStories.DevTools
                 case ComponentGalleryHarness.Page.Assent: return Consent(TileStories.Services.ConsentStep.Assent);
                 case ComponentGalleryHarness.Page.Camera: return Camera(false);
                 case ComponentGalleryHarness.Page.CameraOff: return Camera(true);
-                case ComponentGalleryHarness.Page.Controls: return Controls();
+                case ComponentGalleryHarness.Page.Controls: return Controls(backdrop);
                 case ComponentGalleryHarness.Page.Lists: return Lists(backdrop);
                 case ComponentGalleryHarness.Page.Talk: return Talk(backdrop);
                 case ComponentGalleryHarness.Page.Overlays: return Overlays(backdrop);
@@ -48,7 +48,7 @@ namespace TileStories.DevTools
                 case ComponentGalleryHarness.Page.TplForm: return ComponentGalleryTemplates.Form(backdrop);
                 case ComponentGalleryHarness.Page.TplAr: return ComponentGalleryTemplates.Ar(backdrop);
                 case ComponentGalleryHarness.Page.Marks: return ComponentGalleryMarks.Build(backdrop);
-                case ComponentGalleryHarness.Page.CardMarks: return ComponentGalleryMarks.Card();
+                case ComponentGalleryHarness.Page.CardMarks: return ComponentGalleryMarks.Card(backdrop);
                 default: return Kit(backdrop);
             }
         }
@@ -65,7 +65,7 @@ namespace TileStories.DevTools
         {
             var head = new TsText(title, "eyebrow");
             head.AddToClassList("cg-section__title");
-            var s = El("cg-section", head);
+            var s = El("cg-section", new TsDivider(), head); // the kit's hairline between sections, never a border of the gallery's own
             foreach (var k in kids) s.Add(k);
             return s;
         }
@@ -91,7 +91,7 @@ namespace TileStories.DevTools
 
         private static VisualElement Downloads(Texture2D backdrop)
         {
-            var page = Page();
+            var page = Page(backdrop);
             var states = new (string Under, string Full, double Got, long? Free)[]
             {
                 ("Not on the phone: Download", "none", 0, null), ("Waiting for Wi-Fi", "waiting", 0, null), ("Downloading", "loading", 0.4, null),
@@ -117,10 +117,12 @@ namespace TileStories.DevTools
             return new PackService(installed ? new InstalledPackSource() : (IPackSource)new StandInPackSource(), () => NetState.Wifi, new GalleryFreeSpace(free), () => store);
         }
 
+        // Settings › Downloads on the kit's one glass (TsPanel) over the wall, never a plate that wears its own surface
         private static VisualElement Plate(PackService pack)
         {
-            var plate = El(DownloadsView.Block + "-plate cg-wide");
-            TsSurface.Wear(plate);
+            var plate = new TsPanel();
+            plate.AddToClassList(DownloadsView.Block + "-plate");
+            plate.AddToClassList("cg-wide");
             plate.Add(new DownloadsView(() => pack) { First = true });
             return plate;
         }
@@ -133,8 +135,7 @@ namespace TileStories.DevTools
 
         private static VisualElement Kit(Texture2D backdrop)
         {
-            var scroll = new TsScroll();
-            scroll.AddToClassList("cg-page");
+            var scroll = Page(backdrop);
             var main = new TsButton("Open the story");
             var pressed = new TsButton("Open the story") { ShowPressed = true };
             var disabled = new TsButton("Open the story");
@@ -182,28 +183,26 @@ namespace TileStories.DevTools
             solid.Add(new TsText("Before you start", "eyebrow"));
             solid.Add(new TsText("The panel: the one glass", "heading"));
             solid.Add(new TsText("It holds a block of content on the panel ground.", "body"));
-            var nested = new TsPanel("nested");
+            var nested = new TsPanel(); // a panel in a panel: the kit draws its raised effect by itself
             nested.Add(new TsText("Nested: the raised effect on the panel's glass", "caption"));
             solid.Add(nested);
             scroll.Add(Section("Surfaces", solid));
 
             var messages = new List<VisualElement>();
-            foreach (string look in TsNotice.Looks)
-            {
-                var banner = new TsNotice("You are offline: the stories you saved still play.", "system", "warn") { Icon = TsIcons.Cloud, Sub = "What you send goes later.", Wide = true, Look = look };
-                banner.AddAction("OK", null);
-                messages.Add(Labeled(look, banner));
-                messages.Add(Row(new TsNotice("Offline", "system", "warn") { Icon = TsIcons.Cloud, Compact = true, Tapped = () => { }, Look = look },
-                    new TsNotice("Saved to your album.", "system", "ok") { Icon = TsIcons.Check, Look = look },
-                    new TsNotice("Getting the wall ready", "system", "info") { Look = look }));
-            }
+            var banner = new TsNotice("You are offline: the stories you saved still play.", "system", "warn") { Icon = TsIcons.Cloud, Sub = "What you send goes later.", Wide = true };
+            banner.AddAction("OK", null);
+            messages.Add(banner);
+            messages.Add(Row(new TsNotice("Offline", "system", "warn") { Icon = TsIcons.Cloud, Compact = true, Tapped = () => { } },
+                new TsNotice("Saved to your album.", "system", "ok") { Icon = TsIcons.Check },
+                new TsNotice("Getting the wall ready", "system", "info")));
             var offer = new TsNotice("Take the visit with you?", "toast") { Sub = "Download it now and it works even without a network.", Stack = true, Wide = true };
-            offer.AddAction("Download", null, "main");
+            offer.AddAction("Download", null, TsButton.MainAct);
             offer.AddAction("Not now", null);
             messages.Add(offer);
             messages.Add(new TsNotice("Tap a tile to hear its story.", "toast"));
             messages.Add(Row(new TsDots(3, 1), new TsTiles(), new TsSpinner()));
             scroll.Add(Section("Messages", messages.ToArray()));
+            scroll.Add(ComponentGalleryOptions.Notices());
 
             var list = new TsChoice("list");
             list.AddOption("Expert", "Dates, sources and the details", "expert");
@@ -233,10 +232,14 @@ namespace TileStories.DevTools
             return scroll;
         }
 
-        private static ScrollView Page()
+        // a demo page over the wall, its glass source behind the scroll (fixed, as the camera behind the app): every panel, notice, field
+        // and chip on it sees what it sits on, as in the app; never a page on a bare ground
+        internal static TsScroll Page(Texture2D backdrop)
         {
             var scroll = new TsScroll();
             scroll.AddToClassList("cg-page");
+            scroll.hierarchy.Insert(0, ComponentGalleryHelpers.Wall(backdrop));
+            scroll.hierarchy.Insert(1, new TsBackdrop(TsBackdrop.Words, null) { Grounded = true }); // the app page's one glass ground over the wall
             return scroll;
         }
 
@@ -263,17 +266,13 @@ namespace TileStories.DevTools
             return shot;
         }
 
-        private static string SegmentPick(VisualElement under) => under.ClassListContains("ts-style-balloons") ? "fill" : "thumb";
-
-        private static VisualElement Controls()
+        private static VisualElement Controls(Texture2D backdrop)
         {
-            var page = Page();
+            var page = Page(backdrop);
             var three = new TsSegmented(new[] { "Then", "Both", "Now" }, 1);
             var two = new TsSegmented(new[] { "Light", "Dark" }, 0);
             var longWords = new TsSegmented(new[] { "Portugu\u00eas (Portugal)", "Phone", "English" }, 0);
             var list = new TsSegmented(new[] { "Internacionaliza\u00e7\u00e3o", "Phone", "English" }, 0);
-            foreach (var seg in new[] { three, two, longWords, list })
-                seg.RegisterCallback<AttachToPanelEvent>(e => ((TsSegmented)e.target).Selected = SegmentPick(Root((VisualElement)e.target)));
             var marks = new TsSlider("Your guess", 0.46f, v => "1684");
             marks.Marks("1500", "1800", 0.64f, "1755");
             page.Add(Section("Controls",
@@ -289,15 +288,9 @@ namespace TileStories.DevTools
             return page;
         }
 
-        private static VisualElement Root(VisualElement e)
-        {
-            for (var p = e; p != null; p = p.parent) if (p.ClassListContains(ThemeController.AppClass)) return p;
-            return e;
-        }
-
         private static VisualElement Lists(Texture2D backdrop)
         {
-            var page = Page();
+            var page = Page(backdrop);
             var scroll = new TsChipRow();
             string[] words = { "Story", "Media", "Guides", "Play", "Visit", "History", "Family", "Art", "Who built it?", "Why here?" };
             for (int i = 0; i < words.Length; i++) scroll.Add(new TsChip(words[i], "filter", i == 0));
@@ -322,29 +315,33 @@ namespace TileStories.DevTools
 
         private static VisualElement Talk(Texture2D backdrop)
         {
-            var page = Page();
+            var page = Page(backdrop);
+            // each bubble where the app shows it: the tip over the world, the conversation in the guide panel (GuidePanelView.DrawThread)
+            var tip = Picture(backdrop);
+            tip.Add(new TsBubble("Tap a tile to hear its story.", "down"));
             page.Add(Section("Talk",
                 new TsText("Bubble", "title"),
-                new TsText("Tail down (one size)", "caption"),
-                new TsBubble("Tap a tile to hear its story.", "down"),
-                new TsText("A conversation: the visitor's words (Mine), the guide's, a note with its picture", "caption"),
-                new TsBubble("What is the tower on the left?", "none") { Mine = true, Unsigned = true },
-                new TsBubble("That is the King's Tower, built around 1580.", "none"),
-                new TsBubble("Showed you: the gallery", "none") { Note = true, Unsigned = true, Picture = backdrop }));
+                new TsText("Tail down (one size), over the world", "caption"), tip,
+                new TsText("A conversation in the guide panel: the visitor's words (Mine), the guide's, a note with its picture", "caption"),
+                GuidePanel(backdrop, AskBar(), thread: new System.Collections.Generic.List<TileStories.Guide.GuideThread.Line>
+                {
+                    new(TileStories.Guide.GuideThread.Kind.Visitor, "What is the tower on the left?", null),
+                    new(TileStories.Guide.GuideThread.Kind.Guide, "That is the King's Tower, built around 1580.", null),
+                    new(TileStories.Guide.GuideThread.Kind.Showed, "the gallery", backdrop),
+                })));
             return page;
         }
 
         private static VisualElement PageBars(Texture2D backdrop)
         {
-            var page = Page();
+            var page = Page(backdrop);
             var gradient = Picture(backdrop, "cg-shot cg-shot--top");
             gradient.Add(Titled("Ribeira Palace", "back", "close", TsTopBar.Large));
             var capsule = Picture(backdrop, "cg-shot cg-shot--top");
-            capsule.AddToClassList(TsTopBar.HostClass);
-            var capsuleHead = Head();
-            capsuleHead.Path.Use(() => new DemoPathRouter("Ribeira Palace", "Stories"));
-            capsuleHead.SetLook(false, true); // the card at Half, as CardFlowHeader.Show sets it: the path's capsule over the picture
-            capsule.Add(capsuleHead);
+            var card = new TileStories.Card.CardFlowHeader(capsule, () => { }); // the card's own head at Half: the path's capsule over the picture (demo = app)
+            card.SetTitle("The royal procession");
+            card.Bar.Path.Use(() => new DemoPathRouter("Ribeira Palace", "Stories"));
+            card.Show(true, TileStories.Card.CardFlowRule.Place.Half);
             var opaque = OnPage(backdrop, false, "The royal procession", null);
             var bottom = Picture(backdrop, "cg-shot cg-shot--foot");
             bottom.Add(new TsPanelBar(Row(new TsIconButton(TsIcons.FullScreen) { Minor = true }), side: TsPanelBar.Bottom));
@@ -390,9 +387,9 @@ namespace TileStories.DevTools
             {
                 top,
                 Section("Bars (AT-66, NB-101): the card bar at rest and each group chosen; the main bar at rest and Explore chosen", GroupBars()),
-                Section("Hand line (AT-64): bold CTA, normal button, normal panel; a solid panel with a raised well (E6)",
-                    Row(Labeled("CTA bold", new TsButton("Start")), Labeled("Normal", new TsButton("Later", "outline"))),
-                    Row(Labeled("Glass", new TsButton("Map", "glass")), Labeled("Disc", new TsIconButton(TsIcons.Search)), Labeled("Main disc", new TsIconButton(TsIcons.Play, "main"))),
+                Section("Hand line (AT-64): the main act, the secondary act, normal panel; a solid panel with a raised well (E6)",
+                    Row(Labeled("Main act", new TsButton("Start")), Labeled("Secondary act", new TsButton("Later") { Act = TsButton.SecondaryAct })),
+                    Row(Labeled("Disc", new TsIconButton(TsIcons.Search)), Labeled("Main disc", new TsIconButton(TsIcons.Play) { Act = TsIconButton.MainAct })),
                     panel),
             };
         }
@@ -520,7 +517,7 @@ namespace TileStories.DevTools
         {
             var wall = Picture(backdrop, "cg-shot cg-shot--top");
             wall.name = "cg-scroll-world";
-            var dock = new TsSheet(true) { name = "cg-scroll-dock", BlockCm = _ => 6f };
+            var dock = new TsSheet(true) { name = "cg-scroll-dock" };
             var page = new TsScrollPage("cg-scroll-page", "Media", 6);
             var rows = new[] { ("Ribeira Palace", "12 things to see", "grid"), ("The great earthquake", "1 November 1755", "clock"), ("The new square", "Pombaline", "compass") };
             var slots = new List<WorldSlot>();
@@ -545,7 +542,7 @@ namespace TileStories.DevTools
 
         private static VisualElement PageMarks(Texture2D backdrop)
         {
-            var page = Page();
+            var page = Page(backdrop);
             page.Add(Section("Chevron: Primary, Secondary",
                 Row(Labeled("Primary", new TsChevron(TsChevron.Down)), Labeled("Up", new TsChevron(TsChevron.Up)),
                     Labeled("Secondary", new TsChevron(TsChevron.Down, TsChevron.Secondary)))));
@@ -588,7 +585,7 @@ namespace TileStories.DevTools
 
         private static VisualElement Overlays(Texture2D backdrop)
         {
-            var page = Page();
+            var page = Page(backdrop);
             var onPage = OnPage(backdrop, false, "Ribeira Palace", h => h.Form = TsTopBar.Large, new TsText("For about 250 years the kings of Portugal lived by the river.", "body"));
             var overPic = Picture(backdrop, "cg-shot cg-shot--top");
             overPic.Add(Titled("", "close", "settings", TsTopBar.Large));
@@ -607,7 +604,7 @@ namespace TileStories.DevTools
 
         private static VisualElement Media(Texture2D backdrop)
         {
-            var page = Page();
+            var page = Page(backdrop);
             var motifs = El("cg-motifs");
             foreach (string m in TsMaskedImage.Motifs)
             {
@@ -624,8 +621,8 @@ namespace TileStories.DevTools
                 new TsText("Plain: cover, contain, stretch; missing (its words); a round crop round a focus (Crop)", "caption"), PlainFrames(backdrop),
                 new TsText("Media tile", "title"),
                 new TsText("A grid's tile: big with its Full disc, a video's Play, a mark; the card's (Size s) with its kind chip", "caption"), MediaTiles(backdrop),
-                new TsText("A mosaic (TsMediaGrid Height best): the big tile and a column of two share its height", "caption"), Mosaic(backdrop),
-                new TsText("A strip (Height cell); a wow row (Height wide), its tile with a Corner disc", "caption"), MosaicRows(backdrop),
+                new TsText("The card's Best of, as the card builds it (its MediaPreviewView over the card gallery's place): the big tile and a column of two", "caption"), BestOf(TileStories.Card.BuiltInBlocks.MediaPreviewBestOf),
+                new TsText("The card's strip; its wow row, the tile with a Corner disc", "caption"), BestOf(TileStories.Card.BuiltInBlocks.MediaPreviewStrip), BestOf(TileStories.Card.BuiltInBlocks.MediaPreviewWow),
                 new TsText("Flush: the tile fills its holder edge to edge, no rounding (a hero's model)", "caption"), FlushTile(backdrop),
                 new TsText("The audio's wide row", "caption"), El("cg-row", MediaTile(backdrop, "wide", t => t.Gallery(false, false, false, "Audio · 2:10", "The bells of the chapel"))),
                 new TsText("Compare", "title"),
@@ -639,7 +636,7 @@ namespace TileStories.DevTools
                 new TsPictureLink(backdrop, "3D", "The palace in 3D"),
                 new TsPictureLink(backdrop, "", "on the wall"),
                 new TsText("Stacked: a place's card in a strip, the picture over its name", "caption"),
-                El("cg-row", new TsPictureLink(backdrop, "", "Castle Keep") { Stacked = true, style = { width = 140 } }),
+                El("cg-row", new TsPictureLink(backdrop, "", "Castle Keep") { Stacked = true }),
                 ComponentGalleryOptions.Surfaces(Materials(backdrop)),
                 new TsText("Content motifs (TsMaskedImage): soft, arch, scallop, cartouche", "caption"), motifs,
                 new TsText("The look's own motif", "caption"), look));
@@ -648,74 +645,72 @@ namespace TileStories.DevTools
 
         private static VisualElement PlainFrames(Texture2D backdrop)
         {
+            // each frame in a thumb cell (the slot a client gives it, sized by the thumb token): the frame never sizes itself here
             var row = El("cg-row cg-row--gap");
             foreach (string fit in TsMediaFrame.Fits)
             {
-                var frame = new TsMediaFrame { Plain = true, Fit = fit, name = "plain-" + fit, style = { width = 96, height = 72 } };
+                var frame = new TsMediaFrame { Plain = true, Fit = fit, name = "plain-" + fit };
                 frame.PlainPicture.style.backgroundImage = backdrop;
-                row.Add(frame);
+                row.Add(El("cg-thumb-cell", frame));
             }
-            var missing = new TsMediaFrame { Plain = true, Missing = true, name = "plain-missing", style = { width = 96, height = 72 } };
+            var missing = new TsMediaFrame { Plain = true, Missing = true, name = "plain-missing" };
             missing.Unavailable.Words = "Picture unavailable";
-            row.Add(missing);
-            var crop = new TsMediaFrame { Plain = true, name = "plain-crop", style = { width = 72, height = 72 } };
-            TsMediaFrame.Thumb(crop, "round", false); // the kit's round crop, never a hand radius
+            row.Add(El("cg-thumb-cell", missing));
+            var crop = new TsMediaFrame { Plain = true, name = "plain-crop" };
+            TsMediaFrame.Thumb(crop);
             crop.PlainPicture.style.backgroundImage = backdrop;
             crop.RegisterCallback<GeometryChangedEvent>(_ => crop.Crop(new Vector2(0.3f, 0.4f), 3f, backdrop != null && backdrop.height > 0 ? (float)backdrop.width / backdrop.height : 1f));
-            row.Add(crop);
+            row.Add(El("cg-thumb-cell", crop));
             return row;
         }
 
-        private static VisualElement Mosaic(Texture2D backdrop)
+        // The card's media preview (best of, strip, wow) through the card's own MediaPreviewView, bound as the card binds it, over the card
+        // gallery's Best of place (CardGalleryDefinitions.BestOfCase): the demo is what the card shows, never a mosaic built by hand
+        private static VisualElement BestOf(string variant)
         {
-            var grid = new TsMediaGrid { Height = "best", name = "mosaic" };
-            var row = grid.AddRow();
-            grid.Place(row, MediaTile(backdrop, "big", null));
-            var column = grid.AddColumn(row);
-            grid.Place(column, MediaTile(backdrop, "square", t => t.ShowChip("Video", "play"), "s"));
-            grid.Place(column, MediaTile(backdrop, "square", null, "s"));
-            foreach (var t in grid.Query<TsMediaTile>().ToList()) t.style.height = StyleKeyword.Null;
-            return grid;
-        }
-
-        private static VisualElement MosaicRows(Texture2D backdrop)
-        {
-            var strip = new TsMediaGrid { Height = "cell", name = "mosaic-strip" };
-            var row = strip.AddRow();
-            for (int i = 0; i < 3; i++) strip.Place(row, MediaTile(backdrop, "square", null, "s"));
-            var wow = new TsMediaGrid { Height = "wide", name = "mosaic-wow" };
-            wow.Place(wow.AddRow(), MediaTile(backdrop, "big", t => t.Corner = TsIcons.Animate));
-            foreach (var t in strip.Query<TsMediaTile>().ToList()) t.style.height = StyleKeyword.Null;
-            foreach (var t in wow.Query<TsMediaTile>().ToList()) t.style.height = StyleKeyword.Null;
-            return El("", strip, wow);
+            var (poi, set) = TileStories.Card.CardGalleryDefinitions.BestOfCase();
+            // as the card picks it: the strip is a poor place's (fewer than PoorBelow media), the wow block names the kind the card adds
+            if (variant == TileStories.Card.BuiltInBlocks.MediaPreviewStrip)
+                set = new TileStories.Media.MediaSet(set.Subject, System.Linq.Enumerable.ToList(System.Linq.Enumerable.Take(set.Items, TileStories.Media.MediaHighlightsRule.PoorBelow - 1)), set.Stages, set.Axis);
+            string key = variant == TileStories.Card.BuiltInBlocks.MediaPreviewWow
+                ? TileStories.Card.BlockStackBuilder.MediaWowKey + "_" + TileStories.Media.MediaHighlightsRule.Blocks(set, 0, "").Extra : "cg-" + variant;
+            var parts = new TileStories.Card.BlockBindContext { Media = new TileStories.Card.CardGalleryMedia(), PlaceMedia = set, Variant = variant };
+            var context = TileStories.Card.CardContextBuilder.Build(parts, poi, null, null, "en", null);
+            var view = new TileStories.Card.MediaPreviewView();
+            view.Root.name = "cg-best-of-" + variant;
+            view.Bind(new TileStories.Data.BlockInstanceData { key = key, kind = TileStories.Card.BuiltInBlocks.MediaPreviewKind, variant = variant }, context);
+            view.Root.RegisterCallback<DetachFromPanelEvent>(_ => view.Unbind());
+            return view.Root;
         }
 
         private static VisualElement FlushTile(Texture2D backdrop)
         {
-            var holder = new VisualElement { name = "flush-holder", style = { width = 200, height = 120 } };
+            var holder = El("cg-flush");
+            holder.name = "flush-holder";
             var tile = new TsMediaTile { Flush = true };
             tile.SetPicture(backdrop);
             holder.Add(tile);
             return holder;
         }
 
-        private static VisualElement MediaTile(Texture2D backdrop, string shape, System.Action<TsMediaTile> form, string size = "m")
+        private static TsMediaTile MediaTile(Texture2D backdrop, string shape, System.Action<TsMediaTile> form, string size = "m")
         {
             var tile = new TsMediaTile { Shape = shape, Size = size };
             tile.SetPicture(backdrop);
             form?.Invoke(tile);
-            if (shape != "wide") tile.style.height = 120;
             return tile;
         }
 
+        // a grid's tiles in a strip (TsMediaGrid Height cell): the grid sizes them, never the page
         private static VisualElement MediaTiles(Texture2D backdrop)
         {
-            var row = El("cg-row cg-row--gap");
-            row.Add(MediaTile(backdrop, "big", t => { t.ShowTag("Playing"); t.Gallery(false, true, true); }));
-            row.Add(MediaTile(backdrop, "square", t => { t.ShowChip("0:55", "play"); t.Gallery(true, false, false); }));
-            row.Add(MediaTile(backdrop, "square", t => { t.Mark = true; t.ShowChip("360", "compass"); t.Stage = true; }));
-            row.Add(MediaTile(backdrop, "square", t => t.ShowChip("3", "animate"), "s"));
-            return row;
+            var grid = new TsMediaGrid { Height = "cell", name = "cg-media-tiles" };
+            var row = grid.AddRow();
+            grid.Place(row, MediaTile(backdrop, "big", t => { t.ShowTag("Playing"); t.Gallery(false, true, true); }));
+            grid.Place(row, MediaTile(backdrop, "square", t => { t.ShowChip("0:55", "play"); t.Gallery(true, false, false); }));
+            grid.Place(row, MediaTile(backdrop, "square", t => { t.Mark = true; t.ShowChip("360", "compass"); t.Stage = true; }));
+            grid.Place(row, MediaTile(backdrop, "square", t => t.ShowChip("3", "animate"), "s"));
+            return grid;
         }
 
         private static VisualElement Compare(Texture2D backdrop)
@@ -747,7 +742,7 @@ namespace TileStories.DevTools
 
         private static VisualElement Nav(Texture2D backdrop)
         {
-            var page = Page();
+            var page = Page(backdrop);
             var overPic = Picture(backdrop);
             overPic.Add(NavBar(1, null, "cg-nav-over-picture"));
             page.Add(Section("Nav",
@@ -767,7 +762,7 @@ namespace TileStories.DevTools
 
         private static VisualElement States(Texture2D backdrop)
         {
-            var page = Page();
+            var page = Page(backdrop);
             VisualElement IconRow(string icon, string role, string words)
             {
                 var row = Row();
@@ -777,21 +772,12 @@ namespace TileStories.DevTools
             }
             var buttons = Row();
             for (int k = 0; k < 4; k++)
-                buttons.Add(new TsButton("Guide", "tonal") { Minor = true, Icon = TsIcons.Sparkles, Role = "guide", Cta = k % 2 == 1, Strong = k >= 2 });
-            var onTap = Picture(backdrop);
-            onTap.style.height = StyleKeyword.Auto;
-            var panel = new TsPanel();
-            panel.Add(Row(new TsIconButton(TsIcons.Sparkles) { Named = true, Role = "guide", Label = "Guide", Cta = true },
-                new TsIconButton(TsIcons.About) { Named = true, Role = "story", Label = "About" },
-                new TsIconButton(TsIcons.Media) { Named = true, Role = "media", Label = "Media", Strong = true },
-                new TsIconButton(TsIcons.Save) { Named = true, Role = "save", Label = "Save" }));
-            onTap.Add(panel);
+                buttons.Add(new TsButton("Guide") { Minor = true, Icon = TsIcons.Sparkles, Role = "guide", Cta = k % 2 == 1, Strong = k >= 2 });
             page.Add(Section("The board (r13): Normal, CTA, Selected, CTA + Selected", Board()));
             page.Add(Section("States",
                 new TsText("Icon button: Normal, CTA, Selected, CTA + Selected", "caption"), IconRow("image", "media", "Media"),
                 new TsText("Icon button, the Guide", "caption"), IconRow("sparkles", "guide", "Guide"),
                 new TsText("Button, the Guide", "caption"), buttons,
-                new TsText("In place: On tap's row (Guide lit, Media open)", "caption"), onTap,
                 new TsText("Bar: Explore chosen, the ✦ lit", "caption"), MainBar(0, 1),
                 new TsText("Bar: the ✦ chosen (lit and strong)", "caption"), MainBar(1, 1)));
             return page;
@@ -811,7 +797,7 @@ namespace TileStories.DevTools
                 new TsText("Avatar button", "caption"), Line(k => Avatar("m", k % 2 == 1 ? AvatarState.Cta : AvatarState.Normal, k >= 2)),
                 new TsText("Icon button", "caption"), Line(k => new TsIconButton(TsIcons.Save) { Cta = k % 2 == 1, Strong = k >= 2 }),
                 new TsText("Bar item: Normal, CTA, Selected; then CTA + Selected", "caption"), BoardBar(1, 2), BoardBar(0, 0),
-                new TsText("Button", "caption"), Line(k => new TsButton("Ask", "tonal") { Cta = k % 2 == 1, Strong = k >= 2 }),
+                new TsText("Button", "caption"), Line(k => new TsButton("Ask") { Cta = k % 2 == 1, Strong = k >= 2 }),
                 new TsText("Panel", "caption"), Line(k => k >= 2 ? new TsText("-", "caption") : PanelCell(k == 1)),
             };
         }
@@ -844,7 +830,7 @@ namespace TileStories.DevTools
 
         private static VisualElement Avatar(Texture2D backdrop)
         {
-            var page = Page();
+            var page = Page(backdrop);
             var states = Row(
                 Labeled("Normal", Avatar("m", AvatarState.Normal)),
                 Labeled("CTA", Avatar("m", AvatarState.Cta)),
@@ -860,7 +846,7 @@ namespace TileStories.DevTools
             head.Add(new TsText("The twin-tower church", "heading"));
             head.Add(new TsText("Two minutes of story, then a question.", "body"));
             var normal = new TsPanel();
-            normal.Head.Lead(TsTopBar.Slot("back", "m"));
+            normal.Head.Lead(TsTopBar.Slot("back"));
             normal.Head.SetClose(() => { });
             normal.Add(new TsText("A normal panel", "heading"));
             var panels = Picture(backdrop);
@@ -870,8 +856,8 @@ namespace TileStories.DevTools
             floating.Add(El("cg-over", Avatar("m", AvatarState.Cta)));
             var places = Row(Labeled("Panel head L", Avatar("l", AvatarState.Talk, level: 0.5f)), Labeled("Card bar M", Avatar("m", AvatarState.Cta)),
                 Labeled("Mini S", Avatar("s", AvatarState.Talk, level: 0.5f)));
-            var send = Row(Labeled("Send", new TsIconButton(TsIcons.Send, "main")), Labeled("Icon", El("cg-icons", new TsIcon(TsIcons.Send))),
-                Labeled("Button CTA", new TsButton("Ask the guide", "cta") { Minor = true, Icon = TsIcons.Sparkles }), Labeled("Tonal", new TsButton("Later", "tonal") { Minor = true }));
+            var send = Row(Labeled("Send", new TsIconButton(TsIcons.Send) { Act = TsIconButton.MainAct }), Labeled("Icon", El("cg-icons", new TsIcon(TsIcons.Send))),
+                Labeled("Button CTA", new TsButton("Ask the guide") { Minor = true, Icon = TsIcons.Sparkles, Cta = true }), Labeled("Secondary act", new TsButton("Later") { Minor = true, Act = TsButton.SecondaryAct }));
             page.Add(Section("Avatar button",
                 new TsText("States (M): the badge is what a tap does; the gold light always", "caption"), states,
                 new TsText("Sizes", "caption"), sizes,
@@ -886,6 +872,7 @@ namespace TileStories.DevTools
         private static VisualElement MainBar(int chosen, int lit)
         {
             var bar = new TsNavBar { name = "cg-main-" + chosen + "-" + lit };
+            bar.AddToClassList(TsSurface.OverWorldClass); // the main bar sits over the world, as in the app (no chrome step)
             var items = ComponentGalleryLevel4.MainItems();
             bar.RegisterCallback<AttachToPanelEvent>(_ => bar.Show(items));
             bar.RegisterCallback<GeometryChangedEvent>(_ => { if (bar.HighlightIndex != lit) bar.Highlight(lit); if (bar.ChosenIndex != chosen) bar.Choose(chosen); });
@@ -934,25 +921,23 @@ namespace TileStories.DevTools
 
         private static VisualElement Fields(Texture2D backdrop)
         {
-            var page = Page();
+            var page = Page(backdrop);
             var chrome = Picture(backdrop, "cg-shot cg-shot--top");
-            var search = Field("search", "Search or ask", "", "", "chrome");
-            search.AddTool(TsIcons.Mic, "Speak");
-            search.AddTool(TsIcons.Filter, "Filters").Selected = true;
-            chrome.Add(search);
-            var content = Field("search", "Search the wall", "Paco", "", "content");
+            var search = new TileStories.Find.SearchOverlayView(chrome); // the app's search box over the camera (Find): its words, the mic and Filters
+            search.FiltersButton.Selected = true;
+            var content = Field("search", "Search the wall", "Paco", "");
             content.AddTool(TsIcons.Filter, "Filters");
             page.Add(Section("Fields",
                 new TsText("Search box over the camera: the mic and Filters in the field (a filter on)", "caption"), chrome,
                 new TsText("Search box on a page, filled", "caption"), content,
                 new TsText("Text field: empty, focus, filled", "caption"),
-                Field("text", "Your name", "", "", "content"),
-                Field("text", "Your name", "", "focus", "content"),
-                Field("text", "Your name", "Ana", "", "content"),
+                Field("text", "Your name", "", ""),
+                Field("text", "Your name", "", "focus"),
+                Field("text", "Your name", "Ana", ""),
                 new TsText("Error, disabled, loading", "caption"),
-                Field("text", "Your name", "A", "error", "content", "Write at least two letters"),
-                Field("text", "Your name", "", "disabled", "content"),
-                Field("search", "Search the wall", "Paco", "loading", "content")));
+                Field("text", "Your name", "A", "error", "Write at least two letters"),
+                Field("text", "Your name", "", "disabled"),
+                Field("search", "Search the wall", "Paco", "loading")));
             return page;
         }
 
@@ -974,39 +959,36 @@ namespace TileStories.DevTools
             return bar;
         }
 
-        public static VisualElement GuidePanel(Texture2D backdrop, TsField bar, TsVoiceRecorder recorder = null, string width = "")
+        // the guide's panel on the card as the app shows it (GuidePanelView); a recorder state is posed on the panel's own recorder, never a second one
+        public static VisualElement GuidePanel(Texture2D backdrop, TsField bar, System.Action<TsVoiceRecorder> pose = null, string width = "",
+            System.Collections.Generic.IReadOnlyList<TileStories.Guide.GuideThread.Line> thread = null)
         {
-            var shot = Picture(backdrop, width == "narrow" ? "cg-shot cg-shot--rec cg-shot--rec-auto" : "cg-shot cg-shot--rec");
+            var shot = Picture(backdrop, "cg-shot cg-shot--rec cg-shot--rec-auto"); // the whole panel shown, never its head cut by the stage
             var panel = new TileStories.Guide.GuidePanelView(TileStories.Guide.GuidePanelPlace.Card);
-            panel.AddToClassList("cg-rec-panel");
             panel.Show(new TileStories.Guide.GuidePanelState
             {
                 PlaceName = "the Ribeira Palace", Minutes = 3,
                 Context = new TileStories.Guide.AskContext { Screen = TileStories.Guide.AskContextRule.ScreenCard, SectionName = "About", BlockTitle = "Quick facts" },
                 Asks = new System.Collections.Generic.List<string> { "What happened in 1755?", "Who lived here?" },
+                Thread = thread ?? new System.Collections.Generic.List<TileStories.Guide.GuideThread.Line>(),
+                ThreadVersion = thread != null ? 1 : 0, Mood = thread != null ? GuideMood.Speak : GuideMood.Rest,
             });
             panel.AskBar.Value = bar?.Value ?? "";
-            if (recorder != null)
-            {
-                panel.Recorder.style.display = DisplayStyle.None;
-                panel.hierarchy.Add(recorder);
-            }
+            pose?.Invoke(panel.Recorder);
             shot.Add(width == "narrow" ? El("cg-line cg-line--fill cg-rec-half", panel, El("cg-rec-spare")) : panel);
             return shot;
         }
 
-        public static TsVoiceRecorder PosedRecorder(RecorderMode mode, float seconds = 7f, float played = 1f)
+        public static System.Action<TsVoiceRecorder> PosedRecorder(RecorderMode mode, float seconds = 7f, float played = 1f) => r =>
         {
-            var r = new TsVoiceRecorder { name = "recorder-" + mode.ToString().ToLowerInvariant() };
             TileStories.Guide.MascotProfile.Dress(r.Avatar.Face);
             r.Pose(mode, seconds, TakeLevels(), played);
-            return r;
-        }
+        };
 
         private static VisualElement Recorder(Texture2D backdrop)
         {
-            var page = Page();
-            var search = new TsField("search", "Search the wall") { Value = "tower by the river", Context = "chrome", name = "search-send" };
+            var page = Page(backdrop);
+            var search = new TsField("search", "Search the wall") { Value = "tower by the river", name = "search-send" };
             search.AddAskTools(_ => { });
             page.Add(Section("Voice recorder",
                 new TsText("Tap: records (dot, time, wave; delete, pause, send)", "caption"), GuidePanel(backdrop, AskBar(), PosedRecorder(RecorderMode.Recording)),
@@ -1030,7 +1012,7 @@ namespace TileStories.DevTools
 
         private static VisualElement Read(Texture2D backdrop)
         {
-            var page = Page();
+            var page = Page(backdrop);
             page.Add(Section("Read-along on a block",
                 new TsText("Comet: head mid-line 2, the tail across the break", "caption"), ReadBlock(backdrop, 12.5),
                 new TsText("Strip 1: the head on \"of\"", "caption"), ReadBlock(backdrop, 6.6),
@@ -1044,24 +1026,24 @@ namespace TileStories.DevTools
                 new TsText("Word (Reduce Motion: word by word)", "caption"), ReadBlock(backdrop, 8.6, ReadAlongBandRule.Mode.Word),
                 new TsText("Trail 2", "caption"), ReadBlock(backdrop, 8.6, ReadAlongBandRule.Mode.Comet, 2),
                 new TsText("Trail 14", "caption"), ReadBlock(backdrop, 12.6, ReadAlongBandRule.Mode.Comet, 14)));
-            var caption = new TsBadge(ReadWords, "caption"); // as the tour builds its caption (TourCaption)
+            var caption = new TileStories.Guide.TourCaption(); // the tour's own caption (TourCaption), low over the view
+            caption.Show(ReadWords);
             Posed(caption.Text, 8.6, ReadAlongBandRule.Mode.Comet, 6);
-            page.Add(Section("Captions on dark glass", WithPicture(backdrop, caption)));
+            var captions = Picture(backdrop, "cg-shot cg-shot--tall");
+            captions.Add(caption);
+            page.Add(Section("Captions on dark glass", captions));
             return page;
         }
 
         private static VisualElement ReadBlock(Texture2D backdrop, double head, ReadAlongBandRule.Mode mode = ReadAlongBandRule.Mode.Comet, int trail = 6)
         {
-            var body = new TsText(ReadWords, "body");
-            // the app reads along in the item page's text panel (MediaItemPanel on TsItemPanel): the demo builds that same panel
-            var block = new TsItemPanel();
-            var section = TsItemPanel.Section("cg-read-section");
-            section.Add(new TsText("LISBON \u00b7 C. 1500 TO 1755", "eyebrow"));
-            section.Add(new TsText("Two hundred and fifty years by the river", "title"));
-            section.Add(body);
-            block.Add(section);
-            Posed(body, head, mode, trail);
-            return WithPicture(backdrop, block.Root);
+            // the app reads along in the item page's text panel: the Media owner's own MediaItemPanel, its group, heading and caption
+            var item = new TileStories.Media.MediaItemPanel();
+            item.ShowGroup("LISBON \u00b7 C. 1500 TO 1755");
+            item.ShowHeading("Two hundred and fifty years by the river");
+            item.Caption.Words = ReadWords;
+            Posed(item.Caption, head, mode, trail);
+            return WithPicture(backdrop, item.Root);
         }
 
         private static void Posed(TextElement text, double head, ReadAlongBandRule.Mode mode, int trail)
@@ -1079,9 +1061,9 @@ namespace TileStories.DevTools
             return shot;
         }
 
-        private static TsField Field(string kind, string placeholder, string value, string state, string context, string error = "")
+        private static TsField Field(string kind, string placeholder, string value, string state, string error = "")
         {
-            var f = new TsField(kind, placeholder) { Value = value, State = state, Context = context, Error = error };
+            var f = new TsField(kind, placeholder) { Value = value, State = state, Error = error };
             f.AddToClassList("cg-field");
             return f;
         }
@@ -1107,7 +1089,7 @@ namespace TileStories.DevTools
 
         private static VisualElement Choose()
         {
-            var view = TileStories.AppShell.AppLaunchHost.MakeChoose("");
+            var view = TileStories.AppShell.AppLaunchHost.MakeChoose("@look"); // the page the app shows first (its look questions with the preview)
             view.SetProgress(1, 4);
             view.SetLanguages(new[] { "en", "pt" }, "en", null);
             return view;

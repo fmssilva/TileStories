@@ -1,0 +1,30 @@
+# M0b move.py retire_empty only (finishing phase 1: folder .meta files git mv left behind)
+git rm -q -- Assets/Dev/MarkerGallery.meta
+retired (git mv removed the folder) Assets/Dev/MarkerGallery
+git rm -q -- Assets/Framework/Editor/POIEditor/Shared.meta
+retired (git mv removed the folder) Assets/Framework/Editor/POIEditor/Shared
+git rm -q -- Assets/Framework/Editor/POIEditor/SpecificMarker.meta
+retired (git mv removed the folder) Assets/Framework/Editor/POIEditor/SpecificMarker
+git rm -q -- Assets/Framework/Runtime/Blocks.meta
+retired (git mv removed the folder) Assets/Framework/Runtime/Blocks
+git rm -q -- Assets/Framework/Runtime/DevTools.meta
+retired (git mv removed the folder) Assets/Framework/Runtime/DevTools
+git rm -q -- Assets/Framework/Runtime/Resources/TileStories/CardMedia.meta
+retired (git mv removed the folder) Assets/Framework/Runtime/Resources/TileStories/CardMedia
+git rm -q -- Assets/Framework/Runtime/UI/Blocks.meta
+retired (git mv removed the folder) Assets/Framework/Runtime/UI/Blocks
+git rm -q -- Assets/Framework/Runtime/UI/Screen/Cards.meta
+retired (git mv removed the folder) Assets/Framework/Runtime/UI/Screen/Cards
+git rm -q -- Assets/Framework/Runtime/UI/Theme/Fonts.meta
+retired (git mv removed the folder) Assets/Framework/Runtime/UI/Theme/Fonts
+git rm -q -- Assets/Framework/Runtime/UI/World/Markers.meta
+retired (git mv removed the folder) Assets/Framework/Runtime/UI/World/Markers
+git rm -q -- Assets/Framework/Tests/Editor/Blocks.meta
+retired (git mv removed the folder) Assets/Framework/Tests/Editor/Blocks
+git rm -q -- Assets/Framework/Tests/Editor/UI.meta
+retired (git mv removed the folder) Assets/Framework/Tests/Editor/UI
+KEPT (not empty) Assets/Framework/Runtime/Resources: ['TileStories.meta']
+KEPT (not empty) Assets/Framework/Runtime/UI: ['Screen.meta', 'Theme.meta', 'World.meta']
+KEPT (not empty) Assets/Framework/Runtime: ['Resources', 'Resources.meta', 'UI', 'UI.meta']
+KEPT (not empty) Assets/Framework/Editor: ['POIEditor.meta']
+KEPT (not empty) Assets/Framework/Tests: ['Editor.meta']

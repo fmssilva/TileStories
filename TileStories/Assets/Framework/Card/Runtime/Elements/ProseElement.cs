@@ -12,7 +12,6 @@ namespace TileStories.Card
         public CardTextView Text { get; }
         public string Kind { get; }
 
-        private readonly NavTint _tint;
         private float _leading;
         private ElementRow _row;
         private ElementBindContext _context;
@@ -21,9 +20,8 @@ namespace TileStories.Card
         {
             Kind = kind;
             ElementStyle.Init(Root, kind);
-            Text = new CardTextView("ts-el__paragraph", TsText.Block, TsText.Block + "--" + (kind == BuiltInElements.Lede ? "lede" : "body"));
+            Text = new CardTextView("ts-el__paragraph", kind == BuiltInElements.Lede ? "lede" : "body");
             Root.Add(Text.Root);
-            _tint = new NavTint(Root);
             Root.RegisterCallback<CustomStyleResolvedEvent>(_ =>
             {
                 float leading = ElementStyle.LeadingOf(Root);
@@ -59,17 +57,15 @@ namespace TileStories.Card
             Text.Size = ElementStyle.SizeOf(_row, _context);
             Text.Bind(GlossaryMarkup.Paragraphs(words), _context.Block?.Glossary,
                 HasDropCap ? CardTextView.FirstParagraph.DropCapFlow : CardTextView.FirstParagraph.Normal);
-            Unpaint();
-            if (HasDropCap) _tint.Ink(Text.DropCap, _context.FamilyToken);
-            if (!ElementStyle.IsFamilyTone(_row, _context)) return;
-            foreach (var paragraph in Text.Paragraphs) _tint.Ink(paragraph, _context.FamilyToken);
+            Text.DropCap.Ink = HasDropCap ? _context.FamilyToken : null;
+            string ink = ElementStyle.IsFamilyTone(_row, _context) ? _context.FamilyToken : null;
+            foreach (var paragraph in Text.Paragraphs) ((TsText)paragraph).Ink = ink;
         }
 
         private void Unpaint()
         {
-            _tint.Clear();
-            Text.DropCap.style.color = StyleKeyword.Null;
-            foreach (var label in Text.Root.Query<Label>().ToList()) label.style.color = StyleKeyword.Null;
+            Text.DropCap.Ink = null;
+            foreach (var paragraph in Text.Root.Query<TsText>().ToList()) paragraph.Ink = null;
         }
     }
 }

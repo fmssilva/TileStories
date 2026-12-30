@@ -14,8 +14,8 @@ namespace TileStories.Wall
     {
         public const string AboutKey = "card";
         public const string SavedRole = "saved";
-        public const float MinScale = 0.92f;
-        public const float BunchMinScale = 0.78f;
+        public static float MinScale => KitTheme.Number("--ts-cmp-ontap-min-scale");
+        public static float BunchMinScale => KitTheme.Number("--ts-cmp-ontap-bunch-min-scale");
         public const int RampSteps = 128;
 
         private readonly List<string> _actions = new();

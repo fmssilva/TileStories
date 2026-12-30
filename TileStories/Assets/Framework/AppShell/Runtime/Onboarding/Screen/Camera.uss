@@ -3,7 +3,7 @@
 
 .cam__art { width: 100%; align-items: center; margin-bottom: var(--ts-space-5); }
 .cam-view { width: 92%; max-width: var(--ts-fmt-search); overflow: hidden; }
-/* the band of the wall's picture: the picture scaled up, a strip of its middle in view */
+/* the band of the wall's picture (CameraPageView.BandPicture, also the look page's preview): the picture scaled up, a strip of its middle in view */
 .cam-view__pic {
     position: absolute; left: -40%; top: -60%; width: 230%; height: 230%;
     background-size: cover; background-position: 30% 50%;

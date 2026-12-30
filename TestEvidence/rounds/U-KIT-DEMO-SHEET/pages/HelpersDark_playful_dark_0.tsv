@@ -1,0 +1,21 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+HelpersDark_playful_dark_0	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-dark ts-style-balloons ts-accent-marigold ts-roundness-round ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-frames-gen ts-touch-tape ts-touch-post ts-touch-catdot	0	0	390	844	#10173AFF	#00000000	0	-	0	0	0	0
+HelpersDark_playful_dark_0	-	by-design	screen	helpers-right-wall	ts-glass-source	16	36	358	300	#00000000	#00000000	0	-	0	0	0	0
+HelpersDark_playful_dark_0	-	by-design	screen	frame	ts-media__frame	246	156	116	76	#000000FF	#00000000	0	-	0	1	0	0
+HelpersDark_playful_dark_0	-	by-design	screen	picture	ts-masked ts-media__picture	246	156	116	76	#000000FF	#00000000	0	-	0	0	0	0
+HelpersDark_playful_dark_0	-	kit-flat	screen	edge-icon	ts-edge-indicator__icon ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n2 ts-surf--hue-path ts-inked	294	176	36	36	#00000000	#00000000	0		1	1	0	0
+HelpersDark_playful_dark_0	-	kit-v8	screen	box	ts-field ts-field--search ts-field--regular ts-field--chrome ts-surf ts-surf--raised ts-surf--size-round ts-inked ts-surf--n1	24	44	342	48	#00000000	#00000000	0		3	1	1	0
+HelpersDark_playful_dark_0	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	24	300	310	56	#00000000	#00000000	0		3	1	1	0
+HelpersDark_playful_dark_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-navbar__hi-face ts-surf ts-surf--size-m ts-surf--raised ts-surf--n1	155	284	48	48	#00000000	#00000000	0		5	1	1	0
+HelpersDark_playful_dark_0	-	by-design	screen	helpers-corner-wall	ts-glass-source	16	364	358	300	#00000000	#00000000	0	-	0	0	0	0
+HelpersDark_playful_dark_0	-	by-design	screen	frame	ts-media__frame	246	426	116	76	#000000FF	#00000000	0	-	0	1	0	0
+HelpersDark_playful_dark_0	-	by-design	screen	picture	ts-masked ts-media__picture	246	426	116	76	#000000FF	#00000000	0	-	0	0	0	0
+HelpersDark_playful_dark_0	-	kit-flat	screen	edge-icon	ts-edge-indicator__icon ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n2 ts-surf--hue-path ts-inked	304	459	37	37	#00000000	#00000000	0		1	1	0	0
+HelpersDark_playful_dark_0	-	kit-v8	screen	box	ts-field ts-field--search ts-field--regular ts-field--chrome ts-surf ts-surf--raised ts-surf--size-round ts-inked ts-surf--n1	24	372	342	48	#00000000	#00000000	0		3	1	1	0
+HelpersDark_playful_dark_0	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	24	628	310	56	#00000000	#00000000	0		3	1	1	0
+HelpersDark_playful_dark_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-navbar__hi-face ts-surf ts-surf--size-m ts-surf--raised ts-surf--n1	155	612	48	48	#00000000	#00000000	0		5	1	1	0
+HelpersDark_playful_dark_0	-	by-design	screen	helpers-dock-wall	ts-glass-source	16	692	358	300	#00000000	#00000000	0	-	0	0	0	0
+HelpersDark_playful_dark_0	-	by-design	screen	frame	ts-media__frame	146	788	116	76	#000000FF	#00000000	0	-	0	1	0	0
+HelpersDark_playful_dark_0	-	by-design	screen	picture	ts-masked ts-media__picture	146	788	116	76	#000000FF	#00000000	0	-	0	0	0	0
+HelpersDark_playful_dark_0	-	kit-flat	screen	edge-icon	ts-edge-indicator__icon ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n2 ts-surf--hue-path ts-inked	186	788	36	36	#00000000	#00000000	0		1	1	0	0
+HelpersDark_playful_dark_0	-	kit-v8	screen	box	ts-field ts-field--search ts-field--regular ts-field--chrome ts-surf ts-surf--raised ts-surf--size-round ts-inked ts-surf--n1	24	700	342	48	#00000000	#00000000	0		3	1	1	0

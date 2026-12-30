@@ -1,0 +1,13 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+Media_premium_light_4	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-light ts-style-glass ts-accent-heritage ts-roundness-soft ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-layered ts-voice-editorial ts-motif-arch ts-buttons-accent ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-glass-vol	0	0	390	844	#F4F0E8FF	#00000000	0	-	0	0	0	0
+Media_premium_light_4	-	by-design	screen		cg-pic	16	-368	358	580	#00000000	#00000000	0	-	0	0	0	0
+Media_premium_light_4	-	kit-flat	screen		cg-material ts-surface ts-surface--bar ts-surface--size-m ts-surface--hand	28	-31	119	39	#F4F0E8B2	#00000000	1		0	0	0	0
+Media_premium_light_4	-	kit-flat	screen		cg-material ts-surface ts-surface--sheet ts-surface--size-m ts-surface--hand	28	16	134	37	#FBFAF7FF	#D9D2C6FF	0		0	0	0	0
+Media_premium_light_4	-	kit-v8	screen		cg-material ts-surface ts-surface--stack ts-surface--size-m ts-surface--hand	28	61	135	39	#F4F0E8B2	#FFFFFF99	1	glass	4	0	1	0
+Media_premium_light_4	-	off	screen		cg-material ts-mat-balloon	28	108	89	37	#FFFFFFFF	#14110DFF	0		0	0	0	0
+Media_premium_light_4	-	kit-v8	screen		cg-material ts-mat-frame	28	153	78	39	#F4F0E8B2	#FFFFFF99	1	glass	4	0	1	0
+Media_premium_light_4	-	by-design	screen		ts-masked	16	273	82	220	#000000FF	#00000000	0	-	0	0	0	0
+Media_premium_light_4	-	by-design	screen		ts-masked	108	273	82	220	#000000FF	#00000000	0	-	0	0	0	0
+Media_premium_light_4	-	by-design	screen		ts-masked	200	273	82	220	#000000FF	#00000000	0	-	0	0	0	0
+Media_premium_light_4	-	by-design	screen		ts-masked	292	273	82	220	#000000FF	#00000000	0	-	0	0	0	0
+Media_premium_light_4	-	by-design	screen		ts-masked cg-motif-look	16	555	358	220	#000000FF	#00000000	0	-	0	0	0	0

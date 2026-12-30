@@ -26,9 +26,8 @@ namespace TileStories.Guide
     {
         public const string Block = "azu-on-card", FigureName = "azu-on-card-figure";
         public const string HintKey = GuideRegistrations.GuidePrefix + "drag_home_shown", HintWord = "drag_me_home";
-        public const float CarriedScale = 1.08f;
+        public static float CarriedScale => KitTheme.Number("--ts-cmp-azu-carried-scale");
         public const float HintPressS = 0.5f, HintDragS = 0.9f, HintWordsS = 2.2f;
-        private const long FrameMs = 16;
         private const string GoldToken = "--ts-wall-mark";
 
         private readonly MascotPresenceHost _presence;
@@ -79,7 +78,7 @@ namespace TileStories.Guide
             _hold.Tapped += () => { if (_home != null) TsDemoHand.Press(_home); };
             Add(_marks);
             Add(_figure);
-            _tick = schedule.Execute(Follow).Every(FrameMs);
+            _tick = TsClock.Tick(this, Follow);
             if (presence != null) presence.OutAt = () => _lastCentre;
         }
 

@@ -34,7 +34,7 @@ namespace TileStories.Services
         private static float ChevronInset => KitTheme.Number("--ts-edge-chevron-inset");
         public static float PlateR => ChevronPt * KitTheme.Number("--ts-edge-plate-share");
         public static float PlateRim => KitTheme.Number("--ts-edge-plate-rim");
-        public const float ContrastMin = 3f;
+        public const float ContrastMin = UIAccessibility.MinRatioLargeTextOrUIComponent;
         public const string DiscPick = ButtonStateRule.PickPrefix + "disc-path", PillPick = ButtonStateRule.PickPrefix + "chip";
         private readonly VisualElement _arrow = new() { name = "edge-arrow", pickingMode = PickingMode.Ignore };
         private readonly VisualElement _streak = new() { name = "edge-streak", pickingMode = PickingMode.Ignore };

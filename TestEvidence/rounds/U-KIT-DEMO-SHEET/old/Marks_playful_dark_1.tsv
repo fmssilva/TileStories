@@ -1,0 +1,18 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+Marks_playful_dark_1	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-dark ts-style-balloons ts-accent-marigold ts-roundness-round ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-frames-gen ts-touch-tape ts-touch-post ts-touch-catdot	0	0	390	844	#10173AFF	#00000000	0	-	0	0	0	0
+Marks_playful_dark_1	-	by-design	screen		ts-badge ts-badge--tag ts-pill ts-pill--tag	16	9	49	27	#020414E0	#93B5EEFF	0	-	0	0	0	0
+Marks_playful_dark_1	-	by-design	screen		ts-badge ts-badge--tag ts-pill ts-pill--tag ts-badge--glass	77	9	35	27	#020414E0	#93B5EEFF	0	-	0	0	0	0
+Marks_playful_dark_1	-	kit-v8	screen		ts-badge ts-badge--soon ts-pill ts-pill--round ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	151	9	118	27	#93B5EE29	#93B5EEFF	0		3	1	1	0
+Marks_playful_dark_1	-	by-design	screen		ts-badge ts-badge--caption	16	80	358	56	#020414FF	#93B5EEFF	0	-	0	0	0	0
+Marks_playful_dark_1	-	by-design	screen		ts-progress__span	35	307	96	4	#3C3A37FF	#00000000	0	-	0	0	0	0
+Marks_playful_dark_1	-	by-design	screen		ts-progress__span-fill	35	307	96	4	#93B5EEFF	#00000000	0	-	0	0	0	0
+Marks_playful_dark_1	-	by-design	screen		ts-progress__span ts-progress__span--current	134	307	120	6	#3C3A37FF	#00000000	0	-	0	0	0	0
+Marks_playful_dark_1	-	by-design	screen		ts-progress__span	257	307	98	4	#3C3A37FF	#00000000	0	-	0	0	0	0
+Marks_playful_dark_1	-	by-design	screen	touched	ts-badge ts-badge--tag ts-pill ts-pill--tag ts-progress__touched	147	267	95	27	#020414E0	#93B5EEFF	0	-	0	0	0	0
+Marks_playful_dark_1	-	by-design	screen		unity-text-element unity-label ts-type ts-type--small ts-type--ellipsis ts-progress__name ts-progress__name--current ts-type--weight-bold	134	326	120	25	#00000000	#93B5EEFF	2	-	0	0	0	0
+Marks_playful_dark_1	-	by-design	screen		ts-progress__span ts-progress__span--current	35	395	320	6	#3C3A37FF	#00000000	0	-	0	0	0	0
+Marks_playful_dark_1	-	by-design	screen		ts-progress__span-fill	35	395	128	6	#93B5EEFF	#00000000	0	-	0	0	0	0
+Marks_playful_dark_1	-	by-design	screen		cg-pic	16	450	358	220	#00000000	#00000000	0	-	0	0	0	0
+Marks_playful_dark_1	-	by-design	screen	label	ts-badge ts-badge--caption ts-demo-hand__label	70	551	250	36	#020414FF	#93B5EEFF	0	-	0	0	0	0
+Marks_playful_dark_1	-	by-design	screen	track	ts-progress__track ts-surf ts-surf--sunk ts-surf--size-s ts-inked ts-surf--n1	52	811	286	6	#00000000	#00000000	0		5	1	0	0
+Marks_playful_dark_1	-	by-design	screen	fill	ts-progress__fill ts-surf ts-surf--flat ts-surf--chosen ts-surf--size-s ts-inked ts-surf--n3	52	811	100	6	#00000000	#00000000	0		0	1	0	0

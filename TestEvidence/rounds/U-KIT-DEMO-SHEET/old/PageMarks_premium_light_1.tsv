@@ -1,0 +1,13 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+PageMarks_premium_light_1	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-light ts-style-glass ts-accent-heritage ts-roundness-soft ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-layered ts-voice-editorial ts-motif-arch ts-buttons-accent ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-glass-vol	0	0	390	844	#F4F0E8FF	#00000000	0	-	0	0	0	0
+PageMarks_premium_light_1	-	by-design	screen		cg-pic	16	40	358	220	#00000000	#00000000	0	-	0	0	0	0
+PageMarks_premium_light_1	-	by-design	screen	disc	unity-text-element unity-label ts-type ts-type--caption ts-type--weight-bold ts-type--align-center ts-pointmarker__disc	66	92	28	28	#B25143FF	#FFFFFFFF	2	-	0	0	0	0
+PageMarks_premium_light_1	-	by-design	screen	disc	unity-text-element unity-label ts-type ts-type--caption ts-type--weight-bold ts-type--align-center ts-pointmarker__disc	271	108	28	28	#2F7B5DFF	#FFFFFFFF	2	-	0	0	0	0
+PageMarks_premium_light_1	-	by-design	screen	disc	unity-text-element unity-label ts-type ts-type--caption ts-type--weight-bold ts-type--align-center ts-pointmarker__disc	306	186	28	28	#3071B5FF	#FFFFFFFF	2	-	0	0	0	0
+PageMarks_premium_light_1	-	off	screen		cg-frame	16	342	358	193	#F4F0E8FF	#D9D2C6FF	1	-	0	0	0	0
+PageMarks_premium_light_1	-	kit-v8	screen	pill	ts-badge ts-badge--soon ts-pill ts-pill--round ts-empty__pill ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	17	343	127	25	#1E3A8A24	#1E3A8AFF	0		4	1	1	0
+PageMarks_premium_light_1	-	kit-v8	screen		unity-text-element ts-btn ts-btn--main ts-btn--m ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n1 ts-inked	17	474	212	48	#00000000	#00000000	0		2	1	1	0
+PageMarks_premium_light_1	-	kit-v8	screen		unity-text-element ts-btn ts-btn--glass ts-btn--m ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	241	474	107	48	#00000000	#00000000	0		4	1	1	0
+PageMarks_premium_light_1	-	by-design	screen		cg-pic	16	617	358	158	#00000000	#00000000	0	-	0	0	0	0
+PageMarks_premium_light_1	-	kit-v8	screen	cg-stage	ts-panel ts-panel--stage ts-surface ts-surface--stage ts-surface--size-m ts-surface--hand	28	629	299	59	#F4F0E8B2	#00000000	1	glass	4	0	1	0
+PageMarks_premium_light_1	-	kit-v8	screen		ts-panel ts-panel--glass ts-surface ts-surface--glass ts-surface--size-m ts-surface--hand	28	696	161	59	#F4F0E8B2	#00000000	1	glass	4	0	1	0

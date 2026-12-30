@@ -1,6 +1,8 @@
 // Progress as dots, the kit's one dots part (U-CL K5).
-// The Lab's components/messages.js "progress", form dots. Pill: the level-1 glass (raised n1) with its lines, so the dots
-// read on any picture and Playful's brush keeps to the pill's edge (U-KIT-FIX-D).
+// The Lab's components/messages.js "progress", form dots. The kit default is the pill: the level-1 glass (raised n1) with its lines, so
+// the dots read on any picture and Playful's brush keeps to the pill's edge (U-KIT-FIX-D); inside another glass the one-glass rule paints
+// its effect only (TsVolume.OnGlass). In a stage's foot (over the piece's picture, TsStage.Foot) the dots take the on-picture form:
+// the scrim's ink, no face of their own, the round shape; no caller sets it.
 using System;
 using UnityEngine.UIElements;
 
@@ -27,7 +29,9 @@ namespace TileStories.Services
             _words.AddToClassList(Block + "__count");
             CountText = "";
             Shape = shape;
+            Pill = true;
             Set(count, at);
+            RegisterCallback<AttachToPanelEvent>(_ => { if (ClassListContains(TsStage.FootClass)) { OnScrim = true; Shape = "round"; } });
         }
 
         [UxmlAttribute] public int Count { get => _count; set => Set(value, _at); }
@@ -49,13 +53,13 @@ namespace TileStories.Services
             set
             {
                 EnableInClassList(Block + "--pill", value);
-                _words.Weight = value ? "bold" : "role";
+                _words.Role = value ? "caption-label" : "caption";
                 if (value) TsSurface.Wear(this, SurfaceDepth.Raised, SurfaceTone.Normal, SurfaceStep.N1, "round");
                 else TsSurface.Bare(this);
             }
         }
 
-        [UxmlAttribute] public bool OnScrim { get => ClassListContains(Block + "--on-scrim"); set => EnableInClassList(Block + "--on-scrim", value); }
+        [UxmlAttribute] public bool OnScrim { get => ClassListContains(Block + "--on-scrim"); set { EnableInClassList(Block + "--on-scrim", value); Pill = !value; } }
 
         public string CountText { get => _words.text; set { _words.text = value ?? ""; _words.style.display = string.IsNullOrEmpty(_words.text) ? DisplayStyle.None : DisplayStyle.Flex; } }
 

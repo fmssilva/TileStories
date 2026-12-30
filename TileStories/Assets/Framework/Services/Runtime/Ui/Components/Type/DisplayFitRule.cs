@@ -6,7 +6,11 @@ namespace TileStories.Services
 {
     public static class DisplayFitRule
     {
-        public static readonly string[] Roles = { "display-xl", "display" };
+        public static readonly string[] Roles = { "display-xl", "display", "hero" };
+
+        // a line narrower than this is a phone's: the hero takes its narrow size (TsText.NarrowClass)
+        public static float NarrowBelow => KitTheme.Number("--ts-cmp-hero-narrow-below");
+        public static bool Narrow(float width) => !float.IsNaN(width) && width > 0f && width < NarrowBelow;
 
         public static float Size(float size, float room, IEnumerable<float> wordWidths)
         {

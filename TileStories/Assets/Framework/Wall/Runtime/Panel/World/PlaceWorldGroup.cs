@@ -40,7 +40,9 @@ namespace TileStories.Wall
         public string SpotShown { get; private set; }
         public AzuRole AzuRole { get; private set; } = AzuRole.Home;
 
-        public const float Room = 1.15f, MarkerRing = 1.18f, DiscShare = 0.66f;
+        public static float Room => KitTheme.Number("--ts-cmp-place-room");
+        public static float MarkerRing => KitTheme.Number("--ts-cmp-place-marker-ring");
+        public static float DiscShare => KitTheme.Number("--ts-cmp-place-disc-share");
 
         public static Vector3[] FrameOf(MarkerView m)
         {

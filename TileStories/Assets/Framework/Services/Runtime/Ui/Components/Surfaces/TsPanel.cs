@@ -27,7 +27,34 @@ namespace TileStories.Services
 
         [UxmlAttribute] public string Size { get => _size; set { _size = Array.IndexOf(Sizes, value) >= 0 ? value : "m"; TsParts.Option(this, Block, "size", Sizes, _size); Wear(); } }
 
+        // Its role: a panel floating over the page's content (the guide panel over the card, the camera page's card): it carries the kit's
+        // chrome role (TsSurface.ChromeClass, his pick c: the glass one step stronger over content; over the world the glass stays as it is).
+        [UxmlAttribute] public bool Floating { get => ClassListContains(TsSurface.ChromeClass); set => EnableInClassList(TsSurface.ChromeClass, value); }
+
+        // Where it floats: over the camera or the world (not over content), its glass stays the plain one glass, no chrome step (decision c).
+        [UxmlAttribute] public bool OverWorld { get => ClassListContains(TsSurface.OverWorldClass); set => EnableInClassList(TsSurface.OverWorldClass, value); }
+
         [UxmlAttribute] public bool Tilted { get => ClassListContains(Block + "--tilted"); set => EnableInClassList(Block + "--tilted", value); }
+
+        // Its roles (THE look rule; a page names the role, the kit owns the face):
+        // Tone = a reading panel's tone (a callout; none = the one glass): neutral = the well, inverse = the ink plate, accent or a family = the solid face.
+        public string Tone { get => _tone; set { _tone = value ?? ""; Kind = KindOfTone(_tone); } }
+        private string _tone = "";
+        public static string KindOfTone(string tone) => string.IsNullOrEmpty(tone) ? "glass" : tone == TsTones.Neutral ? "well" : tone == TsTones.Inverse ? "ink" : "solid";
+
+        // Postcard = the fact at once on the theme's paper card: the frame material (paper edge + tape, TsMaterial) and the tilt
+        // (decided U-CL-CARD-3); off = the plain panel again.
+        public bool Postcard
+        {
+            get => TsMaterial.Worn(this) == "frame";
+            set
+            {
+                if (value == Postcard) return;
+                TsMaterial.Wear(this, value ? "frame" : "");
+                Tilted = value;
+                Wear();
+            }
+        }
 
         private string _pick;
         private bool _hooked;

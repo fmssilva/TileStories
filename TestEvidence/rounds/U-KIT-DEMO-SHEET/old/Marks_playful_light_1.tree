@@ -1,0 +1,251 @@
+# screen
+UIDocumentRootElement ComponentGallery-container
+  VisualElement
+    ScrollView
+      VisualElement unity-content-and-vertical-scroll-container
+        VisualElement unity-content-viewport
+          VisualElement unity-content-container
+            VisualElement
+              TsText "Progress: bar, thin, seg"
+              VisualElement
+                TsProgress marks-bar
+                  VisualElement track
+                    VisualElement fill
+                TsText "Bar"
+              VisualElement
+                TsProgress marks-thin
+                  VisualElement track
+                    VisualElement fill
+                TsText "Thin"
+              VisualElement
+                TsProgress marks-segments
+                  VisualElement segments
+                    VisualElement
+                    VisualElement
+                    VisualElement
+                    VisualElement
+                TsText "Segments"
+            VisualElement
+              TsText "Dots"
+              VisualElement
+                TsDots marks-dots
+                  VisualElement
+                  VisualElement
+                  VisualElement
+                  VisualElement
+                  VisualElement
+                  TsText count "3 of 5"
+                TsText "Steps"
+            VisualElement
+              TsText "Status dots: on an icon "
+              VisualElement
+                VisualElement
+                  TsIconButton marks-status-ok
+                    VisualElement disc
+                      TsIcon
+                      TsStatusDot dot
+                    VisualElement hit
+                  TsText "ok"
+                VisualElement
+                  TsIconButton marks-status-look
+                    VisualElement disc
+                      TsIcon
+                      TsStatusDot dot
+                        VisualElement half
+                    VisualElement hit
+                  TsText "look"
+                VisualElement
+                  TsIconButton marks-status-limited
+                    VisualElement disc
+                      TsIcon
+                      TsStatusDot dot
+                        VisualElement half
+                    VisualElement hit
+                  TsText "limited"
+                VisualElement
+                  TsIconButton marks-status-gone
+                    VisualElement disc
+                      TsIcon
+                      TsStatusDot dot
+                        TsIcon mark
+                    VisualElement hit
+                  TsText "gone"
+                VisualElement
+                  TsIconButton marks-status-error
+                    VisualElement disc
+                      TsIcon
+                      TsStatusDot dot
+                        TsIcon mark
+                    VisualElement hit
+                  TsText "error"
+                VisualElement
+                  TsIconButton marks-status-off
+                    VisualElement disc
+                      TsIcon
+                      TsStatusDot dot
+                    VisualElement hit
+                  TsText "off"
+                VisualElement
+                  TsIconButton marks-status-chosen
+                    VisualElement disc
+                      TsIcon
+                      TsStatusDot dot
+                        TsIcon mark
+                    VisualElement hit
+                  TsText "chosen"
+              VisualElement
+                VisualElement
+                  TsChip marks-chip-dot
+                    TsStatusDot dot
+                    TsText words "Media"
+                    VisualElement hit
+                  TsText "Family"
+              VisualElement
+                TsNotice marks-notice
+                  TsStatusDot status
+                  VisualElement text
+                    TsText words "Getting the wall ready"
+                TsText "Notice"
+            VisualElement
+              TsText "Word pills: the badge's "
+              VisualElement
+                VisualElement
+                  TsBadge
+                    TsText words "Then"
+                  TsText "Tag"
+                VisualElement
+                  TsBadge
+                    TsText words "3D"
+                  TsText "Glass tag"
+                VisualElement
+                  TsBadge
+                    TsIcon check
+                    TsText words "Coming soon"
+                  TsText "Soon"
+              VisualElement
+                TsBadge
+                  TsText words "Caption: the words being"
+                TsText "Caption"
+            VisualElement
+              TsText "Pills in the kit's parts"
+              VisualElement
+                VisualElement
+                  TsProgress marks-timebar
+                    TouchBand band
+                      VisualElement track
+                        VisualElement
+                          VisualElement
+                        VisualElement
+                          VisualElement
+                        VisualElement
+                          VisualElement
+                      VisualElement knob
+                      TsBadge touched
+                        TsText words "2 The tower"
+                    VisualElement names
+                      TsText "1 The square"
+                      TsText "2 The tower"
+                      TsText "3 The quake"
+                  TsText "Played: one line, a knob"
+                  TsProgress marks-timebar-played
+                    TouchBand band
+                      VisualElement track
+                        VisualElement
+                          VisualElement
+                      VisualElement knob
+                TsText "Time bar, a segment touc"
+              VisualElement
+                VisualElement
+                TsDemoHand marks-demo-hand
+                  TsBadge label
+                    TsText words "Media › Gallery"
+              TsText "Demo hand: the skipped m"
+            VisualElement
+              TsText "Options (U-CL K5): clock"
+              VisualElement
+                TsProgress marks-clocks
+                  TsText start "1:05"
+                  VisualElement track
+                    VisualElement fill
+                  TsText end "3:10"
+                TsText "Bar with clocks"
+              VisualElement
+                TsProgress marks-listening
+                  VisualElement track
+                    VisualElement fill
+                TsText "Listening"
+              VisualElement
+                VisualElement
+                  TsDots marks-dots-round
+                    VisualElement
+                    VisualElement
+                    VisualElement
+                    VisualElement
+                    VisualElement
+                  TsText "Round"
+                VisualElement
+                  TsDots marks-dots-pill
+                    VisualElement
+                    VisualElement
+                    VisualElement
+                    VisualElement
+                    VisualElement
+                    VisualElement
+                  TsText "Pill, up to"
+              VisualElement
+                VisualElement
+                TsDots marks-dots-scrim
+                  VisualElement
+                  VisualElement
+                  VisualElement
+                  VisualElement
+              TsText "Round dots over a pictur"
+              VisualElement
+                VisualElement
+                  TsStatusDot marks-wall-m
+                  TsText "Wall"
+                VisualElement
+                  TsStatusDot marks-wall-s
+                  TsText "Wall s"
+              VisualElement
+                VisualElement
+                  TsStatusDot marks-family-stories
+                  TsText "stories"
+                VisualElement
+                  TsStatusDot marks-family-media
+                  TsText "media"
+                VisualElement
+                  TsStatusDot marks-family-play
+                  TsText "play"
+                VisualElement
+                  TsStatusDot marks-family-guides
+                  TsText "guides"
+                VisualElement
+                  TsStatusDot marks-family-visit
+                  TsText "visit"
+                VisualElement
+                  TsStatusDot marks-family-community
+                  TsText "community"
+              VisualElement
+                VisualElement
+                  TsStatusDot marks-notice-info
+                  TsText "info"
+                VisualElement
+                  TsStatusDot marks-notice-warn
+                  TsText "warn"
+                VisualElement
+                  TsStatusDot marks-notice-ok
+                  TsText "ok"
+              VisualElement
+                VisualElement
+                  TsBadge marks-badge-wall
+                    TsText words "In place"
+                  TsText "Wall"
+                VisualElement
+                  TsBadge marks-badge-strong
+                    TsText words "now"
+                  TsText "Strong"
+                VisualElement
+                  TsBadge marks-badge-tight
+                    TsText words "now · 1700"
+                  TsText "Strong, tight"

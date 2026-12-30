@@ -1,0 +1,10 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+full_hidden_premium_dark	-	by-design	screen	full-ground	ts-glass-source ts-item-page__full-ground	0	0	390	844	#00000000	#00000000	0	-	0	0	0	0
+full_hidden_premium_dark	-	kit-v8	screen	item-block	ts-panel ts-panel--glass ts-surface ts-surface--glass ts-surface--size-m ts-surface--hand ts-surf ts-surf--size-m ts-item-page__block ts-surf--raised ts-surf--n1 ts-surface--off	0	0	390	844	#00000000	#00000000	0	glass	4	1	1	0
+full_hidden_premium_dark	-	by-design	screen	frame	ts-media__frame	-312	0	1014	844	#000000FF	#00000000	0	-	0	0	0	0
+full_hidden_premium_dark	-	by-design	screen	picture	ts-masked ts-media__picture	-312	0	1014	844	#000000FF	#00000000	0	-	0	0	0	0
+full_hidden_premium_dark	-	by-design	screen	disc	unity-text-element unity-label ts-type ts-type--caption ts-type--weight-bold ts-type--align-center ts-pointmarker__disc	10	366	28	28	#B25143FF	#FFFFFFFF	2	-	0	0	0	0
+full_hidden_premium_dark	-	by-design	screen	disc	unity-text-element unity-label ts-type ts-type--caption ts-type--weight-bold ts-type--align-center ts-pointmarker__disc	352	433	28	28	#2F7B5DFF	#FFFFFFFF	2	-	0	0	0	0
+full_hidden_premium_dark	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	336	790	36	36	#00000000	#00000000	0		3	1	0	0
+full_hidden_premium_dark	-	kit-flat	screen	ts-topbar-top	ts-topbar__top ts-surf-top	0	0	390	76	#00000000	#00000000	0		0	0	0	0
+full_hidden_premium_dark	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n1	328	10	44	44	#00000000	#00000000	0		4	1	1	0

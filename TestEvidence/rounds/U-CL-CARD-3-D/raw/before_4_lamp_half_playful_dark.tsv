@@ -1,0 +1,28 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+before_4_lamp_half_playful_dark	-	kit-v8	screen	box	ts-field ts-field--search ts-field--regular ts-field--chrome ts-field--material-glass ts-field--tools ts-surf ts-surf--size-round ts-inked ts-surf--raised ts-surf--n1	12	12	254	48	#00000000	#00000000	0		3	1	1	0
+before_4_lamp_half_playful_dark	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n2	176	18	36	36	#00000000	#00000000	0		3	1	1	0
+before_4_lamp_half_playful_dark	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n2	224	18	36	36	#00000000	#00000000	0		3	1	1	0
+before_4_lamp_half_playful_dark	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n2	276	14	44	44	#00000000	#00000000	0		3	1	1	0
+before_4_lamp_half_playful_dark	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n2	332	14	44	44	#00000000	#00000000	0		3	1	1	0
+before_4_lamp_half_playful_dark	-	kit-flat	screen	poi-card	ts-sheet ts-sheet--stops ts-sheet--paper ts-card ts-theme-default poi-card ts-topbar-host poi-card--flow-head poi-card--piece-over-hero	0	506	390	338	#00000000	#8F8DB8FF	1	-	0	0	0	0
+before_4_lamp_half_playful_dark	-	by-design	screen	poi-card-stack	unity-scroll-view unity-scroll-view--scroll unity-scroll-view--vertical ts-scroll poi-card__stack ts-sheet__paper poi-card__stack--open	0	507	390	337	#020414E0	#00000000	0	-	0	0	0	0
+before_4_lamp_half_playful_dark	-	off	screen	card-hero-foot	card-hero__foot	0	557	390	101	#111A48FF	#00000000	0	-	0	0	0	0
+before_4_lamp_half_playful_dark	-	kit-v8	screen	guide-panel-card	ts-panel ts-surface ts-surface--hand ts-panel--size-l ts-surface--solid ts-surface--size-l guide-panel guide-panel--card ts-panel--live ts-live ts-surf ts-surf--size-l ts-panel--cta poi-card__hero-piece ts-panel--solid ts-surf--raised ts-surf--cta ts-surf--n1	8	578	374	217	#00000000	#00000000	0	live	3	1	1	0
+before_4_lamp_half_playful_dark	-	by-design	screen	live-blob-0	ts-live-ground__blob	73	540	509	476	#00000000	#00000000	0	-	0	0	0	0
+before_4_lamp_half_playful_dark	-	by-design	screen	live-blob-1	ts-live-ground__blob	-166	636	528	399	#00000000	#00000000	0	-	0	0	0	0
+before_4_lamp_half_playful_dark	-	by-design	screen	live-blob-2	ts-live-ground__blob	-172	385	582	450	#00000000	#00000000	0	-	0	0	0	0
+before_4_lamp_half_playful_dark	-	by-design	screen	live-blob-3	ts-live-ground__blob	67	394	441	428	#00000000	#00000000	0	-	0	0	0	0
+before_4_lamp_half_playful_dark	-	by-design	screen	live-blob-4	ts-live-ground__blob	149	511	417	385	#00000000	#00000000	0	-	0	0	0	0
+before_4_lamp_half_playful_dark	-	kit-flat	screen	live-ground-frost	ts-live-ground__frost	8	578	374	217	#020414E0	#00000000	0	-	0	0	0	0
+before_4_lamp_half_playful_dark	-	by-design	screen		ts-live__rim	-2	568	394	237	#00000000	#00000000	0	-	0	0	0	0
+before_4_lamp_half_playful_dark	-	by-design	screen	guide-panel-avatar	unity-text-element ts-avbtn ts-avbtn--l ts-avbtn--cta	24	594	58	58	#00000000	#00000000	0	cta	1	1	0	0
+before_4_lamp_half_playful_dark	-	kit-flat	screen	disc	ts-avbtn__disc	24	594	58	58	#020414E0	#00000000	0	-	0	0	0	0
+before_4_lamp_half_playful_dark	-	by-design	screen	face	ts-avbtn__face ts-mascot ts-mascot--explorer	24	598	58	77	#00000000	#00000000	0	-	0	0	0	0
+before_4_lamp_half_playful_dark	-	kit-flat	screen	badge	ts-avbtn__badge	60	631	26	25	#F2B544FF	#020414E0	2	-	0	0	0	1
+before_4_lamp_half_playful_dark	-	kit-v8	screen		unity-text-element ts-chip ts-chip--suggestion guide-panel__chip guide-panel__chip--first ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1 ts-inked	24	683	240	36	#00000000	#00000000	0		3	1	1	0
+before_4_lamp_half_playful_dark	-	kit-v8	screen	box	ts-field ts-field--search ts-field--regular ts-field--multiline ts-field--lift-raised ts-field--chrome ts-field--tools ts-surf ts-surf--size-round ts-inked ts-surf--raised ts-surf--n1	24	731	342	48	#00000000	#00000000	0		3	1	1	0
+before_4_lamp_half_playful_dark	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n2	324	737	36	36	#00000000	#00000000	0		3	1	1	0
+before_4_lamp_half_playful_dark	-	kit-flat	screen	ts-topbar-top	ts-topbar__top ts-surf-top	0	506	390	69	#00000000	#00000000	0		0	0	0	0
+before_4_lamp_half_playful_dark	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n1	14	513	36	36	#00000000	#00000000	0		3	1	1	0
+before_4_lamp_half_playful_dark	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n1	292	513	36	36	#00000000	#00000000	0		3	1	1	0
+before_4_lamp_half_playful_dark	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n1	340	513	36	36	#00000000	#00000000	0		3	1	1	0

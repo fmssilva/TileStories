@@ -366,6 +366,27 @@
       "where": "The live region, the field focused and empty ({0}: the places shown).",
       "cells": [{"key": "en", "value": "{0} places near you"}, {"key": "pt", "value": "{0} lugares aqui perto"}],
       "lab": [{"key": "en", "value": "{0} places near you"}, {"key": "pt", "value": "{0} lugares aqui perto"}]
+    },
+    {
+      "key": "find_clear_filters",
+      "owner": "g:10f",
+      "where": "The filter sheet's foot button that unticks every filter.",
+      "cells": [{"key": "en", "value": "Clear filters"}, {"key": "pt", "value": "Limpar filtros"}],
+      "lab": [{"key": "en", "value": "Clear filters"}, {"key": "pt", "value": "Limpar filtros"}]
+    },
+    {
+      "key": "find_clear_filters_name",
+      "owner": "g:10f",
+      "where": "The Clear filters button's name for screen readers.",
+      "cells": [{"key": "en", "value": "Clear every filter"}, {"key": "pt", "value": "Limpar todos os filtros"}],
+      "lab": [{"key": "en", "value": "Clear every filter"}, {"key": "pt", "value": "Limpar todos os filtros"}]
+    },
+    {
+      "key": "find_listening",
+      "owner": "g:10s",
+      "where": "The voice search's listen bar, its name for screen readers while it listens.",
+      "cells": [{"key": "en", "value": "Voice search in progress"}, {"key": "pt", "value": "Pesquisa por voz em curso"}],
+      "lab": [{"key": "en", "value": "Voice search in progress"}, {"key": "pt", "value": "Pesquisa por voz em curso"}]
     }
   ]
 }

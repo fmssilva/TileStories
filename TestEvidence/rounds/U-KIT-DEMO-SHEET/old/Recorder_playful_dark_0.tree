@@ -1,0 +1,665 @@
+# screen
+UIDocumentRootElement ComponentGallery-container
+  VisualElement
+    ScrollView
+      VisualElement unity-content-and-vertical-scroll-container
+        VisualElement unity-content-viewport
+          VisualElement unity-content-container
+            VisualElement
+              TsText "Voice recorder"
+              TsText "Tap: records (dot, time,"
+              VisualElement
+                VisualElement
+                GuidePanelView guide-panel-card
+                  TsLiveGround lights
+                    VisualElement live-ground-field
+                      VisualElement live-blob-0
+                      VisualElement live-blob-1
+                      VisualElement live-blob-2
+                      VisualElement live-blob-3
+                      VisualElement live-blob-4
+                    VisualElement live-ground-frost
+                  VisualElement
+                  TsIcon live-star
+                  VisualElement guide-panel-head
+                    TsAvatarButton guide-panel-avatar
+                      VisualElement ring
+                      VisualElement disc
+                        VisualElement face
+                      VisualElement badge
+                        TsIcon badge-icon
+                    VisualElement
+                      TsText guide-panel-line "<u color=#F2B54499>Tap a"
+                      TsText guide-panel-sub "3 min · Azu, your guide"
+                  TsText guide-panel-try "TRY ASKING"
+                  VisualElement guide-panel-chips
+                    TsChip
+                      TsText words "What happened in 1755?"
+                      VisualElement hit
+                    TsChip
+                      TsText words "Who lived here?"
+                      VisualElement hit
+                  VisualElement guide-panel-ask-row
+                    TsField guide-panel-ask
+                      VisualElement box
+                        TsIcon glass
+                        TextField input
+                          TextInput unity-text-input
+                            VisualElement
+                              TextElement
+                        VisualElement tools
+                          TsIconButton ask
+                            VisualElement disc
+                              TsIcon
+                            VisualElement hit
+                  TsVoiceRecorder recorder-recording
+                    TsVeil veil
+                    VisualElement head
+                      TsAvatarButton avatar
+                        VisualElement ring
+                        VisualElement disc
+                          VisualElement face
+                        VisualElement badge
+                          TsIcon badge-icon
+                      TsText title "Listening…"
+                    VisualElement plate
+                      VisualElement plate-top
+                        TsStatusDot dot
+                        TsText time "0:11"
+                        TsVoiceWave wave
+                      VisualElement plate-foot
+                        TsIconButton delete
+                          VisualElement disc
+                            TsIcon
+                          VisualElement hit
+                        TsIconButton center
+                          VisualElement disc
+                            TsIcon
+                          VisualElement hit
+                        TsIconButton send
+                          VisualElement disc
+                            TsIcon
+                          VisualElement hit
+              TsText "Paused: play it back, re"
+              VisualElement
+                VisualElement
+                GuidePanelView guide-panel-card
+                  TsLiveGround lights
+                    VisualElement live-ground-field
+                      VisualElement live-blob-0
+                      VisualElement live-blob-1
+                      VisualElement live-blob-2
+                      VisualElement live-blob-3
+                      VisualElement live-blob-4
+                    VisualElement live-ground-frost
+                  VisualElement
+                  TsIcon live-star
+                  VisualElement guide-panel-head
+                    TsAvatarButton guide-panel-avatar
+                      VisualElement ring
+                      VisualElement disc
+                        VisualElement face
+                      VisualElement badge
+                        TsIcon badge-icon
+                    VisualElement
+                      TsText guide-panel-line "<u color=#F2B54499>Tap a"
+                      TsText guide-panel-sub "3 min · Azu, your guide"
+                  TsText guide-panel-try "TRY ASKING"
+                  VisualElement guide-panel-chips
+                    TsChip
+                      TsText words "What happened in 1755?"
+                      VisualElement hit
+                    TsChip
+                      TsText words "Who lived here?"
+                      VisualElement hit
+                  VisualElement guide-panel-ask-row
+                    TsField guide-panel-ask
+                      VisualElement box
+                        TsIcon glass
+                        TextField input
+                          TextInput unity-text-input
+                            VisualElement
+                              TextElement
+                        VisualElement tools
+                          TsIconButton ask
+                            VisualElement disc
+                              TsIcon
+                            VisualElement hit
+                  TsVoiceRecorder recorder-paused
+                    TsVeil veil
+                    VisualElement head
+                      TsAvatarButton avatar
+                        VisualElement ring
+                        VisualElement disc
+                          VisualElement face
+                        VisualElement badge
+                          TsIcon badge-icon
+                      TsText title "Paused"
+                    VisualElement plate
+                      VisualElement plate-top
+                        TsIconButton play
+                          VisualElement disc
+                            TsIcon
+                          VisualElement hit
+                        TsVoiceWave wave
+                        TsText time "0:07"
+                      VisualElement plate-foot
+                        TsIconButton delete
+                          VisualElement disc
+                            TsIcon
+                          VisualElement hit
+                        TsIconButton center
+                          VisualElement disc
+                            TsIcon
+                          VisualElement hit
+                        TsIconButton send
+                          VisualElement disc
+                            TsIcon
+                          VisualElement hit
+              TsText "Playing back (40 %)"
+              VisualElement
+                VisualElement
+                GuidePanelView guide-panel-card
+                  TsLiveGround lights
+                    VisualElement live-ground-field
+                      VisualElement live-blob-0
+                      VisualElement live-blob-1
+                      VisualElement live-blob-2
+                      VisualElement live-blob-3
+                      VisualElement live-blob-4
+                    VisualElement live-ground-frost
+                  VisualElement
+                  TsIcon live-star
+                  VisualElement guide-panel-head
+                    TsAvatarButton guide-panel-avatar
+                      VisualElement ring
+                      VisualElement disc
+                        VisualElement face
+                      VisualElement badge
+                        TsIcon badge-icon
+                    VisualElement
+                      TsText guide-panel-line "<u color=#F2B54499>Tap a"
+                      TsText guide-panel-sub "3 min · Azu, your guide"
+                  TsText guide-panel-try "TRY ASKING"
+                  VisualElement guide-panel-chips
+                    TsChip
+                      TsText words "What happened in 1755?"
+                      VisualElement hit
+                    TsChip
+                      TsText words "Who lived here?"
+                      VisualElement hit
+                  VisualElement guide-panel-ask-row
+                    TsField guide-panel-ask
+                      VisualElement box
+                        TsIcon glass
+                        TextField input
+                          TextInput unity-text-input
+                            VisualElement
+                              TextElement
+                        VisualElement tools
+                          TsIconButton ask
+                            VisualElement disc
+                              TsIcon
+                            VisualElement hit
+                  TsVoiceRecorder recorder-previewing
+                    TsVeil veil
+                    VisualElement head
+                      TsAvatarButton avatar
+                        VisualElement ring
+                        VisualElement disc
+                          VisualElement face
+                        VisualElement badge
+                          TsIcon badge-icon
+                      TsText title "Paused"
+                    VisualElement plate
+                      VisualElement plate-top
+                        TsIconButton play
+                          VisualElement disc
+                            TsIcon
+                          VisualElement hit
+                        TsVoiceWave wave
+                        TsText time "0:07"
+                      VisualElement plate-foot
+                        TsIconButton delete
+                          VisualElement disc
+                            TsIcon
+                          VisualElement hit
+                        TsIconButton center
+                          VisualElement disc
+                            TsIcon
+                          VisualElement hit
+                        TsIconButton send
+                          VisualElement disc
+                            TsIcon
+                          VisualElement hit
+              TsText "Hold: let go to send, sl"
+              VisualElement
+                VisualElement
+                GuidePanelView guide-panel-card
+                  TsLiveGround lights
+                    VisualElement live-ground-field
+                      VisualElement live-blob-0
+                      VisualElement live-blob-1
+                      VisualElement live-blob-2
+                      VisualElement live-blob-3
+                      VisualElement live-blob-4
+                    VisualElement live-ground-frost
+                  VisualElement
+                  TsIcon live-star
+                  VisualElement guide-panel-head
+                    TsAvatarButton guide-panel-avatar
+                      VisualElement ring
+                      VisualElement disc
+                        VisualElement face
+                      VisualElement badge
+                        TsIcon badge-icon
+                    VisualElement
+                      TsText guide-panel-line "<u color=#F2B54499>Tap a"
+                      TsText guide-panel-sub "3 min · Azu, your guide"
+                  TsText guide-panel-try "TRY ASKING"
+                  VisualElement guide-panel-chips
+                    TsChip
+                      TsText words "What happened in 1755?"
+                      VisualElement hit
+                    TsChip
+                      TsText words "Who lived here?"
+                      VisualElement hit
+                  VisualElement guide-panel-ask-row
+                    TsField guide-panel-ask
+                      VisualElement box
+                        TsIcon glass
+                        TextField input
+                          TextInput unity-text-input
+                            VisualElement
+                              TextElement
+                        VisualElement tools
+                          TsIconButton ask
+                            VisualElement disc
+                              TsIcon
+                            VisualElement hit
+                  TsVoiceRecorder recorder-holding
+                    TsVeil veil
+                    VisualElement head
+                      TsAvatarButton avatar
+                        VisualElement ring
+                        VisualElement disc
+                          VisualElement face
+                        VisualElement badge
+                          TsIcon badge-icon
+                      TsText title "Listening…"
+                      TsText hint "Let go to send"
+                    VisualElement pill
+                      TsStatusDot dot
+                      TsText pill-time "0:04"
+                      TsIcon pill-icon
+                      TsText pill-words "Slide to cancel"
+                    VisualElement lock
+                      TsIcon
+                      TsIcon
+                    TsIconButton held
+                      VisualElement disc
+                        TsIcon
+                      VisualElement hit
+              TsText "Slid left: let go to can"
+              VisualElement
+                VisualElement
+                GuidePanelView guide-panel-card
+                  TsLiveGround lights
+                    VisualElement live-ground-field
+                      VisualElement live-blob-0
+                      VisualElement live-blob-1
+                      VisualElement live-blob-2
+                      VisualElement live-blob-3
+                      VisualElement live-blob-4
+                    VisualElement live-ground-frost
+                  VisualElement
+                  TsIcon live-star
+                  VisualElement guide-panel-head
+                    TsAvatarButton guide-panel-avatar
+                      VisualElement ring
+                      VisualElement disc
+                        VisualElement face
+                      VisualElement badge
+                        TsIcon badge-icon
+                    VisualElement
+                      TsText guide-panel-line "<u color=#F2B54499>Tap a"
+                      TsText guide-panel-sub "3 min · Azu, your guide"
+                  TsText guide-panel-try "TRY ASKING"
+                  VisualElement guide-panel-chips
+                    TsChip
+                      TsText words "What happened in 1755?"
+                      VisualElement hit
+                    TsChip
+                      TsText words "Who lived here?"
+                      VisualElement hit
+                  VisualElement guide-panel-ask-row
+                    TsField guide-panel-ask
+                      VisualElement box
+                        TsIcon glass
+                        TextField input
+                          TextInput unity-text-input
+                            VisualElement
+                              TextElement
+                        VisualElement tools
+                          TsIconButton ask
+                            VisualElement disc
+                              TsIcon
+                            VisualElement hit
+                  TsVoiceRecorder recorder-holdcancel
+                    TsVeil veil
+                    VisualElement head
+                      TsAvatarButton avatar
+                        VisualElement ring
+                        VisualElement disc
+                          VisualElement face
+                        VisualElement badge
+                          TsIcon badge-icon
+                      TsText title "Listening…"
+                    VisualElement pill
+                      TsIcon pill-icon
+                      TsText pill-words "Let go to cancel"
+                    TsIconButton held
+                      VisualElement disc
+                        TsIcon
+                      VisualElement hit
+              TsText "Slid up: locked"
+              VisualElement
+                VisualElement
+                GuidePanelView guide-panel-card
+                  TsLiveGround lights
+                    VisualElement live-ground-field
+                      VisualElement live-blob-0
+                      VisualElement live-blob-1
+                      VisualElement live-blob-2
+                      VisualElement live-blob-3
+                      VisualElement live-blob-4
+                    VisualElement live-ground-frost
+                  VisualElement
+                  TsIcon live-star
+                  VisualElement guide-panel-head
+                    TsAvatarButton guide-panel-avatar
+                      VisualElement ring
+                      VisualElement disc
+                        VisualElement face
+                      VisualElement badge
+                        TsIcon badge-icon
+                    VisualElement
+                      TsText guide-panel-line "<u color=#F2B54499>Tap a"
+                      TsText guide-panel-sub "3 min · Azu, your guide"
+                  TsText guide-panel-try "TRY ASKING"
+                  VisualElement guide-panel-chips
+                    TsChip
+                      TsText words "What happened in 1755?"
+                      VisualElement hit
+                    TsChip
+                      TsText words "Who lived here?"
+                      VisualElement hit
+                  VisualElement guide-panel-ask-row
+                    TsField guide-panel-ask
+                      VisualElement box
+                        TsIcon glass
+                        TextField input
+                          TextInput unity-text-input
+                            VisualElement
+                              TextElement
+                        VisualElement tools
+                          TsIconButton ask
+                            VisualElement disc
+                              TsIcon
+                            VisualElement hit
+                  TsVoiceRecorder recorder-holdlocked
+                    TsVeil veil
+                    VisualElement head
+                      TsAvatarButton avatar
+                        VisualElement ring
+                        VisualElement disc
+                          VisualElement face
+                        VisualElement badge
+                          TsIcon badge-icon
+                      TsText title "Listening…"
+                    VisualElement pill
+                      TsStatusDot dot
+                      TsText pill-words "Locked: let go"
+                    TsIconButton held
+                      VisualElement disc
+                        TsIcon
+                      VisualElement hit
+            VisualElement
+              TsText "Ask bar on the guide pan"
+              TsText "Empty: the long words, t"
+              VisualElement
+                VisualElement
+                GuidePanelView guide-panel-card
+                  TsLiveGround lights
+                    VisualElement live-ground-field
+                      VisualElement live-blob-0
+                      VisualElement live-blob-1
+                      VisualElement live-blob-2
+                      VisualElement live-blob-3
+                      VisualElement live-blob-4
+                    VisualElement live-ground-frost
+                  VisualElement
+                  TsIcon live-star
+                  VisualElement guide-panel-head
+                    TsAvatarButton guide-panel-avatar
+                      VisualElement ring
+                      VisualElement disc
+                        VisualElement face
+                      VisualElement badge
+                        TsIcon badge-icon
+                    VisualElement
+                      TsText guide-panel-line "<u color=#F2B54499>Tap a"
+                      TsText guide-panel-sub "3 min · Azu, your guide"
+                  TsText guide-panel-try "TRY ASKING"
+                  VisualElement guide-panel-chips
+                    TsChip
+                      TsText words "What happened in 1755?"
+                      VisualElement hit
+                    TsChip
+                      TsText words "Who lived here?"
+                      VisualElement hit
+                  VisualElement guide-panel-ask-row
+                    TsField guide-panel-ask
+                      VisualElement box
+                        TsIcon glass
+                        TextField input
+                          TextInput unity-text-input
+                            VisualElement
+                              TextElement
+                        VisualElement tools
+                          TsIconButton ask
+                            VisualElement disc
+                              TsIcon
+                            VisualElement hit
+              TsText "Three lines typed: Send "
+              VisualElement
+                VisualElement
+                GuidePanelView guide-panel-card
+                  TsLiveGround lights
+                    VisualElement live-ground-field
+                      VisualElement live-blob-0
+                      VisualElement live-blob-1
+                      VisualElement live-blob-2
+                      VisualElement live-blob-3
+                      VisualElement live-blob-4
+                    VisualElement live-ground-frost
+                  VisualElement
+                  TsIcon live-star
+                  VisualElement guide-panel-head
+                    TsAvatarButton guide-panel-avatar
+                      VisualElement ring
+                      VisualElement disc
+                        VisualElement face
+                      VisualElement badge
+                        TsIcon badge-icon
+                    VisualElement
+                      TsText guide-panel-line "<u color=#F2B54499>Tap a"
+                      TsText guide-panel-sub "3 min · Azu, your guide"
+                  TsText guide-panel-try "TRY ASKING"
+                  VisualElement guide-panel-chips
+                    TsChip
+                      TsText words "What happened in 1755?"
+                      VisualElement hit
+                    TsChip
+                      TsText words "Who lived here?"
+                      VisualElement hit
+                  VisualElement guide-panel-ask-row
+                    TsField guide-panel-ask
+                      VisualElement box
+                        TsIcon glass
+                        TextField input
+                          TextInput unity-text-input
+                            VisualElement
+                              TextElement "Was the King's Tower whe"
+                        VisualElement tools
+                          TsIconButton ask
+                            VisualElement disc
+                              TsIcon
+                            VisualElement hit
+              TsText "Narrow: the short words"
+              VisualElement
+                VisualElement
+                VisualElement
+                  GuidePanelView guide-panel-card
+                    TsLiveGround lights
+                      VisualElement live-ground-field
+                        VisualElement live-blob-0
+                        VisualElement live-blob-1
+                        VisualElement live-blob-2
+                        VisualElement live-blob-3
+                        VisualElement live-blob-4
+                      VisualElement live-ground-frost
+                    VisualElement
+                    TsIcon live-star
+                    VisualElement guide-panel-head
+                      TsAvatarButton guide-panel-avatar
+                        VisualElement ring
+                        VisualElement disc
+                          VisualElement face
+                        VisualElement badge
+                          TsIcon badge-icon
+                      VisualElement
+                        TsText guide-panel-line "<u color=#F2B54499>Tap a"
+                        TsText guide-panel-sub "3 min · Azu, your guide"
+                    TsText guide-panel-try "TRY ASKING"
+                    VisualElement guide-panel-chips
+                      TsChip
+                        TsText words "What happened in 1755?"
+                        VisualElement hit
+                      TsChip
+                        TsText words "Who lived here?"
+                        VisualElement hit
+                    VisualElement guide-panel-ask-row
+                      TsField guide-panel-ask
+                        VisualElement box
+                          TsIcon glass
+                          TextField input
+                            TextInput unity-text-input
+                              VisualElement
+                                TextElement
+                          VisualElement tools
+                            TsIconButton ask
+                              VisualElement disc
+                                TsIcon
+                              VisualElement hit
+                  VisualElement
+            VisualElement
+              TsText "Send in its three places"
+              TsText "Ask bar"
+              TsField ask-bar
+                VisualElement box
+                  TsIcon glass
+                  TextField input
+                    TextInput unity-text-input
+                      VisualElement
+                        TextElement "Who built the King's Tow"
+                  VisualElement tools
+                    TsIconButton ask
+                      VisualElement disc
+                        TsIcon
+                      VisualElement hit
+              TsText "Voice recorder"
+              VisualElement
+                VisualElement
+                GuidePanelView guide-panel-card
+                  TsLiveGround lights
+                    VisualElement live-ground-field
+                      VisualElement live-blob-0
+                      VisualElement live-blob-1
+                      VisualElement live-blob-2
+                      VisualElement live-blob-3
+                      VisualElement live-blob-4
+                    VisualElement live-ground-frost
+                  VisualElement
+                  TsIcon live-star
+                  VisualElement guide-panel-head
+                    TsAvatarButton guide-panel-avatar
+                      VisualElement ring
+                      VisualElement disc
+                        VisualElement face
+                      VisualElement badge
+                        TsIcon badge-icon
+                    VisualElement
+                      TsText guide-panel-line "<u color=#F2B54499>Tap a"
+                      TsText guide-panel-sub "3 min · Azu, your guide"
+                  TsText guide-panel-try "TRY ASKING"
+                  VisualElement guide-panel-chips
+                    TsChip
+                      TsText words "What happened in 1755?"
+                      VisualElement hit
+                    TsChip
+                      TsText words "Who lived here?"
+                      VisualElement hit
+                  VisualElement guide-panel-ask-row
+                    TsField guide-panel-ask
+                      VisualElement box
+                        TsIcon glass
+                        TextField input
+                          TextInput unity-text-input
+                            VisualElement
+                              TextElement
+                        VisualElement tools
+                          TsIconButton ask
+                            VisualElement disc
+                              TsIcon
+                            VisualElement hit
+                  TsVoiceRecorder recorder-recording
+                    TsVeil veil
+                    VisualElement head
+                      TsAvatarButton avatar
+                        VisualElement ring
+                        VisualElement disc
+                          VisualElement face
+                        VisualElement badge
+                          TsIcon badge-icon
+                      TsText title "Listening…"
+                    VisualElement plate
+                      VisualElement plate-top
+                        TsStatusDot dot
+                        TsText time "0:11"
+                        TsVoiceWave wave
+                      VisualElement plate-foot
+                        TsIconButton delete
+                          VisualElement disc
+                            TsIcon
+                          VisualElement hit
+                        TsIconButton center
+                          VisualElement disc
+                            TsIcon
+                          VisualElement hit
+                        TsIconButton send
+                          VisualElement disc
+                            TsIcon
+                          VisualElement hit
+              TsText "Search"
+              TsField search-send
+                VisualElement box
+                  TsIcon glass
+                  TextField input
+                    TextInput unity-text-input
+                      TextElement "tower by the river"
+                  VisualElement tools
+                    TsIconButton ask
+                      VisualElement disc
+                        TsIcon
+                      VisualElement hit

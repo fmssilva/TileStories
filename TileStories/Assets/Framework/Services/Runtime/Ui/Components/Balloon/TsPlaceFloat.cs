@@ -223,7 +223,7 @@ namespace TileStories.Services
                     Kinds.style.transitionProperty = new List<StylePropertyName> { new("scale") };
                     Kinds.style.transitionDuration = new List<TimeValue> { new((float)EnterExitPresetRule.Seconds(UiMotion.TokenReader(Kinds)(UnrollDuration))) };
                     Kinds.style.scale = Rolled(1f);
-                }).ExecuteLater(16);
+                }).ExecuteLater(UiMotion.FrameMs);
             }
             if (fromKey != null) _kindsKey = fromKey;
             var from = _kindsKey != null ? Key(_kindsKey) : null;
@@ -464,7 +464,8 @@ namespace TileStories.Services
                     var c = px[Mathf.Clamp(H - 1 - (int)y, 0, H - 1) * W + Mathf.Clamp((int)x, 0, W - 1)];
                     samples.Add(new[] { (int)c.r, (int)c.g, (int)c.b });
                 }
-            var ramp = Ramp?.Invoke(new PlaceFloatRampAsk { Samples = samples, Dark = ThemeController.IsDark(this), Inks = new[] { PlaceFloatRule.Rgba(ink), PlaceFloatRule.Rgba(ink2) }, WordsTop = y0, Height = h })
+            bool lightWords = ink.grayscale > 0.5f; // the look's own ink tells the ramp its mode (light words = a dark look), no branch on the look
+            var ramp = Ramp?.Invoke(new PlaceFloatRampAsk { Samples = samples, Dark = lightWords, Inks = new[] { PlaceFloatRule.Rgba(ink), PlaceFloatRule.Rgba(ink2) }, WordsTop = y0, Height = h })
                 ?? new PlaceFloatRamp();
             (RampAlpha, RampMet) = (ramp.Alpha, ramp.Met);
             Shade(px, W, H, ramp.Tone, ramp.Alphas, (theme.TryPixels(RadiusToken, out float radius) ? radius : FaceRadius) * BakeK);

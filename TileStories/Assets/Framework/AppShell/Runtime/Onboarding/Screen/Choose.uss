@@ -49,7 +49,6 @@
 /* the live preview: a band of the wall, one marker (the kit's Point marker), a place's card (the kit's Panel), each as it is */
 .chs-pv { width: 100%; margin-top: var(--ts-space-3); overflow: hidden; }
 .ts-fmt-wide .chs-pv { max-width: var(--ts-fmt-search); align-self: center; }
-.chs-pv__pic { position: absolute; left: -40%; top: -60%; width: 230%; height: 230%; background-size: cover; background-position: 30% 50%; }
 .chs-pv__mk { position: absolute; left: 24%; top: 30%; }
 .chs-pv__card { position: absolute; right: var(--ts-space-3); bottom: var(--ts-space-3); max-width: 62%; flex-direction: column; }
 .chs-pv__card--none { display: none; }

@@ -13,7 +13,7 @@ namespace TileStories.Guide
     [DisallowMultipleComponent]
     public sealed class GuideTourHost : MonoBehaviour
     {
-        public const string RootName = "ts-guide-root";
+        public const string RootName = "guide-root";
         public const string EventFeature = "tour";
         public const string EvStart = "start", EvStep = "step", EvSkip = "skip", EvStop = "stop", EvComplete = "complete", EvAnswer = "answer";
 
@@ -307,7 +307,7 @@ namespace TileStories.Guide
         {
             if (_root != null || document == null) return;
             _root = new VisualElement { name = RootName, pickingMode = PickingMode.Ignore };
-            _root.AddToClassList("ts-guide-root");
+            _root.AddToClassList("guide-root");
             if (styleSheet != null) _root.styleSheets.Add(styleSheet);
             Caption = new TourCaption();
             _root.Add(Caption);

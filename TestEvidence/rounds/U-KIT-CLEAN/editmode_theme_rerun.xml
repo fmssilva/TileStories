@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="21" result="Passed" total="21" passed="21" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-21 17:23:14Z" end-time="2026-12-21 17:23:18Z" duration="4.1405487">
+  <test-suite type="TestSuite" id="1000" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="4901" result="Passed" start-time="2026-12-21 17:23:14Z" end-time="2026-12-21 17:23:18Z" duration="4.140549" total="21" passed="21" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1002" name="TileStories.Editor.Tests.dll" fullname="EditModeRunSetUp" classname="EditModeRunSetUp" runstate="Runnable" testcasecount="4855" result="Passed" start-time="2026-12-21 17:23:14Z" end-time="2026-12-21 17:23:18Z" duration="4.046963" total="21" passed="21" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="9620" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="6595" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="4855" result="Passed" start-time="2026-12-21 17:23:14Z" end-time="2026-12-21 17:23:18Z" duration="3.946063" total="21" passed="21" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="6597" name="Editor" fullname="TileStories.Editor" runstate="Runnable" testcasecount="4016" result="Passed" start-time="2026-12-21 17:23:14Z" end-time="2026-12-21 17:23:18Z" duration="3.854815" total="21" passed="21" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="6598" name="Tests" fullname="TileStories.Editor.Tests" runstate="Runnable" testcasecount="4016" result="Passed" start-time="2026-12-21 17:23:14Z" end-time="2026-12-21 17:23:18Z" duration="3.750537" total="21" passed="21" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="6057" name="StaticStateGuardTests" fullname="TileStories.Editor.Tests.StaticStateGuardTests" classname="TileStories.Editor.Tests.StaticStateGuardTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-21 17:23:14Z" end-time="2026-12-21 17:23:16Z" duration="1.532284" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="TestKit" />
+              </properties>
+              <test-case id="6060" name="EveryMutableStatic_IsResetOrAllowListed_AndNoLineIsStale" fullname="TileStories.Editor.Tests.StaticStateGuardTests.EveryMutableStatic_IsResetOrAllowListed_AndNoLineIsStale" methodname="EveryMutableStatic_IsResetOrAllowListed_AndNoLineIsStale" classname="TileStories.Editor.Tests.StaticStateGuardTests" runstate="Runnable" seed="1797331369" result="Passed" start-time="2026-12-21 17:23:14Z" end-time="2026-12-21 17:23:15Z" duration="0.699473" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="6061" name="ThePlantedStatics_AreFound_AndConstantsTablesAndCommentsAreNot" fullname="TileStories.Editor.Tests.StaticStateGuardTests.ThePlantedStatics_AreFound_AndConstantsTablesAndCommentsAreNot" methodname="ThePlantedStatics_AreFound_AndConstantsTablesAndCommentsAreNot" classname="TileStories.Editor.Tests.StaticStateGuardTests" runstate="Runnable" seed="1699156861" result="Passed" start-time="2026-12-21 17:23:15Z" end-time="2026-12-21 17:23:15Z" duration="0.014887" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="6058" name="TheRoots_AreComputed_TodaysTwelveAmongThem_AndANewDomainJoins" fullname="TileStories.Editor.Tests.StaticStateGuardTests.TheRoots_AreComputed_TodaysTwelveAmongThem_AndANewDomainJoins" methodname="TheRoots_AreComputed_TodaysTwelveAmongThem_AndANewDomainJoins" classname="TileStories.Editor.Tests.StaticStateGuardTests" runstate="Runnable" seed="1015372717" result="Passed" start-time="2026-12-21 17:23:15Z" end-time="2026-12-21 17:23:15Z" duration="0.008255" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="6059" name="TheScan_ReadsTheRealRuntime_AndFindsItsKnownStatics" fullname="TileStories.Editor.Tests.StaticStateGuardTests.TheScan_ReadsTheRealRuntime_AndFindsItsKnownStatics" methodname="TheScan_ReadsTheRealRuntime_AndFindsItsKnownStatics" classname="TileStories.Editor.Tests.StaticStateGuardTests" runstate="Runnable" seed="992373151" result="Passed" start-time="2026-12-21 17:23:15Z" end-time="2026-12-21 17:23:16Z" duration="0.700762" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="5413" name="ThemeParityTests" fullname="TileStories.Editor.Tests.ThemeParityTests" classname="TileStories.Editor.Tests.ThemeParityTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-21 17:23:16Z" end-time="2026-12-21 17:23:17Z" duration="1.565493" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="Services" />
+              </properties>
+              <test-case id="5414" name="EveryLook_TheAssetResolvesEveryTokenAsTheLab" fullname="TileStories.Editor.Tests.ThemeParityTests.EveryLook_TheAssetResolvesEveryTokenAsTheLab" methodname="EveryLook_TheAssetResolvesEveryTokenAsTheLab" classname="TileStories.Editor.Tests.ThemeParityTests" runstate="Runnable" seed="2056554808" result="Passed" start-time="2026-12-21 17:23:16Z" end-time="2026-12-21 17:23:17Z" duration="1.432437" asserts="0">
+                <properties>
+                  <property name="Category" value="Core" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Parity] 2272 values match, 0 differ, 773 Unity keeps, 51 Lab-only (6 looks)
+]]></output>
+              </test-case>
+              <test-case id="5416" name="TheCardLevelMetrics_LiveOnlyInTheTheme" fullname="TileStories.Editor.Tests.ThemeParityTests.TheCardLevelMetrics_LiveOnlyInTheTheme" methodname="TheCardLevelMetrics_LiveOnlyInTheTheme" classname="TileStories.Editor.Tests.ThemeParityTests" runstate="Runnable" seed="1369085720" result="Passed" start-time="2026-12-21 17:23:17Z" end-time="2026-12-21 17:23:17Z" duration="0.003588" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="5415" name="TheCatalogue_TheThemes_TheMaterials_AsTheLabHoldsThem" fullname="TileStories.Editor.Tests.ThemeParityTests.TheCatalogue_TheThemes_TheMaterials_AsTheLabHoldsThem" methodname="TheCatalogue_TheThemes_TheMaterials_AsTheLabHoldsThem" classname="TileStories.Editor.Tests.ThemeParityTests" runstate="Runnable" seed="1746265443" result="Passed" start-time="2026-12-21 17:23:17Z" end-time="2026-12-21 17:23:17Z" duration="0.006941" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="5417" name="TheSheet_TheAssetWritesTheLabsRules" fullname="TileStories.Editor.Tests.ThemeParityTests.TheSheet_TheAssetWritesTheLabsRules" methodname="TheSheet_TheAssetWritesTheLabsRules" classname="TileStories.Editor.Tests.ThemeParityTests" runstate="Runnable" seed="246734819" result="Passed" start-time="2026-12-21 17:23:17Z" end-time="2026-12-21 17:23:17Z" duration="0.109473" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="5418" name="ThemeReadTests" fullname="TileStories.Editor.Tests.ThemeReadTests" classname="TileStories.Editor.Tests.ThemeReadTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-21 17:23:17Z" end-time="2026-12-21 17:23:17Z" duration="0.046706" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="Services" />
+              </properties>
+              <test-case id="5422" name="APlantedRead_TheThemeLacks_IsCaught" fullname="TileStories.Editor.Tests.ThemeReadTests.APlantedRead_TheThemeLacks_IsCaught" methodname="APlantedRead_TheThemeLacks_IsCaught" classname="TileStories.Editor.Tests.ThemeReadTests" runstate="Runnable" seed="396498989" result="Passed" start-time="2026-12-21 17:23:17Z" end-time="2026-12-21 17:23:17Z" duration="0.008173" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="5421" name="EveryKitThemeToken_IsInTheSharedSet" fullname="TileStories.Editor.Tests.ThemeReadTests.EveryKitThemeToken_IsInTheSharedSet" methodname="EveryKitThemeToken_IsInTheSharedSet" classname="TileStories.Editor.Tests.ThemeReadTests" runstate="Runnable" seed="1114328410" result="Passed" start-time="2026-12-21 17:23:17Z" end-time="2026-12-21 17:23:17Z" duration="0.000964" asserts="0">
+                <properties>
+                  <property name="Category" value="Core" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="5419" name="EveryTokenAPartReads_IsInEveryStyleAndMode" fullname="TileStories.Editor.Tests.ThemeReadTests.EveryTokenAPartReads_IsInEveryStyleAndMode" methodname="EveryTokenAPartReads_IsInEveryStyleAndMode" classname="TileStories.Editor.Tests.ThemeReadTests" runstate="Runnable" seed="1004850636" result="Passed" start-time="2026-12-21 17:23:17Z" end-time="2026-12-21 17:23:17Z" duration="0.002549" asserts="0">
+                <properties>
+                  <property name="Category" value="Core" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="5420" name="TheGlows_EqualTheTableTheyReplaced_UnderEveryKnobOption" fullname="TileStories.Editor.Tests.ThemeReadTests.TheGlows_EqualTheTableTheyReplaced_UnderEveryKnobOption" methodname="TheGlows_EqualTheTableTheyReplaced_UnderEveryKnobOption" classname="TileStories.Editor.Tests.ThemeReadTests" runstate="Runnable" seed="1718318442" result="Passed" start-time="2026-12-21 17:23:17Z" end-time="2026-12-21 17:23:17Z" duration="0.031431" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="5423" name="ThemeShadowTextTests" fullname="TileStories.Editor.Tests.ThemeShadowTextTests" classname="TileStories.Editor.Tests.ThemeShadowTextTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-21 17:23:17Z" end-time="2026-12-21 17:23:17Z" duration="0.164312" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="Services" />
+              </properties>
+              <test-case id="5426" name="ALayer_IsTyped_AndOnlyLiteralSeenLayersAreDrawn" fullname="TileStories.Editor.Tests.ThemeShadowTextTests.ALayer_IsTyped_AndOnlyLiteralSeenLayersAreDrawn" methodname="ALayer_IsTyped_AndOnlyLiteralSeenLayersAreDrawn" classname="TileStories.Editor.Tests.ThemeShadowTextTests" runstate="Runnable" seed="814528590" result="Passed" start-time="2026-12-21 17:23:17Z" end-time="2026-12-21 17:23:17Z" duration="0.008725" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="5424" name="EveryFrozenRow_ParsesAndWritesBack_ByteForByte" fullname="TileStories.Editor.Tests.ThemeShadowTextTests.EveryFrozenRow_ParsesAndWritesBack_ByteForByte" methodname="EveryFrozenRow_ParsesAndWritesBack_ByteForByte" classname="TileStories.Editor.Tests.ThemeShadowTextTests" runstate="Runnable" seed="1174371809" result="Passed" start-time="2026-12-21 17:23:17Z" end-time="2026-12-21 17:23:17Z" duration="0.003430" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="5425" name="TheAsset_WrittenToTheLabsText_AndImportedAgain_GivesEveryFrozenRowUnchanged" fullname="TileStories.Editor.Tests.ThemeShadowTextTests.TheAsset_WrittenToTheLabsText_AndImportedAgain_GivesEveryFrozenRowUnchanged" methodname="TheAsset_WrittenToTheLabsText_AndImportedAgain_GivesEveryFrozenRowUnchanged" classname="TileStories.Editor.Tests.ThemeShadowTextTests" runstate="Runnable" seed="901431477" result="Passed" start-time="2026-12-21 17:23:17Z" end-time="2026-12-21 17:23:17Z" duration="0.097925" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="5427" name="ThemeTableImportTests" fullname="TileStories.Editor.Tests.ThemeTableImportTests" classname="TileStories.Editor.Tests.ThemeTableImportTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-21 17:23:17Z" end-time="2026-12-21 17:23:18Z" duration="0.365017" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="Services" />
+              </properties>
+              <test-suite type="ParameterizedMethod" id="5434" name="ALengthRow_ReadsItsUnit_AndWritesBackTheSame" fullname="TileStories.Editor.Tests.ThemeTableImportTests.ALengthRow_ReadsItsUnit_AndWritesBackTheSame" classname="TileStories.Editor.Tests.ThemeTableImportTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-21 17:23:17Z" end-time="2026-12-21 17:23:17Z" duration="0.144291" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="5430" name="ALengthRow_ReadsItsUnit_AndWritesBackTheSame(&quot;-8deg&quot;,-8.0f,Deg)" fullname="TileStories.Editor.Tests.ThemeTableImportTests.ALengthRow_ReadsItsUnit_AndWritesBackTheSame(&quot;-8deg&quot;,-8.0f,Deg)" methodname="ALengthRow_ReadsItsUnit_AndWritesBackTheSame" classname="TileStories.Editor.Tests.ThemeTableImportTests" runstate="Runnable" seed="67683803" result="Passed" start-time="2026-12-21 17:23:17Z" end-time="2026-12-21 17:23:17Z" duration="0.011434" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="5431" name="ALengthRow_ReadsItsUnit_AndWritesBackTheSame(&quot;18deg&quot;,18.0f,Deg)" fullname="TileStories.Editor.Tests.ThemeTableImportTests.ALengthRow_ReadsItsUnit_AndWritesBackTheSame(&quot;18deg&quot;,18.0f,Deg)" methodname="ALengthRow_ReadsItsUnit_AndWritesBackTheSame" classname="TileStories.Editor.Tests.ThemeTableImportTests" runstate="Runnable" seed="1332827691" result="Passed" start-time="2026-12-21 17:23:17Z" end-time="2026-12-21 17:23:17Z" duration="0.005858" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="5432" name="ALengthRow_ReadsItsUnit_AndWritesBackTheSame(&quot;72px&quot;,72.0f,Px)" fullname="TileStories.Editor.Tests.ThemeTableImportTests.ALengthRow_ReadsItsUnit_AndWritesBackTheSame(&quot;72px&quot;,72.0f,Px)" methodname="ALengthRow_ReadsItsUnit_AndWritesBackTheSame" classname="TileStories.Editor.Tests.ThemeTableImportTests" runstate="Runnable" seed="1725413924" result="Passed" start-time="2026-12-21 17:23:17Z" end-time="2026-12-21 17:23:17Z" duration="0.005573" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="5433" name="ALengthRow_ReadsItsUnit_AndWritesBackTheSame(&quot;-6%&quot;,-6.0f,Percent)" fullname="TileStories.Editor.Tests.ThemeTableImportTests.ALengthRow_ReadsItsUnit_AndWritesBackTheSame(&quot;-6%&quot;,-6.0f,Percent)" methodname="ALengthRow_ReadsItsUnit_AndWritesBackTheSame" classname="TileStories.Editor.Tests.ThemeTableImportTests" runstate="Runnable" seed="2016072073" result="Passed" start-time="2026-12-21 17:23:17Z" end-time="2026-12-21 17:23:17Z" duration="0.005782" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="5428" name="AnImport_KeepsEveryUnityAheadRow_AndThePageOpenDuration" fullname="TileStories.Editor.Tests.ThemeTableImportTests.AnImport_KeepsEveryUnityAheadRow_AndThePageOpenDuration" methodname="AnImport_KeepsEveryUnityAheadRow_AndThePageOpenDuration" classname="TileStories.Editor.Tests.ThemeTableImportTests" runstate="Runnable" seed="1951240834" result="Passed" start-time="2026-12-21 17:23:17Z" end-time="2026-12-21 17:23:18Z" duration="0.126105" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="5429" name="AnImport_OfTheShippedAsset_LosesNoRow_AndKeepsEveryStylesEffects" fullname="TileStories.Editor.Tests.ThemeTableImportTests.AnImport_OfTheShippedAsset_LosesNoRow_AndKeepsEveryStylesEffects" methodname="AnImport_OfTheShippedAsset_LosesNoRow_AndKeepsEveryStylesEffects" classname="TileStories.Editor.Tests.ThemeTableImportTests" runstate="Runnable" seed="1375624196" result="Passed" start-time="2026-12-21 17:23:18Z" end-time="2026-12-21 17:23:18Z" duration="0.086069" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 5 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

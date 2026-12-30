@@ -6,7 +6,7 @@ using TileStories.Services;
 namespace TileStories.Card
 {
     // A card long text: one Label per paragraph, glossary words as links.
-    // Paragraphs from GlossaryMarkup.Paragraphs (_3.1 section 6); given kit type classes, a Label wears them as a TsText paragraph.
+    // Paragraphs from GlossaryMarkup.Paragraphs (_3.1 section 6); given a kit type role, each paragraph is a TsText paragraph in that role.
     // ONE definition panel opens under the paragraph whose word was tapped; a second tap closes it.
     public sealed class CardTextView
     {
@@ -16,7 +16,7 @@ namespace TileStories.Card
 
         public VisualElement Root { get; }
         public IReadOnlyList<Label> Paragraphs => _paragraphs.Shown;
-        public Label DropCap { get; }
+        public TsText DropCap { get; }
         public VisualElement DefinitionPanel { get; }
         public Label DefinitionTitle { get; }
         public Label DefinitionText { get; }
@@ -28,17 +28,17 @@ namespace TileStories.Card
         public Label FlowUnder { get; private set; }
 
         private readonly string _paragraphClass;
-        private readonly string[] _kitClasses;
+        private readonly string _role;
         private readonly VisualElement _capRow;
         private readonly ElementPool<Label> _paragraphs;
         private CardGlossary _glossary;
         private string _flowText;
         private float _flowWidth = -1f;
 
-        public CardTextView(string paragraphClass, params string[] kitClasses)
+        public CardTextView(string paragraphClass, string role = null)
         {
             _paragraphClass = paragraphClass;
-            _kitClasses = kitClasses ?? System.Array.Empty<string>();
+            _role = string.IsNullOrEmpty(role) ? null : role;
             _paragraphs = new ElementPool<Label>(NewParagraph, label =>
             {
                 label.RemoveFromClassList("card-text__beside-cap");
@@ -51,7 +51,7 @@ namespace TileStories.Card
 
             _capRow = new VisualElement();
             _capRow.AddToClassList("card-text__cap-row");
-            DropCap = new Label { name = "card-text-dropcap" };
+            DropCap = new TsText { name = "card-text-dropcap" };
             DropCap.AddToClassList("card-text__dropcap");
             DropCap.RegisterCallback<CustomStyleResolvedEvent>(_ => SizeCap());
             DropCap.RegisterCallback<GeometryChangedEvent>(_ => SizeCap());
@@ -66,7 +66,7 @@ namespace TileStories.Card
             DefinitionText.AddToClassList("card-text__definition-text");
             DefinitionPanel.Add(DefinitionTitle);
             DefinitionPanel.Add(DefinitionText);
-            TsTap.Hook(DefinitionPanel, CloseDefinition, look: TsTap.Looks.None);
+            TsTap.Block(DefinitionPanel, CloseDefinition);
         }
 
         public void Bind(IReadOnlyList<string> paragraphs, CardGlossary glossary, FirstParagraph first = FirstParagraph.Normal)
@@ -202,17 +202,16 @@ namespace TileStories.Card
         private Label Sized(Label label)
         {
             foreach (string size in TsText.Sizes)
-                if (TsText.SizeClass(size) is string c) label.EnableInClassList(c, _kitClasses.Length > 0 && size == Size);
+                if (TsText.SizeClass(size) is string c) label.EnableInClassList(c, _role != null && size == Size);
             return label;
         }
 
         private Label NewParagraph(int at)
         {
-            var label = new TsText { enableRichText = true };
-            if (_kitClasses.Length > 0) { label.AddToClassList(TsText.FlushClass); label.AddToClassList(TsText.ParagraphClass); }
+            var label = new TsText("", _role ?? "body") { enableRichText = true };
+            if (_role != null) { label.UnityBox = false; label.Paragraph = true; }
             else label.AddToClassList("card-text__paragraph");
             label.AddToClassList(_paragraphClass);
-            foreach (string kit in _kitClasses) label.AddToClassList(kit);
             label.RegisterCallback<PointerUpLinkTagEvent>(evt => ToggleTerm(evt.linkID, evt.linkText, at));
             label.RegisterCallback<GeometryChangedEvent>(_ =>
             {

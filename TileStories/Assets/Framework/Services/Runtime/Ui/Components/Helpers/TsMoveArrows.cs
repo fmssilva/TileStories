@@ -104,7 +104,7 @@ namespace TileStories.Services
             }
             h.Add(Mathf.Round(tube * 1e4f));
             foreach (var token in AxisInk) h.Add(Colour(token, default));
-            h.Add(OutlineFor(Playful));
+            h.Add(Outline);
             return h.ToHashCode();
         }
 
@@ -122,7 +122,7 @@ namespace TileStories.Services
             _key = key;
             _keyed = true;
             Shapes.Begin();
-            Shapes.Outline = OutlineFor(Playful);
+            Shapes.Outline = Outline;
             _groups.Clear();
             foreach (var a in _arrows)
             {

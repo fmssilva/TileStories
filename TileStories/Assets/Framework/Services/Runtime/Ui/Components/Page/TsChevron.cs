@@ -23,7 +23,7 @@ namespace TileStories.Services
         {
             AddToClassList(Block);
             AddToClassList(TsIconButton.NoIconLabelsClass);
-            Button = new TsIconButton(TsIcons.Down, clicked: clicked) { Minor = true, name = "button", Light = true };
+            Button = new TsIconButton(TsIcons.Down, clicked: clicked) { Minor = true, name = "button", OnPart = true };
             Add(Button);
             Disc = Button.Q(className: TsIconButton.Block + "__disc");
             Direction = direction;

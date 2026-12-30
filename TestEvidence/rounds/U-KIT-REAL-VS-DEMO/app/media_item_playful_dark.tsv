@@ -1,0 +1,23 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+media_item_playful_dark	-	kit-v8	screen	item-block	ts-panel ts-panel--glass ts-surface ts-surface--glass ts-surface--size-m ts-surface--hand ts-surf ts-surf--size-m ts-item-page__block ts-surf--raised ts-surf--n1	8	48	374	303	#020414E0	#060A22FF	0	glass	3	1	1	0
+media_item_playful_dark	-	by-design	screen	frame	ts-media__frame	8	48	374	227	#000000FF	#00000000	0	-	0	1	0	0
+media_item_playful_dark	-	by-design	screen	picture	ts-masked ts-media__picture	8	48	374	227	#000000FF	#00000000	0	-	0	0	0	0
+media_item_playful_dark	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	125	294	38	38	#00000000	#00000000	0		3	1	1	0
+media_item_playful_dark	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	319	294	38	38	#00000000	#00000000	0		3	1	1	0
+media_item_playful_dark	-	kit-v8	screen	item-panel	ts-panel ts-panel--glass ts-surface ts-surface--glass ts-surface--size-m ts-surface--hand ts-surf ts-surf--size-m ts-item-panel ts-item-page__panel ts-surf--raised ts-surf--n1	8	359	374	425	#020414E0	#060A22FF	0	glass	3	1	1	0
+media_item_playful_dark	-	kit-v8	screen	invite-make_it_yours	ts-panel ts-panel--glass ts-surface ts-surface--glass ts-surface--size-m ts-surface--hand ts-item-panel__card	24	498	342	88	#020414E0	#060A22FF	0	glass	2	1	1	0
+media_item_playful_dark	-	by-design	screen	thumb	ts-thumb ts-item-panel__card-thumb	32	506	72	72	#00000000	#00000000	0	-	0	0	0	0
+media_item_playful_dark	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	308	516	52	52	#00000000	#00000000	0		3	1	1	0
+media_item_playful_dark	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	328	373	36	36	#00000000	#00000000	0		3	1	0	0
+media_item_playful_dark	-	kit-flat	screen	frame	ts-panel ts-panel--bar ts-surface ts-surface--bar ts-surface--size-m ts-surface--hand ts-itembar__frame	8	792	374	44	#020414E0	#060A22FF	0		0	1	0	0
+media_item_playful_dark	-	by-design	screen	guide	unity-text-element ts-avbtn ts-avbtn--s ts-avbtn--cta ts-avbtn--no-badge ts-itembar__guide	18	792	44	44	#00000000	#00000000	0	cta	1	1	0	0
+media_item_playful_dark	-	kit-flat	screen	disc	ts-avbtn__disc	18	792	44	44	#020414E0	#00000000	0	-	0	0	0	0
+media_item_playful_dark	-	by-design	screen	face	ts-avbtn__face ts-mascot ts-mascot--explorer	18	795	44	58	#00000000	#00000000	0	-	0	0	0	0
+media_item_playful_dark	-	by-design	screen	thumb-0	unity-text-element ts-itembar__thumb ts-itembar__thumb--current	74	792	44	44	#263070FF	#93B5EEFF	3	-	0	0	0	0
+media_item_playful_dark	-	by-design	screen	picture	ts-itembar__picture ts-thumb ts-thumb--ground	79	797	34	34	#263070FF	#00000000	0	-	0	0	0	0
+media_item_playful_dark	-	by-design	screen	picture	ts-itembar__picture ts-thumb ts-thumb--ground	124	792	44	44	#263070FF	#00000000	0	-	0	0	0	0
+media_item_playful_dark	-	by-design	screen	picture	ts-itembar__picture ts-thumb ts-thumb--ground	174	792	44	44	#263070FF	#00000000	0	-	0	0	0	0
+media_item_playful_dark	-	by-design	screen	picture	ts-itembar__picture ts-thumb ts-thumb--ground	224	792	44	44	#263070FF	#00000000	0	-	0	0	0	0
+media_item_playful_dark	-	kit-flat	screen	ts-topbar-top	ts-topbar__top ts-surf-top	0	0	257	68	#00000000	#00000000	0		0	0	0	0
+media_item_playful_dark	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n1	10	2	44	44	#00000000	#00000000	0		3	1	1	0
+media_item_playful_dark	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n1	336	2	44	44	#00000000	#00000000	0		3	1	1	0

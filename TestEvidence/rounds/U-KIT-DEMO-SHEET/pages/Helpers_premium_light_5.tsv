@@ -1,0 +1,17 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+Helpers_premium_light_5	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-light ts-style-glass ts-accent-heritage ts-roundness-soft ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-layered ts-voice-editorial ts-motif-arch ts-buttons-accent ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-glass-vol	0	0	390	844	#F4F0E8FF	#00000000	0	-	0	0	0	0
+Helpers_premium_light_5	-	by-design	screen	helpers-frame-breathe-wall	ts-glass-source	16	-7	358	300	#00000000	#00000000	0	-	0	0	0	0
+Helpers_premium_light_5	-	by-design	screen	frame	ts-media__frame	206	61	156	88	#000000FF	#00000000	0	-	0	0	0	0
+Helpers_premium_light_5	-	by-design	screen	picture	ts-masked ts-media__picture	206	61	156	88	#000000FF	#00000000	0	-	0	0	0	0
+Helpers_premium_light_5	-	kit-v8	screen	box	ts-field ts-field--search ts-field--regular ts-field--chrome ts-surf ts-surf--raised ts-surf--size-round ts-inked ts-surf--n1	24	1	342	48	#00000000	#00000000	0		4	1	1	0
+Helpers_premium_light_5	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	24	257	310	56	#00000000	#00000000	0		4	1	1	0
+Helpers_premium_light_5	-	kit-v8	screen	disc	ts-ibtn__disc ts-navbar__hi-face ts-surf ts-surf--size-m ts-surf--raised ts-surf--n1	155	241	48	48	#00000000	#00000000	0		6	1	1	0
+Helpers_premium_light_5	-	by-design	screen	helpers-frame-reduced-wall	ts-glass-source	16	338	358	300	#00000000	#00000000	0	-	0	0	0	0
+Helpers_premium_light_5	-	by-design	screen	frame	ts-media__frame	206	406	156	88	#000000FF	#00000000	0	-	0	0	0	0
+Helpers_premium_light_5	-	by-design	screen	picture	ts-masked ts-media__picture	206	406	156	88	#000000FF	#00000000	0	-	0	0	0	0
+Helpers_premium_light_5	-	kit-v8	screen	box	ts-field ts-field--search ts-field--regular ts-field--chrome ts-surf ts-surf--raised ts-surf--size-round ts-inked ts-surf--n1	24	346	342	48	#00000000	#00000000	0		4	1	1	0
+Helpers_premium_light_5	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	24	602	310	56	#00000000	#00000000	0		4	1	1	0
+Helpers_premium_light_5	-	kit-v8	screen	disc	ts-ibtn__disc ts-navbar__hi-face ts-surf ts-surf--size-m ts-surf--raised ts-surf--n1	155	586	48	48	#00000000	#00000000	0		6	1	1	0
+Helpers_premium_light_5	-	by-design	screen	helpers-card-wall	ts-glass-source	16	683	358	300	#00000000	#00000000	0	-	0	0	0	0
+Helpers_premium_light_5	-	by-design	screen	helpers-card-picture		-138	798	496	284	#00000000	#00000000	0	-	0	0	0	0
+Helpers_premium_light_5	-	kit-v8	screen	box	ts-field ts-field--search ts-field--regular ts-field--chrome ts-surf ts-surf--raised ts-surf--size-round ts-inked ts-surf--n1	24	691	342	48	#00000000	#00000000	0		4	1	1	0

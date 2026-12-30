@@ -1,0 +1,3 @@
+(b) tap outside a kit control | VisualElement .poi-card__handle in .ts-sheet
+(b) tap outside a kit control | VisualElement .poi-card__header in .ts-sheet
+(b) tap outside a kit control | UIDocumentRootElement .unity-ui-document__root .app-screens .ts-app

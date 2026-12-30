@@ -1,0 +1,42 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+Timeline_playful_dark_0	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-dark ts-style-balloons ts-accent-marigold ts-roundness-round ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-frames-gen ts-touch-tape ts-touch-post ts-touch-catdot	0	0	390	844	#10173AFF	#00000000	0	-	0	0	0	0
+Timeline_playful_dark_0	-	kit-flat	screen	tile	ts-media-tile	16	-51	84	84	#263070FF	#00000000	0	-	0	0	0	0
+Timeline_playful_dark_0	-	by-design	screen	picture	ts-media-tile__picture	16	-51	84	84	#00000000	#00000000	0	-	0	0	0	0
+Timeline_playful_dark_0	-	kit-flat	screen	tile	ts-media-tile ts-media-grid__tile--next	108	-51	83	83	#263070FF	#00000000	0	-	0	0	0	0
+Timeline_playful_dark_0	-	by-design	screen	picture	ts-media-tile__picture	108	-51	83	83	#00000000	#00000000	0	-	0	0	0	0
+Timeline_playful_dark_0	-	kit-flat	screen	tile	ts-media-tile ts-media-grid__tile--next	199	-51	84	84	#263070FF	#00000000	0	-	0	0	0	0
+Timeline_playful_dark_0	-	by-design	screen	picture	ts-media-tile__picture	199	-51	84	84	#00000000	#00000000	0	-	0	0	0	0
+Timeline_playful_dark_0	-	kit-flat	screen	tile	ts-media-tile ts-media-grid__tile--next	291	-51	83	83	#263070FF	#00000000	0	-	0	0	0	0
+Timeline_playful_dark_0	-	by-design	screen	picture	ts-media-tile__picture	291	-51	83	83	#00000000	#00000000	0	-	0	0	0	0
+Timeline_playful_dark_0	-	kit-v8	screen	key	ts-period__key ts-period-key ts-surf ts-surf--raised ts-surf--size-s ts-surf--n3 ts-inked	5	71	71	36	#182050FF	#00000000	0		3	1	1	0
+Timeline_playful_dark_0	-	kit-flat	screen	tile	ts-media-tile	16	125	84	84	#263070FF	#00000000	0	-	0	0	0	0
+Timeline_playful_dark_0	-	by-design	screen	picture	ts-media-tile__picture	16	125	84	84	#00000000	#00000000	0	-	0	0	0	0
+Timeline_playful_dark_0	-	kit-flat	screen	tile	ts-media-tile ts-media-grid__tile--next	108	125	83	83	#263070FF	#00000000	0	-	0	0	0	0
+Timeline_playful_dark_0	-	by-design	screen	picture	ts-media-tile__picture	108	125	83	83	#00000000	#00000000	0	-	0	0	0	0
+Timeline_playful_dark_0	-	kit-flat	screen	tile	ts-media-tile ts-media-grid__tile--next	199	125	84	84	#263070FF	#00000000	0	-	0	0	0	0
+Timeline_playful_dark_0	-	by-design	screen	picture	ts-media-tile__picture	199	125	84	84	#00000000	#00000000	0	-	0	0	0	0
+Timeline_playful_dark_0	-	kit-flat	screen	tile	ts-media-tile ts-media-grid__tile--next	291	125	83	83	#263070FF	#00000000	0	-	0	0	0	0
+Timeline_playful_dark_0	-	by-design	screen	picture	ts-media-tile__picture	291	125	83	83	#00000000	#00000000	0	-	0	0	0	0
+Timeline_playful_dark_0	-	kit-v8	screen	key	ts-period__key ts-period-key ts-surf ts-surf--raised ts-surf--size-s ts-surf--n3 ts-inked	5	247	71	36	#00000000	#00000000	0		3	1	1	0
+Timeline_playful_dark_0	-	kit-flat	screen	tile	ts-media-tile	16	301	84	84	#263070FF	#00000000	0	-	0	0	0	0
+Timeline_playful_dark_0	-	by-design	screen	picture	ts-media-tile__picture	16	301	84	84	#00000000	#00000000	0	-	0	0	0	0
+Timeline_playful_dark_0	-	kit-flat	screen	tile	ts-media-tile ts-media-grid__tile--next	108	301	83	83	#263070FF	#00000000	0	-	0	0	0	0
+Timeline_playful_dark_0	-	by-design	screen	picture	ts-media-tile__picture	108	301	83	83	#00000000	#00000000	0	-	0	0	0	0
+Timeline_playful_dark_0	-	kit-v8	screen	key	ts-period__key ts-period-key ts-surf ts-surf--raised ts-surf--size-s ts-surf--n3 ts-inked	5	423	84	36	#00000000	#00000000	0		3	1	1	0
+Timeline_playful_dark_0	-	kit-flat	screen	tile	ts-media-tile	16	477	84	84	#263070FF	#00000000	0	-	0	0	0	0
+Timeline_playful_dark_0	-	by-design	screen	picture	ts-media-tile__picture	16	477	84	84	#00000000	#00000000	0	-	0	0	0	0
+Timeline_playful_dark_0	-	kit-flat	screen	tile	ts-media-tile ts-media-grid__tile--next	108	477	83	83	#263070FF	#00000000	0	-	0	0	0	0
+Timeline_playful_dark_0	-	by-design	screen	picture	ts-media-tile__picture	108	477	83	83	#00000000	#00000000	0	-	0	0	0	0
+Timeline_playful_dark_0	-	kit-flat	screen	tile	ts-media-tile ts-media-grid__tile--next	199	477	84	84	#263070FF	#00000000	0	-	0	0	0	0
+Timeline_playful_dark_0	-	by-design	screen	picture	ts-media-tile__picture	199	477	84	84	#00000000	#00000000	0	-	0	0	0	0
+Timeline_playful_dark_0	-	by-design	screen		ts-timeline__card ts-surface ts-surface--size-s ts-surface--hand ts-surface--card	50	509	324	37	#00000000	#3C3A37FF	0		0	1	0	0
+Timeline_playful_dark_0	-	by-design	screen		ts-timeline__card ts-surface ts-surface--size-s ts-surface--hand ts-surface--card	50	558	324	37	#00000000	#3C3A37FF	0		0	1	0	0
+Timeline_playful_dark_0	-	by-design	screen	lane-point	ts-status-dot ts-status-dot--stop ts-status-dot--on	18	623	30	30	#93B5EEFF	#8F8DB8FF	0	-	0	0	0	0
+Timeline_playful_dark_0	-	kit-v8	screen		ts-timeline__card ts-surface ts-surface--size-s ts-surface--hand ts-surface--card ts-surf ts-surf--size-s ts-surf--raised ts-surf--n1	50	619	324	109	#00000000	#3C3A37FF	0		3	1	1	0
+Timeline_playful_dark_0	-	off	screen	tile	cg-tl-tile	70	656	89	64	#263070FF	#00000000	0	-	0	0	0	0
+Timeline_playful_dark_0	-	off	screen	tile	cg-tl-tile	167	656	90	64	#263070FF	#00000000	0	-	0	0	0	0
+Timeline_playful_dark_0	-	off	screen	tile	cg-tl-tile	265	656	89	64	#263070FF	#00000000	0	-	0	0	0	0
+Timeline_playful_dark_0	-	by-design	screen		ts-timeline__card ts-surface ts-surface--size-s ts-surface--hand ts-surface--card	50	740	324	37	#00000000	#3C3A37FF	0		0	1	0	0
+Timeline_playful_dark_0	-	by-design	screen		ts-timeline__card ts-surface ts-surface--size-s ts-surface--hand ts-surface--card	50	789	324	37	#00000000	#3C3A37FF	0		0	1	0	0
+Timeline_playful_dark_0	-	by-design	screen		ts-timeline__card ts-surface ts-surface--size-s ts-surface--hand ts-surface--card	50	838	324	37	#00000000	#3C3A37FF	0		0	1	0	0
+Timeline_playful_dark_0	-	kit-v8	screen	now-tag	ts-badge ts-pill ts-pill--tight ts-badge--strong ts-pill--round ts-timeline__now-tag ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n3 ts-inked	54	610	103	20	#93B5EE29	#93B5EEFF	0		1	1	1	0

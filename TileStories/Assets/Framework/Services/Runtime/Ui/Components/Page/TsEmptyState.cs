@@ -50,6 +50,9 @@ namespace TileStories.Services
 
         public VisualElement Illustration { get; }
         public TsBadge Pill { get; }
+
+        // Soon: the target is not there yet (the «soon» pill, the default); off for an empty answer (no results: title, line, one way on).
+        [UxmlAttribute] public bool Soon { get => Pill.style.display != DisplayStyle.None; set => Pill.style.display = value ? DisplayStyle.Flex : DisplayStyle.None; }
         public TsText Title { get; }
         public TsText Line { get; }
         public VisualElement Actions { get; }

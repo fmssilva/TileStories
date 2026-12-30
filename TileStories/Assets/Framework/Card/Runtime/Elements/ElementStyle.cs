@@ -5,7 +5,7 @@ namespace TileStories.Card
     // An element row's closed style options as classes on its component (_3.3 R14.2): ts-el--tone-<tone>, ts-el--size-<size>,
     // ts-el--align-<align>, a media row's ts-el--width-<inset | full-bleed> and ts-el--frame-<rectangle | arch>, and ts-el--preview on a
     // block's preview -- Components.uss gives each its look from theme tokens. The Family
-    // tone's colour is the BLOCK's family, so it cannot be a class: it is painted by name (NavTint, repainted on a mode switch).
+    // tone's colour is the BLOCK's family, so it cannot be a class: it is the kit part's Ink (TsText.Ink, TsIcon.Ink, TsDivider.Ink: read by name, again on a mode switch).
     public static class ElementStyle
     {
         public const string RootClass = "ts-el";

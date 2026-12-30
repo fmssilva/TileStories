@@ -50,7 +50,7 @@ namespace TileStories.Guide
         private readonly TsText _sub = new("", "caption") { name = SubName };
         private readonly VisualElement _context = new() { name = ContextName };
         private readonly TsText _contextEyebrow = new("", "eyebrow"), _contextWords = new("", "label");
-        private readonly TsText _try = new("", "eyebrow") { name = TryName, Caps = true, Gold = true };
+        private readonly TsText _try = new("", "gold-eyebrow") { name = TryName };
         private readonly VisualElement _chips = new() { name = ChipsName };
         private readonly TsList _rows = new() { name = "guide-panel-rows" };
         private readonly VisualElement _thread = new() { name = ThreadName };
@@ -72,6 +72,8 @@ namespace TileStories.Guide
             name = Block + "-" + place.ToString().ToLowerInvariant();
             AddToClassList(Block);
             AddToClassList(Block + "--" + place.ToString().ToLowerInvariant());
+            // over the card or the page it floats on: the kit panel over content (the Mini sits over the world)
+            Floating = place != GuidePanelPlace.Mini;
 
             Head = new VisualElement { name = "guide-panel-head" };
             Head.AddToClassList(Block + "__head");
@@ -271,7 +273,7 @@ namespace TileStories.Guide
                 var bubble = l.Kind == GuideThread.Kind.Showed
                     ? new TsBubble(AppWords.Get("ask_showed").Replace("{what}", l.Words), "none") { Note = true, Unsigned = true, Picture = l.Picture }
                     : new TsBubble(l.Words, "none", AppWords.Get(CardStrings.Keys.MascotCalled)) { Mine = l.Kind == GuideThread.Kind.Visitor, Unsigned = l.Kind == GuideThread.Kind.Visitor };
-                bubble.Flat = true;
+                bubble.Thread = true;
                 bubble.AddToClassList(Block + "__bubble");
                 if (l.Kind == GuideThread.Kind.Guide)
                 {

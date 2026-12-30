@@ -1,0 +1,21 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+PageBars_playful_dark_0	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-dark ts-style-balloons ts-accent-marigold ts-roundness-round ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-frames-gen ts-touch-tape ts-touch-post ts-touch-catdot	0	0	390	844	#10173AFF	#00000000	0	-	0	0	0	0
+PageBars_playful_dark_0	-	by-design	screen		cg-pic	16	83	358	220	#00000000	#00000000	0	-	0	0	0	0
+PageBars_playful_dark_0	-	kit-flat	screen	ts-topbar-top	ts-topbar__top ts-surf-top	16	83	358	105	#00000000	#00000000	0		0	0	0	0
+PageBars_playful_dark_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	30	89	36	36	#00000000	#00000000	0		3	1	1	0
+PageBars_playful_dark_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	324	89	36	36	#00000000	#00000000	0		3	1	1	0
+PageBars_playful_dark_0	-	by-design	screen		cg-pic	16	315	358	220	#00000000	#00000000	0	-	0	0	0	0
+PageBars_playful_dark_0	-	kit-flat	screen	ts-topbar-top	ts-topbar__top ts-surf-top	16	315	358	68	#00000000	#00000000	0		0	0	0	0
+PageBars_playful_dark_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	30	321	36	36	#00000000	#00000000	0		3	1	1	0
+PageBars_playful_dark_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	276	321	36	36	#00000000	#00000000	0		3	1	1	0
+PageBars_playful_dark_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	324	321	36	36	#00000000	#00000000	0		3	1	1	0
+PageBars_playful_dark_0	-	by-design	screen		cg-pic	16	547	358	220	#00000000	#00000000	0	-	0	0	0	0
+PageBars_playful_dark_0	-	kit-flat	screen	ts-topbar-top	ts-topbar__top ts-surf-top	16	547	358	68	#00000000	#00000000	0		0	0	0	0
+PageBars_playful_dark_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	30	553	36	36	#00000000	#00000000	0		3	1	1	0
+PageBars_playful_dark_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	276	553	36	36	#00000000	#00000000	0		3	1	1	0
+PageBars_playful_dark_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	324	553	36	36	#00000000	#00000000	0		3	1	1	0
+PageBars_playful_dark_0	-	off	screen		cg-frame	16	779	358	62	#10173AFF	#3C3A37FF	1	-	0	0	0	0
+PageBars_playful_dark_0	-	kit-flat	screen	ts-topbar-top	ts-topbar__top ts-surf-top	16	779	358	69	#00000000	#00000000	0		0	0	0	0
+PageBars_playful_dark_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	31	786	36	36	#00000000	#00000000	0		3	1	1	0
+PageBars_playful_dark_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	275	786	36	36	#00000000	#00000000	0		3	1	1	0
+PageBars_playful_dark_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	323	786	36	36	#00000000	#00000000	0		3	1	1	0

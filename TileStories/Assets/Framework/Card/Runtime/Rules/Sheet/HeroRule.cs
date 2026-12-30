@@ -60,7 +60,7 @@ namespace TileStories.Card
         public static float VisiblePart(float scrollY, float heroBottom) =>
             InView(scrollY, heroBottom) ? heroBottom - (float.IsNaN(scrollY) ? 0f : scrollY) : 0f;
 
-        public const float NarrowBelow = 400f;
+        public static float NarrowBelow => DisplayFitRule.NarrowBelow;
         public static bool IsNarrow(float heroWidth) => !float.IsNaN(heroWidth) && heroWidth > 0f && heroWidth < NarrowBelow;
     }
 }

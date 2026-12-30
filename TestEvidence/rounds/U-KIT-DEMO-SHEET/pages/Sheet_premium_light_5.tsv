@@ -1,0 +1,10 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+Sheet_premium_light_5	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-light ts-style-glass ts-accent-heritage ts-roundness-soft ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-layered ts-voice-editorial ts-motif-arch ts-buttons-accent ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-glass-vol	0	0	390	844	#F4F0E8FF	#00000000	0	-	0	0	0	0
+Sheet_premium_light_5	-	by-design	screen		cg-pic	0	-391	390	504	#00000000	#00000000	0	-	0	0	0	0
+Sheet_premium_light_5	-	kit-v8	screen	surface	ts-sheet ts-sheet--dock	0	-76	390	189	#F4F0E8B2	#D9D2C6FF	1	solid	4	0	1	0
+Sheet_premium_light_5	-	by-design	screen		cg-pic	0	195	390	503	#00000000	#00000000	0	-	0	0	0	0
+Sheet_premium_light_5	-	kit-v8	screen	surface	ts-sheet ts-sheet--half ts-sheet--fit	0	493	390	205	#F4F0E8B2	#D9D2C6FF	1	solid	4	0	1	0
+Sheet_premium_light_5	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	332	520	36	36	#00000000	#00000000	0		4	1	1	0
+Sheet_premium_light_5	-	by-design	screen		cg-pic	0	797	390	504	#00000000	#00000000	0	-	0	0	0	0
+Sheet_premium_light_5	-	kit-v8	screen	surface	ts-sheet ts-sheet--half ts-sheet--side	156	797	234	504	#F4F0E8B2	#D9D2C6FF	1	solid	4	0	1	0
+Sheet_premium_light_5	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	332	823	36	36	#00000000	#00000000	0		4	1	1	0

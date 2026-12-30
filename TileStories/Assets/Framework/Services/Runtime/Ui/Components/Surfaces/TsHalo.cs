@@ -60,7 +60,8 @@ namespace TileStories.Services
         public Color HaloColour { get; private set; }
         public GlowRule.GlowLook Look { get; private set; }
         public bool Glass { get; private set; }
-        public bool Dark { get; private set; }
+        // the rim's colour, one per look in its token (Premium light the wall mark, Playful light the shine, dark the ink)
+        public const string RimToken = "--ts-line-halo-rim-ink";
         private Color _rim, _edge;
         public int Paints { get; private set; }
 
@@ -70,9 +71,8 @@ namespace TileStories.Services
             Gold = theme.TryColour("--ts-wall-mark", out var g) ? g : Gold;
             HaloColour = theme.TryShadow(HaloToken, out var h) && h.layers?.Count > 0 ? Opaque(h.layers[^1].colour) : Gold;
             Glass = theme.TryNumber(GlassRule.Opacity, out _);
-            Dark = ThemeController.IsDark(this);
             Look = GlowRule.Of(theme);
-            _rim = Dark ? (theme.TryColour("--ts-ink", out var cream) ? cream : Gold) : (theme.TryColour("--ts-shine", out var shine) ? shine : Gold);
+            _rim = theme.TryColour(RimToken, out var rim) ? rim : Gold;
             _edge = theme.TryColour("--ts-line-ink", out var outline) ? outline : Gold;
             return true;
         }

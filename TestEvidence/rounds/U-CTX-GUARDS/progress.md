@@ -1,0 +1,4 @@
+23:14 · row 11 done (other-round notes for fast checks + comments_check; race-safe State write); round_check green 11/11; test_round_check 20 OK, test_ctx 48 OK · next: hand back · sheet n/a
+23:07 · done: rows 1-10 done (test_ctx 48 OK, test_round_check 18 OK); round_check 5 open, all from U-MD-B1-FIX's uncommitted files (ThemeTableImport.cs, token baseline, kit.md, 1 comment) · next: hand back · sheet n/a
+22:55 · ctx: header line-1 limit on added/changed files, row limit red, auto folders need rows (+48 rows), card prints + unresolved owners in --verify, --links --round; round_check: red sections shown, other-round notes, ctx.py missing red, test: tools/tests/*.py · next: planted-red tests, rules text (rows 2,3,10) · sheet n/a
+22:51 · read round, rules, ctx/round_check · next: header line-1 + folder-row checks in ctx --links, one limits table · sheet n/a

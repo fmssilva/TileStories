@@ -15,7 +15,7 @@ namespace TileStories.Wall
     public sealed class OnTapHost : MonoBehaviour
     {
         public const string HostName = "on tap";
-        public const float PartMaxPx = 12f;
+        public static float PartMaxPx => KitTheme.Number("--ts-cmp-ontap-part-max");
 
         public static Func<ActionRegistry> Actions { get; set; }
 

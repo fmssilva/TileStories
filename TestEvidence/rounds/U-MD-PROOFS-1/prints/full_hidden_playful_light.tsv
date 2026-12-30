@@ -1,0 +1,5 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+full_hidden_playful_light	-	kit-v8	screen	plate	ts-panel ts-panel--glass ts-surface ts-surface--glass ts-surface--size-m ts-surface--hand ts-surf ts-surf--size-m md-page__plate ts-surf--raised ts-surf--n1	0	0	390	844	#00000000	#1B1446FF	0	glass	4	1	1	0
+full_hidden_playful_light	-	by-design	screen	frame	ts-media__frame	-312	0	1014	844	#000000FF	#00000000	0	-	0	1	0	0
+full_hidden_playful_light	-	by-design	screen	picture	ts-masked ts-media__picture	-312	0	1014	844	#000000FF	#00000000	0	-	0	0	0	0
+full_hidden_playful_light	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	336	790	36	36	#00000000	#00000000	0		4	1	0	0

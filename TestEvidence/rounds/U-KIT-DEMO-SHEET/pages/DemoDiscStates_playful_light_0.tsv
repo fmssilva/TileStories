@@ -1,0 +1,23 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+DemoDiscStates_playful_light_0	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-light ts-style-balloons ts-accent-marigold ts-roundness-round ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-frames-gen ts-touch-tape ts-touch-post ts-touch-catdot	0	0	390	844	#F4F0E8FF	#00000000	0	-	0	0	0	0
+DemoDiscStates_playful_light_0	-	by-design	screen	wall	ts-glass-source	0	0	390	844	#00000000	#00000000	0	-	0	0	0	0
+DemoDiscStates_playful_light_0	-	off	screen	top-band	ts-surf-top	0	0	390	132	#00000000	#00000000	0		0	0	0	0
+DemoDiscStates_playful_light_0	-	kit-v8	screen	states	ts-surf ts-surf--raised ts-surf--size-l ts-surf--n1	8	136	374	500	#00000000	#00000000	0		4	1	1	0
+DemoDiscStates_playful_light_0	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	44	162	36	36	#00000000	#00000000	0		4	1	0	0
+DemoDiscStates_playful_light_0	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	130	158	44	44	#00000000	#00000000	0		5	1	0	0
+DemoDiscStates_playful_light_0	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	220	158	44	44	#00000000	#00000000	0		4	1	0	0
+DemoDiscStates_playful_light_0	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	314	162	36	36	#00000000	#00000000	0		0	1	0	0
+DemoDiscStates_playful_light_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	22	236	44	44	#00000000	#00000000	0		4	1	1	0
+DemoDiscStates_playful_light_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	118	236	44	44	#00000000	#00000000	0		4	1	1	0
+DemoDiscStates_playful_light_0	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n2	203	236	44	44	#00000000	#00000000	0		2	1	0	0
+DemoDiscStates_playful_light_0	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	288	231	48	48	#00000000	#00000000	0		6	1	0	0
+DemoDiscStates_playful_light_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	28	336	44	44	#00000000	#00000000	0		4	1	1	0
+DemoDiscStates_playful_light_0	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n2	123	331	48	48	#00000000	#00000000	0		4	1	0	0
+DemoDiscStates_playful_light_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	24	436	36	36	#00000000	#00000000	0		4	1	1	0
+DemoDiscStates_playful_light_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	110	436	44	44	#00000000	#00000000	0		4	1	1	0
+DemoDiscStates_playful_light_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	198	436	52	52	#00000000	#00000000	0		4	1	1	0
+DemoDiscStates_playful_light_0	-	kit-v8	screen	chip	unity-text-element ts-chip ts-chip--filter ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	24	566	58	36	#00000000	#00000000	0		4	1	1	0
+DemoDiscStates_playful_light_0	-	kit-v8	screen	chip-on	unity-text-element ts-chip ts-chip--filter ts-chip--on ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n2 ts-inked	104	566	103	36	#00000000	#00000000	0		2	1	1	0
+DemoDiscStates_playful_light_0	-	kit-v8	screen	badge	ts-badge ts-badge--strong ts-pill ts-pill--round ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n3 ts-inked	214	572	47	27	#1E3A8A24	#1E3A8AFF	0		2	1	1	0
+DemoDiscStates_playful_light_0	-	by-design	screen	track	ts-progress__track ts-surf ts-surf--sunk ts-surf--size-s ts-inked ts-surf--n2	274	582	90	6	#00000000	#00000000	0		5	1	0	0
+DemoDiscStates_playful_light_0	-	by-design	screen	fill	ts-progress__fill ts-surf ts-surf--flat ts-surf--chosen ts-surf--size-s ts-inked ts-surf--n3	274	582	54	6	#00000000	#00000000	0		0	1	0	0

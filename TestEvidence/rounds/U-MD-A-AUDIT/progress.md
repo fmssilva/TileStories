@@ -1,0 +1,1 @@
+- 1 · done: lido o round, `_media.md` §1–5, `_todo`, README Unity, decisions.md (ids de galeria), código Media/Page + regras + Editor rows + testes; prints maqueta vs Unity md-01..05 · next: relatório final · sheet: n/a (leitura)

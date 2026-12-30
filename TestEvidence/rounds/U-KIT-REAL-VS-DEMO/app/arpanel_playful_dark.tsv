@@ -1,0 +1,17 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+arpanel_playful_dark	-	kit-v8	screen	box	ts-field ts-field--search ts-field--regular ts-field--chrome ts-field--material-glass ts-field--tools ts-surf ts-surf--size-round ts-inked ts-surf--raised ts-surf--n1	12	12	254	48	#00000000	#00000000	0		3	1	1	0
+arpanel_playful_dark	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n2	176	18	36	36	#00000000	#00000000	0		3	1	1	0
+arpanel_playful_dark	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n2	224	18	36	36	#00000000	#00000000	0		3	1	1	0
+arpanel_playful_dark	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n2	276	14	44	44	#00000000	#00000000	0		3	1	1	0
+arpanel_playful_dark	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--chosen ts-surf--n2	332	14	44	44	#00000000	#00000000	0		1	1	0	0
+arpanel_playful_dark	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	10	768	370	56	#00000000	#00000000	0		3	1	1	0
+arpanel_playful_dark	-	kit-v8	screen	disc	ts-ibtn__disc ts-navbar__hi-face ts-surf ts-surf--size-m ts-surf--raised ts-surf--n1	171	752	48	48	#00000000	#00000000	0		5	1	1	0
+arpanel_playful_dark	-	kit-v8	screen	net.notice	ts-message ts-message--system ts-surf ts-surf--size-m ts-message--ok ts-message--notice-disc ts-message--icon app-notices__item ts-surf--raised ts-surf--inverse ts-surf--hue-ok ts-surf--n1	12	68	147	52	#00000000	#00000000	0		1	1	1	0
+arpanel_playful_dark	-	by-design	screen	status	ts-status-dot ts-status-dot--disc ts-message__status ts-status-dot--tone-ok ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n2 ts-surf--hue-ok ts-inked	24	77	34	34	#00000000	#00000000	0		1	1	0	0
+arpanel_playful_dark	-	kit-v8	screen	ar-panel	ts-panel ts-panel--glass ts-surface ts-surface--glass ts-surface--size-m ts-surface--hand ar-panel	11	68	367	379	#020414E0	#060A22FF	0	glass	2	1	1	0
+arpanel_playful_dark	-	off	screen	ar-panel-badge	ar-panel__head-badge	23	92	44	44	#FFF8ECFF	#00000000	0	-	0	0	0	0
+arpanel_playful_dark	-	by-design	screen		ts-status-dot ts-status-dot--status ts-status-dot--ok ts-status-dot--corner ts-status-dot--beat	54	86	19	19	#2E9E4FFF	#FFF8ECFF	2	-	0	0	0	0
+arpanel_playful_dark	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	324	86	36	36	#00000000	#00000000	0		3	1	1	0
+arpanel_playful_dark	-	by-design	screen		ts-mascot ts-mascot--explorer ts-mascot--explorer--idle	24	581	77	89	#00000000	#00000000	0	-	0	0	0	0
+arpanel_playful_dark	-	off	screen	ts-time-entry	unity-text-element unity-button ts-time-entry	12	672	129	40	#182050FF	#FFFFFF24	1	-	0	0	0	0
+arpanel_playful_dark	-	kit-flat	screen	ts-topbar-top	ts-topbar__top ts-surf-top	0	843	390	69	#00000000	#00000000	0		0	0	0	0

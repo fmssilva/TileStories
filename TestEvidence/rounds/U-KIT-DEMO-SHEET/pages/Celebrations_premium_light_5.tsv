@@ -1,0 +1,13 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+Celebrations_premium_light_5	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-light ts-style-glass ts-accent-heritage ts-roundness-soft ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-layered ts-voice-editorial ts-motif-arch ts-buttons-accent ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-glass-vol	0	0	390	844	#F4F0E8FF	#00000000	0	-	0	0	0	0
+Celebrations_premium_light_5	-	by-design	screen	celebrate-confetti-wall	ts-glass-source	16	-61	358	300	#00000000	#00000000	0	-	0	0	0	0
+Celebrations_premium_light_5	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	24	203	310	56	#00000000	#00000000	0		4	1	1	0
+Celebrations_premium_light_5	-	kit-v8	screen	disc	ts-ibtn__disc ts-navbar__hi-face ts-surf ts-surf--size-m ts-surf--raised ts-surf--n1	155	187	48	48	#00000000	#00000000	0		6	1	1	0
+Celebrations_premium_light_5	-	by-design	screen	chip	ts-badge ts-badge--tag ts-pill ts-pill--tag ts-badge--glass ts-celebrate__chip	154	60	82	25	#F4F0E8B2	#1E3A8AFF	0	-	0	0	0	0
+Celebrations_premium_light_5	-	kit-v8	screen	goal-next	unity-text-element ts-btn ts-btn--cta ts-btn--m ts-celebrate__next ts-celebrate__next--alone ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	88	85	214	48	#00000000	#00000000	0		6	1	1	0
+Celebrations_premium_light_5	-	by-design	screen	celebrate-stars-still-wall	ts-glass-source	16	266	358	300	#00000000	#00000000	0	-	0	0	0	0
+Celebrations_premium_light_5	-	kit-v8	screen	box	ts-field ts-field--search ts-field--regular ts-field--chrome ts-surf ts-surf--raised ts-surf--size-round ts-inked ts-surf--n1	24	274	342	48	#00000000	#00000000	0		4	1	1	0
+Celebrations_premium_light_5	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	24	530	310	56	#00000000	#00000000	0		4	1	1	0
+Celebrations_premium_light_5	-	kit-v8	screen	disc	ts-ibtn__disc ts-navbar__hi-face ts-surf ts-surf--size-m ts-surf--raised ts-surf--n1	155	514	48	48	#00000000	#00000000	0		6	1	1	0
+Celebrations_premium_light_5	-	kit-v8	screen	goal-panel	ts-panel ts-panel--glass ts-surface ts-surface--glass ts-surface--size-m ts-surface--hand ts-surf ts-surf--size-m ts-celebrate__panel ts-surf--raised ts-surf--n1	66	315	258	204	#00000000	#00000000	0	glass	4	1	1	0
+Celebrations_premium_light_5	-	kit-v8	screen	goal-next	unity-text-element ts-btn ts-btn--cta ts-btn--m ts-celebrate__next ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	82	455	226	48	#00000000	#00000000	0		6	1	1	0

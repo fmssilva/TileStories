@@ -1,0 +1,15 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+CardMarks_playful_light_5	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-light ts-style-balloons ts-accent-marigold ts-roundness-round ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-frames-gen ts-touch-tape ts-touch-post ts-touch-catdot	0	0	390	844	#F4F0E8FF	#00000000	0	-	0	0	0	0
+CardMarks_playful_light_5	-	kit-v8	screen		unity-text-element ts-choice__opt ts-choice__opt--right ts-surf ts-surf--raised ts-surf--size-m ts-surf--n2	16	-13	358	48	#00000000	#00000000	0		4	1	1	0
+CardMarks_playful_light_5	-	by-design	screen		ts-choice__mark ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n3 ts-surf--hue-ok ts-inked	334	-1	24	24	#00000000	#00000000	0		2	1	0	0
+CardMarks_playful_light_5	-	kit-v8	screen		unity-text-element ts-choice__opt ts-surf ts-surf--raised ts-surf--size-m ts-surf--n2	16	43	358	48	#00000000	#00000000	0		4	1	1	0
+CardMarks_playful_light_5	-	kit-v8	screen	next	unity-text-element ts-btn ts-btn--main ts-btn--m ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n1 ts-inked	376	188	80	48	#00000000	#00000000	0		2	1	1	0
+CardMarks_playful_light_5	-	by-design	screen	marks-page-link-previous	unity-text-element ts-page-link	167	272	24	67	#00000000	#67658AFF	0	-	0	0	0	0
+CardMarks_playful_light_5	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	161	288	36	36	#00000000	#00000000	0		4	1	0	0
+CardMarks_playful_light_5	-	by-design	screen	marks-page-link-next	unity-text-element ts-page-link ts-page-link--end	199	272	24	67	#00000000	#67658AFF	0	-	0	0	0	0
+CardMarks_playful_light_5	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	193	288	36	36	#00000000	#00000000	0		4	1	0	0
+CardMarks_playful_light_5	-	kit-v8	screen		unity-text-element ts-btn ts-btn--main ts-btn--m ts-grid__cell ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n1 ts-inked ts-btn--tight	122	431	147	48	#00000000	#00000000	0		2	1	1	0
+CardMarks_playful_light_5	-	by-design	screen	track	ts-progress__track ts-surf ts-surf--sunk ts-surf--size-s ts-inked ts-surf--n1	122	491	147	6	#00000000	#00000000	0		5	1	0	0
+CardMarks_playful_light_5	-	by-design	screen	fill	ts-progress__fill ts-surf ts-surf--flat ts-surf--chosen ts-surf--size-s ts-inked ts-surf--n3	122	491	73	6	#00000000	#00000000	0		0	1	0	0
+CardMarks_playful_light_5	-	kit-v8	screen		unity-text-element ts-btn ts-btn--tonal ts-btn--m ts-btn--hug ts-surf ts-surf--raised ts-surf--size-round ts-surf--n3 ts-inked	41	575	222	48	#00000000	#00000000	0		4	1	1	0
+CardMarks_playful_light_5	-	by-design	screen		ts-status-dot ts-status-dot--stop ts-status-dot--on ts-row__mark	110	776	30	30	#1E3A8AFF	#67658AFF	0	-	0	0	0	0

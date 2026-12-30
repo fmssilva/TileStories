@@ -1,0 +1,13 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+Marks_premium_dark_2	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-dark ts-style-glass ts-accent-heritage ts-roundness-soft ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-layered ts-voice-editorial ts-motif-arch ts-buttons-accent ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-glass-vol	0	0	390	844	#100F0DFF	#00000000	0	-	0	0	0	0
+Marks_premium_dark_2	-	by-design	screen		cg-pic	16	-219	358	220	#00000000	#00000000	0	-	0	0	0	0
+Marks_premium_dark_2	-	by-design	screen	track	ts-progress__track ts-surf ts-surf--sunk ts-surf--size-s ts-inked ts-surf--n1	50	138	290	6	#00000000	#00000000	0		5	1	0	0
+Marks_premium_dark_2	-	by-design	screen	fill	ts-progress__fill ts-surf ts-surf--flat ts-surf--chosen ts-surf--size-s ts-inked ts-surf--n3	50	138	102	6	#00000000	#00000000	0		0	1	0	0
+Marks_premium_dark_2	-	by-design	screen	track	ts-progress__track ts-surf ts-surf--sunk ts-surf--size-s ts-inked ts-surf--n1	16	185	358	4	#00000000	#00000000	0		5	1	0	0
+Marks_premium_dark_2	-	by-design	screen	fill	ts-progress__fill ts-surf ts-surf--flat ts-surf--chosen ts-surf--size-s ts-inked ts-surf--n3	16	185	358	4	#00000000	#00000000	0		0	1	0	0
+Marks_premium_dark_2	-	kit-v8	screen	marks-dots-pill	ts-dots ts-dots--round ts-dots--pill ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	108	224	120	24	#00000000	#00000000	0		4	1	1	0
+Marks_premium_dark_2	-	by-design	screen		cg-pic	16	291	358	220	#00000000	#00000000	0	-	0	0	0	0
+Marks_premium_dark_2	-	by-design	screen	marks-wall-m	ts-status-dot ts-status-dot--wall	20	554	20	20	#F2B544FF	#FFFFFFFF	2	-	0	0	0	1
+Marks_premium_dark_2	-	by-design	screen	marks-badge-wall	ts-badge ts-badge--wall ts-pill ts-pill--round	16	719	67	25	#F2B544FF	#E2D8C6FF	0	-	0	0	0	1
+Marks_premium_dark_2	-	kit-v8	screen	marks-badge-strong	ts-badge ts-badge--strong ts-pill ts-pill--round ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n3 ts-inked	95	719	41	25	#E2D8C61F	#E2D8C6FF	0		1	1	1	0
+Marks_premium_dark_2	-	kit-v8	screen	marks-badge-tight	ts-badge ts-pill ts-pill--tight ts-badge--strong ts-pill--round ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n3 ts-inked	148	727	83	17	#E2D8C61F	#E2D8C6FF	0		1	1	1	0

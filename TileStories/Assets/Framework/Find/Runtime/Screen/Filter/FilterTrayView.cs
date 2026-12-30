@@ -33,7 +33,7 @@ namespace TileStories.Find
             Root = _panel = new TsFilterPanel(AppWords.Get("find_filters"), () => Closed?.Invoke()) { name = "filter-tray" };
             _groups = new TsScroll { name = "filter-groups" };
             _panel.SetBody(_groups);
-            var clear = new TsButton("Clear filters", clicked: ClearAll) { name = "filter-clear-all", tooltip = "Clear every filter" };
+            var clear = new TsButton(AppWords.Get("find_clear_filters"), clicked: ClearAll) { name = "filter-clear-all", tooltip = AppWords.Get("find_clear_filters_name") };
             _panel.SetFoot(clear, "");
 
             parent.Add(Root);

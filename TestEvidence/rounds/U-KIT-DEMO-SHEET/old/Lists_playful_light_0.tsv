@@ -1,0 +1,20 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+Lists_playful_light_0	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-light ts-style-balloons ts-accent-marigold ts-roundness-round ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-frames-gen ts-touch-tape ts-touch-post ts-touch-catdot	0	0	390	844	#F4F0E8FF	#00000000	0	-	0	0	0	0
+Lists_playful_light_0	-	by-design	screen		ts-badge ts-badge--tag ts-pill ts-pill--tag	16	91	49	27	#F4F0E899	#1E3A8AFF	0	-	0	0	0	0
+Lists_playful_light_0	-	by-design	screen		ts-badge ts-badge--tag ts-pill ts-pill--tag ts-badge--glass	77	91	35	27	#F4F0E899	#1E3A8AFF	0	-	0	0	0	0
+Lists_playful_light_0	-	by-design	screen	track	ts-progress__track ts-surf ts-surf--sunk ts-surf--size-s ts-inked ts-surf--n1	16	182	358	6	#00000000	#00000000	0		5	1	0	0
+Lists_playful_light_0	-	by-design	screen	fill	ts-progress__fill ts-surf ts-surf--flat ts-surf--chosen ts-surf--size-s ts-inked ts-surf--n3	16	182	222	6	#00000000	#00000000	0		0	1	0	0
+Lists_playful_light_0	-	by-design	screen		ts-progress__seg ts-progress__seg--read	16	200	86	4	#1E3A8AFF	#00000000	0	-	0	0	0	0
+Lists_playful_light_0	-	by-design	screen		ts-progress__seg ts-progress__seg--on	106	200	85	4	#3D362DFF	#00000000	0	-	0	0	0	0
+Lists_playful_light_0	-	by-design	screen		ts-progress__seg	195	200	86	4	#D9D2C6FF	#00000000	0	-	0	0	0	0
+Lists_playful_light_0	-	by-design	screen		ts-progress__seg	285	200	85	4	#D9D2C6FF	#00000000	0	-	0	0	0	0
+Lists_playful_light_0	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter ts-chip--on ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n2 ts-inked	16	300	89	36	#00000000	#00000000	0		2	1	1	0
+Lists_playful_light_0	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	113	300	66	36	#00000000	#00000000	0		4	1	1	0
+Lists_playful_light_0	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	187	300	71	36	#00000000	#00000000	0		4	1	1	0
+Lists_playful_light_0	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	266	300	54	36	#00000000	#00000000	0		4	1	1	0
+Lists_playful_light_0	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	328	300	55	36	#00000000	#00000000	0		4	1	1	0
+Lists_playful_light_0	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter ts-chip--on ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n2 ts-inked	16	404	89	36	#00000000	#00000000	0		2	1	1	0
+Lists_playful_light_0	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	113	404	66	36	#00000000	#00000000	0		4	1	1	0
+Lists_playful_light_0	-	kit-v8	screen		unity-text-element ts-chip ts-chip--suggestion ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	16	508	106	36	#00000000	#00000000	0		4	1	1	0
+Lists_playful_light_0	-	kit-v8	screen		unity-text-element ts-chip ts-chip--suggestion ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	130	508	93	36	#00000000	#00000000	0		4	1	1	0
+Lists_playful_light_0	-	kit-v8	screen		unity-text-element ts-chip ts-chip--suggestion ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	231	508	128	36	#00000000	#00000000	0		4	1	1	0

@@ -1,0 +1,80 @@
+# screen
+UIDocumentRootElement ComponentGallery-container
+  VisualElement
+    ScrollView
+      VisualElement unity-content-and-vertical-scroll-container
+        VisualElement unity-content-viewport
+          VisualElement unity-content-container
+            VisualElement
+              TsText "Chevron: Primary, Second"
+              VisualElement
+                VisualElement
+                  TsChevron
+                    TsIconButton button
+                      VisualElement disc
+                        TsIcon
+                      VisualElement hit
+                  TsText "Primary"
+                VisualElement
+                  TsChevron
+                    TsIconButton button
+                      VisualElement disc
+                        TsIcon
+                      VisualElement hit
+                  TsText "Up"
+                VisualElement
+                  TsChevron
+                    TsIconButton button
+                      VisualElement disc
+                        TsIcon
+                      VisualElement hit
+                  TsText "Secondary"
+            VisualElement
+              TsText "Point marker: category c"
+              VisualElement
+                VisualElement
+                TsPointMarker
+                  TsText disc "1"
+                TsPointMarker
+                  TsText disc "2"
+                TsPointMarker
+                  VisualElement chosen
+                  TsText disc "3"
+            VisualElement
+              TsText "Point layer: 2 chosen, i"
+              VisualElement
+                VisualElement
+                TsPointLayer cg-pointlayer
+                  TsShowFrame chosen
+                  TsPointMarker point-1
+                    TsText disc "1"
+                  TsPointMarker point-2
+                    VisualElement chosen
+                    TsText disc "2"
+                  TsPointMarker point-3
+                    TsText disc "3"
+            VisualElement
+              TsText "States > Empty: Coming s"
+              VisualElement
+                TsEmptyState
+                  TsBadge pill
+                    TsIcon check
+                    TsText words "COMING SOON"
+                  TsText title "The palace in 3D is stil"
+                  TsText line "This model isn't on this"
+                  VisualElement actions
+                    TsButton
+                      TsIcon
+                      TsText words "See the palace's 11"
+                    TsButton
+                      TsIcon
+                      TsText words "Back"
+            VisualElement
+              TsText "Panel over the wall: sta"
+              VisualElement
+                VisualElement
+                VisualElement
+                  TsPanel cg-stage
+                    TsText "Stage: the plate over th"
+                  TsPanel
+                    TsText "Glass: a panel"

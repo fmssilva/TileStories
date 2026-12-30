@@ -61,6 +61,19 @@ namespace TileStories.Services
             Ground.RegisterCallback<DetachFromPanelEvent>(_ => ThemeController.ModeChanged -= Paint);
         }
 
+        // The wash's tile strip alone (a page's band of tiles, PoiCardSheetView): holder and row on the wash's classes, the row painted
+        // by the given painter; a page never builds it from the wash's inner classes.
+        public static VisualElement TileStrip(string name, IManipulator painter)
+        {
+            var strip = new VisualElement { name = name, pickingMode = PickingMode.Ignore };
+            strip.AddToClassList(TilesClass);
+            var row = new VisualElement { pickingMode = PickingMode.Ignore };
+            row.AddToClassList(TilesRowClass);
+            if (painter != null) row.AddManipulator(painter);
+            strip.Add(row);
+            return strip;
+        }
+
         public static string FamilyToken(string family) => string.IsNullOrEmpty(family) ? null : "--ts-family-" + family;
 
         public static string TintTokenOf(string tone, string family) =>

@@ -14,8 +14,7 @@ namespace TileStories.DevTools
 
         public static VisualElement Build(Texture2D backdrop)
         {
-            var scroll = new TsScroll();
-            scroll.AddToClassList("cg-page");
+            var scroll = ComponentGalleryPages.Page(backdrop);
             scroll.Add(Functions());
             scroll.Add(States());
             scroll.Add(Colour());
@@ -38,7 +37,7 @@ namespace TileStories.DevTools
                 row.Add(icons);
                 var words = new VisualElement();
                 words.AddToClassList(WordsClass);
-                words.Add(new TsText(fn.Id + (fn.Proposed ? " · proposed" : ""), "label") { Weight = fn.Proposed ? "bold" : "regular" });
+                words.Add(new TsText(fn.Id + (fn.Proposed ? " · proposed" : ""), "label"));
                 words.Add(new TsText(fn.Meaning, "caption"));
                 words.Add(new TsText(Facts(fn), "small"));
                 row.Add(words);
@@ -87,7 +86,7 @@ namespace TileStories.DevTools
                 section.Add(row);
             }
             section.Add(Discs(Disc(TsIcons.Guide, "Guide", cta: true, name: "colour-guide-cta"), Disc(TsIcons.Guide, "Open", strong: true, cta: true, name: "colour-guide-open"),
-                Disc(TsIcons.OnTheWall, "Wall", cta: true, name: "colour-wall-cta"), new TsButton("Start the tour", "cta") { Icon = TsIcons.Guide, name = "colour-cta-words" }));
+                Disc(TsIcons.OnTheWall, "Wall", cta: true, name: "colour-wall-cta"), new TsButton("Start the tour") { Cta = true, Icon = TsIcons.Guide, name = "colour-cta-words" }));
             return section;
         }
 

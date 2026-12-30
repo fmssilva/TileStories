@@ -1,0 +1,14 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+Overlays_premium_light_0	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-light ts-style-glass ts-accent-heritage ts-roundness-soft ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-layered ts-voice-editorial ts-motif-arch ts-buttons-accent ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-glass-vol	0	0	390	844	#F4F0E8FF	#00000000	0	-	0	0	0	0
+Overlays_premium_light_0	-	off	screen		cg-frame	16	116	358	147	#F4F0E8FF	#D9D2C6FF	1	-	0	0	0	0
+Overlays_premium_light_0	-	kit-flat	screen	ts-topbar-top	ts-topbar__top ts-surf-top	16	116	358	104	#00000000	#00000000	0		0	0	0	0
+Overlays_premium_light_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	31	123	36	36	#00000000	#00000000	0		4	1	1	0
+Overlays_premium_light_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	323	123	36	36	#00000000	#00000000	0		4	1	1	0
+Overlays_premium_light_0	-	by-design	screen		cg-pic	16	306	358	220	#00000000	#00000000	0	-	0	0	0	0
+Overlays_premium_light_0	-	kit-flat	screen	ts-topbar-top	ts-topbar__top ts-surf-top	16	306	358	68	#00000000	#00000000	0		0	0	0	0
+Overlays_premium_light_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	22	312	36	36	#00000000	#00000000	0		4	1	1	0
+Overlays_premium_light_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	332	312	36	36	#00000000	#00000000	0		4	1	1	0
+Overlays_premium_light_0	-	off	screen		cg-shot cg-shot--tall	16	569	358	360	#F4F0E8FF	#00000000	0	-	0	0	0	0
+Overlays_premium_light_0	-	by-design	screen		cg-pic	16	569	358	360	#00000000	#00000000	0	-	0	0	0	0
+Overlays_premium_light_0	-	kit-v8	screen	surface	ts-sheet ts-sheet--half	16	749	358	180	#F4F0E8B2	#D9D2C6FF	1	solid	4	0	1	0
+Overlays_premium_light_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	316	776	36	36	#00000000	#00000000	0		4	1	1	0

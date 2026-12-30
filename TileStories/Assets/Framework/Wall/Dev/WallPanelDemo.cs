@@ -15,7 +15,7 @@ namespace TileStories.Wall
         public static readonly Vector2 CardSize = new(390, 560);
         public const string ScrollName = "wall-panel-demo-scroll";
         private const float HeroHeight = 220;
-        private const float Pad = 20;
+        private static float Pad => KitTheme.Number("--ts-space-5");
 
         public static UiDocumentContent Card(WallSession session, string poiId, string lang = "en") => new(CardElement(session, poiId, lang), CardSize);
 
@@ -33,9 +33,7 @@ namespace TileStories.Wall
             clip.style.overflow = Overflow.Hidden;
             clip.AddToClassList(WallPanelView.PageClass);
             frame.Add(clip);
-            var scroll = new ScrollView(ScrollViewMode.Vertical) { name = ScrollName };
-            scroll.verticalScrollerVisibility = ScrollerVisibility.Hidden;
-            scroll.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
+            var scroll = new TsScroll { name = ScrollName };
             scroll.style.flexGrow = 1;
             clip.Add(scroll);
             frame.Q(className: TsMaterial.TapeClass)?.BringToFront();
@@ -46,14 +44,13 @@ namespace TileStories.Wall
             var picture = Asset(head, "image") is string path && path != "" ? media.Load<Texture2D>(path) : null;
             if (picture != null)
             {
-                var hero = new Image { image = picture, scaleMode = ScaleMode.ScaleAndCrop };
+                var hero = new TsMediaFrame(picture) { name = "hero", pickingMode = PickingMode.Ignore };
                 hero.style.height = HeroHeight;
                 scroll.Add(hero);
             }
             var words = new VisualElement();
-            words.style.paddingLeft = words.style.paddingRight = Pad;
-            words.style.paddingTop = 16;
-            words.style.paddingBottom = Pad;
+            words.style.paddingLeft = words.style.paddingRight = words.style.paddingBottom = Pad;
+            words.style.paddingTop = KitTheme.Number("--ts-space-4");
             scroll.Add(words);
             Line(words, Text(head, "eyebrow", lang), "eyebrow");
             Line(words, Text(head, "title", lang), "display");
@@ -61,8 +58,8 @@ namespace TileStories.Wall
             var block = poi.card.blocks.FirstOrDefault(b => b.kind == "rich_text");
             if (block != null)
             {
-                Line(words, Text(block, "title", lang), "title", 16);
-                foreach (var para in GlossaryMarkup.Paragraphs(Text(block, "body", lang) ?? "")) Line(words, GlossaryMarkup.PlainText(para), "body", 8);
+                Line(words, Text(block, "title", lang), "title", KitTheme.Number("--ts-space-4"));
+                foreach (var para in GlossaryMarkup.Paragraphs(Text(block, "body", lang) ?? "")) Line(words, GlossaryMarkup.PlainText(para), "body", KitTheme.Number("--ts-space-2"));
             }
             return frame;
         }
@@ -81,11 +78,11 @@ namespace TileStories.Wall
 
         private static BlockInstanceData Header(POIData p) => p?.card?.blocks?.FirstOrDefault(b => b.kind == "header");
 
-        private static void Line(VisualElement into, string words, string role, float gapAbove = 4)
+        private static void Line(VisualElement into, string words, string role, float gapAbove = -1f)
         {
             if (string.IsNullOrEmpty(words)) return;
             var t = new TsText(words, role);
-            t.style.marginTop = gapAbove;
+            t.style.marginTop = gapAbove >= 0f ? gapAbove : KitTheme.Number("--ts-space-1");
             t.style.whiteSpace = WhiteSpace.Normal;
             into.Add(t);
         }

@@ -35,7 +35,7 @@ namespace TileStories.Services
             Scroll = new TsScroll { name = "scroll" };
             Scroll.AddToClassList(Block + "__scroll");
             Root.Add(Scroll);
-            Overline = new TsText(overline ?? "", "eyebrow") { name = "overline", pickingMode = PickingMode.Ignore, Caps = true, LeadRule = true };
+            Overline = new TsText(overline ?? "", "overline") { name = "overline", pickingMode = PickingMode.Ignore };
             Overline.AddToClassList(Block + "__overline");
             Overline.style.display = string.IsNullOrEmpty(overline) ? DisplayStyle.None : DisplayStyle.Flex;
             Scroll.Add(Overline);
@@ -47,7 +47,7 @@ namespace TileStories.Services
             Pinned.style.display = DisplayStyle.None;
             Root.Add(Pinned);
             Pinned.PinnedInChanged += on => Root.EnableInClassList(PinnedClass, on);
-            Dots = new TsDots(dots, -1, "round") { name = "dots", Pill = true, Upto = true };
+            Dots = new TsDots(dots, -1, "round") { name = "dots", Upto = true };
             Dots.AddToClassList(Block + "__dots");
             Dots.style.display = DisplayStyle.None;
             Root.Add(Dots);

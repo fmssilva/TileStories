@@ -74,7 +74,7 @@ namespace TileStories.Services
             }
             if (Button == null || (string)Button.userData != word)
             {
-                Button = new TsButton(AppWords.Get(word), state == PackState.Done ? "text" : "tonal", clicked: () => Press(word)) { Minor = true, name = "pack-button", userData = word };
+                Button = new TsButton(AppWords.Get(word), TsButton.KindOf(state == PackState.Done ? TsButton.QuietAct : TsButton.SecondaryAct), clicked: () => Press(word)) { Minor = true, name = "pack-button", userData = word };
                 Row.Trailing = Button;
             }
             else Button.Words = AppWords.Get(word);

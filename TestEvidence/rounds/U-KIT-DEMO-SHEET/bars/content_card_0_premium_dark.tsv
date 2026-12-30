@@ -1,0 +1,18 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+content_card_0_premium_dark	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-dark ts-style-glass ts-accent-heritage ts-roundness-soft ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-layered ts-voice-editorial ts-motif-arch ts-buttons-accent ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-glass-vol	0	0	390	844	#100F0DFF	#00000000	0	-	0	0	0	0
+content_card_0_premium_dark	-	by-design	screen	wall	ts-glass-source	0	0	390	844	#00000000	#00000000	0	-	0	0	0	0
+content_card_0_premium_dark	-	by-design	screen	situation-page-screen	ts-screen ts-screen--paper	0	0	390	844	#1C1A17FF	#00000000	0	-	0	0	0	0
+content_card_0_premium_dark	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter ts-chip--on ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n2 ts-inked	16	97	73	36	#00000000	#00000000	0		2	1	1	0
+content_card_0_premium_dark	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	97	97	78	36	#00000000	#00000000	0		4	1	1	0
+content_card_0_premium_dark	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	183	97	63	36	#00000000	#00000000	0		4	1	1	0
+content_card_0_premium_dark	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	254	97	68	36	#00000000	#00000000	0		4	1	1	0
+content_card_0_premium_dark	-	by-design	screen	picture	ts-row__pic ts-thumb ts-thumb--ground	16	332	56	56	#26231FFF	#00000000	0	-	0	0	0	0
+content_card_0_premium_dark	-	kit-v8	screen		unity-text-element ts-btn ts-btn--main ts-btn--m ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n1 ts-inked	16	541	358	48	#00000000	#00000000	0		2	1	1	0
+content_card_0_premium_dark	-	by-design	screen	picture	ts-row__pic ts-thumb ts-thumb--ground	16	772	56	56	#26231FFF	#00000000	0	-	0	0	0	0
+content_card_0_premium_dark	-	kit-flat	screen	ts-topbar-top	ts-topbar__top ts-surf-top	0	0	390	68	#00000000	#00000000	0		0	0	0	0
+content_card_0_premium_dark	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	14	6	36	36	#00000000	#00000000	0		4	1	1	0
+content_card_0_premium_dark	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	340	6	36	36	#00000000	#00000000	0		4	1	1	0
+content_card_0_premium_dark	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	10	782	370	56	#00000000	#00000000	0		4	1	1	0
+content_card_0_premium_dark	-	kit-flat	screen	face	ts-navbar__face ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	30	770	38	38	#00000000	#00000000	0		6	1	0	0
+content_card_0_premium_dark	-	by-design	screen	face-picture	ts-navbar__face-picture ts-mascot ts-mascot--explorer	30	770	38	38	#00000000	#00000000	0	-	0	0	0	0
+content_card_0_premium_dark	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--hue-about ts-surf--raised ts-surf--chosen ts-surf--n2	86	762	44	44	#00000000	#00000000	0		2	1	0	0

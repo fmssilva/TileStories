@@ -1,7 +1,7 @@
 /* What comes out of the AR button (ArStatusPanelView): its place over the screen only (ArPopHost moves it); the notice and panel are the kit's as they are. */
 .ar-pop {
     position: absolute;
-    width: 94%;
+    width: var(--ts-cmp-bar-width-share);
     max-width: var(--ts-fmt-bar-max);
     flex-direction: column;
     align-items: flex-end;

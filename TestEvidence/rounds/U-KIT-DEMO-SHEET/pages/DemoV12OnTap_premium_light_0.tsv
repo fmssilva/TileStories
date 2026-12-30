@@ -1,0 +1,23 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+DemoV12OnTap_premium_light_0	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-light ts-style-glass ts-accent-heritage ts-roundness-soft ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-layered ts-voice-editorial ts-motif-arch ts-buttons-accent ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-glass-vol	0	0	390	844	#F4F0E8FF	#00000000	0	-	0	0	0	0
+DemoV12OnTap_premium_light_0	-	by-design	screen	v12-ontap-wall		-475	-184	1710	1180	#00000000	#00000000	0	-	0	0	0	0
+DemoV12OnTap_premium_light_0	-	kit-v8	screen	box	ts-field ts-field--search ts-field--regular ts-field--chrome ts-field--material-glass ts-field--tools ts-surf ts-surf--raised ts-surf--size-round ts-inked ts-surf--n1	14	14	250	48	#00000000	#00000000	0		4	1	1	0
+DemoV12OnTap_premium_light_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	174	20	36	36	#00000000	#00000000	0		4	1	1	0
+DemoV12OnTap_premium_light_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	222	20	36	36	#00000000	#00000000	0		4	1	1	0
+DemoV12OnTap_premium_light_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	274	16	44	44	#00000000	#00000000	0		4	1	1	0
+DemoV12OnTap_premium_light_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	330	16	44	44	#00000000	#00000000	0		4	1	1	0
+DemoV12OnTap_premium_light_0	-	by-design	screen	dot	ts-status-dot ts-status-dot--status ts-status-dot--corner ts-status-dot--ok ts-status-dot--beat	361	9	20	20	#2E9E4FFF	#FFFFFFFF	2	-	0	0	0	0
+DemoV12OnTap_premium_light_0	-	kit-v8	screen	v12-ontap-through-time	unity-text-element ts-btn ts-btn--glass ts-btn--s ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked ts-btn--tight	14	592	147	40	#00000000	#00000000	0		4	1	1	0
+DemoV12OnTap_premium_light_0	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	40	646	310	56	#00000000	#00000000	0		4	1	1	0
+DemoV12OnTap_premium_light_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-navbar__hi-face ts-surf ts-surf--size-m ts-surf--raised ts-surf--n1	171	630	48	48	#00000000	#00000000	0		6	1	1	0
+DemoV12OnTap_premium_light_0	-	kit-flat	screen	disc	ts-ibtn__disc	261	158	81	88	#00000000	#00000000	0		0	1	0	0
+DemoV12OnTap_premium_light_0	-	kit-flat	screen	disc	ts-ibtn__disc	276	236	79	84	#00000000	#00000000	0		0	1	0	0
+DemoV12OnTap_premium_light_0	-	kit-flat	screen	disc	ts-ibtn__disc	276	310	79	84	#00000000	#00000000	0		0	1	0	0
+DemoV12OnTap_premium_light_0	-	kit-flat	screen	disc	ts-ibtn__disc	262	382	79	84	#00000000	#00000000	0		0	1	0	0
+DemoV12OnTap_premium_light_0	-	kit-flat	screen	place-float-portrait	ts-place-float__portrait ts-full-balloon__balloon	13	154	103	103	#00000000	#00000000	0	-	0	1	0	0
+DemoV12OnTap_premium_light_0	-	by-design	screen		unity-image	13	154	103	103	#00000000	#00000000	0	-	0	0	0	0
+DemoV12OnTap_premium_light_0	-	kit-flat	screen	place-float-body	ts-full-balloon__body ts-place-float__body ts-full-balloon__balloon	49	212	232	212	#00000000	#00000000	0	-	0	1	0	0
+DemoV12OnTap_premium_light_0	-	kit-v8	screen	full-balloon-tape	ts-full-balloon__tape ts-surf ts-surf--raised ts-surf--size-s ts-surf--n3	251	238	55	24	#00000000	#00000000	0		4	1	1	0
+DemoV12OnTap_premium_light_0	-	kit-v8	screen	full-balloon-tape	ts-full-balloon__tape ts-surf ts-surf--raised ts-surf--size-s ts-surf--n3	258	304	56	27	#00000000	#00000000	0		4	1	1	0
+DemoV12OnTap_premium_light_0	-	kit-v8	screen	full-balloon-tape	ts-full-balloon__tape ts-surf ts-surf--raised ts-surf--size-s ts-surf--n3	248	368	57	27	#00000000	#00000000	0		4	1	1	0
+DemoV12OnTap_premium_light_0	-	kit-v8	screen	full-balloon-tape	ts-full-balloon__tape ts-surf ts-surf--raised ts-surf--size-s ts-surf--n3	231	428	48	25	#00000000	#00000000	0		4	1	1	0

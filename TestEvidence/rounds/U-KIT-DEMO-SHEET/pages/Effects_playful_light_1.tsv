@@ -1,0 +1,55 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+Effects_playful_light_1	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-light ts-style-balloons ts-accent-marigold ts-roundness-round ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-frames-gen ts-touch-tape ts-touch-post ts-touch-catdot	0	0	390	844	#F4F0E8FF	#00000000	0	-	0	0	0	0
+Effects_playful_light_1	-	off	screen		cg-fx-stage	16	-73	68	96	#F4F0E8FF	#D9D2C6FF	1	-	0	0	0	0
+Effects_playful_light_1	-	off	screen		cg-fx-stage	88	-73	67	96	#F4F0E8FF	#D9D2C6FF	1	-	0	0	0	0
+Effects_playful_light_1	-	off	screen		cg-fx-stage	159	-73	68	96	#F4F0E8FF	#D9D2C6FF	1	-	0	0	0	0
+Effects_playful_light_1	-	off	screen		cg-fx-stage	231	-73	67	96	#F4F0E8FF	#D9D2C6FF	1	-	0	0	0	0
+Effects_playful_light_1	-	off	screen		cg-fx-stage	302	-73	68	96	#F4F0E8FF	#D9D2C6FF	1	-	0	0	0	0
+Effects_playful_light_1	-	off	screen		cg-fx-stage	16	59	68	96	#F4F0E8FF	#D9D2C6FF	1	-	0	0	0	0
+Effects_playful_light_1	-	off	screen		cg-fx-preview	24	116	26	29	#1E3A8AFF	#00000000	0	-	0	0	0	0
+Effects_playful_light_1	-	off	screen		cg-fx-stage	88	59	67	96	#F4F0E8FF	#D9D2C6FF	1	-	0	0	0	0
+Effects_playful_light_1	-	off	screen		cg-fx-preview	95	116	26	29	#1E3A8AFF	#00000000	0	-	0	0	0	0
+Effects_playful_light_1	-	off	screen		cg-fx-page	89	60	65	94	#FFFFFFFF	#1E3A8AFF	12	-	0	0	0	0
+Effects_playful_light_1	-	off	screen		cg-fx-stage	159	59	68	96	#F4F0E8FF	#D9D2C6FF	1	-	0	0	0	0
+Effects_playful_light_1	-	off	screen		cg-fx-preview	167	116	26	29	#1E3A8AFF	#00000000	0	-	0	0	0	0
+Effects_playful_light_1	-	off	screen		cg-fx-page	160	60	66	94	#FFFFFFFF	#1E3A8AFF	12	-	0	0	0	0
+Effects_playful_light_1	-	off	screen		cg-fx-stage	231	59	67	96	#F4F0E8FF	#D9D2C6FF	1	-	0	0	0	0
+Effects_playful_light_1	-	off	screen		cg-fx-preview	238	116	27	29	#1E3A8AFF	#00000000	0	-	0	0	0	0
+Effects_playful_light_1	-	off	screen		cg-fx-page	232	60	65	94	#FFFFFFFF	#1E3A8AFF	12	-	0	0	0	0
+Effects_playful_light_1	-	off	screen		cg-fx-stage	302	59	68	96	#F4F0E8FF	#D9D2C6FF	1	-	0	0	0	0
+Effects_playful_light_1	-	off	screen		cg-fx-preview	310	116	26	29	#1E3A8AFF	#00000000	0	-	0	0	0	0
+Effects_playful_light_1	-	off	screen		cg-fx-page	303	60	66	94	#FFFFFFFF	#1E3A8AFF	12	-	0	0	0	0
+Effects_playful_light_1	-	off	screen		cg-fx-stage	16	191	68	96	#F4F0E8FF	#D9D2C6FF	1	-	0	0	0	0
+Effects_playful_light_1	-	off	screen		cg-fx-slide cg-fx-slide--next	26	203	49	71	#4F473CFF	#00000000	0	-	0	0	0	0
+Effects_playful_light_1	-	off	screen		cg-fx-slide	24	201	52	76	#1E3A8AFF	#00000000	0	-	0	0	0	0
+Effects_playful_light_1	-	off	screen		cg-fx-stage	88	191	67	96	#F4F0E8FF	#D9D2C6FF	1	-	0	0	0	0
+Effects_playful_light_1	-	off	screen		cg-fx-slide cg-fx-slide--next	96	202	52	74	#4F473CFF	#00000000	0	-	0	0	0	0
+Effects_playful_light_1	-	off	screen		cg-fx-slide	47	199	59	80	#1E3A8AFF	#00000000	0	-	0	0	0	0
+Effects_playful_light_1	-	off	screen		cg-fx-stage	159	191	68	96	#F4F0E8FF	#D9D2C6FF	1	-	0	0	0	0
+Effects_playful_light_1	-	off	screen		cg-fx-slide cg-fx-slide--next	167	201	52	75	#4F473CFF	#00000000	0	-	0	0	0	0
+Effects_playful_light_1	-	off	screen		cg-fx-slide	97	198	61	82	#1E3A8AFF	#00000000	0	-	0	0	0	0
+Effects_playful_light_1	-	off	screen		cg-fx-stage	231	191	67	96	#F4F0E8FF	#D9D2C6FF	1	-	0	0	0	0
+Effects_playful_light_1	-	off	screen		cg-fx-slide cg-fx-slide--next	238	201	53	76	#4F473CFF	#00000000	0	-	0	0	0	0
+Effects_playful_light_1	-	off	screen		cg-fx-stage	302	191	68	96	#F4F0E8FF	#D9D2C6FF	1	-	0	0	0	0
+Effects_playful_light_1	-	off	screen		cg-fx-slide cg-fx-slide--next	310	201	52	76	#4F473CFF	#00000000	0	-	0	0	0	0
+Effects_playful_light_1	-	off	screen		cg-fx-stage	16	323	68	96	#F4F0E8FF	#D9D2C6FF	1	-	0	0	0	0
+Effects_playful_light_1	-	by-design	screen		cg-fx-picture	17	267	66	188	#4F473CFF	#00000000	0	-	0	0	0	0
+Effects_playful_light_1	-	off	screen		cg-fx-stage	88	323	67	96	#F4F0E8FF	#D9D2C6FF	1	-	0	0	0	0
+Effects_playful_light_1	-	by-design	screen		cg-fx-picture	89	272	65	188	#4F473CFF	#00000000	0	-	0	0	0	0
+Effects_playful_light_1	-	off	screen		cg-fx-stage	159	323	68	96	#F4F0E8FF	#D9D2C6FF	1	-	0	0	0	0
+Effects_playful_light_1	-	by-design	screen		cg-fx-picture	160	277	66	188	#4F473CFF	#00000000	0	-	0	0	0	0
+Effects_playful_light_1	-	off	screen		cg-fx-stage	231	323	67	96	#F4F0E8FF	#D9D2C6FF	1	-	0	0	0	0
+Effects_playful_light_1	-	by-design	screen		cg-fx-picture	232	282	65	188	#4F473CFF	#00000000	0	-	0	0	0	0
+Effects_playful_light_1	-	off	screen		cg-fx-stage	302	323	68	96	#F4F0E8FF	#D9D2C6FF	1	-	0	0	0	0
+Effects_playful_light_1	-	by-design	screen		cg-fx-picture	303	287	66	188	#4F473CFF	#00000000	0	-	0	0	0	0
+Effects_playful_light_1	-	off	screen		cg-fx-stage	16	455	68	96	#F4F0E8FF	#D9D2C6FF	1	-	0	0	0	0
+Effects_playful_light_1	-	off	screen		cg-fx-subject	30	480	39	47	#1E3A8AFF	#00000000	0	-	0	0	0	0
+Effects_playful_light_1	-	off	screen		cg-fx-stage	88	455	67	96	#F4F0E8FF	#D9D2C6FF	1	-	0	0	0	0
+Effects_playful_light_1	-	off	screen		cg-fx-subject	102	480	39	47	#1E3A8AFF	#00000000	0	-	0	0	0	0
+Effects_playful_light_1	-	off	screen		cg-fx-stage	159	455	68	96	#F4F0E8FF	#D9D2C6FF	1	-	0	0	0	0
+Effects_playful_light_1	-	off	screen		cg-fx-subject	173	480	40	47	#1E3A8AFF	#00000000	0	-	0	0	0	0
+Effects_playful_light_1	-	off	screen		cg-fx-stage	231	455	67	96	#F4F0E8FF	#D9D2C6FF	1	-	0	0	0	0
+Effects_playful_light_1	-	off	screen		cg-fx-subject	245	480	39	47	#1E3A8AFF	#00000000	0	-	0	0	0	0
+Effects_playful_light_1	-	kit-flat	screen	check	ts-celebrate__check	266	466	36	36	#F2B544FF	#00000000	0	-	0	0	0	1
+Effects_playful_light_1	-	off	screen		cg-fx-stage	302	455	68	96	#F4F0E8FF	#D9D2C6FF	1	-	0	0	0	0
+Effects_playful_light_1	-	off	screen		cg-fx-subject	317	480	39	47	#1E3A8AFF	#00000000	0	-	0	0	0	0

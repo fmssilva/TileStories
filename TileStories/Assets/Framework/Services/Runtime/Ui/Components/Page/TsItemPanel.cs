@@ -90,6 +90,35 @@ namespace TileStories.Services
             return card;
         }
 
+        // An invite card from content only: its picture (none: no thumb), eyebrow and line; the panel builds the thumb and the words.
+        public static VisualElement Card(string name, Texture2D picture, string eyebrow, string line, VisualElement action)
+        {
+            var thumb = new VisualElement { name = "thumb", pickingMode = PickingMode.Ignore };
+            TsMediaFrame.Thumb(thumb);
+            if (picture != null) TsMediaFrame.Show(thumb, picture);
+            else thumb.style.display = DisplayStyle.None;
+            var words = new VisualElement { pickingMode = PickingMode.Ignore };
+            words.Add(new TsText(eyebrow, "eyebrow") { pickingMode = PickingMode.Ignore });
+            words.Add(new TsText(line, "body") { pickingMode = PickingMode.Ignore });
+            return Card(name, thumb, words, action);
+        }
+
+        // The doors for an item's description: the panel's own lines, each on its class; no client puts the panel's inner classes.
+        public static TsText FirstLine(string name) => Mark(new TsText("", "caption") { name = name, pickingMode = PickingMode.Ignore }, FirstClass);
+        public static TsText Heading(string name, string role = "title") => Mark(new TsText("", role) { name = name, pickingMode = PickingMode.Ignore }, HeadingClass);
+        public static TsText Chapter(string name) => Mark(new TsText("", "eyebrow") { name = name, pickingMode = PickingMode.Ignore }, ChapterClass);
+        public static VisualElement Feature(string name) => Mark(new VisualElement { name = name }, FeatureClass);
+        public static TsText TranscriptLine(string name, string words) => Mark(new TsText(words, "body") { name = name, Quiet = true }, LineClass);
+
+        // A transcript line lit (the one being read) or back at rest.
+        public static void Light(TsText line, bool on)
+        {
+            line.EnableInClassList(LitClass, on);
+            line.Quiet = !on;
+        }
+
+        private static T Mark<T>(T e, string cls) where T : VisualElement { e.AddToClassList(cls); return e; }
+
         public static VisualElement StopHead(VisualElement previous, TsText eyebrow, VisualElement next)
         {
             var head = new VisualElement { name = "stop-row" };

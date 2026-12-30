@@ -83,7 +83,7 @@ namespace TileStories.Card
                 var e = _rail.AddEvent(d.Words, "", d.Kind == LifeLineKind.Today, d.Kind == LifeLineKind.Fall);
                 var dot = new LifeDot { Hit = e.Box, Mark = e.Dot, Words = e.Date, Dot = d };
                 e.Box.AddToClassList("card-tap");
-                TsTap.Hook(e.Box, () => Tap(dot), look: TsTap.Looks.None);
+                TsTap.Block(e.Box, () => Tap(dot));
                 _dots.Add(dot);
             }
             Root.Add(Life);

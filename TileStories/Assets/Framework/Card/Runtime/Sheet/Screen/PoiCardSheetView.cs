@@ -163,7 +163,6 @@ namespace TileStories.Card
         {
             Sheet = new TsSheet(TsSheet.Form.Stops) { name = "poi-card-layer", PeekFrom = PeekHeight, TopGap = FullTopGap };
             Layer.AddToClassList("poi-card-layer");
-            Layer.AddToClassList(TsSurface.OverContentClass);
             foreach (var sheet in styleSheets)
                 if (sheet != null) Layer.styleSheets.Add(sheet);
 
@@ -196,17 +195,12 @@ namespace TileStories.Card
             Pager = new CardPagerView(Root, Stack.Scroll, Layout, Nav);
             PageSlot = new VisualElement { name = "poi-card-page-slot" };
             PageSlot.AddToClassList(PageSlotClass);
-            PageSlot.AddToClassList(TsSheet.PaperClass);
-            Stack.Scroll.AddToClassList(TsSheet.PaperClass);
+            TsSheet.OnPaper(PageSlot);
+            TsSheet.OnPaper(Stack.Scroll);
             Stack.Scroll.parent.Insert(Stack.Scroll.parent.IndexOf(Stack.Scroll) + 1, PageSlot);
             PageSlot.style.display = DisplayStyle.None;
             Root.RegisterCallback<GeometryChangedEvent>(_ => { if (PageOverWall) PlacePageRoom(); });
-            PageStrip = new VisualElement { name = "poi-card-page-strip", pickingMode = PickingMode.Ignore };
-            PageStrip.AddToClassList(TsWash.TilesClass);
-            var stripRow = new VisualElement { pickingMode = PickingMode.Ignore };
-            stripRow.AddToClassList(TsWash.TilesRowClass);
-            stripRow.AddManipulator(_pageStrip);
-            PageStrip.Add(stripRow);
+            PageStrip = TsWash.TileStrip("poi-card-page-strip", _pageStrip);
             PageSlot.Add(PageStrip);
 
             Head.Bar.RegisterCallback<GeometryChangedEvent>(_ => PlaceHead());
@@ -366,7 +360,8 @@ namespace TileStories.Card
         private float HeroWithPiece(float most) =>
             PieceBeside(out var at) ? CardBoxRule.HeroBeside(most, at.HeroTop, at.PieceTop + SlotPiece.layout.height, at.Foot, at.Least) : most;
 
-        public const float PieceBarGap = 8f;
+        public const string PieceBarGapToken = "--ts-space-2";
+        public static float PieceBarGap => KitTheme.Number(PieceBarGapToken);
         private float _barTopAtRest = float.NaN;
 
         private bool PieceBeside(out (float HeroTop, float Foot, float PieceTop, float Least) at)

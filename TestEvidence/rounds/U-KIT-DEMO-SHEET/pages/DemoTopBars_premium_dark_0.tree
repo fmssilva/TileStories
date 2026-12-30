@@ -1,0 +1,54 @@
+# screen
+UIDocumentRootElement ComponentGallery-container
+  VisualElement
+    VisualElement level4
+      TsGlassSource wall
+      VisualElement top-title-host
+        TsTopBar top-title
+          VisualElement ts-topbar-top
+          VisualElement ts-topbar-row
+            TsIconButton ts-topbar-close
+              VisualElement disc
+                TsIcon
+              VisualElement hit
+            VisualElement ts-topbar-head
+              TsText ts-topbar-title "The Ribeira Palace"
+      VisualElement top-path-host
+        TsTopBar top-path
+          VisualElement ts-topbar-top
+          VisualElement ts-topbar-row
+            TsIconButton ts-topbar-close
+              VisualElement disc
+                TsIcon
+              VisualElement hit
+            VisualElement ts-topbar-head
+              TsText ts-topbar-title "The royal procession"
+              PathLineView ts-path
+                TsText ts-path-base "Explore"
+                TsText "›"
+                TsText ts-path-place "Ribeira Palace"
+                TsText "›"
+                TsText ts-path-previous "Media"
+            TsChevron ts-topbar-back-chevron
+              TsIconButton ts-topbar-back
+                VisualElement disc
+                  TsIcon
+                VisualElement hit
+      VisualElement top-buttons-host
+        TsTopBar top-buttons
+          VisualElement ts-topbar-top
+          VisualElement ts-topbar-row
+            TsIconButton ts-topbar-close
+              VisualElement disc
+                TsIcon
+              VisualElement hit
+            VisualElement ts-topbar-head
+              TsText ts-topbar-title "The Ribeira Palace"
+            TsIconButton
+              VisualElement disc
+                TsIcon
+              VisualElement hit
+            TsIconButton
+              VisualElement disc
+                TsIcon
+              VisualElement hit

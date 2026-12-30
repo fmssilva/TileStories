@@ -11,7 +11,6 @@ namespace TileStories.DevTools
     {
         public const string PageName = "gestures-page";
         private const float MaxScale = 4f;
-        private const long TickMs = 16;
 
         public static string Thresholds =>
             "Swipe: past " + SwipeGrabRule.Slop + " pt · Hold-carry: " + GestureRule.CarryHold + " s, a drag past " + GestureRule.CarrySlop +
@@ -108,9 +107,9 @@ namespace TileStories.DevTools
             carry.Lifted += at => { start = at; said.text = "lifted"; };
             carry.Carried += at => token.style.translate = new Translate(at.x - start.x, at.y - start.y);
             carry.Dropped += _ => { token.style.translate = new Translate(0f, 0f); said.text = "dropped"; };
-            carry.Scrolled += dy => { page.scrollOffset -= new Vector2(0f, dy); said.text = "scrolled the page"; };
+            carry.Scrolled += dy => { TsScroll.Drag(page, dy); said.text = "scrolled the page"; };
             carry.Tapped += () => said.text = "a tap";
-            token.schedule.Execute(() => carry.Tick(Time.frameCount)).Every(TickMs);
+            TsClock.Tick(token, () => carry.Tick(Time.frameCount)); // the kit's follow clock
             return section;
         }
     }

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Passed" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-19 00:32:49Z" end-time="2026-12-19 00:32:59Z" duration="9.3189755">
+  <test-suite type="TestSuite" id="8549" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="1795" result="Passed" start-time="2026-12-19 00:32:49Z" end-time="2026-12-19 00:32:59Z" duration="9.318976" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="6489" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="1761" result="Passed" start-time="2026-12-19 00:32:49Z" end-time="2026-12-19 00:32:59Z" duration="9.303559" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="29992" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="8544" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="1761" result="Passed" start-time="2026-12-19 00:32:49Z" end-time="2026-12-19 00:32:59Z" duration="9.278437" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="8545" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="1761" result="Passed" start-time="2026-12-19 00:32:49Z" end-time="2026-12-19 00:32:59Z" duration="9.262459" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="8099" name="LinesLevelSceneTests" fullname="TileStories.Tests.LinesLevelSceneTests" classname="TileStories.Tests.LinesLevelSceneTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-19 00:32:49Z" end-time="2026-12-19 00:32:59Z" duration="9.259314" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Services" />
+            </properties>
+            <test-case id="8101" name="Level2_EachPartWearsItsLines_InEveryLook" fullname="TileStories.Tests.LinesLevelSceneTests.Level2_EachPartWearsItsLines_InEveryLook" methodname="Level2_EachPartWearsItsLines_InEveryLook" classname="TileStories.Tests.LinesLevelSceneTests" runstate="Runnable" seed="1231361348" result="Passed" start-time="2026-12-19 00:32:49Z" end-time="2026-12-19 00:32:53Z" duration="3.814838" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="8100" name="Prints_Level2_FourLooks_ThreeWalls" fullname="TileStories.Tests.LinesLevelSceneTests.Prints_Level2_FourLooks_ThreeWalls" methodname="Prints_Level2_FourLooks_ThreeWalls" classname="TileStories.Tests.LinesLevelSceneTests" runstate="Explicit" seed="144986751" result="Passed" start-time="2026-12-19 00:32:53Z" end-time="2026-12-19 00:32:59Z" duration="5.439172" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Waits] UntilSettled hit its cap 0 times
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 1 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

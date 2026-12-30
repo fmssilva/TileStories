@@ -1,0 +1,34 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+see_through_playful_light	-	kit-flat	screen	ts-topbar-top	ts-topbar__top ts-surf-top	0	0	390	68	#00000000	#00000000	0		0	0	0	0
+see_through_playful_light	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n1	10	2	44	44	#00000000	#00000000	0		4	1	1	0
+see_through_playful_light	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n1	288	2	44	44	#00000000	#00000000	0		4	1	1	0
+see_through_playful_light	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n1	336	2	44	44	#00000000	#00000000	0		4	1	1	0
+see_through_playful_light	-	kit-v8	screen	plate	ts-panel ts-panel--glass ts-surface ts-surface--glass ts-surface--size-m ts-surface--hand ts-surf ts-surf--size-m md-page__plate ts-surf--raised ts-surf--n1	8	48	374	466	#00000000	#1B1446FF	0	glass	4	1	1	0
+see_through_playful_light	-	by-design	screen	frame	ts-media__frame	8	48	374	311	#000000FF	#00000000	0	-	0	1	0	0
+see_through_playful_light	-	by-design	screen	picture	ts-masked ts-media__picture	8	48	374	311	#000000FF	#00000000	0	-	0	0	0	0
+see_through_playful_light	-	by-design	screen	disc	unity-text-element unity-label ts-type ts-type--caption ts-type--weight-bold ts-type--align-center ts-pointmarker__disc	50	174	28	28	#B25143FF	#FFFFFFFF	2	-	0	0	0	0
+see_through_playful_light	-	by-design	screen	disc	unity-text-element unity-label ts-type ts-type--caption ts-type--weight-bold ts-type--align-center ts-pointmarker__disc	312	199	28	28	#2F7B5DFF	#FFFFFFFF	2	-	0	0	0	0
+see_through_playful_light	-	kit-flat	screen	item-floor	ts-commands__floor ts-commands__floor--item ts-commands__floor--lone ts-surf ts-surf--size-m ts-surf--sunk ts-surf--n2	16	375	358	71	#00000000	#00000000	0		5	1	0	0
+see_through_playful_light	-	off	screen	unity-tracker	unity-base-slider__tracker ts-surf ts-surf--size-round ts-surf--sunk ts-surf--n3	20	417	294	10	#00000000	#646464FF	0		5	1	0	0
+see_through_playful_light	-	off	screen	unity-fill	unity-base-slider__fill ts-surf ts-surf--flat ts-surf--chosen ts-surf--size-round ts-surf--n3	20	417	147	10	#00000000	#00000000	0		0	1	0	0
+see_through_playful_light	-	kit-v8	screen	knob	ts-slider__knob ts-surf ts-surf--size-round ts-surf--raised ts-surf--n3	153	408	28	28	#00000000	#00000000	0		4	1	1	0
+see_through_playful_light	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	324	389	44	44	#00000000	#00000000	0		4	1	1	0
+see_through_playful_light	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	33	457	38	38	#00000000	#00000000	0		4	1	1	0
+see_through_playful_light	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	128	457	38	38	#00000000	#00000000	0		4	1	1	0
+see_through_playful_light	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	220	450	46	46	#00000000	#00000000	0		6	1	0	0
+see_through_playful_light	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n2	319	457	38	38	#00000000	#00000000	0		4	1	1	0
+see_through_playful_light	-	kit-v8	screen	md-panel	ts-panel ts-panel--glass ts-surface ts-surface--glass ts-surface--size-m ts-surface--hand ts-surf ts-surf--size-m md-panel ts-surf--raised ts-surf--n1	8	522	374	262	#00000000	#1B1446FF	0	glass	4	1	1	0
+see_through_playful_light	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	328	536	36	36	#00000000	#00000000	0		4	1	0	0
+see_through_playful_light	-	by-design	screen	disc	unity-text-element unity-label ts-type ts-type--caption ts-type--weight-bold ts-type--align-center ts-pointmarker__disc	38	821	28	28	#B25143FF	#FFFFFFFF	2	-	0	0	0	0
+see_through_playful_light	-	by-design	screen		md-panel__thumb ts-thumb ts-thumb--round ts-thumb--ground	72	811	48	48	#F4F0E8FF	#FFFFFFFF	3	-	0	0	0	0
+see_through_playful_light	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	320	817	36	36	#00000000	#00000000	0		4	1	0	0
+see_through_playful_light	-	kit-flat	screen	frame	ts-panel ts-panel--bar ts-surface ts-surface--bar ts-surface--size-m ts-surface--hand ts-itembar__frame	8	792	374	44	#F4F0E899	#1B1446FF	0		0	1	0	0
+see_through_playful_light	-	by-design	screen	guide	unity-text-element ts-avbtn ts-avbtn--s ts-avbtn--cta ts-avbtn--no-badge ts-itembar__guide	18	792	44	44	#00000000	#00000000	0	cta	2	1	0	0
+see_through_playful_light	-	kit-flat	screen	disc	ts-avbtn__disc	18	792	44	44	#F4F0E899	#00000000	0	-	0	0	0	0
+see_through_playful_light	-	by-design	screen	face	ts-avbtn__face ts-mascot ts-mascot--explorer	18	795	44	58	#00000000	#00000000	0	-	0	0	0	0
+see_through_playful_light	-	by-design	screen	thumb-0	unity-text-element ts-itembar__thumb ts-itembar__thumb--current	74	792	44	44	#FFFFFFFF	#1E3A8AFF	3	-	0	0	0	0
+see_through_playful_light	-	by-design	screen	picture	ts-itembar__picture ts-thumb ts-thumb--ground	79	797	34	34	#F4F0E8FF	#00000000	0	-	0	0	0	0
+see_through_playful_light	-	by-design	screen	picture	ts-itembar__picture ts-thumb ts-thumb--ground	124	792	44	44	#F4F0E8FF	#00000000	0	-	0	0	0	0
+see_through_playful_light	-	by-design	screen	mark	ts-badge ts-badge--tag ts-pill ts-pill--tag ts-itembar__mark	128	805	47	27	#F4F0E8FF	#1E3A8AFF	0	-	0	0	0	0
+see_through_playful_light	-	by-design	screen	picture	ts-itembar__picture ts-thumb ts-thumb--ground	174	792	44	44	#F4F0E8FF	#00000000	0	-	0	0	0	0
+see_through_playful_light	-	by-design	screen	picture	ts-itembar__picture ts-thumb ts-thumb--ground	224	792	44	44	#F4F0E8FF	#00000000	0	-	0	0	0	0

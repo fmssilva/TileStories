@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="5" result="Failed(Child)" total="5" passed="3" failed="2" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-21 18:48:21Z" end-time="2026-12-21 18:48:22Z" duration="0.5804471">
+  <test-suite type="TestSuite" id="3163" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="4901" result="Failed" site="Child" start-time="2026-12-21 18:48:21Z" end-time="2026-12-21 18:48:22Z" duration="0.580447" total="5" passed="3" failed="2" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="SetUpFixture" id="3165" name="TileStories.Editor.Tests.dll" fullname="EditModeRunSetUp" classname="EditModeRunSetUp" runstate="Runnable" testcasecount="4855" result="Failed" site="Child" start-time="2026-12-21 18:48:21Z" end-time="2026-12-21 18:48:22Z" duration="0.483677" total="5" passed="3" failed="2" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="9620" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="8758" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="4855" result="Failed" site="Child" start-time="2026-12-21 18:48:21Z" end-time="2026-12-21 18:48:22Z" duration="0.381828" total="5" passed="3" failed="2" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="8760" name="Editor" fullname="TileStories.Editor" runstate="Runnable" testcasecount="4016" result="Failed" site="Child" start-time="2026-12-21 18:48:21Z" end-time="2026-12-21 18:48:22Z" duration="0.285607" total="5" passed="3" failed="2" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="8761" name="Tests" fullname="TileStories.Editor.Tests" runstate="Runnable" testcasecount="4016" result="Failed" site="Child" start-time="2026-12-21 18:48:21Z" end-time="2026-12-21 18:48:22Z" duration="0.187221" total="5" passed="3" failed="2" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="7559" name="SubRowLooksTests" fullname="TileStories.Editor.Tests.SubRowLooksTests" classname="TileStories.Editor.Tests.SubRowLooksTests" runstate="Runnable" testcasecount="5" result="Failed" site="Child" start-time="2026-12-21 18:48:21Z" end-time="2026-12-21 18:48:22Z" duration="0.110569" total="5" passed="3" failed="2" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="Services" />
+              </properties>
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="7561" name="PeriodKeysAndDots_TheChosenInAccent_TheMomentInGold" fullname="TileStories.Editor.Tests.SubRowLooksTests.PeriodKeysAndDots_TheChosenInAccent_TheMomentInGold" methodname="PeriodKeysAndDots_TheChosenInAccent_TheMomentInGold" classname="TileStories.Editor.Tests.SubRowLooksTests" runstate="Runnable" seed="591759316" result="Passed" start-time="2026-12-21 18:48:21Z" end-time="2026-12-21 18:48:21Z" duration="0.004933" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="7564" name="TheHeadForm_TheChosenKindCarriesTheAccentAndItsCheck_OneAtATime" fullname="TileStories.Editor.Tests.SubRowLooksTests.TheHeadForm_TheChosenKindCarriesTheAccentAndItsCheck_OneAtATime" methodname="TheHeadForm_TheChosenKindCarriesTheAccentAndItsCheck_OneAtATime" classname="TileStories.Editor.Tests.SubRowLooksTests" runstate="Runnable" seed="1000922006" result="Failed" start-time="2026-12-21 18:48:22Z" end-time="2026-12-21 18:48:22Z" duration="0.002238" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  the chosen's badge: the disc's dot with its check
+  Expected: (chosen, check)
+  But was:  (, )
+]]></message>
+                  <stack-trace><![CDATA[at TileStories.Editor.Tests.SubRowLooksTests.TheHeadForm_TheChosenKindCarriesTheAccentAndItsCheck_OneAtATime () [0x0006d] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Services\Tests\EditMode\SubRowLooksTests.cs:85
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="7563" name="TheInnerLine_ItsAccentTopLine_AndASecondaryUpChevron" fullname="TileStories.Editor.Tests.SubRowLooksTests.TheInnerLine_ItsAccentTopLine_AndASecondaryUpChevron" methodname="TheInnerLine_ItsAccentTopLine_AndASecondaryUpChevron" classname="TileStories.Editor.Tests.SubRowLooksTests" runstate="Runnable" seed="1716791242" result="Passed" start-time="2026-12-21 18:48:22Z" end-time="2026-12-21 18:48:22Z" duration="0.000749" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="7562" name="TheRowsClose_IsTheSecondaryChevron_PointingDown" fullname="TileStories.Editor.Tests.SubRowLooksTests.TheRowsClose_IsTheSecondaryChevron_PointingDown" methodname="TheRowsClose_IsTheSecondaryChevron_PointingDown" classname="TileStories.Editor.Tests.SubRowLooksTests" runstate="Runnable" seed="1478269398" result="Passed" start-time="2026-12-21 18:48:22Z" end-time="2026-12-21 18:48:22Z" duration="0.000518" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="7560" name="TheWellAndPeriodLooks_TheAppsPickUnderTheRowsOwn" fullname="TileStories.Editor.Tests.SubRowLooksTests.TheWellAndPeriodLooks_TheAppsPickUnderTheRowsOwn" methodname="TheWellAndPeriodLooks_TheAppsPickUnderTheRowsOwn" classname="TileStories.Editor.Tests.SubRowLooksTests" runstate="Runnable" seed="705701351" result="Failed" start-time="2026-12-21 18:48:22Z" end-time="2026-12-21 18:48:22Z" duration="0.001003" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected: True
+  But was:  False
+]]></message>
+                  <stack-trace><![CDATA[at TileStories.Editor.Tests.SubRowLooksTests.TheWellAndPeriodLooks_TheAppsPickUnderTheRowsOwn () [0x0003f] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Services\Tests\EditMode\SubRowLooksTests.cs:21
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 1 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

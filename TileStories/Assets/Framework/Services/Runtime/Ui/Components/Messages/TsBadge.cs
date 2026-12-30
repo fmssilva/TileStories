@@ -33,6 +33,8 @@ namespace TileStories.Services
             Words = words;
             Form = form;
             ButtonStates.Hook(this, WearStrong);
+            RegisterCallback<AttachToPanelEvent>(_ => { if (_fill == null) return; ThemeController.ModeChanged -= PaintFill; ThemeController.ModeChanged += PaintFill; PaintFill(); });
+            RegisterCallback<DetachFromPanelEvent>(_ => ThemeController.ModeChanged -= PaintFill);
         }
 
         [UxmlAttribute] public string Words { get => _words.text; set => _words.text = value ?? ""; }
@@ -49,7 +51,7 @@ namespace TileStories.Services
                 else Wear(this, _form == "tag" ? "tag" : "round", Tight);
                 ShowWords();
                 Glyph();
-                TsSurface.Glass(this, _form == "tag");
+                TsSurface.Glass(this, _form == "tag" && _fill == null);
                 WearStrong();
             }
         }
@@ -84,6 +86,29 @@ namespace TileStories.Services
             _words.On = "";
             _words.UnityBox = !caption;
         }
+
+        // Its roles (THE look rule): Verified = a checked source (the strong badge), else the tag; Fill = the content's colour token
+        // (a block's family, as TsText.Ink): the badge's face in it, its words and icon in the token's "-ink" pair, again on a mode switch.
+        public bool Verified { get => _form == "strong"; set => Form = value ? "strong" : "tag"; }
+        public string Fill
+        {
+            get => _fill;
+            set
+            {
+                _fill = string.IsNullOrEmpty(value) ? null : value;
+                _words.Ink = _fill == null ? null : _fill + InkSuffix;
+                _check.Ink = _words.Ink;
+                TsSurface.Glass(this, _form == "tag" && _fill == null);
+                ThemeController.ModeChanged -= PaintFill;
+                if (_fill != null && panel != null) ThemeController.ModeChanged += PaintFill;
+                PaintFill();
+            }
+        }
+        public const string InkSuffix = "-ink";
+        private string _fill;
+
+        private void PaintFill() =>
+            TsSurface.RoleFace(this, _fill != null && ThemeController.TryResolverFor(this, out var theme) && theme.TryColour(_fill, out Color face) ? face : null);
 
         private void Glyph() => _check.Function = _icon.Length > 0 ? _icon : _form == "soon" ? TsIcons.Sparkles : TsIcons.Check;
 

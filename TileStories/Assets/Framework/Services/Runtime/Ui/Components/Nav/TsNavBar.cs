@@ -112,6 +112,7 @@ namespace TileStories.Services
             name = "nav-bar";
             pickingMode = PickingMode.Ignore;
             AddToClassList(Block);
+            AddToClassList(TsSurface.ChromeClass);
             AddToClassList(TsIconButton.NoIconLabelsClass);
             Surface = Part("surface", PickingMode.Ignore);
             Add(Surface);
@@ -432,7 +433,7 @@ namespace TileStories.Services
         private void RunSlide()
         {
             _slide?.Pause();
-            _slide = schedule.Execute(SlideFrame).Every(16);
+            _slide = schedule.Execute(SlideFrame).Every(UiMotion.FrameMs);
         }
 
         private void StopSlide()
@@ -478,7 +479,7 @@ namespace TileStories.Services
                 if (raised)
                 {
                     float discTop = NavBarShapeRule.DiscTop(Room, NavBarShapeRule.BellHeight(RaisedDiscRadius)) + NavBarShapeRule.Sink(look.Depth, RaisedDiscRadius);
-                    if (look.AtBottom && WordTop(ChosenIndex) is var word && !float.IsNaN(word)) discTop = Mathf.Min(discTop, word - WordGap - Seen(Disc, DiscSize));
+                    if (look.AtBottom && WordTop(ChosenIndex, Disc.style.left.value.value, Disc, DiscSize) is var word && !float.IsNaN(word)) discTop = Mathf.Min(discTop, word - WordGap - Seen(Disc, DiscSize));
                     Disc.style.top = look.AtBottom ? discTop : Room + BarHeight - discTop - DiscSize;
                 }
                 else
@@ -533,6 +534,26 @@ namespace TileStories.Services
             return float.IsNaN(top) ? Row.layout.y + _items[index].Button.layout.y + label.layout.y : top;
         }
 
+        // the highest word a risen disc could lie on: its own and every neighbour's word under its seen width (a chosen item whose word is
+        // hidden, or a crowded row whose share is narrower than the disc, puts the neighbours' words under it)
+        private float WordTop(int index, float left, TsIconButton disc, float box)
+        {
+            float top = WordTop(index);
+            float seen = disc.DiscFace != null && !float.IsNaN(disc.DiscFace.layout.width) ? Mathf.Max(box, disc.DiscFace.layout.width) : box;
+            left -= (seen - box) * 0.5f;
+            float right = left + seen;
+            for (int i = 0; i < _items.Count; i++)
+            {
+                var label = _items[i].Label;
+                if (i == index || label.resolvedStyle.display == DisplayStyle.None || label.panel == null) continue;
+                var drawn = label.worldBound;
+                float l = drawn.xMin - worldBound.xMin, r = drawn.xMax - worldBound.xMin, t = drawn.yMin - worldBound.yMin;
+                if (float.IsNaN(t) || r <= left || l >= right) continue;
+                top = float.IsNaN(top) ? t : Mathf.Min(top, t);
+            }
+            return top;
+        }
+
         // the height a disc is seen at: its face may be drawn larger than its box (centred on it), and the larger one is what must clear the word
         private static float Seen(TsIconButton disc, float box)
         {
@@ -551,7 +572,7 @@ namespace TileStories.Services
             {
                 float top = Shown.AtBottom ? Room - rise : BarHeight - HiSize + rise;
                 // the same rule as the chosen disc: the risen lead disc (and the badge at its foot) never lies on its own word
-                if (Shown.AtBottom && WordTop(HighlightIndex) is var word && !float.IsNaN(word)) top = Mathf.Min(top, word - WordGap - Seen(Hi, HiSize));
+                if (Shown.AtBottom && WordTop(HighlightIndex, Hi.style.left.value.value, Hi, HiSize) is var word && !float.IsNaN(word)) top = Mathf.Min(top, word - WordGap - Seen(Hi, HiSize));
                 Hi.style.top = top;
             }
             else

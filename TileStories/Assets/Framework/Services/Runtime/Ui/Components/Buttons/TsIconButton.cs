@@ -22,7 +22,7 @@ namespace TileStories.Services
         private TsIcon _icon = new();
         private readonly TsStatusDot _dot = new() { name = "dot", Corner = true };
         private TsText _label;
-        private string _labelRole = "small", _labelWeight = "bold";
+        private string _labelRole = "small";
         private string _kind = "glass", _size = "m";
 
         public TsIconButton() : this("") { }
@@ -44,7 +44,7 @@ namespace TileStories.Services
             _hit.AddToClassList(Block + "__hit");
             hierarchy.Add(_hit);
             RegisterCallback<GeometryChangedEvent>(_ => { FitHit(); FitLabel(); });
-            RegisterCallback<AttachToPanelEvent>(_ => { Unhook(); ThemeController.IconLabelsChanged += ShowWords; AppWords.Changed += ShowWords; ShowWords(); });
+            RegisterCallback<AttachToPanelEvent>(_ => { Unhook(); ThemeController.IconLabelsChanged += ShowWords; AppWords.Changed += ShowWords; ShowWords(); TakeHostContext(); });
             RegisterCallback<DetachFromPanelEvent>(_ => Unhook());
         }
 
@@ -90,6 +90,11 @@ namespace TileStories.Services
         {
             get => ClassListContains(Block + "--in-field") ? "field" : ClassListContains(Block + "--in-" + InHead) ? InHead : "chrome";
             set { EnableInClassList(Block + "--in-field", value == "field"); EnableInClassList(Block + "--in-" + InHead, value == InHead); if (_headPick != null) ShowState(); }
+        }
+        // A tool inside a text field takes the field's context from its host (the field sets no look on its tools).
+        private void TakeHostContext()
+        {
+            if (Context == "chrome" && GetFirstAncestorOfType<TsField>() != null) Context = "field";
         }
         public string HeadPick { get => _headPick; set { _headPick = value; ShowState(); } }
         private string _headPick;
@@ -155,13 +160,12 @@ namespace TileStories.Services
         public void Reword() => ShowWords();
 
         public string LabelRole { get => _labelRole; set { _labelRole = value; ShowLabel(); } }
-        public string LabelWeight { get => _labelWeight; set { _labelWeight = value; ShowLabel(); } }
 
         private void ShowLabel()
         {
             if (_label == null) return;
             _label.Role = _labelRole;
-            _label.Weight = Checked ? "bold" : _labelWeight;
+            _label.Weight = "bold";
         }
 
         public TsIcon Glyph => _icon;
@@ -182,7 +186,10 @@ namespace TileStories.Services
         private string _status = "";
 
         public bool Selected { get => ClassListContains(Block + "--selected"); set { EnableInClassList(Block + "--selected", value); ShowState(); } }
-        public bool Light { get => _light; set { _light = value; ShowState(); } }
+        // OnPart (kit only): the disc sits on another kit part's face (a chevron's, a sub-row's kinds) and takes the light step of the ladder;
+        // the host part sets it, no page does. Light reads the step shown.
+        internal bool OnPart { get => _light; set { _light = value; ShowState(); } }
+        public bool Light => _light;
         public string Group { get => _group; set { _group = value ?? ""; ShowState(); } }
         public ButtonStateRule.ChevronLine? Line { get => _line; set { _line = value; ShowState(); } }
         private bool _light;

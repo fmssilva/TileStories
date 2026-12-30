@@ -94,7 +94,7 @@ namespace TileStories.Tests
             yield return TapOn(_control.HomeButton);
             yield return Settle();
             Assert.AreEqual(Axis.Home, Years, 1e-6, "As painted glides home");
-            Assert.IsTrue(_control.HomeButton.ClassListContains("ts-time__chip--quiet"), "As painted is quiet at home");
+            Assert.IsFalse(_control.HomeButton.enabledSelf, "As painted is off at home (the kit's own off state)");
         }
 
         [UnityTest]

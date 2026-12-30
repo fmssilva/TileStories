@@ -67,6 +67,10 @@ namespace TileStories.Services
 
         [UxmlAttribute] public bool WallDot { get => _words.WallDot; set => _words.WallDot = value; }
 
+        // Read: a row already read (a contents list) shows its words at the regular weight, unread ones keep the label's bold.
+        public const string ReadClass = Block + "--read";
+        [UxmlAttribute] public bool Read { get => ClassListContains(ReadClass); set { EnableInClassList(ReadClass, value); _words.Weight = value ? "regular" : "role"; } }
+
         [UxmlAttribute]
         public string Line
         {

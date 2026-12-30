@@ -37,7 +37,6 @@ namespace TileStories.Card
             public readonly VisualElement Root;
             public readonly VisualElement Icon;
             public readonly Label Words;
-            public readonly NavTint Tint;
             public readonly ElementPool<CompactRowView> Rows;
             public int Section = -1;
             private readonly VisualElement _list;
@@ -61,7 +60,6 @@ namespace TileStories.Card
                 _list = new VisualElement { pickingMode = PickingMode.Ignore };
                 _list.AddToClassList("card-pager__peek-list");
                 Root.Add(_list);
-                Tint = new NavTint(Root);
                 Rows = new ElementPool<CompactRowView>(_ => NewLine(), line => line.Root.RemoveFromHierarchy());
             }
 
@@ -179,8 +177,7 @@ namespace TileStories.Card
             cue.Words.text = string.IsNullOrEmpty(words) ? s.Key : words;
             CardIconKeys.Set(cue.Icon, s.IconKey);
             cue.Icon.style.display = s.IconKey != null ? DisplayStyle.Flex : DisplayStyle.None;
-            cue.Tint.Clear();
-            cue.Tint.Icon(cue.Icon, s.ColorToken);
+            CardIconKeys.GlyphOf(cue.Icon).Ink = s.ColorToken;
         }
 
         private void Place()

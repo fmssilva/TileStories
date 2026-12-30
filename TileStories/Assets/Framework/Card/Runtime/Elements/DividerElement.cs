@@ -17,9 +17,9 @@ namespace TileStories.Card
         {
             ElementStyle.Apply(Line, row, context);
             Line.Form = DividerNameRule.Element(context.StyleOf(BuiltInElements.SeparatorStyle, row));
-            Line.Colour = context.FamilyToken;
+            Line.Ink = context.FamilyToken;
         }
 
-        public void Unbind() => Line.Colour = null;
+        public void Unbind() => Line.Ink = null;
     }
 }

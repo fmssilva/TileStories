@@ -66,27 +66,6 @@
     bottom: 0;
 }
 
-/* the halo's SECOND layer (HeroWordsOnPicture): a back label under every word, the same words in the halo's colour with a close outline
-   and a wide soft glow -- hidden behind the words' own letters, it darkens the picture round them a second time (both reach only as far
-   as the font's SDF does: FontAtlasBuilder.UiAtlasPadding) */
-.card-hero__halo-layer {
-    position: absolute;
-    left: 0;
-    top: 0;
-    right: 0;
-    bottom: 0;
-}
-
-.card-hero__halo {
-    position: absolute;
-    margin: 0;
-    padding: 0;
-}
-
-.card-hero--no-halo .card-hero__halo-layer {
-    display: none;
-}
-
 /* the words: eyebrow, title, line -- the hero's side gutter. Their roles, inks and halo are the kit's type roles
    (HeaderBlockView.DressWords: TsText on scrim / on picture) */
 .card-hero__text {

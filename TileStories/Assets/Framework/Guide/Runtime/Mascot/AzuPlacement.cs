@@ -51,13 +51,17 @@ namespace TileStories.Guide
     {
         public const string Walk = "walk", Look = "look";
         // The figure's box on the card (pt): the stills (280 x 320) contained, ~64 pt tall seen (the Lab's figure)
-        public const float Width = 76f, Height = 88f;
+        public static float Width => KitTheme.Number("--ts-cmp-azu-width");
+        public static float Height => KitTheme.Number("--ts-cmp-azu-height");
         // The shares of the box's height where the still's hat starts and its feet end (its transparent top and foot)
         public const float HeadAt = 0.12f, FeetAt = 0.84f;
         // DC-194: only the legs over the picture (22 pt high, ~20 pt wide: ~440 pt²)
         public const float LegsPt = 22f, LegsWide = 20f;
         // The Lab's: words grown 6 pt, the scan's step 4 pt, 12 pt from the screen's sides, 4 pt inside the picture's ends
-        public const float Gap = 6f, Step = 4f, Margin = 12f, Inset = 4f;
+        public static float Gap => KitTheme.Number("--ts-cmp-azu-gap");
+        public static float Step => KitTheme.Number("--ts-cmp-azu-step");
+        public static float Margin => KitTheme.Number("--ts-cmp-azu-margin");
+        public static float Inset => KitTheme.Number("--ts-cmp-azu-inset");
         // DC-195: the share of the figure past the screen edge while standing
         public const float StandOut = 0.3f;
 

@@ -74,7 +74,7 @@ namespace TileStories.Services
             {
                 if (customStyle.TryGetValue(ShineProperty, out var shine)) _shine = shine;
             });
-            _tick = schedule.Execute(Tick).Every(33);
+            _tick = schedule.Execute(Tick).Every(UiMotion.PaintMs);
             _tick.Pause();
             RegisterCallback<AttachToPanelEvent>(_ => Run());
             RegisterCallback<DetachFromPanelEvent>(_ => _tick.Pause());

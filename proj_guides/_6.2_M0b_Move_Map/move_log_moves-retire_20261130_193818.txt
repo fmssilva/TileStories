@@ -1,0 +1,25 @@
+# M0b move.py retire_empty only (finishing phase 1: folder .meta files git mv left behind)
+git rm -q -- Assets/Dev.meta
+retired (git removed the folder) Assets/Dev
+git rm -q -- Assets/Framework/Editor/POIEditor.meta
+retired (git removed the folder) Assets/Framework/Editor/POIEditor
+git rm -q -- Assets/Framework/Runtime/Resources/TileStories.meta
+retired (git removed the folder) Assets/Framework/Runtime/Resources/TileStories
+git rm -q -- Assets/Framework/Runtime/UI/Screen.meta
+retired (git removed the folder) Assets/Framework/Runtime/UI/Screen
+git rm -q -- Assets/Framework/Runtime/UI/Theme.meta
+retired (git removed the folder) Assets/Framework/Runtime/UI/Theme
+git rm -q -- Assets/Framework/Runtime/UI/World.meta
+retired (git removed the folder) Assets/Framework/Runtime/UI/World
+git rm -q -- Assets/Framework/Tests/Editor.meta
+retired (git removed the folder) Assets/Framework/Tests/Editor
+git rm -q -- Assets/Framework/Editor.meta
+retired (git removed the folder) Assets/Framework/Editor
+git rm -q -- Assets/Framework/Runtime/Resources.meta
+retired (git removed the folder) Assets/Framework/Runtime/Resources
+git rm -q -- Assets/Framework/Runtime/UI.meta
+retired (git removed the folder) Assets/Framework/Runtime/UI
+git rm -q -- Assets/Framework/Tests.meta
+retired (git removed the folder) Assets/Framework/Tests
+git rm -q -- Assets/Framework/Runtime.meta
+retired (git removed the folder) Assets/Framework/Runtime

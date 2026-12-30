@@ -7,7 +7,7 @@ using TileStories.Wall;
 namespace TileStories.Find
 {
     // The results list (spec _2.6 section 9): the kit's panel (TsPanel) holding a kit list (TsList) of kit rows (TsListRow: name, category -
-    // level) in ranked order inside the kit scroller (TsScroll); a tap selects through SelectionEventBus; with none, the wall's no-results
+    // level) in ranked order inside the kit scroller (TsScroll); a tap selects through SelectionEventBus; with none, the kit's empty answer (TsEmptyState, no pill): the wall's no-results
     // message (TsText) and a one-tap remove-filter button (TsButton).
     public sealed class ResultsListView : IDisposable
     {
@@ -21,8 +21,7 @@ namespace TileStories.Find
         public VisualElement Root { get; }
         private readonly TsScroll _scroll;
         private readonly TsList _list;
-        private readonly VisualElement _empty;
-        private readonly TsText _emptyMessage;
+        private readonly TsEmptyState _empty;
         private readonly TsButton _relax;
         private readonly List<Row> _rows = new();
         private Action _relaxAction;
@@ -36,11 +35,10 @@ namespace TileStories.Find
             _scroll.Add(_list);
             Root.Add(_scroll);
 
-            _empty = new VisualElement { name = "results-empty" };
-            _emptyMessage = new TsText("") { name = "results-empty-message" };
+            // none: the kit's empty answer (TsEmptyState without its «soon» pill): the message as its title, the remove-filter way on
+            _empty = new TsEmptyState("", "") { name = "results-empty", Soon = false };
             _relax = new TsButton("", clicked: () => _relaxAction?.Invoke()) { name = "results-relax" };
-            _empty.Add(_emptyMessage);
-            _empty.Add(_relax);
+            _empty.Actions.Add(_relax);
             Root.Add(_empty);
 
             parent.Add(Root);
@@ -50,7 +48,7 @@ namespace TileStories.Find
         }
 
         public IReadOnlyList<Row> Rows => _rows;
-        public string EmptyMessage => _emptyMessage.Words;
+        public string EmptyMessage => _empty.Title.Words;
         public bool EmptyShown => _empty.style.display != DisplayStyle.None;
         public string RelaxText => _relax.style.display == DisplayStyle.None ? null : _relax.Words;
 
@@ -67,7 +65,7 @@ namespace TileStories.Find
             bool empty = _rows.Count == 0;
             _scroll.style.display = empty ? DisplayStyle.None : DisplayStyle.Flex;
             _empty.style.display = empty ? DisplayStyle.Flex : DisplayStyle.None;
-            _emptyMessage.Words = emptyMessage ?? "";
+            _empty.Title.Words = emptyMessage ?? "";
             _relaxAction = relaxAction;
             _relax.Words = relaxText ?? "";
             _relax.style.display = empty && relaxText != null ? DisplayStyle.Flex : DisplayStyle.None;

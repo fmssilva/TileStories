@@ -1,6 +1,6 @@
 // The time kinds' rows (md-03, 04): KindCommandsRule's ids as keys.
 // A video or audio: speed pill · -10 · play/pause (accent disc) · +10 · CC or Words (MD-288).
-// Keys is pure (TimeRowsTests); Build makes the buttons and hands each tap back by its id.
+// Keys is pure (TimeRowsTests); Build makes the buttons and hands each tap back by its id. A pill is the kit's secondary act; on = its checked state (THE look rule: no kind swap).
 using System;
 using System.Collections.Generic;
 using UnityEngine.UIElements;
@@ -61,7 +61,7 @@ namespace TileStories.Media
                 VisualElement button;
                 if (key.Pill)
                 {
-                    var pill = new TsButton(key.Words, id == KindCommandsRule.Speed ? "outline" : "glass", clicked: () => tapped?.Invoke(id)) { Minor = true, name = "key-" + id };
+                    var pill = new TsButton(key.Words, clicked: () => tapped?.Invoke(id)) { Act = TsButton.SecondaryAct, Minor = true, name = "key-" + id };
                     if (key.Icon != "") pill.Icon = key.Icon;
                     button = pill;
                 }
@@ -72,9 +72,8 @@ namespace TileStories.Media
                     disc.tooltip = AppWords.Get("md_key_" + id);
                     button = disc;
                 }
-                button.AddToClassList(TsCommandRows.KeyClass);
+                TsCommandRows.Key(button, key.Main);
                 button.focusable = false;
-                if (key.Main) button.AddToClassList(TsCommandRows.MainKeyClass);
                 row.Add(button);
                 made[id] = button;
             }
@@ -85,7 +84,6 @@ namespace TileStories.Media
         {
             if (!(button is TsButton pill)) return;
             pill.Toggle = true;
-            pill.Kind = on ? "outline" : "glass";
             pill.Strong = on;
         }
     }

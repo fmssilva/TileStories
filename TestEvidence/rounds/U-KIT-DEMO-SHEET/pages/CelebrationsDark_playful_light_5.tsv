@@ -1,0 +1,15 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+CelebrationsDark_playful_light_5	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-light ts-style-balloons ts-accent-marigold ts-roundness-round ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-frames-gen ts-touch-tape ts-touch-post ts-touch-catdot	0	0	390	844	#F4F0E8FF	#00000000	0	-	0	0	0	0
+CelebrationsDark_playful_light_5	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	24	-52	310	56	#00000000	#00000000	0		4	1	1	0
+CelebrationsDark_playful_light_5	-	by-design	screen	celebrate-confetti-wall	ts-glass-source	16	12	358	300	#00000000	#00000000	0	-	0	0	0	0
+CelebrationsDark_playful_light_5	-	kit-v8	screen	box	ts-field ts-field--search ts-field--regular ts-field--chrome ts-surf ts-surf--raised ts-surf--size-round ts-inked ts-surf--n1	24	20	342	48	#00000000	#00000000	0		4	1	1	0
+CelebrationsDark_playful_light_5	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	24	276	310	56	#00000000	#00000000	0		4	1	1	0
+CelebrationsDark_playful_light_5	-	kit-v8	screen	disc	ts-ibtn__disc ts-navbar__hi-face ts-surf ts-surf--size-m ts-surf--raised ts-surf--n1	155	260	48	48	#00000000	#00000000	0		6	1	1	0
+CelebrationsDark_playful_light_5	-	by-design	screen	chip	ts-badge ts-badge--tag ts-pill ts-pill--tag ts-badge--glass ts-celebrate__chip	152	132	87	27	#F4F0E899	#1E3A8AFF	0	-	0	0	0	0
+CelebrationsDark_playful_light_5	-	kit-v8	screen	goal-next	unity-text-element ts-btn ts-btn--cta ts-btn--m ts-celebrate__next ts-celebrate__next--alone ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	88	159	214	48	#00000000	#00000000	0		6	1	1	0
+CelebrationsDark_playful_light_5	-	by-design	screen	celebrate-stars-still-wall	ts-glass-source	16	340	358	300	#00000000	#00000000	0	-	0	0	0	0
+CelebrationsDark_playful_light_5	-	kit-v8	screen	box	ts-field ts-field--search ts-field--regular ts-field--chrome ts-surf ts-surf--raised ts-surf--size-round ts-inked ts-surf--n1	24	348	342	48	#00000000	#00000000	0		4	1	1	0
+CelebrationsDark_playful_light_5	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	24	604	310	56	#00000000	#00000000	0		4	1	1	0
+CelebrationsDark_playful_light_5	-	kit-v8	screen	disc	ts-ibtn__disc ts-navbar__hi-face ts-surf ts-surf--size-m ts-surf--raised ts-surf--n1	155	588	48	48	#00000000	#00000000	0		6	1	1	0
+CelebrationsDark_playful_light_5	-	kit-v8	screen	goal-panel	ts-panel ts-panel--glass ts-surface ts-surface--glass ts-surface--size-m ts-surface--hand ts-surf ts-surf--size-m ts-celebrate__panel ts-surf--raised ts-surf--n1	66	387	258	208	#F4F0E899	#1B1446FF	0	glass	4	1	1	0
+CelebrationsDark_playful_light_5	-	kit-v8	screen	goal-next	unity-text-element ts-btn ts-btn--cta ts-btn--m ts-celebrate__next ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	82	531	226	48	#00000000	#00000000	0		6	1	1	0

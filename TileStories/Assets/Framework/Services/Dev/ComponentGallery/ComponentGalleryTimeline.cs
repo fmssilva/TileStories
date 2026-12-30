@@ -16,8 +16,7 @@ namespace TileStories.DevTools
 
         public static VisualElement Build(Texture2D backdrop)
         {
-            var page = new TsScroll();
-            page.AddToClassList("cg-page");
+            var page = ComponentGalleryPages.Page(backdrop);
             page.Add(Section("AT-209: periods, one grid of squares by periods, 1755 lit (the CTA)", PeriodsStage("tl-periods", backdrop)));
             page.Add(ComponentGalleryOptions.Timelines(Section("md-11: lanes, the now lane open under the now line", Stage("tl-lanes", backdrop, 2)),
                 Section("Lanes, none open", Lanes("tl-closed", backdrop, -1)))); // the lanes form has no app user (the Media page shows periods): an option

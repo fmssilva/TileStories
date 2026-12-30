@@ -1,0 +1,25 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+Sheet_premium_light_1	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-light ts-style-glass ts-accent-heritage ts-roundness-soft ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-layered ts-voice-editorial ts-motif-arch ts-buttons-accent ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-glass-vol	0	0	390	844	#F4F0E8FF	#00000000	0	-	0	0	0	0
+Sheet_premium_light_1	-	by-design	screen		cg-pic	0	-139	390	504	#00000000	#00000000	0	-	0	0	0	0
+Sheet_premium_light_1	-	kit-v8	screen	surface	ts-sheet ts-sheet--dock	0	70	390	295	#F4F0E8B2	#D9D2C6FF	1	solid	4	0	1	0
+Sheet_premium_light_1	-	kit-flat	screen	sheet-open-seg	ts-seg ts-seg--selected-auto ts-seg--compact ts-surf ts-surf--sunk ts-surf--size-round ts-surf--n1 ts-inked	16	89	196	40	#00000000	#00000000	0		5	1	0	0
+Sheet_premium_light_1	-	kit-v8	screen	segment-0	unity-text-element ts-seg__item ts-seg__item--on ts-surf ts-surf--raised ts-surf--size-round ts-inked ts-surf--n2	16	89	98	40	#00000000	#00000000	0		4	1	1	0
+Sheet_premium_light_1	-	kit-v8	screen	box	ts-field ts-field--button ts-field--content ts-field--compact ts-surf ts-surf--raised ts-surf--size-round ts-inked ts-surf--n2	263	89	111	40	#00000000	#00000000	0		4	1	1	0
+Sheet_premium_light_1	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter ts-chip--on ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n2 ts-inked	32	157	73	36	#00000000	#00000000	0		2	1	1	0
+Sheet_premium_light_1	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	113	157	48	36	#00000000	#00000000	0		4	1	1	0
+Sheet_premium_light_1	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	169	157	59	36	#00000000	#00000000	0		4	1	1	0
+Sheet_premium_light_1	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	236	157	98	36	#00000000	#00000000	0		4	1	1	0
+Sheet_premium_light_1	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	342	157	102	36	#00000000	#00000000	0		4	1	1	0
+Sheet_premium_light_1	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	32	233	93	36	#00000000	#00000000	0		4	1	1	0
+Sheet_premium_light_1	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	133	233	90	36	#00000000	#00000000	0		4	1	1	0
+Sheet_premium_light_1	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	231	233	80	36	#00000000	#00000000	0		4	1	1	0
+Sheet_premium_light_1	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	319	233	94	36	#00000000	#00000000	0		4	1	1	0
+Sheet_premium_light_1	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	332	315	36	36	#00000000	#00000000	0		4	1	0	0
+Sheet_premium_light_1	-	by-design	screen		cg-pic	16	365	171	220	#00000000	#00000000	0	-	0	0	0	0
+Sheet_premium_light_1	-	by-design	screen		cg-pic	195	365	171	220	#00000000	#00000000	0	-	0	0	0	0
+Sheet_premium_light_1	-	by-design	screen		cg-pic	0	447	390	504	#00000000	#00000000	0	-	0	0	0	0
+Sheet_premium_light_1	-	kit-v8	screen	surface	ts-sheet ts-sheet--dock	0	762	390	189	#F4F0E8B2	#D9D2C6FF	1	solid	4	0	1	0
+Sheet_premium_light_1	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	330	779	44	44	#00000000	#00000000	0		4	1	1	0
+Sheet_premium_light_1	-	by-design	screen		cg-pic	16	829	111	220	#00000000	#00000000	0	-	0	0	0	0
+Sheet_premium_light_1	-	by-design	screen		cg-pic	135	829	112	220	#00000000	#00000000	0	-	0	0	0	0
+Sheet_premium_light_1	-	by-design	screen		cg-pic	255	829	111	220	#00000000	#00000000	0	-	0	0	0	0

@@ -1,0 +1,18 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+Fields_premium_light_1	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-light ts-style-glass ts-accent-heritage ts-roundness-soft ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-layered ts-voice-editorial ts-motif-arch ts-buttons-accent ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-glass-vol	0	0	390	844	#F4F0E8FF	#00000000	0	-	0	0	0	0
+Fields_premium_light_1	-	by-design	screen		cg-pic	16	11	358	220	#00000000	#00000000	0	-	0	0	0	0
+Fields_premium_light_1	-	kit-v8	screen	box	ts-field ts-field--search ts-field--regular ts-field--chrome ts-field--tools ts-surf ts-surf--raised ts-surf--size-round ts-inked ts-surf--n1	16	11	358	48	#00000000	#00000000	0		4	1	1	0
+Fields_premium_light_1	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	284	17	36	36	#00000000	#00000000	0		4	1	1	0
+Fields_premium_light_1	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	332	17	36	36	#00000000	#00000000	0		5	1	1	0
+Fields_premium_light_1	-	kit-flat	screen	box	ts-field ts-field--search ts-field--regular ts-field--content ts-field--tools ts-surf ts-surf--sunk ts-surf--size-round ts-inked ts-surf--n1	16	274	358	48	#00000000	#00000000	0		5	1	0	0
+Fields_premium_light_1	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	284	280	36	36	#00000000	#00000000	0		4	1	1	0
+Fields_premium_light_1	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	332	280	36	36	#00000000	#00000000	0		4	1	1	0
+Fields_premium_light_1	-	kit-flat	screen	box	ts-field ts-field--text ts-field--regular ts-field--content ts-surf ts-surf--sunk ts-surf--size-s ts-inked ts-surf--n1	16	365	358	48	#00000000	#00000000	0		5	1	0	0
+Fields_premium_light_1	-	kit-flat	screen	box	ts-field ts-field--text ts-field--regular ts-field--focus ts-field--content ts-surf ts-surf--sunk ts-surf--size-s ts-inked ts-surf--n1	16	425	358	52	#00000000	#1E3A8AFF	2		5	1	0	0
+Fields_premium_light_1	-	kit-flat	screen	box	ts-field ts-field--text ts-field--regular ts-field--content ts-surf ts-surf--sunk ts-surf--size-s ts-inked ts-surf--n1	16	489	358	48	#00000000	#00000000	0		5	1	0	0
+Fields_premium_light_1	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	324	495	36	36	#00000000	#00000000	0		4	1	1	0
+Fields_premium_light_1	-	kit-flat	screen	box	ts-field ts-field--text ts-field--regular ts-field--error ts-field--content ts-surf ts-surf--sunk ts-surf--size-s ts-inked ts-surf--n1	16	580	358	52	#00000000	#B3261EFF	2		5	1	0	0
+Fields_premium_light_1	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	322	588	36	36	#00000000	#00000000	0		4	1	1	0
+Fields_premium_light_1	-	kit-flat	screen	box	ts-field ts-field--text ts-field--regular ts-field--disabled ts-field--content ts-surf ts-surf--sunk ts-surf--size-s ts-inked ts-surf--n1	16	667	358	48	#00000000	#00000000	0		5	1	0	0
+Fields_premium_light_1	-	kit-flat	screen	box	ts-field ts-field--search ts-field--regular ts-field--loading ts-field--content ts-surf ts-surf--sunk ts-surf--size-round ts-inked ts-surf--n1	16	727	358	48	#00000000	#00000000	0		5	1	0	0
+Fields_premium_light_1	-	kit-flat	screen	spinner	ts-spinner ts-field__spinner ts-spinner--turn	308	723	57	57	#00000000	#1E3A8AFF	4	-	0	0	0	0

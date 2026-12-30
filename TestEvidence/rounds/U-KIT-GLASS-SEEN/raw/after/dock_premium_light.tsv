@@ -1,0 +1,24 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+dock_premium_light	-	kit-flat	screen	ts-topbar-top	ts-topbar__top ts-surf-top	0	843	390	69	#00000000	#00000000	0		0	0	0	0
+dock_premium_light	-	kit-v8	screen	main-guide-panel	ts-panel ts-panel--glass ts-surface ts-surface--glass ts-surface--size-m ts-surface--hand guide-panel guide-panel--mini main-chrome__panel ts-panel--live ts-live ts-surf ts-surf--raised ts-surf--cta ts-surf--size-m ts-surf--n1 ts-panel--cta	12	537	366	197	#00000000	#00000000	0	live	4	1	1	0
+dock_premium_light	-	by-design	screen	live-blob-0	ts-live-ground__blob	-22	655	383	320	#00000000	#00000000	0	-	0	0	0	0
+dock_premium_light	-	by-design	screen	live-blob-1	ts-live-ground__blob	6	420	467	407	#00000000	#00000000	0	-	0	0	0	0
+dock_premium_light	-	by-design	screen	live-blob-2	ts-live-ground__blob	-58	549	383	307	#00000000	#00000000	0	-	0	0	0	0
+dock_premium_light	-	kit-flat	screen	live-ground-frost	ts-live-ground__frost	12	537	366	197	#00000000	#00000000	0		0	0	0	0
+dock_premium_light	-	by-design	screen		ts-live__rim	2	527	386	217	#00000000	#00000000	0	-	0	0	0	0
+dock_premium_light	-	by-design	screen	guide-panel-avatar	unity-text-element ts-avbtn ts-avbtn--m ts-avbtn--cta	24	555	54	54	#00000000	#00000000	0	cta	4	0	0	0
+dock_premium_light	-	kit-flat	screen	disc	ts-avbtn__disc ts-glass-face	24	555	54	54	#00000000	#00000000	0		0	0	0	0
+dock_premium_light	-	by-design	screen	face	ts-avbtn__face ts-mascot ts-mascot--explorer	24	558	54	72	#00000000	#00000000	0	-	0	0	0	0
+dock_premium_light	-	kit-flat	screen	badge	ts-avbtn__badge	58	589	24	24	#F2B544FF	#F8F6F2FF	2	-	0	0	0	1
+dock_premium_light	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n2	324	555	36	36	#00000000	#00000000	0		4	1	1	0
+dock_premium_light	-	kit-v8	screen		unity-text-element ts-chip ts-chip--suggestion guide-panel__chip guide-panel__chip--first ts-surf ts-surf--size-round ts-inked ts-surf--raised ts-surf--n2	24	626	181	36	#00000000	#00000000	0		4	1	1	0
+dock_premium_light	-	kit-v8	screen		unity-text-element ts-chip ts-chip--suggestion guide-panel__chip ts-surf ts-surf--size-round ts-inked ts-surf--raised ts-surf--n2	213	626	127	36	#00000000	#00000000	0		4	1	1	0
+dock_premium_light	-	kit-v8	screen	box	ts-field ts-field--search ts-field--regular ts-field--multiline ts-field--chrome ts-field--tools ts-surf ts-surf--size-round ts-inked ts-surf--raised ts-surf--n1	24	674	342	48	#00000000	#00000000	0		4	1	1	0
+dock_premium_light	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n2	324	680	36	36	#00000000	#00000000	0		4	1	1	0
+dock_premium_light	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	10	768	370	56	#00000000	#00000000	0		4	1	1	0
+dock_premium_light	-	kit-flat	screen	disc	ts-ibtn__disc ts-navbar__hi-face ts-surf ts-surf--size-round ts-surf--raised ts-surf--chosen ts-surf--n2	171	746	48	48	#00000000	#00000000	0		4	1	0	0
+dock_premium_light	-	kit-v8	screen	box	ts-field ts-field--search ts-field--regular ts-field--chrome ts-field--tools ts-surf ts-surf--size-round ts-inked ts-surf--raised ts-surf--n1	12	12	254	48	#00000000	#00000000	0		4	1	1	0
+dock_premium_light	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n2	176	18	36	36	#00000000	#00000000	0		4	1	1	0
+dock_premium_light	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n2	224	18	36	36	#00000000	#00000000	0		4	1	1	0
+dock_premium_light	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	276	14	44	44	#00000000	#00000000	0		4	1	1	0
+dock_premium_light	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n2	332	14	44	44	#00000000	#00000000	0		4	1	1	0

@@ -1,0 +1,13 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+CardMarks_premium_dark_4	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-dark ts-style-glass ts-accent-heritage ts-roundness-soft ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-layered ts-voice-editorial ts-motif-arch ts-buttons-accent ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-glass-vol	0	0	390	844	#100F0DFF	#00000000	0	-	0	0	0	0
+CardMarks_premium_dark_4	-	kit-v8	screen	marks-panel-tilted	ts-panel ts-panel--solid ts-surface ts-surface--solid ts-surface--size-m ts-surface--hand ts-panel--tilted	52	-62	285	62	#000000E0	#3C3A37FF	1	solid	4	0	1	0
+CardMarks_premium_dark_4	-	by-design	screen	marks-sample	ts-status-dot ts-status-dot--sample ts-beside__mark	124	32	44	44	#1F3F8FFF	#9A9181FF	1	-	0	0	0	0
+CardMarks_premium_dark_4	-	kit-flat	screen	disc	ts-avbtn__disc	88	291	44	44	#000000E0	#E2D8C6FF	2	-	0	0	0	0
+CardMarks_premium_dark_4	-	kit-flat	screen		ts-bubble ts-bubble--solid ts-surface ts-surface--card ts-surface--size-m ts-bubble--tail-none ts-bubble--plain	98	426	157	75	#000000E0	#3C3A37FF	1		0	0	0	0
+CardMarks_premium_dark_4	-	kit-flat	screen		ts-bubble ts-bubble--solid ts-surface ts-surface--card ts-surface--size-m ts-bubble--tail-none ts-bubble--mine ts-surf ts-surf--size-m ts-surf--flat ts-surf--chosen ts-surf--n1	184	509	109	38	#00000000	#3C3A37FF	0		0	0	0	0
+CardMarks_premium_dark_4	-	by-design	screen		unity-text-element ts-choice__opt ts-choice__opt--wrong ts-surf ts-surf--sunk ts-surf--size-m ts-surf--n1	16	590	358	48	#00000000	#00000000	0		5	1	0	0
+CardMarks_premium_dark_4	-	by-design	screen		ts-choice__mark ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n3 ts-surf--hue-warn ts-inked	334	602	24	24	#00000000	#00000000	0		1	1	0	0
+CardMarks_premium_dark_4	-	by-design	screen		unity-text-element ts-choice__opt ts-choice__opt--right ts-surf ts-surf--sunk ts-surf--size-m ts-surf--n1	16	646	358	48	#00000000	#00000000	0		5	1	0	0
+CardMarks_premium_dark_4	-	by-design	screen		ts-choice__mark ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n3 ts-surf--hue-ok ts-inked	334	658	24	24	#00000000	#00000000	0		1	1	0	0
+CardMarks_premium_dark_4	-	by-design	screen		unity-text-element ts-choice__opt ts-surf ts-surf--sunk ts-surf--size-m ts-surf--n1	16	702	358	48	#00000000	#00000000	0		5	1	0	0
+CardMarks_premium_dark_4	-	kit-v8	screen	next	unity-text-element ts-btn ts-btn--main ts-btn--m ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n1 ts-inked	374	843	80	48	#00000000	#00000000	0		2	1	1	0

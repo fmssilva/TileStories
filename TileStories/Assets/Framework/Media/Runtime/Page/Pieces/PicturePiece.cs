@@ -31,7 +31,7 @@ namespace TileStories.Media
             Picture = picture;
             Root = new VisualElement { name = "md-picture" };
             TsStage.Piece(Root);
-            Frame = new TsMediaFrame(picture) { name = "frame", Flush = true };
+            Frame = new TsMediaFrame(picture) { name = "frame" };
             TsStage.Frame(Frame);
             Frame.pickingMode = PickingMode.Ignore;
             Root.Add(Frame.Fill);

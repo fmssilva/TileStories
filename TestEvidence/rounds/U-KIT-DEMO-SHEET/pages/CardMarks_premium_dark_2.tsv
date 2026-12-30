@@ -1,0 +1,12 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+CardMarks_premium_dark_2	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-dark ts-style-glass ts-accent-heritage ts-roundness-soft ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-layered ts-voice-editorial ts-motif-arch ts-buttons-accent ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-glass-vol	0	0	390	844	#100F0DFF	#00000000	0	-	0	0	0	0
+CardMarks_premium_dark_2	-	kit-flat	screen	marks-wash-wave-about-family	cg-wash ts-sheet__paper	16	-95	96	220	#1A1B1EFF	#00000000	0	-	0	0	0	0
+CardMarks_premium_dark_2	-	kit-flat	screen	marks-wash-tiles-about-family	cg-wash ts-sheet__paper	124	-95	96	220	#1A1B1EFF	#00000000	0	-	0	0	0	0
+CardMarks_premium_dark_2	-	kit-flat	screen	marks-wash-tiles-stories-family	cg-wash ts-sheet__paper	16	156	96	220	#1A1B1EFF	#00000000	0	-	0	0	0	0
+CardMarks_premium_dark_2	-	kit-flat	screen	marks-wash-tiles-stories-accent	cg-wash ts-sheet__paper	124	156	96	220	#1A1B1EFF	#00000000	0	-	0	0	0	0
+CardMarks_premium_dark_2	-	kit-flat	screen	marks-wash-tiles-stories-neutral	cg-wash ts-sheet__paper	232	156	96	220	#1A1B1EFF	#00000000	0	-	0	0	0	0
+CardMarks_premium_dark_2	-	kit-flat	screen	marks-wash-wave-about-family	cg-wash ts-sheet__paper	16	407	96	220	#1A1B1EFF	#00000000	0	-	0	0	0	0
+CardMarks_premium_dark_2	-	kit-flat	screen	marks-wash-wave-stories-family	cg-wash ts-sheet__paper	124	407	96	220	#1A1B1EFF	#00000000	0	-	0	0	0	0
+CardMarks_premium_dark_2	-	kit-flat	screen	marks-wash-wave-media-family	cg-wash ts-sheet__paper	232	407	96	220	#1A1B1EFF	#00000000	0	-	0	0	0	0
+CardMarks_premium_dark_2	-	kit-flat	screen	marks-wash-wave-play-family	cg-wash ts-sheet__paper	16	658	96	220	#1A1B1EFF	#00000000	0	-	0	0	0	0
+CardMarks_premium_dark_2	-	kit-flat	screen	marks-wash-wave-visit-family	cg-wash ts-sheet__paper	124	658	96	220	#1A1B1EFF	#00000000	0	-	0	0	0	0

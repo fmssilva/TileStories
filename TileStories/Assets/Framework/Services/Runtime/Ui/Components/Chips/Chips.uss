@@ -16,7 +16,7 @@
     transition-property: background-color, translate, scale;
     transition-duration: var(--ts-duration), var(--ts-duration-fast), var(--ts-duration-fast);
 }
-.ts-chip__words { color: var(--ts-ink); padding: 0; margin: 0; white-space: nowrap; }
+.ts-chip__words { color: var(--ts-ink); padding: 0; margin: 0; white-space: nowrap; flex-shrink: 1; overflow: hidden; text-overflow: ellipsis; }
 .ts-chip > .ts-icon { width: var(--ts-icon-size); height: var(--ts-icon-size); margin-right: var(--ts-space-2); color: var(--ts-ink); }
 .ts-chip__check { display: none; }
 .ts-chip--icon-disc { padding-left: var(--ts-chip-disc-inset); }

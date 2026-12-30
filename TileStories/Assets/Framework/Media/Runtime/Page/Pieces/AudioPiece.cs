@@ -32,8 +32,7 @@ namespace TileStories.Media
             _load = load;
             Kind = AudioPictureRule.Of(record);
             Root = new VisualElement { name = "audio" };
-            TsStage.Piece(Root, centre: true);
-            Root.AddToClassList(Kind == AudioPictureRule.Picture.Effect ? TsMediaFrame.LetterboxSoft : TsMediaFrame.Letterbox);
+            TsStage.Piece(Root, Kind == AudioPictureRule.Picture.Effect ? TsStage.AudioEffect : TsStage.Audio, centre: true);
             if (Kind == AudioPictureRule.Picture.Effect) DrawEffect();
             else DrawPicture();
         }
@@ -113,7 +112,7 @@ namespace TileStories.Media
             if (Kind != AudioPictureRule.Picture.Carousel) return;
             int count = 0;
             foreach (var p in _record.picture) if (!string.IsNullOrWhiteSpace(p)) count++;
-            Dots = new TsDots(count, 0, "round") { name = "dots", OnScrim = true };
+            Dots = new TsDots(count, 0) { name = "dots" };
             TsStage.Foot(Dots);
             Root.Add(Dots);
             Shown = -1;

@@ -1,0 +1,10 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+Gestures_playful_dark_1	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-dark ts-style-balloons ts-accent-marigold ts-roundness-round ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-frames-gen ts-touch-tape ts-touch-post ts-touch-catdot	0	0	390	844	#10173AFF	#00000000	0	-	0	0	0	0
+Gestures_playful_dark_1	-	kit-v8	screen	gestures-swipe-stage	cg-tap-stage ts-surf ts-surf--sunk ts-surf--size-m ts-swipe-area ts-surf--n1	16	19	358	96	#00000000	#00000000	0		5	1	1	0
+Gestures_playful_dark_1	-	kit-v8	screen	gestures-swipe-thing	cg-tap-cell ts-surf ts-surf--raised ts-surf--size-m ts-surf--n3	24	27	338	80	#00000000	#00000000	0		3	1	1	0
+Gestures_playful_dark_1	-	off	screen	gestures-press-stage	cg-tap-stage ts-surf ts-surf--sunk ts-surf--size-m ts-surf--n1	16	229	358	96	#00000000	#00000000	0		5	1	0	0
+Gestures_playful_dark_1	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	173	239	44	44	#00000000	#00000000	0		3	1	1	0
+Gestures_playful_dark_1	-	kit-v8	screen	gestures-pinch-stage	cg-tap-stage ts-surf ts-surf--sunk ts-surf--size-m ts-surf--n1	16	457	358	96	#00000000	#00000000	0		5	1	1	0
+Gestures_playful_dark_1	-	kit-v8	screen	gestures-pinch-thing	cg-tap-cell ts-surf ts-surf--raised ts-surf--size-m ts-surf--n3	24	465	338	80	#00000000	#00000000	0		3	1	1	0
+Gestures_playful_dark_1	-	kit-v8	screen	gestures-carry-stage	cg-tap-stage ts-surf ts-surf--sunk ts-surf--size-m ts-surf--n1	16	667	358	96	#00000000	#00000000	0		5	1	1	0
+Gestures_playful_dark_1	-	kit-v8	screen	gestures-carry-token	cg-tap-cell ts-surf ts-surf--raised ts-surf--size-m ts-surf--n3	24	675	338	80	#00000000	#00000000	0		3	1	1	0

@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Failed(Child)" total="3" passed="1" failed="2" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-29 11:19:32Z" end-time="2026-12-29 11:21:42Z" duration="130.0422621">
+  <test-suite type="TestSuite" id="3555" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2147" result="Failed" site="Child" start-time="2026-12-29 11:19:32Z" end-time="2026-12-29 11:21:42Z" duration="130.042262" total="3" passed="1" failed="2" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="SetUpFixture" id="1052" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="2113" result="Failed" site="Child" start-time="2026-12-29 11:19:32Z" end-time="2026-12-29 11:21:42Z" duration="130.010755" total="3" passed="1" failed="2" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="33488" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="3550" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2113" result="Failed" site="Child" start-time="2026-12-29 11:19:32Z" end-time="2026-12-29 11:21:42Z" duration="129.927353" total="3" passed="1" failed="2" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="3551" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="2113" result="Failed" site="Child" start-time="2026-12-29 11:19:32Z" end-time="2026-12-29 11:21:42Z" duration="129.911894" total="3" passed="1" failed="2" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1239" name="GlassSeenSceneTests" fullname="TileStories.Tests.GlassSeenSceneTests" classname="TileStories.Tests.GlassSeenSceneTests" runstate="Runnable" testcasecount="5" result="Failed" site="Child" start-time="2026-12-29 11:19:32Z" end-time="2026-12-29 11:21:42Z" duration="129.907553" total="3" passed="1" failed="2" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="AppShell" />
+            </properties>
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 219ms.
+]]></output>
+            <test-case id="1241" name="OnePrintPath_OneXAndTwoX_AgreeOnTheGlass" fullname="TileStories.Tests.GlassSeenSceneTests.OnePrintPath_OneXAndTwoX_AgreeOnTheGlass" methodname="OnePrintPath_OneXAndTwoX_AgreeOnTheGlass" classname="TileStories.Tests.GlassSeenSceneTests" runstate="Runnable" seed="1307865713" result="Failed" start-time="2026-12-29 11:19:36Z" end-time="2026-12-29 11:19:38Z" duration="2.732607" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  1x and 2x prints of the same glass agree within 3 (median channel gap)
+  Expected: less than or equal to 3.0f
+  But was:  25.916666f
+]]></message>
+                <stack-trace><![CDATA[at TileStories.Tests.GlassSeenSceneTests+<OnePrintPath_OneXAndTwoX_AgreeOnTheGlass>d__36.MoveNext () [0x002df] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\AppShell\Tests\PlayMode\GlassSeenSceneTests.cs:277
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+[GlassSeen] 1x vs 2x worst channel gap on the search glass: 65.0
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1244" name="Prints_TheRealApp_FourLooks" fullname="TileStories.Tests.GlassSeenSceneTests.Prints_TheRealApp_FourLooks" classname="TileStories.Tests.GlassSeenSceneTests" runstate="Explicit" testcasecount="2" result="Passed" start-time="2026-12-29 11:19:38Z" end-time="2026-12-29 11:21:18Z" duration="99.780690" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints: U-KIT-GLASS-SEEN real app" />
+              </properties>
+              <test-case id="1242" name="Prints_TheRealApp_FourLooks(&quot;before&quot;)" fullname="TileStories.Tests.GlassSeenSceneTests.Prints_TheRealApp_FourLooks(&quot;before&quot;)" methodname="Prints_TheRealApp_FourLooks" classname="TileStories.Tests.GlassSeenSceneTests" runstate="Runnable" seed="1352802372" result="Passed" start-time="2026-12-29 11:19:38Z" end-time="2026-12-29 11:21:18Z" duration="99.761453" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 80ms.
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_2 variant= value=about
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_17 variant= value=stories
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_2 variant= value=about
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_17 variant= value=stories
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_2 variant= value=about
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_17 variant= value=stories
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_2 variant= value=about
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_17 variant= value=stories
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-case id="1240" name="TheGlass_IsSeenAtItsToken_OnTheRealApp_InTheFourLooks" fullname="TileStories.Tests.GlassSeenSceneTests.TheGlass_IsSeenAtItsToken_OnTheRealApp_InTheFourLooks" methodname="TheGlass_IsSeenAtItsToken_OnTheRealApp_InTheFourLooks" classname="TileStories.Tests.GlassSeenSceneTests" runstate="Runnable" seed="1786860280" result="Failed" start-time="2026-12-29 11:21:18Z" end-time="2026-12-29 11:21:40Z" duration="22.246434" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  seen opacity within 0.05 of the token:
+premium_light search: token 0.7, seen 0.792
+premium_light navbar: token 0.7, seen 0.812
+premium_dark search: token 0.88, seen 0.623
+premium_dark navbar: token 0.88, seen 0.661
+playful_light search: token 0.6, seen 0.719
+playful_light navbar: token 0.6, seen 0.743
+playful_dark search: token 0.88, seen 0.642
+playful_dark navbar: token 0.88, seen 0.69
+premium_light paper: token 1, seen 0.519
+playful_light paper: token 1, seen 0.488
+  Expected: <empty>
+  But was:  < "premium_light search: token 0.7, seen 0.792", "premium_light navbar: token 0.7, seen 0.812", "premium_dark search: token 0.88, seen 0.623", "premium_dark navbar: token 0.88, seen 0.661", "playful_light search: token 0.6, seen 0.719", "playful_light navbar: token 0.6, seen 0.743", "playful_dark search: token 0.88, seen 0.642", "playful_dark navbar: token 0.88, seen 0.69", "premium_light paper: token 1, seen 0.519", "playful_light paper: token 1, seen 0.488" >
+]]></message>
+                <stack-trace><![CDATA[at TileStories.Tests.GlassSeenSceneTests+<TheGlass_IsSeenAtItsToken_OnTheRealApp_InTheFourLooks>d__35.MoveNext () [0x0039b] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\AppShell\Tests\PlayMode\GlassSeenSceneTests.cs:243
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 43ms.
+[Waits] UntilSettled hit its cap 11 times: SearchSceneFixture's ready wait: 9 markers revealing || SearchSceneFixture's ready wait: 9 markers revealing || TileStories.Tests.GlassSeenSceneTests.Prints_TheRealApp_FourLooks("before") (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,3978.0,1.00;0.0,5633.0,390.0,1970.0,1.00;0.0,7603.0,390.0,1487.0,1.00;0.0,9090.0,390.0,1496.0,1.00;0.0,10586.0,390.0,728.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.GlassSeenSceneTests.Prints_TheRealApp_FourLooks("before") (cap 0.60 s): 0.0,518.0,390.0,326.0,1.00;0.0|0.0,519.0,390.0,844.0,1.00;8.0,905.0,374.0,222.0,1.00;0.0,519.0,0.0,0.0,1.00;0.0,1379.0,390.0,3978.0,1.00;0.0,5357.0,390.0,1970.0,1.00;0.0,7327.0,390.0,1487.0,1.00;0.0,8814.0,390.0,1496.0,1.00;0.0,10310.0,390.0,728.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.GlassSeenSceneTests.Prints_TheRealApp_FourLooks("before") (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,4210.0,1.00;0.0,5865.0,390.0,2081.0,1.00;0.0,7946.0,390.0,1548.0,1.00;0.0,9494.0,390.0,1542.0,1.00;0.0,11036.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.GlassSeenSceneTests.Prints_TheRealApp_FourLooks("before") (cap 0.60 s): 0.0,506.0,390.0,338.0,1.00;0.0|0.0,507.0,390.0,338.0,1.00;8.0,765.0,374.0,225.0,1.00;0.0,507.0,0.0,0.0,1.00;0.0,1006.0,390.0,4210.0,1.00;0.0,5216.0,390.0,2081.0,1.00;0.0,7297.0,390.0,1548.0,1.00;0.0,8845.0,390.0,1542.0,1.00;0.0,10387.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.GlassSeenSceneTests.Prints_TheRealApp_FourLooks("before") (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,4210.0,1.00;0.0,5865.0,390.0,2081.0,1.00;0.0,7946.0,390.0,1548.0,1.00;0.0,9494.0,390.0,1542.0,1.00;0.0,11036.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.GlassSeenSceneTests.Prints_TheRealApp_FourLooks("before") (cap 0.60 s): 0.0,506.0,390.0,338.0,1.00;0.0|0.0,507.0,390.0,338.0,1.00;8.0,765.0,374.0,225.0,1.00;0.0,507.0,0.0,0.0,1.00;0.0,1006.0,390.0,4210.0,1.00;0.0,5216.0,390.0,2081.0,1.00;0.0,7297.0,390.0,1548.0,1.00;0.0,8845.0,390.0,1542.0,1.00;0.0,10387.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.GlassSeenSceneTests.Prints_TheRealApp_FourLooks("before") (cap 0.60 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,225.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,628.0,390.0,4210.0,1.00;0.0,4838.0,390.0,2081.0,1.00;0.0,6919.0,390.0,1548.0,1.00;0.0,8467.0,390.0,1542.0,1.00;0.0,10009.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,742.0,390.0,102.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.GlassSeenSceneTests.TheGlass_IsSeenAtItsToken_OnTheRealApp_InTheFourLooks (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,4210.0,1.00;0.0,5865.0,390.0,2081.0,1.00;0.0,7946.0,390.0,1548.0,1.00;0.0,9494.0,390.0,1542.0,1.00;0.0,11036.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 12 markers revealing
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 1 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

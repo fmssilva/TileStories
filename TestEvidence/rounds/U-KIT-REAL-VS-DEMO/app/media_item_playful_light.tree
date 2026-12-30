@@ -1,0 +1,905 @@
+# screen
+UIDocumentRootElement TourStep-container
+  VisualElement ts-guide-root
+# screen
+UIDocumentRootElement SearchUI-container
+  VisualElement search-ui
+    VisualElement search-bottom
+# screen
+UIDocumentRootElement AppScreensDocument-container
+  TsGlassSource app-glass
+  VisualElement
+  VisualElement
+    TsScreen md-item
+      VisualElement md-item-page
+        VisualElement column
+          TsPanel item-block
+            VisualElement stage
+              VisualElement md-picture
+                TsMediaFrame frame
+                  VisualElement frame
+                    TsMaskedImage picture
+                TsPointLayer points
+                  TsShowFrame chosen
+            VisualElement over
+            TsCommandRows commands
+              VisualElement item-floor
+              VisualElement all-floor
+                VisualElement all
+                  VisualElement slot-gap
+                  TsIconButton slot-compose
+                    VisualElement disc
+                      TsAnimatedIcon
+                    VisualElement hit
+                  VisualElement slot-gap
+                  TsIconButton slot-full
+                    VisualElement disc
+                      TsIcon
+                    VisualElement hit
+          TsPanel item-panel
+            TsGrabber grabber
+              VisualElement bar
+            TsScroll scroll
+              VisualElement unity-content-and-vertical-scroll-container
+                VisualElement unity-content-viewport
+                  VisualElement unity-content-container
+                    TsText first-line "Photo · 1755"
+                    TsText heading "Ribeira Palace before 17"
+                    VisualElement lead-row
+                      TsText caption "Ribeira Palace"
+                    VisualElement invites
+                      TsPanel invite-make_it_yours
+                        VisualElement thumb
+                        VisualElement
+                          TsText "Make it yours"
+                          TsText "Stickers, words, or you "
+                        TsIconButton
+                          VisualElement disc
+                            TsIcon
+                          VisualElement hit
+            TsChevron chevron
+              TsIconButton button
+                VisualElement disc
+                  TsIcon
+                VisualElement hit
+          TsItemBar item-bar
+            TsPanel frame
+              VisualElement content
+                TsAvatarButton guide
+                  VisualElement ring
+                  VisualElement disc
+                    VisualElement face
+                VisualElement thumbs
+                  TsPressable thumb-0
+                    VisualElement picture
+                  TsPressable thumb-1
+                    VisualElement picture
+                  TsPressable thumb-2
+                    VisualElement picture
+                  TsPressable thumb-3
+                    VisualElement picture
+                TsText count "1 of 10"
+      TsPanelBar ts-topbar-band
+        TsTopBar ts-topbar
+          VisualElement ts-topbar-top
+          VisualElement ts-topbar-row
+            TsIconButton ts-topbar-close
+              VisualElement disc
+                TsIcon
+              VisualElement hit
+            VisualElement ts-topbar-head
+              TsText ts-topbar-title "Ribeira Palace before 17"
+            TsChevron ts-topbar-back-chevron
+              TsIconButton ts-topbar-back
+                VisualElement disc
+                  TsIcon
+                VisualElement hit
+  VisualElement
+  VisualElement
+    SystemNoticeDock system-notices
+  VisualElement
+  AzuOnCardView azu-on-card
+    VisualElement azu-on-card-marks
+  VisualElement azu-world
+  VisualElement mascot-jump
+# screen
+UIDocumentRootElement TimeControl-container
+  VisualElement ts-time-root
+    Button ts-time-entry "Through time"
+# screen
+UIDocumentRootElement PoiCard-container
+  TsSheet poi-card-layer
+    VisualElement poi-card
+      TsScroll poi-card-stack
+        VisualElement unity-content-and-vertical-scroll-container
+          VisualElement unity-content-viewport
+            VisualElement unity-content-container
+              VisualElement card-header-hero
+                VisualElement card-hero-frame
+                  VisualElement card-hero-media
+                    TsMediaFrame
+                      VisualElement frame
+                        VisualElement plain
+                VisualElement card-hero-tone
+                  VisualElement card-hero-halo
+                    Label "Lisbon · c. 1500 to 1755"
+                    Label "Royal Government · Lost"
+                VisualElement card-hero-foot
+                  VisualElement card-hero-text
+                    TsText card-hero-eyebrow "Lisbon · c. 1500 to 1755"
+                    Label card-hero-title "Ribeira Palace"
+                    VisualElement card-hero-line
+                      TsIcon card-hero-line-symbol
+                      Label card-header-subtitle "Royal Government · Lost"
+              GuidePanelView guide-panel-card
+                TsLiveGround live-ground
+                  VisualElement live-ground-field
+                    VisualElement live-blob-0
+                    VisualElement live-blob-1
+                    VisualElement live-blob-2
+                  VisualElement live-ground-frost
+                VisualElement
+                TsIcon live-star
+                VisualElement guide-panel-head
+                  TsAvatarButton guide-panel-avatar
+                    VisualElement ring
+                    VisualElement disc
+                      TsIcon out-star
+                    VisualElement badge
+                      TsIcon badge-icon
+                  VisualElement
+                    TsText guide-panel-line "<u color=#F2B54499>Tap a"
+                    TsText guide-panel-sub "1 min · Azu, your guide"
+                TsText guide-panel-try "TRY ASKING"
+                VisualElement guide-panel-chips
+                  TsChip
+                    TsText words "When was the palace buil"
+                    VisualElement hit
+                  TsChip
+                    TsText words "Who lived here?"
+                    VisualElement hit
+                  TsChip
+                    TsText words "What happened in 1755?"
+                    VisualElement hit
+                VisualElement guide-panel-ask-row
+                  TsField guide-panel-ask
+                    VisualElement box
+                      TsIcon glass
+                      TextField input
+                        TextInput unity-text-input
+                          VisualElement
+                            TextElement
+                      VisualElement tools
+                        TsIconButton ask
+                          VisualElement disc
+                            TsIcon
+                          VisualElement hit
+              VisualElement card-section
+                VisualElement ts-wash-ground
+                VisualElement card-open-section-edge
+                  VisualElement ts-wash-tiles
+                    VisualElement ts-wash-tiles-row
+                VisualElement card-open-section-eyebrow
+                  VisualElement card-open-section-rule
+                  TsText card-open-section-name "About"
+                VisualElement
+                  TsText "QUICK FACTS"
+                  VisualElement card-quick-facts
+                    TsList
+                      TsListRow
+                        VisualElement text
+                          TsText words "Built"
+                        TsText value "From c. 1500"
+                      TsListRow
+                        VisualElement text
+                          TsText words "Built for"
+                        TsText value "King Manuel I"
+                      TsListRow
+                        VisualElement text
+                          TsText words "Remodelled"
+                        TsText value "1580s, under Philip I"
+                      TsListRow
+                        VisualElement text
+                          TsText words "Royal home for"
+                        TsText value "About 250 years"
+                      TsListRow
+                        VisualElement text
+                          TsText words "Lost"
+                        TsText value "1 November 1755"
+                      TsListRow
+                        VisualElement text
+                          TsText words "Stood where"
+                        TsText value "Today's Praça do Comérci"
+                    VisualElement card-facts-life
+                      TsDivider
+                      TsText "ITS LIFE"
+                      TsTimeline
+                        ScrollView track
+                          VisualElement unity-content-and-vertical-scroll-container
+                            VisualElement unity-content-viewport
+                              VisualElement unity-content-container
+                                VisualElement
+                                  VisualElement
+                                    TsStatusDot
+                                    TsDivider
+                                  VisualElement
+                                    TsText "built 1500"
+                                VisualElement
+                                  VisualElement
+                                    TsStatusDot
+                                    TsDivider
+                                  VisualElement
+                                    TsText "lost 1755"
+                                VisualElement
+                                  VisualElement
+                                    TsStatusDot
+                                    TsDivider
+                                  VisualElement
+                                    TsText "today"
+                VisualElement
+                  VisualElement card-media-preview
+                    TsText overline "Media · 10"
+                    TsText sentence "Discover every video, an"
+                    TsMediaGrid mosaic
+                      VisualElement
+                        TsMediaTile ts-media-tile
+                          VisualElement picture
+                          TsBadge chip
+                            TsIcon check
+                            TsText words "Video"
+                        VisualElement
+                          TsMediaTile ts-media-tile
+                            VisualElement picture
+                            TsBadge chip
+                              TsIcon check
+                              TsText words "Then & now"
+                          TsMediaTile ts-media-tile
+                            VisualElement picture
+                    TsOpenRow explore
+                      TsText ts-open-row-words "Explore all 10"
+                      TsChevron ts-open-row-chevron
+                        TsIconButton button
+                          VisualElement disc
+                            TsIcon
+                          VisualElement hit
+                VisualElement
+                  VisualElement card-fun-fact
+                    TsPanel
+                      TsText "DID YOU KNOW?"
+                      VisualElement
+                        Label "<noparse>The palace had "
+                      TsButton
+                        TsIcon
+                        TsText words "Tap to reveal"
+                    TsPanel
+                      TsText "LOST IN A DAY"
+                      VisualElement
+                        Label "<noparse>The royal libra"
+                    TsPanel
+                      TsText "A NAME THAT STAYED"
+                      VisualElement
+                        Label "<noparse>Many Lisboetas "
+                VisualElement
+                  TsText "CONDITION"
+                  VisualElement card-status
+                    TsBeside
+                      VisualElement mark-box
+                        TsRingMark card-status-ring
+                      VisualElement body
+                        TsText "Condition"
+                        TsText "Lost"
+                VisualElement
+                  TsText "BOOKS AND AN OPERA HOUSE"
+                  VisualElement card-rich-text
+                    VisualElement
+                      Label "<noparse>The royal libra"
+                      Label "<noparse>Next to the pal"
+                    VisualElement
+                VisualElement
+                  VisualElement ts-composed
+                    VisualElement ts-composed-preview
+                      VisualElement ts-composed-clip
+                        VisualElement ts-composed-rows
+                          VisualElement
+                            TsMediaFrame ts-el-picture-frame
+                              VisualElement frame
+                                VisualElement plain
+                          VisualElement
+                            TsText ts-el-text "LISBON · C. 1500 TO 1755"
+                          VisualElement
+                            TsText ts-el-text "<line-height=90%>Two hun"
+                          VisualElement
+                            VisualElement
+                              Label "<line-height=109%><nopar"
+                        VisualElement ts-composed-fade
+                      TsOpenRow ts-open-row
+                        TsText ts-open-row-words "Read the story · 4 min"
+                        TsChevron ts-open-row-chevron
+                          TsIconButton button
+                            VisualElement disc
+                              TsIcon
+                            VisualElement hit
+                VisualElement
+                  TsText "A VIEW FROM THE WINDOW"
+                  VisualElement card-pull-quote
+                    TsBeside
+                      VisualElement mark-box
+                        TsDivider
+                      VisualElement body
+                        VisualElement
+                          Label "<noparse>The new palace "
+                        VisualElement
+                          TsText "From the card's story"
+                VisualElement
+                  TsText "FROM PALACE TO SQUARE"
+                  VisualElement card-steps
+                    TsBeside
+                      VisualElement mark-box
+                        TsBadge
+                          TsText words "1"
+                        TsDivider rail
+                      VisualElement body
+                        TsText "The earthquake"
+                        VisualElement
+                          Label "<noparse>On the morning "
+                    TsBeside
+                      VisualElement mark-box
+                        TsBadge
+                          TsText words "2"
+                        TsDivider rail
+                      VisualElement body
+                        TsText "The wave"
+                        VisualElement
+                          Label "<noparse>A wave came up "
+                    TsBeside
+                      VisualElement mark-box
+                        TsBadge
+                          TsText words "3"
+                        TsDivider rail
+                      VisualElement body
+                        TsText "The fire"
+                        VisualElement
+                          Label "<noparse>Fire finished w"
+                    TsBeside
+                      VisualElement mark-box
+                        TsBadge
+                          TsText words "4"
+                        TsDivider rail
+                      VisualElement body
+                        TsText "A strict new plan"
+                        VisualElement
+                          Label "<noparse>Lisbon was rebu"
+                    TsBeside
+                      VisualElement mark-box
+                        TsBadge
+                          TsText words "5"
+                      VisualElement body
+                        TsText "The statue of 1775"
+                        VisualElement
+                          Label "<noparse>In 1775 the sta"
+                VisualElement
+                  TsText "COLOURS OF THE TILE PANE"
+                  VisualElement card-swatches
+                    TsGrid
+                      TsBeside
+                        VisualElement mark-box
+                          TsStatusDot
+                        VisualElement body
+                          TsText "Deep cobalt"
+                          TsText "The drawing: the ships a"
+                      TsBeside
+                        VisualElement mark-box
+                          TsStatusDot
+                        VisualElement body
+                          TsText "Washed blue"
+                          TsText "The thin strokes of the "
+                      TsBeside
+                        VisualElement mark-box
+                          TsStatusDot
+                        VisualElement body
+                          TsText "Glaze white"
+                          TsText "The tin glaze, aged by t"
+                VisualElement
+                  TsText "HOW BIG IS IT?"
+                  VisualElement card-size
+                    VisualElement
+                      VisualElement
+                        VisualElement
+                      VisualElement
+                        VisualElement
+                    VisualElement
+                      Label "This picture"
+                      Label "Smartphone"
+                    Label "About three phones tall:"
+              VisualElement card-section
+                VisualElement ts-wash-ground
+                VisualElement card-open-section-edge
+                  VisualElement ts-wash-tiles
+                    VisualElement ts-wash-tiles-row
+                VisualElement card-open-section-eyebrow
+                  VisualElement card-open-section-rule
+                  TsText card-open-section-name "Stories"
+                VisualElement
+                  TsText "THE KING WHO MOVED"
+                  VisualElement card-person
+                    TsPanel
+                      TsBeside
+                        VisualElement mark-box
+                          TsAvatarButton
+                            VisualElement disc
+                              TsText initials "K"
+                        VisualElement body
+                          TsText "King Manuel I"
+                          TsText "King of Portugal, 1495 t"
+                      VisualElement
+                        Label "<noparse>He moved the co"
+                VisualElement
+                  TsText "TIMELINE"
+                  TsTimeline card-timeline
+                    VisualElement
+                      VisualElement
+                        TsStatusDot
+                        TsDivider
+                      VisualElement
+                        TsText "c. 1500"
+                        TsText "The king moves to the ri"
+                        VisualElement
+                          Label "<noparse>Manuel I builds"
+                    VisualElement
+                      VisualElement
+                        TsStatusDot
+                        TsDivider
+                      VisualElement
+                        TsText "1580s"
+                        TsText "The domed tower rises"
+                        VisualElement
+                          Label "<noparse>Philip I, king "
+                    VisualElement
+                      VisualElement
+                        TsStatusDot
+                        TsDivider
+                      VisualElement
+                        TsText "23 Apr 1662"
+                        TsText "A royal procession"
+                        VisualElement
+                          Label "<noparse>The yard fills "
+                    VisualElement
+                      VisualElement
+                        TsStatusDot
+                        TsDivider
+                      VisualElement
+                        TsText "2 Mar 1755"
+                        TsText "The opera opens"
+                        VisualElement
+                          Label "<noparse>The Ópera do Te"
+                    VisualElement
+                      VisualElement
+                        TsStatusDot
+                        TsDivider
+                      VisualElement
+                        TsText "1 Nov 1755"
+                        TsText "Earthquake, fire and wav"
+                        VisualElement
+                          Label "<noparse>The palace, its"
+                    VisualElement
+                      VisualElement
+                        TsStatusDot
+                        TsDivider
+                      VisualElement
+                        TsText "1775"
+                        TsText "A square takes its place"
+                        VisualElement
+                          Label "<noparse>The statue of J"
+                VisualElement
+                  TsText "CENTURIES BY THE RIVER"
+                  VisualElement card-story
+                    TsProgress
+                      VisualElement segments
+                        VisualElement
+                        VisualElement
+                        VisualElement
+                        VisualElement
+                    TsText "Chapter 1 of 4"
+                    TsPager
+                      VisualElement clip
+                        VisualElement track
+                          VisualElement
+                            TsText "By the river, c. 1500"
+                            VisualElement
+                              Label "<noparse>Manuel I left t"
+                          VisualElement
+                            TsText "Tower and library, 1580s"
+                            VisualElement
+                              Label "<noparse>Under Philip I,"
+                          VisualElement
+                            TsText "1 November 1755"
+                            VisualElement
+                              Label "<noparse>An earthquake s"
+                          VisualElement
+                            TsText "The square of 1775"
+                            VisualElement
+                              Label "<noparse>The rebuilt cit"
+                      VisualElement nav
+                        TsButton previous
+                          TsText words "Previous"
+                        TsButton next
+                          TsText words "Next"
+                VisualElement
+                  TsText "DIALOGUE"
+                  VisualElement card-dialogue
+                    VisualElement
+                      TsBubble
+                        VisualElement in
+                          VisualElement sign
+                            TsText who "The palace guide"
+                          TsText words "Welcome to the Terreiro "
+                          VisualElement actions
+                    VisualElement
+                      TsChoice
+                        TsPressable
+                          VisualElement
+                            TsText "No, tell me"
+                          VisualElement
+                            TsIcon
+                        TsPressable
+                          VisualElement
+                            TsText "Yes, palace yard"
+                          VisualElement
+                            TsIcon
+                VisualElement
+                  TsText "SIDE BY SIDE"
+                  VisualElement card-compare
+                    TsGrid
+                      VisualElement
+                        TsRingMark
+                        TsText "Ribeira Palace"
+                        TsText "Lost"
+                      VisualElement
+                        TsRingMark
+                        TsText "St George's Castle"
+                        TsText "Intact"
+              VisualElement card-section
+                VisualElement ts-wash-ground
+                VisualElement card-open-section-edge
+                  VisualElement ts-wash-tiles
+                    VisualElement ts-wash-tiles-row
+                VisualElement card-open-section-eyebrow
+                  VisualElement card-open-section-rule
+                  TsText card-open-section-name "Games"
+                VisualElement
+                  TsText "TEST YOURSELF"
+                  VisualElement card-quiz
+                    TsText "Question 1 of 3"
+                    VisualElement card-quiz-stage
+                      TsText "Which king moved the roy"
+                    TsChoice
+                      TsPressable
+                        VisualElement
+                          TsText "Afonso Henriques"
+                        VisualElement
+                          TsIcon
+                      TsPressable
+                        VisualElement
+                          TsText "Manuel I"
+                        VisualElement
+                          TsIcon
+                      TsPressable
+                        VisualElement
+                          TsText "João V"
+                        VisualElement
+                          TsIcon
+                    TsPager
+                      VisualElement clip
+                        VisualElement track
+                      VisualElement nav
+                        TsButton previous
+                          TsText words "Previous question"
+                        TsButton next
+                          TsText words "Next question"
+                VisualElement
+                  TsText "TEST YOURSELF"
+                  VisualElement card-quiz
+                    VisualElement card-quiz-stage
+                      TsText "Which picture shows the "
+                    TsChoice
+                      TsPressable
+                        TsMediaFrame
+                          VisualElement frame
+                            VisualElement plain
+                        VisualElement
+                          TsText "The painting"
+                        VisualElement
+                          TsIcon
+                      TsPressable
+                        TsMediaFrame
+                          VisualElement frame
+                            VisualElement plain
+                        VisualElement
+                          TsText "The photograph"
+                        VisualElement
+                          TsIcon
+                VisualElement
+                  TsText "POLL"
+                  VisualElement card-poll
+                    TsText "Which would you most lik"
+                    TsList
+                      TsListRow
+                        VisualElement text
+                          TsText words "The royal library"
+                        TsBeside
+                          VisualElement mark-box
+                            TsIcon
+                          VisualElement body
+                      TsListRow
+                        VisualElement text
+                          TsText words "The Ópera do Tejo"
+                        TsBeside
+                          VisualElement mark-box
+                            TsIcon
+                          VisualElement body
+                      TsListRow
+                        VisualElement text
+                          TsText words "The domed tower (Torreão"
+                        TsBeside
+                          VisualElement mark-box
+                            TsIcon
+                          VisualElement body
+                      TsListRow
+                        VisualElement text
+                          TsText words "The fleet arriving at th"
+                        TsBeside
+                          VisualElement mark-box
+                            TsIcon
+                          VisualElement body
+                VisualElement
+                  TsText "YOUR STORY"
+                  VisualElement card-collect
+                    TsGrid
+                      TsPanel
+                        TsBeside
+                          VisualElement mark-box
+                            TsRingMark
+                              TsIcon
+                          VisualElement body
+                            TsText "Castles and towers"
+                            TsText "Stamp of the Ribeira Pal"
+                      TsButton card-collect-add
+                        TsText words "Add to my story"
+                      VisualElement
+                        TsText "0 of 2 collected"
+                        TsProgress
+                          VisualElement track
+                            VisualElement fill
+                VisualElement
+                  TsText "FEEDBACK"
+                  VisualElement card-feedback
+                    TsText "Did this card bring the "
+                    TsButtonStack
+                      TsButton
+                        TsIcon
+                        TsText words "Helpful"
+                      TsButton
+                        TsIcon
+                        TsText words "Not helpful"
+              VisualElement card-section
+                VisualElement ts-wash-ground
+                VisualElement card-open-section-edge
+                  VisualElement ts-wash-tiles
+                    VisualElement ts-wash-tiles-row
+                VisualElement card-open-section-eyebrow
+                  VisualElement card-open-section-rule
+                  TsText card-open-section-name "Visit"
+                VisualElement
+                  TsText "FIND IT ON THE WALL"
+                  VisualElement card-show-on-wall
+                    TsButton card-show-on-wall-button
+                      TsIcon
+                      TsText words "Show me where it is"
+                VisualElement
+                  TsText "A TILED ARCH IN YOUR ROO"
+                  VisualElement card-place-in-ar
+                    TsButton card-place-in-ar-button
+                      TsText words "See it here in 3D"
+                    TsText "Point the camera at the "
+                VisualElement
+                  TsText "WHERE IT IS TODAY"
+                  VisualElement card-today
+                    TsMediaFrame
+                      VisualElement frame
+                        VisualElement plain
+                    TsText "38.70790, -9.13620"
+                    TsButton card-today-directions
+                      TsText words "Directions"
+                VisualElement
+                  TsText "ON THIS WALL"
+                  VisualElement card-locator
+                    VisualElement
+                      TsAxis
+                        TsDivider line
+                        TsStatusDot
+                        TsStatusDot
+                        TsStatusDot
+                        TsStatusDot
+                        TsStatusDot
+                        TsStatusDot
+                        TsStatusDot
+                        TsStatusDot
+                        TsStatusDot
+                        TsStatusDot
+                        TsStatusDot
+                        TsStatusDot
+                        TsStatusDot
+                        TsStatusDot
+                        TsStatusDot
+                        TsStatusDot
+                        TsStatusDot
+                        TsStatusDot
+                      TsGrid
+                        TsBeside
+                          VisualElement mark-box
+                            TsStatusDot
+                          VisualElement body
+                            TsText "Ribeira Palace"
+                VisualElement
+                  TsText "VISIT THE SITE"
+                  VisualElement card-practical
+                    TsGrid
+                      TsBeside
+                        VisualElement mark-box
+                          TsIconButton
+                            VisualElement disc
+                              TsIcon
+                            VisualElement hit
+                        VisualElement body
+                          TsText "Where"
+                          TsText "Praça do Comércio, Lisbo"
+                      TsBeside
+                        VisualElement mark-box
+                          TsIconButton
+                            VisualElement disc
+                              TsIcon
+                            VisualElement hit
+                        VisualElement body
+                          TsText "Open"
+                          TsText "A public square, open ev"
+                      TsBeside
+                        VisualElement mark-box
+                          TsIconButton
+                            VisualElement disc
+                              TsIcon
+                            VisualElement hit
+                        VisualElement body
+                          TsText "Cost"
+                          TsText "Free"
+                      TsBeside
+                        VisualElement mark-box
+                          TsIconButton
+                            VisualElement disc
+                              TsIcon
+                            VisualElement hit
+                        VisualElement body
+                          TsText "Nearby"
+                          TsText "Cais das Colunas and the"
+                VisualElement
+                  TsText "NEARBY ON THE PANEL"
+                  VisualElement card-related
+                    TsScroll
+                      VisualElement unity-content-and-vertical-scroll-container
+                        VisualElement unity-content-viewport
+                          VisualElement unity-content-container
+                            TsPictureLink
+                              TsText words "Cais das Colunas"
+                            TsPictureLink
+                              TsText words "Café Martinho da Arcada"
+                            TsPictureLink
+                              TsText words "Igreja da Conceição Velh"
+                            TsPictureLink
+                              TsText words "Ribeira das Naus"
+                            TsPictureLink
+                              TsText words "Casa dos Bicos"
+                            TsPictureLink
+                              TsText words "Jerónimos Monastery"
+              VisualElement card-section
+                VisualElement ts-wash-ground
+                VisualElement card-open-section-edge
+                  VisualElement ts-wash-tiles
+                    VisualElement ts-wash-tiles-row
+                VisualElement card-open-section-eyebrow
+                  VisualElement card-open-section-rule
+                  TsText card-open-section-name "Sources"
+                VisualElement
+                  TsText "SOURCES"
+                  VisualElement card-sources
+                    TsList
+                      TsListRow
+                        VisualElement text
+                          TsText words "Terreiro do Paço em 1662"
+                          TsText "Dirk Stoop   Public doma"
+                      TsListRow
+                        VisualElement text
+                          TsText words "Terreiro do Paço before "
+                          TsText "Unknown, 18th century   "
+                      TsListRow
+                        VisualElement text
+                          TsText words "Ruins of the Ópera do Te"
+                          TsText "Jacques-Philippe Le Bas "
+                      TsListRow
+                        VisualElement text
+                          TsText words "Grande Panorama de Lisbo"
+                          TsText "RickMorais   CC BY-SA 4."
+                      TsListRow
+                        VisualElement text
+                          TsText words "Praça do Comércio today "
+                          TsText "Dguendel; Jakub Hałun   "
+                      TsListRow
+                        VisualElement text
+                          TsText words "Map"
+                          TsText "OpenStreetMap contributo"
+                      TsListRow
+                        VisualElement text
+                          TsText words "Text"
+                          TsText "Written for this wall fr"
+      VisualElement poi-card-bottom
+        VisualElement poi-card-footer
+        VisualElement poi-card-nav-bottom
+          TsNavBar nav-bar
+            VisualElement nav-bar-surface
+            VisualElement nav-bar-body
+            VisualElement nav-bar-row
+              VisualElement nav-bar-pill
+              TsPressable nav-bar-item-0
+                TsIcon
+                TsText "Guide"
+              TsPressable nav-bar-item-1
+                TsIcon
+                TsText "About"
+              TsPressable nav-bar-item-2
+                TsIcon
+                TsText "Stories"
+              TsPressable nav-bar-item-3
+                TsIcon
+                TsText "Media"
+              TsPressable nav-bar-item-4
+                TsIcon
+                TsText "Games"
+              TsPressable nav-bar-item-5
+                TsIcon
+                TsText "Visit"
+            VisualElement nav-bar-disc-blur
+            TsIconButton nav-bar-disc
+              VisualElement disc
+                TsIcon
+              VisualElement hit
+            TsIconButton nav-bar-hi
+              VisualElement hit
+              TsAvatarButton nav-bar-guide
+                VisualElement ring
+                VisualElement disc
+                  TsIcon out-star
+                VisualElement badge
+                  TsIcon badge-icon
+      VisualElement poi-card-handle
+      VisualElement poi-card-header
+        VisualElement
+          VisualElement card-header
+      TsTopBar poi-card-flow
+        VisualElement ts-topbar-top
+        VisualElement ts-topbar-row
+          TsIconButton poi-card-close
+            VisualElement disc
+              TsIcon
+            VisualElement hit
+          VisualElement ts-topbar-head
+            TsText ts-topbar-title "Ribeira Palace"
+          TsIconButton poi-card-where
+            VisualElement disc
+              TsIcon
+            VisualElement hit
+          TsChevron ts-topbar-back-chevron
+            TsIconButton poi-card-back
+              VisualElement disc
+                TsIcon
+              VisualElement hit
+    VisualElement poi-card-guide
+# screen
+UIDocumentRootElement WorldAidsDocument-container

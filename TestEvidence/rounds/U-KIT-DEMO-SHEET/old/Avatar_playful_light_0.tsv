@@ -1,0 +1,59 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+Avatar_playful_light_0	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-light ts-style-balloons ts-accent-marigold ts-roundness-round ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-frames-gen ts-touch-tape ts-touch-post ts-touch-catdot	0	0	390	844	#F4F0E8FF	#00000000	0	-	0	0	0	0
+Avatar_playful_light_0	-	kit-v8	screen		unity-text-element ts-avbtn ts-avbtn--m ts-avbtn--normal	16	99	54	54	#00000000	#00000000	0	control	3	1	1	0
+Avatar_playful_light_0	-	kit-flat	screen	disc	ts-avbtn__disc	16	99	54	54	#F4F0E899	#00000000	0	-	0	0	0	0
+Avatar_playful_light_0	-	by-design	screen	face	ts-avbtn__face ts-mascot ts-mascot--explorer	16	103	54	71	#00000000	#00000000	0	-	0	0	0	0
+Avatar_playful_light_0	-	kit-flat	screen	badge	ts-avbtn__badge	50	133	24	24	#F4F0E899	#FFF8ECB2	2	-	0	0	0	0
+Avatar_playful_light_0	-	by-design	screen		unity-text-element ts-avbtn ts-avbtn--m ts-avbtn--cta	82	99	54	54	#00000000	#00000000	0	cta	2	1	0	0
+Avatar_playful_light_0	-	kit-flat	screen	disc	ts-avbtn__disc	82	99	54	54	#F4F0E899	#00000000	0	-	0	0	0	0
+Avatar_playful_light_0	-	by-design	screen	face	ts-avbtn__face ts-mascot ts-mascot--explorer	82	103	54	71	#00000000	#00000000	0	-	0	0	0	0
+Avatar_playful_light_0	-	kit-flat	screen	badge	ts-avbtn__badge	116	133	24	24	#F2B544FF	#FFF8ECB2	2	-	0	0	0	1
+Avatar_playful_light_0	-	by-design	screen		unity-text-element ts-avbtn ts-avbtn--m ts-avbtn--talk ts-avbtn--cta	148	99	54	54	#00000000	#00000000	0	cta	2	1	0	0
+Avatar_playful_light_0	-	kit-flat	screen	disc	ts-avbtn__disc	148	99	54	54	#F4F0E899	#00000000	0	-	0	0	0	0
+Avatar_playful_light_0	-	by-design	screen	face	ts-avbtn__face ts-mascot ts-mascot--explorer	146	102	57	75	#00000000	#00000000	0	-	0	0	0	0
+Avatar_playful_light_0	-	kit-flat	screen	badge	ts-avbtn__badge	182	133	24	24	#F2B544FF	#FFF8ECB2	2	-	0	0	0	1
+Avatar_playful_light_0	-	by-design	screen		unity-text-element ts-avbtn ts-avbtn--m ts-avbtn--pause ts-avbtn--cta	214	99	54	54	#00000000	#00000000	0	cta	2	1	0	0
+Avatar_playful_light_0	-	kit-flat	screen	disc	ts-avbtn__disc	214	99	54	54	#F4F0E899	#00000000	0	-	0	0	0	0
+Avatar_playful_light_0	-	by-design	screen	face	ts-avbtn__face ts-mascot ts-mascot--explorer	214	103	54	71	#00000000	#00000000	0	-	0	0	0	0
+Avatar_playful_light_0	-	kit-flat	screen	badge	ts-avbtn__badge	248	133	24	24	#F2B544FF	#FFF8ECB2	2	-	0	0	0	1
+Avatar_playful_light_0	-	by-design	screen		unity-text-element ts-avbtn ts-avbtn--m ts-avbtn--listen ts-avbtn--accent-badge ts-avbtn--cta	284	99	54	54	#00000000	#00000000	0	cta	2	1	0	0
+Avatar_playful_light_0	-	kit-flat	screen	disc	ts-avbtn__disc	284	99	54	54	#F4F0E899	#00000000	0	-	0	0	0	0
+Avatar_playful_light_0	-	by-design	screen	face	ts-avbtn__face ts-mascot ts-mascot--explorer	284	103	54	71	#00000000	#00000000	0	-	0	0	0	0
+Avatar_playful_light_0	-	kit-flat	screen	badge	ts-avbtn__badge	318	133	24	24	#1E3A8AFF	#FFF8ECB2	2	-	0	0	0	0
+Avatar_playful_light_0	-	by-design	screen		unity-text-element ts-avbtn ts-avbtn--m ts-avbtn--think ts-avbtn--cta	18	185	54	54	#00000000	#00000000	0	cta	2	1	0	0
+Avatar_playful_light_0	-	kit-flat	screen	disc	ts-avbtn__disc	18	185	54	54	#F4F0E899	#00000000	0	-	0	0	0	0
+Avatar_playful_light_0	-	by-design	screen	face	ts-avbtn__face ts-mascot ts-mascot--explorer	18	189	54	71	#00000000	#00000000	0	-	0	0	0	0
+Avatar_playful_light_0	-	kit-flat	screen	badge	ts-avbtn__badge	52	219	24	24	#F2B544FF	#FFF8ECB2	2	-	0	0	0	1
+Avatar_playful_light_0	-	by-design	screen		unity-text-element ts-avbtn ts-avbtn--m ts-avbtn--talk ts-avbtn--selected ts-avbtn--cta	87	185	54	54	#00000000	#00000000	0	cta	2	1	0	0
+Avatar_playful_light_0	-	kit-flat	screen	disc	ts-avbtn__disc	87	185	54	54	#1E3A8AFF	#00000000	0	-	0	0	0	0
+Avatar_playful_light_0	-	by-design	screen	face	ts-avbtn__face ts-mascot ts-mascot--explorer	87	189	54	71	#00000000	#00000000	0	-	0	0	0	0
+Avatar_playful_light_0	-	kit-flat	screen	badge	ts-avbtn__badge	121	219	24	24	#F2B544FF	#FFF8ECB2	2	-	0	0	0	1
+Avatar_playful_light_0	-	by-design	screen		unity-text-element ts-avbtn ts-avbtn--s ts-avbtn--cta	16	329	44	44	#00000000	#00000000	0	cta	2	1	0	0
+Avatar_playful_light_0	-	kit-flat	screen	disc	ts-avbtn__disc	16	329	44	44	#F4F0E899	#00000000	0	-	0	0	0	0
+Avatar_playful_light_0	-	by-design	screen	face	ts-avbtn__face ts-mascot ts-mascot--explorer	16	332	44	58	#00000000	#00000000	0	-	0	0	0	0
+Avatar_playful_light_0	-	kit-flat	screen	badge	ts-avbtn__badge	44	357	20	20	#F2B544FF	#FFF8ECB2	2	-	0	0	0	1
+Avatar_playful_light_0	-	by-design	screen		unity-text-element ts-avbtn ts-avbtn--m ts-avbtn--cta	72	319	54	54	#00000000	#00000000	0	cta	2	1	0	0
+Avatar_playful_light_0	-	kit-flat	screen	disc	ts-avbtn__disc	72	319	54	54	#F4F0E899	#00000000	0	-	0	0	0	0
+Avatar_playful_light_0	-	by-design	screen	face	ts-avbtn__face ts-mascot ts-mascot--explorer	72	323	54	71	#00000000	#00000000	0	-	0	0	0	0
+Avatar_playful_light_0	-	kit-flat	screen	badge	ts-avbtn__badge	106	353	24	24	#F2B544FF	#FFF8ECB2	2	-	0	0	0	1
+Avatar_playful_light_0	-	by-design	screen		unity-text-element ts-avbtn ts-avbtn--l ts-avbtn--cta	138	315	58	58	#00000000	#00000000	0	cta	2	1	0	0
+Avatar_playful_light_0	-	kit-flat	screen	disc	ts-avbtn__disc	138	315	58	58	#F4F0E899	#00000000	0	-	0	0	0	0
+Avatar_playful_light_0	-	by-design	screen	face	ts-avbtn__face ts-mascot ts-mascot--explorer	138	319	58	77	#00000000	#00000000	0	-	0	0	0	0
+Avatar_playful_light_0	-	kit-flat	screen	badge	ts-avbtn__badge	174	351	26	26	#F2B544FF	#FFF8ECB2	2	-	0	0	0	1
+Avatar_playful_light_0	-	by-design	screen		unity-text-element ts-avbtn ts-avbtn--l ts-avbtn--talk ts-avbtn--cta	31	469	58	58	#00000000	#00000000	0	cta	2	1	0	0
+Avatar_playful_light_0	-	kit-flat	screen	disc	ts-avbtn__disc	31	469	58	58	#F4F0E899	#00000000	0	-	0	0	0	0
+Avatar_playful_light_0	-	by-design	screen	face	ts-avbtn__face ts-mascot ts-mascot--explorer	30	472	60	79	#00000000	#00000000	0	-	0	0	0	0
+Avatar_playful_light_0	-	kit-flat	screen	badge	ts-avbtn__badge	67	505	26	26	#F2B544FF	#FFF8ECB2	2	-	0	0	0	1
+Avatar_playful_light_0	-	by-design	screen		unity-text-element ts-avbtn ts-avbtn--m ts-avbtn--cta	125	473	54	54	#00000000	#00000000	0	cta	2	1	0	0
+Avatar_playful_light_0	-	kit-flat	screen	disc	ts-avbtn__disc	125	473	54	54	#F4F0E899	#00000000	0	-	0	0	0	0
+Avatar_playful_light_0	-	by-design	screen	face	ts-avbtn__face ts-mascot ts-mascot--explorer	125	477	54	71	#00000000	#00000000	0	-	0	0	0	0
+Avatar_playful_light_0	-	kit-flat	screen	badge	ts-avbtn__badge	159	507	24	24	#F2B544FF	#FFF8ECB2	2	-	0	0	0	1
+Avatar_playful_light_0	-	by-design	screen		unity-text-element ts-avbtn ts-avbtn--s ts-avbtn--talk ts-avbtn--cta	201	483	44	44	#00000000	#00000000	0	cta	2	1	0	0
+Avatar_playful_light_0	-	kit-flat	screen	disc	ts-avbtn__disc	201	483	44	44	#F4F0E899	#00000000	0	-	0	0	0	0
+Avatar_playful_light_0	-	by-design	screen	face	ts-avbtn__face ts-mascot ts-mascot--explorer	200	485	45	60	#00000000	#00000000	0	-	0	0	0	0
+Avatar_playful_light_0	-	kit-flat	screen	badge	ts-avbtn__badge	229	511	20	20	#F2B544FF	#FFF8ECB2	2	-	0	0	0	1
+Avatar_playful_light_0	-	by-design	screen		cg-pic	16	603	358	220	#00000000	#00000000	0	-	0	0	0	0
+Avatar_playful_light_0	-	by-design	screen		unity-text-element ts-avbtn ts-avbtn--m ts-avbtn--cta	28	757	54	54	#00000000	#00000000	0	cta	2	1	0	0
+Avatar_playful_light_0	-	kit-flat	screen	disc	ts-avbtn__disc	28	757	54	54	#F4F0E899	#00000000	0	-	0	0	0	0
+Avatar_playful_light_0	-	by-design	screen	face	ts-avbtn__face ts-mascot ts-mascot--explorer	28	761	54	71	#00000000	#00000000	0	-	0	0	0	0
+Avatar_playful_light_0	-	kit-flat	screen	badge	ts-avbtn__badge	62	791	24	24	#F2B544FF	#FFF8ECB2	2	-	0	0	0	1

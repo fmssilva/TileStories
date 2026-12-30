@@ -1,6 +1,7 @@
 // The generic compact row (_3.2 section 6.2): one line per Expandable block.
-// The family icon, the block's words and its format and minutes, a chevron; open, a full-view button joins it (none for a kind with
-// its own full view); it draws only what CompactRowRule says; its buttons are the kit's.
+// The kit's list row (TsListRow: the family icon in its ink, the block's words, its format and minutes as the row's line, a row
+// chevron at its end); open, the kit's full-view icon button joins it beside the row (none for a kind with its own full view).
+// It draws only what CompactRowRule says; its look is the kit's (U-KIT-LAYERS-2: no own pressable, face or glyph).
 using UnityEngine.UIElements;
 using TileStories.Services;
 
@@ -11,19 +12,18 @@ namespace TileStories.Card
         public const string ExpandedClass = "card-compact--expanded";
 
         public VisualElement Root { get; }
-        public Button Toggle { get; }
-        public VisualElement Icon { get; }
-        public Label Words { get; }
-        public Label Meta { get; }
+        public TsListRow Toggle { get; }
+        public Label Words => Toggle.WordsPart;
+        public Label Meta => Toggle.Q<Label>(className: TsListRow.Block + "__line");
+        public TsIcon Icon => Toggle.Q<TsIcon>(className: TsListRow.Block + "__icon");
         public TsChevron Chevron { get; }
-        public Button FullView { get; }
+        public TsIconButton FullView { get; }
 
         public bool IsExpanded { get; private set; }
 
         public event System.Action Toggled;
         public event System.Action FullViewRequested;
 
-        private readonly NavTint _tint;
         private string _open = "";
         private string _close = "";
         private bool _offersFullView = true;
@@ -32,46 +32,26 @@ namespace TileStories.Card
         {
             Root = new VisualElement { name = "card-compact" };
             Root.AddToClassList("card-compact");
-            Toggle = new TsPressable("card-compact__toggle", () => Toggled?.Invoke()) { name = "card-compact-toggle" };
-            Toggle.AddToClassList("card-tap");
-            Icon = CardIconKeys.Slot();
-            Icon.AddToClassList("card-compact__icon");
-            Icon.pickingMode = PickingMode.Ignore;
-            var texts = new VisualElement { pickingMode = PickingMode.Ignore };
-            texts.AddToClassList("card-compact__texts");
-            Words = new TsText { name = "card-compact-words", pickingMode = PickingMode.Ignore };
-            Words.AddToClassList("card-compact__words");
-            Meta = new TsText { name = "card-compact-meta", pickingMode = PickingMode.Ignore };
-            Meta.AddToClassList("card-compact__meta");
-            texts.Add(Words);
-            texts.Add(Meta);
             Chevron = new TsChevron(TsChevron.Down, TsChevron.Secondary) { Passive = true };
-            Chevron.AddToClassList("card-compact__chevron");
-            Toggle.Add(Icon);
-            Toggle.Add(texts);
-            Toggle.Add(Chevron);
-            FullView = new TsPressable("card-compact__full-view", () => FullViewRequested?.Invoke()) { name = "card-compact-full-view" };
+            Toggle = new TsListRow { name = "card-compact-toggle", Trailing = Chevron };
+            Toggle.AddToClassList("card-compact__toggle");
+            Toggle.AddToClassList("card-tap");
+            Toggle.Tapped += () => Toggled?.Invoke();
+            FullView = new TsIconButton(TsIcons.FullScreen, clicked: () => FullViewRequested?.Invoke()) { name = "card-compact-full-view" };
+            FullView.AddToClassList("card-compact__full-view");
             FullView.AddToClassList("card-tap");
-            var glyph = CardIconKeys.Glyph(TsIcons.FullScreen);
-            glyph.AddToClassList("card-compact__full-view-glyph");
-            glyph.pickingMode = PickingMode.Ignore;
-            FullView.Add(glyph);
             Root.Add(Toggle);
             Root.Add(FullView);
-            _tint = new NavTint(Root);
         }
 
         public void Show(CompactRowRule.Row row, CardStrings strings, bool offersFullView = true)
         {
             _offersFullView = offersFullView;
-            Words.text = row.Words;
-            Words.EnableInClassList("card-compact__words--teaser", row.FromFirstWords);
-            Meta.text = row.Meta;
-            Meta.style.display = row.Meta.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
-            CardIconKeys.Set(Icon, row.IconKey);
-            Icon.style.display = row.IconKey != null ? DisplayStyle.Flex : DisplayStyle.None;
-            _tint.Clear();
-            _tint.Icon(Icon, row.ColorToken);
+            Toggle.Words = row.Words;
+            Toggle.WordsPart.Ellipsis = row.FromFirstWords;
+            Toggle.Line = row.Meta;
+            Toggle.Icon = CardIconKeys.KitKeyOf(row.IconKey);
+            if (Icon != null) Icon.Ink = row.ColorToken;
             _open = strings?.Get(CardStrings.Keys.CompactOpen) ?? "";
             _close = strings?.Get(CardStrings.Keys.CompactClose) ?? "";
             FullView.tooltip = strings?.Get(CardStrings.Keys.FullViewOpen) ?? "";

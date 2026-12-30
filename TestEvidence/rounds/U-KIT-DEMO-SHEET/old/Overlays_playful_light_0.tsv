@@ -1,0 +1,14 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+Overlays_playful_light_0	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-light ts-style-balloons ts-accent-marigold ts-roundness-round ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-frames-gen ts-touch-tape ts-touch-post ts-touch-catdot	0	0	390	844	#F4F0E8FF	#00000000	0	-	0	0	0	0
+Overlays_playful_light_0	-	off	screen		cg-frame	16	123	358	152	#F4F0E8FF	#D9D2C6FF	1	-	0	0	0	0
+Overlays_playful_light_0	-	kit-flat	screen	ts-topbar-top	ts-topbar__top ts-surf-top	16	123	358	106	#00000000	#00000000	0		0	0	0	0
+Overlays_playful_light_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	31	130	36	36	#00000000	#00000000	0		4	1	1	0
+Overlays_playful_light_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	323	130	36	36	#00000000	#00000000	0		4	1	1	0
+Overlays_playful_light_0	-	by-design	screen		cg-pic	16	319	358	220	#00000000	#00000000	0	-	0	0	0	0
+Overlays_playful_light_0	-	kit-flat	screen	ts-topbar-top	ts-topbar__top ts-surf-top	16	319	358	68	#00000000	#00000000	0		0	0	0	0
+Overlays_playful_light_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	22	325	36	36	#00000000	#00000000	0		4	1	1	0
+Overlays_playful_light_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	332	325	36	36	#00000000	#00000000	0		4	1	1	0
+Overlays_playful_light_0	-	off	screen		cg-shot cg-shot--tall	16	583	358	360	#F4F0E8FF	#00000000	0	-	0	0	0	0
+Overlays_playful_light_0	-	by-design	screen		cg-pic	16	583	358	360	#00000000	#00000000	0	-	0	0	0	0
+Overlays_playful_light_0	-	kit-flat	screen	surface	ts-sheet ts-sheet--half	16	763	358	180	#F4F0E899	#D9D2C6FF	0		0	1	0	0
+Overlays_playful_light_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	316	791	36	36	#00000000	#00000000	0		4	1	1	0

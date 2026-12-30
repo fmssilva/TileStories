@@ -12,8 +12,7 @@ namespace TileStories.DevTools
 
         public static VisualElement Build(Texture2D backdrop)
         {
-            var page = new TsScroll();
-            page.AddToClassList("cg-page");
+            var page = ComponentGalleryPages.Page(backdrop);
             page.AddToClassList("cg-sheet-page");
             page.Add(Section("md-10: the dock's head is the Top bar In panel, the filters' line held (Media), at half",
                 Dock(backdrop, "sheet-media", DockHead.FilterRow, StageCm / 2f, MediaLine("sheet-media"), d => d.Add(Line(Shot(backdrop), Shot(backdrop))))));
@@ -46,7 +45,7 @@ namespace TileStories.DevTools
             page.Add(Section("Side: the whole height at the right; its client sizes the layer (U-CL K3b)", Classic(backdrop, "sheet-side", s =>
             {
                 s.Side = true;
-                s.style.left = new Length(40, LengthUnit.Percent);
+                s.AddToClassList("cg-sheet-side"); // the layer its client gives a side sheet: the drawer's width at the right
             })));
             page.Add(Section("Stops form (U-CL-CARD-SHEET, the card): the client's content on Peek, Half and Full; drag the head, it springs to a stop",
                 Stops(backdrop, "sheet-stops", s => s.Rest(SheetStopRule.Stop.Half))));
@@ -59,7 +58,7 @@ namespace TileStories.DevTools
                 {
                     s.OneStop = true;
                     s.Side = true;
-                    s.style.left = new Length(40, LengthUnit.Percent);
+                    s.AddToClassList("cg-sheet-side");
                     s.Rest(SheetStopRule.Stop.Half);
                 })));
             page.Add(Section("GrabZone: only the areas the client names drag (here the head line); Paper off: the switch its client's paper keys on (a page over the wall)",

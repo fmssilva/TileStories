@@ -18,8 +18,7 @@ namespace TileStories.Card
 
         public NavBarView()
         {
-            Drawing = new TsNavBar { Halo = true };
-            Drawing.AddToClassList(TsSurface.OverContentClass);
+            Drawing = new TsNavBar();
             Drawing.Tapped += OnTapped;
             Guide = new TsAvatarButton() { name = GuideName, pickingMode = PickingMode.Ignore };
             Guide.AddToClassList(GuideClass);

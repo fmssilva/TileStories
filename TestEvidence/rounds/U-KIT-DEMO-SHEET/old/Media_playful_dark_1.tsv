@@ -1,0 +1,23 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+Media_playful_dark_1	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-dark ts-style-balloons ts-accent-marigold ts-roundness-round ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-frames-gen ts-touch-tape ts-touch-post ts-touch-catdot	0	0	390	844	#10173AFF	#00000000	0	-	0	0	0	0
+Media_playful_dark_1	-	kit-flat	screen	ts-media-tile	ts-media-tile ts-media-tile--big	16	-25	198	212	#263070FF	#00000000	0	-	0	0	0	0
+Media_playful_dark_1	-	by-design	screen	picture	ts-media-tile__picture	16	-25	198	212	#00000000	#00000000	0	-	0	0	0	0
+Media_playful_dark_1	-	kit-flat	screen	ts-media-tile	ts-media-tile ts-media-tile--s	222	-25	152	102	#263070FF	#00000000	0	-	0	0	0	0
+Media_playful_dark_1	-	by-design	screen	picture	ts-media-tile__picture	222	-25	152	102	#00000000	#00000000	0	-	0	0	0	0
+Media_playful_dark_1	-	by-design	screen	chip	ts-badge ts-badge--tag ts-pill ts-pill--tag ts-media-tile__chip ts-badge--icon	230	42	70	27	#020414FF	#93B5EEFF	0	-	0	0	0	0
+Media_playful_dark_1	-	kit-flat	screen	ts-media-tile	ts-media-tile ts-media-tile--s ts-media-grid__tile--next	222	85	152	102	#263070FF	#00000000	0	-	0	0	0	0
+Media_playful_dark_1	-	by-design	screen	picture	ts-media-tile__picture	222	85	152	102	#00000000	#00000000	0	-	0	0	0	0
+Media_playful_dark_1	-	kit-flat	screen	ts-media-tile	ts-media-tile ts-media-tile--s	16	259	114	120	#263070FF	#00000000	0	-	0	0	0	0
+Media_playful_dark_1	-	by-design	screen	picture	ts-media-tile__picture	16	259	114	120	#00000000	#00000000	0	-	0	0	0	0
+Media_playful_dark_1	-	kit-flat	screen	ts-media-tile	ts-media-tile ts-media-tile--s ts-media-grid__tile--next	138	259	114	120	#263070FF	#00000000	0	-	0	0	0	0
+Media_playful_dark_1	-	by-design	screen	picture	ts-media-tile__picture	138	259	114	120	#00000000	#00000000	0	-	0	0	0	0
+Media_playful_dark_1	-	kit-flat	screen	ts-media-tile	ts-media-tile ts-media-tile--s ts-media-grid__tile--next	260	259	114	120	#263070FF	#00000000	0	-	0	0	0	0
+Media_playful_dark_1	-	by-design	screen	picture	ts-media-tile__picture	260	259	114	120	#00000000	#00000000	0	-	0	0	0	0
+Media_playful_dark_1	-	kit-flat	screen	ts-media-tile	ts-media-tile ts-media-tile--big	16	387	358	150	#263070FF	#00000000	0	-	0	0	0	0
+Media_playful_dark_1	-	by-design	screen	picture	ts-media-tile__picture	16	387	358	150	#00000000	#00000000	0	-	0	0	0	0
+Media_playful_dark_1	-	kit-flat	screen	corner	ts-media-tile__corner	318	481	44	44	#93B5EEFF	#00000000	0	-	0	0	0	0
+Media_playful_dark_1	-	kit-flat	screen	ts-media-tile	ts-media-tile ts-media-tile--flush	16	601	200	120	#263070FF	#00000000	0	-	0	0	0	0
+Media_playful_dark_1	-	by-design	screen	picture	ts-media-tile__picture	16	601	200	120	#00000000	#00000000	0	-	0	0	0	0
+Media_playful_dark_1	-	kit-flat	screen	ts-media-tile	ts-media-tile ts-media-tile--wide ts-media-tile--gallery	16	765	358	76	#263070FF	#00000000	0	-	0	0	0	0
+Media_playful_dark_1	-	by-design	screen	picture	ts-media-tile__picture	24	773	64	60	#00000000	#00000000	0	-	0	0	0	0
+Media_playful_dark_1	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n2	310	775	56	56	#00000000	#00000000	0		1	1	0	0

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>U-KIT-SEP · Separadores — folha de opções</title>
+<style>
+/* Page chrome (not the app) */
+body{margin:0;background:#e9e6df;font:14px/1.45 system-ui,Segoe UI,sans-serif;color:#1b1813}
+main{max-width:1480px;margin:0 auto;padding:24px 28px 60px}
+h1{font:600 26px/1.2 Georgia,serif;margin:0 0 4px}
+h2{font:600 19px/1.3 Georgia,serif;margin:34px 0 6px;border-top:1px solid #cfc9bd;padding-top:18px}
+h3{font:600 14px/1.3 system-ui;margin:16px 0 6px}
+p.sub{margin:0 0 10px;color:#5b5348}
+ul{margin:4px 0 8px 18px;padding:0}li{margin:2px 0}
+.rec{display:inline-block;background:#1e3a8a;color:#fff;font:700 10px/1 system-ui;letter-spacing:.08em;padding:4px 6px;border-radius:4px;margin-left:6px;vertical-align:2px}
+.no{color:#8e2f14}
+.tree{font:12.5px/1.5 Consolas,monospace;background:#f6f4ef;border:1px solid #d8d2c6;border-radius:6px;padding:10px 14px;white-space:pre;overflow:auto}
+.new{color:#1a7f37;font-weight:600}.chg{color:#b35c00;font-weight:600}.del{text-decoration:line-through;color:#888}
+table.inv{border-collapse:collapse;font-size:12.5px;width:100%}
+table.inv td,table.inv th{border:1px solid #d3cdc1;padding:4px 6px;vertical-align:top;text-align:left}
+table.inv th{background:#f1eee7}
+.ctl{position:sticky;top:0;z-index:5;background:#e9e6df;padding:8px 0;border-bottom:1px solid #cfc9bd}
+.ctl button{font:600 12px system-ui;padding:6px 10px;border-radius:6px;border:1px solid #9c9486;background:#fff;cursor:pointer}
+
+/* The four looks: values from Theme.default.uss (glass = Premium, balloons = Playful) */
+.look{--wall-a:#cfc6b6;--wall-b:#e9e2d4}
+.pl{--bg:#f4f0e8;--sheet:rgba(251,250,247,.84);--open:#f6f3ee;--ink:#14110d;--ink2:#3d362d;--div:rgba(61,54,45,.30);--hair:#d9d2c6;
+  --ll:rgba(61,54,45,.35);--llg:rgba(255,255,255,.9);--lit:rgba(255,255,255,.95);--fam:#7a3b7e;--famsoft:rgba(122,59,126,.10);--acc:#1e3a8a;--gold:#F2B544;--chip:#fff;--chipb:rgba(61,54,45,.18)}
+.pd{--bg:#100f0d;--sheet:rgba(26,27,30,.9);--open:#1c1b19;--ink:#f2ede4;--ink2:#e6dfd3;--div:rgba(217,209,195,.30);--hair:#3c3a37;
+  --ll:rgba(255,255,255,.45);--llg:rgba(255,255,255,.18);--lit:rgba(255,255,255,.10);--fam:#c690c9;--famsoft:rgba(198,144,201,.12);--acc:#e2d8c6;--gold:#F2B544;--chip:#24231f;--chipb:rgba(217,209,195,.2);--wall-a:#2a2620;--wall-b:#3b352c}
+.yl{--bg:#f4f0e8;--sheet:#fbf7ee;--open:#fbf7ee;--ink:#14110d;--ink2:#3d362d;--div:rgba(61,54,45,.30);--hair:#d9d2c6;
+  --ll:rgba(61,54,45,.35);--llg:rgba(255,255,255,.9);--lit:rgba(255,255,255,.95);--fam:#7a3b7e;--famsoft:rgba(122,59,126,.10);--acc:#1e3a8a;--gold:#F2B544;--chip:#fff;--chipb:#1e2a5a}
+.yd{--bg:#10173a;--sheet:#1a2456;--open:#16204c;--ink:#f6f3fb;--ink2:#eeebfb;--div:rgba(220,214,245,.30);--hair:#343e72;
+  --ll:rgba(214,226,255,.5);--llg:rgba(214,226,255,.2);--lit:rgba(214,226,255,.12);--fam:#d2a6e6;--famsoft:rgba(210,166,230,.12);--acc:#93b5ee;--gold:#F2B544;--chip:#1a2456;--chipb:#eeebfb;--wall-a:#1d2a66;--wall-b:#2b3a80}
+
+/* Matrix */
+.row>*{min-width:0}
+.row{display:grid;grid-template-columns:200px repeat(4,minmax(0,1fr));gap:8px;align-items:stretch;margin:6px 0}
+.row .lab{font-size:12.5px;padding-top:6px}.row .lab b{display:block;font-size:13px}
+.hdr{font:600 12px system-ui;color:#5b5348;text-align:center}
+.cell{border-radius:10px;overflow:hidden;display:grid;grid-template-rows:1fr 1fr;min-height:200px}
+.wall{background:repeating-conic-gradient(from 45deg,var(--wall-a) 0 25%,var(--wall-b) 0 50%) 0 0/22px 22px;padding:10px;position:relative}
+.glass{background:var(--sheet);backdrop-filter:blur(8px);border-radius:16px;padding:10px 14px;box-shadow:0 1px 0 var(--lit) inset,0 6px 18px rgba(0,0,0,.18)}
+.yl .glass,.yd .glass{border:2px solid var(--chipb)}
+.open{background:var(--open);padding:12px 16px}
+.t1{font:600 13px Georgia,serif;color:var(--ink)}
+.t2{font:12px/1.35 system-ui;color:var(--ink2);opacity:.85}
+.eb{font:700 9.5px system-ui;letter-spacing:.14em;color:var(--fam)}
+.sp{margin:9px 0}
+
+/* Level 1 · base */
+.track{height:2px;border-radius:2px;background:var(--div)}
+.engr{height:2px;background:linear-gradient(var(--div) 0 1px,var(--lit) 1px 2px)}
+/* Level 2 · light line (TsDivider light: line + glow, both strongest at the centre, gone at the ends) */
+.light{position:relative;height:var(--gw,10px)}
+.light::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--llg) 50%,transparent);
+  -webkit-mask:linear-gradient(transparent,#000 50%,transparent);mask:linear-gradient(transparent,#000 50%,transparent)}
+.light::after{content:"";position:absolute;left:0;right:0;top:calc(50% - var(--lw,1px)/2);height:var(--lw,1px);background:linear-gradient(90deg,transparent,var(--ll) 50%,transparent)}
+/* Level 3 · symbol */
+.sym{display:flex;align-items:center;gap:10px;color:var(--fam)}
+.sym .arm{flex:1;height:1px}
+.sym.fade .arm:first-child{background:linear-gradient(90deg,transparent,currentColor);opacity:.6}
+.sym.fade .arm:last-child{background:linear-gradient(90deg,currentColor,transparent);opacity:.6}
+.sym.solid .arm{background:currentColor;opacity:.5;height:2px}
+.sym svg{flex:none}
+/* Level 4 · tiles */
+.strip{overflow:hidden;color:var(--fam);height:var(--h,22px)}
+.strip .run{display:flex;width:max-content}
+.strip.drift .run{animation:drift 9.8s linear infinite}
+@keyframes drift{to{transform:translateX(-98px)}}
+.strip.fadeends{-webkit-mask:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
+.reveal .tl{animation:tin 3.2s ease-out infinite;transform-origin:50% 50%}
+@keyframes tin{0%{transform:scaleY(0);opacity:0}25%,100%{transform:scaleY(1);opacity:1}}
+/* Level 5 · important */
+.imp{position:relative;color:var(--fam)}
+.imp svg{display:block;width:100%;height:auto;overflow:visible}
+.imp .draw{stroke-dasharray:420;stroke-dashoffset:420;animation:draw 4s ease-out infinite}
+@keyframes draw{0%{stroke-dashoffset:420}45%,100%{stroke-dashoffset:0}}
+.imp .glow{position:absolute;left:10%;right:10%;top:50%;height:12px;transform:translateY(-50%);background:radial-gradient(closest-side,var(--llg),transparent);pointer-events:none}
+.band{display:grid;gap:3px}
+.band .hl{height:1px;background:currentColor;opacity:.55}
+.medal{display:flex;align-items:center;gap:0}
+.medal .g{flex:1;height:1.5px}
+.medal .g:first-child{background:linear-gradient(90deg,transparent,var(--gold))}
+.medal .g:last-child{background:linear-gradient(90deg,var(--gold),transparent)}
+.medal .disc{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--fam);background:var(--open);box-shadow:0 0 0 2.5px var(--gold),0 0 10px 2px rgba(242,181,68,.55)}
+/* Playful: the brush only on the lead piece (level 5) */
+.yl .brush,.yd .brush{filter:url(#rough)}
+
+/* Reduced motion: every moving separator shows its still form */
+body.reduced .drift .run,body.reduced .reveal .tl,body.reduced .imp .draw{animation:none!important;stroke-dashoffset:0}
+@media (prefers-reduced-motion:reduce){.drift .run,.reveal .tl,.imp .draw{animation:none!important;stroke-dashoffset:0}}
+
+/* Top bar with filters */
+.tb{background:var(--bg);border-radius:12px;overflow:hidden;font-family:system-ui}
+.tb .top{background:var(--sheet);padding:8px 10px 6px}
+.tb .r1{display:flex;align-items:center;gap:8px}
+.tb .disc{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--chipb);display:grid;place-items:center;font-size:11px;color:var(--ink)}
+.tb .ttl{flex:1;font:600 13px Georgia,serif;color:var(--ink)}
+.tb .r2{display:flex;justify-content:space-between;margin-top:7px}
+.tb .seg{display:flex;border-radius:14px;background:var(--chip);border:1px solid var(--chipb);font-size:10.5px}
+.tb .seg span{padding:4px 10px;color:var(--ink2)}.tb .seg span.on{background:var(--acc);color:var(--bg);border-radius:14px}
+.tb .pill{font-size:10.5px;font-weight:600;color:var(--ink);border:1.5px solid var(--chipb);border-radius:14px;padding:3px 9px}
+.tb .seam{padding:5px 0}
+.tb .r3{display:flex;gap:5px;flex-wrap:wrap}
+.tb .r3 span{font-size:9.5px;font-weight:600;color:var(--ink2);border:1px solid var(--chipb);background:var(--chip);border-radius:6px;padding:3px 6px}
+.tb .grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 10px}
+.tb .grid i{height:34px;border-radius:8px;background:linear-gradient(135deg,#b9a98b,#6f6250)}
+.yl .tb .top,.yd .tb .top{border-bottom:0}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<filter id="rough" x="-5%" y="-50%" width="110%" height="200%"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter>
+</defs></svg>
+<main>
+<h1>Separadores · uma família global da tab App</h1>
+<p class="sub">Decide a família «Separadores» do kit (5 níveis, do mais simples ao artístico), a peça e opções no <code>TsDivider</code>, e qual entra na barra de topo com filtros. ~6 min. Tudo parte do kit de hoje: <code>TsDivider</code> track/light, os separadores do cartão (secção 7.3, elemento Divider) e o conjunto de efeitos do Lab (4.4).</p>
+<div class="ctl"><button id="rm">Movimento reduzido: desligado</button> &nbsp;<span style="font-size:12px;color:#5b5348">Cada linha: Premium claro · Premium escuro · Playful claro · Playful escuro; em cima a folha de vidro sobre a parede, em baixo o fundo aberto do cartão. A primeira opção de cada nível é a recomendada.</span></div>
+
+<div id="levels"></div>
+
+<h2>Barra de topo com filtros · a costura entre a barra e os filtros</h2>
+<ul><li>O mesmo ecrã da U-KIT-TOPBAR (galeria da Média, filtros abertos); só muda a linha entre a barra e a fila de filtros.</li>
+<li>Regra proposta: no cromo (barras, folhas, listas) só níveis 1-2; níveis 3-5 só no conteúdo (cartão, páginas de leitura).</li></ul>
+<div id="seam"></div>
+
+<h2>Separadores · Decisões a confirmar</h2>
+<ul>
+<li>Uma família, uma peça: <code>TsDivider</code> ganha formas em vez de peças novas → <b>Recomendado: Form = track · light · symbol · tiles · flourish</b> (+ Symbol, Pattern, Motion).</li>
+<li>Barra de topo com filtros → <b>Recomendado: nível 2 · Linha de luz (opção B, a de hoje)</b>; o cromo não leva ornamento.</li>
+<li>Braços do nível 3 → <b>Recomendado: esvanecem nas pontas</b> (a mesma curva da linha de luz); hoje no cartão são linhas cheias.</li>
+<li>Nível 4 em movimento → <b>Recomendado: Fila de azulejos parada, que entra com a rolagem (Reveal)</b>; Deriva (Drift) fica opção só para o mosaico, nunca ao lado de texto corrido (D6).</li>
+<li>Nível 5 «importante» → <b>Recomendado: 5a · Volutas + azulejo</b> (as referências dele, <code>detail_card/dividers.jpg</code>), desenhada uma vez ao entrar; no Playful com o pincel.</li>
+<li>Onde vive no Editor → <b>Recomendado: grupo «Separators» dentro de 1.2.3 Lines and light</b>, com a sua página de demo; o conjunto 4.4 do cartão deixa de ter linhas próprias e escolhe daqui.</li>
+<li>Símbolos do nível 3 → <b>Recomendado: Azulejo por omissão</b>; Losango, Flor, Pontos e estrela, Volutas; + qualquer ícone do kit.</li>
+</ul>
+
+<h1 style="margin-top:36px">No Editor</h1>
+<h3>O que muda e detalhes importantes</h3>
+<ul>
+<li>Novo grupo «Separators» em 1.2.3: uma linha por nível (forma por omissão, cor, espessura, símbolo, padrão, movimento); valores por tema e modo.</li>
+<li>Detail Card 7.3 «Divider» e o elemento Divider passam a escolher um separador da família (nome, não id); deixam de ter cores próprias.</li>
+<li>«Demo screen» abre os 5 níveis nos 4 looks (1 clique), como as outras demos de 1.2.</li>
+</ul>
+<div class="tree">▾ 1 · App
+  ▸ 1.1 Profiles
+  ▾ 1.2 Styles
+    ▸ 1.2.1 Base   ▸ 1.2.2 Level 1 · Surfaces
+    ▾ 1.2.3 Level 2 · Lines and light
+        Outline… Brush, Control edges
+        <span class="chg">Divider            → passa a ser «Separators › Base line»</span>
+        <span class="new">▾ Separators
+            Base line          (opacity, width)
+            Light line         (ink, glow, glow height, fade)
+            Line with symbol   (symbol: Azulejo · Diamond · Fleur · Dots and star · Scroll · kit icon; arms Fade/Solid; size)
+            Tile line          (pattern: Tile row · Mosaic · Thin mosaic · Own strip; motion: Still · Reveal · Drift)
+            Important line     (form: Flourish · Band · Medallion; draw in: On/Off)
+            Use in chrome      (read only: base + light only)
+            Demo screen</span>
+        Demo screen
+    ▸ 1.2.4 … 1.2.10
+  ▸ 1.3 … 1.9
+Detail Card: <span class="chg">7.3 Divider › picks a separator</span> · <span class="chg">Elements › Divider › picks a separator</span> · <span class="del">4.4 Effects › Line dividers (own list)</span></div>
+
+<h1 style="margin-top:36px">Na estrutura do código</h1>
+<h3>O que muda e detalhes importantes</h3>
+<ul>
+<li><code>TsDivider</code> (já existe; track/rail/light) ganha <code>symbol</code>, <code>tiles</code>, <code>flourish</code>; pinta com o que já existe no LookKit (<code>TileRowPainter</code>, <code>Strip</code> + <code>MosaicRule</code>, <code>DriftRule</code>, <code>RevealRule</code>) — o asmdef de Ui já referencia LookKit.</li>
+<li>Movimento por <code>UiMotion</code> (presets Reveal / Drift / Draw); Reduce Motion = forma parada.</li>
+<li><code>DividerElement</code> e a parte divisória de <code>OpenSectionView</code> passam a usar <code>TsDivider</code> (sai a duplicação: 3 desenhos da mesma linha).</li>
+<li>Ornamentos (flor, losango, volutas, pontos) = sprites/vetores do kit em <code>Icons</code>, não desenhados na página.</li>
+</ul>
+<div class="tree">TileStories/Assets/Framework/
+  ▸ AppShell  ▸ Media  ▸ PoiEditor  ▸ World …
+  ▾ Services/
+    ▾ LookKit/   TileRow.cs · Strip.cs (MosaicRule) · Drift.cs · Reveal.cs   (reusados, sem mudança)
+    ▾ Runtime/Ui/
+      ▾ Components/
+        ▾ Lists/  <span class="chg">TsDivider.cs</span> · <span class="chg">Lists.uss</span>
+        ▾ Icons/  <span class="new">ornament sprites (fleur, diamond, scroll, dots-star, flourish ends)</span>
+      ▾ Theme/Generated/  <span class="chg">Theme.default.uss</span> (gerado do Theme.default.asset)
+  ▾ Card/Runtime/
+    ▾ Elements/      <span class="chg">DividerElement.cs</span> (embrulha TsDivider) · <span class="chg">Components.uss</span> (sai .ts-el-divider__*)
+    ▾ Sheet/Screen/  <span class="chg">OpenSectionView.cs</span> · <span class="chg">PoiCard.uss</span> (sai .card-open-section__divider-*) · <span class="chg">CardTokens.uss</span> (sai --ts-open-ornament-*)
+Lab: lab_src/src/ ▾ components/ <span class="chg">lists.css</span> · ▾ card/ <span class="chg">effects.js</span> (lineSvg → kit) · <span class="chg">card-base.css</span></div>
+
+<h1 style="margin-top:36px">Nos dados</h1>
+<ul>
+<li>Só tokens de tema (framework default → app); nada na parede nem no visitante. Escolha do cartão (<code>sections.divider</code>) mantém os valores de hoje, mapeados para a família.</li>
+<li>Definição: Reduce Motion (já existe) → forma parada.</li>
+</ul>
+<div class="tree">Assets/
+  ▾ Framework/Services/Runtime/Resources/TileStories/Themes/
+      <span class="chg">Theme.default.asset</span> › tokens: --ts-divider* · --ts-line-light* · <span class="new">--ts-sep-symbol-* · --ts-sep-tile-* · --ts-sep-mosaic-* · --ts-sep-flourish-*</span>
+  ▾ Apps/&lt;App&gt;/Data/app/
+      design.json › theme.cells[...]  (só se o developer mudar um valor)
+      card.json › sections.divider  (<span class="chg">nome do separador</span>) · sections.divider_image</div>
+
+<h1 style="margin-top:36px">O que construir (Lab) · Caminho Unity</h1>
+<ul>
+<li>Unity: ronda S/M «U-KIT-SEP-1»: formas novas no <code>TsDivider</code> + tokens + grupo 1.2.3 + demo; folha de opções nos 4 looks; depois o cartão passa a usar o kit.</li>
+<li><b>Depois de aprovar, atualizar</b> <code>EDITOR_INDEX.md</code> + <code>EditorIndex.json</code>, <code>PROTOTYPE_STRUCTURE.md</code>, <code>_kit_index.md</code>/<code>kit.md</code>, <code>valores.md</code>, <code>_3.3_POI_Card_Styles.md</code> §7.3/§9.3.</li>
+</ul>
+</main>
+
+<script>
+var TILE='<rect width="24" height="24" fill="currentColor" opacity=".16"/><path d="M0 0H7A7 7 0 0 1 0 7ZM24 0V7A7 7 0 0 1 17 0ZM24 24H17A7 7 0 0 1 24 17ZM0 24V17A7 7 0 0 1 7 24Z" fill="currentColor" opacity=".55"/><path d="M12 3.2C14.8 6.6 14.8 9.4 12 12C9.2 9.4 9.2 6.6 12 3.2ZM20.8 12C17.4 14.8 14.6 14.8 12 12C14.6 9.2 17.4 9.2 20.8 12ZM12 20.8C9.2 17.4 9.2 14.6 12 12C14.8 14.6 14.8 17.4 12 20.8ZM3.2 12C6.6 9.2 9.4 9.2 12 12C9.4 14.8 6.6 14.8 3.2 12Z" fill="currentColor"/>';
+function tile(s){return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24">'+TILE+'</svg>'}
+var SYM={
+ tile:function(){return tile(20)},
+ diamond:function(){return '<svg width="56" height="16" viewBox="0 0 56 16"><path d="M28 1L35 8L28 15L21 8Z" fill="currentColor"/><path d="M15 4L19 8L15 12L11 8Z M41 4L45 8L41 12L37 8Z" fill="none" stroke="currentColor"/></svg>'},
+ fleur:function(){return '<svg width="30" height="26" viewBox="0 0 30 26"><path d="M15 1C18 6 18 10 15 14C12 10 12 6 15 1ZM15 14C20 9 27 10 27 15C27 19 22 19 20 16C22 21 17 23 15 18C13 23 8 21 10 16C8 19 3 19 3 15C3 10 10 9 15 14ZM9 21H21" fill="currentColor" stroke="currentColor" stroke-width=".6"/></svg>'},
+ dots:function(){return '<svg width="70" height="16" viewBox="0 0 70 16"><circle cx="20" cy="8" r="2" fill="currentColor"/><circle cx="27" cy="8" r="2.6" fill="currentColor"/><path d="M35 1L37 6L42 6L38 9L40 14L35 11L30 14L32 9L28 6L33 6Z" fill="currentColor"/><circle cx="43" cy="8" r="2.6" fill="currentColor"/><circle cx="50" cy="8" r="2" fill="currentColor"/></svg>'},
+ scroll:function(){return '<svg width="70" height="18" viewBox="0 0 70 18"><path d="M35 3L39 9L35 15L31 9Z" fill="currentColor"/><path d="M27 9C23 3 15 3 15 9C15 13 21 13 21 9 M43 9C47 3 55 3 55 9C55 13 49 13 49 9" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>'}
+};
+function sym(k,arms){return '<div class="sym '+(arms||"fade")+'"><i class="arm"></i>'+SYM[k]()+'<i class="arm"></i></div>'}
+function tileRow(s,reveal){var t="";for(var i=0;i<26;i++)t+='<span class="tl" style="display:block;margin-right:1px;animation-delay:'+(i*45)+'ms">'+tile(s)+'</span>';return '<div class="strip '+(reveal?"reveal":"")+'" style="--h:'+s+'px"><div class="run">'+t+'</div></div>'}
+/* MosaicRule: tesserae 6 on a 7 pitch, 4 rows, a band weaving along a sine of 14 columns (0.92 / 0.42 / 0.14) */
+function mosaic(drift,rows,round){rows=rows||4;var p="";for(var c=0;c<70;c++){var mid=(rows-1)/2+(rows-1)/2*0.97*Math.sin(2*Math.PI*c/14);for(var r=0;r<rows;r++){var d=Math.abs(r-mid),a=d<.8?.92:d<1.7?.42:.14;
+ p+=round?'<circle cx="'+(c*7+3)+'" cy="'+(r*7+3)+'" r="2.6" fill="currentColor" opacity="'+a+'"/>':'<rect x="'+c*7+'" y="'+r*7+'" width="6" height="6" rx="1.5" fill="currentColor" opacity="'+a+'"/>'}}
+ return '<div class="strip '+(drift?"drift":"")+(round?" fadeends":"")+'" style="--h:'+rows*7+'px"><div class="run"><svg width="490" height="'+rows*7+'" viewBox="0 0 490 '+rows*7+'">'+p+'</svg></div></div>'}
+function flourish(){/* the developer's reference (detail_card/dividers.jpg): curls at both ends, a long line, the tile at the centre */
+ var curlL='M34 20 C22 20 14 14 18 8 C22 3 30 6 28 11 C26 15 20 13 22 10 M34 20 C24 22 20 29 26 32 C31 34 34 28 30 27',
+     curlR='M366 20 C378 20 386 14 382 8 C378 3 370 6 372 11 C374 15 380 13 378 10 M366 20 C376 22 380 29 374 32 C369 34 366 28 370 27';
+ return '<div class="imp"><div class="glow"></div><svg viewBox="0 0 400 40" class="brush"><path class="draw" d="M34 20 H176 M224 20 H366" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
+ +'<path class="draw" d="'+curlL+'" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/><path class="draw" d="'+curlR+'" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
+ +'<circle cx="10" cy="20" r="1.8" fill="currentColor"/><circle cx="390" cy="20" r="1.8" fill="currentColor"/><path d="M182 20L188 14L194 20L188 26Z M218 20L212 14L206 20L212 26Z" fill="currentColor" opacity=".6"/>'
+ +'<g transform="translate(188 8) scale(1)">'+TILE+'</g></svg></div>'}
+function band(){return '<div class="band" style="color:var(--fam)"><i class="hl"></i>'+tileRow(14,false)+'<i class="hl"></i></div>'}
+function medal(){return '<div class="medal"><i class="g"></i><span class="disc">'+tile(18)+'</span><i class="g"></i></div>'}
+function light(gw,lw){return '<div class="light" style="--gw:'+gw+'px;--lw:'+lw+'px"></div>'}
+
+var LV=[
+ {t:"Nível 1 · Linha base",note:"TsDivider track (existe; AT-261/272, AT-168): --ts-divider a 30 %, 2 px. Listas, linha do tempo, régua, Transfer.",opts:[
+  ["1a · Plana (por omissão)",'<div class="track"></div>',1,"a de hoje"],
+  ["1b · Gravada",'<div class="engr"></div>',0,"régua dos comandos (AT-208, MD-475/476: linha + luz por baixo) — passa a opção, não peça própria"]]},
+ {t:"Nível 2 · Linha de luz",note:"TsDivider light (existe; U-KIT-TOPBAR): linha 1 px + brilho, ambos fortes ao centro e nada nas pontas (--ts-line-light*). Cromo: barras, folhas.",opts:[
+  ["2b · Suave (por omissão)",light(10,1),1,"opção B, valores de hoje"],
+  ["2a · Fio",light(6,0.6),0,"quase some no escuro"],
+  ["2c · Brilho",light(16,1.6),0,"compete com o brilho do CTA"]]},
+ {t:"Nível 3 · Linha com símbolo",note:"Existe 2×: elemento Divider (linha | azulejo) e 7.3 «Tile Ornament»; o Lab tem Losango, Flor, Volutas, Pontos e estrela. Cor da família. Conteúdo.",opts:[
+  ["3a · Azulejo, braços esvanecem",sym("tile","fade"),1,""],
+  ["3b · Azulejo, braços cheios",sym("tile","solid"),0,"a de hoje no cartão; corta a página de ponta a ponta"],
+  ["3c · Losango",sym("diamond"),0,"opção do símbolo"],
+  ["3d · Flor",sym("fleur"),0,"opção do símbolo"],
+  ["3e · Pontos e estrela",sym("dots"),0,"opção do símbolo"],
+  ["3f · Volutas",sym("scroll"),0,"opção do símbolo"]]},
+ {t:"Nível 4 · Linha de azulejos / mosaico",note:"Existe no cartão: Tile Row (TileRowPainter), Mosaic Strip (MosaicRule), Own strip; Reveal e Drift no LookKit. Conteúdo, entre secções.",opts:[
+  ["4a · Fila de azulejos, entra com a rolagem",tileRow(22,true),1,""],
+  ["4b · Mosaico em deriva",mosaic(true,4),0,"movimento sem fim junto ao texto (D6): só se ele quiser"],
+  ["4c · Mosaico fino, pontas esvanecem",mosaic(false,2,true),0,"novo, da referência dividers_3.jpg; bom candidato para listas longas"],
+  ["4d · Mosaico parado",mosaic(false,4),0,"igual a 4b sem movimento (forma reduzida)"]]},
+ {t:"Nível 5 · Linha importante (artística)",note:"Não existe ainda: as referências dele em detail_card/dividers*.  Só uma por ecrã, no conteúdo (abertura de capítulo, fim de história). Playful: pincel.",opts:[
+  ["5a · Volutas + azulejo, desenha-se ao entrar",flourish(),1,""],
+  ["5b · Faixa (dois fios + azulejos)",band(),0,"pesada no fundo aberto"],
+  ["5c · Medalhão dourado",medal(),0,"o dourado é do caminho/CTA (AT-217): confunde"]]}
+];
+var LOOKS=[["pl","Premium claro"],["pd","Premium escuro"],["yl","Playful claro"],["yd","Playful escuro"]];
+function cell(lk,html){return '<div class="cell look '+lk+'"><div class="wall"><div class="glass"><div class="t1">Ribeira Palace</div><div class="sp">'+html+'</div><div class="t2">13 shown · Story order</div></div></div>'
+ +'<div class="open"><div class="eb">STORIES</div><div class="t1">Two hundred and fifty years</div><div class="sp">'+html+'</div><div class="t2">For about 250 years the kings of Portugal lived by the river.</div></div></div>'}
+var h="";LV.forEach(function(l){h+='<h2>'+l.t+'</h2><p class="sub">'+l.note+'</p><div class="row"><div></div>'+LOOKS.map(function(x){return '<div class="hdr">'+x[1]+'</div>'}).join("")+'</div>';
+ l.opts.forEach(function(o){h+='<div class="row"><div class="lab"><b>'+o[0]+(o[2]?'<span class="rec">RECOMENDADO</span>':'')+'</b>'+(o[3]?(o[2]?o[3]:'<span class="no">porquê não: </span>'+o[3]):'')+'</div>'+LOOKS.map(function(x){return cell(x[0],o[1])}).join("")+'</div>'})});
+document.getElementById("levels").innerHTML=h;
+var SEAM=[["Nível 2 · Linha de luz (2b)",light(10,1),1,""],["Nível 1 · Linha base (1a)",'<div class="track" style="margin:0 10px"></div>',0,"dura demais no vidro; separa mas não «acende»"],
+ ["Nível 3 · Azulejo pequeno",sym("tile","fade").replace('width="20" height="20"','width="12" height="12"'),0,"ornamento no cromo: ruído junto aos chips"],
+ ["Nível 4 · Mosaico fino",mosaic(false,2,true),0,"pesado; compete com as miniaturas"],
+ ["Nível 5 · Volutas",flourish(),0,"peça de conteúdo, nunca no cromo"]];
+function bar(lk,html){return '<div class="look '+lk+'"><div class="tb"><div class="top"><div class="r1"><span class="disc">✕</span><span class="ttl">Ribeira Palace</span><span class="disc">⌖</span><span class="disc">⌄</span></div>'
+ +'<div class="r2"><span class="seg"><span class="on">Grid</span><span>Timeline</span></span><span class="pill">All · 13 ☰</span></div><div class="seam">'+html+'</div>'
+ +'<div class="r3"><span>Manu.</span><span>Philippine</span><span>Baroque</span><span>Pombaline</span></div></div><div class="grid"><i></i><i></i></div></div></div>'}
+var s='<div class="row"><div></div>'+LOOKS.map(function(x){return '<div class="hdr">'+x[1]+'</div>'}).join("")+'</div>';
+SEAM.forEach(function(o){s+='<div class="row"><div class="lab"><b>'+o[0]+(o[2]?'<span class="rec">RECOMENDADO</span>':'')+'</b>'+(o[3]?'<span class="no">porquê não: </span>'+o[3]:'a de hoje (U-KIT-TOPBAR, opção B); o cromo fica calmo')+'</div>'+LOOKS.map(function(x){return bar(x[0],o[1])}).join("")+'</div>'});
+document.getElementById("seam").innerHTML=s;
+document.getElementById("rm").onclick=function(){var on=document.body.classList.toggle("reduced");this.textContent="Movimento reduzido: "+(on?"ligado":"desligado")};
+if(location.hash==="#reduced")document.body.classList.add("reduced");
+</script>
+</body>
+</html>

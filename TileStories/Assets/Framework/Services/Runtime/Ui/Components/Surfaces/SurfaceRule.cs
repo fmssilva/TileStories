@@ -33,6 +33,7 @@ namespace TileStories.Services
         public const string Gradient = Prefix + "gradient", GradientReach = Prefix + "gradient-reach";
         public const string Saturate = Prefix + "saturate";
         public const string GlassTint = "--ts-surf-glass-tint", GlassA = "--ts-surf-glass-a", GlassBlur = "--ts-surf-glass-blur", GlassSolid = "--ts-surf-glass-solid", PhotoPlate = "--ts-surf-photo-plate";
+        public const string GlassChrome = "--ts-surf-glass-chrome";
         public const string Relief = Prefix + "raised-relief";
         public const string N1Shadow = Prefix + "raised-n1-shadow", N2Shadow = Prefix + "raised-n2-shadow", N3Shadow = Prefix + "raised-n3-shadow";
         public const string SunkShadowY = Prefix + "sunk-shadow-y", SunkShadowBlur = Prefix + "sunk-shadow-blur", SunkShadowSpread = Prefix + "sunk-shadow-spread";
@@ -56,7 +57,7 @@ namespace TileStories.Services
 
         public static readonly string[] Tokens = new[]
         {
-            GlassTint, GlassA, GlassBlur, GlassSolid, PhotoPlate, Gradient, GradientReach, Saturate, Relief, N1Shadow, N2Shadow, N3Shadow,
+            GlassTint, GlassA, GlassChrome, GlassBlur, GlassSolid, PhotoPlate, Gradient, GradientReach, Saturate, Relief, N1Shadow, N2Shadow, N3Shadow,
             SunkShadowY, SunkShadowBlur, SunkShadowSpread, SunkShadow, SunkEdge, SunkRing, SunkLip, SunkLipOut,
             SunkEdgeWidth, SunkRingWidth, SunkLipWidth, SunkLipOutWidth, Inverse, TopMax, TopHold, TopLineGap, TopFadeHeight, TopBlurMask, DisabledAlpha,
         }.Concat(CategoryTokens).Append(CategoryInk).Append(CategoryChosen).Append(CategoryGlowAlpha).Append(CategoryGlowSize).Append(CategoryGlowDown).Append(CategoryTint).ToArray();
@@ -71,6 +72,11 @@ namespace TileStories.Services
             glass.a = a;
             return true;
         }
+
+        // The one glass of a bar or panel over content (his decision c, 30 Dec 01h): the glass's opacity plus the one chrome step
+        // (GlassChrome), as one kit role (TsSurface.ChromeClass, never a page's); over the camera or the world the glass stays as it is.
+        public static float ChromeAlpha(ThemeResolver theme, float alpha) =>
+            theme != null && theme.TryNumber(GlassChrome, out float step) ? Mathf.Min(1f, alpha + step) : alpha;
 
         // A surface's face colour: the one glass for a glass face, else the face token as the theme holds it (the accent).
         public static bool TryFace(ThemeResolver theme, string face, out Color colour)

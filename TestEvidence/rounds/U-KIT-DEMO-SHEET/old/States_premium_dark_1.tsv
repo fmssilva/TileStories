@@ -1,0 +1,23 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+States_premium_dark_1	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-dark ts-style-glass ts-accent-heritage ts-roundness-soft ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-layered ts-voice-editorial ts-motif-arch ts-buttons-accent ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-glass-vol	0	0	390	844	#100F0DFF	#00000000	0	-	0	0	0	0
+States_premium_dark_1	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	18	127	44	44	#00000000	#00000000	0		4	1	1	0
+States_premium_dark_1	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	76	123	48	48	#00000000	#00000000	0		6	1	0	0
+States_premium_dark_1	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n2	141	127	44	44	#00000000	#00000000	0		2	1	0	0
+States_premium_dark_1	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n2	211	123	48	48	#00000000	#00000000	0		4	1	0	0
+States_premium_dark_1	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	18	268	44	44	#00000000	#00000000	0		4	1	1	0
+States_premium_dark_1	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	76	264	48	48	#00000000	#00000000	0		6	1	0	0
+States_premium_dark_1	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n2	141	268	44	44	#00000000	#00000000	0		2	1	0	0
+States_premium_dark_1	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n2	211	264	48	48	#00000000	#00000000	0		4	1	0	0
+States_premium_dark_1	-	kit-v8	screen		unity-text-element ts-btn ts-btn--tonal ts-btn--s ts-btn--role ts-btn--role-guide ts-surf ts-surf--raised ts-surf--size-round ts-surf--n3 ts-inked ts-btn--tight	16	409	97	40	#00000000	#00000000	0		3	1	1	0
+States_premium_dark_1	-	kit-v8	screen		unity-text-element ts-btn ts-btn--tonal ts-btn--s ts-btn--role ts-btn--role-guide ts-btn--cta ts-surf ts-surf--raised ts-surf--size-round ts-surf--n3 ts-inked ts-btn--tight	125	409	97	40	#00000000	#00000000	0		5	1	1	0
+States_premium_dark_1	-	kit-v8	screen		unity-text-element ts-btn ts-btn--tonal ts-btn--s ts-btn--role ts-btn--role-guide ts-btn--strong ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n3 ts-inked ts-btn--tight	234	409	97	40	#00000000	#00000000	0		1	1	1	0
+States_premium_dark_1	-	kit-v8	screen		unity-text-element ts-btn ts-btn--tonal ts-btn--s ts-btn--role ts-btn--role-guide ts-btn--cta ts-btn--strong ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n3 ts-inked ts-btn--tight	16	457	97	40	#00000000	#00000000	0		3	1	1	0
+States_premium_dark_1	-	by-design	screen		cg-pic	16	548	358	133	#00000000	#00000000	0	-	0	0	0	0
+States_premium_dark_1	-	kit-v8	screen		ts-panel ts-panel--glass ts-surface ts-surface--glass ts-surface--size-m ts-surface--hand	28	560	334	109	#000000E0	#00000000	1	glass	4	0	1	0
+States_premium_dark_1	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	45	573	48	48	#00000000	#00000000	0		6	1	0	0
+States_premium_dark_1	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	107	577	44	44	#00000000	#00000000	0		4	1	1	0
+States_premium_dark_1	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n2	167	577	44	44	#00000000	#00000000	0		2	1	0	0
+States_premium_dark_1	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	227	577	44	44	#00000000	#00000000	0		4	1	1	0
+States_premium_dark_1	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	26	750	338	56	#00000000	#00000000	0		4	1	1	0
+States_premium_dark_1	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--chosen ts-surf--n2	67	730	44	44	#00000000	#00000000	0		2	1	0	0
+States_premium_dark_1	-	kit-v8	screen	disc	ts-ibtn__disc ts-navbar__hi-face ts-surf ts-surf--size-m ts-surf--raised ts-surf--n1	171	734	48	48	#00000000	#00000000	0		6	1	1	0

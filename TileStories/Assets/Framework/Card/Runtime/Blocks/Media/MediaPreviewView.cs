@@ -40,12 +40,12 @@ namespace TileStories.Card
             Root.AddToClassList("card-block");
             Root.AddToClassList(Block);
             Root.AddToClassList("card-tap");
-            Overline = new TsText("", "eyebrow") { name = "overline", pickingMode = PickingMode.Ignore, LeadRule = true };
+            Overline = new TsText("", "overline") { name = "overline", pickingMode = PickingMode.Ignore };
             Sentence = new TsText("", "heading") { name = "sentence", pickingMode = PickingMode.Ignore, Below = true };
             Mosaic = new TsMediaGrid { name = "mosaic" };
             Explore = new TsOpenRow { name = "explore" };
             Root.RegisterCallback<PointerDownEvent>(e => _pressOnBlock = OnBlockNotATile(e.target as VisualElement), TrickleDown.TrickleDown);
-            TsTap.Hook(Root, BlockTapped, look: TsTap.Looks.None);
+            TsTap.Block(Root, BlockTapped);
         }
 
         public void Bind(BlockInstanceData instance, BlockBindContext context)
@@ -188,7 +188,7 @@ namespace TileStories.Card
             }
             else
             {
-                tile = new MediaTileView("s");
+                tile = new MediaTileView();
                 tile.Root.AddToClassList("card-tap");
                 tile.Tapped += t => { if (t.Record != null) _context?.OpenMedia?.Invoke(CarouselRule.KeyOf(t.Record), t.Root); };
             }

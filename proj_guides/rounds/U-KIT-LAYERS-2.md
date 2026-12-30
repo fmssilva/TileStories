@@ -1,5 +1,7 @@
 # U-KIT-LAYERS-2 — the walk items left open + his glass picks (size M)
-Base: 1f634db (U-KIT-LAYERS checkpoint; its PlayMode final runs here, closing both rounds). Same acceptance, ownership and checklist as `U-KIT-LAYERS.md`; proof = the W4b walk prints of the touched screens + DemoEqualsApp + the critics' worst items gone.
+Base: 1f634db
+Paths: TileStories/Assets/*; tools/*; proj_guides/domains/app-tab/*; proj_guides/rounds/*
+(1f634db = the U-KIT-LAYERS checkpoint; its PlayMode final runs here, closing both rounds.) Same acceptance, ownership and checklist as `U-KIT-LAYERS.md`; proof = the W4b walk prints of the touched screens + DemoEqualsApp + the critics' worst items gone.
 
 ## What must be true at the end
 1. **Defects (not look questions; the decided look says how they read):**
@@ -66,3 +68,17 @@ Then ONE Unity close (builder): one compile, defects of §1, the walk prints in 
 2. Restart Unity (open since 29 Dec, orphaned MCP job ced29e4c), then one compile.
 3. Print walk of every touched screen in 4 looks (W4b walk + the print items in `.C1/.C2/.C3/.K0/.K2.md`), DemoEqualsApp, the md-03 before/after sheet. Defects at their owner.
 4. PlayMode final selection incl. the carried reds; EditMode selection; round_check. Closes U-KIT-LAYERS and U-KIT-LAYERS-2.
+
+## Acceptance (Unity close)
+| # | Dimension | Acceptance | Proof | Expected | State |
+|---|---|---|---|---|---|
+| 1 | design | walk prints of every demo page and app screen, 4 looks, looked at | img: TestEvidence/rounds/U-KIT-LAYERS-2/walk/demo_hello.jpg, TestEvidence/rounds/U-KIT-LAYERS-2/walk/demo_media.jpg, TestEvidence/rounds/U-KIT-LAYERS-2/walk/demo_sheet.jpg, TestEvidence/rounds/U-KIT-LAYERS-2/walk/demo_recorder.jpg, TestEvidence/rounds/U-KIT-LAYERS-2/walk/app_card_half.jpg, TestEvidence/rounds/U-KIT-LAYERS-2/walk/app_media_item.jpg, TestEvidence/rounds/U-KIT-LAYERS-2/walk/app_entry_hello.jpg, TestEvidence/rounds/U-KIT-LAYERS-2/walk/demo_talk.jpg, TestEvidence/rounds/U-KIT-LAYERS-2/walk/demo_demosub1.jpg, TestEvidence/rounds/U-KIT-LAYERS-2/walk/demo_choose.jpg, TestEvidence/rounds/U-KIT-LAYERS-2/walk/chrome_over_content.jpg, TestEvidence/rounds/U-KIT-LAYERS-2/walk/md03_before_after.jpg | fresh after the last look fix, full length | open: older than the code: TestEvidence/rounds/U-KIT-LAYERS-2/walk/demo_hello.jpg |
+| 2 | code | demo = app per part and look | test: DemoEqualsAppSceneTests | green | open: DemoEqualsAppSceneTests did not run |
+| 3 | code | kit_lint §28 rules catch the audited sites (planted cases) | test: tools/tests/test_kit_lint.py | green | done |
+| 4 | code | PlayMode final selection (carried reds + touched) | test: ComponentKitViewTests, CardStoryGalleryTests, GlassSeenSceneTests, OneGlassCensusTests, ThemeTypeTests, PoiCardHeroSceneTests, AzuOnCardSceneTests, OneAzuSceneTests, MediaGallerySceneTests, LivePanelViewTests | green | open: ComponentKitViewTests did not run |
+| 5 | code | EditMode selection (guards, theme, touched rules) | test: UiKitGuardTests, ThemeTokenGuardTests, KitUseGuardTests, ConsentViewTests, SearchUiRulesTests, LivingRoomSceneWiringTests, AzuPlacementTests, MascotPresenceTests | green | open: ThemeTokenGuardTests: 2 failed, first tories.Tests.ThemeTokenGuardTests.NoRetiredTokenName_InTheThemeTheKitOrAnyClient |
+| 6 | editor | no Editor row changed | n/a: the close touches kit defaults and code only; ListElement element options wait on his decision (AUDIT_WAITING) | n/a | done |
+| 7 | data | no data shape changed | n/a: tokens moved into the theme asset only (same values) | n/a | done |
+| 8 | settings | no visitor choice changed | n/a: no settings key added or read | n/a | done |
+| 9 | navigation | no path change | n/a: no page path, Back or state change | n/a | done |
+

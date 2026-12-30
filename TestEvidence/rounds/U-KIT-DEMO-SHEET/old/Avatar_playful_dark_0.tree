@@ -1,0 +1,211 @@
+# screen
+UIDocumentRootElement ComponentGallery-container
+  VisualElement
+    ScrollView
+      VisualElement unity-content-and-vertical-scroll-container
+        VisualElement unity-content-viewport
+          VisualElement unity-content-container
+            VisualElement
+              TsText "Avatar button"
+              TsText "States (M): the badge is"
+              VisualElement
+                VisualElement
+                  TsAvatarButton
+                    VisualElement ring
+                    VisualElement disc
+                      VisualElement face
+                    VisualElement badge
+                      TsIcon badge-icon
+                  TsText "Normal"
+                VisualElement
+                  TsAvatarButton
+                    VisualElement ring
+                    VisualElement disc
+                      VisualElement face
+                    VisualElement badge
+                      TsIcon badge-icon
+                  TsText "CTA"
+                VisualElement
+                  TsAvatarButton
+                    VisualElement ring
+                    VisualElement disc
+                      VisualElement face
+                    VisualElement badge
+                      TsIcon badge-icon
+                  TsText "Talking"
+                VisualElement
+                  TsAvatarButton
+                    VisualElement ring
+                    VisualElement disc
+                      VisualElement face
+                    VisualElement badge
+                      TsIcon badge-icon
+                  TsText "Paused"
+                VisualElement
+                  TsAvatarButton
+                    VisualElement ring
+                    VisualElement disc
+                      VisualElement face
+                    VisualElement badge
+                      TsIcon badge-icon
+                  TsText "Listening"
+                VisualElement
+                  TsAvatarButton
+                    VisualElement ring
+                    VisualElement disc
+                      VisualElement face
+                    VisualElement badge
+                      TsIcon badge-icon
+                  TsText "Thinking"
+                VisualElement
+                  TsAvatarButton
+                    VisualElement ring
+                    VisualElement disc
+                      VisualElement face
+                    VisualElement badge
+                      TsIcon badge-icon
+                  TsText "Selected"
+              TsText "Sizes"
+              VisualElement
+                VisualElement
+                  TsAvatarButton
+                    VisualElement ring
+                    VisualElement disc
+                      VisualElement face
+                    VisualElement badge
+                      TsIcon badge-icon
+                  TsText "S 44"
+                VisualElement
+                  TsAvatarButton
+                    VisualElement ring
+                    VisualElement disc
+                      VisualElement face
+                    VisualElement badge
+                      TsIcon badge-icon
+                  TsText "M 52"
+                VisualElement
+                  TsAvatarButton
+                    VisualElement ring
+                    VisualElement disc
+                      VisualElement face
+                    VisualElement badge
+                      TsIcon badge-icon
+                  TsText "L 64"
+              TsText "Places: the panel head ("
+              VisualElement
+                VisualElement
+                  TsAvatarButton
+                    VisualElement ring
+                    VisualElement disc
+                      VisualElement face
+                    VisualElement badge
+                      TsIcon badge-icon
+                  TsText "Panel head L"
+                VisualElement
+                  TsAvatarButton
+                    VisualElement ring
+                    VisualElement disc
+                      VisualElement face
+                    VisualElement badge
+                      TsIcon badge-icon
+                  TsText "Card bar M"
+                VisualElement
+                  TsAvatarButton
+                    VisualElement ring
+                    VisualElement disc
+                      VisualElement face
+                    VisualElement badge
+                      TsIcon badge-icon
+                  TsText "Mini S"
+              TsText "Floating at half screen "
+              VisualElement
+                VisualElement
+                VisualElement
+                  TsAvatarButton
+                    VisualElement ring
+                    VisualElement disc
+                      VisualElement face
+                    VisualElement badge
+                      TsIcon badge-icon
+              TsText "Panel: CTA (the guide's,"
+              VisualElement
+                VisualElement
+                VisualElement
+                  TsPanel
+                    TsTopBar panel-head
+                      VisualElement ts-topbar-row
+                        TsAvatarButton
+                          VisualElement ring
+                          VisualElement disc
+                            VisualElement face
+                          VisualElement badge
+                            TsIcon badge-icon
+                        VisualElement ts-topbar-head
+                          TsText ts-topbar-heading
+                          TsText ts-topbar-subtitle
+                        TsIconButton ts-topbar-close
+                          VisualElement disc
+                            TsIcon
+                          VisualElement hit
+                    TsText "The twin-tower church"
+                    TsText "Two minutes of story, th"
+                  TsPanel
+                    TsTopBar panel-head
+                      VisualElement ts-topbar-row
+                        TsIconButton
+                          VisualElement disc
+                            TsIcon
+                          VisualElement hit
+                        VisualElement ts-topbar-head
+                          TsText ts-topbar-heading
+                          TsText ts-topbar-subtitle
+                        TsIconButton ts-topbar-close
+                          VisualElement disc
+                            TsIcon
+                          VisualElement hit
+                    TsText "A normal panel"
+              TsText "Send plane and the CTA B"
+              VisualElement
+                VisualElement
+                  TsIconButton
+                    VisualElement disc
+                      TsIcon
+                    VisualElement hit
+                  TsText "Send"
+                VisualElement
+                  VisualElement
+                    TsIcon
+                  TsText "Icon"
+                VisualElement
+                  TsButton
+                    TsIcon
+                    TsText words "Ask the guide"
+                  TsText "Button CTA"
+                VisualElement
+                  TsButton
+                    TsText words "Later"
+                  TsText "Tonal"
+              TsText "Bar: the lit item wears "
+              VisualElement
+                TsNavBar nav-bar
+                  VisualElement nav-bar-surface
+                  VisualElement nav-bar-body
+                  VisualElement nav-bar-row
+                    TsPressable nav-bar-item-0
+                      TsIcon
+                      TsText "Explore"
+                    TsPressable nav-bar-item-1
+                      TsIcon
+                      TsText
+                    TsPressable nav-bar-item-2
+                      TsIcon
+                      TsText "You"
+                  VisualElement nav-bar-disc-blur
+                  TsIconButton nav-bar-disc
+                    VisualElement disc
+                      TsIcon
+                    VisualElement hit
+                  TsIconButton nav-bar-hi
+                    VisualElement disc
+                      TsIcon
+                    VisualElement hit

@@ -16,6 +16,8 @@ namespace TileStories.Services
         public const string HandClass = Block + "--hand", OpenTopClass = Block + "--open-top", RimClass = Block + "--rim";
         public const string OverContentClass = "ts-over-content";
         public const string OverWorldClass = "ts-over-world";
+        // a bar or panel over content: its glass takes the one chrome step (SurfaceRule.ChromeAlpha); the kit's bars carry it, never a page
+        public const string ChromeClass = "ts-chrome";
         public const string StripClass = Block + "--strip", StripTopClass = Block + "--strip-top", RuleClass = Block + "__rule";
 
         public const string Level = "ts-surf";

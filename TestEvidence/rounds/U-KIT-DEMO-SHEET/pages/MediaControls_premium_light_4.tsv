@@ -1,0 +1,26 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+MediaControls_premium_light_4	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-light ts-style-glass ts-accent-heritage ts-roundness-soft ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-layered ts-voice-editorial ts-motif-arch ts-buttons-accent ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-glass-vol	0	0	390	844	#F4F0E8FF	#00000000	0	-	0	0	0	0
+MediaControls_premium_light_4	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	18	72	44	44	#00000000	#00000000	0		4	1	1	0
+MediaControls_premium_light_4	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	78	72	44	44	#00000000	#00000000	0		4	1	1	0
+MediaControls_premium_light_4	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	136	68	48	48	#00000000	#00000000	0		6	1	0	0
+MediaControls_premium_light_4	-	off	screen		cg-fx-stage	16	394	96	96	#F4F0E8FF	#D9D2C6FF	1	-	0	0	0	0
+MediaControls_premium_light_4	-	off	screen		cg-fx-subject	36	419	56	47	#1E3A8AFF	#00000000	0	-	0	0	0	0
+MediaControls_premium_light_4	-	by-design	screen	chip	ts-badge ts-badge--wall ts-pill ts-pill--round ts-celebrate__chip	30	451	67	25	#F2B544FF	#1E3A8AFF	0	-	0	0	0	1
+MediaControls_premium_light_4	-	off	screen		cg-fx-stage	128	394	96	96	#F4F0E8FF	#D9D2C6FF	1	-	0	0	0	0
+MediaControls_premium_light_4	-	off	screen		cg-fx-subject	148	419	56	47	#1E3A8AFF	#00000000	0	-	0	0	0	0
+MediaControls_premium_light_4	-	by-design	screen	chip	ts-badge ts-badge--wall ts-pill ts-pill--round ts-celebrate__chip	142	451	67	25	#F2B544FF	#1E3A8AFF	0	-	0	0	0	1
+MediaControls_premium_light_4	-	off	screen		cg-fx-stage	240	394	96	96	#F4F0E8FF	#D9D2C6FF	1	-	0	0	0	0
+MediaControls_premium_light_4	-	off	screen		cg-fx-subject	260	419	56	47	#1E3A8AFF	#00000000	0	-	0	0	0	0
+MediaControls_premium_light_4	-	by-design	screen	chip	ts-badge ts-badge--wall ts-pill ts-pill--round ts-celebrate__chip	254	451	67	25	#F2B544FF	#1E3A8AFF	0	-	0	0	0	1
+MediaControls_premium_light_4	-	off	screen		cg-fx-stage	17	521	96	96	#F4F0E8FF	#D9D2C6FF	1	-	0	0	0	0
+MediaControls_premium_light_4	-	off	screen		cg-fx-subject	36	546	57	47	#1E3A8AFF	#00000000	0	-	0	0	0	0
+MediaControls_premium_light_4	-	by-design	screen	words	unity-text-element unity-label ts-type ts-type--title ts-type--weight-role ts-celebrate__stamp	30	531	73	45	#1E3A8AFF	#14110DFF	0	-	0	0	0	0
+MediaControls_premium_light_4	-	off	screen		cg-fx-stage	129	521	96	96	#F4F0E8FF	#D9D2C6FF	1	-	0	0	0	0
+MediaControls_premium_light_4	-	off	screen		cg-fx-subject	149	546	56	47	#1E3A8AFF	#00000000	0	-	0	0	0	0
+MediaControls_premium_light_4	-	by-design	screen	words	unity-text-element unity-label ts-type ts-type--title ts-type--weight-role ts-celebrate__stamp	142	531	73	45	#1E3A8AFF	#14110DFF	0	-	0	0	0	0
+MediaControls_premium_light_4	-	off	screen		cg-fx-stage	241	521	96	96	#F4F0E8FF	#D9D2C6FF	1	-	0	0	0	0
+MediaControls_premium_light_4	-	off	screen		cg-fx-subject	261	546	56	47	#1E3A8AFF	#00000000	0	-	0	0	0	0
+MediaControls_premium_light_4	-	by-design	screen	words	unity-text-element unity-label ts-type ts-type--title ts-type--weight-role ts-celebrate__stamp	254	531	73	45	#1E3A8AFF	#14110DFF	0	-	0	0	0	0
+MediaControls_premium_light_4	-	off	screen		cg-fx-stage ts-motion-reduced	16	648	96	96	#F4F0E8FF	#D9D2C6FF	1	-	0	0	0	0
+MediaControls_premium_light_4	-	off	screen		cg-fx-subject	36	673	56	47	#1E3A8AFF	#00000000	0	-	0	0	0	0
+MediaControls_premium_light_4	-	by-design	screen	chip	ts-badge ts-badge--wall ts-pill ts-pill--round ts-celebrate__chip	30	705	67	25	#F2B544FF	#1E3A8AFF	0	-	0	0	0	1

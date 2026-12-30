@@ -1,0 +1,13 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+content_main_900_playful_light	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-light ts-style-balloons ts-accent-marigold ts-roundness-round ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-frames-gen ts-touch-tape ts-touch-post ts-touch-catdot	0	0	390	844	#F4F0E8FF	#00000000	0	-	0	0	0	0
+content_main_900_playful_light	-	by-design	screen	wall	ts-glass-source	0	0	390	844	#00000000	#00000000	0	-	0	0	0	0
+content_main_900_playful_light	-	by-design	screen	situation-page-screen	ts-screen ts-screen--paper	0	0	390	844	#FFF8ECFF	#00000000	0	-	0	0	0	0
+content_main_900_playful_light	-	by-design	screen	picture	ts-row__pic ts-thumb ts-thumb--ground	16	111	56	56	#F4F0E8FF	#00000000	0	-	0	0	0	0
+content_main_900_playful_light	-	kit-v8	screen		unity-text-element ts-btn ts-btn--main ts-btn--m ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n1 ts-inked	16	320	358	48	#00000000	#00000000	0		2	1	1	0
+content_main_900_playful_light	-	by-design	screen	picture	ts-row__pic ts-thumb ts-thumb--ground	16	587	56	56	#F4F0E8FF	#00000000	0	-	0	0	0	0
+content_main_900_playful_light	-	kit-v8	screen		unity-text-element ts-btn ts-btn--main ts-btn--m ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n1 ts-inked	16	796	358	48	#00000000	#00000000	0		2	1	1	0
+content_main_900_playful_light	-	kit-flat	screen	ts-topbar-top	ts-topbar__top ts-surf-top	0	0	390	68	#00000000	#00000000	0		0	0	0	0
+content_main_900_playful_light	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	14	6	36	36	#00000000	#00000000	0		4	1	1	0
+content_main_900_playful_light	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	340	6	36	36	#00000000	#00000000	0		4	1	1	0
+content_main_900_playful_light	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	10	782	370	56	#00000000	#00000000	0		4	1	1	0
+content_main_900_playful_light	-	kit-v8	screen	disc	ts-ibtn__disc ts-navbar__hi-face ts-surf ts-surf--size-m ts-surf--raised ts-surf--n1	171	766	48	48	#00000000	#00000000	0		6	1	1	0

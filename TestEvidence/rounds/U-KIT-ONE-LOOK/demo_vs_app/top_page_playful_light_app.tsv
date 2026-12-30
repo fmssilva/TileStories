@@ -6,10 +6,3 @@ top_page_playful_light_app	-	kit-v8	screen		unity-text-element ts-chip ts-chip--
 top_page_playful_light_app	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter card-takeover__chip--icon ts-surf ts-surf--size-round ts-inked ts-surf--raised ts-surf--n2	224	52	54	36	#00000000	#00000000	0		4	1	1	0
 top_page_playful_light_app	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter card-takeover__chip--icon ts-surf ts-surf--size-round ts-inked ts-surf--raised ts-surf--n2	286	52	54	36	#00000000	#00000000	0		4	1	1	0
 top_page_playful_light_app	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter card-takeover__chip--icon ts-surf ts-surf--size-round ts-inked ts-surf--raised ts-surf--n2	348	52	54	36	#00000000	#00000000	0		4	1	1	0
-top_page_playful_light_app	-	kit-v8	screen	card-ask-offer	ts-bubble ts-bubble--solid ts-surface ts-surface--card ts-surface--size-m ts-bubble--tail-down ask-offer ts-bubble--live ts-live	22	551	311	188	#00000000	#00000000	0	live	0	1	1	0
-top_page_playful_light_app	-	by-design	screen	live-blob-0	ts-live-ground__blob	8	587	459	383	#00000000	#00000000	0	-	0	0	0	0
-top_page_playful_light_app	-	by-design	screen	live-blob-1	ts-live-ground__blob	-7	514	382	334	#00000000	#00000000	0	-	0	0	0	0
-top_page_playful_light_app	-	by-design	screen	live-blob-2	ts-live-ground__blob	-59	578	386	310	#00000000	#00000000	0	-	0	0	0	0
-top_page_playful_light_app	-	kit-flat	screen	live-ground-frost	ts-live-ground__frost	22	551	311	188	#00000000	#00000000	0		0	0	0	0
-top_page_playful_light_app	-	by-design	screen		ts-live__rim	12	541	331	208	#00000000	#00000000	0	-	0	0	0	0
-top_page_playful_light_app	-	kit-v8	screen	card-ask-offer-chip	unity-text-element ts-chip ts-chip--suggestion ts-surf ts-surf--size-round ts-inked ts-surf--raised ts-surf--n2	46	635	197	36	#00000000	#00000000	0		4	1	1	0

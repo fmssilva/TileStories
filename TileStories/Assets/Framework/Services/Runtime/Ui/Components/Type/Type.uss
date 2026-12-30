@@ -4,6 +4,8 @@
 .ts-type--paragraph { margin: 0 0 var(--ts-space-3) 0; white-space: normal; }
 .ts-type--display-xl { font-size: var(--ts-display-size); }
 .ts-type--display { font-size: var(--ts-size-display); }
+.ts-type--hero { font-size: var(--ts-size-hero); }
+.ts-type--hero.ts-type--narrow { font-size: var(--ts-size-hero-narrow); }
 .ts-type--title { font-size: var(--ts-size-title); }
 .ts-type--heading { font-size: var(--ts-size-heading); -unity-font-style: bold; }
 .ts-type--body { font-size: var(--ts-size-body); }

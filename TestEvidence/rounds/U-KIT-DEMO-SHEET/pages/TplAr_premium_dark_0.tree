@@ -1,0 +1,105 @@
+# screen
+UIDocumentRootElement ComponentGallery-container
+  VisualElement
+    VisualElement tpl-ar
+      VisualElement
+      TsScreen tpl-ar-screen
+        VisualElement
+          VisualElement
+            TsPanelBar tpl-head-band
+              TsTopBar tpl-head
+                VisualElement ts-topbar-top
+                VisualElement ts-topbar-row
+                  TsIconButton ts-topbar-close
+                    VisualElement disc
+                      TsIcon
+                    VisualElement hit
+                  VisualElement ts-topbar-head
+                    TsText ts-topbar-title "The Ribeira Palace"
+                  TsChevron ts-topbar-down-chevron
+                    TsIconButton ts-topbar-down
+                      VisualElement disc
+                        TsIcon
+                      VisualElement hit
+          TsScroll
+            VisualElement unity-content-and-vertical-scroll-container
+              VisualElement unity-content-viewport
+                VisualElement unity-content-container
+          VisualElement
+        TsSheet tpl-ar-dock
+          VisualElement surface
+            TsGrabber grabber
+              VisualElement bar
+            TsTopBar head
+              VisualElement
+                TsSegmented tpl-ar-seg
+                  TsPressable segment-0
+                    TsText words "Grid"
+                  TsPressable segment-1
+                    TsText words "Timeline"
+                TsField tpl-ar-field
+                  VisualElement box
+                    VisualElement tools
+                    VisualElement words-box
+                      TsText words "<b>All · 13</b>"
+                    TsIcon filter
+              VisualElement ts-topbar-filters
+                TsDivider ts-topbar-filters-line
+                TsFilterPanel tpl-ar-panel
+                  VisualElement ts-filters-inner
+                    VisualElement ts-filters-body
+                      VisualElement
+                        TsChipRow tpl-ar-kinds
+                          ScrollView scroll
+                            VisualElement unity-content-and-vertical-scroll-container
+                              VisualElement unity-content-viewport
+                                VisualElement unity-content-container
+                                  TsChip
+                                    TsIcon check
+                                    TsText words "All"
+                                    VisualElement hit
+                                  TsChip
+                                    TsText words "3D"
+                                    VisualElement hit
+                                  TsChip
+                                    TsText words "360°"
+                                    VisualElement hit
+                                  TsChip
+                                    TsText words "Animations"
+                                    VisualElement hit
+                                  TsChip
+                                    TsText words "Then & now"
+                                    VisualElement hit
+                          VisualElement fade
+                        TsChipRow tpl-ar-eras
+                          ScrollView scroll
+                            VisualElement unity-content-and-vertical-scroll-container
+                              VisualElement unity-content-viewport
+                                VisualElement unity-content-container
+                                  TsChip
+                                    TsText words "Manueline"
+                                    VisualElement hit
+                                  TsChip
+                                    TsText words "Philippine"
+                                    VisualElement hit
+                                  TsChip
+                                    TsText words "Baroque"
+                                    VisualElement hit
+                                  TsChip
+                                    TsText words "Pombaline"
+                                    VisualElement hit
+                          VisualElement fade
+                    VisualElement ts-filters-foot
+                      TsText ts-filters-count "13 shown"
+                      TsChevron ts-filters-close
+                        TsIconButton button
+                          VisualElement disc
+                            TsIcon
+                          VisualElement hit
+            VisualElement gap
+            VisualElement body
+              TsListRow
+                VisualElement picture
+                VisualElement text
+                  TsText words "Lights on at dusk"
+                  TsText "0:20 · loops"

@@ -1,0 +1,10 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+Read_playful_dark_1	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-dark ts-style-balloons ts-accent-marigold ts-roundness-round ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-frames-gen ts-touch-tape ts-touch-post ts-touch-catdot	0	0	390	844	#10173AFF	#00000000	0	-	0	0	0	0
+Read_playful_dark_1	-	by-design	screen		cg-pic	16	-171	358	233	#00000000	#00000000	0	-	0	0	0	0
+Read_playful_dark_1	-	off	screen		cg-read-block	24	-139	342	193	#182050FF	#00000000	0	-	0	0	0	0
+Read_playful_dark_1	-	by-design	screen		cg-pic	16	106	358	233	#00000000	#00000000	0	-	0	0	0	0
+Read_playful_dark_1	-	off	screen		cg-read-block	24	138	342	193	#182050FF	#00000000	0	-	0	0	0	0
+Read_playful_dark_1	-	by-design	screen		cg-pic	16	383	358	233	#00000000	#00000000	0	-	0	0	0	0
+Read_playful_dark_1	-	off	screen		cg-read-block	24	415	342	193	#182050FF	#00000000	0	-	0	0	0	0
+Read_playful_dark_1	-	by-design	screen		cg-pic	16	660	358	233	#00000000	#00000000	0	-	0	0	0	0
+Read_playful_dark_1	-	off	screen		cg-read-block	24	692	342	193	#182050FF	#00000000	0	-	0	0	0	0

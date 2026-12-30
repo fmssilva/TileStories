@@ -1,0 +1,31 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+PageBars_playful_dark_4	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-dark ts-style-balloons ts-accent-marigold ts-roundness-round ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-frames-gen ts-touch-tape ts-touch-post ts-touch-catdot	0	0	390	844	#10173AFF	#00000000	0	-	0	0	0	0
+PageBars_playful_dark_4	-	by-design	screen		cg-pic	16	-53	358	220	#00000000	#00000000	0	-	0	0	0	0
+PageBars_playful_dark_4	-	kit-flat	screen	surface	ts-sheet ts-sheet--dock ts-sheet--no-row	16	-22	358	189	#020414E0	#3C3A37FF	0		0	1	0	0
+PageBars_playful_dark_4	-	by-design	screen	demo-printed-picture	unity-image ts-stage	16	-53	358	220	#00000000	#00000000	0	-	0	0	0	0
+PageBars_playful_dark_4	-	by-design	screen		cg-pic	16	251	358	220	#00000000	#00000000	0	-	0	0	0	0
+PageBars_playful_dark_4	-	kit-flat	screen	frame	ts-panel ts-panel--bar ts-surface ts-surface--bar ts-surface--size-m ts-surface--hand ts-itembar__frame	16	419	358	44	#020414E0	#060A22FF	0		0	1	0	0
+PageBars_playful_dark_4	-	by-design	screen	guide	unity-text-element ts-avbtn ts-avbtn--s ts-avbtn--cta ts-avbtn--no-badge ts-itembar__guide	26	419	44	44	#00000000	#00000000	0	cta	1	1	0	0
+PageBars_playful_dark_4	-	kit-flat	screen	disc	ts-avbtn__disc	26	419	44	44	#020414E0	#00000000	0	-	0	0	0	0
+PageBars_playful_dark_4	-	by-design	screen	face	ts-avbtn__face ts-mascot ts-mascot--explorer	26	422	44	58	#00000000	#00000000	0	-	0	0	0	0
+PageBars_playful_dark_4	-	by-design	screen	thumb-0	unity-text-element ts-itembar__thumb ts-itembar__thumb--current	82	419	44	44	#263070FF	#93B5EEFF	3	-	0	0	0	0
+PageBars_playful_dark_4	-	by-design	screen	picture	ts-itembar__picture ts-thumb ts-thumb--ground	87	424	34	34	#263070FF	#00000000	0	-	0	0	0	0
+PageBars_playful_dark_4	-	by-design	screen	picture	ts-itembar__picture ts-thumb ts-thumb--ground	132	419	44	44	#263070FF	#00000000	0	-	0	0	0	0
+PageBars_playful_dark_4	-	by-design	screen	mark	ts-badge ts-badge--tag ts-pill ts-pill--tag ts-itembar__mark	136	432	47	27	#020414FF	#93B5EEFF	0	-	0	0	0	0
+PageBars_playful_dark_4	-	by-design	screen	picture	ts-itembar__picture ts-thumb ts-thumb--ground	182	419	44	44	#263070FF	#00000000	0	-	0	0	0	0
+PageBars_playful_dark_4	-	by-design	screen	mark	ts-badge ts-badge--tag ts-pill ts-pill--tag ts-itembar__mark	186	432	35	27	#020414FF	#93B5EEFF	0	-	0	0	0	0
+PageBars_playful_dark_4	-	by-design	screen	picture	ts-itembar__picture ts-thumb ts-thumb--ground	232	419	44	44	#263070FF	#00000000	0	-	0	0	0	0
+PageBars_playful_dark_4	-	by-design	screen	mark	ts-badge ts-badge--tag ts-pill ts-pill--tag ts-itembar__mark	236	432	48	27	#020414FF	#93B5EEFF	0	-	0	0	0	0
+PageBars_playful_dark_4	-	by-design	screen		cg-pic	16	555	358	220	#00000000	#00000000	0	-	0	0	0	0
+PageBars_playful_dark_4	-	kit-flat	screen	frame	ts-panel ts-panel--bar ts-surface ts-surface--bar ts-surface--size-m ts-surface--hand ts-itembar__frame	16	723	358	44	#020414E0	#060A22FF	0		0	1	0	0
+PageBars_playful_dark_4	-	by-design	screen	guide	unity-text-element ts-avbtn ts-avbtn--s ts-avbtn--cta ts-avbtn--no-badge ts-itembar__guide	26	723	44	44	#00000000	#00000000	0	cta	1	1	0	0
+PageBars_playful_dark_4	-	kit-flat	screen	disc	ts-avbtn__disc	26	723	44	44	#020414E0	#00000000	0	-	0	0	0	0
+PageBars_playful_dark_4	-	by-design	screen	face	ts-avbtn__face ts-mascot ts-mascot--explorer	26	726	44	58	#00000000	#00000000	0	-	0	0	0	0
+PageBars_playful_dark_4	-	by-design	screen	picture	ts-itembar__picture ts-thumb ts-thumb--ground	82	723	44	44	#263070FF	#00000000	0	-	0	0	0	0
+PageBars_playful_dark_4	-	by-design	screen	thumb-1	unity-text-element ts-itembar__thumb ts-itembar__thumb--current	132	723	44	44	#263070FF	#93B5EEFF	3	-	0	0	0	0
+PageBars_playful_dark_4	-	by-design	screen	picture	ts-itembar__picture ts-thumb ts-thumb--ground	137	728	34	34	#263070FF	#00000000	0	-	0	0	0	0
+PageBars_playful_dark_4	-	by-design	screen	mark	ts-badge ts-badge--tag ts-pill ts-pill--tag ts-itembar__mark	139	733	47	27	#020414FF	#93B5EEFF	0	-	0	0	0	0
+PageBars_playful_dark_4	-	by-design	screen	picture	ts-itembar__picture ts-thumb ts-thumb--ground	182	723	44	44	#263070FF	#00000000	0	-	0	0	0	0
+PageBars_playful_dark_4	-	by-design	screen	mark	ts-badge ts-badge--tag ts-pill ts-pill--tag ts-itembar__mark	186	736	35	27	#020414FF	#93B5EEFF	0	-	0	0	0	0
+PageBars_playful_dark_4	-	by-design	screen	picture	ts-itembar__picture ts-thumb ts-thumb--ground	232	723	44	44	#263070FF	#00000000	0	-	0	0	0	0
+PageBars_playful_dark_4	-	by-design	screen	mark	ts-badge ts-badge--tag ts-pill ts-pill--tag ts-itembar__mark	236	736	48	27	#020414FF	#93B5EEFF	0	-	0	0	0	0

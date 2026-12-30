@@ -24,7 +24,7 @@ namespace TileStories.Services
             style.position = Position.Absolute;
             style.display = DisplayStyle.None;
             generateVisualContent += Paint;
-            _tick = schedule.Execute(MarkDirtyRepaint).Every(33);
+            _tick = schedule.Execute(MarkDirtyRepaint).Every(UiMotion.PaintMs);
             _tick.Pause();
         }
 

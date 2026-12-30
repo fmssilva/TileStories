@@ -1,0 +1,13 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+PageMarks_premium_light_0	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-light ts-style-glass ts-accent-heritage ts-roundness-soft ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-layered ts-voice-editorial ts-motif-arch ts-buttons-accent ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-glass-vol	0	0	390	844	#F4F0E8FF	#00000000	0	-	0	0	0	0
+PageMarks_premium_light_0	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	22	51	36	36	#00000000	#00000000	0		4	1	0	0
+PageMarks_premium_light_0	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	82	51	36	36	#00000000	#00000000	0		4	1	0	0
+PageMarks_premium_light_0	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	151	51	36	36	#00000000	#00000000	0		4	1	0	0
+PageMarks_premium_light_0	-	by-design	screen		cg-pic	16	223	358	220	#00000000	#00000000	0	-	0	0	0	0
+PageMarks_premium_light_0	-	by-design	screen	disc	unity-text-element unity-label ts-type ts-type--caption ts-type--weight-bold ts-type--align-center ts-pointmarker__disc	74	275	28	28	#B25143FF	#FFFFFFFF	2	-	0	0	0	0
+PageMarks_premium_light_0	-	by-design	screen	disc	unity-text-element unity-label ts-type ts-type--caption ts-type--weight-bold ts-type--align-center ts-pointmarker__disc	181	330	28	28	#2F7B5DFF	#FFFFFFFF	2	-	0	0	0	0
+PageMarks_premium_light_0	-	by-design	screen	disc	unity-text-element unity-label ts-type ts-type--caption ts-type--weight-bold ts-type--align-center ts-pointmarker__disc	288	286	28	28	#3071B5FF	#FFFFFFFF	2	-	0	0	0	0
+PageMarks_premium_light_0	-	by-design	screen		cg-pic	16	542	358	220	#00000000	#00000000	0	-	0	0	0	0
+PageMarks_premium_light_0	-	by-design	screen	disc	unity-text-element unity-label ts-type ts-type--caption ts-type--weight-bold ts-type--align-center ts-pointmarker__disc	66	594	28	28	#B25143FF	#FFFFFFFF	2	-	0	0	0	0
+PageMarks_premium_light_0	-	by-design	screen	disc	unity-text-element unity-label ts-type ts-type--caption ts-type--weight-bold ts-type--align-center ts-pointmarker__disc	271	610	28	28	#2F7B5DFF	#FFFFFFFF	2	-	0	0	0	0
+PageMarks_premium_light_0	-	by-design	screen	disc	unity-text-element unity-label ts-type ts-type--caption ts-type--weight-bold ts-type--align-center ts-pointmarker__disc	306	688	28	28	#3071B5FF	#FFFFFFFF	2	-	0	0	0	0

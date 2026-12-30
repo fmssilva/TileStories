@@ -10,14 +10,38 @@ namespace TileStories.Services
     public partial class TsText : Label
     {
         public const string Block = "ts-type";
-        public static readonly string[] Roles = { "display-xl", "display", "title", "heading", "body", "open", "label", "lead", "lede", "quote", "chip", "caption", "small", "tab", "eyebrow", "stat", "ornament", "key" };
+        public static readonly string[] Roles = { "display-xl", "display", "hero", "title", "heading", "body", "open", "label", "lead", "lede", "quote", "chip", "caption", "small", "tab", "eyebrow", "stat", "ornament", "key" };
         public static readonly string[] Weights = { "role", "bold", "regular" };
         // The strong roles (U-KIT-LAYERS W3): a base role's size, ink and rules, bold by the role itself, so no part sets a weight by argument.
         // "label" stays the bold body; "<role>-label" is the bold form of chip, small, caption, key, title, display and display-xl (the hero title).
-        public static readonly string[] StrongRoles = { "chip-label", "small-label", "caption-label", "key-label", "title-label", "display-label", "display-xl-label" };
+        public static readonly string[] StrongRoles = { "chip-label", "small-label", "caption-label", "key-label", "title-label", "display-label", "display-xl-label", "hero-label" };
         public const string StrongClass = Block + "--strong";
         private const string StrongSuffix = "-label";
-        public static string BaseRole(string role) => Array.IndexOf(StrongRoles, role) >= 0 ? role.Substring(0, role.Length - StrongSuffix.Length) : role;
+        // The marked roles (U-KIT-LAYERS-2): a base role with the kit's capitals, gold or accent lead rule, so no part sets them by argument.
+        // overline = the eyebrow over a page or a panel (capitals, the lead rule); gold-eyebrow = the eyebrow naming the guide's offer
+        // (capitals, gold); key-caps = the bold key in capitals (a sub-row's inner title). The reading paragraphs (U-KIT-LAYERS-2, Card):
+        // fact = a fun fact's words (the lead's size, regular); quote-serif = the serif pull quote (the title's size, italic, regular);
+        // quote-minimal = the minimal pull quote (body, italic).
+        public static readonly string[] MarkedRoles = { "overline", "gold-eyebrow", "key-caps", "fact", "quote-serif", "quote-minimal" };
+        private readonly struct Mark
+        {
+            public readonly string Base;
+            public readonly bool Strong, Caps, Gold, Rule, Italic, Regular;
+            public Mark(string baseRole, bool strong = false, bool caps = false, bool gold = false, bool rule = false, bool italic = false, bool regular = false)
+            {
+                Base = baseRole; Strong = strong; Caps = caps; Gold = gold; Rule = rule; Italic = italic; Regular = regular;
+            }
+        }
+        private static readonly Mark[] Marks =
+        {
+            new("eyebrow", caps: true, rule: true), new("eyebrow", caps: true, gold: true), new("key", strong: true, caps: true),
+            new("lead", regular: true), new("title", italic: true, regular: true), new("body", italic: true),
+        };
+        private static Mark MarkOf(string role) { int m = Array.IndexOf(MarkedRoles, role); return m >= 0 ? Marks[m] : default; }
+        public static string BaseRole(string role) =>
+            Array.IndexOf(MarkedRoles, role) >= 0 ? MarkOf(role).Base
+            : Array.IndexOf(StrongRoles, role) >= 0 ? role.Substring(0, role.Length - StrongSuffix.Length) : role;
+        private static bool StrongOf(string role) => Array.IndexOf(MarkedRoles, role) >= 0 ? MarkOf(role).Strong : Array.IndexOf(StrongRoles, role) >= 0;
         public static readonly string[] Aligns = { "", "start", "center", "end" };
         public static readonly string[] Ons = { "", "scrim", "picture" };
         public static readonly string[] Sizes = { "", "s", "m", "l" };
@@ -25,6 +49,7 @@ namespace TileStories.Services
         public const string CapsClass = Block + "--caps";
         public const string FlushClass = Block + "--flush", ParagraphClass = Block + "--paragraph", BelowClass = Block + "--below";
         public const string LeadRuleClass = Block + "--lead-rule";
+        public const string NarrowClass = Block + "--narrow"; // the hero on a narrow line (a phone): its narrow size (--ts-size-hero-narrow)
         public const char WallDotGlyph = '\u25cf';
         public const string WallDotToken = "--ts-wall-mark";
 
@@ -61,11 +86,14 @@ namespace TileStories.Services
             {
                 parent?.RegisterCallback<GeometryChangedEvent>(Moved);
                 WatchDot();
+                WatchInk();
+                if (_ink != null) ReadInk();
             });
             RegisterCallback<DetachFromPanelEvent>(_ =>
             {
                 parent?.UnregisterCallback<GeometryChangedEvent>(Moved);
                 ThemeController.ModeChanged -= ShowDot;
+                ThemeController.ModeChanged -= ReadInk;
             });
         }
 
@@ -73,6 +101,7 @@ namespace TileStories.Services
 
         private void Moved(GeometryChangedEvent e)
         {
+            if (BaseRole(_role) == "hero" && parent != null) EnableInClassList(NarrowClass, DisplayFitRule.Narrow(parent.layout.width));
             if (Fits && !Mathf.Approximately(e.newRect.width, _fitWidth)) Refit();
         }
 
@@ -118,9 +147,16 @@ namespace TileStories.Services
             get => _role;
             set
             {
-                _role = Array.IndexOf(Roles, value) >= 0 || Array.IndexOf(StrongRoles, value) >= 0 ? value : "body";
+                var before = MarkOf(_role);
+                _role = Array.IndexOf(Roles, value) >= 0 || Array.IndexOf(StrongRoles, value) >= 0 || Array.IndexOf(MarkedRoles, value) >= 0 ? value : "body";
+                var now = MarkOf(_role);
                 TsParts.Modifier(this, Block, Roles, BaseRole(_role));
-                EnableInClassList(StrongClass, BaseRole(_role) != _role);
+                EnableInClassList(StrongClass, StrongOf(_role));
+                if (before.Caps != now.Caps) Caps = now.Caps;
+                if (before.Gold != now.Gold) Gold = now.Gold;
+                if (before.Rule != now.Rule) LeadRule = now.Rule;
+                if (before.Italic != now.Italic) Italic = now.Italic;
+                if (before.Regular != now.Regular) Weight = now.Regular ? "regular" : "role";
                 Plate();
                 if (Fits || _fitted) Refit();
             }
@@ -165,7 +201,7 @@ namespace TileStories.Services
         }
 
         // An eyebrow on a picture sits on a plate of the one glass (TsSurface.GlassGround).
-        private void Plate() => TsSurface.GlassGround(this, _role == "eyebrow" && _on == "picture");
+        private void Plate() => TsSurface.GlassGround(this, BaseRole(_role) == "eyebrow" && _on == "picture");
 
         public const string RuleLengthToken = "--ts-space-5", RuleWidthToken = "--ts-line-mark-width", RuleInkToken = "--ts-accent";
 
@@ -198,6 +234,20 @@ namespace TileStories.Services
             paint.LineTo(new Vector2(length - width * 0.5f, height * 0.5f));
             paint.Stroke();
         }
+
+        // The words' colour token when it comes from the content (a block's family colour, the same contract as TsIcon.Ink, TsListPoint.Ink
+        // and TsDivider.Ink): read under the part's theme, again on a mode switch; null = the role's own ink.
+        public string Ink { get => _ink; set { _ink = string.IsNullOrEmpty(value) ? null : value; WatchInk(); ReadInk(); } }
+        private string _ink;
+
+        private void WatchInk()
+        {
+            ThemeController.ModeChanged -= ReadInk;
+            if (_ink != null && panel != null) ThemeController.ModeChanged += ReadInk;
+        }
+
+        private void ReadInk() =>
+            KitPaint.Ink(this, _ink != null && ThemeController.TryResolverFor(this, out var theme) && theme.TryColour(_ink, out Color colour) ? colour : KitPaint.Sheet);
 
         [UxmlAttribute] public bool WallDot { get => _wallDot; set { _wallDot = value; WatchDot(); Show(); } }
 

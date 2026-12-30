@@ -1,0 +1,20 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+Lists_premium_dark_0	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-dark ts-style-glass ts-accent-heritage ts-roundness-soft ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-layered ts-voice-editorial ts-motif-arch ts-buttons-accent ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-glass-vol	0	0	390	844	#100F0DFF	#00000000	0	-	0	0	0	0
+Lists_premium_dark_0	-	by-design	screen		ts-badge ts-badge--tag ts-pill ts-pill--tag	16	85	47	25	#000000E0	#E2D8C6FF	0	-	0	0	0	0
+Lists_premium_dark_0	-	by-design	screen		ts-badge ts-badge--tag ts-pill ts-pill--tag ts-badge--glass	75	85	33	25	#000000E0	#E2D8C6FF	0	-	0	0	0	0
+Lists_premium_dark_0	-	by-design	screen	track	ts-progress__track ts-surf ts-surf--sunk ts-surf--size-s ts-inked ts-surf--n1	16	170	358	6	#00000000	#00000000	0		5	1	0	0
+Lists_premium_dark_0	-	by-design	screen	fill	ts-progress__fill ts-surf ts-surf--flat ts-surf--chosen ts-surf--size-s ts-inked ts-surf--n3	16	170	222	6	#00000000	#00000000	0		0	1	0	0
+Lists_premium_dark_0	-	by-design	screen		ts-progress__seg ts-progress__seg--read	16	188	86	4	#E2D8C6FF	#00000000	0	-	0	0	0	0
+Lists_premium_dark_0	-	by-design	screen		ts-progress__seg ts-progress__seg--on	106	188	85	4	#E6DFD3FF	#00000000	0	-	0	0	0	0
+Lists_premium_dark_0	-	by-design	screen		ts-progress__seg	195	188	86	4	#3C3A37FF	#00000000	0	-	0	0	0	0
+Lists_premium_dark_0	-	by-design	screen		ts-progress__seg	285	188	85	4	#3C3A37FF	#00000000	0	-	0	0	0	0
+Lists_premium_dark_0	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter ts-chip--on ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n2 ts-inked	16	283	89	36	#00000000	#00000000	0		2	1	1	0
+Lists_premium_dark_0	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	113	283	66	36	#00000000	#00000000	0		4	1	1	0
+Lists_premium_dark_0	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	187	283	71	36	#00000000	#00000000	0		4	1	1	0
+Lists_premium_dark_0	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	266	283	54	36	#00000000	#00000000	0		4	1	1	0
+Lists_premium_dark_0	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	328	283	55	36	#00000000	#00000000	0		4	1	1	0
+Lists_premium_dark_0	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter ts-chip--on ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n2 ts-inked	16	386	89	36	#00000000	#00000000	0		2	1	1	0
+Lists_premium_dark_0	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	113	386	66	36	#00000000	#00000000	0		4	1	1	0
+Lists_premium_dark_0	-	kit-v8	screen		unity-text-element ts-chip ts-chip--suggestion ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	16	489	106	36	#00000000	#00000000	0		4	1	1	0
+Lists_premium_dark_0	-	kit-v8	screen		unity-text-element ts-chip ts-chip--suggestion ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	130	489	93	36	#00000000	#00000000	0		4	1	1	0
+Lists_premium_dark_0	-	kit-v8	screen		unity-text-element ts-chip ts-chip--suggestion ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	231	489	128	36	#00000000	#00000000	0		4	1	1	0

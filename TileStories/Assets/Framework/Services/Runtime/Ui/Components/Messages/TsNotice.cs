@@ -168,9 +168,9 @@ namespace TileStories.Services
 
         public VisualElement Actions => _acts;
 
-        public TsButton AddAction(string words, Action clicked, string kind = "text")
+        public TsButton AddAction(string words, Action clicked, string act = TsButton.QuietAct)
         {
-            var button = new TsButton(words, kind, clicked: clicked) { Minor = true, name = "act-" + _acts.childCount };
+            var button = new TsButton(words, TsButton.KindOf(act), clicked: clicked) { Minor = true, name = "act-" + _acts.childCount };
             button.AddToClassList(Block + "__act");
             button.EnableInClassList(Block + "__act--first", _acts.childCount == 0);
             _acts.Add(button);

@@ -1,0 +1,654 @@
+# screen
+UIDocumentRootElement ComponentGallery-container
+  VisualElement
+    ScrollView helpers-page
+      VisualElement unity-content-and-vertical-scroll-container
+        VisualElement unity-content-viewport
+          VisualElement unity-content-container
+            TsText helpers-right-words "Run at the right edge · "
+            VisualElement helpers-right
+              TsGlassSource helpers-right-wall
+              VisualElement helpers-right-world
+                TsMediaFrame helpers-right-piece
+                  VisualElement frame
+                    TsMaskedImage picture
+                EdgeIndicatorView helpers-right-turn-0-
+                  VisualElement edge-glow
+                  VisualElement edge-paint
+                  VisualElement edge-streak
+                  VisualElement edge-arrow
+                  VisualElement edge-run-0
+                  VisualElement edge-run-1
+                  VisualElement edge-icon
+                    TsIcon edge-icon-glyph
+              TsField helpers-right-search
+                VisualElement box
+                  TsIcon glass
+                  TextField input
+                    TextInput unity-text-input
+                      TextElement
+                  VisualElement tools
+              TsNavBar helpers-right-nav
+                VisualElement nav-bar-surface
+                VisualElement nav-bar-body
+                VisualElement nav-bar-row
+                  TsPressable nav-bar-item-0
+                    TsIcon
+                    TsText "Explore"
+                  TsPressable nav-bar-item-1
+                    TsIcon
+                    TsText "Guide"
+                  TsPressable nav-bar-item-2
+                    TsIcon
+                    TsText "You"
+                TsIconButton nav-bar-hi
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+            TsText helpers-corner-words "Corner under the search "
+            VisualElement helpers-corner
+              TsGlassSource helpers-corner-wall
+              VisualElement helpers-corner-world
+                TsMediaFrame helpers-corner-piece
+                  VisualElement frame
+                    TsMaskedImage picture
+                EdgeIndicatorView helpers-corner-turn-315-
+                  VisualElement edge-glow
+                  VisualElement edge-paint
+                  VisualElement edge-streak
+                  VisualElement edge-arrow
+                  VisualElement edge-run-0
+                  VisualElement edge-run-1
+                  VisualElement edge-icon
+                    TsIcon edge-icon-glyph
+              TsField helpers-corner-search
+                VisualElement box
+                  TsIcon glass
+                  TextField input
+                    TextInput unity-text-input
+                      TextElement
+                  VisualElement tools
+              TsNavBar helpers-corner-nav
+                VisualElement nav-bar-surface
+                VisualElement nav-bar-body
+                VisualElement nav-bar-row
+                  TsPressable nav-bar-item-0
+                    TsIcon
+                    TsText "Explore"
+                  TsPressable nav-bar-item-1
+                    TsIcon
+                    TsText "Guide"
+                  TsPressable nav-bar-item-2
+                    TsIcon
+                    TsText "You"
+                TsIconButton nav-bar-hi
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+            TsText helpers-dock-words "Down, the dock open"
+            VisualElement helpers-dock
+              TsGlassSource helpers-dock-wall
+              VisualElement helpers-dock-world
+                TsMediaFrame helpers-dock-piece
+                  VisualElement frame
+                    TsMaskedImage picture
+                EdgeIndicatorView helpers-dock-turn-90-
+                  VisualElement edge-glow
+                  VisualElement edge-paint
+                  VisualElement edge-streak
+                  VisualElement edge-arrow
+                  VisualElement edge-run-0
+                  VisualElement edge-run-1
+                  VisualElement edge-icon
+                    TsIcon edge-icon-glyph
+              TsField helpers-dock-search
+                VisualElement box
+                  TsIcon glass
+                  TextField input
+                    TextInput unity-text-input
+                      TextElement
+                  VisualElement tools
+              TsNavBar helpers-dock-nav
+                VisualElement nav-bar-surface
+                VisualElement nav-bar-body
+                VisualElement nav-bar-row
+                  TsPressable nav-bar-item-0
+                    TsIcon
+                    TsText "Explore"
+                  TsPressable nav-bar-item-1
+                    TsIcon
+                    TsText "Guide"
+                  TsPressable nav-bar-item-2
+                    TsIcon
+                    TsText "You"
+                TsIconButton nav-bar-hi
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+              TsPanel helpers-dock-dock
+            TsText helpers-lengths-words "Run length 1 · 2 · 3 · 5"
+            VisualElement helpers-lengths
+              TsGlassSource helpers-lengths-wall
+              VisualElement helpers-lengths-world
+                TsMediaFrame helpers-lengths-piece
+                  VisualElement frame
+                    TsMaskedImage picture
+                VisualElement helpers-lane-1
+                  EdgeIndicatorView helpers-lengths-turn-0-1
+                    VisualElement edge-paint
+                    VisualElement edge-arrow
+                    VisualElement edge-run-0
+                    VisualElement edge-icon
+                      TsIcon edge-icon-glyph
+                TsMediaFrame helpers-lengths-piece
+                  VisualElement frame
+                    TsMaskedImage picture
+                VisualElement helpers-lane-2
+                  EdgeIndicatorView helpers-lengths-turn-0-2
+                    VisualElement edge-paint
+                    VisualElement edge-arrow
+                    VisualElement edge-run-0
+                    VisualElement edge-run-1
+                    VisualElement edge-icon
+                      TsIcon edge-icon-glyph
+                TsMediaFrame helpers-lengths-piece
+                  VisualElement frame
+                    TsMaskedImage picture
+                VisualElement helpers-lane-3
+                  EdgeIndicatorView helpers-lengths-turn-0-3
+                    VisualElement edge-paint
+                    VisualElement edge-arrow
+                    VisualElement edge-run-0
+                    VisualElement edge-run-1
+                    VisualElement edge-run-2
+                    VisualElement edge-icon
+                      TsIcon edge-icon-glyph
+                TsMediaFrame helpers-lengths-piece
+                  VisualElement frame
+                    TsMaskedImage picture
+                VisualElement helpers-lane-5
+                  EdgeIndicatorView helpers-lengths-turn-0-5
+                    VisualElement edge-paint
+                    VisualElement edge-arrow
+                    VisualElement edge-run-0
+                    VisualElement edge-run-1
+                    VisualElement edge-run-2
+                    VisualElement edge-run-3
+                    VisualElement edge-run-4
+                    VisualElement edge-icon
+                      TsIcon edge-icon-glyph
+              TsField helpers-lengths-search
+                VisualElement box
+                  TsIcon glass
+                  TextField input
+                    TextInput unity-text-input
+                      TextElement
+                  VisualElement tools
+              TsNavBar helpers-lengths-nav
+                VisualElement nav-bar-surface
+                VisualElement nav-bar-body
+                VisualElement nav-bar-row
+                  TsPressable nav-bar-item-0
+                    TsIcon
+                    TsText "Explore"
+                  TsPressable nav-bar-item-1
+                    TsIcon
+                    TsText "Guide"
+                  TsPressable nav-bar-item-2
+                    TsIcon
+                    TsText "You"
+                TsIconButton nav-bar-hi
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+            TsText helpers-rim-words "Edge light: rim"
+            VisualElement helpers-rim
+              TsGlassSource helpers-rim-wall
+              VisualElement helpers-rim-world
+                TsMediaFrame helpers-rim-piece
+                  VisualElement frame
+                    TsMaskedImage picture
+                EdgeIndicatorView helpers-rim-turn-20-
+                  VisualElement edge-glow
+                  VisualElement edge-paint
+                  VisualElement edge-streak
+                  VisualElement edge-arrow
+                  VisualElement edge-run-0
+                  VisualElement edge-run-1
+                  VisualElement edge-icon
+                    TsIcon edge-icon-glyph
+              TsField helpers-rim-search
+                VisualElement box
+                  TsIcon glass
+                  TextField input
+                    TextInput unity-text-input
+                      TextElement
+                  VisualElement tools
+              TsNavBar helpers-rim-nav
+                VisualElement nav-bar-surface
+                VisualElement nav-bar-body
+                VisualElement nav-bar-row
+                  TsPressable nav-bar-item-0
+                    TsIcon
+                    TsText "Explore"
+                  TsPressable nav-bar-item-1
+                    TsIcon
+                    TsText "Guide"
+                  TsPressable nav-bar-item-2
+                    TsIcon
+                    TsText "You"
+                TsIconButton nav-bar-hi
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+            TsText helpers-peak-25-words "Edge light peak 0.25 (op"
+            VisualElement helpers-peak-25
+              TsGlassSource helpers-peak-25-wall
+              VisualElement helpers-peak-25-world
+                TsMediaFrame helpers-peak-25-piece
+                  VisualElement frame
+                    TsMaskedImage picture
+                EdgeIndicatorView helpers-peak-25-turn-0-
+                  VisualElement edge-glow
+                  VisualElement edge-paint
+                  VisualElement edge-streak
+                  VisualElement edge-arrow
+                  VisualElement edge-run-0
+                  VisualElement edge-run-1
+                  VisualElement edge-icon
+                    TsIcon edge-icon-glyph
+              TsField helpers-peak-25-search
+                VisualElement box
+                  TsIcon glass
+                  TextField input
+                    TextInput unity-text-input
+                      TextElement
+                  VisualElement tools
+              TsNavBar helpers-peak-25-nav
+                VisualElement nav-bar-surface
+                VisualElement nav-bar-body
+                VisualElement nav-bar-row
+                  TsPressable nav-bar-item-0
+                    TsIcon
+                    TsText "Explore"
+                  TsPressable nav-bar-item-1
+                    TsIcon
+                    TsText "Guide"
+                  TsPressable nav-bar-item-2
+                    TsIcon
+                    TsText "You"
+                TsIconButton nav-bar-hi
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+            TsText helpers-peak-35-words "Edge light peak 0.35 (op"
+            VisualElement helpers-peak-35
+              TsGlassSource helpers-peak-35-wall
+              VisualElement helpers-peak-35-world
+                TsMediaFrame helpers-peak-35-piece
+                  VisualElement frame
+                    TsMaskedImage picture
+                EdgeIndicatorView helpers-peak-35-turn-0-
+                  VisualElement edge-glow
+                  VisualElement edge-paint
+                  VisualElement edge-streak
+                  VisualElement edge-arrow
+                  VisualElement edge-run-0
+                  VisualElement edge-run-1
+                  VisualElement edge-icon
+                    TsIcon edge-icon-glyph
+              TsField helpers-peak-35-search
+                VisualElement box
+                  TsIcon glass
+                  TextField input
+                    TextInput unity-text-input
+                      TextElement
+                  VisualElement tools
+              TsNavBar helpers-peak-35-nav
+                VisualElement nav-bar-surface
+                VisualElement nav-bar-body
+                VisualElement nav-bar-row
+                  TsPressable nav-bar-item-0
+                    TsIcon
+                    TsText "Explore"
+                  TsPressable nav-bar-item-1
+                    TsIcon
+                    TsText "Guide"
+                  TsPressable nav-bar-item-2
+                    TsIcon
+                    TsText "You"
+                TsIconButton nav-bar-hi
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+            TsText helpers-peak-50-words "Edge light peak 0.50 (op"
+            VisualElement helpers-peak-50
+              TsGlassSource helpers-peak-50-wall
+              VisualElement helpers-peak-50-world
+                TsMediaFrame helpers-peak-50-piece
+                  VisualElement frame
+                    TsMaskedImage picture
+                EdgeIndicatorView helpers-peak-50-turn-0-
+                  VisualElement edge-glow
+                  VisualElement edge-paint
+                  VisualElement edge-streak
+                  VisualElement edge-arrow
+                  VisualElement edge-run-0
+                  VisualElement edge-run-1
+                  VisualElement edge-icon
+                    TsIcon edge-icon-glyph
+              TsField helpers-peak-50-search
+                VisualElement box
+                  TsIcon glass
+                  TextField input
+                    TextInput unity-text-input
+                      TextElement
+                  VisualElement tools
+              TsNavBar helpers-peak-50-nav
+                VisualElement nav-bar-surface
+                VisualElement nav-bar-body
+                VisualElement nav-bar-row
+                  TsPressable nav-bar-item-0
+                    TsIcon
+                    TsText "Explore"
+                  TsPressable nav-bar-item-1
+                    TsIcon
+                    TsText "Guide"
+                  TsPressable nav-bar-item-2
+                    TsIcon
+                    TsText "You"
+                TsIconButton nav-bar-hi
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+            TsText helpers-beacon-words "Toward a place off scree"
+            VisualElement helpers-beacon
+              TsGlassSource helpers-beacon-wall
+              VisualElement helpers-beacon-world
+                EdgeIndicatorView helpers-toward
+                  VisualElement edge-glow
+                  VisualElement edge-paint
+                  VisualElement edge-streak
+                  VisualElement edge-arrow
+                  VisualElement edge-run-0
+                  VisualElement edge-run-1
+              TsField helpers-beacon-search
+                VisualElement box
+                  TsIcon glass
+                  TextField input
+                    TextInput unity-text-input
+                      TextElement
+                  VisualElement tools
+              TsNavBar helpers-beacon-nav
+                VisualElement nav-bar-surface
+                VisualElement nav-bar-body
+                VisualElement nav-bar-row
+                  TsPressable nav-bar-item-0
+                    TsIcon
+                    TsText "Explore"
+                  TsPressable nav-bar-item-1
+                    TsIcon
+                    TsText "Guide"
+                  TsPressable nav-bar-item-2
+                    TsIcon
+                    TsText "You"
+                TsIconButton nav-bar-hi
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+              TsPanel helpers-plan-panel
+                TsMiniPlan helpers-plan
+                  HelperBeacon mini-plan-beacon
+            TsText helpers-motion-words "Full .09 s · Full .27 s "
+            VisualElement helpers-motion
+              TsGlassSource helpers-motion-wall
+              VisualElement helpers-motion-world
+                TsMediaFrame helpers-motion-piece
+                  VisualElement frame
+                    TsMaskedImage picture
+                VisualElement helpers-motion-0
+                  EdgeIndicatorView helpers-motion-turn-0-
+                    VisualElement edge-paint
+                    VisualElement edge-streak
+                    VisualElement edge-arrow
+                    VisualElement edge-run-0
+                    VisualElement edge-run-1
+                    VisualElement edge-icon
+                      TsIcon edge-icon-glyph
+                TsMediaFrame helpers-motion-piece
+                  VisualElement frame
+                    TsMaskedImage picture
+                VisualElement helpers-motion-1
+                  EdgeIndicatorView helpers-motion-turn-0-
+                    VisualElement edge-paint
+                    VisualElement edge-streak
+                    VisualElement edge-arrow
+                    VisualElement edge-run-0
+                    VisualElement edge-run-1
+                    VisualElement edge-icon
+                      TsIcon edge-icon-glyph
+                TsMediaFrame helpers-motion-piece
+                  VisualElement frame
+                    TsMaskedImage picture
+                VisualElement helpers-motion-2
+                  EdgeIndicatorView helpers-motion-turn-0-
+                    VisualElement edge-paint
+                    VisualElement edge-arrow
+                    VisualElement edge-run-0
+                    VisualElement edge-run-1
+                    VisualElement edge-icon
+                      TsIcon edge-icon-glyph
+                TsMediaFrame helpers-motion-piece
+                  VisualElement frame
+                    TsMaskedImage picture
+                VisualElement helpers-motion-3
+                  EdgeIndicatorView helpers-motion-turn-0-
+                    VisualElement edge-paint
+                    VisualElement edge-arrow
+                    VisualElement edge-run-0
+                    VisualElement edge-run-1
+                    VisualElement edge-icon
+                      TsIcon edge-icon-glyph
+              TsField helpers-motion-search
+                VisualElement box
+                  TsIcon glass
+                  TextField input
+                    TextInput unity-text-input
+                      TextElement
+                  VisualElement tools
+              TsNavBar helpers-motion-nav
+                VisualElement nav-bar-surface
+                VisualElement nav-bar-body
+                VisualElement nav-bar-row
+                  TsPressable nav-bar-item-0
+                    TsIcon
+                    TsText "Explore"
+                  TsPressable nav-bar-item-1
+                    TsIcon
+                    TsText "Guide"
+                  TsPressable nav-bar-item-2
+                    TsIcon
+                    TsText "You"
+                TsIconButton nav-bar-hi
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+            TsText helpers-frame-fly-words "Highlight: the show fram"
+            VisualElement helpers-frame-fly
+              TsGlassSource helpers-frame-fly-wall
+              VisualElement helpers-frame-fly-world
+                TsMediaFrame helpers-frame-fly-piece
+                  VisualElement frame
+                    TsMaskedImage picture
+                VisualElement helpers-frame-fly-lane
+                  TsShowFrame helpers-frame-fly-region
+                  TsShowFrame helpers-frame-fly-point
+                  TsShowFrame helpers-frame-fly-look
+                  TsShowFrame helpers-frame-fly-spot
+              TsField helpers-frame-fly-search
+                VisualElement box
+                  TsIcon glass
+                  TextField input
+                    TextInput unity-text-input
+                      TextElement
+                  VisualElement tools
+              TsNavBar helpers-frame-fly-nav
+                VisualElement nav-bar-surface
+                VisualElement nav-bar-body
+                VisualElement nav-bar-row
+                  TsPressable nav-bar-item-0
+                    TsIcon
+                    TsText "Explore"
+                  TsPressable nav-bar-item-1
+                    TsIcon
+                    TsText "Guide"
+                  TsPressable nav-bar-item-2
+                    TsIcon
+                    TsText "You"
+                TsIconButton nav-bar-hi
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+            TsText helpers-frame-run-words "Highlight: the show fram"
+            VisualElement helpers-frame-run
+              TsGlassSource helpers-frame-run-wall
+              VisualElement helpers-frame-run-world
+                TsMediaFrame helpers-frame-run-piece
+                  VisualElement frame
+                    TsMaskedImage picture
+                VisualElement helpers-frame-run-lane
+                  TsShowFrame helpers-frame-run-region
+                  TsShowFrame helpers-frame-run-point
+                  TsShowFrame helpers-frame-run-look
+                  TsShowFrame helpers-frame-run-spot
+              TsField helpers-frame-run-search
+                VisualElement box
+                  TsIcon glass
+                  TextField input
+                    TextInput unity-text-input
+                      TextElement
+                  VisualElement tools
+              TsNavBar helpers-frame-run-nav
+                VisualElement nav-bar-surface
+                VisualElement nav-bar-body
+                VisualElement nav-bar-row
+                  TsPressable nav-bar-item-0
+                    TsIcon
+                    TsText "Explore"
+                  TsPressable nav-bar-item-1
+                    TsIcon
+                    TsText "Guide"
+                  TsPressable nav-bar-item-2
+                    TsIcon
+                    TsText "You"
+                TsIconButton nav-bar-hi
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+            TsText helpers-frame-breathe-words "Highlight: the show fram"
+            VisualElement helpers-frame-breathe
+              TsGlassSource helpers-frame-breathe-wall
+              VisualElement helpers-frame-breathe-world
+                TsMediaFrame helpers-frame-breathe-piece
+                  VisualElement frame
+                    TsMaskedImage picture
+                VisualElement helpers-frame-breathe-lane
+                  TsShowFrame helpers-frame-breathe-region
+                  TsShowFrame helpers-frame-breathe-point
+                  TsShowFrame helpers-frame-breathe-look
+                  TsShowFrame helpers-frame-breathe-spot
+              TsField helpers-frame-breathe-search
+                VisualElement box
+                  TsIcon glass
+                  TextField input
+                    TextInput unity-text-input
+                      TextElement
+                  VisualElement tools
+              TsNavBar helpers-frame-breathe-nav
+                VisualElement nav-bar-surface
+                VisualElement nav-bar-body
+                VisualElement nav-bar-row
+                  TsPressable nav-bar-item-0
+                    TsIcon
+                    TsText "Explore"
+                  TsPressable nav-bar-item-1
+                    TsIcon
+                    TsText "Guide"
+                  TsPressable nav-bar-item-2
+                    TsIcon
+                    TsText "You"
+                TsIconButton nav-bar-hi
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+            TsText helpers-frame-reduced-words "Highlight: the show fram"
+            VisualElement helpers-frame-reduced
+              TsGlassSource helpers-frame-reduced-wall
+              VisualElement helpers-frame-reduced-world
+                TsMediaFrame helpers-frame-reduced-piece
+                  VisualElement frame
+                    TsMaskedImage picture
+                VisualElement helpers-frame-reduced-lane
+                  TsShowFrame helpers-frame-reduced-region
+                  TsShowFrame helpers-frame-reduced-point
+                  TsShowFrame helpers-frame-reduced-look
+                  TsShowFrame helpers-frame-reduced-spot
+              TsField helpers-frame-reduced-search
+                VisualElement box
+                  TsIcon glass
+                  TextField input
+                    TextInput unity-text-input
+                      TextElement
+                  VisualElement tools
+              TsNavBar helpers-frame-reduced-nav
+                VisualElement nav-bar-surface
+                VisualElement nav-bar-body
+                VisualElement nav-bar-row
+                  TsPressable nav-bar-item-0
+                    TsIcon
+                    TsText "Explore"
+                  TsPressable nav-bar-item-1
+                    TsIcon
+                    TsText "Guide"
+                  TsPressable nav-bar-item-2
+                    TsIcon
+                    TsText "You"
+                TsIconButton nav-bar-hi
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+            TsText helpers-card-words "Highlight on a card: a b"
+            VisualElement helpers-card
+              TsGlassSource helpers-card-wall
+              VisualElement helpers-card-world
+                VisualElement helpers-card-lane
+                  TsText helpers-card-block "A block the guide shows"
+                  TsText helpers-card-ringed "A block in a ring"
+                  VisualElement helpers-card-picture-frame
+                    VisualElement helpers-card-picture
+                    TsShowFrame helpers-card-corners
+                  HelperBar helpers-card-bar
+              TsField helpers-card-search
+                VisualElement box
+                  TsIcon glass
+                  TextField input
+                    TextInput unity-text-input
+                      TextElement
+                  VisualElement tools
+              TsNavBar helpers-card-nav
+                VisualElement nav-bar-surface
+                VisualElement nav-bar-body
+                VisualElement nav-bar-row
+                  TsPressable nav-bar-item-0
+                    TsIcon
+                    TsText "Explore"
+                  TsPressable nav-bar-item-1
+                    TsIcon
+                    TsText "Guide"
+                  TsPressable nav-bar-item-2
+                    TsIcon
+                    TsText "You"
+                TsIconButton nav-bar-hi
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit

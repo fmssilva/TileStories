@@ -97,7 +97,11 @@ namespace TileStories.Services
 
         protected static float Number(string token) => KitTheme.Number(token);
 
-        protected float OutlineFor(bool playful) => playful ? Number(OutlineToken) : 0f;
+        // A number of the helper's look (its style and mode; Premium 0 outline): the theme resolves it, the shared value when no look
+        protected float LookNumber(string token) =>
+            Look != null && LookOf(Look).Theme is ThemeResolver theme && theme.TryNumber(token, out float v) ? v : Number(token);
+
+        protected float Outline => LookNumber(OutlineToken);
 
         protected void Wear(Color ink, Color rim, float fill)
         {

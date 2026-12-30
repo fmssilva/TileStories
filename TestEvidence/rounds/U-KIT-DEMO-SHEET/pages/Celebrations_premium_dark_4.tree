@@ -1,0 +1,526 @@
+# screen
+UIDocumentRootElement ComponentGallery-container
+  VisualElement
+    ScrollView celebrations-page
+      VisualElement unity-content-and-vertical-scroll-container
+        VisualElement unity-content-viewport
+          VisualElement unity-content-container
+            TsText celebrate-rim-30-words "Snap · Rim at 0.3 s: the"
+            VisualElement celebrate-rim-30
+              TsGlassSource celebrate-rim-30-wall
+              VisualElement celebrate-rim-30-world
+                TsMediaFrame celebrate-rim-30-piece
+                  VisualElement frame
+                    TsMaskedImage picture
+                VisualElement celebrate-rim-30-lane
+                  Layer celebrate-rim-30-celebration
+                    VisualElement check
+                      TsIcon check-mark
+              TsField celebrate-rim-30-search
+                VisualElement box
+                  TsIcon glass
+                  TextField input
+                    TextInput unity-text-input
+                      TextElement
+                  VisualElement tools
+              TsNavBar celebrate-rim-30-nav
+                VisualElement nav-bar-surface
+                VisualElement nav-bar-body
+                VisualElement nav-bar-row
+                  TsPressable nav-bar-item-0
+                    TsIcon
+                    TsText "Explore"
+                  TsPressable nav-bar-item-1
+                    TsIcon
+                    TsText "Guide"
+                  TsPressable nav-bar-item-2
+                    TsIcon
+                    TsText "You"
+                TsIconButton nav-bar-hi
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+            TsText celebrate-rim-60-words "Snap · Rim at 0.6 s: the"
+            VisualElement celebrate-rim-60
+              TsGlassSource celebrate-rim-60-wall
+              VisualElement celebrate-rim-60-world
+                TsMediaFrame celebrate-rim-60-piece
+                  VisualElement frame
+                    TsMaskedImage picture
+                VisualElement celebrate-rim-60-lane
+                  Layer celebrate-rim-60-celebration
+                    VisualElement check
+                      TsIcon check-mark
+              TsField celebrate-rim-60-search
+                VisualElement box
+                  TsIcon glass
+                  TextField input
+                    TextInput unity-text-input
+                      TextElement
+                  VisualElement tools
+              TsNavBar celebrate-rim-60-nav
+                VisualElement nav-bar-surface
+                VisualElement nav-bar-body
+                VisualElement nav-bar-row
+                  TsPressable nav-bar-item-0
+                    TsIcon
+                    TsText "Explore"
+                  TsPressable nav-bar-item-1
+                    TsIcon
+                    TsText "Guide"
+                  TsPressable nav-bar-item-2
+                    TsIcon
+                    TsText "You"
+                TsIconButton nav-bar-hi
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+            TsText celebrate-rim-90-words "Snap · Rim at 0.9 s: spa"
+            VisualElement celebrate-rim-90
+              TsGlassSource celebrate-rim-90-wall
+              VisualElement celebrate-rim-90-world
+                TsMediaFrame celebrate-rim-90-piece
+                  VisualElement frame
+                    TsMaskedImage picture
+                VisualElement celebrate-rim-90-lane
+                  Layer celebrate-rim-90-celebration
+                    VisualElement check
+                      TsIcon check-mark
+              TsField celebrate-rim-90-search
+                VisualElement box
+                  TsIcon glass
+                  TextField input
+                    TextInput unity-text-input
+                      TextElement
+                  VisualElement tools
+              TsNavBar celebrate-rim-90-nav
+                VisualElement nav-bar-surface
+                VisualElement nav-bar-body
+                VisualElement nav-bar-row
+                  TsPressable nav-bar-item-0
+                    TsIcon
+                    TsText "Explore"
+                  TsPressable nav-bar-item-1
+                    TsIcon
+                    TsText "Guide"
+                  TsPressable nav-bar-item-2
+                    TsIcon
+                    TsText "You"
+                TsIconButton nav-bar-hi
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+            TsText celebrate-resnap-words "Re-snap at 0.5 s: the li"
+            VisualElement celebrate-resnap
+              TsGlassSource celebrate-resnap-wall
+              VisualElement celebrate-resnap-world
+                TsMediaFrame celebrate-resnap-piece
+                  VisualElement frame
+                    TsMaskedImage picture
+                VisualElement celebrate-resnap-lane
+                  Layer celebrate-resnap-celebration
+                    VisualElement check
+                      TsIcon check-mark
+              TsField celebrate-resnap-search
+                VisualElement box
+                  TsIcon glass
+                  TextField input
+                    TextInput unity-text-input
+                      TextElement
+                  VisualElement tools
+              TsNavBar celebrate-resnap-nav
+                VisualElement nav-bar-surface
+                VisualElement nav-bar-body
+                VisualElement nav-bar-row
+                  TsPressable nav-bar-item-0
+                    TsIcon
+                    TsText "Explore"
+                  TsPressable nav-bar-item-1
+                    TsIcon
+                    TsText "Guide"
+                  TsPressable nav-bar-item-2
+                    TsIcon
+                    TsText "You"
+                TsIconButton nav-bar-hi
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+            TsText celebrate-seal-words "Snap · Seal (option) at "
+            VisualElement celebrate-seal
+              TsGlassSource celebrate-seal-wall
+              VisualElement celebrate-seal-world
+                TsMediaFrame celebrate-seal-piece
+                  VisualElement frame
+                    TsMaskedImage picture
+                VisualElement celebrate-seal-lane
+                  Layer celebrate-seal-celebration
+                    TsBadge chip
+                      TsText words "In place"
+              TsField celebrate-seal-search
+                VisualElement box
+                  TsIcon glass
+                  TextField input
+                    TextInput unity-text-input
+                      TextElement
+                  VisualElement tools
+              TsNavBar celebrate-seal-nav
+                VisualElement nav-bar-surface
+                VisualElement nav-bar-body
+                VisualElement nav-bar-row
+                  TsPressable nav-bar-item-0
+                    TsIcon
+                    TsText "Explore"
+                  TsPressable nav-bar-item-1
+                    TsIcon
+                    TsText "Guide"
+                  TsPressable nav-bar-item-2
+                    TsIcon
+                    TsText "You"
+                TsIconButton nav-bar-hi
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+            TsText celebrate-burst-words "Snap · Burst (option) at"
+            VisualElement celebrate-burst
+              TsGlassSource celebrate-burst-wall
+              VisualElement celebrate-burst-world
+                TsMediaFrame celebrate-burst-piece
+                  VisualElement frame
+                    TsMaskedImage picture
+                VisualElement celebrate-burst-lane
+                  Layer celebrate-burst-celebration
+                    TsText words "Yes!"
+              TsField celebrate-burst-search
+                VisualElement box
+                  TsIcon glass
+                  TextField input
+                    TextInput unity-text-input
+                      TextElement
+                  VisualElement tools
+              TsNavBar celebrate-burst-nav
+                VisualElement nav-bar-surface
+                VisualElement nav-bar-body
+                VisualElement nav-bar-row
+                  TsPressable nav-bar-item-0
+                    TsIcon
+                    TsText "Explore"
+                  TsPressable nav-bar-item-1
+                    TsIcon
+                    TsText "Guide"
+                  TsPressable nav-bar-item-2
+                    TsIcon
+                    TsText "You"
+                TsIconButton nav-bar-hi
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+            TsText celebrate-rim-still-words "Snap · Rim under Reduce "
+            VisualElement celebrate-rim-still
+              TsGlassSource celebrate-rim-still-wall
+              VisualElement celebrate-rim-still-world
+                TsMediaFrame celebrate-rim-still-piece
+                  VisualElement frame
+                    TsMaskedImage picture
+                VisualElement celebrate-rim-still-lane
+                  Layer celebrate-rim-still-celebration
+                    VisualElement check
+                      TsIcon check-mark
+              TsField celebrate-rim-still-search
+                VisualElement box
+                  TsIcon glass
+                  TextField input
+                    TextInput unity-text-input
+                      TextElement
+                  VisualElement tools
+              TsNavBar celebrate-rim-still-nav
+                VisualElement nav-bar-surface
+                VisualElement nav-bar-body
+                VisualElement nav-bar-row
+                  TsPressable nav-bar-item-0
+                    TsIcon
+                    TsText "Explore"
+                  TsPressable nav-bar-item-1
+                    TsIcon
+                    TsText "Guide"
+                  TsPressable nav-bar-item-2
+                    TsIcon
+                    TsText "You"
+                TsIconButton nav-bar-hi
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+            TsText celebrate-resnap-still-words "Re-snap under Reduce mot"
+            VisualElement celebrate-resnap-still
+              TsGlassSource celebrate-resnap-still-wall
+              VisualElement celebrate-resnap-still-world
+                TsMediaFrame celebrate-resnap-still-piece
+                  VisualElement frame
+                    TsMaskedImage picture
+                VisualElement celebrate-resnap-still-lane
+                  Layer celebrate-resnap-still-celebration
+                    VisualElement check
+                      TsIcon check-mark
+              TsField celebrate-resnap-still-search
+                VisualElement box
+                  TsIcon glass
+                  TextField input
+                    TextInput unity-text-input
+                      TextElement
+                  VisualElement tools
+              TsNavBar celebrate-resnap-still-nav
+                VisualElement nav-bar-surface
+                VisualElement nav-bar-body
+                VisualElement nav-bar-row
+                  TsPressable nav-bar-item-0
+                    TsIcon
+                    TsText "Explore"
+                  TsPressable nav-bar-item-1
+                    TsIcon
+                    TsText "Guide"
+                  TsPressable nav-bar-item-2
+                    TsIcon
+                    TsText "You"
+                TsIconButton nav-bar-hi
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+            TsText celebrate-stars-3-words "Goal · Stars, 3 of 3 at "
+            VisualElement celebrate-stars-3
+              TsGlassSource celebrate-stars-3-wall
+              VisualElement celebrate-stars-3-world
+              TsField celebrate-stars-3-search
+                VisualElement box
+                  TsIcon glass
+                  TextField input
+                    TextInput unity-text-input
+                      TextElement
+                  VisualElement tools
+              TsNavBar celebrate-stars-3-nav
+                VisualElement nav-bar-surface
+                VisualElement nav-bar-body
+                VisualElement nav-bar-row
+                  TsPressable nav-bar-item-0
+                    TsIcon
+                    TsText "Explore"
+                  TsPressable nav-bar-item-1
+                    TsIcon
+                    TsText "Guide"
+                  TsPressable nav-bar-item-2
+                    TsIcon
+                    TsText "You"
+                TsIconButton nav-bar-hi
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+              VisualElement celebrate-stars-3-lane
+                Layer celebrate-stars-3-celebration
+                  TsPanel goal-panel
+                    TsText goal-words "Well done!"
+                    TsStars goal-stars
+                      Star star-0
+                      Star star-1
+                      Star star-2
+                    TsButton goal-next
+                      TsText words "Next"
+            TsText celebrate-stars-1-words "Goal · Stars, 1 of 3 at "
+            VisualElement celebrate-stars-1
+              TsGlassSource celebrate-stars-1-wall
+              VisualElement celebrate-stars-1-world
+              TsField celebrate-stars-1-search
+                VisualElement box
+                  TsIcon glass
+                  TextField input
+                    TextInput unity-text-input
+                      TextElement
+                  VisualElement tools
+              TsNavBar celebrate-stars-1-nav
+                VisualElement nav-bar-surface
+                VisualElement nav-bar-body
+                VisualElement nav-bar-row
+                  TsPressable nav-bar-item-0
+                    TsIcon
+                    TsText "Explore"
+                  TsPressable nav-bar-item-1
+                    TsIcon
+                    TsText "Guide"
+                  TsPressable nav-bar-item-2
+                    TsIcon
+                    TsText "You"
+                TsIconButton nav-bar-hi
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+              VisualElement celebrate-stars-1-lane
+                Layer celebrate-stars-1-celebration
+                  TsPanel goal-panel
+                    TsText goal-words "Well done!"
+                    TsStars goal-stars
+                      Star star-0
+                      Star star-1
+                      Star star-2
+                    TsButton goal-next
+                      TsText words "Next"
+            TsText celebrate-stars-0-words "Goal · Stars, 0 of 3 at "
+            VisualElement celebrate-stars-0
+              TsGlassSource celebrate-stars-0-wall
+              VisualElement celebrate-stars-0-world
+              TsField celebrate-stars-0-search
+                VisualElement box
+                  TsIcon glass
+                  TextField input
+                    TextInput unity-text-input
+                      TextElement
+                  VisualElement tools
+              TsNavBar celebrate-stars-0-nav
+                VisualElement nav-bar-surface
+                VisualElement nav-bar-body
+                VisualElement nav-bar-row
+                  TsPressable nav-bar-item-0
+                    TsIcon
+                    TsText "Explore"
+                  TsPressable nav-bar-item-1
+                    TsIcon
+                    TsText "Guide"
+                  TsPressable nav-bar-item-2
+                    TsIcon
+                    TsText "You"
+                TsIconButton nav-bar-hi
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+              VisualElement celebrate-stars-0-lane
+                Layer celebrate-stars-0-celebration
+                  TsPanel goal-panel
+                    TsText goal-words "Well done!"
+                    TsStars goal-stars
+                      Star star-0
+                      Star star-1
+                      Star star-2
+                    TsButton goal-next
+                      TsText words "Next"
+            TsText celebrate-medal-words "Route complete · Medal a"
+            VisualElement celebrate-medal
+              TsGlassSource celebrate-medal-wall
+              VisualElement celebrate-medal-world
+              TsField celebrate-medal-search
+                VisualElement box
+                  TsIcon glass
+                  TextField input
+                    TextInput unity-text-input
+                      TextElement
+                  VisualElement tools
+              TsNavBar celebrate-medal-nav
+                VisualElement nav-bar-surface
+                VisualElement nav-bar-body
+                VisualElement nav-bar-row
+                  TsPressable nav-bar-item-0
+                    TsIcon
+                    TsText "Explore"
+                  TsPressable nav-bar-item-1
+                    TsIcon
+                    TsText "Guide"
+                  TsPressable nav-bar-item-2
+                    TsIcon
+                    TsText "You"
+                TsIconButton nav-bar-hi
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+              VisualElement celebrate-medal-lane
+                Layer celebrate-medal-celebration
+                  VisualElement goal-group
+                    VisualElement medal
+                    TsBadge chip
+                      TsText words "Route complete!"
+                    TsButton goal-next
+                      TsText words "Next"
+            TsText celebrate-confetti-words "Goal · Confetti (option)"
+            VisualElement celebrate-confetti
+              TsGlassSource celebrate-confetti-wall
+              VisualElement celebrate-confetti-world
+              TsField celebrate-confetti-search
+                VisualElement box
+                  TsIcon glass
+                  TextField input
+                    TextInput unity-text-input
+                      TextElement
+                  VisualElement tools
+              TsNavBar celebrate-confetti-nav
+                VisualElement nav-bar-surface
+                VisualElement nav-bar-body
+                VisualElement nav-bar-row
+                  TsPressable nav-bar-item-0
+                    TsIcon
+                    TsText "Explore"
+                  TsPressable nav-bar-item-1
+                    TsIcon
+                    TsText "Guide"
+                  TsPressable nav-bar-item-2
+                    TsIcon
+                    TsText "You"
+                TsIconButton nav-bar-hi
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+              VisualElement celebrate-confetti-lane
+                Layer celebrate-confetti-celebration
+                  VisualElement goal-group
+                    TsBadge chip
+                      TsText words "Well done!"
+                    TsButton goal-next
+                      TsText words "Next"
+            TsText celebrate-stars-still-words "Goal · Stars under Reduc"
+            VisualElement celebrate-stars-still
+              TsGlassSource celebrate-stars-still-wall
+              VisualElement celebrate-stars-still-world
+              TsField celebrate-stars-still-search
+                VisualElement box
+                  TsIcon glass
+                  TextField input
+                    TextInput unity-text-input
+                      TextElement
+                  VisualElement tools
+              TsNavBar celebrate-stars-still-nav
+                VisualElement nav-bar-surface
+                VisualElement nav-bar-body
+                VisualElement nav-bar-row
+                  TsPressable nav-bar-item-0
+                    TsIcon
+                    TsText "Explore"
+                  TsPressable nav-bar-item-1
+                    TsIcon
+                    TsText "Guide"
+                  TsPressable nav-bar-item-2
+                    TsIcon
+                    TsText "You"
+                TsIconButton nav-bar-hi
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+              VisualElement celebrate-stars-still-lane
+                Layer celebrate-stars-still-celebration
+                  TsPanel goal-panel
+                    TsText goal-words "Well done!"
+                    TsStars goal-stars
+                      Star star-0
+                      Star star-1
+                      Star star-2
+                    TsButton goal-next
+                      TsText words "Next"
+            TsText celebrate-stars-sheet-words "Stars (TsStars): 0 · 1 ·"
+            TsStars celebrate-stars-sheet-0
+              Star star-0
+              Star star-1
+              Star star-2
+            TsStars celebrate-stars-sheet-1
+              Star star-0
+              Star star-1
+              Star star-2
+            TsStars celebrate-stars-sheet-2
+              Star star-0
+              Star star-1
+              Star star-2
+            TsStars celebrate-stars-sheet-3
+              Star star-0
+              Star star-1
+              Star star-2

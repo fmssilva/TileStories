@@ -18,7 +18,7 @@ namespace TileStories.Media
         public const string AspectToken = "--ts-media-model-aspect", FadeToken = "--ts-media-part-fade";
         private static readonly string[] PartTokens = Families.Select((_, i) => "--ts-media-part-" + (i + 1)).ToArray();
         private const float DegreesPerUnit = 0.3f;
-        public const float EaseShare = 0.25f;
+        public static float EaseShare => KitTheme.Number("--ts-cmp-media-ease-share");
 
         public MediaRecord Record { get; }
         public VisualElement Root { get; }
@@ -274,7 +274,7 @@ namespace TileStories.Media
             _target = target;
             _ease?.Pause();
             if (!UiMotion.Plays(Root, MotionRule.Travel)) { State = target; Render(); return; }
-            _ease = Root.schedule.Execute(Step).Every(16);
+            _ease = TsClock.Tick(Root, Step);
         }
 
         private void Step()

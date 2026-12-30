@@ -1,0 +1,20 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+Marks_premium_light_1	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-light ts-style-glass ts-accent-heritage ts-roundness-soft ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-layered ts-voice-editorial ts-motif-arch ts-buttons-accent ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-glass-vol	0	0	390	844	#F4F0E8FF	#00000000	0	-	0	0	0	0
+Marks_premium_light_1	-	by-design	screen		ts-badge ts-badge--tag ts-pill ts-pill--tag	16	-9	47	25	#F4F0E8B2	#1E3A8AFF	0	-	0	0	0	0
+Marks_premium_light_1	-	by-design	screen		ts-badge ts-badge--tag ts-pill ts-pill--tag ts-badge--glass	75	-9	33	25	#F4F0E8B2	#1E3A8AFF	0	-	0	0	0	0
+Marks_premium_light_1	-	kit-v8	screen		ts-badge ts-badge--soon ts-pill ts-pill--round ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	145	-9	112	25	#1E3A8A24	#1E3A8AFF	0		4	1	1	0
+Marks_premium_light_1	-	by-design	screen		ts-badge ts-badge--caption	16	59	358	53	#F4F0E8FF	#1E3A8AFF	0	-	0	0	0	0
+Marks_premium_light_1	-	by-design	screen		ts-progress__span	35	279	96	4	#D9D2C6FF	#00000000	0	-	0	0	0	0
+Marks_premium_light_1	-	by-design	screen		ts-progress__span-fill	35	279	96	4	#1E3A8AFF	#00000000	0	-	0	0	0	0
+Marks_premium_light_1	-	by-design	screen		ts-progress__span ts-progress__span--current	134	279	120	6	#D9D2C6FF	#00000000	0	-	0	0	0	0
+Marks_premium_light_1	-	by-design	screen		ts-progress__span	257	279	98	4	#D9D2C6FF	#00000000	0	-	0	0	0	0
+Marks_premium_light_1	-	by-design	screen	touched	ts-badge ts-badge--tag ts-pill ts-pill--tag ts-progress__touched	150	241	89	25	#F4F0E8B2	#1E3A8AFF	0	-	0	0	0	0
+Marks_premium_light_1	-	by-design	screen		unity-text-element unity-label ts-type ts-type--small ts-type--ellipsis ts-progress__name ts-progress__name--current ts-type--weight-bold	134	298	120	23	#00000000	#1E3A8AFF	2	-	0	0	0	0
+Marks_premium_light_1	-	by-design	screen		ts-progress__span ts-progress__span--current	35	366	320	6	#D9D2C6FF	#00000000	0	-	0	0	0	0
+Marks_premium_light_1	-	by-design	screen		ts-progress__span-fill	35	366	128	6	#1E3A8AFF	#00000000	0	-	0	0	0	0
+Marks_premium_light_1	-	by-design	screen		cg-pic	16	420	358	220	#00000000	#00000000	0	-	0	0	0	0
+Marks_premium_light_1	-	by-design	screen	label	ts-badge ts-badge--caption ts-demo-hand__label	70	521	250	35	#F4F0E8FF	#1E3A8AFF	0	-	0	0	0	0
+Marks_premium_light_1	-	by-design	screen	track	ts-progress__track ts-surf ts-surf--sunk ts-surf--size-s ts-inked ts-surf--n1	50	777	290	6	#00000000	#00000000	0		5	1	0	0
+Marks_premium_light_1	-	by-design	screen	fill	ts-progress__fill ts-surf ts-surf--flat ts-surf--chosen ts-surf--size-s ts-inked ts-surf--n3	50	777	102	6	#00000000	#00000000	0		0	1	0	0
+Marks_premium_light_1	-	by-design	screen	track	ts-progress__track ts-surf ts-surf--sunk ts-surf--size-s ts-inked ts-surf--n1	16	824	358	4	#00000000	#00000000	0		5	1	0	0
+Marks_premium_light_1	-	by-design	screen	fill	ts-progress__fill ts-surf ts-surf--flat ts-surf--chosen ts-surf--size-s ts-inked ts-surf--n3	16	824	358	4	#00000000	#00000000	0		0	1	0	0

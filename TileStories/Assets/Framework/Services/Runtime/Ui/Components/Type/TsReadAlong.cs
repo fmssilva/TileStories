@@ -15,7 +15,6 @@ namespace TileStories.Services
         public static float PadY => KitTheme.Number("--ts-readalong-pad-y");
         public static float Underline => KitTheme.Number("--ts-readalong-underline");
         public static double FadeMs => KitTheme.Double("--ts-readalong-fade-ms");
-        private const int TickMs = 16;
 
         public TextElement Text { get; }
         public VisualElement Layer { get; }
@@ -62,7 +61,7 @@ namespace TileStories.Services
             text.RegisterCallback<GeometryChangedEvent>(OnGeometry);
             text.RegisterCallback<AttachToPanelEvent>(OnAttach);
             text.RegisterCallback<DetachFromPanelEvent>(OnDetach);
-            _tick = Layer.schedule.Execute(Tick).Every(TickMs);
+            _tick = Layer.schedule.Execute(Tick).Every(UiMotion.FrameMs);
             _tick.Pause();
             Seat();
             if (text.panel != null) OnAttach(null);

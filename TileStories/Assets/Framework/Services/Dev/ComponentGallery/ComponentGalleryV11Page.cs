@@ -35,7 +35,6 @@ namespace TileStories.DevTools
             var (phone, clock) = Phone("v11-card", CardHeight, wall, 0.36f, 0.40f);
             var plate = new TsPanel() { name = "v11-plate" };
             Place(plate, 16f, 228f, Width - 32f, float.NaN);
-            plate.style.minHeight = 84f;
             plate.Add(new TsText("Lisbon" + Dot + "c. 1500 to 1755", "eyebrow"));
             plate.Add(new TsText("The Ribeira Palace", "title"));
             plate.Add(new TsText("Royal Government" + Dot + "Lost", "caption"));
@@ -110,7 +109,7 @@ namespace TileStories.DevTools
             MascotProfile.Dress(avatar.Face);
             Place(avatar, 22f, 42f, float.NaN, float.NaN);
             phone.Add(avatar);
-            var button = new TsButton("Start the tour", "glass") { name = "v11-cta-button", Icon = TsIcons.Spark, Cta = true };
+            var button = new TsButton("Start the tour") { Act = TsButton.SecondaryAct, name = "v11-cta-button", Icon = TsIcons.Spark, Cta = true };
             Place(button, 120f, 48f, float.NaN, float.NaN);
             phone.Add(button);
             var cardBar = CardBar("v11-cta-cardbar", new[] { Groups[0] });

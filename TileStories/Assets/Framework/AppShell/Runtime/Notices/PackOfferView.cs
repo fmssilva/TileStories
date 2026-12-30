@@ -70,9 +70,7 @@ namespace TileStories.AppShell
         public static TsNotice Make(long fullBytes, Action download, Action notNow)
         {
             var offer = new TsNotice(AppWords.Get("pack_offer_title"), "toast") { Sub = Format(AppWords.Get("pack_offer_line"), DownloadsView.Mb(fullBytes)), Stack = true, Wide = true };
-            var yes = offer.AddAction(AppWords.Get("pack_offer_yes"), download);
-            yes.Act = TsButton.MainAct;
-            yes.name = "download";
+            offer.AddAction(AppWords.Get("pack_offer_yes"), download, TsButton.MainAct).name = "download";
             offer.AddAction(AppWords.Get("pack_offer_no"), notNow).name = "not-now";
             return offer;
         }

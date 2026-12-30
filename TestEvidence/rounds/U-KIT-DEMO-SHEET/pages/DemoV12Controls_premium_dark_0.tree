@@ -1,0 +1,89 @@
+# screen
+UIDocumentRootElement ComponentGallery-container
+  VisualElement
+    VisualElement v12-controls
+      TsGlassSource v12-controls-wall
+      VisualElement v12-head-host
+        TsPanelBar v12-head-band
+          TsTopBar v12-head
+            VisualElement ts-topbar-top
+            VisualElement ts-topbar-row
+              TsIconButton ts-topbar-close
+                VisualElement disc
+                  TsIcon
+                VisualElement hit
+              VisualElement ts-topbar-head
+                TsText ts-topbar-title "Settings"
+              TsChevron ts-topbar-back-chevron
+                TsIconButton ts-topbar-back
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+      TsPanel v12-settings
+        TsText "LOOK"
+        TsSegmented v12-seg-look
+          TsPressable segment-0
+            TsText words "Premium"
+          TsPressable segment-1
+            TsText words "Playful"
+        TsListRow v12-row-motion
+          TsIcon
+          VisualElement text
+            TsText words "Reduce motion"
+            TsText "Calm fades instead of mo"
+          TsSwitch v12-switch-on
+            VisualElement
+              VisualElement fill
+              VisualElement knob
+        TsListRow v12-row-sound
+          TsIcon
+          VisualElement text
+            TsText words "Sound"
+          TsSwitch v12-switch-off
+            VisualElement
+              VisualElement knob
+        TsPanel v12-settings-sub
+          TsSlider v12-slider
+            VisualElement head
+              TsText label "Text size"
+              TsText value "46%"
+            Slider track
+              VisualElement
+                VisualElement unity-drag-container
+                  VisualElement unity-tracker
+                    VisualElement unity-fill
+                  VisualElement unity-dragger
+                    VisualElement knob
+          TsListRow v12-row-language
+            TsIcon
+            VisualElement text
+              TsText words "Language"
+              TsText "English"
+            TsChevron
+              TsIconButton button
+                VisualElement disc
+                  TsIcon
+                VisualElement hit
+        VisualElement v12-settings-actions
+          TsButton v12-save
+            TsText words "Save"
+          TsButton v12-map
+            TsIcon
+            TsText words "Map"
+      TsPanel v12-ar
+        TsStatusRow v12-ar-row
+          TsIconButton statusrow-disc
+            VisualElement disc
+              TsIcon
+              TsStatusDot dot
+            VisualElement hit
+          VisualElement statusrow-words
+            TsText statusrow-eyebrow "AR STATUS"
+            TsText statusrow-title "The wall is found"
+          TsIconButton statusrow-close
+            VisualElement disc
+              TsIcon
+            VisualElement hit
+      TsButton v12-through-time
+        TsIcon
+        TsText words "Through time"

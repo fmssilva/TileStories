@@ -1,0 +1,31 @@
+# screen
+UIDocumentRootElement ComponentGallery-container
+  VisualElement
+    ScrollView gestures-page
+      VisualElement unity-content-and-vertical-scroll-container
+        VisualElement unity-content-viewport
+          VisualElement unity-content-container
+            TsText gestures-thresholds "Swipe: past 10 pt · Hold"
+            VisualElement gestures-swipe
+              TsText "Swipe: sideways past the"
+              VisualElement gestures-swipe-stage
+                VisualElement gestures-swipe-thing
+              TsText gestures-swipe-said
+            VisualElement gestures-press
+              TsText "Press: the finger is the"
+              VisualElement gestures-press-stage
+                TsIconButton gestures-press-key
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+              TsText gestures-press-said
+            VisualElement gestures-pinch
+              TsText "Pinch-pan: two fingers o"
+              VisualElement gestures-pinch-stage
+                VisualElement gestures-pinch-thing
+              TsText gestures-pinch-said
+            VisualElement gestures-carry
+              TsText "Hold-carry: hold to lift"
+              VisualElement gestures-carry-stage
+                VisualElement gestures-carry-token
+              TsText gestures-carry-said

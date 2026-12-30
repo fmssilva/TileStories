@@ -42,7 +42,13 @@ namespace TileStories.DevTools
         public static TsNavBar CardBar(float x, float y, float w, int chosen, string name = "navbar") =>
             Bar(name, x, y, w, CardItems(), chosen, TsNavBar.AppHighlight == TsNavBar.HighlightOne ? 0 : -1);
 
-        public static TsNavBar MainBar(float x, float y, float w, bool guideOpen, string name = "mainbar") => Bar(name, x, y, w, MainItems(), guideOpen ? 1 : -1, 1);
+        // The main bar as the app has it: over the world (the app's TsScreen.WorldFoot), so its glass keeps no chrome step (decision c).
+        public static TsNavBar MainBar(float x, float y, float w, bool guideOpen, string name = "mainbar")
+        {
+            var bar = Bar(name, x, y, w, MainItems(), guideOpen ? 1 : -1, 1);
+            bar.AddToClassList(TsSurface.OverWorldClass);
+            return bar;
+        }
 
         private static TsNavBar Bar(string name, float x, float y, float w, List<TsNavBar.ItemLook> items, int chosen, int lit)
         {
@@ -65,8 +71,8 @@ namespace TileStories.DevTools
             var top = new TsTopBar(() => { }, null, null) { name = "topbar" };
             top.SetTitle("The Ribeira Palace");
             top.SetEnd(false, false);
-            top.AddTrail(TsTopBar.Slot("map", "m"));
-            top.AddTrail(TsTopBar.Slot("down", "m"));
+            top.AddTrail(TsTopBar.Slot("map"));
+            top.AddTrail(TsTopBar.Slot("down"));
             top.style.position = Position.Absolute;
             top.style.left = 0f;
             top.style.top = TopAt;
@@ -98,7 +104,7 @@ namespace TileStories.DevTools
             commands.Item.Add(TsTransport.Key("back10", null, name: "commands-back10"));
             commands.Item.Add(TsTransport.Key("play", null, name: "commands-play"));
             commands.Item.Add(TsTransport.Key("fwd10", null, name: "commands-fwd10"));
-            commands.Item.Add(new TsText("0:12 / 0:55", "label") { name = "commands-time", Weight = "bold" });
+            commands.Item.Add(new TsText("0:12 / 0:55", "label") { name = "commands-time" });
             commands.Item.Add(new TsIconButton("cc") { name = "commands-captions" });
             foreach (var (glyph, cta) in new[] { ("film", false), ("wand", false), ("map", true), ("expand", false) })
                 commands.AddSlot(new TsIconButton(glyph) { Cta = cta, name = "commands-slot-" + glyph });
@@ -181,7 +187,7 @@ namespace TileStories.DevTools
             ("top-large", Page.DemoTopBarsShapes, 0f, 150f), ("top-large-2", Page.DemoTopBarsShapes, 152f, 190f),
             ("top-max", Page.DemoTopBarsShapes, 344f, 112f), ("top-hold", Page.DemoTopBarsShapes, 458f, 112f),
         };
-        public const float OnboardingAt = 574f, OnboardingHeight = 84f, ScrolledBy = 120f, DemoMax = 0.6f, DemoHold = 0.6f;
+        public const float OnboardingAt = 574f, OnboardingHeight = 84f, ScrolledBy = 120f, DemoMax = ComponentGalleryOptions.TopMaxPick, DemoHold = ComponentGalleryOptions.TopHoldPick;
 
         public static VisualElement TopBars(VisualElement screen, Page page)
         {
@@ -232,12 +238,12 @@ namespace TileStories.DevTools
                 filters.AddTrail(TsTopBar.Slot(TsIcons.Info));
                 filters.Filters(Chips("top-filters"));
                 hosts["top-filters"].Add(filters);
-                var card = new TsTopBar(() => { }, () => { }, () => { }, () => { }, () => { }) { name = "top-card" };
+                // the card's own head (CardFlowHeader, as the card sheet builds it) at Full, at rest: the hero's own title is in view, so the bar's is out
+                var card = new TileStories.Card.CardFlowHeader(hosts["top-card"], () => { });
+                card.Bar.name = "top-card";
                 card.SetTitle("Ribeira Palace");
-                card.SetEnd(false, true);
-                card.SetLook(true, false);
-                card.TitleIn = false; // as the card's head at rest: the hero's own title is in view, so the bar's is out (HeroRule.BarShowsTitle)
-                hosts["top-card"].Add(card);
+                card.Show(true, TileStories.Card.CardFlowRule.Place.Full);
+                card.TitleIn(false);
                 var dock = new TsTopBar(() => { }, () => { }, () => { }, () => { }, () => { }) { name = "top-dock" };
                 dock.SetTitle("Ribeira Palace");
                 dock.Where.Icon = TsIcons.ToScreen;
@@ -264,7 +270,7 @@ namespace TileStories.DevTools
                 void Scrolled(GeometryChangedEvent _)
                 {
                     if (scroll.contentContainer.layout.height <= scroll.layout.height + ScrolledBy) return;
-                    scroll.scrollOffset = new UnityEngine.Vector2(0f, ScrolledBy);
+                    TsScroll.Place(scroll, ScrolledBy);
                     scroll.contentContainer.UnregisterCallback<GeometryChangedEvent>(Scrolled);
                 }
                 scroll.contentContainer.RegisterCallback<GeometryChangedEvent>(Scrolled);
@@ -279,11 +285,10 @@ namespace TileStories.DevTools
                 hosts["top-large-2"].Add(two);
                 var max = Bar("top-max", "The royal procession");
                 max.Path.Use(() => new DemoPathRouter("Ribeira Palace", "Media"));
-                max.MaxOpacity = DemoMax;
                 hosts["top-max"].Add(max);
                 var hold = Bar("top-hold", "The Ribeira Palace");
-                hold.HoldPoint = DemoHold;
                 hosts["top-hold"].Add(hold);
+                ComponentGalleryOptions.TopBandPicks(max, hold); // the band's max and hold points a default is chosen from (Options)
                 var onboarding = new TsScreen(TsScreen.PaperForm) { name = "top-onboarding-host" };
                 onboarding.style.left = 0f;
                 onboarding.style.top = OnboardingAt;

@@ -10,7 +10,7 @@ namespace TileStories.Services
         public const string LayerName = "ts-demo-hand";
 
         private static readonly System.Collections.Generic.List<IconOp> Finger = IconPathRule.Parse(UiIcons.Of("hand"));
-        private const float FingerScale = DemoHandRule.Width / (40f * 0.44f);
+        private static float FingerScale => DemoHandRule.Width / (40f * 0.44f);
         private static readonly Vector2 FingerTip = new(9.36f, 2.32f);
 
         public bool HandShown { get; private set; }

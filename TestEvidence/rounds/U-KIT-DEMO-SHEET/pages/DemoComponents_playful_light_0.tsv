@@ -1,0 +1,37 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+DemoComponents_playful_light_0	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-light ts-style-balloons ts-accent-marigold ts-roundness-round ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-frames-gen ts-touch-tape ts-touch-post ts-touch-catdot	0	0	390	844	#F4F0E8FF	#00000000	0	-	0	0	0	0
+DemoComponents_playful_light_0	-	by-design	screen	wall	ts-glass-source	0	0	390	844	#00000000	#00000000	0	-	0	0	0	0
+DemoComponents_playful_light_0	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	10	66	370	56	#00000000	#00000000	0		4	1	1	0
+DemoComponents_playful_light_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-navbar__hi-face ts-surf ts-surf--size-m ts-surf--raised ts-surf--n1	171	50	48	48	#00000000	#00000000	0		6	1	1	0
+DemoComponents_playful_light_0	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	10	176	370	56	#00000000	#00000000	0		4	1	1	0
+DemoComponents_playful_light_0	-	kit-flat	screen	disc	ts-ibtn__disc ts-navbar__hi-face ts-surf ts-surf--size-round ts-surf--raised ts-surf--chosen ts-surf--n2	171	154	48	48	#00000000	#00000000	0		4	1	0	0
+DemoComponents_playful_light_0	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	10	276	370	56	#00000000	#00000000	0		4	1	1	0
+DemoComponents_playful_light_0	-	kit-flat	screen	face	ts-navbar__face ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	30	264	38	38	#00000000	#00000000	0		6	1	0	0
+DemoComponents_playful_light_0	-	by-design	screen	face-picture	ts-navbar__face-picture ts-mascot ts-mascot--explorer	30	264	38	38	#00000000	#00000000	0	-	0	0	0	0
+DemoComponents_playful_light_0	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--hue-about ts-surf--raised ts-surf--chosen ts-surf--n2	86	256	44	44	#00000000	#00000000	0		2	1	0	0
+DemoComponents_playful_light_0	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	10	361	370	56	#00000000	#00000000	0		4	1	1	0
+DemoComponents_playful_light_0	-	kit-flat	screen	face	ts-navbar__face ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	30	349	38	38	#00000000	#00000000	0		6	1	0	0
+DemoComponents_playful_light_0	-	by-design	screen	face-picture	ts-navbar__face-picture ts-mascot ts-mascot--explorer	30	349	38	38	#00000000	#00000000	0	-	0	0	0	0
+DemoComponents_playful_light_0	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--hue-visit ts-surf--raised ts-surf--chosen ts-surf--n2	304	341	44	44	#00000000	#00000000	0		2	1	0	0
+DemoComponents_playful_light_0	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	10	446	370	56	#00000000	#00000000	0		4	1	1	0
+DemoComponents_playful_light_0	-	kit-flat	screen	face	ts-navbar__face ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	30	434	38	38	#00000000	#00000000	0		6	1	0	0
+DemoComponents_playful_light_0	-	by-design	screen	face-picture	ts-navbar__face-picture ts-mascot ts-mascot--explorer	30	434	38	38	#00000000	#00000000	0	-	0	0	0	0
+DemoComponents_playful_light_0	-	kit-v8	screen	row	ts-subrow__row ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	10	515	370	175	#00000000	#00000000	0		4	1	1	0
+DemoComponents_playful_light_0	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--light	30	539	38	38	#00000000	#00000000	0		5	1	0	0
+DemoComponents_playful_light_0	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--light	112	539	38	38	#00000000	#00000000	0		4	1	0	0
+DemoComponents_playful_light_0	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--light	189	539	38	38	#00000000	#00000000	0		4	1	0	0
+DemoComponents_playful_light_0	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--light	249	539	38	38	#00000000	#00000000	0		4	1	0	0
+DemoComponents_playful_light_0	-	kit-flat	screen	periods	ts-subrow__periods ts-surf ts-surf--sunk ts-surf--size-m ts-surf--n2	22	610	346	66	#00000000	#00000000	0		5	1	0	0
+DemoComponents_playful_light_0	-	by-design	screen	dot	ts-status-dot ts-status-dot--stop ts-subrow__dot ts-status-dot--on	180	620	30	30	#1E3A8AFF	#67658AFF	0	-	0	0	0	0
+DemoComponents_playful_light_0	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	334	510	26	26	#00000000	#00000000	1		4	1	0	0
+DemoComponents_playful_light_0	-	by-design	screen	track	ts-progress__track ts-surf ts-surf--sunk ts-surf--size-s ts-inked ts-surf--n1	26	710	370	6	#00000000	#00000000	0		5	1	0	0
+DemoComponents_playful_light_0	-	by-design	screen	fill	ts-progress__fill ts-surf ts-surf--flat ts-surf--chosen ts-surf--size-s ts-inked ts-surf--n3	26	710	81	6	#00000000	#00000000	0		0	1	0	0
+DemoComponents_playful_light_0	-	kit-flat	screen	item-floor	ts-commands__floor ts-commands__floor--item ts-surf ts-surf--size-m ts-surf--sunk ts-surf--n1	18	722	354	48	#00000000	#00000000	0		5	1	0	0
+DemoComponents_playful_light_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	27	727	38	38	#00000000	#00000000	0		4	1	1	0
+DemoComponents_playful_light_0	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n2	84	724	44	44	#00000000	#00000000	0		2	1	0	0
+DemoComponents_playful_light_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	147	727	38	38	#00000000	#00000000	0		4	1	1	0
+DemoComponents_playful_light_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	325	727	38	38	#00000000	#00000000	0		4	1	1	0
+DemoComponents_playful_light_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	35	781	38	38	#00000000	#00000000	0		4	1	1	0
+DemoComponents_playful_light_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	129	781	38	38	#00000000	#00000000	0		4	1	1	0
+DemoComponents_playful_light_0	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	219	774	46	46	#00000000	#00000000	0		6	1	0	0
+DemoComponents_playful_light_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	317	781	38	38	#00000000	#00000000	0		4	1	1	0

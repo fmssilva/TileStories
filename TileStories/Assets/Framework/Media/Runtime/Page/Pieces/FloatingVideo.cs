@@ -16,7 +16,7 @@ namespace TileStories.Media
         public static void ResetStaticState() => Current = null;
 
         public TsPanel Root { get; }
-        public Image Frame { get; }
+        public VisualElement Frame { get; }
         public TsIconButton PlayKey { get; }
         public TsProgress Progress { get; }
         public TsText Time { get; }
@@ -25,11 +25,13 @@ namespace TileStories.Media
         private readonly IMediaVideo _video;
         private readonly MediaService _media;
         private readonly IVisualElementScheduledItem _clock;
+        private readonly Texture2D _poster;
 
         private FloatingVideo(VisualElement layer, IMediaVideo video, MediaService media, Texture2D poster)
         {
             _video = video;
             _media = media;
+            _poster = poster;
             var face = new TsFloatPlayer(poster, Toggle, () => Close(true), Reopen, AppWords.Get("md_key_play"), AppWords.Get("md_floating_close"));
             Root = face.Root;
             Frame = face.Frame;
@@ -74,7 +76,7 @@ namespace TileStories.Media
         private void Tick()
         {
             if (_video.Current == null || !_video.Current.Media || _video.State == MediaVideoState.Idle) { Close(false); return; }
-            Frame.image = _video.HasFrame ? _video.Texture : null;
+            TsMediaFrame.Video(Frame, _video.HasFrame ? _video.Texture : null, _poster);
             PlayKey.Icon = _video.State == MediaVideoState.Playing ? TsIcons.Pause : TsIcons.Play;
             float length = _video.Length;
             Progress.Value = length > 0f ? _video.Position / length : 0f;

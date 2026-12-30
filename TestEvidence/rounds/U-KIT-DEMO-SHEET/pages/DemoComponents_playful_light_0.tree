@@ -1,0 +1,212 @@
+# screen
+UIDocumentRootElement ComponentGallery-container
+  VisualElement
+    VisualElement level4
+      TsGlassSource wall
+      TsNavBar main-closed
+        VisualElement nav-bar-surface
+        VisualElement nav-bar-body
+        VisualElement nav-bar-row
+          TsPressable nav-bar-item-0
+            TsIcon
+            TsText "Explore"
+          TsPressable nav-bar-item-1
+            TsIcon
+            TsText "Guide"
+          TsPressable nav-bar-item-2
+            TsIcon
+            TsText "You"
+        TsIconButton nav-bar-hi
+          VisualElement disc
+            TsIcon
+          VisualElement hit
+      TsNavBar main-open
+        VisualElement nav-bar-surface
+        VisualElement nav-bar-body
+        VisualElement nav-bar-row
+          TsPressable nav-bar-item-0
+            TsIcon
+            TsText "Explore"
+          TsPressable nav-bar-item-1
+            TsIcon
+            TsText "Guide"
+          TsPressable nav-bar-item-2
+            TsIcon
+            TsText "You"
+        TsIconButton nav-bar-hi
+          VisualElement disc
+            TsIcon
+          VisualElement hit
+      TsNavBar card-about
+        VisualElement nav-bar-surface
+        VisualElement nav-bar-body
+        VisualElement nav-bar-row
+          TsPressable nav-bar-item-0
+            VisualElement face
+              VisualElement face-picture
+            TsText "Guide"
+          TsPressable nav-bar-item-1
+            TsIcon
+            TsText "About"
+          TsPressable nav-bar-item-2
+            TsIcon
+            TsText "Stories"
+          TsPressable nav-bar-item-3
+            TsIcon
+            TsText "Media"
+          TsPressable nav-bar-item-4
+            TsIcon
+            TsText "Games"
+          TsPressable nav-bar-item-5
+            TsIcon
+            TsText "Visit"
+        VisualElement nav-bar-disc-blur
+        TsIconButton nav-bar-disc
+          VisualElement disc
+            TsIcon
+          VisualElement hit
+      TsNavBar card-visit
+        VisualElement nav-bar-surface
+        VisualElement nav-bar-body
+        VisualElement nav-bar-row
+          TsPressable nav-bar-item-0
+            VisualElement face
+              VisualElement face-picture
+            TsText "Guide"
+          TsPressable nav-bar-item-1
+            TsIcon
+            TsText "About"
+          TsPressable nav-bar-item-2
+            TsIcon
+            TsText "Stories"
+          TsPressable nav-bar-item-3
+            TsIcon
+            TsText "Media"
+          TsPressable nav-bar-item-4
+            TsIcon
+            TsText "Games"
+          TsPressable nav-bar-item-5
+            TsIcon
+            TsText "Visit"
+        VisualElement nav-bar-disc-blur
+        TsIconButton nav-bar-disc
+          VisualElement disc
+            TsIcon
+          VisualElement hit
+      TsNavBar card-neutral
+        VisualElement nav-bar-surface
+        VisualElement nav-bar-body
+        VisualElement nav-bar-row
+          TsPressable nav-bar-item-0
+            VisualElement face
+              VisualElement face-picture
+            TsText "Guide"
+          TsPressable nav-bar-item-1
+            TsIcon
+            TsText "About"
+          TsPressable nav-bar-item-2
+            TsIcon
+            TsText "Stories"
+          TsPressable nav-bar-item-3
+            TsIcon
+            TsText "Media"
+          TsPressable nav-bar-item-4
+            TsIcon
+            TsText "Games"
+          TsPressable nav-bar-item-5
+            TsIcon
+            TsText "Visit"
+      SubRowView subrow
+        VisualElement row
+          SubRowArc
+          ScrollView subrow-slide
+            VisualElement unity-content-and-vertical-scroll-container
+              VisualElement unity-content-viewport
+                VisualElement unity-content-container
+                  VisualElement subs
+                    TsIconButton
+                      VisualElement disc
+                        TsIcon
+                      VisualElement hit
+                      TsText "Gallery"
+                    TsIconButton
+                      VisualElement disc
+                        TsIcon
+                      VisualElement hit
+                      TsText "Then & now"
+                    TsIconButton
+                      VisualElement disc
+                        TsIcon
+                      VisualElement hit
+                      TsText "3D"
+                    TsIconButton
+                      VisualElement disc
+                        TsIcon
+                      VisualElement hit
+                      TsText "360°"
+          VisualElement periods
+            VisualElement keys
+            VisualElement dots
+              VisualElement track
+                TsDivider track-line
+              TsPressable period-dot-0
+                VisualElement dot-cell
+                  TsStatusDot dot
+                VisualElement stop-line
+                  TsText "1128"
+              TsPressable period-dot-1
+                VisualElement dot-cell
+                  TsStatusDot dot
+                VisualElement stop-line
+                  TsText "1755"
+              TsPressable period-dot-2
+                VisualElement dot-cell
+                  TsStatusDot dot
+                VisualElement stop-line
+                  TsText "Today"
+          TsChevron subrow-close
+            TsIconButton button
+              VisualElement disc
+                TsIcon
+              VisualElement hit
+      TsCommandRows commands
+        TsProgress progress
+          VisualElement track
+            VisualElement fill
+        VisualElement item-floor
+          VisualElement item
+            TsIconButton commands-back10
+              VisualElement disc
+                TsIcon
+              VisualElement hit
+            TsIconButton commands-play
+              VisualElement disc
+                TsIcon
+              VisualElement hit
+            TsIconButton commands-fwd10
+              VisualElement disc
+                TsIcon
+              VisualElement hit
+            TsText commands-time "0:12 / 0:55"
+            TsIconButton commands-captions
+              VisualElement disc
+                TsIcon
+              VisualElement hit
+        VisualElement all-floor
+          VisualElement all
+            TsIconButton commands-slot-film
+              VisualElement disc
+                TsIcon
+              VisualElement hit
+            TsIconButton commands-slot-wand
+              VisualElement disc
+                TsIcon
+              VisualElement hit
+            TsIconButton commands-slot-map
+              VisualElement disc
+                TsIcon
+              VisualElement hit
+            TsIconButton commands-slot-expand
+              VisualElement disc
+                TsIcon
+              VisualElement hit

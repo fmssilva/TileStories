@@ -11,7 +11,6 @@ namespace TileStories.Guide
     public sealed class MascotJumpView
     {
         public const string Block = "mascot-jump";
-        private const long FrameMs = 16;
 
         private readonly MascotFigureView _figure = new() { name = "mascot-jump-figure" };
         private readonly TsComet _comet;
@@ -31,7 +30,7 @@ namespace TileStories.Guide
             _figure.style.position = Position.Absolute;
             _figure.style.display = DisplayStyle.None;
             Host.Add(_figure);
-            _tick = Host.schedule.Execute(Step).Every(FrameMs);
+            _tick = TsClock.Tick(Host, Step);
             _tick.Pause();
         }
 
@@ -130,7 +129,7 @@ namespace TileStories.Guide
             {
                 float e = DemoHandRule.InOutCubic(u);
                 at = Bezier(e);
-                scale = e < 0.5f ? Mathf.Lerp(1f, MascotPresence.MidScale, e * 2f) : Mathf.Lerp(MascotPresence.MidScale, 0.3f, (e - 0.5f) * 2f);
+                scale = e < 0.5f ? Mathf.Lerp(1f, MascotPresence.MidScale, e * 2f) : Mathf.Lerp(MascotPresence.MidScale, MascotPresence.EndScale, (e - 0.5f) * 2f);
                 alpha = e < 0.8f ? 1f : 1f - (e - 0.8f) / 0.2f;
                 _comet.Add(at);
             }

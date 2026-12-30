@@ -1,0 +1,174 @@
+# screen
+UIDocumentRootElement ComponentGallery-container
+  VisualElement
+    VisualElement level3
+      TsGlassSource wall
+      VisualElement top-band
+      TsIconButton top-close
+        VisualElement disc
+          TsIcon
+        VisualElement hit
+      TsText top-title "The Ribeira Palace"
+      TsIconButton top-map
+        VisualElement disc
+          TsIcon
+        VisualElement hit
+      TsIconButton top-more
+        VisualElement disc
+          TsIcon
+        VisualElement hit
+      TsField search
+        VisualElement box
+          TsIcon glass
+          TextField input
+            TextInput unity-text-input
+              TextElement
+          VisualElement tools
+      TsIconButton settings
+        VisualElement disc
+          TsIcon
+        VisualElement hit
+      TsIconButton scan
+        VisualElement disc
+          TsIcon
+        VisualElement hit
+      VisualElement panel
+        TsText panel-title "— Media"
+        VisualElement filters
+          TsSegmented segmented
+            TsPressable segment-0
+              TsIcon check
+              TsText words "Grid"
+            TsPressable segment-1
+              TsText words "Timeline"
+          TsField field
+            VisualElement box
+              VisualElement tools
+              VisualElement words-box
+                TsText words "<b>All</b> · 12"
+              TsIcon filter
+          TsIconButton kind-chosen
+            VisualElement disc
+              TsIcon
+            VisualElement hit
+            TsText "All"
+          TsIconButton kind
+            VisualElement disc
+              TsIcon
+            VisualElement hit
+            TsText "3D"
+          TsIconButton kind
+            VisualElement disc
+              TsIcon
+            VisualElement hit
+            TsText "360°"
+          TsIconButton kind
+            VisualElement disc
+              TsIcon
+            VisualElement hit
+            TsText "Animations"
+          TsIconButton kind
+            VisualElement disc
+              TsIcon
+            VisualElement hit
+            TsText "Then & now"
+          VisualElement timeline
+            VisualElement era
+              TsText "MEDIEVAL"
+            VisualElement era
+              TsText "THE PALACE"
+            VisualElement era
+              TsText "POMBALINE"
+            VisualElement era
+              TsText "MODERN"
+            TsDivider divider
+            TsStatusDot point
+            TsText word "1128"
+            TsStatusDot point
+            TsText word "1700"
+            TsStatusDot point-chosen
+            TsText word "1755"
+            TsStatusDot point
+            TsText word "1800"
+            TsStatusDot point
+            TsText word "Today"
+            VisualElement day
+              TsChevron chevron-path
+                TsIconButton button
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+              TsText day-title "1 November 1755 · 4"
+              TsDivider divider
+              TsStatusDot point
+              TsText word "9:40"
+              TsStatusDot point-chosen
+              TsText word "10:00"
+              TsStatusDot point
+              TsText word "11:00"
+              TsStatusDot point
+              TsText word "2 Nov"
+          TsButton order
+            TsIcon
+            TsText words "Story order"
+          TsText count "12 shown"
+          TsChevron chevron
+            TsIconButton button
+              VisualElement disc
+                TsIcon
+              VisualElement hit
+      VisualElement notice
+        TsStatusDot notice-dot
+          TsIcon mark
+        TsText notice-title "You're offline"
+        TsText notice-body "The wall still works."
+        TsButton notice-ok
+          TsText words "OK"
+      VisualElement live
+        TsLiveGround lights
+          VisualElement live-ground-field
+            VisualElement live-blob-0
+            VisualElement live-blob-1
+            VisualElement live-blob-2
+          VisualElement live-ground-frost
+        TsAvatarButton azu
+          VisualElement ring
+          VisualElement disc
+            VisualElement face
+        TsText live-eyebrow "Showing you"
+        TsText live-title "The tall tower was its T"
+        TsChevron live-chevron
+          TsIconButton button
+            VisualElement disc
+              TsIcon
+            VisualElement hit
+      VisualElement navbar
+        TsAvatarButton nav-guide
+          VisualElement ring
+          VisualElement disc
+            VisualElement face
+        TsIconButton nav-item
+          VisualElement disc
+            TsIcon
+          VisualElement hit
+          TsText "About"
+        TsIconButton nav-item
+          VisualElement disc
+            TsIcon
+          VisualElement hit
+          TsText "Stories"
+        TsIconButton nav-chosen
+          VisualElement disc
+            TsIcon
+          VisualElement hit
+          TsText "Media"
+        TsIconButton nav-item
+          VisualElement disc
+            TsIcon
+          VisualElement hit
+          TsText "Games"
+        TsIconButton nav-item
+          VisualElement disc
+            TsIcon
+          VisualElement hit
+          TsText "Visit"

@@ -1,0 +1,12 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+card_full_stories_premium_light	-	kit-flat	screen	poi-card	ts-sheet ts-sheet--stops ts-sheet--paper ts-card ts-theme-default poi-card ts-topbar-host poi-card--flow-head poi-card--bar-bottom poi-card--piece-over-hero	0	0	390	844	#00000000	#6F665AFF	1	-	0	0	0	0
+card_full_stories_premium_light	-	by-design	screen	poi-card-stack	unity-scroll-view unity-scroll-view--scroll unity-scroll-view--vertical ts-scroll poi-card__stack ts-sheet__paper ts-sheet__paper--worn poi-card__stack--open	0	1	390	843	#00000000	#00000000	0		0	0	0	0
+card_full_stories_premium_light	-	kit-flat	screen		ts-panel ts-panel--nested ts-surface ts-surface--nested ts-surface--size-m ts-surface--hand	24	177	342	158	#00000000	#D9D2C6FF	0	nested	0	0	1	0
+card_full_stories_premium_light	-	kit-flat	screen	disc	ts-avbtn__disc ts-glass-face	40	193	44	44	#00000000	#1E3A8AFF	2		0	0	0	0
+card_full_stories_premium_light	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	10	768	370	56	#00000000	#00000000	0		4	1	1	0
+card_full_stories_premium_light	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--chosen ts-surf--n2 ts-surf--hue-stories	144	748	44	44	#00000000	#00000000	0		2	1	0	0
+card_full_stories_premium_light	-	by-design	screen	nav-bar-guide	unity-text-element ts-avbtn ts-avbtn--cta ts-avbtn--s poi-card-nav__guide	27	754	44	44	#00000000	#00000000	0	cta	4	0	0	0
+card_full_stories_premium_light	-	kit-flat	screen	disc	ts-avbtn__disc ts-glass-face	27	754	44	44	#00000000	#00000000	0		0	0	0	0
+card_full_stories_premium_light	-	by-design	screen	face	ts-avbtn__face ts-mascot ts-mascot--explorer	27	757	44	58	#00000000	#00000000	0	-	0	0	0	0
+card_full_stories_premium_light	-	kit-flat	screen	badge	ts-avbtn__badge	55	782	20	20	#F2B544FF	#F8F6F2FF	2	-	0	0	0	1
+card_full_stories_premium_light	-	kit-flat	screen	ts-topbar-top	ts-topbar__top ts-surf-top	0	0	390	69	#00000000	#00000000	0		0	0	0	0

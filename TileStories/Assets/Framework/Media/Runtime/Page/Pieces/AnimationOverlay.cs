@@ -95,14 +95,14 @@ namespace TileStories.Media
         {
             row.Clear();
             PlayKey = new TsIconButton(TsIcons.Pause, clicked: Toggle) { Act = TsIconButton.MainAct, Lead = true, name = "key-play", tooltip = AppWords.Get("md_key_play"), focusable = false };
-            PlayKey.AddToClassList(TsCommandRows.KeyClass);
+            TsCommandRows.Key(PlayKey);
             row.Add(PlayKey);
             Progress = new TsSlider("", 0f) { name = "progress", ValueHidden = true };
-            Progress.AddToClassList(TsCommandRows.GrowClass);
+            TsCommandRows.Grow(Progress);
             Progress.Track.RegisterValueChangedCallback(e => Seek(e.newValue * Length));
             row.Add(Progress);
             Time = new TsText("", "caption") { name = "time", pickingMode = PickingMode.Ignore };
-            Time.AddToClassList(TsCommandRows.TimeClass);
+            TsCommandRows.TimeWords(Time);
             row.Add(Time);
             int styles = Record?.animation?.styles?.Count ?? 0;
             StyleKey = new TsButton(AppWords.Get("md_style")) { Act = TsButton.SecondaryAct, Minor = true, name = "key-style", Icon = TsIcons.Style };

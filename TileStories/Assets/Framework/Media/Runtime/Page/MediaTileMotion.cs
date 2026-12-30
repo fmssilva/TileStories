@@ -10,8 +10,6 @@ namespace TileStories.Media
 {
     public sealed class MediaTileMotion
     {
-        private const long TickMs = 33;
-
         public MediaTileView Tile { get; }
         public MediaTileMotionRule.Motion Motion { get; }
         public string Kind { get; }
@@ -87,7 +85,11 @@ namespace TileStories.Media
             }
             Resized(null);
             Render();
-            if (Motion != MediaTileMotionRule.Motion.Still) _tick = tile.Root.schedule.Execute(t => Tick(t.deltaTime / 1000f)).Every(TickMs);
+            if (Motion != MediaTileMotionRule.Motion.Still)
+            {
+                float last = Time.unscaledTime;
+                _tick = TsClock.Tick(tile.Root, () => { float now = Time.unscaledTime; Tick(now - last); last = now; }, paint: true);
+            }
         }
 
         public void Stop()

@@ -5,42 +5,34 @@ namespace TileStories.Card
 {
     // A section's opener (_3.3 P4.4c1, R11, R10.7; R17.5's shared "Section Opener" component): the family's FILLED pill -- its icon, its
     // name in the display face, one meta line ("4 blocks · 9 min") -- and a full-width line in the same colour. Not sticky, not a button:
-    // it names the chapter the sheet holds. Host-agnostic (R15.2): it knows no sheet, scroll or controller -- it draws what Show is given,
-    // its colours painted from the theme BY NAME (NavTint: the family's fill, the ink on it), so a mode switch repaints it. Its look is
-    // PoiCard.uss (.card-section-opener*); built to move into Runtime/UI/Components when the components land (S2).
+    // it names the chapter the sheet holds. Host-agnostic (R15.2): it knows no sheet, scroll or controller -- it draws what Show is given.
+    // The pill is the kit's TsBadge filled in the family's token (Fill: face in the token, words and icon in its "-ink"), the meta a TsText
+    // in that ink, the line a kit TsDivider in the token; the kit repaints them on a mode switch. PoiCard.uss places them only.
     public sealed class SectionOpenerView
     {
         public const string RootClass = "card-section-opener";
 
         public VisualElement Root { get; }
-        public VisualElement Pill { get; }
-        public VisualElement Icon { get; }
-        public Label Name { get; }
-        public Label Meta { get; }
-        public VisualElement Line { get; }
-
-        private readonly NavTint _tint;
+        public TsBadge Pill { get; }
+        public TsIcon Icon => Pill.Q<TsIcon>("check");
+        public Label Name => Pill.Text;
+        public TsText Meta { get; }
+        public TsDivider Line { get; }
 
         public SectionOpenerView()
         {
             Root = new VisualElement { name = "card-section-opener", pickingMode = PickingMode.Ignore };
             Root.AddToClassList(RootClass);
-            Pill = new VisualElement { name = "card-section-opener-pill", pickingMode = PickingMode.Ignore };
+            Pill = new TsBadge { name = "card-section-opener-pill" };
             Pill.AddToClassList(RootClass + "__pill");
-            Icon = CardIconKeys.Slot();
-            Icon.AddToClassList(RootClass + "__icon");
-            Name = new TsText { name = "card-section-opener-name", pickingMode = PickingMode.Ignore };
-            Name.AddToClassList(RootClass + "__name");
+            Pill.Text.AddToClassList(RootClass + "__name");
             Meta = new TsText { name = "card-section-opener-meta", pickingMode = PickingMode.Ignore };
             Meta.AddToClassList(RootClass + "__meta");
-            Line = new VisualElement { name = "card-section-opener-line", pickingMode = PickingMode.Ignore };
+            Line = new TsDivider { name = "card-section-opener-line", pickingMode = PickingMode.Ignore };
             Line.AddToClassList(RootClass + "__line");
-            Pill.Add(Icon);
-            Pill.Add(Name);
             Pill.Add(Meta);
             Root.Add(Pill);
             Root.Add(Line);
-            _tint = new NavTint(Root);
         }
 
         // An opener with no words (the tabs layout): only the family's coloured line -- an icon alone on a pill read as a stray badge
@@ -51,21 +43,16 @@ namespace TileStories.Card
         // words, CardLayoutRule.OpenerShowsWords)
         public void Show(string iconKey, string colorToken, string name, string meta)
         {
-            CardIconKeys.Set(Icon, iconKey);
+            Pill.Icon = CardIconKeys.KitKeyOf(iconKey);
             bool lineOnly = string.IsNullOrEmpty(name);
             Root.EnableInClassList(LineOnlyClass, lineOnly);
             Pill.style.display = lineOnly ? DisplayStyle.None : DisplayStyle.Flex;
-            Name.text = name ?? "";
-            Name.style.display = Name.text.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
+            Pill.Words = name ?? "";
             Meta.text = meta ?? "";
             Meta.style.display = Meta.text.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
-            string ink = SectionSheetRule.InkOf(colorToken);
-            _tint.Clear();
-            _tint.Fill(Pill, colorToken);
-            _tint.Fill(Line, colorToken);
-            _tint.Icon(Icon, ink);
-            _tint.Ink(Name, ink);
-            _tint.Ink(Meta, ink);
+            Pill.Fill = colorToken;
+            Meta.Ink = SectionSheetRule.InkOf(colorToken);
+            Line.Ink = colorToken;
         }
     }
 }

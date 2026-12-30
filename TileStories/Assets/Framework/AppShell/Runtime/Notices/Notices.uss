@@ -10,4 +10,3 @@
     align-items: flex-start;
 }
 .app-notices__item { max-width: 100%; margin-bottom: var(--ts-space-2); }
-.app-notices__item.ts-message--wide { align-self: stretch; }

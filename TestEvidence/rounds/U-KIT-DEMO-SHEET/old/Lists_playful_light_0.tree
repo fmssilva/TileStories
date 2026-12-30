@@ -1,0 +1,89 @@
+# screen
+UIDocumentRootElement ComponentGallery-container
+  VisualElement
+    ScrollView
+      VisualElement unity-content-and-vertical-scroll-container
+        VisualElement unity-content-viewport
+          VisualElement unity-content-container
+            VisualElement
+              TsText "Lists and messages"
+              TsText "Badge and tag"
+              VisualElement
+                TsBadge
+                  TsText words "Then"
+                TsBadge
+                  TsText words "3D"
+              TsText "Progress"
+              TsProgress
+                VisualElement track
+                  VisualElement fill
+              TsProgress
+                VisualElement segments
+                  VisualElement
+                  VisualElement
+                  VisualElement
+                  VisualElement
+              TsText "Chip row"
+              TsText "Scrolls: the far edge fa"
+              TsChipRow
+                ScrollView scroll
+                  VisualElement unity-content-and-vertical-scroll-container
+                    VisualElement unity-content-viewport
+                      VisualElement unity-content-container
+                        TsChip
+                          TsIcon check
+                          TsText words "Story"
+                          VisualElement hit
+                        TsChip
+                          TsText words "Media"
+                          VisualElement hit
+                        TsChip
+                          TsText words "Guides"
+                          VisualElement hit
+                        TsChip
+                          TsText words "Play"
+                          VisualElement hit
+                        TsChip
+                          TsText words "Visit"
+                          VisualElement hit
+                        TsChip
+                          TsText words "History"
+                          VisualElement hit
+                        TsChip
+                          TsText words "Family"
+                          VisualElement hit
+                        TsChip
+                          TsText words "Art"
+                          VisualElement hit
+                        TsChip
+                          TsText words "Who built it?"
+                          VisualElement hit
+                        TsChip
+                          TsText words "Why here?"
+                          VisualElement hit
+                VisualElement fade
+              TsText "Fits: no fade"
+              TsChipRow
+                ScrollView scroll
+                  VisualElement unity-content-and-vertical-scroll-container
+                    VisualElement unity-content-viewport
+                      VisualElement unity-content-container
+                        TsChip
+                          TsIcon check
+                          TsText words "Story"
+                          VisualElement hit
+                        TsChip
+                          TsText words "Media"
+                          VisualElement hit
+              TsText "Wraps (F7)"
+              TsChipRow
+                VisualElement wrap
+                  TsChip
+                    TsText words "Who built it?"
+                    VisualElement hit
+                  TsChip
+                    TsText words "Why here?"
+                    VisualElement hit
+                  TsChip
+                    TsText words "When did it fall?"
+                    VisualElement hit

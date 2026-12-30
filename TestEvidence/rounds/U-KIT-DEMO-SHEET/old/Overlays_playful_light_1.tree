@@ -1,0 +1,70 @@
+# screen
+UIDocumentRootElement ComponentGallery-container
+  VisualElement
+    ScrollView
+      VisualElement unity-content-and-vertical-scroll-container
+        VisualElement unity-content-viewport
+          VisualElement unity-content-container
+            VisualElement
+              TsText "Overlays"
+              TsText "Top bar"
+              TsText "On a page: large title, "
+              VisualElement
+                TsPanelBar
+                  TsTopBar ts-topbar
+                    VisualElement ts-topbar-top
+                    VisualElement ts-topbar-row
+                      TsIconButton
+                        VisualElement disc
+                          TsIcon
+                        VisualElement hit
+                      VisualElement ts-topbar-head
+                      TsIconButton
+                        VisualElement disc
+                          TsIcon
+                        VisualElement hit
+                    TsText ts-topbar-large "Ribeira Palace"
+                TsText "For about 250 years the "
+              TsText "Over a picture: its butt"
+              VisualElement
+                VisualElement
+                TsPanelBar
+                  TsTopBar ts-topbar
+                    VisualElement ts-topbar-top
+                    VisualElement ts-topbar-row
+                      TsIconButton
+                        VisualElement disc
+                          TsIcon
+                        VisualElement hit
+                      VisualElement ts-topbar-head
+                      TsIconButton
+                        VisualElement disc
+                          TsIcon
+                        VisualElement hit
+              TsText "Sheet at Half, with its "
+              VisualElement
+                VisualElement
+                TsSheet
+                  VisualElement surface
+                    TsGrabber grabber
+                      VisualElement bar
+                    TsTopBar head
+                      VisualElement ts-topbar-row
+                        VisualElement ts-topbar-head
+                          TsText ts-topbar-heading "Ribeira Palace"
+                          TsText ts-topbar-subtitle "Royal · lost in 1755"
+                        TsIconButton ts-topbar-close
+                          VisualElement disc
+                            TsIcon
+                          VisualElement hit
+                    VisualElement body
+                      TsListRow
+                        TsIcon
+                        VisualElement text
+                          TsText words "Stories"
+                        TsIcon
+                      TsListRow
+                        TsIcon
+                        VisualElement text
+                          TsText words "Tours"
+                        TsIcon

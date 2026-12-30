@@ -72,7 +72,7 @@ namespace TileStories.DevTools
             var stage = Stage(backdrop, "tpl-ar");
             var screen = new TsScreen(TsScreen.OverForm) { name = "tpl-ar-screen" };
             Wear(screen, Head("The Ribeira Palace", false, true));
-            var dock = new TsSheet(true) { name = "tpl-ar-dock", BlockCm = _ => 6f };
+            var dock = new TsSheet(true) { name = "tpl-ar-dock" };
             dock.Seat(new TsListRow("Lights on at dusk", "0:20" + Dot + "loops") { Picture = backdrop }, ComponentGallerySheet.MediaLine("tpl-ar"));
             screen.Dock = dock;
             stage.Add(screen);

@@ -1,0 +1,172 @@
+# screen
+UIDocumentRootElement ComponentGallery-container
+  VisualElement
+    ScrollView
+      VisualElement unity-content-and-vertical-scroll-container
+        VisualElement unity-content-viewport
+          VisualElement unity-content-container
+            VisualElement
+              TsText "Effects: each role, 5 fr"
+              VisualElement
+                TsText "Enter · content: Bounce "
+                VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+              VisualElement
+                TsText "Enter · panel: Bounce fr"
+                VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+              VisualElement
+                TsText "Enter · list: Alternate "
+                VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+              VisualElement
+                TsText "Exit: Shrink away (draft"
+                VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+              VisualElement
+                TsText "Press: Lip down (draft)"
+                VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+              VisualElement
+                TsText "Attention: Wiggle (draft"
+                VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+              VisualElement
+                TsText "Page open · close: Pop p"
+                VisualElement
+                  VisualElement
+                    VisualElement
+                    VisualElement
+                      VisualElement
+                  VisualElement
+                    VisualElement
+                    VisualElement
+                      VisualElement
+                  VisualElement
+                    VisualElement
+                    VisualElement
+                      VisualElement
+                  VisualElement
+                    VisualElement
+                    VisualElement
+                      VisualElement
+                  VisualElement
+                    VisualElement
+                    VisualElement
+              VisualElement
+                TsText "Carousel turn: Card deck"
+                VisualElement
+                  VisualElement
+                    VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                    VisualElement
+              VisualElement
+                TsText "Parallax: Parallax soft "
+                VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+              VisualElement
+                TsText "Celebration: Confetti po"
+                VisualElement
+                  VisualElement
+                    VisualElement
+                      Layer
+                        VisualElement check
+                          TsIcon check-mark
+                  VisualElement
+                    VisualElement
+                      Layer
+                        VisualElement check
+                          TsIcon check-mark
+                  VisualElement
+                    VisualElement
+                      Layer
+                        VisualElement check
+                          TsIcon check-mark
+                  VisualElement
+                    VisualElement
+                      Layer
+                        VisualElement check
+                          TsIcon check-mark
+                  VisualElement
+                    VisualElement
+            VisualElement
+              TsText "Sound and haptic"
+              TsText "Tap sound: Pop (draft)"
+              TsText "Open sound: Boop (draft)"
+              TsText "Success sound: Reward ch"
+              TsText "Press haptic: Light"
+              TsText "Success haptic: Reward"

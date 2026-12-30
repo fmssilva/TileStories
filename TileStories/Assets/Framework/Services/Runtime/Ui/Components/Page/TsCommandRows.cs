@@ -126,6 +126,13 @@ namespace TileStories.Services
             return Progress;
         }
 
+        // The doors for a client's own command parts (a key, the main key, a time row, the part that grows, the time words): the rows
+        // place them; no client puts the rows' inner classes by hand.
+        public static T Key<T>(T key, bool main = false) where T : VisualElement { key.AddToClassList(KeyClass); key.EnableInClassList(MainKeyClass, main); return key; }
+        public static T TimeRow<T>(T row, bool on = true) where T : VisualElement { row.EnableInClassList(TimeRowClass, on); return row; }
+        public static T Grow<T>(T part) where T : VisualElement { part.AddToClassList(GrowClass); return part; }
+        public static T TimeWords<T>(T words) where T : VisualElement { words.AddToClassList(TimeClass); return words; }
+
         public T AddSlot<T>(T command) where T : VisualElement
         {
             command.AddToClassList(Block + "__slot");

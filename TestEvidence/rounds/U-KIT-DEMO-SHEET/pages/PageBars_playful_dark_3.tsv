@@ -1,0 +1,20 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+PageBars_playful_dark_3	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-dark ts-style-balloons ts-accent-marigold ts-roundness-round ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-frames-gen ts-touch-tape ts-touch-post ts-touch-catdot	0	0	390	844	#10173AFF	#00000000	0	-	0	0	0	0
+PageBars_playful_dark_3	-	off	screen		cg-frame cg-shot cg-shot--tall cg-shot--top	16	-202	358	360	#10173AFF	#3C3A37FF	1	-	0	0	0	0
+PageBars_playful_dark_3	-	by-design	screen	cg-scroll-over-0-screen	ts-screen ts-screen--paper	17	-201	356	358	#182050FF	#00000000	0	-	0	0	0	0
+PageBars_playful_dark_3	-	by-design	screen	ts-page-next	unity-text-element ts-page-link ts-page-link--end	33	67	324	60	#00000000	#8F8DB8FF	0	-	0	0	0	0
+PageBars_playful_dark_3	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	303	79	36	36	#00000000	#00000000	0		3	1	0	0
+PageBars_playful_dark_3	-	off	screen		cg-frame cg-shot cg-shot--tall cg-shot--top	16	170	358	360	#10173AFF	#3C3A37FF	1	-	0	0	0	0
+PageBars_playful_dark_3	-	by-design	screen	cg-scroll-over-1-screen	ts-screen ts-screen--paper	17	171	356	358	#182050FF	#00000000	0	-	0	0	0	0
+PageBars_playful_dark_3	-	by-design	screen	ts-page-previous	unity-text-element ts-page-link ts-page-foot__card	33	379	324	60	#00000000	#8F8DB8FF	0	-	0	0	0	0
+PageBars_playful_dark_3	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	51	391	36	36	#00000000	#00000000	0		3	1	0	0
+PageBars_playful_dark_3	-	by-design	screen	ts-page-next	unity-text-element ts-page-link ts-page-link--end	33	439	324	60	#00000000	#8F8DB8FF	0	-	0	0	0	0
+PageBars_playful_dark_3	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	303	451	36	36	#00000000	#00000000	0		3	1	0	0
+PageBars_playful_dark_3	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	31	177	36	36	#00000000	#00000000	0		3	1	1	0
+PageBars_playful_dark_3	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	323	177	36	36	#00000000	#00000000	0		3	1	1	0
+PageBars_playful_dark_3	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	33	232	54	36	#00000000	#00000000	0		3	1	1	0
+PageBars_playful_dark_3	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter ts-chip--on ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n2 ts-inked	95	232	222	36	#00000000	#00000000	0		1	1	1	0
+PageBars_playful_dark_3	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	325	232	54	36	#00000000	#00000000	0		3	1	1	0
+PageBars_playful_dark_3	-	by-design	screen		cg-pic	16	650	358	220	#00000000	#00000000	0	-	0	0	0	0
+PageBars_playful_dark_3	-	kit-flat	screen	surface	ts-sheet ts-sheet--dock ts-sheet--no-row	16	681	358	189	#020414E0	#3C3A37FF	0		0	1	0	0
+PageBars_playful_dark_3	-	by-design	screen	demo-printed-picture	unity-image ts-stage	16	650	358	220	#00000000	#00000000	0	-	0	0	0	0

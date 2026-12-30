@@ -57,6 +57,7 @@ namespace TileStories.Services
         {
             name = "ts-topbar";
             AddToClassList(RootClass);
+            AddToClassList(TsSurface.ChromeClass);
             AddToClassList(TsIconButton.NoIconLabelsClass);
             _top.AddToClassList(TopBandClass);
             TsSurface.Top(_top);
@@ -576,10 +577,25 @@ namespace TileStories.Services
         {
             row?.AddToClassList(SearchClass);
             field?.AddToClassList(SearchClass + "-field");
+            if (field != null) field.Context = "chrome"; // the search row is chrome: its field wears the chrome face (the kit's, never the caller's)
             foreach (var part in trailing) part?.AddToClassList(SearchClass + "-disc");
         }
 
         public const string SearchWorldClass = SearchClass + "--world";
+
+        // A part that hosts a top bar and is not a TsScreen or a sheet (the card's flow sheet): the bar reads its host's top there.
+        public static T HostOn<T>(T host) where T : VisualElement
+        {
+            host.AddToClassList(HostClass);
+            return host;
+        }
+
+        // The search row with no bar over it, over the wall or the camera (the home): the kit marks it over the world (no chrome step).
+        public static void WearSearchOverWorld(VisualElement row)
+        {
+            row.AddToClassList(SearchWorldClass);
+            row.AddToClassList(TsSurface.OverWorldClass);
+        }
 
         public bool TitleIn { get => !Title.ClassListContains(TitleOutClass); set { Title.EnableInClassList(TitleOutClass, !value); ShowCapsule(); } }
 
@@ -606,9 +622,9 @@ namespace TileStories.Services
             return true;
         }
 
-        public static TsIconButton Slot(string icon, string size = "s", Action clicked = null)
+        public static TsIconButton Slot(string icon, Action clicked = null)
         {
-            var button = new TsIconButton(icon, size: size, clicked: () => clicked?.Invoke());
+            var button = new TsIconButton(icon, clicked: () => clicked?.Invoke()) { Minor = true };
             button.AddToClassList(RootClass + "__button");
             button.Context = TsIconButton.InHead;
             button.HeadPick = ButtonStateRule.NoFace;
@@ -657,22 +673,24 @@ namespace TileStories.Services
             foreach (var t in _trail) if (t is TsIconButton b) yield return b;
         }
 
-        public void SetLook(bool title, bool capsule)
+        // Whether the page shows its title in the bar (content: a card at Half shows none, its hero names it).
+        public void ShowTitle(bool shown)
         {
-            _titleShown = title;
-            _pathCapsule = capsule;
+            _titleShown = shown;
             ShowCapsule();
+        }
+
+        // The bar's place: its path lies over a picture (a card at Half over its hero), so the path rides as the capsule there.
+        public bool PathOnPicture
+        {
+            get => _pathCapsule;
+            set { _pathCapsule = value; ShowCapsule(); }
         }
 
         public void SetEnd(bool back, bool down)
         {
             Back.style.display = BackChevron.style.display = back ? DisplayStyle.Flex : DisplayStyle.None;
             Down.style.display = DownChevron.style.display = down && !back ? DisplayStyle.Flex : DisplayStyle.None;
-        }
-
-        // Demo = app (U-KIT-LAYERS W3): the head's discs keep the kit default (Slot's size); the size asked is not applied.
-        public void SetDiscs(string size)
-        {
         }
 
         public void SetNames(string close, string back)

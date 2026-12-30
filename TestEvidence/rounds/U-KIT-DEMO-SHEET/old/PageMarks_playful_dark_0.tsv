@@ -1,0 +1,15 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+PageMarks_playful_dark_0	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-dark ts-style-balloons ts-accent-marigold ts-roundness-round ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-frames-gen ts-touch-tape ts-touch-post ts-touch-catdot	0	0	390	844	#10173AFF	#00000000	0	-	0	0	0	0
+PageMarks_playful_dark_0	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	24	53	36	36	#00000000	#00000000	0		3	1	0	0
+PageMarks_playful_dark_0	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	85	53	36	36	#00000000	#00000000	0		3	1	0	0
+PageMarks_playful_dark_0	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--light	156	53	36	36	#00000000	#00000000	0		3	1	0	0
+PageMarks_playful_dark_0	-	by-design	screen		cg-pic	16	211	358	220	#00000000	#00000000	0	-	0	0	0	0
+PageMarks_playful_dark_0	-	by-design	screen	disc	unity-text-element unity-label ts-type ts-type--caption ts-type--weight-bold ts-type--align-center ts-pointmarker__disc	74	263	28	28	#B25143FF	#FFFFFFFF	2	-	0	0	0	0
+PageMarks_playful_dark_0	-	by-design	screen	disc	unity-text-element unity-label ts-type ts-type--caption ts-type--weight-bold ts-type--align-center ts-pointmarker__disc	181	318	28	28	#2F7B5DFF	#FFFFFFFF	2	-	0	0	0	0
+PageMarks_playful_dark_0	-	by-design	screen	disc	unity-text-element unity-label ts-type ts-type--caption ts-type--weight-bold ts-type--align-center ts-pointmarker__disc	288	274	28	28	#3071B5FF	#FFFFFFFF	2	-	0	0	0	0
+PageMarks_playful_dark_0	-	by-design	screen		cg-pic	16	533	358	220	#00000000	#00000000	0	-	0	0	0	0
+PageMarks_playful_dark_0	-	by-design	screen	disc	unity-text-element unity-label ts-type ts-type--caption ts-type--weight-bold ts-type--align-center ts-pointmarker__disc	66	585	28	28	#B25143FF	#FFFFFFFF	2	-	0	0	0	0
+PageMarks_playful_dark_0	-	by-design	screen	disc	unity-text-element unity-label ts-type ts-type--caption ts-type--weight-bold ts-type--align-center ts-pointmarker__disc	271	601	28	28	#2F7B5DFF	#FFFFFFFF	2	-	0	0	0	0
+PageMarks_playful_dark_0	-	by-design	screen	disc	unity-text-element unity-label ts-type ts-type--caption ts-type--weight-bold ts-type--align-center ts-pointmarker__disc	306	679	28	28	#3071B5FF	#FFFFFFFF	2	-	0	0	0	0
+PageMarks_playful_dark_0	-	off	screen		cg-frame	16	837	358	233	#10173AFF	#3C3A37FF	1	-	0	0	0	0
+PageMarks_playful_dark_0	-	kit-v8	screen	pill	ts-badge ts-badge--soon ts-pill ts-pill--round ts-empty__pill ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	17	838	134	27	#93B5EE29	#93B5EEFF	0		3	1	1	0

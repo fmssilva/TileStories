@@ -1,0 +1,74 @@
+# screen
+UIDocumentRootElement ComponentGallery-container
+  VisualElement
+    VisualElement level4
+      TsGlassSource wall
+      TsNotice notice-ok
+        TsStatusDot status
+          TsIcon mark
+        VisualElement text
+          TsText words "You're offline"
+          TsText sub "The wall still works."
+        VisualElement actions
+          TsButton act-0
+            TsText words "<u>OK</u>"
+      TsNotice notice-close
+        TsStatusDot status
+          TsIcon mark
+        VisualElement text
+          TsText words "Back online"
+          TsText sub "And what waited was sent"
+        TsIconButton close
+          VisualElement disc
+            TsIcon
+          VisualElement hit
+      TsNotice notice-two
+        TsStatusDot status
+          TsIcon mark
+        VisualElement text
+          TsText words "Lost the wall"
+          TsText sub "Step back and point at t"
+        VisualElement actions
+          TsButton act-0
+            TsText words "Use the wall photo"
+          TsButton act-1
+            TsText words "Try again"
+      TsNotice notice-info
+        TsStatusDot status
+          TsIcon mark
+        VisualElement text
+          TsText words "Take the visit with you?"
+          TsText sub "50 MB · every picture an"
+        VisualElement actions
+          TsButton act-0
+            TsText words "Not now"
+          TsButton act-1
+            TsText words "Download"
+      TsNotice toast
+        VisualElement text
+          TsText words "Saved to your visit"
+      TsScreen transfer-paper
+      TsTransfer transfer-0
+        VisualElement transfer-head
+          TsIcon transfer-glyph
+          TsText transfer-title "Downloads"
+        TsListRow transfer-row
+          VisualElement text
+            TsText words "The visit · 50 MB"
+            TsText "Not on your phone yet"
+          TsButton transfer-action
+            TsText words "Download"
+        TsDivider transfer-divider
+        TsText transfer-note "Every picture, 3D and so"
+      TsTransfer transfer-1
+        VisualElement transfer-head
+          TsIcon transfer-glyph
+          TsText transfer-title "Downloads"
+        TsListRow transfer-row
+          VisualElement text
+            TsText words "The visit · 50 MB"
+            TsText "Downloading… 40 %"
+        TsProgress transfer-progress
+          VisualElement track
+            VisualElement fill
+        TsText transfer-note "Every picture, 3D and so"

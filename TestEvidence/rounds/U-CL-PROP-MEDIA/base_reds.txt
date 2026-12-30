@@ -1,0 +1,1 @@
+Base (4589410 tree, my G1 files reverted, 09:31): TheDock_ScalesWithItsHeight -> 'the finger holds the dock at 440, was 157'; TheOpenFilters -> 'the When block raised (MD-166) False'. Both red before G1.

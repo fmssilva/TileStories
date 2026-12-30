@@ -1,0 +1,94 @@
+# screen
+UIDocumentRootElement ComponentGallery-container
+  VisualElement
+    ScrollView
+      VisualElement unity-content-and-vertical-scroll-container
+        VisualElement unity-content-viewport
+          VisualElement unity-content-container
+            VisualElement
+              TsText "FIELDS"
+              TsText "Search box over the came"
+              VisualElement
+                VisualElement
+                TsField
+                  VisualElement box
+                    TsIcon glass
+                    TextField input
+                      TextInput unity-text-input
+                        TextElement
+                    VisualElement tools
+                      TsIconButton
+                        VisualElement disc
+                          TsIcon
+                        VisualElement hit
+                      TsIconButton
+                        VisualElement disc
+                          TsIcon
+                        VisualElement hit
+              TsText "Search box on a page, fi"
+              TsField
+                VisualElement box
+                  TsIcon glass
+                  TextField input
+                    TextInput unity-text-input
+                      TextElement "Paco"
+                  TsIconButton clear
+                    VisualElement disc
+                      TsIcon
+                    VisualElement hit
+                  VisualElement tools
+                    TsIconButton
+                      VisualElement disc
+                        TsIcon
+                      VisualElement hit
+              TsText "Text field: empty, focus"
+              TsField
+                VisualElement box
+                  TextField input
+                    TextInput unity-text-input
+                      TextElement
+                  VisualElement tools
+              TsField
+                VisualElement box
+                  TextField input
+                    TextInput unity-text-input
+                      TextElement
+                  VisualElement tools
+              TsField
+                VisualElement box
+                  TextField input
+                    TextInput unity-text-input
+                      TextElement "Ana"
+                  TsIconButton clear
+                    VisualElement disc
+                      TsIcon
+                    VisualElement hit
+                  VisualElement tools
+              TsText "Error, disabled, loading"
+              TsField
+                VisualElement box
+                  TextField input
+                    TextInput unity-text-input
+                      TextElement "A"
+                  TsIconButton clear
+                    VisualElement disc
+                      TsIcon
+                    VisualElement hit
+                  VisualElement tools
+                VisualElement message
+                  TsIcon
+                  TsText "Write at least two lette"
+              TsField
+                VisualElement box
+                  TextField input
+                    TextInput unity-text-input
+                      TextElement
+                  VisualElement tools
+              TsField
+                VisualElement box
+                  TsIcon glass
+                  TextField input
+                    TextInput unity-text-input
+                      TextElement "Paco"
+                  TsSpinner spinner
+                  VisualElement tools

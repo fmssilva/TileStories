@@ -10,7 +10,7 @@ namespace TileStories.Services
     {
         public const string SizeToken = "--ts-cmp-standing-size", SmallToken = "--ts-cmp-standing-size-s", LargeToken = "--ts-cmp-standing-size-l",
             AlphaToken = "--ts-cmp-standing-alpha", GreenToken = "--ts-positive", GoldToken = "--ts-wall-mark", InkToken = "--ts-line-ink",
-            ShineToken = "--ts-shine", RiseToken = "--ts-cmp-standing-check-rise";
+            ShineToken = "--ts-shine", RiseToken = "--ts-cmp-standing-check-rise", StandingRimToken = "--ts-cmp-standing-rim";
         public const float Ring = 0.58f;
         public const float RingWidth = 0.08f;
         public const float RingHeight = 0.035f;
@@ -70,11 +70,11 @@ namespace TileStories.Services
             var gold = Colour(GoldToken, green);
             var ink = Colour(InkToken, green);
             float drop = Mathf.Max(LeastDrop, Mathf.Round(Vector3.Dot((t.At - t.Eye).normalized, -up) / DropStep) * DropStep);
-            var key = (local, n, drop, green, gold, ink, OutlineFor(Playful));
+            var key = (local, n, drop, green, gold, ink, Outline);
             if (!key.Equals(_built)) Build(local, n, green, gold, key);
             Place(t.At, rotation, h);
             Scale = h;
-            Wear(Playful ? ink : Colour(ShineToken, green), gold, Number(AlphaToken));
+            Wear(Colour(StandingRimToken, green), gold, Number(AlphaToken));
             Paint(age, arriving ? t.Arrived.Value : -1f, green, gold, k);
             Show(true);
         }

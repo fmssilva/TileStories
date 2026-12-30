@@ -1,13 +1,13 @@
 page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
-top_text_playful_light_app	-	kit-flat	screen	poi-card	ts-sheet ts-sheet--stops ts-card ts-theme-default poi-card ts-topbar-host poi-card--flow-head ts-sheet--paper poi-card--bar-bottom poi-card--piece-over-hero poi-card--head-on-picture	0	0	390	844	#00000000	#67658AFF	1	-	0	0	0	0
+top_text_playful_light_app	-	kit-flat	screen	poi-card	ts-sheet ts-sheet--stops ts-sheet--paper ts-card ts-theme-default poi-card ts-topbar-host poi-card--flow-head poi-card--bar-bottom poi-card--piece-over-hero poi-card--head-on-picture	0	0	390	844	#00000000	#67658AFF	1	-	0	0	0	0
 top_text_playful_light_app	-	by-design	screen	poi-card-stack	unity-scroll-view unity-scroll-view--scroll unity-scroll-view--vertical ts-scroll poi-card__stack ts-sheet__paper ts-sheet__paper--worn poi-card__stack--open	0	1	390	843	#00000000	#00000000	0		0	0	0	0
-top_text_playful_light_app	-	by-design	screen		ts-media ts-media--plain ts-media--flush card-image card-hero__picture	-33	-201	771	468	#F4F0E8FF	#00000000	0	-	0	0	0	0
-top_text_playful_light_app	-	by-design	screen	frame	ts-media__frame	-33	-201	771	468	#00000000	#00000000	0	-	0	1	0	0
-top_text_playful_light_app	-	by-design	screen	plain	ts-media__plain card-image__picture	-33	-201	771	468	#00000000	#00000000	0	-	0	0	0	0
-top_text_playful_light_app	-	kit-v8	screen	guide-panel-card	ts-panel ts-panel--glass ts-surface ts-surface--glass ts-surface--size-m ts-surface--hand guide-panel guide-panel--card ts-panel--live ts-live ts-panel--cta poi-card__hero-piece	8	21	374	225	#00000000	#00000000	0	live	0	1	1	0
-top_text_playful_light_app	-	by-design	screen	live-blob-0	ts-live-ground__blob	-40	8	456	380	#00000000	#00000000	0	-	0	0	0	0
-top_text_playful_light_app	-	by-design	screen	live-blob-1	ts-live-ground__blob	32	32	371	324	#00000000	#00000000	0	-	0	0	0	0
-top_text_playful_light_app	-	by-design	screen	live-blob-2	ts-live-ground__blob	5	-51	361	289	#00000000	#00000000	0	-	0	0	0	0
+top_text_playful_light_app	-	by-design	screen		ts-media ts-media--plain ts-media--flush card-image card-hero__picture	-10	-201	768	467	#00000000	#00000000	0	-	0	0	0	0
+top_text_playful_light_app	-	by-design	screen	frame	ts-media__frame	-10	-201	768	467	#00000000	#00000000	0	-	0	1	0	0
+top_text_playful_light_app	-	by-design	screen	plain	ts-media__plain card-image__picture	-10	-201	768	467	#00000000	#00000000	0	-	0	0	0	0
+top_text_playful_light_app	-	kit-v8	screen	guide-panel-card	ts-panel ts-panel--glass ts-surface ts-surface--glass ts-surface--size-m ts-surface--hand guide-panel guide-panel--card ts-chrome poi-card__hero-piece ts-panel--live ts-live ts-panel--cta	8	21	374	225	#00000000	#00000000	0	live	0	1	1	0
+top_text_playful_light_app	-	by-design	screen	live-blob-0	ts-live-ground__blob	-51	79	397	331	#00000000	#00000000	0	-	0	0	0	0
+top_text_playful_light_app	-	by-design	screen	live-blob-1	ts-live-ground__blob	43	-37	439	383	#00000000	#00000000	0	-	0	0	0	0
+top_text_playful_light_app	-	by-design	screen	live-blob-2	ts-live-ground__blob	1	-46	362	290	#00000000	#00000000	0	-	0	0	0	0
 top_text_playful_light_app	-	kit-flat	screen	live-ground-frost	ts-live-ground__frost	8	21	374	225	#00000000	#00000000	0		0	0	0	0
 top_text_playful_light_app	-	by-design	screen		ts-live__rim	-2	11	394	245	#00000000	#00000000	0	-	0	0	0	0
 top_text_playful_light_app	-	by-design	screen	guide-panel-avatar	unity-text-element ts-avbtn ts-avbtn--cta ts-avbtn--l guide-panel__avatar	24	37	58	58	#00000000	#00000000	0	cta	2	1	0	0
@@ -17,7 +17,7 @@ top_text_playful_light_app	-	kit-flat	screen	badge	ts-avbtn__badge	60	73	26	26	#
 top_text_playful_light_app	-	kit-v8	screen		unity-text-element ts-chip ts-chip--suggestion guide-panel__chip guide-panel__chip--first ts-surf ts-surf--size-round ts-inked ts-surf--raised ts-surf--n2	24	134	197	36	#00000000	#00000000	0		4	1	1	0
 top_text_playful_light_app	-	kit-v8	screen		unity-text-element ts-chip ts-chip--suggestion guide-panel__chip ts-surf ts-surf--size-round ts-inked ts-surf--raised ts-surf--n2	229	134	127	36	#00000000	#00000000	0		4	1	1	0
 top_text_playful_light_app	-	kit-flat	screen	box	ts-field ts-field--search ts-field--content ts-field--regular ts-field--multiline ts-field--tools ts-surf ts-surf--size-round ts-inked ts-surf--sunk ts-surf--n1	24	182	342	48	#00000000	#00000000	0		5	1	0	0
-top_text_playful_light_app	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n2	324	188	36	36	#00000000	#00000000	0		4	1	1	0
+top_text_playful_light_app	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n2	324	188	36	36	#00000000	#00000000	0		2	1	1	0
 top_text_playful_light_app	-	kit-flat	screen		ts-list	24	384	342	371	#00000000	#00000000	3	-	0	1	0	0
 top_text_playful_light_app	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	10	768	370	56	#00000000	#00000000	0		4	1	1	0
 top_text_playful_light_app	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--hue-about ts-surf--raised ts-surf--chosen ts-surf--n2	86	748	44	44	#00000000	#00000000	0		2	1	0	0
@@ -25,3 +25,10 @@ top_text_playful_light_app	-	by-design	screen	nav-bar-guide	unity-text-element t
 top_text_playful_light_app	-	kit-flat	screen	disc	ts-avbtn__disc ts-glass-face	22	747	54	54	#00000000	#00000000	0		0	0	0	0
 top_text_playful_light_app	-	kit-flat	screen	badge	ts-avbtn__badge	56	781	24	24	#F2B544FF	#F4F0E8FF	2	-	0	0	0	1
 top_text_playful_light_app	-	kit-flat	screen	ts-topbar-top	ts-topbar__top ts-surf-top	0	0	390	69	#00000000	#00000000	0		0	0	0	0
+top_text_playful_light_app	-	kit-v8	screen	card-ask-offer	ts-bubble ts-bubble--solid ts-surface ts-surface--card ts-surface--size-m ts-bubble--tail-down ask-offer ts-bubble--live ts-live	22	573	324	166	#00000000	#00000000	0	live	0	1	1	0
+top_text_playful_light_app	-	by-design	screen	live-blob-0	ts-live-ground__blob	-37	631	397	331	#00000000	#00000000	0	-	0	0	0	0
+top_text_playful_light_app	-	by-design	screen	live-blob-1	ts-live-ground__blob	57	515	439	383	#00000000	#00000000	0	-	0	0	0	0
+top_text_playful_light_app	-	by-design	screen	live-blob-2	ts-live-ground__blob	15	506	362	290	#00000000	#00000000	0	-	0	0	0	0
+top_text_playful_light_app	-	kit-flat	screen	live-ground-frost	ts-live-ground__frost	22	573	324	166	#00000000	#00000000	0		0	0	0	0
+top_text_playful_light_app	-	by-design	screen		ts-live__rim	12	563	344	186	#00000000	#00000000	0	-	0	0	0	0
+top_text_playful_light_app	-	kit-v8	screen	card-ask-offer-chip	unity-text-element ts-chip ts-chip--suggestion ts-surf ts-surf--size-round ts-inked ts-surf--raised ts-surf--n2	46	635	197	36	#00000000	#00000000	0		4	1	1	0

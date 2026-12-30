@@ -562,7 +562,6 @@ namespace TileStories.Media
             bool markOnly = GalleryTileRule.MarkOnly(columns, InDock);
             grid.Dense = GridDensityRule.MarkOnly(columns);
             grid.BigSpan = InDock;
-            string dotSize = GridDensityRule.MarkOnly(columns) ? "s" : "m";
             foreach (var row in GalleryTileRule.Rows(shapes, columns))
             {
                 var line = grid.AddRow();
@@ -572,7 +571,6 @@ namespace TileStories.Media
                     int i = row[n];
                     if (n == 1 && (shapes[row[0]] == TileShape.Tall || shapes[row[0]] == TileShape.Big && columns == 3)) into = grid.AddColumn(line);
                     var tile = Tile(records[i], shapes[i], markOnly);
-                    tile.WallDot.Size = dotSize;
                     grid.Place(into, tile.Root);
                 }
                 for (int pad = row.Count; shapes[row[0]] == TileShape.Square && pad < columns; pad++) grid.AddHole(line);

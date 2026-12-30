@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>U-TOPBAR-D-STUDY · A curva da barra de topo: opacidade máxima + ponto</title>
+<style>
+@font-face{font-family:Fraunces;src:url("../../../TileStories/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/Fraunces/Fraunces-SemiBold.ttf")}
+@font-face{font-family:Fredoka;src:url("../../../TileStories/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/Fredoka/Fredoka-Medium.ttf")}
+@font-face{font-family:Atk;src:url("../../../TileStories/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Regular.ttf")}
+@font-face{font-family:AtkB;src:url("../../../TileStories/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Bold.ttf")}
+/* page chrome (study page only, not a kit look) */
+*{box-sizing:border-box}
+body{margin:0;background:#F4F1EC;color:#1d1a16;font:14px/1.45 -apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1700px;margin:0 auto;padding:10px 22px 80px}
+h1{font-size:24px;margin:18px 0 2px} h2{font-size:19px;margin:30px 0 6px;padding-top:8px;border-top:2px solid #e0d9cd} h3{font-size:15px;margin:14px 0 6px}
+ul{margin:4px 0 8px 18px;padding:0} li{margin:2px 0}
+.tag{display:inline-block;background:#1d1a16;color:#fff;font-size:11px;font-weight:700;border-radius:5px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+.rec{background:#2F7A4B}
+.tree{font:12px/1.5 Consolas,monospace;background:#fff;border:1px solid #e0d9cd;border-radius:8px;padding:10px 14px;white-space:pre}
+.new{color:#2F7A4B;font-weight:700}.chg{color:#C2701B;font-weight:700}.del{text-decoration:line-through;color:#999}
+.sheet{background:#fff;border:1px solid #e0d9cd;border-radius:10px;padding:12px;display:inline-block}
+.sheet .ttl{font:700 15px sans-serif;margin:0 0 8px}
+.blocks{display:grid;grid-template-columns:repeat(2,auto);gap:16px 22px}
+.blk .lk{font:700 13px sans-serif;margin:0 0 4px}
+.grid{display:grid;gap:6px;align-items:start}
+.cap{font:11px/1.3 sans-serif;color:#555;margin-top:2px;max-width:300px}
+.cap b{color:#1d1a16}
+.hd{font:700 11px sans-serif;color:#555;text-align:center}
+.rh{font:700 11px sans-serif;color:#555;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center}
+.cell{position:relative}
+.cell.recd{outline:3px solid #2F7A4B;outline-offset:1px}
+.cell .badge{position:absolute;right:4px;bottom:4px;z-index:9;background:#2F7A4B;color:#fff;font:700 10px sans-serif;border-radius:4px;padding:1px 5px}
+.cell .warn{position:absolute;left:4px;bottom:4px;z-index:9;background:#B3261E;color:#fff;font:700 10px sans-serif;border-radius:4px;padding:1px 5px}
+/* the phone crop */
+.ph{position:relative;width:300px;overflow:hidden;border-radius:6px;background:#000}
+.bg-ar{position:absolute;inset:0;background:url(assets/wall.jpg) 50% 34%/120% auto}
+.bg-page{position:absolute;inset:0}
+.bar{position:absolute;left:0;right:0;top:0;pointer-events:none}
+.bar .fade{position:absolute;inset:0}
+.disc{position:absolute;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.disc svg{width:14px;height:14px}
+.title{position:absolute;left:50px;top:9px;font-size:15.5px;white-space:nowrap}
+.path{position:absolute;left:50px;top:30px;font-size:9.5px;white-space:nowrap}
+.chips{position:absolute;left:10px;top:66px;display:flex;gap:6px}
+.chip{height:24px;padding:0 11px;border-radius:12px;font-size:10px;display:flex;align-items:center;gap:4px}
+.lineA{position:absolute;left:0;right:0;top:57px;height:1px}
+/* page content */
+.row{position:absolute;left:0;right:0;height:44px;display:flex;align-items:center;padding:0 12px;gap:10px}
+.row .ic{width:16px;height:16px;border-radius:4px;border:1.6px solid}
+.row .t{font-family:AtkB;font-size:12px}.row .s{font-size:10px;opacity:.85}
+.row .chev{margin-left:auto;font-size:14px;opacity:.6}
+.row .sep{position:absolute;left:38px;right:0;bottom:0;height:1px}
+.pchips{position:absolute;left:12px;display:flex;gap:6px}
+.pcard{position:absolute;left:12px;right:12px;height:84px;border-radius:12px;overflow:hidden;display:flex}
+.pcard img{width:110px;height:100%;object-fit:cover}
+.pcard .tx{padding:8px 10px;font-size:10.5px;line-height:1.35}
+</style>
+</head>
+<body><main>
+<h1>A curva da barra de topo: opacidade máxima + ponto da altura <span style="font-weight:400;font-size:14px;color:#6b645a">(U-KIT-TOPBAR-D · ~5 min)</span></h1>
+<p style="margin:0;color:#6b645a">Decide os 2 valores do cliente: <b>opacidade máxima</b> (por look) e <b>ponto</b> (fração da altura da barra onde a máxima é atingida: plana do topo até lá, daí suave a 0 no pé). Cores = tokens reais (`--ts-top-fade` na câmara, `--ts-sheet-open` na página; tinta, acento, linha A, fontes do tema). Telemóvel retrato, recorte do topo (300 px de largura).</p>
+
+<h2>Barra de topo · Versão recomendada</h2>
+<ul>
+<li><b>Claro 93 % · escuro 96 %</b>; <b>ponto = 60 %</b> (por omissão nos 4 looks).</li>
+<li>Olhar: o caminho (linha pequena) fica sempre dentro da parte plana → o texto da página nunca lê através dele; os botões e os filtros ficam já na descida → «flutuam» sobre a parede.</li>
+<li>Com filtros: o mesmo ponto (60 %) cobre título + caminho + linha A; os filtros ficam na descida (são discos/fichas de vidro, leem por si).</li>
+<li>Na página: no topo (sem scroll) a barra é a própria cor da página → não se vê; só aparece quando o conteúdo passa por baixo.</li>
+</ul>
+<div id="recSheet"></div>
+
+<h2>Barra de topo · Opções também analisadas</h2>
+<ul>
+<li>Grelha por look: linhas = opacidade máxima {90, 93, 96 %}; colunas = ponto {30, 50, 60, 70 %} + <b>hoje</b> (sem patamar: suave em toda a altura, 90 %). Barra com ✕, título, caminho e 2 botões.</li>
+<li><span class="tag" style="background:#B3261E">lê-se</span> = o fundo lê através do caminho ou do título: na página, o texto do 1.º item aparece nas folgas das letras; na câmara, as juntas dos azulejos cortam a linha do caminho (visto no print 3×).</li>
+<li>Porque não 50 % (o palpite): sem filtros, a linha do caminho cai na descida (fica a ~75 % de opacidade no pé dela) → no claro o texto da página lê-se por trás. 60 % é o mínimo que a cobre; 70 % cobre com folga mas os botões perdem o «flutuar» (a banda parece uma faixa).</li>
+<li>Porque não 90 % no claro: na câmara quase igual a 93 %, mas na página a rolar o fantasma do texto (≈10 % da tinta) vê-se nas folgas do título e do caminho; a 93 % já mal se vê. 96 % no claro: limpo, mas a barra lê como faixa creme sobre a câmara. Diferença 90↔93 pequena: 90 % também é aceitável.</li>
+<li>Escuro: a 90-93 % o texto claro da página ainda fantasma por trás (claro sobre escuro nota-se mais); 96 % limpa e, sobre a câmara, a descida até 0 continua a deixar os botões a flutuar.</li>
+<li>«Hoje» (sem patamar): o caminho fica a meio da descida → lê-se o fundo nos 4 looks; é o que esta decisão corrige.</li>
+</ul>
+<div id="arSheet"></div>
+<div style="height:16px"></div>
+<div id="pageSheet"></div>
+
+<h2>Barra de topo · Decisões a confirmar</h2>
+<ul>
+<li>Opacidade máxima claro → <b>Recomendado: 93 %</b> (90 % deixa fantasma do texto a rolar; 96 % vira faixa sobre a câmara).</li>
+<li>Opacidade máxima escuro → <b>Recomendado: 96 %</b> (o azulejo branco acende por trás a 90-93 %).</li>
+<li>Ponto por omissão → <b>Recomendado: 60 %</b> (o menor que mantém o caminho na parte plana; os botões ainda flutuam).</li>
+<li>Ponto com filtros → <b>Recomendado: o mesmo valor (60 %)</b> (cobre título + caminho + linha A; nenhuma regra extra).</li>
+<li>Playful = os mesmos valores do Premium do mesmo modo → <b>Recomendado: sim</b> (a diferença está no traço, não na curva).</li>
+</ul>
+
+<h1 style="margin-top:34px">Maqueta final integrada</h1>
+<p style="margin:0">É a primeira linha da folha «Versão recomendada» acima (4 looks × câmara/página × com/sem filtros).</p>
+
+<h1 style="margin-top:34px">No Editor</h1>
+<h2>O que muda e detalhes importantes</h2>
+<ul>
+<li>Na tab App, a linha da barra de topo (1.2.6 · Panel bar / top bar) ganha 2 valores por look: <b>Opacidade máxima</b> (%) e <b>Ponto</b> (% da altura). Editados no lugar; vazio = default do tema.</li>
+<li>Sai a escolha de curva (A linear · B suave · C segura): a curva é sempre plana + suave.</li>
+<li>Override do cliente (uma página concreta) = o mesmo par no `TsTopBar`, só por código; nenhuma linha nova por página.</li>
+</ul>
+<h2>Estrutura recomendada da tab</h2>
+<div class="tree">1 App
+ ▸ 1.1 …
+ ▾ 1.2 Design system
+   ▸ 1.2.1 … 1.2.5
+   ▾ 1.2.6 Page skeletons
+     ▾ Top bar
+       <span class="new">+ Max opacity (per look)   93 · 96 · 93 · 96 %</span>
+       <span class="new">+ Hold point               60 %</span>
+       <span class="del">Curve (Linear · Smooth · Hold)</span>
+   ▸ 1.2.7 …
+ ▸ 1.3 …</div>
+<p class="cap">Numeração a confirmar contra o `EDITOR_INDEX.md` atual na construção (o estudo não abriu o Lab).</p>
+
+<h1 style="margin-top:34px">Na estrutura do código</h1>
+<h2>O que muda e detalhes importantes</h2>
+<ul>
+<li>`TopBarRule.Bar(ink, max, hold, height)`: alfa = max até `hold·h`, daí `max·(1−smoothstep(t))` até 0 no pé. Saem `Linear/Smooth/Hold`, `Curves`, `Default`, `Share(t, curve)`.</li>
+<li>`TsTopBar`: 2 propriedades `MaxOpacity`, `HoldPoint` (NaN = tema). `TsPanelBar.Paint()` lê-as da barra que transporta; senão dos tokens.</li>
+<li>Tokens: `--ts-topbar-max` (por look) e `--ts-topbar-hold` (um valor); o `--ts-surf-top-fade` deixa de levar a curva no texto (só a cor). `--ts-topbar-fade-knee(-alpha)` saem se nada mais os ler.</li>
+<li>Caso da página a rolar: nada novo — a tinta da barra já é `--ts-sheet-open` (= fundo da página), o conteúdo já começa no pé do conteúdo da barra, e `Fade auto` já apaga o degradê em página opaca sem scroll. Só garantir que o pé do degradê (pé + cauda 20 px) não esconde o primeiro item no topo (padding = pé do conteúdo, não pé do degradê — como hoje).</li>
+</ul>
+<h2>Estrutura de pastas</h2>
+<div class="tree">TileStories/Assets/Framework/
+ ▸ AppShell/ Card/ Find/ Guide/ Media/ PoiEditor/ Wall/ WallTime/ …
+ ▾ Services/
+   ▾ Runtime/Ui/Components/Surfaces/
+     <span class="chg">~ TopBarRule.cs</span>      (max + hold; sem curvas nomeadas)
+     <span class="chg">~ TsPanelBar.cs</span>      (lê os 2 valores)
+   ▾ Runtime/Ui/Components/…/
+     <span class="chg">~ TsTopBar.cs</span>        (MaxOpacity, HoldPoint)
+   ▾ Runtime/Ui/Theme/Generated/
+     <span class="chg">~ Theme.default.uss</span>  (gerado: --ts-topbar-max, --ts-topbar-hold)
+   ▾ Editor/Theme/
+     <span class="chg">~ SurfaceValues.cs</span>   (lê a nova linha de valores.md)
+   ▾ Tests/EditMode/
+     <span class="chg">~ TopBarRuleTests.cs</span> (plano até ao ponto, nunca sobe, 0 no pé)</div>
+
+<h1 style="margin-top:34px">Nos dados</h1>
+<h2>O que muda e detalhes importantes</h2>
+<ul>
+<li>Default do framework: os tokens do tema (gerados de `valores.md`). App: `Apps/&lt;App&gt;/Data/app/design.json › theme` (o que o Editor escreve ao mudar a linha). Nada na parede nem no visitante.</li>
+</ul>
+<h2>Estrutura dos dados</h2>
+<div class="tree">Assets/
+ ▾ Framework/Services/Runtime/Ui/Theme/Generated/Theme.default.uss   <span class="new">--ts-topbar-max · --ts-topbar-hold</span>
+ ▾ Apps/&lt;App&gt;/Data/app/design.json   <span class="new">theme.cells[--ts-topbar-max|--ts-topbar-hold]</span> (vazio = herda)</div>
+
+<h1 style="margin-top:34px">O que construir (Unity) · Caminho</h1>
+<ul>
+<li>S/M: `TopBarRule` + `TsTopBar` + tokens + linha do Editor + teste; prova = demo da barra na tab App nos 4 looks (como TOPBAR-C) + a página a rolar.</li>
+<li>Depois da aprovação, atualizar `EDITOR_INDEX.md` + `EditorIndex.json`, `valores.md` (linha `--ts-surf-top-fade`) e a estrutura Unity no plano.</li>
+</ul>
+</main>
+<script>
+const LOOKS={
+ pl:{name:'Premium claro',dark:false,disp:'Fraunces',ar:[244,240,232],page:[248,246,242],ink:'rgb(20,17,13)',path:'rgb(30,58,138)',
+   disc:'rgba(244,240,232,.7)',discEdge:'0 0 0 .75px rgba(20,17,13,.14), 0 6px 12px -6px rgba(20,17,13,.42), inset 0 1.5px 0 rgba(255,255,255,.85)',hand:false,
+   chipOn:'rgb(30,58,138)',chipOnInk:'#fff',chip:'rgba(244,240,232,.7)',chipInk:'rgb(20,17,13)',line:'rgba(61,54,45,.21)',sep:'rgba(20,17,13,.10)',
+   pink:'rgb(20,17,13)',card:'rgba(255,255,255,.9)'},
+ pd:{name:'Premium escuro',dark:true,disp:'Fraunces',ar:[16,15,13],page:[28,26,23],ink:'rgb(246,241,232)',path:'rgb(226,216,198)',
+   disc:'rgba(0,0,0,.88)',discEdge:'0 0 0 1px rgba(0,0,0,.45), 0 6px 12px -6px rgba(0,0,0,.65), inset 0 1.5px 0 rgba(255,255,255,.26)',hand:false,
+   chipOn:'rgb(226,216,198)',chipOnInk:'rgb(20,17,13)',chip:'rgba(0,0,0,.88)',chipInk:'rgb(246,241,232)',line:'rgba(255,255,255,.27)',sep:'rgba(255,255,255,.10)',
+   pink:'rgb(246,241,232)',card:'rgba(255,255,255,.06)'},
+ yl:{name:'Playful claro',dark:false,disp:'Fredoka',ar:[247,242,231],page:[255,248,236],ink:'rgb(20,17,13)',path:'rgb(30,58,138)',
+   disc:'rgba(244,240,232,.6)',discEdge:'inset 0 0 0 2.1px rgb(20,17,13)',hand:true,
+   chipOn:'rgb(30,58,138)',chipOnInk:'#fff',chip:'rgba(244,240,232,.6)',chipInk:'rgb(20,17,13)',line:'rgba(61,54,45,.21)',sep:'rgba(20,17,13,.10)',
+   pink:'rgb(20,17,13)',card:'rgba(255,255,255,.9)'},
+ yd:{name:'Playful escuro',dark:true,disp:'Fredoka',ar:[16,23,58],page:[24,32,80],ink:'rgb(255,248,236)',path:'rgb(147,181,238)',
+   disc:'rgba(2,4,20,.88)',discEdge:'inset 0 0 0 2.1px rgb(255,248,236)',hand:true,
+   chipOn:'rgb(147,181,238)',chipOnInk:'rgb(20,17,13)',chip:'rgba(2,4,20,.88)',chipInk:'rgb(255,248,236)',line:'rgba(214,226,255,.30)',sep:'rgba(255,255,255,.12)',
+   pink:'rgb(255,248,236)',card:'rgba(255,255,255,.07)'}
+};
+const REC={light:{max:.93,hold:.60},dark:{max:.96,hold:.60}};
+const MAXES=[.90,.93,.96], HOLDS=[.30,.50,.60,.70,'today'];
+const ICON={x:'<path d="M3 3l8 8M11 3l-8 8"/>',share:'<path d="M7 9V2M4 4.5L7 1.5l3 3M2.5 7v5h9V7"/>',info:'<circle cx="7" cy="7" r="5.5"/><path d="M7 6.2v4M7 4v.3"/>',map:'<path d="M1.5 3l3.5-1.5 4 1.5 3.5-1.5v9.5l-3.5 1.5-4-1.5-3.5 1.5z M5 1.5v9.5 M9 3v9.5"/>'};
+const W=300;
+function smooth(t){t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)}
+function alpha(y,H,max,hold){ if(hold==='today') return .90*(1-smooth(y/H)); const p=hold*H; return y<=p?max:max*(1-smooth((y-p)/(H-p))); }
+function grad(rgb,H,max,hold){const st=[];for(let i=0;i<=32;i++){const y=i/32*H;st.push(`rgba(${rgb.join(',')},${alpha(y,H,max,hold).toFixed(3)}) ${y.toFixed(1)}px`)}return `linear-gradient(180deg,${st.join(',')})`}
+function disc(L,x,ic){return `<div class="disc" style="left:${x}px;top:8px;background:${L.disc};box-shadow:${L.discEdge}"><svg viewBox="0 0 14 14" fill="none" stroke="${L.ink}" stroke-width="${L.hand?1.9:1.5}" stroke-linecap="round" stroke-linejoin="round">${ICON[ic]}</svg></div>`}
+function chip(L,on,t){return `<div class="chip" style="font-family:${on?'AtkB':'Atk'};background:${on?L.chipOn:L.chip};color:${on?L.chipOnInk:L.chipInk};box-shadow:${L.hand?'inset 0 0 0 1.6px '+L.ink:(on?'none':L.discEdge)}">${on?'✓ ':''}${t}</div>`}
+// bar geometry (CSS px at 300 wide): content foot 50 (plain) / 98 (filters) + 20 px tail (--ts-topbar-fade-tail)
+function bar(L,bgKind,max,hold,filters){
+  const H=filters?118:70, rgb=bgKind==='ar'?L.ar:L.page;
+  let h=`<div class="bar" style="height:${H}px"><div class="fade" style="background:${grad(rgb,H,max,hold)}"></div>`;
+  h+=disc(L,10,'x');
+  h+=`<div class="title" style="font-family:${L.disp};color:${L.ink}">The royal procession</div>`;
+  h+=`<div class="path" style="font-family:Atk;color:${L.path}">Explore › Ribeira Palace › Media</div>`;
+  if(filters){h+=disc(L,W-40,'map');h+=`<div class="lineA" style="background:linear-gradient(90deg,transparent,${L.line} 22%,${L.line} 78%,transparent)"></div><div class="chips">${chip(L,1,'All')+chip(L,0,'Pictures')+chip(L,0,'Video')+chip(L,0,'Sound')}</div>`}
+  else{h+=disc(L,W-76,'share')+disc(L,W-40,'info')}
+  return h+'</div>';
+}
+const ROWS=[['The new square','Pombaline'],['The river gate','Where the king landed'],['The cathedral','Sé de Lisboa'],['The tiles','Blue and white, 1720'],['The crowd','Who walked behind']];
+function page(L,filters){
+  const bg=`rgb(${L.page.join(',')})`; let h=`<div class="bg-page" style="background:${bg};color:${L.pink};font-family:Atk">`;
+  // scrolled so a row's title crosses the bar title (y 9-27) and its subtitle the path (y 30-42)
+  let y=7;
+  const row=(t,s)=>{h+=`<div class="row" style="top:${y}px"><div class="ic" style="border-color:${L.path}"></div><div><div class="t">${t}</div><div class="s">${s}</div></div><div class="chev">›</div><div class="sep" style="background:${L.sep}"></div></div>`;y+=44};
+  row(...ROWS[0]); if(filters){row(...ROWS[1]);}
+  h+=`<div class="pchips" style="top:${y+8}px">${chip(L,0,'1755')+chip(L,0,'Pombaline')+chip(L,0,'Baixa')}</div>`; y+=40;
+  h+=`<div class="pcard" style="top:${y}px;background:${L.card};box-shadow:${L.dark?'none':'0 0 0 .75px rgba(20,17,13,.12)'}"><img src="assets/piece.jpg"><div class="tx"><b style="font-family:AtkB">After the earthquake</b><br>The square was rebuilt on a grid, the tiles moved indoors and the river front opened.</div></div>`; y+=96;
+  for(let i=2;i<5;i++)row(...ROWS[i]);
+  return h+'</div>';
+}
+function cell(lk,bgKind,max,hold,filters,opt={}){
+  const L=LOOKS[lk], Hc=filters?190:140;
+  const isRec=hold!=='today'&&REC[L.dark?'dark':'light'].max===max&&REC[L.dark?'dark':'light'].hold===hold;
+  let h=`<div class="cell${isRec&&!opt.noMark?' recd':''}"><div class="ph" style="height:${Hc}px">`;
+  h+=bgKind==='ar'?'<div class="bg-ar"></div>':page(L,filters);
+  h+=bar(L,bgKind,max,hold,filters)+'</div>';
+  if(isRec&&!opt.noMark)h+='<div class="badge">RECOMENDADO</div>';
+  if(opt.warn)h+=`<div class="warn">lê-se</div>`;
+  return h+'</div>';
+}
+const lab=h=>h==='today'?'hoje (suave, 90 %)':'ponto '+Math.round(h*100)+' %';
+// "reads through" flags: filled in after looking at the prints (page background only)
+const WARN={page:{pl:{'0.9':[.3,.5,'today'],'0.93':[.3],'0.96':[.3]},yl:{'0.9':[.3,.5,'today'],'0.93':[.3],'0.96':[.3]},pd:{'0.9':[.3,'today'],'0.93':[.3],'0.96':[.3]},yd:{'0.9':[.3,'today'],'0.93':[.3],'0.96':[.3]}},ar:{pl:{'0.9':[.3,'today'],'0.93':[.3],'0.96':[.3]},pd:{'0.9':[.3,'today'],'0.93':[.3],'0.96':[.3]},yl:{'0.9':[.3,'today'],'0.93':[.3],'0.96':[.3]},yd:{'0.9':[.3,'today'],'0.93':[.3],'0.96':[.3]}}};
+function isWarn(bgKind,lk,max,hold){const w=(WARN[bgKind]||{})[lk];if(!w)return false;const a=w[String(max)];return !!a&&a.includes(hold)}
+function gridSheet(bgKind,title){
+  let s=`<div class="sheet" id="sheet-${bgKind}"><div class="ttl">${title}</div><div class="blocks">`;
+  for(const lk of ['pl','pd','yl','yd']){
+    s+=`<div class="blk"><div class="lk">${LOOKS[lk].name}</div><div class="grid" style="grid-template-columns:14px repeat(${HOLDS.length},${W}px)"><div></div>`;
+    for(const h of HOLDS)s+=`<div class="hd">${lab(h)}</div>`;
+    for(const m of MAXES){s+=`<div class="rh">máx ${Math.round(m*100)} %</div>`;
+      for(const h of HOLDS){ if(h==='today'&&m!==.90){s+='<div class="hd" style="padding-top:60px;color:#aaa">(hoje = 90 % só)</div>';continue}
+        s+=cell(lk,bgKind,m,h,false,{warn:isWarn(bgKind,lk,m,h)});}}
+    s+='</div></div>';
+  }
+  return s+'</div></div>';
+}
+function recSheet(){
+  let s=`<div class="sheet" id="sheet-rec"><div class="ttl">Opção A (recomendada) · claro 93 % · escuro 96 % · ponto 60 % — câmara RA e página a rolar, sem e com filtros</div><div class="grid" style="grid-template-columns:repeat(4,${W}px)">`;
+  for(const lk of ['pl','pd','yl','yd'])s+=`<div class="hd">${LOOKS[lk].name}</div>`;
+  for(const [bg,f] of [['ar',0],['ar',1],['page',0],['page',1]])
+    for(const lk of ['pl','pd','yl','yd']){const r=REC[LOOKS[lk].dark?'dark':'light'];s+=cell(lk,bg,r.max,r.hold,!!f,{noMark:true})}
+  s+=`</div><div class="cap" style="max-width:none">Linhas: câmara · câmara + filtros · página a rolar · página + filtros. Hoje (TOPBAR-C) = 90 % suave em toda a altura, ver as colunas «hoje» abaixo.</div></div>`;
+  return s;
+}
+document.getElementById('recSheet').innerHTML=recSheet();
+document.getElementById('arSheet').innerHTML=gridSheet('ar','Câmara RA (parede de azulejo) · máx × ponto · barra com ✕, título, caminho, 2 botões');
+document.getElementById('pageSheet').innerHTML=gridSheet('page','Página a rolar (texto e componentes por baixo) · máx × ponto · o 1.º item cruza o título e o caminho');
+</script>
+</body></html>

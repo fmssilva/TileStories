@@ -17,7 +17,6 @@
 .guide-panel__chips--run > .guide-panel__chip { flex-shrink: 0; }
 .guide-panel__chip { margin: 0 var(--ts-space-2) 0 0; flex-shrink: 0; }
 .guide-panel__chip--first { max-width: 100%; }
-.guide-panel__chip--first > .ts-chip__words { flex-shrink: 1; overflow: hidden; text-overflow: ellipsis; }
 .guide-panel__rows { margin-bottom: var(--ts-space-2); }
 
 /* Floating (from the button that opened it): low over the screen's foot, the card or the wall still in view above */

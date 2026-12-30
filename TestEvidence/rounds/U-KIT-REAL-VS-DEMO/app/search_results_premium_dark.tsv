@@ -1,0 +1,15 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+search_results_premium_dark	-	kit-v8	screen	box	ts-field ts-field--search ts-field--regular ts-field--chrome ts-field--material-glass ts-field--tools ts-surf ts-surf--size-round ts-inked ts-surf--raised ts-surf--n1	12	12	254	48	#00000000	#00000000	0		4	1	1	0
+search_results_premium_dark	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n2	176	18	36	36	#00000000	#00000000	0		4	1	1	0
+search_results_premium_dark	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n2	224	18	36	36	#00000000	#00000000	0		4	1	1	0
+search_results_premium_dark	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n2	276	14	44	44	#00000000	#00000000	0		4	1	1	0
+search_results_premium_dark	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n2	332	14	44	44	#00000000	#00000000	0		4	1	1	0
+search_results_premium_dark	-	by-design	screen	dot	ts-status-dot ts-status-dot--status ts-status-dot--corner ts-status-dot--beat ts-status-dot--ok	363	8	19	19	#2E9E4FFF	#FFFFFFFF	2	-	0	0	0	0
+search_results_premium_dark	-	kit-flat	screen	view-modes	ts-seg ts-seg--selected-auto ts-seg--regular view-modes ts-surf ts-surf--size-round ts-inked ts-surf--sunk ts-surf--n1	12	68	366	54	#00000000	#00000000	0		5	1	0	0
+search_results_premium_dark	-	kit-v8	screen	view-mode-List	unity-text-element ts-seg__item ts-seg__item--on ts-surf ts-surf--size-round ts-inked ts-surf--raised ts-surf--n2	15	71	120	48	#00000000	#00000000	0		4	1	1	0
+search_results_premium_dark	-	kit-v8	screen	results-panel	search-panel ts-surface ts-surface--glass ts-surface--size-m ts-surface--hand results-panel	12	130	366	260	#000000E0	#00000000	1	glass	4	0	1	0
+search_results_premium_dark	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	10	768	370	56	#00000000	#00000000	0		4	1	1	0
+search_results_premium_dark	-	kit-v8	screen	disc	ts-ibtn__disc ts-navbar__hi-face ts-surf ts-surf--size-m ts-surf--raised ts-surf--n1	171	752	48	48	#00000000	#00000000	0		6	1	1	0
+search_results_premium_dark	-	by-design	screen		ts-mascot ts-mascot--explorer ts-mascot--explorer--idle	24	581	77	89	#00000000	#00000000	0	-	0	0	0	0
+search_results_premium_dark	-	off	screen	ts-time-entry	unity-text-element unity-button ts-time-entry	12	672	123	40	#1C1A17FF	#FFFFFF24	1	-	0	0	0	0
+search_results_premium_dark	-	kit-flat	screen	ts-topbar-top	ts-topbar__top ts-surf-top	0	843	390	69	#00000000	#00000000	0		0	0	0	0

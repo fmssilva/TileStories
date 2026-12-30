@@ -1,0 +1,87 @@
+# screen
+UIDocumentRootElement TourStep-container
+  VisualElement ts-guide-root
+# screen
+UIDocumentRootElement SearchUI-container
+  VisualElement search-ui
+    VisualElement search-bottom
+    VisualElement search-top
+      VisualElement search-row
+        TsField search-bar
+          VisualElement box
+            TsIcon glass
+            TextField search-field
+              TextInput unity-text-input
+                TextElement
+            VisualElement tools
+              TsIconButton search-mic
+                VisualElement disc
+                  TsIcon
+                VisualElement hit
+              TsIconButton search-filters
+                VisualElement disc
+                  TsIcon
+                VisualElement hit
+        VisualElement search-trailing
+          TsIconButton main-top-settings
+            VisualElement disc
+              TsIcon
+            VisualElement hit
+          TsIconButton main-top-arstatus
+            VisualElement disc
+              TsIcon
+              TsStatusDot dot
+            VisualElement hit
+# screen
+UIDocumentRootElement AppScreensDocument-container
+  TsGlassSource app-glass
+  VisualElement main-chrome
+    VisualElement main-foot
+      TsMini poi-card-mini
+        TsLiveGround lights
+          VisualElement live-ground-field
+            VisualElement live-blob-0
+            VisualElement live-blob-1
+            VisualElement live-blob-2
+          VisualElement live-ground-frost
+        VisualElement mini-row
+          TsIconButton mini-close
+            VisualElement disc
+              TsIcon
+            VisualElement hit
+          TsPressable mini-open
+            VisualElement mini-pic
+            VisualElement
+              TsText mini-title "Ribeira Palace"
+              TsText mini-sub "Lisbon · c. 1500 to 1755"
+          VisualElement mini-controls
+            TsAvatarButton mini-guide
+              VisualElement ring
+              VisualElement disc
+                VisualElement face
+              VisualElement badge
+                TsIcon badge-icon
+          TsIconButton mini-end
+            VisualElement disc
+              TsIcon
+            VisualElement hit
+  VisualElement
+  VisualElement
+  VisualElement
+  VisualElement
+    SystemNoticeDock system-notices
+  VisualElement
+  AzuOnCardView azu-on-card
+    VisualElement azu-on-card-marks
+  VisualElement azu-world
+  VisualElement mascot-jump
+# screen
+UIDocumentRootElement TimeControl-container
+  VisualElement ts-time-root
+    Button ts-time-entry "Through time"
+# screen
+UIDocumentRootElement PoiCard-container
+  TsSheet poi-card-layer
+    VisualElement poi-card-guide
+# screen
+UIDocumentRootElement WorldAidsDocument-container

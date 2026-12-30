@@ -10,6 +10,9 @@
 .ts-motif-arch .ts-masked { --masked-motif: 1; }
 .ts-motif-scallop .ts-masked { --masked-motif: 2; }
 .ts-motif-cartouche .ts-masked { --masked-motif: 3; }
+/* a shaped motif: outside its shape the frame shows the ground under it (the glass), never the letterbox; a fitted picture keeps its letterbox */
+.ts-motif-arch .ts-media__frame, .ts-motif-scallop .ts-media__frame, .ts-motif-cartouche .ts-media__frame { background-color: var(--ts-clear); }
+.ts-motif-arch .ts-media--contain > .ts-media__frame, .ts-motif-scallop .ts-media--contain > .ts-media__frame, .ts-motif-cartouche .ts-media--contain > .ts-media__frame { background-color: var(--ts-video-letterbox); }
 .ts-masked--scrim { --masked-scrim: var(--ts-scrim-hero); }
 
 /* the wall plan (TsMiniPlan, Wall form): the kit's wall-plan size */
@@ -36,7 +39,7 @@
     border-top-right-radius: var(--ts-radius-m);
     border-bottom-left-radius: var(--ts-radius-m);
     border-bottom-right-radius: var(--ts-radius-m);
-    background-color: var(--ts-surface-2);
+    background-color: var(--ts-clear);
 }
 .ts-media--plain.ts-media--flush { border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
 .ts-media--plain > .ts-media__frame { position: absolute; left: 0; top: 0; right: 0; bottom: 0; height: auto; border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; background-color: var(--ts-clear); }
@@ -75,13 +78,13 @@
     background-color: var(--ts-clear);
     overflow: hidden;
 }
-.ts-plink__picture { width: var(--ts-touch-target); align-self: stretch; background-size: cover; background-color: var(--ts-surface-2); }
+.ts-plink__picture { width: var(--ts-touch-target); align-self: stretch; background-size: cover; background-color: var(--ts-clear); }
 .ts-plink__picture--none { display: none; }
 .ts-plink__tag { margin: 0 0 0 var(--ts-space-3); padding: 0; color: var(--ts-ink-2); }
 .ts-plink__words { margin: 0 var(--ts-space-1) 0 var(--ts-space-2); padding: 0; color: var(--ts-accent-text); }
 .ts-plink__next { width: var(--ts-icon-size); height: var(--ts-icon-size); color: var(--ts-accent-text); }
 .ts-plink--stacked { flex-direction: column; align-items: stretch; justify-content: center; padding: var(--ts-space-2); border-width: 0; border-top-left-radius: var(--ts-radius-m); border-top-right-radius: var(--ts-radius-m); border-bottom-left-radius: var(--ts-radius-m); border-bottom-right-radius: var(--ts-radius-m); background-color: var(--ts-clear); }
-.ts-plink--stacked > .ts-plink__picture { width: auto; height: var(--ts-cmp-plink-picture-stacked); align-self: auto; margin-bottom: var(--ts-space-1); border-top-left-radius: var(--ts-radius-m); border-top-right-radius: var(--ts-radius-m); border-bottom-left-radius: var(--ts-radius-m); border-bottom-right-radius: var(--ts-radius-m); background-color: var(--ts-surface); }
+.ts-plink--stacked > .ts-plink__picture { width: auto; height: var(--ts-cmp-plink-picture-stacked); align-self: auto; margin-bottom: var(--ts-space-1); border-top-left-radius: var(--ts-radius-m); border-top-right-radius: var(--ts-radius-m); border-bottom-left-radius: var(--ts-radius-m); border-bottom-right-radius: var(--ts-radius-m); background-color: var(--ts-clear); }
 .ts-plink--stacked > .ts-plink__words { margin: 0; color: var(--ts-ink); white-space: normal; }
 .ts-plink--stacked > .ts-plink__tag, .ts-plink--stacked > .ts-plink__next { display: none; }
 
@@ -90,7 +93,7 @@
     flex-basis: 0;
     overflow: hidden;
     border-radius: var(--ts-radius-l);
-    background-color: var(--ts-surface-2);
+    background-color: var(--ts-clear);
 }
 
 .ts-media-tile--s {
@@ -235,7 +238,7 @@
 }
 
 .ts-compare { overflow: hidden; }
-.ts-compare--framed { height: var(--ts-media-height); border-radius: var(--ts-radius-m); background-color: var(--ts-surface-2); }
+.ts-compare--framed { height: var(--ts-media-height); border-radius: var(--ts-radius-m); background-color: var(--ts-clear); }
 .ts-compare__picture { position: absolute; left: 0; top: 0; bottom: 0; right: 0; background-size: cover; }
 .ts-compare__clip { position: absolute; left: 0; top: 0; bottom: 0; overflow: hidden; }
 .ts-compare__clip > .ts-compare__picture { right: auto; }
@@ -267,7 +270,7 @@
     border-width: var(--ts-outline-width);
     border-color: var(--ts-on-accent);
 }
-.ts-thumb--ground { background-color: var(--ts-surface-2); }
+.ts-thumb--ground { background-color: var(--ts-clear); }
 
 .ts-media-grid__row { flex-direction: row; margin-bottom: var(--ts-space-2); }
 .ts-media-grid__column { flex-grow: 1; flex-basis: 0; margin-left: var(--ts-space-2); }

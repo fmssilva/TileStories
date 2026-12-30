@@ -1,0 +1,82 @@
+# screen
+UIDocumentRootElement ComponentGallery-container
+  VisualElement
+    VisualElement level3
+      TsGlassSource wall
+      VisualElement top-band
+      VisualElement states
+        TsChevron chevron-accent
+          TsIconButton button
+            VisualElement disc
+              TsIcon
+            VisualElement hit
+        TsIconButton light-chosen
+          VisualElement disc
+            TsIcon
+          VisualElement hit
+        TsIconButton light
+          VisualElement disc
+            TsIcon
+          VisualElement hit
+        TsChevron chevron-cta
+          TsIconButton button
+            VisualElement disc
+              TsIcon
+            VisualElement hit
+        TsIconButton state-normal
+          VisualElement disc
+            TsIcon
+          VisualElement hit
+          TsText "normal"
+        TsIconButton state-coloured
+          VisualElement disc
+            TsIcon
+          VisualElement hit
+          TsText "coloured"
+        TsIconButton state-chosen
+          VisualElement disc
+            TsIcon
+          VisualElement hit
+          TsText "chosen"
+        TsIconButton state-cta
+          VisualElement disc
+            TsIcon
+          VisualElement hit
+          TsText "cta"
+        TsIconButton state-disabled
+          VisualElement disc
+            TsIcon
+          VisualElement hit
+          TsText "disabled"
+        TsIconButton state-cta-chosen
+          VisualElement disc
+            TsIcon
+          VisualElement hit
+          TsText "cta-chosen"
+        TsIconButton size-s
+          VisualElement disc
+            TsIcon
+          VisualElement hit
+          TsText "S"
+        TsIconButton size-m
+          VisualElement disc
+            TsIcon
+          VisualElement hit
+          TsText "M"
+        TsIconButton size-l
+          VisualElement disc
+            TsIcon
+          VisualElement hit
+          TsText "L"
+        TsChip chip
+          TsText words "Tiles"
+          VisualElement hit
+        TsChip chip-on
+          TsIcon check
+          TsText words "Azulejo"
+          VisualElement hit
+        TsBadge badge
+          TsText words "NEW"
+        TsProgress progress
+          VisualElement track
+            VisualElement fill

@@ -54,6 +54,7 @@ namespace TileStories.Services
             _held.pickingMode = PickingMode.Ignore;
             _center.Cta = true;
             _held.Cta = true;
+            TsSurface.Solid(_held, true); // it sits over the hold pill's end: its face drawn whole, never the pill's line seen through it
             _title.AddToClassList(Block + "__title");
             _hint.AddToClassList(Block + "__hint");
             _time.AddToClassList(Block + "__time");
@@ -87,6 +88,7 @@ namespace TileStories.Services
             _pill.Add(_pillIcon);
             _pill.Add(_pillWords);
             _veil.AddToClassList(Block + "__veil");
+            _veil.AddToClassList(TsSurface.ChromeClass);
             Add(_veil);
             Add(_head);
             Add(_plate);

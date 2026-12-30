@@ -1,0 +1,31 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+MediaControls_premium_dark_3	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-dark ts-style-glass ts-accent-heritage ts-roundness-soft ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-layered ts-voice-editorial ts-motif-arch ts-buttons-accent ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-glass-vol	0	0	390	844	#100F0DFF	#00000000	0	-	0	0	0	0
+MediaControls_premium_dark_3	-	kit-v8	screen	row	ts-subrow__row ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	16	-25	358	125	#00000000	#00000000	0		4	1	1	0
+MediaControls_premium_dark_3	-	kit-flat	screen	periods	ts-subrow__periods ts-surf ts-surf--sunk ts-surf--size-m ts-surf--n2	28	-7	334	93	#00000000	#00000000	0		5	1	0	0
+MediaControls_premium_dark_3	-	kit-v8	screen	period-key-0	unity-text-element ts-subrow__key ts-period-key ts-surf ts-surf--raised ts-surf--size-s ts-surf--n3 ts-inked	36	-5	97	28	#00000000	#00000000	1		3	1	1	0
+MediaControls_premium_dark_3	-	kit-v8	screen	period-key-1	unity-text-element ts-subrow__key ts-period-key ts-subrow__key--on ts-surf ts-surf--raised ts-surf--size-s ts-surf--n3 ts-inked	137	-5	107	28	#00000000	#00000000	1		3	1	1	0
+MediaControls_premium_dark_3	-	kit-v8	screen	period-key-2	unity-text-element ts-subrow__key ts-period-key ts-surf ts-surf--raised ts-surf--size-s ts-surf--n3 ts-inked	248	-5	106	28	#00000000	#00000000	1		3	1	1	0
+MediaControls_premium_dark_3	-	by-design	screen	dot	ts-status-dot ts-status-dot--stop ts-subrow__dot ts-status-dot--on ts-status-dot--moment	180	31	30	30	#E2D8C6FF	#9A9181FF	0	-	0	0	0	0
+MediaControls_premium_dark_3	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	18	224	44	44	#00000000	#00000000	0		4	1	1	0
+MediaControls_premium_dark_3	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	78	224	44	44	#00000000	#00000000	0		4	1	1	0
+MediaControls_premium_dark_3	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	136	220	48	48	#00000000	#00000000	0		6	1	0	0
+MediaControls_premium_dark_3	-	off	screen		cg-fx-stage	16	546	96	96	#26231FFF	#3C3A37FF	1	-	0	0	0	0
+MediaControls_premium_dark_3	-	off	screen		cg-fx-subject	36	571	56	47	#E2D8C6FF	#00000000	0	-	0	0	0	0
+MediaControls_premium_dark_3	-	by-design	screen	chip	ts-badge ts-badge--wall ts-pill ts-pill--round ts-celebrate__chip	30	603	67	25	#F2B544FF	#E2D8C6FF	0	-	0	0	0	1
+MediaControls_premium_dark_3	-	off	screen		cg-fx-stage	128	546	96	96	#26231FFF	#3C3A37FF	1	-	0	0	0	0
+MediaControls_premium_dark_3	-	off	screen		cg-fx-subject	148	571	56	47	#E2D8C6FF	#00000000	0	-	0	0	0	0
+MediaControls_premium_dark_3	-	by-design	screen	chip	ts-badge ts-badge--wall ts-pill ts-pill--round ts-celebrate__chip	142	603	67	25	#F2B544FF	#E2D8C6FF	0	-	0	0	0	1
+MediaControls_premium_dark_3	-	off	screen		cg-fx-stage	240	546	96	96	#26231FFF	#3C3A37FF	1	-	0	0	0	0
+MediaControls_premium_dark_3	-	off	screen		cg-fx-subject	260	571	56	47	#E2D8C6FF	#00000000	0	-	0	0	0	0
+MediaControls_premium_dark_3	-	by-design	screen	chip	ts-badge ts-badge--wall ts-pill ts-pill--round ts-celebrate__chip	254	603	67	25	#F2B544FF	#E2D8C6FF	0	-	0	0	0	1
+MediaControls_premium_dark_3	-	off	screen		cg-fx-stage	17	673	96	96	#26231FFF	#3C3A37FF	1	-	0	0	0	0
+MediaControls_premium_dark_3	-	off	screen		cg-fx-subject	36	698	57	47	#E2D8C6FF	#00000000	0	-	0	0	0	0
+MediaControls_premium_dark_3	-	by-design	screen	words	unity-text-element unity-label ts-type ts-type--title ts-type--weight-role ts-celebrate__stamp	30	683	73	45	#E2D8C6FF	#F6F1E8FF	0	-	0	0	0	0
+MediaControls_premium_dark_3	-	off	screen		cg-fx-stage	129	673	96	96	#26231FFF	#3C3A37FF	1	-	0	0	0	0
+MediaControls_premium_dark_3	-	off	screen		cg-fx-subject	149	698	56	47	#E2D8C6FF	#00000000	0	-	0	0	0	0
+MediaControls_premium_dark_3	-	by-design	screen	words	unity-text-element unity-label ts-type ts-type--title ts-type--weight-role ts-celebrate__stamp	142	683	73	45	#E2D8C6FF	#F6F1E8FF	0	-	0	0	0	0
+MediaControls_premium_dark_3	-	off	screen		cg-fx-stage	241	673	96	96	#26231FFF	#3C3A37FF	1	-	0	0	0	0
+MediaControls_premium_dark_3	-	off	screen		cg-fx-subject	261	698	56	47	#E2D8C6FF	#00000000	0	-	0	0	0	0
+MediaControls_premium_dark_3	-	by-design	screen	words	unity-text-element unity-label ts-type ts-type--title ts-type--weight-role ts-celebrate__stamp	254	683	73	45	#E2D8C6FF	#F6F1E8FF	0	-	0	0	0	0
+MediaControls_premium_dark_3	-	off	screen		cg-fx-stage ts-motion-reduced	16	800	96	96	#26231FFF	#3C3A37FF	1	-	0	0	0	0
+MediaControls_premium_dark_3	-	off	screen		cg-fx-subject	36	825	56	47	#E2D8C6FF	#00000000	0	-	0	0	0	0

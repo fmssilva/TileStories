@@ -9,13 +9,12 @@ namespace TileStories.Card
     public sealed class CalloutElement : IElementComponent
     {
         public VisualElement Root { get; } = new();
-        public TsPanel Panel { get; } = new("well") { name = "ts-el-callout-panel", pickingMode = PickingMode.Ignore };
+        public TsPanel Panel { get; } = new() { name = "ts-el-callout-panel", pickingMode = PickingMode.Ignore };
         public TsDivider Bar { get; } = new(TsDivider.Track, true) { name = "ts-el-callout-bar", pickingMode = PickingMode.Ignore };
         public TsBeside Beside { get; }
         public TsText Title { get; }
         public CardTextView Text { get; }
 
-        private readonly NavTint _tint;
         private float _leading;
         private ElementRow _row;
         private ElementBindContext _context;
@@ -26,12 +25,11 @@ namespace TileStories.Card
             Beside = new TsBeside(Bar) { name = "ts-el-callout-beside", pickingMode = PickingMode.Ignore };
             Title = new TsText("", "eyebrow") { name = "ts-el-callout-title", pickingMode = PickingMode.Ignore };
             Title.AddToClassList("ts-el-callout__title");
-            Text = new CardTextView("ts-el__paragraph", TsText.Block, TsText.Block + "--body");
+            Text = new CardTextView("ts-el__paragraph", "body");
             Beside.Add(Title);
             Beside.Add(Text.Root);
             Panel.Add(Beside);
             Root.Add(Panel);
-            _tint = new NavTint(Root);
             Root.RegisterCallback<CustomStyleResolvedEvent>(_ =>
             {
                 float leading = ElementStyle.LeadingOf(Root);
@@ -40,9 +38,6 @@ namespace TileStories.Card
                 if (_context != null) Show();
             });
         }
-
-        public static string KindOf(string tone) =>
-            tone == BuiltInElements.ToneNeutral ? "well" : tone == BuiltInElements.ToneInverse ? "ink" : "solid";
 
         public static string BarInkOf(string tone, string familyToken) =>
             tone == BuiltInElements.ToneFamily ? familyToken : TsTones.Bar(tone == BuiltInElements.ToneInverse ? TsTones.Neutral : tone);
@@ -60,15 +55,15 @@ namespace TileStories.Card
             _context = null;
             Text.Clear();
             Title.Words = "";
-            Unpaint();
+            Title.Ink = null;
         }
 
         private void Show()
         {
             ElementStyle.Apply(Root, _row, _context);
             string tone = _context.StyleOf(BuiltInElements.ToneStyle, _row);
-            Panel.Kind = KindOf(tone);
-            Bar.Colour = BarInkOf(tone, _context.FamilyToken);
+            Panel.Tone = tone;
+            Bar.Ink = BarInkOf(tone, _context.FamilyToken);
             Bar.style.display = tone == BuiltInElements.ToneInverse ? DisplayStyle.None : DisplayStyle.Flex;
             var read = new BlockFieldReader(null, _context.At);
             string title = read.ItemText(_row.Data, BuiltInElements.CalloutTitleField);
@@ -77,14 +72,7 @@ namespace TileStories.Card
             Text.Leading = _leading;
             Text.Size = ElementStyle.SizeOf(_row, _context);
             Text.Bind(GlossaryMarkup.Paragraphs(read.ItemText(_row.Data, BuiltInElements.TextField)), _context.Block?.Glossary);
-            Unpaint();
-            if (ElementStyle.IsFamilyTone(_row, _context)) _tint.Ink(Title, _context.FamilyToken);
-        }
-
-        private void Unpaint()
-        {
-            _tint.Clear();
-            Title.style.color = StyleKeyword.Null;
+            Title.Ink = ElementStyle.IsFamilyTone(_row, _context) ? _context.FamilyToken : null;
         }
     }
 }

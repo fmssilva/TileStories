@@ -1,0 +1,14 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+wall_card_tiles_playful_dark	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-dark ts-style-balloons ts-accent-marigold ts-roundness-round ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-frames-gen ts-touch-tape ts-touch-post ts-touch-catdot	0	0	390	844	#10173AFF	#00000000	0	-	0	0	0	0
+wall_card_tiles_playful_dark	-	by-design	screen	wall	ts-glass-source	0	0	390	844	#00000000	#00000000	0	-	0	0	0	0
+wall_card_tiles_playful_dark	-	kit-flat	screen	ts-topbar-top	ts-topbar__top ts-surf-top	0	0	390	135	#00000000	#00000000	0		0	0	0	0
+wall_card_tiles_playful_dark	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	10	13	44	44	#00000000	#00000000	0		3	1	1	0
+wall_card_tiles_playful_dark	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	288	13	44	44	#00000000	#00000000	0		3	1	1	0
+wall_card_tiles_playful_dark	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	336	13	44	44	#00000000	#00000000	0		3	1	1	0
+wall_card_tiles_playful_dark	-	kit-v8	screen	box	ts-field ts-field--search ts-field--regular ts-field--chrome ts-field--tools ts-surf ts-surf--raised ts-surf--size-round ts-inked ts-surf--n1	8	67	262	48	#00000000	#00000000	0		3	1	1	0
+wall_card_tiles_playful_dark	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	280	69	44	44	#00000000	#00000000	0		3	1	1	0
+wall_card_tiles_playful_dark	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	336	69	44	44	#00000000	#00000000	0		3	1	1	0
+wall_card_tiles_playful_dark	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	10	782	370	56	#00000000	#00000000	0		3	1	1	0
+wall_card_tiles_playful_dark	-	kit-flat	screen	face	ts-navbar__face ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	30	770	38	38	#00000000	#00000000	0		5	1	0	0
+wall_card_tiles_playful_dark	-	by-design	screen	face-picture	ts-navbar__face-picture ts-mascot ts-mascot--explorer	30	770	38	38	#00000000	#00000000	0	-	0	0	0	0
+wall_card_tiles_playful_dark	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--hue-about ts-surf--raised ts-surf--chosen ts-surf--n2	86	762	44	44	#00000000	#00000000	0		1	1	0	0

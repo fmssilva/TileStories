@@ -114,8 +114,8 @@ class LookArgumentTests(unittest.TestCase):
             "OverMedia =": ["Flow.Bar.OverMedia = on;", "var t = new TsTopBar() { OverMedia = true };"],
             "TsPanelBar.OverMedia arg": ["Add(new TsPanelBar(Head(), TsPanelBar.OverMedia, TsPanelBar.Top));"],
             "Form = FormChecked": ["var b = new TsIconButton(i, k, s) { Form = ButtonStateRule.FormChecked };", "pill.Form = ButtonStateRule.FormChecked;"],
-            "bar/divider Ink/Paper =": ["Bar.Ink = token;", "Divider.Paper = p;", "Line.Ink = null;", "_quoteBar.Ink = t;"],
-            "divider Ink/Paper =": ["var d = new TsDivider(TsDivider.Track, true) { Strong = true, Ink = t };", "var d = new TsDivider\n{\n Paper = p\n};"],
+            "bar/divider Paper =": ["Divider.Paper = p;", "_quoteBar.Paper = t;"],
+            "divider Paper =": ["var d = new TsDivider(TsDivider.Track, true) { Strong = true, Paper = t };", "var d = new TsDivider\n{\n Paper = p\n};"],
             "badge Glass =": ["var b = new TsBadge(w, k) { Glass = true };", "badge.Glass = true;"],
             "field Material =": ["var f = new TsField(k, w) { Context = c, Material = m };", "searchField.Material = m;"],
             "bar Surface =": ["bar.Surface = TsPanelBar.Floating;", "_head.Surface = TsPanelBar.Gradient;"],
@@ -123,6 +123,11 @@ class LookArgumentTests(unittest.TestCase):
         for member, codes in cases.items():
             for code in codes:
                 self.assertIn(member, look("class P { void A() {\n" + code + "\n} }"), code)
+
+    def test_27_an_ink_is_content_not_a_look(self):
+        # the content's colour token (a block family's, from data: the TsText.Ink contract)
+        for code in ("Bar.Ink = token;", "Line.Ink = null;", "Divider.Ink = Wash.TintToken;", "var d = new TsDivider { Ink = t };"):
+            self.assertEqual({}, look("class P { void A() {\n" + code + "\n} }"), code)
 
     def test_27_the_print_names_the_first_member_once_a_line(self):
         code = "class P {\n void A() { bar.Show(TsNavBar.WorldLook(), items); }\n void B() { bar.Show(new TsNavBar.Look { Fill = f }, items); }\n}"
@@ -708,6 +713,117 @@ class IconMapTests(unittest.TestCase):
         out = _Out()
         kit_lint.check_icons(out, [(self.CARD, path.read_text(encoding="utf-8"))], 15)
         self.assertEqual([], out)
+
+
+CLIENT = "Assets/Framework/Card/Runtime/Some/SomeView.cs"
+KITPART = kit_lint.KIT_UI + "Components/Page/TsSomePart.cs"
+DEMO = kit_lint.DEMO_DIR + "/ComponentGallerySome.cs"
+
+
+def _cs(body):
+    return "class P { void F() { " + body + " } }"
+
+
+class AuditedLookTests(unittest.TestCase):
+    """28 (U-KIT-LAYERS-2): each category the no-argument audits found is red on a planted case, its fix (the role, the kit default,
+    the token) green; the kit, demo pages and clients are read, tests, Editor and the option sheets not."""
+
+    def test_28a_a_button_kind_given_by_a_caller_is_red(self):
+        for c in ('var b = new TsButton("Later", "outline");', 'var b = new TsButton("Go", kind: "cta");',
+                  'var b = new TsIconButton(TsIcons.Play, "main");', 'var b = new TsIconButton(i, bare ? "plain" : null);',
+                  'var b = new TsButton(words, kind, "m");', 'var b = new TsButton("x") { Kind = "glass" };',
+                  'TsButton b = Make(); b.Kind = "tonal";'):
+            for p in (CLIENT, KITPART, DEMO):
+                with self.subTest(c=c, p=p):
+                    self.assertTrue(kit_lint.button_looks(p, _cs(c)), "red: " + c)
+        self.assertTrue(kit_lint.button_looks(KITPART, 'class G : TsButton { G() : base("Go", "cta") { } }'), "a base call's kind")
+
+    def test_28a_the_act_the_role_and_the_parts_own_file_are_green(self):
+        for c in ('var b = new TsButton("Later") { Act = TsButton.QuietAct, Minor = true };', 'var b = new TsIconButton(TsIcons.Play) { Act = TsIconButton.MainAct };',
+                  'var b = new TsButton(words, TsButton.KindOf(act));', 'var b = new TsButton("Go", clicked: Go) { Cta = true };',
+                  'var b = new TsButton(words, null, "m");', 'offer.AddAction("Download", null, TsButton.MainAct);',
+                  '// new TsButton("x", "glass") in a comment'):
+            with self.subTest(c):
+                self.assertEqual({}, kit_lint.button_looks(CLIENT, _cs(c)), "green: " + c)
+        own = kit_lint.KIT + "Buttons/TsButton.cs"
+        self.assertEqual({}, kit_lint.button_looks(own, 'class TsButton { TsButton() : this("", "main") { } void F() { Kind = "glass"; } }'))
+
+    def test_28a_a_look_switch_or_call_by_anyone_but_its_part_is_red(self):
+        for c in ('var b = new TsIconButton(i) { Light = true };', 'var c = new TsChevron(TsChevron.Down) { Line = ChevronLine.Cta };',
+                  'var d = new TsDots(4, 0, "round") { Pill = true };', 'var p = new TsProgress("bar", 1f) { Thin = true };',
+                  'var t = new TsBadge("x") { Tight = true };', 'var n = new TsNotice("x") { Look = look };',
+                  'var s = new TsSegmented(w) { Selected = "fill" };', 'var f = new TsField("search") { Context = "chrome" };',
+                  'var r = new SubRowView(); r.WellLook = "glow";', 'var l = new TsDivider { Strong = true };',
+                  'bar.SetLook(true, false);', 'var s = TsTopBar.Slot("map", "m");', 'TsMediaFrame.Thumb(pic, "round", false);',
+                  'TsTap.Hook(row, Open, look: TsTap.Looks.None);'):
+            with self.subTest(c):
+                self.assertTrue(kit_lint.button_looks(KITPART, _cs(c)), "red: " + c)
+        self.assertEqual({}, kit_lint.button_looks(kit_lint.KIT + "Buttons/TsIconButton.cs",
+                                                   "class TsIconButton { void F() { var b = new TsIconButton(i) { Light = true }; } }"), "its own file")
+        self.assertEqual({}, kit_lint.button_looks(KITPART, _cs('var t = TsTopBar.Slot(TsIcons.Map); TsMediaFrame.Thumb(pic);')))
+
+    def test_28a_a_client_putting_a_kit_class_on_is_red_the_kit_not(self):
+        c = _cs("row.AddToClassList(TsSurface.OverWorldClass);\n key.EnableInClassList(TsCommandRows.KeyClass, on);")
+        self.assertEqual(2, sum(len(v) for v in kit_lint.button_looks(CLIENT, c).values()))
+        self.assertEqual({}, kit_lint.button_looks(KITPART, c))
+
+    def test_28b_type_by_instance_is_red_the_role_and_the_option_row_green(self):
+        for c in ('var t = new TsText("x", "label") { Weight = "bold" };', 'var t = new TsText("", "eyebrow") { Gold = true, Caps = true };',
+                  'var t = new TsText("x", "eyebrow") { name = "o", LeadRule = true };'):
+            for p in (CLIENT, KITPART, DEMO):
+                with self.subTest(c=c, p=p):
+                    self.assertTrue(kit_lint.type_looks(p, _cs(c)), "red: " + c)
+        self.assertTrue(kit_lint.type_looks(CLIENT, _cs('TsText t = Make(); t.Weight = "bold";')), "a page's typed variable")
+        self.assertEqual({}, kit_lint.type_looks(KITPART, _cs('TsText t = Make(); t.Weight = on ? "bold" : "role";')), "a part's own state")
+        self.assertEqual({}, kit_lint.type_looks(CLIENT, _cs('var t = new TsText("x", "overline") { name = "o" };')))
+        row = kit_lint.TYPE_OPTION_ROWS[0]
+        self.assertEqual({}, kit_lint.type_looks(row[0], _cs('scroll.Add(Section(' + row[1] + ', new TsText("Label, bold", "label") { Weight = "bold" }));')),
+                         "the decided type options row")
+
+    def test_28c_an_opaque_ground_under_a_picture_is_red(self):
+        uss = kit_lint.KIT + "Media/Media.uss"
+        for c in (".ts-media-tile { background-color: var(--ts-surface-2); }", ".ts-thumb--ground { background-color: var(--ts-surface); }",
+                  ".ts-media-tile--stage { background-color: var(--ts-media-stage); }", ".ts-illustration__tile { color: x; background-color: var(--ts-surface); }"):
+            with self.subTest(c):
+                self.assertTrue(kit_lint.sheet_looks(uss, c), "red: " + c)
+        self.assertEqual({}, kit_lint.sheet_looks(uss, ".ts-media-tile__chip { background-color: var(--ts-surf-photo-plate); }"), "the decided photo plate")
+        self.assertEqual({}, kit_lint.sheet_looks(uss, ".ts-reading-light { background-color: var(--ts-surface); }"), "no picture")
+        self.assertEqual({}, kit_lint.sheet_looks(uss, ".ts-media-stage--solid { background-color: var(--ts-surf-glass-solid); }"), "waiting for his decision")
+
+    def test_28d_a_demo_page_with_no_glass_source_is_red(self):
+        self.assertTrue(kit_lint.sheet_looks(kit_lint.DEMO_DIR + "/ComponentGallery.uss", ".cg-col { flex-grow: 1; background-color: var(--ts-bg); }"))
+        self.assertEqual({}, kit_lint.sheet_looks(kit_lint.KIT + "Page/Page.uss", ".ts-page { background-color: var(--ts-bg); }"), "the kit's own page")
+        bare = "class G { private static ScrollView Page() { var scroll = new TsScroll(); scroll.AddToClassList(\"cg-page\"); return scroll; } }"
+        walled = "class G { private static TsScroll Page(Texture2D b) { var s = new TsScroll(); s.hierarchy.Insert(0, ComponentGalleryHelpers.Wall(b)); return s; } }"
+        self.assertTrue(kit_lint.demo_pages(DEMO, bare))
+        self.assertEqual({}, kit_lint.demo_pages(DEMO, walled))
+        self.assertEqual({}, kit_lint.demo_pages(CLIENT, bare), "demo pages only")
+
+    def test_28e_a_look_by_code_branch_is_red_one_token_green(self):
+        for c in ('_rim = Dark ? Ink() : Shine();', 'Wear(Playful ? ink : shine);', 'var k = mode == "dark" ? K.Dark : K.Light;',
+                  'var t = ThemeController.IsPlayful(this) ? "a" : "b";', 'var s = el.ClassListContains("ts-style-balloons") ? "fill" : "thumb";',
+                  'var a = new Ask { Dark = ThemeController.IsDark(this) };', 'var x = ask.Dark ? "dark" : "light";'):
+            with self.subTest(c):
+                self.assertTrue(kit_lint.look_branches(KITPART, _cs(c)), "red: " + c)
+        self.assertTrue(kit_lint.look_branches(CLIENT, "class P { const string EnterPremium = \"rise\", EnterPlayful = \"bounce\"; }"))
+        self.assertEqual({}, kit_lint.look_branches(CLIENT, "class P { public const string Premium = \"premium\", Playful = \"playful\"; }"), "a style's name")
+        for c in ('_rim = theme.TryColour(RimToken, out var r) ? r : Gold;', 'var on = Dark(s) ? s.Ground : s.Face;',
+                  'var p = LineRule.Of(ThemeController.IsPlayful(this), depth);', '// Dark ? a : b'):
+            with self.subTest(c):
+                self.assertEqual({}, kit_lint.look_branches(KITPART, _cs(c)), "green: " + c)
+        self.assertEqual({}, kit_lint.look_branches(kit_lint.KIT_UI + "Theme/ThemeController.cs", _cs("var c = dark ? a : b;")), "the theme owns the look")
+
+    def test_28_tests_editor_and_option_sheets_are_not_read(self):
+        for p in ("Assets/Framework/Services/Tests/EditMode/XTests.cs", "Assets/Framework/PoiEditor/Editor/X.cs",
+                  kit_lint.DEMO_DIR + "/Options/ButtonOptions.cs", kit_lint.DEMO_DIR + "/ComponentGalleryTapLooks.cs"):
+            with self.subTest(p):
+                self.assertFalse(kit_lint.audit_scanned(p))
+
+    def test_28_goes_to_its_section_and_takes_no_baseline(self):
+        key = kit_lint.owner_key("Assets/X.cs", "28a TsButton kind \"cta\"", 1, kit_lint.AUDIT_TAG)
+        self.assertEqual("28 audited looks", kit_lint.section_of(key))
+        self.assertIn("28 audited looks", kit_lint.REASONED)
+        self.assertNotIn("28 audited looks", kit_lint.read_baseline()[1], "born at 0, never baselined")
 
 
 if __name__ == "__main__":

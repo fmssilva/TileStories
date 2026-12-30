@@ -32,7 +32,7 @@ namespace TileStories.Card
             _top.Body.Add(Name);
             _top.Body.Add(Role);
             Text = new CardTextView("card-person__paragraph");
-            Panel = new TsPanel("nested");
+            Panel = new TsPanel();
         }
 
         public void Bind(BlockInstanceData instance, BlockBindContext context)

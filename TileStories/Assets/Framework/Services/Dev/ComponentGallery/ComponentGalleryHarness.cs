@@ -145,7 +145,7 @@ namespace TileStories.DevTools
                                 if (part > 0)
                                 {
                                     var scroll = doc.rootVisualElement.Q<ScrollView>();
-                                    if (scroll != null) scroll.scrollOffset = new Vector2(0f, part * partPx / scale);
+                                    if (scroll != null) TsScroll.Place(scroll, part * partPx / scale);
                                     for (int f = 0; f < 3; f++) yield return null;
                                 }
                                 Save(tall, part == 0 ? file : Path.ChangeExtension(file, null) + "_p" + (part + 1) + ".png");

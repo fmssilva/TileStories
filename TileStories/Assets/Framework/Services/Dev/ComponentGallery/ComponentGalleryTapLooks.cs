@@ -36,8 +36,7 @@ namespace TileStories.DevTools
 
         public static VisualElement Build(Texture2D backdrop)
         {
-            var scroll = new TsScroll();
-            scroll.AddToClassList("cg-page");
+            var scroll = ComponentGalleryPages.Page(backdrop);
             var press = new VisualElement();
             press.AddToClassList("cg-section");
             press.Add(new TsText("F7 · press look per part, at the press frame", "eyebrow"));
@@ -71,9 +70,7 @@ namespace TileStories.DevTools
                 var cell = new VisualElement();
                 cell.AddToClassList(CellClass);
                 cell.Add(new TsText(Name(look) + (look == recommended ? " · recommended" : ""), look == recommended ? "small-label" : "small")); // the bold by its type role
-                var stage = new VisualElement();
-                stage.AddToClassList(ComponentGalleryEffects.StageClass);
-                stage.AddToClassList(StageClass);
+                var stage = ComponentGalleryEffects.Stage(StageClass);
                 var (target, tap) = Make(part, backdrop, stage);
                 tap.Look = look;
                 cell.Add(stage);

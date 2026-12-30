@@ -1,41 +1,4 @@
 # screen
-UIDocumentRootElement AppScreensDocument-container
-  TsGlassSource app-glass
-  VisualElement main-chrome
-    VisualElement main-foot
-      TsNavBar main-bar
-        VisualElement nav-bar-surface
-        VisualElement nav-bar-body
-        VisualElement nav-bar-row
-          TsPressable nav-bar-item-0
-            TsIcon
-            TsText "Explore"
-          TsPressable nav-bar-item-1
-            TsIcon
-            TsText "Guide"
-          TsPressable nav-bar-item-2
-            TsIcon
-            TsText "You"
-        TsIconButton nav-bar-hi
-          VisualElement hit
-          TsAvatarButton main-bar-guide
-            VisualElement ring
-            VisualElement disc
-              VisualElement face
-            VisualElement badge
-              TsIcon badge-icon
-  VisualElement
-  VisualElement
-  VisualElement
-  VisualElement
-    SystemNoticeDock system-notices
-  VisualElement
-  AzuOnCardView azu-on-card
-    VisualElement azu-on-card-marks
-  VisualElement ar-pop
-  VisualElement azu-world
-  VisualElement mascot-jump
-# screen
 UIDocumentRootElement ComponentGallery-container
   VisualElement
     TsScroll
@@ -43,6 +6,7 @@ UIDocumentRootElement ComponentGallery-container
         VisualElement unity-content-viewport
           VisualElement unity-content-container
             VisualElement
+              TsDivider
               TsText "MD-10: THE DOCK'S HEAD I"
               VisualElement sheet-media-stage
                 TsGlassSource
@@ -71,6 +35,7 @@ UIDocumentRootElement ComponentGallery-container
                         VisualElement
                           TsGlassSource
             VisualElement
+              TsDivider
               TsText "U-KIT-DOCKHEAD: THE FILT"
               VisualElement sheet-open-stage
                 TsGlassSource
@@ -150,6 +115,7 @@ UIDocumentRootElement ComponentGallery-container
                         VisualElement
                           TsGlassSource
             VisualElement
+              TsDivider
               TsText "THE LOW DOCK: THE SAME B"
               VisualElement sheet-low-stage
                 TsGlassSource
@@ -175,6 +141,7 @@ UIDocumentRootElement ComponentGallery-container
                         VisualElement
                           TsGlassSource
             VisualElement
+              TsDivider
               TsText "MD-10: THE FILTERS (ANIM"
               VisualElement sheet-animate-stage
                 TsGlassSource
@@ -221,6 +188,7 @@ UIDocumentRootElement ComponentGallery-container
                             TsIcon
                           VisualElement hit
             VisualElement
+              TsDivider
               TsText "THE PAGE'S CONTROLS AND "
               VisualElement sheet-controls-stage
                 TsGlassSource
@@ -245,6 +213,7 @@ UIDocumentRootElement ComponentGallery-container
                       TsText "The palace stood by the "
                     VisualElement edge
             VisualElement
+              TsDivider
               TsText "NO ROW: THE CONTENT 16 P"
               VisualElement sheet-none-stage
                 TsGlassSource
@@ -255,6 +224,7 @@ UIDocumentRootElement ComponentGallery-container
                     VisualElement body
                       TsText "The palace stood by the "
             VisualElement
+              TsDivider
               TsText "PEEK 3 CM (MD-164)"
               VisualElement sheet-peek-stage
                 TsGlassSource
@@ -283,6 +253,7 @@ UIDocumentRootElement ComponentGallery-container
                     VisualElement gap
                     VisualElement body
             VisualElement
+              TsDivider
               TsText "FIT: THE SHEET AS TALL A"
               VisualElement sheet-fit-stage
                 TsGlassSource
@@ -311,6 +282,7 @@ UIDocumentRootElement ComponentGallery-container
                           TsText words "Tours"
                         TsIcon
             VisualElement
+              TsDivider
               TsText "SIDE: THE WHOLE HEIGHT A"
               VisualElement sheet-side-stage
                 TsGlassSource
@@ -339,6 +311,7 @@ UIDocumentRootElement ComponentGallery-container
                           TsText words "Tours"
                         TsIcon
             VisualElement
+              TsDivider
               TsText "STOPS FORM (U-CL-CARD-SH"
               VisualElement sheet-stops-stage
                 TsGlassSource
@@ -364,6 +337,7 @@ UIDocumentRootElement ComponentGallery-container
                                   TsText words "Tours"
                                 TsIcon
             VisualElement
+              TsDivider
               TsText "PEEKFROM: PEEK ENDS AT T"
               VisualElement sheet-stops-peek-stage
                 TsGlassSource
@@ -389,6 +363,7 @@ UIDocumentRootElement ComponentGallery-container
                                   TsText words "Tours"
                                 TsIcon
             VisualElement
+              TsDivider
               TsText "TOPGAP: FULL LEAVES THE "
               VisualElement sheet-stops-full-stage
                 TsGlassSource
@@ -414,6 +389,7 @@ UIDocumentRootElement ComponentGallery-container
                                   TsText words "Tours"
                                 TsIcon
             VisualElement
+              TsDivider
               TsText "ONESTOP + SIDE: HELD SID"
               VisualElement sheet-stops-side-stage
                 TsGlassSource
@@ -439,6 +415,7 @@ UIDocumentRootElement ComponentGallery-container
                                   TsText words "Tours"
                                 TsIcon
             VisualElement
+              TsDivider
               TsText "GRABZONE: ONLY THE AREAS"
               VisualElement sheet-stops-clear-stage
                 TsGlassSource
@@ -464,6 +441,7 @@ UIDocumentRootElement ComponentGallery-container
                                   TsText words "Tours"
                                 TsIcon
             VisualElement
+              TsDivider
               TsText "TSSCROLL.GLIDEPAGE (U-CL"
               VisualElement sheet-paged-stage
                 TsGlassSource
@@ -502,6 +480,7 @@ UIDocumentRootElement ComponentGallery-container
                             TsText "The great earthquake"
                           TsIcon
             VisualElement
+              TsDivider
               TsText "SHEET PAGE ON THE SCREEN"
               VisualElement sheet-page-screen
                 TsGlassSource
@@ -563,6 +542,7 @@ UIDocumentRootElement ComponentGallery-container
                           TsIcon
                         VisualElement hit
             VisualElement
+              TsDivider
               TsText "SHEET PAGE IN THE WORLD:"
               VisualElement sheet-page-world
                 TsGlassSource
@@ -631,16 +611,14 @@ UIDocumentRootElement ComponentGallery-container
                                 TsIcon
                               VisualElement hit
 # screen
+UIDocumentRootElement TourStep-container
+  VisualElement guide-root
+# screen
 UIDocumentRootElement TimeControl-container
   VisualElement ts-time-root
     TsChip ts-time-entry
       TsText words "Through time"
       VisualElement hit
-# screen
-UIDocumentRootElement WorldAidsDocument-container
-# screen
-UIDocumentRootElement TourStep-container
-  VisualElement ts-guide-root
 # screen
 UIDocumentRootElement PoiCard-container
   TsSheet poi-card-layer
@@ -661,8 +639,45 @@ UIDocumentRootElement PoiCard-container
               TsIcon
             VisualElement hit
           VisualElement ts-topbar-head
-            TsText ts-topbar-title "Ribeira Palace"
+            TsText ts-topbar-title
     VisualElement poi-card-guide
+# screen
+UIDocumentRootElement AppScreensDocument-container
+  TsGlassSource app-glass
+  VisualElement main-chrome
+    VisualElement main-foot
+      TsNavBar main-bar
+        VisualElement nav-bar-surface
+        VisualElement nav-bar-body
+        VisualElement nav-bar-row
+          TsPressable nav-bar-item-0
+            TsIcon
+            TsText "Explore"
+          TsPressable nav-bar-item-1
+            TsIcon
+            TsText "Guide"
+          TsPressable nav-bar-item-2
+            TsIcon
+            TsText "You"
+        TsIconButton nav-bar-hi
+          VisualElement hit
+          TsAvatarButton main-bar-guide
+            VisualElement ring
+            VisualElement disc
+              VisualElement face
+            VisualElement badge
+              TsIcon badge-icon
+  VisualElement
+  VisualElement
+  VisualElement
+  VisualElement
+    SystemNoticeDock system-notices
+  VisualElement
+  AzuOnCardView azu-on-card
+    VisualElement azu-on-card-marks
+  VisualElement mascot-jump
+  VisualElement ar-pop
+  VisualElement azu-world
 # screen
 UIDocumentRootElement SearchUI-container
   TsScreen search-ui

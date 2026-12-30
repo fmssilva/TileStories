@@ -853,6 +853,46 @@
     --ts-cmp-element-rise: 16px;
     /* U-KIT-LAYERS W3b (K1): was a number in ElementMotionRule */
     --ts-cmp-element-slide: 24px;
+    /* U-KIT-LAYERS-2 K0 wave 2: the bars’ width share of the screen (was AppShell Main.uss, Wall ArStatus.uss 94 %) */
+    --ts-cmp-bar-width-share: 94%;
+    /* U-KIT-LAYERS-2 K0 wave 2: was Card ElementTokens.uss */
+    --ts-el-gap: var(--ts-space-4);
+    /* U-KIT-LAYERS-2 K0 wave 2: was Card ElementTokens.uss */
+    --ts-el-gap-tight: var(--ts-space-1);
+    /* U-KIT-LAYERS-2 K0 wave 2: was Card ElementTokens.uss */
+    --ts-el-gap-heading: var(--ts-space-2);
+    /* U-KIT-LAYERS-2 K0 wave 2: was Card ElementTokens.uss */
+    --ts-el-gap-section: var(--ts-space-6);
+    /* U-KIT-LAYERS-2 K0 wave 2: was Card ElementTokens.uss */
+    --ts-el-page-inset: var(--ts-space-4);
+    /* U-KIT-LAYERS-2 K0 wave 2: was Card ElementTokens.uss (minus --ts-space-4) */
+    --ts-el-page-bleed: -16px;
+    /* U-KIT-LAYERS-2 K0 wave 2: was Card ElementTokens.uss */
+    --ts-el-space-s: var(--ts-space-4);
+    /* U-KIT-LAYERS-2 K0 wave 2: was Card ElementTokens.uss */
+    --ts-el-space-m: var(--ts-space-6);
+    /* U-KIT-LAYERS-2 K0 wave 2: was Card ElementTokens.uss */
+    --ts-el-space-l: 48px;
+    /* U-KIT-LAYERS-2 K0 wave 2: was Card ElementTokens.uss */
+    --ts-el-touch: var(--ts-touch-target);
+    /* U-KIT-LAYERS-2 K0 wave 2: was Card ElementTokens.uss */
+    --ts-el-gap-media: var(--ts-space-5);
+    /* U-KIT-LAYERS-2 K0 wave 2: was Card ElementTokens.uss */
+    --ts-el-media-radius: var(--ts-radius-m);
+    /* U-KIT-LAYERS-2 K0 wave 2: was Card ElementTokens.uss */
+    --ts-el-page-top-bleed: -24px;
+    /* U-KIT-LAYERS-2 K0 wave 2: was Card ElementTokens.uss */
+    --ts-el-media-overscan-start: -10%;
+    /* U-KIT-LAYERS-2 K0 wave 2: was Card ElementTokens.uss */
+    --ts-el-media-overscan-size: 120%;
+    /* U-KIT-LAYERS-2 K0 wave 2: was Card ElementTokens.uss */
+    --ts-el-carousel-cell: 280px;
+    /* U-KIT-LAYERS-2 K0 wave 2: was Card ElementTokens.uss */
+    --ts-el-carousel-gap: 10px;
+    /* U-KIT-LAYERS-2 K0 wave 2: was Card ElementTokens.uss (.ts-page-foot) */
+    --ts-page-card-gap: 10px;
+    /* U-KIT-LAYERS-2 K0 wave 2: the demo stage S (was ComponentGallery.uss alias) */
+    --ts-demo-stage-s: var(--ts-pill-min-width);
     /* U-CL-CARD-3: the ring mark's line, a share of its side (the markers' ring pictures) */
     --ts-el-ring-mark-stroke: 0.1;
     /* U-CL-CARD-3: the ring's outer edge, a share of its side */
@@ -1135,12 +1175,9 @@
     --ts-wave-pace-8: 8.8;
     /* U-CL K9b (AT-198): was TsVoiceWave's Pace[8] */
     --ts-wave-pace-9: 5.4;
-    /* U-CL K9b (AT-198): was ReadAlongBandRule's Light head alpha (DC-175) */
-    --ts-readalong-head-light: 0.46;
-    /* U-CL K9b (AT-198): was ReadAlongBandRule's Dark head alpha (LY2-07) */
-    --ts-readalong-head-dark: 0.28;
-    /* U-CL K9b (AT-198): was ReadAlongBandRule's tail alpha (both modes) */
     --ts-readalong-tail: 0.34;
+    /* U-KIT-LAYERS-2 K0/K1: was AvatarBadgeRule's OutContrast (the badge's least contrast against the avatar ring) */
+    --ts-cmp-avatar-badge-contrast: 3.4;
     /* U-CL K9b (AT-198): was TsVoiceRecorder's GlowQuiet */
     --ts-recorder-glow-quiet: 0.6;
     /* U-CL K9b (AT-198): was TsVoiceRecorder's GlowLoud */
@@ -1346,6 +1383,72 @@
     --ts-cmp-hero-tone-height: 0.75;
     /* U-KIT-LAYERS W3b (K1): was a number in HeroWordsRule */
     --ts-cmp-hero-tone-across: 0.2;
+    /* U-KIT-LAYERS-2 K0 wave 2: was Card ElementTokens.uss: the preview cap, a share of the card height */
+    --ts-preview-max: 0.5;
+    /* U-KIT-LAYERS-2 K0 wave 2: was Card ElementTokens.uss: the preview picture least height (panel units) */
+    --ts-preview-picture-min: 120;
+    /* U-KIT-LAYERS-2 close: was DemoHandRule.Width (pt) */
+    --ts-cmp-demo-hand-w: 30;
+    /* U-KIT-LAYERS-2 close: was DemoHandRule.Height (pt) */
+    --ts-cmp-demo-hand-h: 39;
+    /* U-KIT-LAYERS-2 close: was ShowFrameRule.Settle (share of the frame motion) */
+    --ts-cmp-show-frame-settle: 0.6;
+    /* U-KIT-LAYERS-2 close: a line narrower than this (px) is a phone's, the hero takes --ts-size-hero-narrow (was
+       HeroRule.NarrowBelow) */
+    --ts-cmp-hero-narrow-below: 400;
+    /* U-KIT-LAYERS-2 K0 wave 2: was Guide AzuPlacement.Width (pt) */
+    --ts-cmp-azu-width: 76;
+    /* U-KIT-LAYERS-2 K0 wave 2: was Guide AzuPlacement.Height (pt) */
+    --ts-cmp-azu-height: 88;
+    /* U-KIT-LAYERS-2 K0 wave 2: was Guide AzuPlacement.Gap (pt) */
+    --ts-cmp-azu-gap: 6;
+    /* U-KIT-LAYERS-2 K0 wave 2: was Guide AzuPlacement.Step (pt) */
+    --ts-cmp-azu-step: 4;
+    /* U-KIT-LAYERS-2 K0 wave 2: was Guide AzuPlacement.Margin (pt) */
+    --ts-cmp-azu-margin: 12;
+    /* U-KIT-LAYERS-2 K0 wave 2: was Guide AzuPlacement.Inset (pt) */
+    --ts-cmp-azu-inset: 4;
+    /* U-KIT-LAYERS-2 K0 wave 2: was Guide AzuOnCardView.CarriedScale */
+    --ts-cmp-azu-carried-scale: 1.08;
+    /* U-KIT-LAYERS-2 K0 wave 2: was Guide GuideShowDirector.PillFrom (pt) */
+    --ts-cmp-guide-pill-from: 24;
+    /* U-KIT-LAYERS-2 K0 wave 2: was Guide MascotJumpView lift (pt) */
+    --ts-cmp-mascot-lift: 60;
+    /* U-KIT-LAYERS-2 K0 wave 2: was Guide MascotJumpView mid scale */
+    --ts-cmp-mascot-mid-scale: 0.75;
+    /* U-KIT-LAYERS-2 K0 wave 2: was Guide MascotJumpView end scale */
+    --ts-cmp-mascot-end-scale: 0.3;
+    /* U-KIT-LAYERS-2 K0 wave 2: was Media ModelPiece / PanoramaPiece ease share */
+    --ts-cmp-media-ease-share: 0.25;
+    /* U-KIT-LAYERS-2 K0 wave 2: was Wall OnTapView min scale */
+    --ts-cmp-ontap-min-scale: 0.92;
+    /* U-KIT-LAYERS-2 K0 wave 2: was Wall OnTapView bunch min scale */
+    --ts-cmp-ontap-bunch-min-scale: 0.78;
+    /* U-KIT-LAYERS-2 K0 wave 2: was Wall OnTapHost part max (px) */
+    --ts-cmp-ontap-part-max: 12;
+    /* U-KIT-LAYERS-2 K0 wave 2: was Wall PlaceWorldGroup room */
+    --ts-cmp-place-room: 1.15;
+    /* U-KIT-LAYERS-2 K0 wave 2: was Wall PlaceWorldGroup marker ring */
+    --ts-cmp-place-marker-ring: 1.18;
+    /* U-KIT-LAYERS-2 K0 wave 2: was Wall PlaceWorldGroup disc share */
+    --ts-cmp-place-disc-share: 0.66;
+    /* U-KIT-LAYERS-2 K0 wave 2: was Card HeroWordsOnPicture contrast */
+    --ts-cmp-hero-words-contrast: 4.5;
+    /* U-KIT-LAYERS-2 K0 wave 2: was Card HeroWordsOnPicture worked contrast */
+    --ts-cmp-hero-words-worked-contrast: 4.75;
+    /* U-KIT-LAYERS-2 K0 wave 2: was Card HeroWordsOnPicture ring */
+    --ts-cmp-hero-words-ring: 4;
+    /* U-KIT-LAYERS-2 K0 wave 2: was Card HeroWordsOnPicture halo reach */
+    --ts-cmp-hero-words-halo-reach: 0.375;
+    /* U-KIT-LAYERS-2 K0 wave 2: was TsWorldCard.DesignSize x (pt) */
+    --ts-cmp-world-card-width: 390;
+    /* U-KIT-LAYERS-2 K0 wave 2: was TsWorldCard.DesignSize y (pt) */
+    --ts-cmp-world-card-height: 560;
+    /* U-KIT-LAYERS-2 K0 wave 2: was TsWorldCard.HeroPx */
+    --ts-cmp-world-card-hero: 280;
+    /* U-KIT-LAYERS-2 K0 wave 2: the arrow face: 0 = the one glass (Premium), 1 = solid (Playful); was TsHelperArrow playful ?
+       1 : glass-a */
+    --ts-cmp-arrow-solid: 0;
     /* Motion */
     --ts-duration: 0.22s;
     --ts-duration-fast: 0.12s;
@@ -1453,6 +1556,14 @@
     --ts-duration-element-stagger: 0.06s;
     /* U-KIT-LAYERS W3b (K1): was a number in ElementMotionRule */
     --ts-duration-element-zoom: 28s;
+    /* U-KIT-LAYERS-2 K0 wave 2: was TsClock.BeatMs */
+    --ts-duration-demo-beat: 0.6s;
+    /* U-KIT-LAYERS-2 K0 wave 2: was TsClock.HoldMs */
+    --ts-duration-demo-hold: 2.4s;
+    /* U-KIT-LAYERS-2 K0 wave 2: was Guide MascotPresence.JumpS */
+    --ts-duration-mascot-jump: 0.576s;
+    /* U-KIT-LAYERS-2 K0 wave 2: was Guide MascotJumpView fade */
+    --ts-duration-mascot-fade: 0.2s;
     --ts-ease: ease-out-cubic;
     --ts-ease-emphasis: ease-out-back;
     --ts-ease-emphasis-out: ease-out-circ;
@@ -1893,8 +2004,10 @@
     /* U-CL-CARD-3-D (dc-15): the wash tone (level 1): the chosen accent at this alpha; 1st use the Navigation bar's chosen
        pill */
     --ts-surf-tone-wash-alpha: 0.22;
-    /* The reading light's width in degrees of its turn (U-CL-CARD-3-D: 120 light, 90 dark, kit_gaps choice wider) */
     --ts-rim-sweep-arc: 120;
+    /* U-KIT-LAYERS-2 K0/K1: the read-along head alpha per mode (was ReadAlongBandRule's LookFor(dark) over
+       -head-light/-head-dark; DC-175, LY2-07) */
+    --ts-cmp-readalong-head: 0.46;
     --ts-app-glass-blur: 28;
     --ts-live-seen: 1.52;
     /* U-CL K9a (AT-186): the light bold chevron's face alpha; was PageTokens.uss' own */
@@ -2366,6 +2479,26 @@
     --ts-cmp-guide-top-gap: 8px;
     --ts-cmp-element-rise: 16px;
     --ts-cmp-element-slide: 24px;
+    --ts-cmp-bar-width-share: 94%;
+    --ts-el-gap: var(--ts-space-4);
+    --ts-el-gap-tight: var(--ts-space-1);
+    --ts-el-gap-heading: var(--ts-space-2);
+    --ts-el-gap-section: var(--ts-space-6);
+    --ts-el-page-inset: var(--ts-space-4);
+    --ts-el-page-bleed: -16px;
+    --ts-el-space-s: var(--ts-space-4);
+    --ts-el-space-m: var(--ts-space-6);
+    --ts-el-space-l: 48px;
+    --ts-el-touch: var(--ts-touch-target);
+    --ts-el-gap-media: var(--ts-space-5);
+    --ts-el-media-radius: var(--ts-radius-m);
+    --ts-el-page-top-bleed: -24px;
+    --ts-el-media-overscan-start: -10%;
+    --ts-el-media-overscan-size: 120%;
+    --ts-el-carousel-cell: 280px;
+    --ts-el-carousel-gap: 10px;
+    --ts-page-card-gap: 10px;
+    --ts-demo-stage-s: var(--ts-pill-min-width);
     --ts-el-ring-mark-stroke: 0.1;
     --ts-el-ring-mark-reach: 0.9;
     --ts-arch-rise: 0.32;
@@ -2512,9 +2645,8 @@
     --ts-wave-pace-7: 6.6;
     --ts-wave-pace-8: 8.8;
     --ts-wave-pace-9: 5.4;
-    --ts-readalong-head-light: 0.46;
-    --ts-readalong-head-dark: 0.28;
     --ts-readalong-tail: 0.34;
+    --ts-cmp-avatar-badge-contrast: 3.4;
     --ts-recorder-glow-quiet: 0.6;
     --ts-recorder-glow-loud: 1;
     --ts-avatar-track-alpha: 0.14;
@@ -2617,6 +2749,38 @@
     --ts-cmp-hero-tone-width: 1.3;
     --ts-cmp-hero-tone-height: 0.75;
     --ts-cmp-hero-tone-across: 0.2;
+    --ts-preview-max: 0.5;
+    --ts-preview-picture-min: 120;
+    --ts-cmp-demo-hand-w: 30;
+    --ts-cmp-demo-hand-h: 39;
+    --ts-cmp-show-frame-settle: 0.6;
+    --ts-cmp-hero-narrow-below: 400;
+    --ts-cmp-azu-width: 76;
+    --ts-cmp-azu-height: 88;
+    --ts-cmp-azu-gap: 6;
+    --ts-cmp-azu-step: 4;
+    --ts-cmp-azu-margin: 12;
+    --ts-cmp-azu-inset: 4;
+    --ts-cmp-azu-carried-scale: 1.08;
+    --ts-cmp-guide-pill-from: 24;
+    --ts-cmp-mascot-lift: 60;
+    --ts-cmp-mascot-mid-scale: 0.75;
+    --ts-cmp-mascot-end-scale: 0.3;
+    --ts-cmp-media-ease-share: 0.25;
+    --ts-cmp-ontap-min-scale: 0.92;
+    --ts-cmp-ontap-bunch-min-scale: 0.78;
+    --ts-cmp-ontap-part-max: 12;
+    --ts-cmp-place-room: 1.15;
+    --ts-cmp-place-marker-ring: 1.18;
+    --ts-cmp-place-disc-share: 0.66;
+    --ts-cmp-hero-words-contrast: 4.5;
+    --ts-cmp-hero-words-worked-contrast: 4.75;
+    --ts-cmp-hero-words-ring: 4;
+    --ts-cmp-hero-words-halo-reach: 0.375;
+    --ts-cmp-world-card-width: 390;
+    --ts-cmp-world-card-height: 560;
+    --ts-cmp-world-card-hero: 280;
+    --ts-cmp-arrow-solid: 0;
     --ts-duration: 0.22s;
     --ts-duration-fast: 0.12s;
     --ts-duration-slow: 0.36s;
@@ -2680,6 +2844,10 @@
     --ts-duration-illustration-loop: 6s;
     --ts-duration-element-stagger: 0.06s;
     --ts-duration-element-zoom: 28s;
+    --ts-duration-demo-beat: 0.6s;
+    --ts-duration-demo-hold: 2.4s;
+    --ts-duration-mascot-jump: 0.576s;
+    --ts-duration-mascot-fade: 0.2s;
     --ts-ease: ease-out-cubic;
     --ts-ease-emphasis: ease-out-back;
     --ts-ease-emphasis-out: ease-out-circ;
@@ -2977,6 +3145,7 @@
     --ts-hand-cta: 3.4px;
     --ts-surf-tone-wash-alpha: 0.26;
     --ts-rim-sweep-arc: 90;
+    --ts-cmp-readalong-head: 0.28;
     --ts-app-glass-blur: 24;
     --ts-state-strong-lightness: 0.44;
     --ts-state-strong-saturation: 0.72;
@@ -3153,12 +3322,16 @@
     --ts-topbar-alpha: 0.94;
     --ts-eyebrow-caps: 1;
     --ts-topbar-title-medium: 0;
+    --ts-cmp-helper-outline: 0;
     --ts-ease-emphasis: ease-out-circ;
     --ts-ease-wobble: ease-out-circ;
     --ts-ease-land: ease-out-circ;
 }
 
 .ts-app.ts-theme-default.ts-style-glass.ts-mode-light {
+    --ts-line-halo-rim-ink: var(--ts-wall-mark);
+    --ts-cmp-arrow-edge: var(--ts-wall-mark);
+    --ts-cmp-standing-rim: var(--ts-positive);
     --ts-glass-tint: rgb(251, 250, 247);
     --ts-tag: rgba(251, 250, 247, 0.736);
     --ts-wall-label: rgba(251, 250, 247, 0.736);
@@ -3346,6 +3519,7 @@
     --ts-navbar-hi-rise: 16;
     --ts-navbar-hi-size: 48;
     --ts-surf-glass-a: 0.74;
+    --ts-surf-glass-chrome: 0.25;
     --ts-surf-category-tint: 0.45;
     --ts-surf-category-glow-alpha: 0.45;
     --ts-line-symbol-arm-alpha: 0.6;
@@ -3360,6 +3534,9 @@
 }
 
 .ts-app.ts-theme-default.ts-style-glass.ts-mode-dark {
+    --ts-line-halo-rim-ink: var(--ts-ink);
+    --ts-cmp-arrow-edge: var(--ts-wall-mark);
+    --ts-cmp-standing-rim: var(--ts-positive);
     --ts-glass-tint: rgb(26, 27, 30);
     --ts-chosen-face: rgb(72, 72, 78);
     --ts-tag: rgba(26, 27, 30, 0.746);
@@ -3559,6 +3736,7 @@
     --ts-navbar-hi-rise: 16;
     --ts-navbar-hi-size: 48;
     --ts-surf-glass-a: 0.69;
+    --ts-surf-glass-chrome: 0.25;
     --ts-surf-category-tint: 0.45;
     --ts-surf-category-glow-alpha: 0.45;
     --ts-line-symbol-arm-alpha: 0.6;
@@ -3610,9 +3788,14 @@
     --ts-navbar-cradle-gap: 7;
     --ts-chevron-stroke-bold: 3.2;
     --ts-topbar-title-medium: 1;
+    --ts-cmp-arrow-face-shine: 0;
+    --ts-cmp-arrow-solid: 1;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-mode-light {
+    --ts-line-halo-rim-ink: var(--ts-shine);
+    --ts-cmp-arrow-edge: var(--ts-line-ink);
+    --ts-cmp-standing-rim: var(--ts-line-ink);
     --ts-shine: rgba(255, 255, 255, 0.95);
     --ts-action-button: var(--ts-pal-balloons-stone-50-e);
     --ts-glass-ground: var(--ts-pal-balloons-stone-50-e);
@@ -3881,6 +4064,7 @@
     --ts-hand-shape-waves: 2;
     --ts-hand-corner-jitter: 0.25;
     --ts-surf-glass-a: 0.64;
+    --ts-surf-glass-chrome: 0.25;
     --ts-surf-category-tint: 0.45;
     --ts-surf-category-glow-alpha: 0.45;
     --ts-line-symbol-arm-alpha: 0.6;
@@ -3895,6 +4079,9 @@
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-mode-dark {
+    --ts-line-halo-rim-ink: var(--ts-ink);
+    --ts-cmp-arrow-edge: var(--ts-line-ink);
+    --ts-cmp-standing-rim: var(--ts-line-ink);
     --ts-bg: rgb(16, 23, 58);
     --ts-surface: var(--ts-pal-balloons-blue-700);
     --ts-surface-2: var(--ts-pal-balloons-blue-700);
@@ -4187,6 +4374,7 @@
     --ts-hand-shape-waves: 2;
     --ts-hand-corner-jitter: 0.25;
     --ts-surf-glass-a: 0.75;
+    --ts-surf-glass-chrome: 0.25;
     --ts-surf-category-tint: 0.45;
     --ts-surf-category-glow-alpha: 0.45;
     --ts-line-symbol-arm-alpha: 0.6;

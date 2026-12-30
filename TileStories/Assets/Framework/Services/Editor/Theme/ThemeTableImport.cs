@@ -204,9 +204,11 @@ namespace TileStories.Editor
             "--ts-illustration-dot-share", "--ts-illustration-line-share", "--ts-light-birth-share", "--ts-light-star", "--ts-live-speak-glow-max",
             "--ts-live-speak-glow-min", "--ts-live-speak-width-max", "--ts-navbar-edge-step", "--ts-navbar-hair-width",
             "--ts-navbar-hi-over", "--ts-path-bottom-room", "--ts-readalong-fade-ms",
-            "--ts-readalong-glide-share", "--ts-readalong-head-dark", "--ts-readalong-head-light", "--ts-readalong-newline-share", "--ts-readalong-pad-x",
+            "--ts-readalong-glide-share", "--ts-readalong-newline-share", "--ts-readalong-pad-x",
             "--ts-readalong-pad-y", "--ts-readalong-sentence-share", "--ts-readalong-sliver", "--ts-readalong-tail", "--ts-readalong-underline",
-            "--ts-recorder-blur", "--ts-recorder-glow-loud", "--ts-recorder-glow-quiet",
+            "--ts-recorder-blur", "--ts-recorder-glow-loud", "--ts-recorder-glow-quiet", "--ts-cmp-avatar-badge-contrast",
+            "--ts-duration-demo-beat", "--ts-duration-demo-hold", "--ts-cmp-world-card-width", "--ts-cmp-world-card-height", "--ts-cmp-world-card-hero", "--ts-cmp-arrow-solid",
+            "--ts-cmp-demo-hand-w", "--ts-cmp-demo-hand-h", "--ts-cmp-show-frame-settle", "--ts-cmp-hero-narrow-below",
             "--ts-el-role-hue-guide", "--ts-el-role-hue-media", "--ts-el-role-hue-play", "--ts-el-role-hue-save", "--ts-el-role-hue-saved", "--ts-el-role-hue-story",
             "--ts-scroll-knob-line", "--ts-scroll-knob-room", "--ts-scroll-roller-h", "--ts-scroll-roller-line", "--ts-cmp-show-bar-breath-low", "--ts-cmp-show-bar-gap",
             "--ts-cmp-show-bar-inset", "--ts-cmp-show-bar-width", "--ts-cmp-show-frame-close", "--ts-cmp-show-frame-corner-max", "--ts-cmp-show-frame-corner-min",
@@ -287,14 +289,14 @@ namespace TileStories.Editor
             "--ts-media-arch-rise-frame", "--ts-frame-close", "--ts-recorder-glow-size", "--ts-recorder-glow-band",
             "--ts-glass-bar", "--ts-glass-panel", "--ts-glass-nested", "--ts-button-glass", "--ts-period-key-face", "--ts-chevron-light-face",
             "--ts-well-face", "--ts-nested-line", "--ts-chosen-border", "--ts-cta-halo", "--ts-cta-line", "--ts-outline", "--ts-glint",
-            "--ts-halo-rim", "--ts-hand-bold", "--ts-panel", "--ts-ontap-recess",
+            "--ts-line-halo-rim-ink", "--ts-hand-bold", "--ts-panel", "--ts-ontap-recess",
         }.ToHashSet();
 
         public static readonly IReadOnlyDictionary<string, string> LabRenamed = new Dictionary<string, string>
         {
             ["--ts-glass-bar"] = "--ts-surf-glass-bar", ["--ts-glass-panel"] = "--ts-surf-glass-panel", ["--ts-panel"] = "--ts-surf-panel",
             ["--ts-chosen-border"] = "--ts-line-mark-width", ["--ts-cta-halo"] = "--ts-line-cta-halo", ["--ts-cta-line"] = "--ts-line-cta-ink",
-            ["--ts-outline"] = "--ts-line-ink", ["--ts-glint"] = "--ts-line-glint", ["--ts-halo-rim"] = "--ts-line-halo-rim", ["--ts-hand-bold"] = "--ts-line-hand-bold",
+            ["--ts-outline"] = "--ts-line-ink", ["--ts-glint"] = "--ts-line-glint", ["--ts-line-halo-rim-ink"] = "--ts-line-halo-rim", ["--ts-hand-bold"] = "--ts-line-hand-bold",
         };
         private static readonly string[] LabRenamedKinds = { "chosen", "control", "cta", "glass", "live", "nested", "notice", "picture", "raised", "solid", "track", "track-floor", "well" };
         private static readonly Regex LabName = new(@"(?<![a-z0-9-])--ts-[a-z0-9-]+");

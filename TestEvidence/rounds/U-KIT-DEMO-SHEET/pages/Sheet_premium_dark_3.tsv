@@ -1,0 +1,7 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+Sheet_premium_dark_3	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-dark ts-style-glass ts-accent-heritage ts-roundness-soft ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-layered ts-voice-editorial ts-motif-arch ts-buttons-accent ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-glass-vol	0	0	390	844	#100F0DFF	#00000000	0	-	0	0	0	0
+Sheet_premium_dark_3	-	by-design	screen		cg-pic	0	45	390	504	#00000000	#00000000	0	-	0	0	0	0
+Sheet_premium_dark_3	-	kit-v8	screen	surface	ts-sheet ts-sheet--dock	0	322	390	227	#000000E0	#3C3A37FF	1	solid	4	0	1	0
+Sheet_premium_dark_3	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	22	343	36	36	#00000000	#00000000	0		4	1	1	0
+Sheet_premium_dark_3	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	70	343	36	36	#00000000	#00000000	0		4	1	1	0
+Sheet_premium_dark_3	-	by-design	screen		cg-pic	0	631	390	504	#00000000	#00000000	0	-	0	0	0	0

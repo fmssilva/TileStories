@@ -1,0 +1,14 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+wall_dock_tiles_playful_light	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-light ts-style-balloons ts-accent-marigold ts-roundness-round ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-frames-gen ts-touch-tape ts-touch-post ts-touch-catdot	0	0	390	844	#F4F0E8FF	#00000000	0	-	0	0	0	0
+wall_dock_tiles_playful_light	-	by-design	screen	wall	ts-glass-source	0	0	390	844	#00000000	#00000000	0	-	0	0	0	0
+wall_dock_tiles_playful_light	-	kit-flat	screen	ts-topbar-top	ts-topbar__top ts-surf-top	0	0	390	135	#00000000	#00000000	0		0	0	0	0
+wall_dock_tiles_playful_light	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	10	13	44	44	#00000000	#00000000	0		4	1	1	0
+wall_dock_tiles_playful_light	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	288	13	44	44	#00000000	#00000000	0		4	1	1	0
+wall_dock_tiles_playful_light	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	336	13	44	44	#00000000	#00000000	0		4	1	1	0
+wall_dock_tiles_playful_light	-	kit-v8	screen	box	ts-field ts-field--search ts-field--regular ts-field--chrome ts-field--tools ts-surf ts-surf--raised ts-surf--size-round ts-inked ts-surf--n1	8	67	262	48	#00000000	#00000000	0		4	1	1	0
+wall_dock_tiles_playful_light	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	280	69	44	44	#00000000	#00000000	0		4	1	1	0
+wall_dock_tiles_playful_light	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	336	69	44	44	#00000000	#00000000	0		4	1	1	0
+wall_dock_tiles_playful_light	-	kit-flat	screen	surface	ts-sheet ts-sheet--dock	0	592	390	252	#F4F0E899	#D9D2C6FF	0		0	1	0	0
+wall_dock_tiles_playful_light	-	kit-flat	screen	situation-dock-seg	ts-seg ts-seg--selected-auto ts-seg--compact ts-surf ts-surf--sunk ts-surf--size-round ts-surf--n1 ts-inked	16	610	196	40	#00000000	#00000000	0		5	1	0	0
+wall_dock_tiles_playful_light	-	kit-v8	screen	segment-0	unity-text-element ts-seg__item ts-seg__item--on ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-inked ts-surf--n3	16	610	98	40	#00000000	#00000000	0		2	1	1	0
+wall_dock_tiles_playful_light	-	kit-v8	screen	box	ts-field ts-field--button ts-field--content ts-field--compact ts-surf ts-surf--raised ts-surf--size-round ts-inked ts-surf--n2	260	610	114	40	#00000000	#00000000	0		4	1	1	0

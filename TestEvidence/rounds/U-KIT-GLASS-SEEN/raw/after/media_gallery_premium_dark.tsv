@@ -1,0 +1,38 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+media_gallery_premium_dark	-	kit-flat	screen	poi-card	ts-sheet ts-sheet--stops ts-sheet--paper ts-card ts-theme-default poi-card ts-topbar-host poi-card--flow-head poi-card--bar-bottom poi-card--piece-over-hero	0	0	390	844	#00000000	#9A9181FF	1	-	0	0	0	0
+media_gallery_premium_dark	-	kit-flat	screen	poi-card-page-slot	poi-card__page-slot ts-sheet__paper ts-sheet__paper--worn	0	1	390	843	#00000000	#00000000	0		0	0	0	0
+media_gallery_premium_dark	-	kit-flat	screen	views	ts-seg ts-seg--selected-auto ts-seg--regular md-gallery__views ts-surf ts-surf--sunk ts-surf--size-round ts-surf--n1 ts-inked	16	117	202	44	#00000000	#00000000	0		5	1	0	0
+media_gallery_premium_dark	-	kit-v8	screen	segment-0	unity-text-element ts-seg__item ts-seg__item--on ts-surf ts-surf--raised ts-surf--size-round ts-inked ts-surf--n2	19	120	98	38	#00000000	#00000000	0		4	1	1	0
+media_gallery_premium_dark	-	kit-v8	screen	box	ts-field ts-field--button ts-field--content ts-field--regular ts-surf ts-surf--raised ts-surf--size-round ts-inked ts-surf--n2	262	115	112	48	#00000000	#00000000	0		4	1	1	0
+media_gallery_premium_dark	-	kit-flat	screen	ts-media-tile	ts-media-tile md-gallery__tile ts-media-tile--gallery ts-media-tile--big	16	175	358	201	#26231FFF	#00000000	0	-	0	0	0	0
+media_gallery_premium_dark	-	by-design	screen	picture	ts-media-tile__picture	16	175	358	201	#00000000	#00000000	0	-	0	0	0	0
+media_gallery_premium_dark	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	324	326	36	36	#00000000	#00000000	0		4	1	1	0
+media_gallery_premium_dark	-	kit-flat	screen	ts-media-tile	ts-media-tile md-gallery__tile ts-media-tile--gallery	16	384	175	96	#26231FFF	#00000000	0	-	0	0	0	0
+media_gallery_premium_dark	-	by-design	screen	picture	ts-media-tile__picture	16	384	175	96	#00000000	#00000000	0	-	0	0	0	0
+media_gallery_premium_dark	-	kit-flat	screen	ts-media-tile	ts-media-tile md-gallery__tile ts-media-tile--gallery ts-media-grid__tile--next	199	384	175	96	#26231FFF	#00000000	0	-	0	0	0	0
+media_gallery_premium_dark	-	by-design	screen	picture	ts-media-tile__picture	199	384	175	96	#00000000	#00000000	0	-	0	0	0	0
+media_gallery_premium_dark	-	kit-flat	screen	ts-media-tile	ts-media-tile md-gallery__tile ts-media-tile--gallery	16	488	175	96	#26231FFF	#00000000	0	-	0	0	0	0
+media_gallery_premium_dark	-	by-design	screen	picture	ts-media-tile__picture	16	488	175	96	#00000000	#00000000	0	-	0	0	0	0
+media_gallery_premium_dark	-	kit-flat	screen	ts-media-tile	ts-media-tile md-gallery__tile ts-media-tile--gallery ts-media-grid__tile--next	199	488	175	96	#26231FFF	#00000000	0	-	0	0	0	0
+media_gallery_premium_dark	-	by-design	screen	picture	ts-media-tile__picture	199	488	175	96	#00000000	#00000000	0	-	0	0	0	0
+media_gallery_premium_dark	-	kit-flat	screen	ts-media-tile	ts-media-tile md-gallery__tile ts-media-tile--gallery	16	592	175	96	#26231FFF	#00000000	0	-	0	0	0	0
+media_gallery_premium_dark	-	by-design	screen	picture	ts-media-tile__picture	16	592	175	96	#00000000	#00000000	0	-	0	0	0	0
+media_gallery_premium_dark	-	by-design	screen	chip	ts-badge ts-badge--tag ts-pill ts-pill--tag ts-glass-face ts-media-tile__chip	24	600	89	25	#000000FF	#E2D8C6FF	0		0	0	0	0
+media_gallery_premium_dark	-	kit-flat	screen	ts-media-tile	ts-media-tile md-gallery__tile ts-media-tile--gallery ts-media-grid__tile--next	199	592	175	96	#26231FFF	#00000000	0	-	0	0	0	0
+media_gallery_premium_dark	-	by-design	screen	picture	ts-media-tile__picture	199	592	175	96	#00000000	#00000000	0	-	0	0	0	0
+media_gallery_premium_dark	-	kit-flat	screen	ts-media-tile	ts-media-tile md-gallery__tile ts-media-tile--gallery	16	696	175	96	#26231FFF	#00000000	0	-	0	0	0	0
+media_gallery_premium_dark	-	by-design	screen	picture	ts-media-tile__picture	16	696	175	96	#00000000	#00000000	0	-	0	0	0	0
+media_gallery_premium_dark	-	kit-flat	screen	ts-media-tile	ts-media-tile md-gallery__tile ts-media-tile--gallery ts-media-grid__tile--next	199	696	175	96	#26231FFF	#00000000	0	-	0	0	0	0
+media_gallery_premium_dark	-	by-design	screen	live	ts-media-tile__live	199	696	175	96	#00000000	#00000000	0	-	0	0	0	0
+media_gallery_premium_dark	-	by-design	screen	chip	ts-badge ts-badge--tag ts-pill ts-pill--tag ts-glass-face ts-media-tile__chip	207	704	91	25	#000000FF	#E2D8C6FF	0		0	0	0	0
+media_gallery_premium_dark	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	261	732	52	52	#00000000	#00000000	0		4	1	1	0
+media_gallery_premium_dark	-	kit-flat	screen	ts-media-tile	ts-media-tile md-gallery__tile ts-media-tile--gallery ts-media-tile--no-picture ts-media-tile--wide	16	800	358	76	#26231FFF	#00000000	0	-	0	0	0	0
+media_gallery_premium_dark	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n2	320	816	44	44	#00000000	#00000000	0		2	1	0	0
+media_gallery_premium_dark	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	10	768	370	56	#00000000	#00000000	0		4	1	1	0
+media_gallery_premium_dark	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--chosen ts-surf--n2 ts-surf--hue-media	202	748	44	44	#00000000	#00000000	0		2	1	0	0
+media_gallery_premium_dark	-	by-design	screen	nav-bar-guide	unity-text-element ts-avbtn ts-avbtn--cta ts-avbtn--s poi-card-nav__guide	27	754	44	44	#00000000	#00000000	0	cta	3	0	0	0
+media_gallery_premium_dark	-	kit-flat	screen	disc	ts-avbtn__disc ts-glass-face	27	754	44	44	#00000000	#00000000	0		0	0	0	0
+media_gallery_premium_dark	-	by-design	screen	face	ts-avbtn__face ts-mascot ts-mascot--explorer	27	757	44	58	#00000000	#00000000	0	-	0	0	0	0
+media_gallery_premium_dark	-	kit-flat	screen	badge	ts-avbtn__badge	55	782	20	20	#F2B544FF	#1C1A17FF	2	-	0	0	0	1
+media_gallery_premium_dark	-	kit-flat	screen	ts-topbar-top	ts-topbar__top ts-surf-top	0	0	390	69	#00000000	#00000000	0		0	0	0	0
+media_gallery_premium_dark	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n2	291	3	39	39	#00000000	#00000000	0		6	1	0	0

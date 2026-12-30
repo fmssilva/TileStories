@@ -10,7 +10,7 @@
 }
 .main-chrome__panel {
     align-self: center;
-    width: 94%;
+    width: var(--ts-cmp-bar-width-share);
     max-width: var(--ts-fmt-bar-max);
     margin-bottom: var(--ts-space-2);
 }

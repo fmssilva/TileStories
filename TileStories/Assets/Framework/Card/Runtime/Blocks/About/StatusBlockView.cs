@@ -86,7 +86,7 @@ namespace TileStories.Card
                 Paint(step.Ring, stepStatus);
                 step.Current = !status.Unknown && key == context.Poi.status_level_key;
                 if (step.Current) at = _steps.Count + 1;
-                ((TsText)step.Name).Weight = step.Current ? "bold" : "role";
+                ((TsText)step.Name).Role = step.Current ? "caption-label" : "caption";
                 _scaleGrid.Put(step.Box);
                 _steps.Add(step);
             }

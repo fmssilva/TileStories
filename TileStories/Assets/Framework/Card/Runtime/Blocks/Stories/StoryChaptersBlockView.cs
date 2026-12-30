@@ -31,7 +31,7 @@ namespace TileStories.Card
         {
             public readonly VisualElement Root = new();
             public readonly TsText Title = new("", "title");
-            public readonly CardTextView Body = new("card-story__paragraph", TsText.Block, TsText.Block + "--body");
+            public readonly CardTextView Body = new("card-story__paragraph", "body");
 
             public ChapterPage()
             {

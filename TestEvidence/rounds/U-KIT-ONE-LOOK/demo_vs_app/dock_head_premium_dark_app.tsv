@@ -3,18 +3,13 @@ dock_head_premium_dark_app	-	kit-flat	screen	poi-card	ts-sheet ts-sheet--stops t
 dock_head_premium_dark_app	-	kit-flat	screen	surface	ts-sheet ts-sheet--dock ts-sheet--over-bar	0	589	390	156	#00000000	#3C3A37FF	1	solid	0	0	1	0
 dock_head_premium_dark_app	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n2	330	606	44	44	#00000000	#00000000	0		4	1	1	0
 dock_head_premium_dark_app	-	kit-flat	screen	md-gallery	ts-scroll-page ts-over-content md-gallery md-gallery--dock ts-glass-ground	16	656	358	89	#F4F0E8A9	#00000000	0	-	0	0	0	0
-dock_head_premium_dark_app	-	kit-flat	screen	ts-media-tile	ts-media-tile md-gallery__tile ts-media-tile--gallery ts-media-tile--mark md-gallery__strip-tile	16	656	74	74	#26231FFF	#00000000	0	-	0	0	0	0
 dock_head_premium_dark_app	-	by-design	screen	picture	ts-media-tile__picture	16	656	74	74	#00000000	#00000000	0	-	0	0	0	0
-dock_head_premium_dark_app	-	kit-flat	screen	ts-media-tile	ts-media-tile md-gallery__tile ts-media-tile--gallery ts-media-tile--mark md-gallery__strip-tile	98	656	74	74	#26231FFF	#00000000	0	-	0	0	0	0
 dock_head_premium_dark_app	-	by-design	screen	picture	ts-media-tile__picture	98	656	74	74	#00000000	#00000000	0	-	0	0	0	0
 dock_head_premium_dark_app	-	by-design	screen	wall-dot	ts-status-dot ts-status-dot--wall ts-media-tile__wall-dot	148	660	20	20	#F2B544FF	#FFFFFFFF	2	-	0	0	0	1
-dock_head_premium_dark_app	-	kit-flat	screen	ts-media-tile	ts-media-tile md-gallery__tile ts-media-tile--gallery ts-media-tile--mark md-gallery__strip-tile	180	656	74	74	#26231FFF	#00000000	0	-	0	0	0	0
 dock_head_premium_dark_app	-	by-design	screen	picture	ts-media-tile__picture	180	656	74	74	#00000000	#00000000	0	-	0	0	0	0
 dock_head_premium_dark_app	-	by-design	screen	wall-dot	ts-status-dot ts-status-dot--wall ts-media-tile__wall-dot	230	660	20	20	#F2B544FF	#FFFFFFFF	2	-	0	0	0	1
-dock_head_premium_dark_app	-	kit-flat	screen	ts-media-tile	ts-media-tile md-gallery__tile ts-media-tile--gallery ts-media-tile--mark md-gallery__strip-tile	262	656	74	74	#26231FFF	#00000000	0	-	0	0	0	0
 dock_head_premium_dark_app	-	by-design	screen	picture	ts-media-tile__picture	262	656	74	74	#00000000	#00000000	0	-	0	0	0	0
 dock_head_premium_dark_app	-	by-design	screen	wall-dot	ts-status-dot ts-status-dot--wall ts-media-tile__wall-dot	312	660	20	20	#F2B544FF	#FFFFFFFF	2	-	0	0	0	1
-dock_head_premium_dark_app	-	kit-flat	screen	ts-media-tile	ts-media-tile md-gallery__tile ts-media-tile--gallery ts-media-tile--mark md-gallery__strip-tile	344	656	74	74	#26231FFF	#00000000	0	-	0	0	0	0
 dock_head_premium_dark_app	-	by-design	screen	picture	ts-media-tile__picture	344	656	74	74	#00000000	#00000000	0	-	0	0	0	0
 dock_head_premium_dark_app	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	10	768	370	56	#00000000	#00000000	0		4	1	1	0
 dock_head_premium_dark_app	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--hue-media ts-surf--raised ts-surf--chosen ts-surf--n2	202	748	44	44	#00000000	#00000000	0		2	1	0	0

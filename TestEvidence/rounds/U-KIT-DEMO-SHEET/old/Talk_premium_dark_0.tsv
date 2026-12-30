@@ -1,0 +1,7 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+Talk_premium_dark_0	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-dark ts-style-glass ts-accent-heritage ts-roundness-soft ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-layered ts-voice-editorial ts-motif-arch ts-buttons-accent ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-glass-vol	0	0	390	844	#100F0DFF	#00000000	0	-	0	0	0	0
+Talk_premium_dark_0	-	kit-flat	screen		ts-bubble ts-bubble--solid ts-surface ts-surface--card ts-surface--size-m ts-bubble--tail-down	16	116	218	68	#000000E0	#3C3A37FF	1		0	0	0	0
+Talk_premium_dark_0	-	kit-flat	screen		ts-bubble ts-bubble--solid ts-surface ts-surface--card ts-surface--size-m ts-bubble--tail-none ts-bubble--mine ts-surf ts-surf--size-m ts-bubble--unsigned ts-surf--flat ts-surf--chosen ts-surf--n1	134	245	240	45	#00000000	#3C3A37FF	0		0	0	0	0
+Talk_premium_dark_0	-	kit-flat	screen		ts-bubble ts-bubble--solid ts-surface ts-surface--card ts-surface--size-m ts-bubble--tail-none	16	302	295	89	#000000E0	#3C3A37FF	1		0	0	0	0
+Talk_premium_dark_0	-	kit-flat	screen		ts-bubble ts-bubble--solid ts-surface ts-surface--card ts-surface--size-m ts-bubble--tail-none ts-bubble--note ts-surf ts-surf--size-m ts-bubble--unsigned ts-surf--raised ts-surf--n1	90	403	210	32	#00000000	#3C3A37FF	0		4	0	0	0
+Talk_premium_dark_0	-	by-design	screen	picture	ts-bubble__picture ts-thumb ts-thumb--s	98	403	32	32	#00000000	#00000000	0	-	0	0	0	0

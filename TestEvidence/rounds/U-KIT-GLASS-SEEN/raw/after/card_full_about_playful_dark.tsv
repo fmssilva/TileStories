@@ -1,0 +1,24 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+card_full_about_playful_dark	-	kit-flat	screen	poi-card	ts-sheet ts-sheet--stops ts-sheet--paper ts-card ts-theme-default poi-card ts-topbar-host poi-card--flow-head poi-card--bar-bottom poi-card--piece-over-hero	0	0	390	844	#00000000	#8F8DB8FF	1	-	0	0	0	0
+card_full_about_playful_dark	-	by-design	screen	poi-card-stack	unity-scroll-view unity-scroll-view--scroll unity-scroll-view--vertical ts-scroll poi-card__stack ts-sheet__paper ts-sheet__paper--worn poi-card__stack--open	0	1	390	843	#00000000	#00000000	0		0	0	0	0
+card_full_about_playful_dark	-	by-design	screen		ts-media ts-media--plain ts-media--flush card-image card-hero__picture	-377	-330	812	493	#263070FF	#00000000	0	-	0	0	0	0
+card_full_about_playful_dark	-	by-design	screen	frame	ts-media__frame	-377	-330	812	493	#00000000	#00000000	0	-	0	1	0	0
+card_full_about_playful_dark	-	by-design	screen	plain	ts-media__plain card-image__picture	-377	-330	812	493	#00000000	#00000000	0	-	0	0	0	0
+card_full_about_playful_dark	-	kit-v8	screen	guide-panel-card	ts-panel ts-panel--glass ts-surface ts-surface--glass ts-surface--size-m ts-surface--hand guide-panel guide-panel--card ts-panel--live ts-live ts-surf ts-surf--size-m ts-panel--cta poi-card__hero-piece ts-surf--raised ts-surf--cta ts-surf--n1	8	-190	374	225	#00000000	#00000000	0	live	3	1	1	0
+card_full_about_playful_dark	-	by-design	screen	live-blob-0	ts-live-ground__blob	58	-166	538	410	#00000000	#00000000	0	-	0	0	0	0
+card_full_about_playful_dark	-	by-design	screen	live-blob-1	ts-live-ground__blob	-126	-133	442	386	#00000000	#00000000	0	-	0	0	0	0
+card_full_about_playful_dark	-	by-design	screen	live-blob-2	ts-live-ground__blob	-156	-362	526	393	#00000000	#00000000	0	-	0	0	0	0
+card_full_about_playful_dark	-	by-design	screen	live-blob-3	ts-live-ground__blob	66	-365	455	371	#00000000	#00000000	0	-	0	0	0	0
+card_full_about_playful_dark	-	by-design	screen	live-blob-4	ts-live-ground__blob	195	-238	356	318	#00000000	#00000000	0	-	0	0	0	0
+card_full_about_playful_dark	-	kit-flat	screen	live-ground-frost	ts-live-ground__frost	8	-190	374	225	#00000000	#00000000	0		0	0	0	0
+card_full_about_playful_dark	-	by-design	screen		ts-live__rim	-2	-200	394	245	#00000000	#00000000	0	-	0	0	0	0
+card_full_about_playful_dark	-	kit-v8	screen	box	ts-field ts-field--search ts-field--regular ts-field--multiline ts-field--chrome ts-field--tools ts-surf ts-surf--size-round ts-inked ts-surf--raised ts-surf--n1	24	-29	342	48	#00000000	#00000000	0		3	1	1	0
+card_full_about_playful_dark	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n2	324	-23	36	36	#00000000	#00000000	0		3	1	1	0
+card_full_about_playful_dark	-	kit-flat	screen		ts-list	24	173	342	371	#00000000	#00000000	3	-	0	1	0	0
+card_full_about_playful_dark	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	10	768	370	56	#00000000	#00000000	0		3	1	1	0
+card_full_about_playful_dark	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--hue-about ts-surf--raised ts-surf--chosen ts-surf--n2	86	748	44	44	#00000000	#00000000	0		1	1	0	0
+card_full_about_playful_dark	-	by-design	screen	nav-bar-guide	unity-text-element ts-avbtn ts-avbtn--cta ts-avbtn--s poi-card-nav__guide	27	754	44	44	#00000000	#00000000	0	cta	1	1	0	0
+card_full_about_playful_dark	-	kit-flat	screen	disc	ts-avbtn__disc ts-glass-face	27	754	44	44	#00000000	#00000000	0		0	0	0	0
+card_full_about_playful_dark	-	by-design	screen	face	ts-avbtn__face ts-mascot ts-mascot--explorer	27	757	44	58	#00000000	#00000000	0	-	0	0	0	0
+card_full_about_playful_dark	-	kit-flat	screen	badge	ts-avbtn__badge	55	782	20	20	#F2B544FF	#020414FF	2	-	0	0	0	1
+card_full_about_playful_dark	-	kit-flat	screen	ts-topbar-top	ts-topbar__top ts-surf-top	0	0	390	69	#00000000	#00000000	0		0	0	0	0

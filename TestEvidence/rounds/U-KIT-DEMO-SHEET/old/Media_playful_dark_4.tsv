@@ -1,0 +1,13 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+Media_playful_dark_4	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-dark ts-style-balloons ts-accent-marigold ts-roundness-round ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-frames-gen ts-touch-tape ts-touch-post ts-touch-catdot	0	0	390	844	#10173AFF	#00000000	0	-	0	0	0	0
+Media_playful_dark_4	-	by-design	screen		cg-pic	16	-393	358	600	#00000000	#00000000	0	-	0	0	0	0
+Media_playful_dark_4	-	kit-flat	screen		cg-material ts-surface ts-surface--sheet ts-surface--size-m ts-surface--hand	28	-5	140	39	#00000000	#3C3A37FF	0		0	1	0	0
+Media_playful_dark_4	-	kit-flat	screen		cg-material ts-surface ts-surface--stack ts-surface--size-m ts-surface--hand	28	42	139	39	#00000000	#060A22FF	0		0	1	0	0
+Media_playful_dark_4	-	off	screen		cg-material ts-mat-balloon	28	89	98	45	#00000000	#00000000	3		0	1	0	0
+Media_playful_dark_4	-	off	screen		cg-material ts-mat-frame	27	141	87	48	#00000000	#00000000	3		0	1	0	0
+Media_playful_dark_4	-	off	screen		ts-mat-tape	13	123	70	54	#F6DC8CF0	#00000000	0	-	0	0	0	0
+Media_playful_dark_4	-	by-design	screen		ts-masked	16	271	82	220	#000000FF	#00000000	0	-	0	0	0	0
+Media_playful_dark_4	-	by-design	screen		ts-masked	108	271	82	220	#000000FF	#00000000	0	-	0	0	0	0
+Media_playful_dark_4	-	by-design	screen		ts-masked	200	271	82	220	#000000FF	#00000000	0	-	0	0	0	0
+Media_playful_dark_4	-	by-design	screen		ts-masked	292	271	82	220	#000000FF	#00000000	0	-	0	0	0	0
+Media_playful_dark_4	-	by-design	screen		ts-masked cg-motif-look	16	555	358	220	#000000FF	#00000000	0	-	0	0	0	0

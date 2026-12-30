@@ -1,0 +1,12 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+DemoTopBars_premium_dark_0	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-dark ts-style-glass ts-accent-heritage ts-roundness-soft ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-layered ts-voice-editorial ts-motif-arch ts-buttons-accent ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-glass-vol	0	0	390	844	#100F0DFF	#00000000	0	-	0	0	0	0
+DemoTopBars_premium_dark_0	-	by-design	screen	wall	ts-glass-source	0	0	390	844	#00000000	#00000000	0	-	0	0	0	0
+DemoTopBars_premium_dark_0	-	kit-flat	screen	ts-topbar-top	ts-topbar__top ts-surf-top	0	0	390	68	#00000000	#00000000	0		0	0	0	0
+DemoTopBars_premium_dark_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	14	6	36	36	#00000000	#00000000	0		4	1	1	0
+DemoTopBars_premium_dark_0	-	kit-flat	screen	ts-topbar-top	ts-topbar__top ts-surf-top	0	282	390	68	#00000000	#00000000	0		0	0	0	0
+DemoTopBars_premium_dark_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	14	288	36	36	#00000000	#00000000	0		4	1	1	0
+DemoTopBars_premium_dark_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	340	288	36	36	#00000000	#00000000	0		4	1	1	0
+DemoTopBars_premium_dark_0	-	kit-flat	screen	ts-topbar-top	ts-topbar__top ts-surf-top	0	564	390	68	#00000000	#00000000	0		0	0	0	0
+DemoTopBars_premium_dark_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	14	570	36	36	#00000000	#00000000	0		4	1	1	0
+DemoTopBars_premium_dark_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	292	570	36	36	#00000000	#00000000	0		4	1	1	0
+DemoTopBars_premium_dark_0	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n1	340	570	36	36	#00000000	#00000000	0		4	1	1	0

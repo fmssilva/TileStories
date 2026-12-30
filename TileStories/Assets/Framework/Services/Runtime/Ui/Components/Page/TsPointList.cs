@@ -67,7 +67,7 @@ namespace TileStories.Services
             entry.EnableInClassList(Block + "__entry--open", point.Open);
             if (point.Chosen)
             {
-                var highlight = new TsPanel("nested") { name = "entry-highlight", pickingMode = PickingMode.Ignore };
+                var highlight = new TsPanel { name = "entry-highlight", pickingMode = PickingMode.Ignore };
                 highlight.AddToClassList(Block + "__highlight");
                 entry.Add(highlight);
             }

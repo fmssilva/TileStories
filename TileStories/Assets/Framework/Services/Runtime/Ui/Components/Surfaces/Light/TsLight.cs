@@ -13,7 +13,6 @@ namespace TileStories.Services
         public const string SweepArcToken = "--ts-rim-sweep-arc";
         public const string RimBandToken = "--ts-rim-band";
         public static float SweepPeriod => KitTheme.Number("--ts-duration-light-sweep");
-        private const long TickMs = 33;
 
         public static readonly int SizeId = Shader.PropertyToID("_Size");
         public static readonly int HueId = Shader.PropertyToID("_Hue");
@@ -75,7 +74,7 @@ namespace TileStories.Services
             host.RegisterCallback<AttachToPanelEvent>(_ => { ThemeController.ModeChanged -= PaintColours; ThemeController.ModeChanged += PaintColours; });
             host.RegisterCallback<DetachFromPanelEvent>(_ => ThemeController.ModeChanged -= PaintColours);
             if (host.panel != null) ThemeController.ModeChanged += PaintColours;
-            host.schedule.Execute(Tick).Every(TickMs);
+            host.schedule.Execute(Tick).Every(UiMotion.PaintMs);
         }
 
         public Func<float> Clock { get; set; } = () => Time.unscaledTime;

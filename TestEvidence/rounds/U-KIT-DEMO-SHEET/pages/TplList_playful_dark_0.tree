@@ -1,0 +1,70 @@
+# screen
+UIDocumentRootElement ComponentGallery-container
+  VisualElement
+    TsScreen tpl-list
+      VisualElement
+        VisualElement
+          TsPanelBar tpl-head-band
+            TsTopBar tpl-head
+              VisualElement ts-topbar-row
+                TsIconButton ts-topbar-close
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+                VisualElement ts-topbar-head
+              TsText ts-topbar-large "Explore"
+        TsScroll
+          VisualElement unity-content-and-vertical-scroll-container
+            VisualElement unity-content-viewport
+              VisualElement unity-content-container
+                TsListRow
+                  VisualElement picture
+                  VisualElement text
+                    TsText words "The Ribeira Palace"
+                    TsText "Royal home · 1500-1755"
+                  TsChevron
+                    TsIconButton button
+                      VisualElement disc
+                        TsIcon
+                      VisualElement hit
+                TsListRow
+                  VisualElement picture
+                  VisualElement text
+                    TsText words "The Royal Opera"
+                    TsText "Opened March 1755"
+                  TsChevron
+                    TsIconButton button
+                      VisualElement disc
+                        TsIcon
+                      VisualElement hit
+                TsListRow
+                  VisualElement picture
+                  VisualElement text
+                    TsText words "The square"
+                    TsText "Today's Praça do Comérci"
+                  TsChevron
+                    TsIconButton button
+                      VisualElement disc
+                        TsIcon
+                      VisualElement hit
+                TsListRow
+                  VisualElement picture
+                  VisualElement text
+                    TsText words "The river front"
+                    TsText "Ships and trade"
+                  TsChevron
+                    TsIconButton button
+                      VisualElement disc
+                        TsIcon
+                      VisualElement hit
+                TsListRow
+                  VisualElement picture
+                  VisualElement text
+                    TsText words "The earthquake"
+                    TsText "1 November 1755"
+                  TsChevron
+                    TsIconButton button
+                      VisualElement disc
+                        TsIcon
+                      VisualElement hit
+        VisualElement

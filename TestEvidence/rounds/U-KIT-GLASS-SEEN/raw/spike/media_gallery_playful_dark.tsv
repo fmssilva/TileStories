@@ -1,0 +1,47 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+media_gallery_playful_dark	-	kit-flat	screen	poi-card	ts-sheet ts-sheet--stops ts-sheet--paper ts-card ts-theme-default poi-card ts-topbar-host poi-card--flow-head poi-card--bar-bottom poi-card--piece-over-hero	0	0	390	844	#00000000	#8F8DB8FF	1	-	0	0	0	0
+media_gallery_playful_dark	-	kit-flat	screen	poi-card-page-slot	poi-card__page-slot ts-sheet__paper ts-sheet__paper--worn	0	1	390	843	#00000000	#00000000	0		0	0	0	0
+media_gallery_playful_dark	-	kit-flat	screen	views	ts-seg ts-seg--selected-auto ts-seg--regular md-gallery__views ts-surf ts-surf--sunk ts-surf--size-round ts-surf--n1 ts-inked	16	119	218	44	#00000000	#00000000	0		5	1	0	0
+media_gallery_playful_dark	-	kit-v8	screen	segment-0	unity-text-element ts-seg__item ts-seg__item--on ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-inked ts-surf--n3	19	122	114	38	#00000000	#00000000	0		1	1	1	0
+media_gallery_playful_dark	-	kit-v8	screen	box	ts-field ts-field--button ts-field--content ts-field--regular ts-surf ts-surf--raised ts-surf--size-round ts-inked ts-surf--n2	259	117	115	48	#00000000	#00000000	0		3	1	1	0
+media_gallery_playful_dark	-	kit-flat	screen	ts-media-tile	ts-media-tile md-gallery__tile ts-media-tile--gallery ts-media-tile--big	16	177	358	201	#263070FF	#00000000	0	-	0	0	0	0
+media_gallery_playful_dark	-	by-design	screen	picture	ts-media-tile__picture	16	177	358	201	#00000000	#00000000	0	-	0	0	0	0
+media_gallery_playful_dark	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	324	328	36	36	#00000000	#00000000	0		3	1	1	0
+media_gallery_playful_dark	-	kit-flat	screen	ts-media-tile	ts-media-tile md-gallery__tile ts-media-tile--gallery	16	386	175	96	#263070FF	#00000000	0	-	0	0	0	0
+media_gallery_playful_dark	-	by-design	screen	picture	ts-media-tile__picture	16	386	175	96	#00000000	#00000000	0	-	0	0	0	0
+media_gallery_playful_dark	-	kit-flat	screen	ts-media-tile	ts-media-tile md-gallery__tile ts-media-tile--gallery ts-media-grid__tile--next	199	386	175	96	#263070FF	#00000000	0	-	0	0	0	0
+media_gallery_playful_dark	-	by-design	screen	picture	ts-media-tile__picture	199	386	175	96	#00000000	#00000000	0	-	0	0	0	0
+media_gallery_playful_dark	-	kit-flat	screen	ts-media-tile	ts-media-tile md-gallery__tile ts-media-tile--gallery	16	490	175	96	#263070FF	#00000000	0	-	0	0	0	0
+media_gallery_playful_dark	-	by-design	screen	picture	ts-media-tile__picture	16	490	175	96	#00000000	#00000000	0	-	0	0	0	0
+media_gallery_playful_dark	-	kit-flat	screen	ts-media-tile	ts-media-tile md-gallery__tile ts-media-tile--gallery ts-media-grid__tile--next	199	490	175	96	#263070FF	#00000000	0	-	0	0	0	0
+media_gallery_playful_dark	-	by-design	screen	picture	ts-media-tile__picture	199	490	175	96	#00000000	#00000000	0	-	0	0	0	0
+media_gallery_playful_dark	-	kit-flat	screen	ts-media-tile	ts-media-tile md-gallery__tile ts-media-tile--gallery	16	594	175	96	#263070FF	#00000000	0	-	0	0	0	0
+media_gallery_playful_dark	-	by-design	screen	picture	ts-media-tile__picture	16	594	175	96	#00000000	#00000000	0	-	0	0	0	0
+media_gallery_playful_dark	-	by-design	screen	chip	ts-badge ts-badge--tag ts-pill ts-pill--tag ts-glass-face ts-media-tile__chip	24	602	94	27	#020414FF	#93B5EEFF	0		0	0	0	0
+media_gallery_playful_dark	-	kit-flat	screen	ts-media-tile	ts-media-tile md-gallery__tile ts-media-tile--gallery ts-media-grid__tile--next	199	594	175	96	#263070FF	#00000000	0	-	0	0	0	0
+media_gallery_playful_dark	-	by-design	screen	picture	ts-media-tile__picture	199	594	175	96	#00000000	#00000000	0	-	0	0	0	0
+media_gallery_playful_dark	-	kit-flat	screen	ts-media-tile	ts-media-tile md-gallery__tile ts-media-tile--gallery	16	698	175	96	#263070FF	#00000000	0	-	0	0	0	0
+media_gallery_playful_dark	-	by-design	screen	picture	ts-media-tile__picture	16	698	175	96	#00000000	#00000000	0	-	0	0	0	0
+media_gallery_playful_dark	-	kit-flat	screen	ts-media-tile	ts-media-tile md-gallery__tile ts-media-tile--gallery ts-media-grid__tile--next	199	698	175	96	#263070FF	#00000000	0	-	0	0	0	0
+media_gallery_playful_dark	-	by-design	screen	live	ts-media-tile__live	199	698	175	96	#00000000	#00000000	0	-	0	0	0	0
+media_gallery_playful_dark	-	by-design	screen	chip	ts-badge ts-badge--tag ts-pill ts-pill--tag ts-glass-face ts-media-tile__chip	207	706	97	27	#020414FF	#93B5EEFF	0		0	0	0	0
+media_gallery_playful_dark	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	261	734	52	52	#00000000	#00000000	0		3	1	1	0
+media_gallery_playful_dark	-	kit-flat	screen	ts-media-tile	ts-media-tile md-gallery__tile ts-media-tile--gallery ts-media-tile--no-picture ts-media-tile--wide	16	802	358	76	#263070FF	#00000000	0	-	0	0	0	0
+media_gallery_playful_dark	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n2	310	812	56	56	#00000000	#00000000	0		1	1	0	0
+media_gallery_playful_dark	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	10	768	370	56	#00000000	#00000000	0		3	1	1	0
+media_gallery_playful_dark	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--chosen ts-surf--n2 ts-surf--hue-media	202	748	44	44	#00000000	#00000000	0		1	1	0	0
+media_gallery_playful_dark	-	by-design	screen	nav-bar-guide	unity-text-element ts-avbtn ts-avbtn--cta ts-avbtn--s poi-card-nav__guide	27	754	44	44	#00000000	#00000000	0	cta	1	1	0	0
+media_gallery_playful_dark	-	kit-flat	screen	disc	ts-avbtn__disc ts-glass-face	27	754	44	44	#00000000	#00000000	0		0	0	0	0
+media_gallery_playful_dark	-	by-design	screen	face	ts-avbtn__face ts-mascot ts-mascot--explorer	27	757	44	58	#00000000	#00000000	0	-	0	0	0	0
+media_gallery_playful_dark	-	kit-flat	screen	badge	ts-avbtn__badge	55	782	20	20	#F2B544FF	#020414FF	2	-	0	0	0	1
+media_gallery_playful_dark	-	kit-flat	screen	ts-topbar-top	ts-topbar__top ts-surf-top	0	0	390	69	#00000000	#00000000	0		0	0	0	0
+media_gallery_playful_dark	-	kit-flat	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n2	290	3	40	40	#00000000	#00000000	0		5	1	0	0
+media_gallery_playful_dark	-	kit-v8	screen	card-ask-offer	ts-bubble ts-bubble--solid ts-surface ts-surface--card ts-surface--size-m ts-bubble--tail-down ask-offer ts-bubble--live ts-live	27	558	311	188	#00000000	#00000000	0	live	0	1	1	0
+media_gallery_playful_dark	-	by-design	screen	live-blob-0	ts-live-ground__blob	59	500	511	482	#00000000	#00000000	0	-	0	0	0	0
+media_gallery_playful_dark	-	by-design	screen	live-blob-1	ts-live-ground__blob	-143	593	534	404	#00000000	#00000000	0	-	0	0	0	0
+media_gallery_playful_dark	-	by-design	screen	live-blob-2	ts-live-ground__blob	-157	351	616	491	#00000000	#00000000	0	-	0	0	0	0
+media_gallery_playful_dark	-	by-design	screen	live-blob-3	ts-live-ground__blob	58	391	426	396	#00000000	#00000000	0	-	0	0	0	0
+media_gallery_playful_dark	-	by-design	screen	live-blob-4	ts-live-ground__blob	92	471	458	432	#00000000	#00000000	0	-	0	0	0	0
+media_gallery_playful_dark	-	kit-flat	screen	live-ground-frost	ts-live-ground__frost	27	558	311	188	#00000000	#00000000	0		0	0	0	0
+media_gallery_playful_dark	-	by-design	screen		ts-live__rim	17	548	331	208	#00000000	#00000000	0	-	0	0	0	0
+media_gallery_playful_dark	-	kit-v8	screen	card-ask-offer-chip	unity-text-element ts-chip ts-chip--suggestion ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	51	642	181	36	#00000000	#00000000	0		3	1	1	0

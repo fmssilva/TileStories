@@ -1,6 +1,6 @@
 // The title, eyebrow and heading elements: one kit TsText run.
 // Its role on the row's Size; title and heading speak in the display face, the eyebrow in capitals for the visitor's language.
-// Tone colours the words (Family is painted by name); alignment is a class (Components.uss).
+// Tone colours the words (Family = the words' TsText.Ink, the block family's token); alignment is a class (Components.uss).
 using UnityEngine.UIElements;
 using TileStories.Services;
 
@@ -12,7 +12,6 @@ namespace TileStories.Card
         public TsText Text { get; }
         public string Kind { get; }
 
-        private readonly NavTint _tint;
         private float _leading;
         private ElementRow _row;
         private ElementBindContext _context;
@@ -25,7 +24,6 @@ namespace TileStories.Card
             Text.AddToClassList("ts-el__text");
             if (kind != BuiltInElements.Eyebrow) Text.AddToClassList(ElementStyle.DisplayClass);
             Root.Add(Text);
-            _tint = new NavTint(Root);
             Root.RegisterCallback<CustomStyleResolvedEvent>(_ =>
             {
                 float leading = ElementStyle.LeadingOf(Root);
@@ -50,8 +48,7 @@ namespace TileStories.Card
             _row = default;
             _context = null;
             Text.Words = "";
-            _tint.Clear();
-            Text.style.color = StyleKeyword.Null;
+            Text.Ink = null;
         }
 
         private void Show()
@@ -61,9 +58,7 @@ namespace TileStories.Card
             string words = new BlockFieldReader(null, _context.At).ItemText(_row.Data, BuiltInElements.TextField);
             if (Kind == BuiltInElements.Eyebrow) words = ElementStyle.Capitals(words, _context.Language);
             Text.Words = ElementStyle.WithLeading(words, _leading);
-            _tint.Clear();
-            Text.style.color = StyleKeyword.Null;
-            if (ElementStyle.IsFamilyTone(_row, _context)) _tint.Ink(Text, _context.FamilyToken);
+            Text.Ink = ElementStyle.IsFamilyTone(_row, _context) ? _context.FamilyToken : null;
         }
     }
 }

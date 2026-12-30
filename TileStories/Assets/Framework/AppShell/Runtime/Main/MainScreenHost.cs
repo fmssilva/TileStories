@@ -461,9 +461,8 @@ namespace TileStories.AppShell
             _presence = new MascotPresenceHost(jump) { HomeAt = HomeSpot, WallAt = () => _azuWall?.At };
             _azu = new AzuOnCardView(_presence) { Settings = () => AppLaunchHost.Wall?.Config?.guide?.mascot };
             screens.Root.Insert(screens.Root.IndexOf(jump.Host), _azu);
-            _foot = new VisualElement { name = "main-foot", pickingMode = PickingMode.Ignore };
+            _foot = TsScreen.WorldFoot("main-foot");
             _foot.AddToClassList(FootClass);
-            _foot.AddToClassList(TsSurface.OverWorldClass);
             _layer.Add(_foot);
             Bar = new TsNavBar { name = "main-bar" };
             _barGuide = new TsAvatarButton() { Minor = true, name = BarGuideName, pickingMode = PickingMode.Ignore };

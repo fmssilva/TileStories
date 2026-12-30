@@ -14,23 +14,23 @@ namespace TileStories.Media
 
         public VisualElement Root { get; }
         public VisualElement Poster { get; }
-        public Image Frame { get; }
+        public VisualElement Frame { get; }
         public TsBadge Caption { get; }
         public bool CaptionsOn { get; private set; }
 
         private readonly IReadOnlyList<VttRule.Cue> _cues;
+        private Texture _shown;
 
         public VideoPiece(Texture2D poster, IReadOnlyList<VttRule.Cue> cues, bool captionsOn)
         {
             _cues = cues ?? new List<VttRule.Cue>();
             Root = new VisualElement { name = "video" };
-            TsStage.Piece(Root);
-            Root.AddToClassList(TsMediaFrame.Letterbox);
+            TsStage.Piece(Root, TsStage.Video);
             Poster = new VisualElement { name = "poster", pickingMode = PickingMode.Ignore };
             TsStage.Layer(Poster, cover: true);
             if (poster != null) TsMediaFrame.Show(Poster, poster);
             Root.Add(Poster);
-            Frame = new Image { name = "frame", scaleMode = ScaleMode.ScaleAndCrop, pickingMode = PickingMode.Ignore };
+            Frame = new VisualElement { name = "frame", pickingMode = PickingMode.Ignore };
             TsStage.Layer(Frame, cover: true);
             Frame.style.display = DisplayStyle.None;
             Root.Add(Frame);
@@ -47,8 +47,11 @@ namespace TileStories.Media
 
         public void Show(Texture frame, float time)
         {
-            Frame.image = frame;
-            Frame.style.display = frame != null ? DisplayStyle.Flex : DisplayStyle.None;
+            if (frame != _shown || _shown == null)
+            {
+                _shown = frame;
+                TsMediaFrame.Video(Frame, frame);
+            }
             string words = CaptionsOn ? VttRule.TextAt(_cues, time) : "";
             Caption.Words = words ?? "";
             Caption.style.display = string.IsNullOrEmpty(words) ? DisplayStyle.None : DisplayStyle.Flex;

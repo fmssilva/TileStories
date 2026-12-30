@@ -1,0 +1,79 @@
+# screen
+UIDocumentRootElement ComponentGallery-container
+  VisualElement
+    VisualElement situation
+      TsGlassSource wall
+      TsTopBar topbar
+        VisualElement ts-topbar-top
+        VisualElement ts-topbar-row
+          TsIconButton ts-topbar-close
+            VisualElement disc
+              TsIcon
+            VisualElement hit
+          VisualElement ts-topbar-head
+            TsText ts-topbar-title "The Ribeira Palace"
+          TsIconButton
+            VisualElement disc
+              TsIcon
+            VisualElement hit
+          TsIconButton
+            VisualElement disc
+              TsIcon
+            VisualElement hit
+        VisualElement ts-topbar-search
+          TsField search
+            VisualElement box
+              TsIcon glass
+              TextField input
+                TextInput unity-text-input
+                  TextElement
+              VisualElement tools
+                TsIconButton
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+          TsIconButton
+            VisualElement disc
+              TsIcon
+            VisualElement hit
+          TsIconButton
+            VisualElement disc
+              TsIcon
+            VisualElement hit
+      TsSheet situation-dock
+        VisualElement surface
+          TsGrabber grabber
+            VisualElement bar
+          TsTopBar head
+            VisualElement
+              TsSegmented situation-dock-seg
+                TsPressable segment-0
+                  TsText words "Grid"
+                TsPressable segment-1
+                  TsText words "Timeline"
+              TsField situation-dock-field
+                VisualElement box
+                  VisualElement tools
+                  VisualElement words-box
+                    TsText words "<b>All · 13</b>"
+                  TsIcon filter
+          VisualElement gap
+          VisualElement body
+            TsListRow
+              TsIcon
+              VisualElement text
+                TsText words "The earthquake"
+                TsText "1 Nov 1755"
+              TsIcon
+            TsListRow
+              TsIcon
+              VisualElement text
+                TsText words "The city rises again"
+                TsText "1756-1775"
+              TsIcon
+            TsListRow
+              TsIcon
+              VisualElement text
+                TsText words "The new square"
+                TsText "Pombaline"
+              TsIcon

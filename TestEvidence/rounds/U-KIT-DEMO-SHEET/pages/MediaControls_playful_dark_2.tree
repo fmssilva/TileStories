@@ -1,0 +1,583 @@
+# screen
+UIDocumentRootElement ComponentGallery-container
+  VisualElement
+    ScrollView
+      VisualElement unity-content-and-vertical-scroll-container
+        VisualElement unity-content-viewport
+          VisualElement unity-content-container
+            VisualElement
+              TsText "md-10: the head row, com"
+              TsPanel
+                VisualElement
+                  TsSegmented md10-media-seg
+                    TsPressable segment-0
+                      TsText words "Grid"
+                    TsPressable segment-1
+                      TsText words "Timeline"
+                  TsField md10-media-field
+                    VisualElement box
+                      VisualElement tools
+                      VisualElement words-box
+                        TsText words "<b>All · 12</b>"
+                      TsIcon filter
+              TsPanel
+                VisualElement
+                  TsSegmented md10-wall-seg
+                    TsPressable segment-0
+                      TsText words "Wall"
+                      TsText count "3"
+                    TsPressable segment-1
+                      TsText words "Pictures"
+                      TsText count "4"
+                    TsPressable segment-2
+                      TsText words "3D"
+                      TsText count "1"
+                  TsField md10-wall-field
+                    VisualElement box
+                      VisualElement tools
+                      VisualElement words-box
+                        TsText words "<b>Any time</b>"
+                      TsIcon filter
+              TsPanel
+                VisualElement
+                  TsSegmented md10-animate-seg
+                    TsPressable segment-0
+                      TsText words "List"
+                    TsPressable segment-1
+                      TsText words "Timeline"
+                  TsField md10-animate-field
+                    VisualElement box
+                      VisualElement tools
+                      VisualElement words-box
+                        TsText words "<b>All · 5</b>"
+                      TsIcon filter
+            VisualElement
+              TsText "Field button: normal, pr"
+              VisualElement
+                VisualElement
+                  TsField field-normal
+                    VisualElement box
+                      VisualElement tools
+                      VisualElement words-box
+                        TsText words "<b>All · 12</b> · all ti"
+                      TsIcon filter
+                  TsText "Normal"
+                VisualElement
+                  TsField field-pressed
+                    VisualElement box
+                      VisualElement tools
+                      VisualElement words-box
+                        TsText words "<b>All · 12</b> · all ti"
+                      TsIcon filter
+                  TsText "Pressed"
+              VisualElement
+                VisualElement
+                  TsField field-chosen
+                    VisualElement box
+                      VisualElement tools
+                      VisualElement words-box
+                        TsText words "<b>All · 12</b> · all ti"
+                      TsIcon filter
+                  TsText "Chosen"
+                VisualElement
+                  TsField field-open
+                    VisualElement box
+                      VisualElement tools
+                      VisualElement words-box
+                        TsText words "<b>All · 12</b> · all ti"
+                      TsIcon filter
+                  TsText "Open"
+              VisualElement
+                VisualElement
+                  TsField field-regular
+                    VisualElement box
+                      VisualElement tools
+                      VisualElement words-box
+                        TsText words "<b>Any time</b>"
+                      TsIcon filter
+                  TsText "Regular size"
+              VisualElement
+                VisualElement
+                  VisualElement
+                    TsField field-fading
+                      VisualElement box
+                        VisualElement tools
+                        VisualElement words-box
+                          TsText words "<b>All · 12</b>"
+                        TsIcon filter
+                  TsText "Too long: whole parts dr"
+            VisualElement
+              TsText "md-22: the filters open"
+              TsPanel md22-panel
+                VisualElement
+                  TsSegmented
+                    TsPressable segment-0
+                      TsText words "Grid"
+                    TsPressable segment-1
+                      TsText words "Timeline"
+                  TsField md22-field
+                    VisualElement box
+                      VisualElement tools
+                      VisualElement words-box
+                        TsText words "<b>All · 12</b>"
+                      TsIcon filter
+                SubRowView md22-subrow
+                  VisualElement row
+                    ScrollView subrow-slide
+                      VisualElement unity-content-and-vertical-scroll-container
+                        VisualElement unity-content-viewport
+                          VisualElement unity-content-container
+                            VisualElement subs
+                              TsIconButton
+                                VisualElement disc
+                                  TsIcon
+                                VisualElement hit
+                                TsText "All"
+                              TsIconButton
+                                VisualElement disc
+                                  TsIcon
+                                VisualElement hit
+                                TsText "3D"
+                              TsIconButton
+                                VisualElement disc
+                                  TsIcon
+                                VisualElement hit
+                                TsText "360°"
+                              TsIconButton
+                                VisualElement disc
+                                  TsIcon
+                                VisualElement hit
+                                TsText "Animations"
+                              TsIconButton
+                                VisualElement disc
+                                  TsIcon
+                                VisualElement hit
+                                TsText "Then & now"
+                              TsIconButton
+                                VisualElement disc
+                                  TsIcon
+                                VisualElement hit
+                                TsText "Photos"
+                    VisualElement mist
+                    VisualElement periods
+                      VisualElement keys
+                        TsPressable period-key-0
+                          TsText "MEDIEVAL"
+                        TsPressable period-key-1
+                          TsText "THE PALACE"
+                        TsPressable period-key-2
+                          TsText "POMBALINE"
+                        TsPressable period-key-3
+                          TsText "MODERN"
+                      VisualElement dots
+                        VisualElement track
+                          TsDivider track-line
+                        TsPressable period-dot-0
+                          VisualElement dot-cell
+                            TsStatusDot dot
+                          VisualElement stop-line
+                            TsText "1128"
+                        TsPressable period-dot-1
+                          VisualElement dot-cell
+                            TsStatusDot dot
+                          VisualElement stop-line
+                            TsText "1700"
+                        TsPressable period-dot-2
+                          VisualElement dot-cell
+                            TsStatusDot dot
+                              TsRing
+                          VisualElement stop-line
+                            TsText "1755"
+                            TsIcon
+                        TsPressable period-dot-3
+                          VisualElement dot-cell
+                            TsStatusDot dot
+                          VisualElement stop-line
+                            TsText "1800"
+                        TsPressable period-dot-4
+                          VisualElement dot-cell
+                            TsStatusDot dot
+                          VisualElement stop-line
+                            TsText "Today"
+                      VisualElement inner
+                        TsText inner-title "1 NOVEMBER 1755 · 4"
+                        VisualElement inner-body
+                          VisualElement
+                            TsText "9:40"
+                            TsText "10:00"
+                            TsText "11:00"
+                            TsText "2 Nov"
+                        TsChevron inner-close
+                          TsIconButton button
+                            VisualElement disc
+                              TsIcon
+                            VisualElement hit
+            VisualElement
+              TsText "Sub-row: the well's look"
+              VisualElement
+                VisualElement
+                  SubRowView well-raised
+                    VisualElement row
+                      SubRowArc
+                      ScrollView subrow-slide
+                        VisualElement unity-content-and-vertical-scroll-container
+                          VisualElement unity-content-viewport
+                            VisualElement unity-content-container
+                              VisualElement subs
+                                TsIconButton
+                                  VisualElement disc
+                                    TsIcon
+                                  VisualElement hit
+                                  TsText "All"
+                                TsIconButton
+                                  VisualElement disc
+                                    TsIcon
+                                  VisualElement hit
+                                  TsText "360°"
+                      VisualElement periods
+                        VisualElement keys
+                        VisualElement dots
+                          VisualElement track
+                            TsDivider track-line
+                          TsPressable period-dot-0
+                            VisualElement dot-cell
+                              TsStatusDot dot
+                            VisualElement stop-line
+                              TsText "1128"
+                          TsPressable period-dot-1
+                            VisualElement dot-cell
+                              TsStatusDot dot
+                            VisualElement stop-line
+                              TsText "1755"
+                          TsPressable period-dot-2
+                            VisualElement dot-cell
+                              TsStatusDot dot
+                            VisualElement stop-line
+                              TsText "Today"
+                      TsChevron subrow-close
+                        TsIconButton button
+                          VisualElement disc
+                            TsIcon
+                          VisualElement hit
+                  TsText "raised"
+                VisualElement
+                  SubRowView well-sunk
+                    VisualElement row
+                      SubRowArc
+                      ScrollView subrow-slide
+                        VisualElement unity-content-and-vertical-scroll-container
+                          VisualElement unity-content-viewport
+                            VisualElement unity-content-container
+                              VisualElement subs
+                                TsIconButton
+                                  VisualElement disc
+                                    TsIcon
+                                  VisualElement hit
+                                  TsText "All"
+                                TsIconButton
+                                  VisualElement disc
+                                    TsIcon
+                                  VisualElement hit
+                                  TsText "360°"
+                      VisualElement periods
+                        VisualElement keys
+                        VisualElement dots
+                          VisualElement track
+                            TsDivider track-line
+                          TsPressable period-dot-0
+                            VisualElement dot-cell
+                              TsStatusDot dot
+                            VisualElement stop-line
+                              TsText "1128"
+                          TsPressable period-dot-1
+                            VisualElement dot-cell
+                              TsStatusDot dot
+                            VisualElement stop-line
+                              TsText "1755"
+                          TsPressable period-dot-2
+                            VisualElement dot-cell
+                              TsStatusDot dot
+                            VisualElement stop-line
+                              TsText "Today"
+                      TsChevron subrow-close
+                        TsIconButton button
+                          VisualElement disc
+                            TsIcon
+                          VisualElement hit
+                  TsText "sunk"
+                VisualElement
+                  SubRowView well-glow
+                    VisualElement row
+                      SubRowArc
+                      ScrollView subrow-slide
+                        VisualElement unity-content-and-vertical-scroll-container
+                          VisualElement unity-content-viewport
+                            VisualElement unity-content-container
+                              VisualElement subs
+                                TsIconButton
+                                  VisualElement disc
+                                    TsIcon
+                                  VisualElement hit
+                                  TsText "All"
+                                TsIconButton
+                                  VisualElement disc
+                                    TsIcon
+                                  VisualElement hit
+                                  TsText "360°"
+                      VisualElement periods
+                        VisualElement keys
+                        VisualElement dots
+                          VisualElement track
+                            TsDivider track-line
+                          TsPressable period-dot-0
+                            VisualElement dot-cell
+                              TsStatusDot dot
+                            VisualElement stop-line
+                              TsText "1128"
+                          TsPressable period-dot-1
+                            VisualElement dot-cell
+                              TsStatusDot dot
+                            VisualElement stop-line
+                              TsText "1755"
+                          TsPressable period-dot-2
+                            VisualElement dot-cell
+                              TsStatusDot dot
+                            VisualElement stop-line
+                              TsText "Today"
+                      TsChevron subrow-close
+                        TsIconButton button
+                          VisualElement disc
+                            TsIcon
+                          VisualElement hit
+                  TsText "glow"
+            VisualElement
+              TsText "Sub-row: the period keys"
+              VisualElement
+                SubRowView period-raised
+                  VisualElement row
+                    SubRowArc
+                    ScrollView subrow-slide
+                      VisualElement unity-content-and-vertical-scroll-container
+                        VisualElement unity-content-viewport
+                          VisualElement unity-content-container
+                            VisualElement subs
+                    VisualElement periods
+                      VisualElement keys
+                        TsPressable period-key-0
+                          TsText "MEDIEVAL"
+                        TsPressable period-key-1
+                          TsText "THE PALACE"
+                        TsPressable period-key-2
+                          TsText "POMBALINE"
+                      VisualElement dots
+                        VisualElement track
+                          TsDivider track-line
+                        TsPressable period-dot-0
+                          VisualElement dot-cell
+                            TsStatusDot dot
+                          VisualElement stop-line
+                            TsText "1128"
+                        TsPressable period-dot-1
+                          VisualElement dot-cell
+                            TsStatusDot dot
+                              TsRing
+                          VisualElement stop-line
+                            TsText "1755"
+                            TsIcon
+                        TsPressable period-dot-2
+                          VisualElement dot-cell
+                            TsStatusDot dot
+                          VisualElement stop-line
+                            TsText "Today"
+                    TsChevron subrow-close
+                      TsIconButton button
+                        VisualElement disc
+                          TsIcon
+                        VisualElement hit
+                TsText "raised"
+              VisualElement
+                SubRowView period-glow_underline
+                  VisualElement row
+                    SubRowArc
+                    ScrollView subrow-slide
+                      VisualElement unity-content-and-vertical-scroll-container
+                        VisualElement unity-content-viewport
+                          VisualElement unity-content-container
+                            VisualElement subs
+                    VisualElement periods
+                      VisualElement keys
+                        TsPressable period-key-0
+                          TsText "MEDIEVAL"
+                        TsPressable period-key-1
+                          TsText "THE PALACE"
+                        TsPressable period-key-2
+                          TsText "POMBALINE"
+                      VisualElement dots
+                        VisualElement track
+                          TsDivider track-line
+                        TsPressable period-dot-0
+                          VisualElement dot-cell
+                            TsStatusDot dot
+                          VisualElement stop-line
+                            TsText "1128"
+                        TsPressable period-dot-1
+                          VisualElement dot-cell
+                            TsStatusDot dot
+                              TsRing
+                          VisualElement stop-line
+                            TsText "1755"
+                            TsIcon
+                        TsPressable period-dot-2
+                          VisualElement dot-cell
+                            TsStatusDot dot
+                          VisualElement stop-line
+                            TsText "Today"
+                    TsChevron subrow-close
+                      TsIconButton button
+                        VisualElement disc
+                          TsIcon
+                        VisualElement hit
+                TsText "glow_underline"
+              VisualElement
+                SubRowView period-outline
+                  VisualElement row
+                    SubRowArc
+                    ScrollView subrow-slide
+                      VisualElement unity-content-and-vertical-scroll-container
+                        VisualElement unity-content-viewport
+                          VisualElement unity-content-container
+                            VisualElement subs
+                    VisualElement periods
+                      VisualElement keys
+                        TsPressable period-key-0
+                          TsText "MEDIEVAL"
+                        TsPressable period-key-1
+                          TsText "THE PALACE"
+                        TsPressable period-key-2
+                          TsText "POMBALINE"
+                      VisualElement dots
+                        VisualElement track
+                          TsDivider track-line
+                        TsPressable period-dot-0
+                          VisualElement dot-cell
+                            TsStatusDot dot
+                          VisualElement stop-line
+                            TsText "1128"
+                        TsPressable period-dot-1
+                          VisualElement dot-cell
+                            TsStatusDot dot
+                              TsRing
+                          VisualElement stop-line
+                            TsText "1755"
+                            TsIcon
+                        TsPressable period-dot-2
+                          VisualElement dot-cell
+                            TsStatusDot dot
+                          VisualElement stop-line
+                            TsText "Today"
+                    TsChevron subrow-close
+                      TsIconButton button
+                        VisualElement disc
+                          TsIcon
+                        VisualElement hit
+                TsText "outline"
+            VisualElement
+              TsText "Animated icons (MD-341, "
+              VisualElement
+                VisualElement
+                  TsIconButton animated-animate
+                    VisualElement disc
+                      TsAnimatedIcon
+                    VisualElement hit
+                  TsIconButton animated-compose
+                    VisualElement disc
+                      TsAnimatedIcon
+                    VisualElement hit
+                  TsIconButton animated-onWall
+                    VisualElement disc
+                      TsAnimatedIcon
+                    VisualElement hit
+                VisualElement
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                  TsIcon
+                VisualElement
+                  VisualElement
+                    TsIcon to-screen
+                    TsText "To the screen"
+                  VisualElement
+                    TsIcon
+                    TsText "On the wall"
+            VisualElement
+              TsText "Celebration (MD-144, 624"
+              VisualElement
+                VisualElement
+                  VisualElement
+                    VisualElement
+                      VisualElement
+                        Layer
+                          TsBadge chip
+                            TsText words "In place"
+                    TsText "gold_seal 0.0"
+                  VisualElement
+                    VisualElement
+                      VisualElement
+                        Layer
+                          TsBadge chip
+                            TsText words "In place"
+                    TsText "gold_seal 0.5"
+                  VisualElement
+                    VisualElement
+                      VisualElement
+                        Layer
+                          TsBadge chip
+                            TsText words "In place"
+                    TsText "gold_seal 1.0"
+                VisualElement
+                  VisualElement
+                    VisualElement
+                      VisualElement
+                        Layer
+                          TsText words "Yes!"
+                    TsText "confetti_pop 0.0"
+                  VisualElement
+                    VisualElement
+                      VisualElement
+                        Layer
+                          TsText words "Yes!"
+                    TsText "confetti_pop 0.5"
+                  VisualElement
+                    VisualElement
+                      VisualElement
+                        Layer
+                          TsText words "Yes!"
+                    TsText "confetti_pop 1.0"
+                VisualElement
+                  VisualElement
+                    VisualElement
+                      VisualElement
+                        Layer
+                          TsBadge chip
+                            TsText words "In place"
+                    TsText "still"

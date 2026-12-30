@@ -20,6 +20,17 @@ namespace TileStories.Services
             return piece;
         }
 
+        // A piece of a kind that plays (a video, an audio's picture, an audio's drawn effect): the stage gives it its ground; no piece picks one.
+        public const string Video = "video", Audio = "audio", AudioEffect = "audio-effect";
+
+        public static T Piece<T>(T piece, string kind, bool centre = false) where T : VisualElement
+        {
+            Piece(piece, centre);
+            piece.EnableInClassList(TsMediaFrame.Letterbox, kind == Video || kind == Audio);
+            piece.EnableInClassList(TsMediaFrame.LetterboxSoft, kind == AudioEffect);
+            return piece;
+        }
+
         public static T Layer<T>(T e, bool cover = false, bool centre = false) where T : VisualElement
         {
             e.AddToClassList(LayerClass);
@@ -28,7 +39,12 @@ namespace TileStories.Services
             return e;
         }
 
-        public static T Frame<T>(T e) where T : VisualElement => With(e, FrameClass);
+        // The picture's frame on the stage is flush (edge to edge, no rounding): the stage implies it, no piece sets it.
+        public static T Frame<T>(T e) where T : VisualElement
+        {
+            if (e is TsMediaFrame frame) frame.Flush = true;
+            return With(e, FrameClass);
+        }
 
         public static T Chip<T>(T e) where T : VisualElement => With(e, ChipClass);
 
@@ -43,6 +59,7 @@ namespace TileStories.Services
 
         public static T Caption<T>(T e) where T : VisualElement => With(e, CaptionClass);
 
+        // The stage's foot over the piece's picture (dots there take their on-picture form themselves, TsDots).
         public static T Foot<T>(T e) where T : VisualElement => With(e, FootClass);
 
         public static T Wave<T>(T e) where T : VisualElement => With(e, WaveClass);

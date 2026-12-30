@@ -34,7 +34,7 @@ namespace TileStories.Find
 
         public SearchOverlayView(VisualElement parent)
         {
-            Field = new TsField("search", AppWords.Get("main_search_ph")) { name = "search-bar", Context = "chrome", PlaceholderShort = AppWords.Get("main_search_ph_short") };
+            Field = new TsField("search", AppWords.Get("main_search_ph")) { name = "search-bar", PlaceholderShort = AppWords.Get("main_search_ph_short") };
             _input = Field.Input;
             _input.name = FieldName;
             _input.RegisterValueChangedCallback(evt => OnTyped(evt.newValue));

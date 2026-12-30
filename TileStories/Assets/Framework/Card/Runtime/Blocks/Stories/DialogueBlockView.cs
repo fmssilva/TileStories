@@ -47,8 +47,7 @@ namespace TileStories.Card
             Root = new VisualElement { name = "card-dialogue" };
             Root.AddToClassList("card-block");
             Root.AddToClassList("card-dialogue");
-            Thread = new VisualElement();
-            Thread.AddToClassList(TsBubble.ThreadClass);
+            Thread = TsBubble.ThreadHolder();
             Actions = new VisualElement();
             ChoicesColumn = new TsChoice("list");
             ChoicesColumn.Picked += Pick;

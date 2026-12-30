@@ -88,7 +88,11 @@ namespace TileStories.Services
 
         // A glass face inside another glass surface (an ancestor wearing a shown glass volume, the glass ground or a glass veil) paints its effect
         // only (raised shadow, relief, sheen; sunk shading; lines) over the parent's glass, never a second glass face (U-KIT-LAYERS W3, one glass seen).
-        public bool OnGlass => _surface is { Glass: true } && !_solid && !_top && !OverWall && InsideGlass(parent);
+        // The face of a bar or panel over content itself (its host carries the chrome role) is not «on» the glass under it: it paints its own
+        // face, one chrome step up (decision c); the parts inside it stay on its glass.
+        public bool OnGlass => _surface is { Glass: true } && !_solid && !_top && !OverWall && !OwnChrome && InsideGlass(parent);
+
+        private bool OwnChrome => parent != null && parent.ClassListContains(TsSurface.ChromeClass) && Chrome;
 
         // TsSurface.Solid: the glass face as the opaque glass (--ts-surf-glass-solid), drawn whole wherever it sits.
         public bool Solid
@@ -105,9 +109,12 @@ namespace TileStories.Services
             VisualElement branch = surface;
             for (var e = surface.parent; e != null; branch = e, e = e.parent)
             {
-                if (e.ClassListContains(TsSurface.GlassGroundClass)) return true;
-                // a picture drawn under the part, inside that glass (a preview's photo), is its ground: the part keeps its own face over it
+                // a picture drawn under the part, inside that glass (a preview's photo; a screen's backdrop picture its ground does not cover, so
+                // seen before the screen's own glass ground), is its ground: the part keeps its own face over it
                 int at = e.hierarchy.IndexOf(branch);
+                for (int i = 0; i < at; i++)
+                    if (e.hierarchy[i] is TsBackdrop { BarePicture: { } bare } && Picture(bare) && bare.worldBound.Overlaps(surface.worldBound)) return false;
+                if (e.ClassListContains(TsSurface.GlassGroundClass)) return true;
                 for (int i = 0; i < at; i++)
                     if (Picture(e.hierarchy[i]) && e.hierarchy[i].worldBound.Overlaps(surface.worldBound)) return false;
                 foreach (var child in e.hierarchy.Children())
@@ -236,11 +243,14 @@ namespace TileStories.Services
             _glassFace = false;
             if (ThemeController.TryResolverFor(this, out var theme))
             {
-                if (_surface is { } glass && SurfaceRule.TryGlass(theme, glass.Face, out var one)) { _face = one; _glassFace = true; }
+                if (_surface is { } glass && SurfaceRule.TryGlass(theme, glass.Face, out var one)) { _face = one; _glassFace = true; if (Chrome) _face.a = SurfaceRule.ChromeAlpha(theme, _face.a); }
                 if (_solid && _glassFace && theme.TryColour(SurfaceRule.GlassSolid, out var solid)) _face = solid;
                 var tokens = _surface is { } s ? new[] { s.Relief, s.Shadow }.Where(t => t != "").ToArray() : _kind != "" ? new[] { "--ts-surf-" + _kind + "-volume", "--ts-surf-" + _kind + "-drop" } : new string[0];
+                bool flush = InSunk;
                 foreach (string token in tokens)
-                    foreach (var l in Layers(theme, token)) (l.Inset ? inset : outer).Add(l);
+                    foreach (var l in Layers(theme, token))
+                        if (l.Inset) inset.Add(l);
+                        else if (!flush) outer.Add(l);
                 if (_surface is { } look) Paint(theme, look, inset, outer);
                 Pick = _lines is { } src && _surface != null ? LineRule.Of(ThemeController.IsPlayful(this), src.Depth, src.Tone, src.Step, src.Round && Square(), src.Mark) : null;
                 Outline = null;
@@ -317,6 +327,37 @@ namespace TileStories.Services
             theme.TryColour(SurfaceRule.GlassTint, out _topColour);
             theme.TryNumber(SurfaceRule.TopBlurMask, out _topMask);
             if (!theme.TryNumber(SurfaceRule.GlassA, out _topMax)) _topMax = 0f;
+            else if (Chrome) _topMax = SurfaceRule.ChromeAlpha(theme, _topMax);
+        }
+
+        // A bar or panel over content (TsSurface.ChromeClass on it or above it) and not over the camera or the world (TsSurface.OverWorldClass):
+        // its glass takes the one chrome step (SurfaceRule.ChromeAlpha; his decision c, 30 Dec 01h).
+        private bool Chrome
+        {
+            get
+            {
+                bool chrome = false;
+                for (var e = parent; e != null; e = e.hierarchy.parent)
+                {
+                    if (e.ClassListContains(TsSurface.OverWorldClass)) return false;
+                    if (chrome) continue;
+                    if (e.ClassListContains(TsSurface.ChromeClass)) chrome = true;
+                    else if (e != parent && TsSurface.DepthOf(e) != null) return false; // on another surface (a disc on the bar, a panel in the sheet): not over the content
+                }
+                return chrome;
+            }
+        }
+
+        // A part inside a sunk bar or well (the nearest surface around it is sunk: command rows, period keys, a segmented well) sits flush:
+        // its shadow never falls outside the bar onto the surface around it (his decision 30 Dec 00h); its relief and lines stay.
+        private bool InSunk
+        {
+            get
+            {
+                for (var e = parent?.hierarchy.parent; e != null; e = e.hierarchy.parent)
+                    if (TsSurface.DepthOf(e) is { } depth) return depth == SurfaceDepth.Sunk;
+                return false;
+            }
         }
 
         private float Mask(float t) => t <= _topMask ? 1f : Mathf.Clamp01(1f - (t - _topMask) / Mathf.Max(0.001f, 1f - _topMask));

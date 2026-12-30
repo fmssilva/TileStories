@@ -1,0 +1,191 @@
+{
+"phone": {
+"x": 410,
+"y": 6809.4375,
+"w": 390,
+"h": 130
+},
+"screen": "card-bar",
+"elements": [
+{
+"key": "nb",
+"kind": "class",
+"parent": null,
+"tag": "svg",
+"text": "",
+"rx": 10,
+"ry": 12,
+"w": 370,
+"h": 104,
+"n": 0
+},
+{
+"key": "ctaA.disc",
+"kind": "class",
+"parent": null,
+"tag": "div",
+"text": "",
+"rx": 26,
+"ry": 51.5,
+"w": 40,
+"h": 40,
+"n": 0
+},
+{
+"key": "bar Guide",
+"kind": "data-m",
+"parent": null,
+"tag": "div",
+"text": "Guide",
+"rx": 30.21875,
+"ry": 93.5,
+"w": 31.5625,
+"h": 15,
+"n": 0
+},
+{
+"key": "bar label",
+"kind": "data-m",
+"parent": null,
+"tag": "div",
+"text": "About",
+"rx": 82.921875,
+"ry": 93.5,
+"w": 32.140625,
+"h": 15,
+"n": 0
+},
+{
+"key": "ico",
+"kind": "class",
+"parent": null,
+"tag": "svg",
+"text": "",
+"rx": 142.5,
+"ry": 61,
+"w": 21,
+"h": 21,
+"n": 0
+},
+{
+"key": "bar label",
+"kind": "data-m",
+"parent": null,
+"tag": "div",
+"text": "Stories",
+"rx": 135.34375,
+"ry": 93.5,
+"w": 35.3125,
+"h": 15,
+"n": 1
+},
+{
+"key": "ico",
+"kind": "class",
+"parent": null,
+"tag": "svg",
+"text": "",
+"rx": 196.5,
+"ry": 61,
+"w": 21,
+"h": 21,
+"n": 1
+},
+{
+"key": "bar label",
+"kind": "data-m",
+"parent": null,
+"tag": "div",
+"text": "Media",
+"rx": 191.453125,
+"ry": 93.5,
+"w": 31.09375,
+"h": 15,
+"n": 2
+},
+{
+"key": "ico",
+"kind": "class",
+"parent": null,
+"tag": "svg",
+"text": "",
+"rx": 250.5,
+"ry": 61,
+"w": 21,
+"h": 21,
+"n": 2
+},
+{
+"key": "bar label",
+"kind": "data-m",
+"parent": null,
+"tag": "div",
+"text": "Games",
+"rx": 243.328125,
+"ry": 93.5,
+"w": 35.34375,
+"h": 15,
+"n": 3
+},
+{
+"key": "ico",
+"kind": "class",
+"parent": null,
+"tag": "svg",
+"text": "",
+"rx": 304.5,
+"ry": 61,
+"w": 21,
+"h": 21,
+"n": 3
+},
+{
+"key": "bar label",
+"kind": "data-m",
+"parent": null,
+"tag": "div",
+"text": "Visit",
+"rx": 303.96875,
+"ry": 93.5,
+"w": 22.046875,
+"h": 15,
+"n": 4
+},
+{
+"key": "nbblur",
+"kind": "class",
+"parent": null,
+"tag": "div",
+"text": "",
+"rx": 72,
+"ry": 22,
+"w": 54,
+"h": 54,
+"n": 0
+},
+{
+"key": "disc",
+"kind": "class",
+"parent": null,
+"tag": "div",
+"text": "",
+"rx": 72,
+"ry": 19,
+"w": 54,
+"h": 54,
+"n": 0
+},
+{
+"key": "ico",
+"kind": "class",
+"parent": "disc",
+"tag": "svg",
+"text": "",
+"rx": 87,
+"ry": 34,
+"w": 24,
+"h": 24,
+"n": 4
+}
+]
+}

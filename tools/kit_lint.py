@@ -90,7 +90,7 @@ Checks (each a section in the output):
                         (Services/Runtime/Ui/), LookKit, the gallery's option sheets (Services/Dev/ComponentGallery/Options/) and tests
                         (Tests/, TestKit/), comments and strings blanked: a kit look member set (LOOK_MEMBERS: a TsNavBar.Look built (once a
                         construct, its Fill/Indicator/... lines not again), a two-arg Show(look, ..), WorldLook(), an ItemLook token, OverMedia,
-                        Form = FormChecked, a bar's/divider's Ink/Paper, a badge's Glass, a field's Material). One line = one finding, the first
+                        Form = FormChecked, a bar's/divider's Paper (its Ink is content), a badge's Glass, a field's Material). One line = one finding, the first
                         member it names. Role and kind args (TsIconButton "glass", Kind, Strong, Cta, Tone, Colour, Words, Icon, Guide) are green.
                         Never baselined but a developer-decided exception (its reason).
                         THE look rule (__AI_worker.md §3): the kit too, demo pages and clients (tests, Editor, Options/ sheets not read): a kit
@@ -1362,13 +1362,14 @@ LOOK_MEMBERS = (
     ("OverMedia =", re.compile(r"\bOverMedia" + _NOT_EQ)),
     ("TsPanelBar.OverMedia arg", re.compile(r"[(,]\s*TsPanelBar\s*\.\s*OverMedia\b\s*[,)]")),
     ("Form = FormChecked", re.compile(r"\bForm\s*=\s*ButtonStateRule\s*\.\s*FormChecked\b")),
-    ("bar/divider Ink/Paper =", re.compile(r"\b_?(?:\w*[Bb]ar|\w*[Dd]ivider|[Ll]ine)\s*\.\s*(?:Ink|Paper)" + _NOT_EQ)),
+    # Ink is the content's colour token (a block family's, from data: the TsText.Ink contract, U-KIT-LAYERS-2 C1/K1), not a look argument
+    ("bar/divider Paper =", re.compile(r"\b_?(?:\w*[Bb]ar|\w*[Dd]ivider|[Ll]ine)\s*\.\s*Paper" + _NOT_EQ)),
     ("badge Glass =", re.compile(r"\b_?\w*[Bb]adge\s*\.\s*Glass" + _NOT_EQ)),
     ("field Material =", re.compile(r"\b_?\w*[Ff]ield\s*\.\s*Material" + _NOT_EQ)),
     ("bar Surface =", re.compile(r"\bSurface\s*=\s*TsPanelBar\s*\.")),
 )
 # a kit part's object initializer: new TsDivider(..) { Ink = .. }, new TsBadge(..) { Glass = .. }, new TsField(..) { Material = .. }
-LOOK_INITS = (("TsDivider", "divider Ink/Paper =", re.compile(r"\b(?:Ink|Paper)" + _NOT_EQ)),
+LOOK_INITS = (("TsDivider", "divider Paper =", re.compile(r"\bPaper" + _NOT_EQ)),
               ("TsBadge", "badge Glass =", re.compile(r"\bGlass" + _NOT_EQ)),
               ("TsField", "field Material =", re.compile(r"\bMaterial" + _NOT_EQ)))
 
@@ -1975,6 +1976,353 @@ def check_look_keys(lint, out):
     return n
 
 
+# ---------- 28 audited looks (U-KIT-LAYERS-2): the categories the no-argument audits found that 1-27 did not see ----------
+# THE look rule (__AI_worker.md §3), read over the kit too, the demo pages and the clients (tests, Editor, the gallery's option sheets
+# and look study not read). One rule a category of U-KIT-LAYERS.audit-kit.md / audit-clients.md; never baselined but a decision waiting
+# for the developer (AUDIT_WAITING, its reason).
+#   a button look by caller   a TsButton / TsIconButton `kind` given by anyone but the part (a constructor argument by position or name,
+#                             `Kind =`, a `: base(..)` kind, a passed-through `kind` variable, TsNotice.AddAction's kind; the part's own
+#                             map TsButton.KindOf(act) is the act): the caller says its Act (main / secondary / quiet), Minor, Cta; and a look switch set on a kit
+#                             part by anyone but the part (LOOK_SWITCHES: Light, Line, Pill, Thin, Tight, Look, Selected, WellLook...),
+#                             a look call (SetLook, SetDiscs, a Slot / Thumb size, TsTap's look) and a client putting a kit class on
+#   b type look per instance  a TsText / TsMark given Weight / Caps / Gold / LeadRule in its initializer (anywhere but its owner and the
+#                             AT-146/147 type-options row), or by a page on a typed variable: the role owns the type (TsText.MarkedRoles)
+#   c opaque under a picture  a sheet rule on a picture part (media, picture, thumb, tile, compare, illustration, stage, fx...) with a
+#                             background of --ts-surface / -2, --ts-media-stage or --ts-surf-glass-solid (rgb in dark and Playful)
+#   d demo page, no glass     a demo sheet giving a page an opaque ground (--ts-bg, --ts-surface*), or a demo method that builds a scroll
+#                             page with no glass source (Wall(, TsGlassSource, Page(, OnPage(, a backdrop handed on)
+#   e look by code branch     a ?: on the look (Dark, Playful, IsDark(..), IsPlayful(..), == "dark", a ts-style class), a part's Dark /
+#                             Playful fed from ThemeController, a const named for a style: one token per look instead
+AUDIT_TAG, AUDIT_SECTION = "audited look", "28 audited looks"
+AUDIT_SKIP = ("/Tests/", "/TestKit/", "/Editor/", "/Generated/", "/DevTools/")
+AUDIT_OPTIONS = (DEMO_DIR + "/Options/", DEMO_DIR + "/ComponentGalleryTapLooks.cs", DEMO_DIR + "/ComponentGalleryStudy.cs")
+# decisions waiting for the developer (the round's «For the developer»): red once he decides, until then listed with their reason
+AUDIT_WAITING = {
+    ("Assets/Framework/Services/Runtime/Ui/Components/Media/Media.uss", ".ts-media-stage--solid"):
+        "his open decision: the solid model stage (U-KIT-LAYERS-2 «For the developer», prints)",
+    ("Assets/Framework/Media/Runtime/Page/Pieces/ModelPiece.cs", "TsMediaFrame.StageSolid"):
+        "his open decision: the solid model stage (its one client today)",
+    ("Assets/Framework/Services/Runtime/Ui/Components/Media/Media.uss", ".ts-media-tile.ts-media-tile--stage"):
+        "MD-679: the stage tile's ground under a model (MediaEntriesSceneTests:267), waits with the solid stage decision",
+    ("Assets/Framework/Card/Runtime/Elements/ListElement.cs", "TsListPoint.Size ="):
+        "his open decision: the Card element look options (ElementStyle, ListPoint size, BlockFrame) are authored Editor rows with saved data "
+        "and no decision id (U-KIT-LAYERS-2 Architect notes, close tails from C1)",
+}
+
+
+def audit_scanned(p):
+    return p.startswith(TEXT_ROOTS) and not any(x in p for x in AUDIT_SKIP) and not p.startswith(AUDIT_OPTIONS)
+
+
+def _line(code, at):
+    return code.count("\n", 0, at) + 1
+
+
+def _own_classes(code):
+    return set(re.findall(r"\b(?:class|struct)\s+(\w+)", code))
+
+
+BUTTON_PARTS = ("TsButton", "TsIconButton")
+# (part, member, files that own the switch besides the part's own, why it is a look); setting it at all is the look
+LOOK_SWITCHES = (
+    ("TsButton", "Kind", (), "the button's kind: callers say its Act"),
+    ("TsIconButton", "Kind", (), "the disc's kind: callers say its Act"),
+    ("TsIconButton", "Light", (), "the light disc"),
+    ("TsButton", "Tone", (KIT + "Messages/TsNotice.cs",), "the button's tone (the notice owns its buttons' tone)"),
+    ("TsChevron", "Line", (), "the chevron's line colour"),
+    ("TsDots", "Pill", (), "the dots' pill ground"),
+    ("TsDots", "OnScrim", (), "the dots over a scrim"),
+    ("TsHalo", "Thin", (), "the halo's thin ring"),
+    ("TsProgress", "Thin", (), "the thin bar"),
+    ("TsBadge", "Tight", (), "the tight pill"),
+    ("TsListPoint", "Size", (), "the point's size step"),
+    ("TsDivider", "Strong", (), "the strong line"),
+    ("TsNotice", "Look", (), "how the notice is drawn"),
+    ("TsSegmented", "Selected", (), "how the chosen key is drawn (the kit default is per look)"),
+    ("SubRowView", "WellLook", (), "the sub-row well's look"),
+    ("SubRowView", "PeriodLook", (), "the period keys' look"),
+    ("TsField", "Context", (KIT + "Page/TsTopBar.cs",), "where the field sits: its kit host says it (the top bar's search row)"),
+    ("TsNavBar", "Halo", (), "the bar's halo"),
+)
+TYPE_PARTS = ("TsText", "TsMark")
+TYPE_SWITCHES = ("Weight", "Caps", "Gold", "LeadRule")
+TYPE_OWNERS = (KIT + "Type/",)
+# the developer-decided type options row (AT-146, AT-147): its section on the Type page
+TYPE_OPTION_ROWS = ((DEMO_DIR + "/ComponentGalleryPages.cs", '"Type options (AT-146, AT-147)"'),)
+LOOK_CALLS = (
+    ("SetLook(", re.compile(r"\.\s*SetLook\s*\("), (KIT + "Page/TsTopBar.cs",)),
+    ("SetDiscs(", re.compile(r"\.\s*SetDiscs\s*\("), (KIT + "Page/TsTopBar.cs",)),
+    ("TsTopBar.Slot size", re.compile(r"\bTsTopBar\s*\.\s*Slot\s*\([^;()]*,\s*(?:size\s*:\s*)?\"[a-z]+\"\s*[,)]"), (KIT + "Page/TsTopBar.cs",)),
+    ("TsMediaFrame.Thumb look", re.compile(r"\bTsMediaFrame\s*\.\s*Thumb\s*\([^;()]*,\s*(?:radius\s*:\s*)?\"[a-z]+\"\s*[,)]"), (KIT + "Media/TsMediaFrame.cs",)),
+    ("TsTap look", re.compile(r"\blook\s*:\s*TsTap\s*\.\s*Looks\s*\.\s*\w+"), (KIT + "Buttons/TsTap.cs",)),
+)
+# a client putting a kit part's class on its own element: the part (or its host role) owns where it sits
+CLIENT_KIT_CLASS = re.compile(r"\b(?:AddToClassList|EnableInClassList)\s*\(\s*(Ts[A-Z]\w*\s*\.\s*\w+)")
+
+
+def _init_sets(code, part):
+    """[(at, member)] of `new Part(..) { Member = .. }` initializers."""
+    out = []
+    for m in re.finditer(r"\bnew\s+" + part + r"\b\s*", code):
+        k = m.end()
+        if k < len(code) and code[k] == "(":
+            k = _balanced(code, k, "(", ")")
+        k += len(code[k:]) - len(code[k:].lstrip())
+        if k >= len(code) or code[k] != "{":
+            continue
+        end = _balanced(code, k, "{", "}")
+        depth = 0
+        for a in re.finditer(r"[{}()]|(?<![\w.])(\w+)\s*=(?![=>])", code[k + 1:end - 1]):
+            t = a.group(0)
+            if t in "{(":
+                depth += 1
+            elif t in "})":
+                depth -= 1
+            elif depth == 0:
+                out.append((k + 1 + a.start(), a.group(1)))
+    return out
+
+
+def _typed(code, parts):
+    """{variable: part} of the variables a file types as one of parts."""
+    typed = {}
+    for m in _DECL.finditer(code):
+        if m.group(1) in parts:
+            typed[m.group(2)] = m.group(1)
+        elif m.group(4) in parts:
+            typed[m.group(3)] = m.group(4)
+        elif m.group(6) in parts:
+            typed.setdefault(m.group(5), m.group(6))
+    names = "|".join(sorted(p for p in parts if not p.startswith("Ts")))
+    if names:
+        for m in re.finditer(r"\b(" + names + r")\s+(_?\w+)\s*(?=[=;,)])|\b(?:var|" + names + r")\s+(_?\w+)\s*=\s*new\s+(" + names + r")\b", code):
+            typed.setdefault(m.group(2) or m.group(3), m.group(1) or m.group(4))
+    return typed
+
+
+def _in_ranges(at, ranges):
+    return any(a <= at < b for a, b in ranges)
+
+
+def _option_rows(p, code):
+    out = []
+    for f, needle in TYPE_OPTION_ROWS:
+        if p != f:
+            continue
+        i = code.find(needle)
+        if i < 0:
+            continue
+        o = code.rfind("(", 0, i)
+        out.append((o, _balanced(code, o, "(", ")")))
+    return out
+
+
+def _button_kinds(p, code, own):
+    """[(at, what)] of the button kinds a caller gives (by position, by name, a base call, AddAction's kind)."""
+    hits = []
+    for m in re.finditer(r"\bnew\s+(TsButton|TsIconButton)\s*\(|:\s*base\s*\(|\.\s*AddAction\s*\(", code):
+        part = m.group(1)
+        if part is None and "base" in m.group(0):
+            bases = [b.group(1) for b in re.finditer(r"\bclass\s+\w+\s*:\s*(Ts\w+)", code[:m.start()])]
+            part = bases[-1] if bases and bases[-1] in BUTTON_PARTS else None
+            if part is None:
+                continue
+        method = None
+        if part is None:
+            part, method = "TsNotice", "AddAction"
+        if part in own:
+            continue
+        k = m.end() - 1
+        end = _balanced(code, k, "(", ")")
+        args = [a.strip() for a in split_args(code[k + 1:end - 1])]
+        positional = [a for a in args if a and not re.match(r"^\w+\s*:(?!:)", a)]
+        named = {re.match(r"^(\w+)", a).group(1): a.split(":", 1)[1].strip() for a in args if re.match(r"^\w+\s*:(?!:)", a)}
+        overloads = kit_params(part, method, {})
+        fits = [names for names, req, _ in overloads if req <= len(positional) <= len(names)]
+        given = dict(zip(fits[0], positional)) if fits else {}
+        given.update(named)
+        e = given.get("kind")
+        # an act mapped by the part's own map (TsButton.KindOf(act)) is the act, not a kind
+        if e and e != "null" and not re.match(r"^(?:TsButton|TsIconButton)\s*\.\s*KindOf\s*\(", e):
+            hits.append((m.start(), f"{part}{'.' + method if method else ''} kind {re.sub(chr(10) + r'\s*', ' ', e)[:40]}"))
+    return hits
+
+
+def button_looks(p, text):
+    """{what: [lines]} of rule 28a: button kinds, look switches and look calls given by anyone but the part."""
+    if not (audit_scanned(p) and p.endswith(".cs")):
+        return {}
+    code = strip_comments(text, True)
+    own = _own_classes(code)
+    seen = {}
+    for at, what in _button_kinds(p, code, own):
+        seen.setdefault(_line(code, at), what)
+    parts = {s[0] for s in LOOK_SWITCHES}
+    typed = _typed(code, parts)
+    for part, member, owners, _ in LOOK_SWITCHES:
+        if part in own or p in owners:
+            continue
+        for at, name in _init_sets(code, part):
+            if name == member:
+                seen.setdefault(_line(code, at), f"{part}.{member} =")
+        for m in _SET.finditer(code):
+            if typed.get(m.group(1)) == part and m.group(2) == member:
+                seen.setdefault(_line(code, m.start()), f"{part}.{member} =")
+    for what, rx, owners in LOOK_CALLS:
+        if p in owners:
+            continue
+        for m in rx.finditer(code):
+            seen.setdefault(_line(code, m.start()), what)
+    if not p.startswith("Assets/Framework/Services/"):
+        for m in CLIENT_KIT_CLASS.finditer(code):
+            if (p, re.sub(r"\s+", "", m.group(1))) in AUDIT_WAITING:
+                continue
+            seen.setdefault(_line(code, m.start()), "kit class " + re.sub(r"\s+", "", m.group(1)))
+    out = {}
+    for line in sorted(seen):
+        out.setdefault(seen[line], []).append(line)
+    return out
+
+
+def type_looks(p, text):
+    """{what: [lines]} of rule 28b: a TsText / TsMark given Weight / Caps / Gold / LeadRule per instance."""
+    if not (audit_scanned(p) and p.endswith(".cs")) or p.startswith(TYPE_OWNERS):
+        return {}
+    code = strip_comments(text, True)
+    rows = _option_rows(p, code)
+    seen = {}
+    for part in TYPE_PARTS:
+        for at, name in _init_sets(code, part):
+            if name in TYPE_SWITCHES and not _in_ranges(at, rows):
+                seen.setdefault(_line(code, at), f"{part} {{ {name} = }}")
+    if not p.startswith(KIT_UI):
+        typed = _typed(code, set(TYPE_PARTS))
+        for m in _SET.finditer(code):
+            if typed.get(m.group(1)) and m.group(2) in TYPE_SWITCHES and not _in_ranges(m.start(), rows):
+                seen.setdefault(_line(code, m.start()), f"{typed[m.group(1)]}.{m.group(2)} =")
+    out = {}
+    for line in sorted(seen):
+        out.setdefault(seen[line], []).append(line)
+    return out
+
+
+USS_BLOCK_RX = re.compile(r"([^{}]+)\{([^{}]*)\}")
+PICTURE_SELECTOR = re.compile(r"media|picture|\bpic\b|__pic|thumb|plink|compare|illustration|tile|photo|image|poster|stage|-fx-")
+OPAQUE_GROUND = re.compile(r"background-color\s*:\s*var\(\s*(--ts-surface(?:-2)?|--ts-media-stage|--ts-surf-glass-solid)\s*\)")
+PAGE_GROUND = re.compile(r"background-color\s*:\s*var\(\s*(--ts-bg|--ts-surface(?:-2)?|--ts-page-ground)\s*\)")
+
+
+def sheet_looks(p, text):
+    """{what: [lines]} of rules 28c (an opaque ground under a picture) and 28d (a demo sheet's opaque page ground)."""
+    if not (audit_scanned(p) and p.endswith(".uss")):
+        return {}
+    code = strip_comments(text, False)
+    seen = {}
+    for m in USS_BLOCK_RX.finditer(code):
+        selector, body = m.group(1).strip(), m.group(2)
+        at = m.start() + len(m.group(1)) - len(m.group(1).lstrip())
+        g = OPAQUE_GROUND.search(body)
+        if g and PICTURE_SELECTOR.search(selector) and not any((p, s.strip()) in AUDIT_WAITING for s in selector.split(",")):
+            seen.setdefault(_line(code, at), f"opaque {g.group(1)} under a picture ({selector.split(',')[0].strip()[:40]})")
+        g = PAGE_GROUND.search(body)
+        if g and p.startswith(DEMO_DIR + "/"):
+            seen.setdefault(_line(code, at), f"demo page ground {g.group(1)} ({selector.split(',')[0].strip()[:40]})")
+    out = {}
+    for line in sorted(seen):
+        out.setdefault(seen[line], []).append(line)
+    return out
+
+
+METHOD_HEAD = re.compile(r"\b(?:private|public|internal|protected)\s+(?:static\s+)?(?:[\w<>\[\],.?]+\s+)+(\w+)\s*\([^;{}]*\)\s*(\{|=>)")
+DEMO_SCROLL = re.compile(r"\bnew\s+(?:TsScroll|ScrollView)\s*\(")
+GLASS_SOURCE = re.compile(r"\bbackdrop\b|\bWall\s*\(|\bTsGlassSource\b|\bPage\s*\(|\bOnPage\s*\(|\bTsScrollPage\b|\bPageView\b")
+
+
+def demo_pages(p, text):
+    """{what: [lines]} of rule 28d: a demo method that builds a scroll page with no glass source behind it."""
+    if not (p.startswith(DEMO_DIR + "/") and p.endswith(".cs") and audit_scanned(p)):
+        return {}
+    code = strip_comments(text, True)
+    seen = {}
+    for m in METHOD_HEAD.finditer(code):
+        start = m.end() - 1
+        end = _balanced(code, start, "{", "}") if m.group(2) == "{" else code.find(";", start) + 1
+        body = code[start:end]
+        if DEMO_SCROLL.search(body) and not GLASS_SOURCE.search(body):
+            seen.setdefault(_line(code, m.start()), f"demo page {m.group(1)}() with no glass source")
+    out = {}
+    for line in sorted(seen):
+        out.setdefault(seen[line], []).append(line)
+    return out
+
+
+LOOK_QUERY = r"(?:(?:\w+\s*\.\s*)*Is(?:Dark|Playful|Premium)\s*\([^()]*\)|(?<![\w])(?:\w+\s*\.\s*)?(?:Dark|Playful|Premium|dark|playful)(?![\w(])|\w+(?:\(\))?\s*==\s*\"(?:dark|light)\"|ClassListContains\(\s*\"ts-style-[\w-]+\"\s*\))"
+LOOK_BRANCH = re.compile(LOOK_QUERY + r"\s*\?(?![?.\[])")
+LOOK_FEED = re.compile(r"(?<![\w.])(?:Dark|Playful)\s*=(?![=>])\s*ThemeController\s*\.\s*Is(?:Dark|Playful)\s*\(")
+STYLE_CONST = re.compile(r"\bconst\s+string\s+(?:[^;]*?,\s*)?(\w*(?:Premium|Playful)\w*)\s*=\s*\"([^\"]*)\"")
+# the look's own owners (the theme, LookKit's pure rules) and the visitor's mode choice (its words and its picker's index: data, not a look)
+BRANCH_OWNERS = (KIT_UI + "Theme/", LOOKKIT, "Assets/Framework/AppShell/Runtime/AppShellActions.cs",
+                 "Assets/Framework/AppShell/Runtime/Onboarding/Screen/ChooseView.cs")
+# a contrast rule, not a look: the ramp's tone is computed from the picture under the words and the mode (C3, K1 agree)
+BRANCH_ALLOWED = {
+    "Assets/Framework/Wall/Runtime/OnTap/World/OnTapView.cs": "OnTap scrim: the mode feeds the contrast rule (OnTapScrimRule)",
+    "Assets/Framework/Wall/Runtime/Rules/OnTap/OnTapScrimRule.cs": "OnTap scrim contrast rule: tone and alpha from the samples, per mode",
+    "Assets/Framework/Services/Runtime/Rules/Effects/CelebrateRule.cs": "the decided particle budget per style (U-KIT-HELPERS-3; ParticleBudget, its test): a count, not a look value",
+}
+
+
+def look_branches(p, text):
+    """{what: [lines]} of rule 28e: the look chosen by a code branch."""
+    if not (audit_scanned(p) and p.endswith(".cs")) or p.startswith(BRANCH_OWNERS) or p in BRANCH_ALLOWED:
+        return {}
+    code = strip_comments(text, True)
+    seen = {}
+    for rx, what in ((LOOK_BRANCH, "look by branch"), (LOOK_FEED, "look fed from ThemeController"), (STYLE_CONST, "const per style")):
+        for m in rx.finditer(code):
+            # a style's own name as a key (IconColourDefault.Premium = "premium") is data, not a look
+            if rx is STYLE_CONST and m.group(2).lower() in m.group(1).lower():
+                continue
+            seen.setdefault(_line(code, m.start()), what)
+    out = {}
+    for line in sorted(seen):
+        out.setdefault(seen[line], []).append(line)
+    return out
+
+
+AUDIT_RULES = (("28a button look by caller", button_looks, "the caller says the part's Act / role; the look is the kit default"),
+               ("28b type look per instance", type_looks, "the role owns the type (TsText.MarkedRoles: overline, gold-eyebrow, key-caps, *-label)"),
+               ("28c opaque under a picture", sheet_looks, "a picture's ground is the kit's (the one glass or the media's own)"),
+               ("28d demo page, no glass", demo_pages, "a demo page sits over the wall's glass source, as the app's pages do"),
+               ("28e look by code branch", look_branches, "one token per look (the theme resolves it), never a branch on the look"))
+
+
+def audited(p, text):
+    """{(rule, what): [lines]} of section 28 over one file."""
+    out = {}
+    for rule, fn, _ in AUDIT_RULES:
+        if rule.startswith("28c") and not p.endswith(".uss"):
+            continue
+        for what, lines in fn(p, text).items():
+            out[("28d demo page, no glass" if what.startswith("demo page ground") else rule, what)] = lines
+    return out
+
+
+def check_audited(lint, out):
+    """28: the audited categories (U-KIT-LAYERS-2), the kit too; no baseline but AUDIT_WAITING."""
+    n = 0
+    hint = {r: h for r, _, h in AUDIT_RULES}
+    for p in lint.project_files((".cs", ".uss")):
+        if not audit_scanned(p):
+            continue
+        n += 1
+        for (rule, what), lines in audited(p, lint.read(p)).items():
+            if (p, what) in AUDIT_WAITING:
+                continue
+            out.append(f"{p}:{lines[0]}: {rule[:3]} {what} x{len(lines)} (lines {', '.join(map(str, lines[:8]))}): {hint[rule]} "
+                       "(THE look rule, __AI_worker.md §3; U-KIT-LAYERS-2)", key=owner_key(p, f"{rule[:3]} {what}", len(lines), AUDIT_TAG))
+    return n
+
+
 # ---------- the baseline: one block a section, a reason a line, shrink only ----------
 BASELINE = ROOT / "tools" / "kit_lint.baseline"
 BASELINE_HEAD = "# kit_lint's known problems at the base commit, one block a section; shrink only (python tools/kit_lint.py --baseline)"
@@ -1983,14 +2331,14 @@ SECTION_OF_TAG = {"literal ratchet": "1 literal ratchet", "one glass": "7 one gl
                   "domain UI class": "9 domain UI classes", "domain USS block": "9 domain UI classes", "domain UXML": "9 domain UI classes",
                   "path by hand": "10 path by hand", "icon by name": "15 icon by name", "icon outside the list": "16 icon outside the list",
                   "world order by hand": "18 world order by hand", "world depth by hand": "19 world depth by hand",
-                  "order in assets": "20 order in assets", "print by hand": "26 print path by hand", "look argument": "27 look argument outside the kit", "look value copied": "27 look argument outside the kit", **{r.tag: r.section for r in OWNER_RULES}}
+                  "order in assets": "20 order in assets", "print by hand": "26 print path by hand", "look argument": "27 look argument outside the kit", "look value copied": "27 look argument outside the kit", "audited look": "28 audited looks", **{r.tag: r.section for r in OWNER_RULES}}
 SECTION_ORDER = ["1 literal ratchet", "7 one glass", "8 client pages", "9 domain UI classes", "10 path by hand", "11 raw controls",
                  "12 motion read", "13 hand scroll", "14 world by hand", "15 icon by name", "16 icon outside the list", "18 world order by hand",
-                 "19 world depth by hand", "20 order in assets", "21 helper by hand", "22 item by hand", "23 dock head by hand", "24 card head by hand", "25 gesture by hand", "26 print path by hand", "27 look argument outside the kit", "other"]
+                 "19 world depth by hand", "20 order in assets", "21 helper by hand", "22 item by hand", "23 dock head by hand", "24 card head by hand", "25 gesture by hand", "26 print path by hand", "27 look argument outside the kit", "28 audited looks", "other"]
 # sections born with U-KIT-GUARD2: every baseline line says why it stays (its finding, its round)
 REASONED = {"10 path by hand", "11 raw controls", "12 motion read", "13 hand scroll", "14 world by hand", "15 icon by name",
             "18 world order by hand", "19 world depth by hand", "20 order in assets", "21 helper by hand", "22 item by hand", "23 dock head by hand", "24 card head by hand", "25 gesture by hand", "26 print path by hand",
-            "27 look argument outside the kit"}
+            "27 look argument outside the kit", "28 audited looks"}
 NAMES_OWNER = re.compile(r"\bfinding \d+|\bU-[A-Z0-9]+")
 COUNTED = re.compile(r"^(.*) x(\d+) \(([^()]+)\)$")
 
@@ -2083,6 +2431,7 @@ BLOCK_WHY = {
     "25 gesture by hand": "pointer captures and finger sets outside the gesture part (U-KIT-GESTURE snapshot); a reason a line",
     "26 print path by hand": "test prints taken by hand, not through ScreenPrint (U-KIT-GLASS-SEEN snapshot); a line leaves when its file is touched",
     "27 look argument outside the kit": "never baselined: the look is the kit default; only a developer-decided exception, with its reason (U-KIT-ONE-LOOK)",
+    "28 audited looks": "never baselined: the audited categories (U-KIT-LAYERS-2); only a decision waiting for the developer, in AUDIT_WAITING",
     "other": "problems with no section tag",
 }
 
@@ -2139,6 +2488,7 @@ def main():
     run("22 item by hand (sheets)", lambda: check_item_selectors(lint, out))
     run("26 print path by hand", lambda: check_owner_rule(PRINT_RULE, out, test_files(lint)))
     run("27 look argument outside the kit", lambda: check_look_args(lint, out) + check_one_look_value(lint, out) + check_look_keys(lint, out))
+    run("28 audited looks", lambda: check_audited(lint, out))
     found = {}
     for key, msg in out:
         found.setdefault(key, msg)

@@ -61,8 +61,8 @@ namespace TileStories.AppShell
             _acts = new TsButtonStack();
             _acts.AddToClassList(Block + "__acts");
             Foot.Add(_acts);
-            _no = DecidedButton(_acts, BoldOutlineFace, () => Tap(ConsentTap.No), "__no");
-            _yes = DecidedButton(_acts, PositiveFace, () => Tap(ConsentTap.Yes), "__yes");
+            _no = Button(_acts, TsButton.AnswerAct, () => Tap(ConsentTap.No), "__no");
+            _yes = Button(_acts, TsButton.AgreeAct, () => Tap(ConsentTap.Yes), "__yes");
             _links = El(Foot, "__links");
             _more = Button(_links, TsButton.QuietAct, more, "__more");
             _child = Button(_links, TsButton.QuietAct, () => Tap(ConsentTap.Child), "__child");

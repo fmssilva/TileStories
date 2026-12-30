@@ -1,6 +1,6 @@
 // The card on the wall (WP-110): a world container client.
-// The phone card's blocks (no head, no buttons) in a 390 x 560 page in the kit's frame material, asked of its place in one call (Place(id).Open(PanelAsk), U-CL-CARD-WORLD): the container draws
-// the line (4.9 cells), the style's entrance and exit, the seat and the edge guide (D5: photo + name); D8: On tap's panel on the same place takes this content; its page answers ‹ (BackOwned).
+// The phone card's blocks (no head, no buttons) in the kit's world card (TsWorldCard: frame material, design size, hero height), asked of its place in one call (Place(id).Open(PanelAsk), U-CL-CARD-WORLD): the container draws
+// the line (4.9 cells), the style's entrance (the kit's enter_panel role of the look) and exit, the seat and the edge guide (D5: photo + name); D8: On tap's panel on the same place takes this content; its page answers ‹ (BackOwned).
 using UnityEngine;
 using UnityEngine.UIElements;
 using TileStories.Data;
@@ -11,10 +11,9 @@ namespace TileStories.Card
 {
     public sealed class CardOnWallView
     {
-        public static readonly Vector2 DesignSize = new(390, 560);
+        public static readonly Vector2 DesignSize = TsWorldCard.DesignSize;
         public const string FrameName = "card-on-wall", LineKind = "string";
-        public const float HeroPx = 280f;
-        public const string EnterPremium = "rise", EnterPlayful = "bounce_anchor";
+        public static float HeroPx => TsWorldCard.HeroPx;
 
         private readonly PoiCardSheetView _sheet;
         private VisualElement _frame;
@@ -48,7 +47,7 @@ namespace TileStories.Card
             var opened = WorldLayer.Of(session).Place(poiId)?.Open(new PanelAsk
             {
                 Class = WorldClasses.Panel, Cell = () => OnWall()?.world, LineCell = () => OnWall()?.line, Content = _content, State = PlaceState.Inside,
-                Line = LineKind, GuidePhoto = words.Picture, GuideName = words.Title, Enter = ThemeController.IsPlayful(_frame) ? EnterPlayful : EnterPremium,
+                Line = LineKind, GuidePhoto = words.Picture, GuideName = words.Title, Enter = EffectRoleRule.FromTheStyle,
                 BackOwned = true,
             });
             if (opened == null) { _stack.UnbindAll(); return false; }
@@ -77,18 +76,13 @@ namespace TileStories.Card
         private void Build()
         {
             if (_frame != null) return;
-            _frame = new VisualElement { name = FrameName };
-            _frame.style.width = DesignSize.x;
-            _frame.style.height = DesignSize.y;
+            var card = new TsWorldCard(FrameName);
+            _frame = card.Root;
             foreach (var sheet in SheetsOf(_sheet.Layer)) _frame.styleSheets.Add(sheet);
-            TsMaterial.Wear(_frame, "frame");
-            var page = new VisualElement { name = FrameName + "-page" };
-            page.style.flexGrow = 1;
-            page.style.overflow = Overflow.Hidden;
+            var page = card.Page;
             page.AddToClassList(WallPanelView.PageClass);
             page.AddToClassList("ts-card");
             page.AddToClassList("poi-card--on-wall");
-            _frame.Add(page);
             _stack = new BlockStackView(page, page, BlockRegistry.Shared);
             _stack.Footer.style.display = DisplayStyle.None;
             _stack.Scroll.style.flexGrow = 1;

@@ -1,0 +1,145 @@
+# screen
+UIDocumentRootElement ComponentGallery-container
+  VisualElement
+    VisualElement item-demo-host
+      VisualElement item-demo-world
+      TsScreen item-demo
+        VisualElement item-demo-page
+          VisualElement column
+            TsPanel item-block
+              VisualElement stage
+                Image demo-picture
+              VisualElement over
+              TsCommandRows commands
+                VisualElement item-floor
+                  VisualElement item
+                VisualElement all-floor
+                  VisualElement all
+                    TsIconButton slot-animate
+                      VisualElement disc
+                        TsIcon
+                      VisualElement hit
+                    TsIconButton slot-full
+                      VisualElement disc
+                        TsIcon
+                      VisualElement hit
+            TsPanel item-panel
+              TsGrabber grabber
+                VisualElement bar
+              TsScroll scroll
+                VisualElement unity-content-and-vertical-scroll-container
+                  VisualElement unity-content-viewport
+                    VisualElement unity-content-container
+                      TsText heading "The royal procession"
+                      TsText caption "The king leaves the Ribe"
+                      VisualElement
+                        TsIcon
+                        TsText "Azulejo panel · 1720 · N"
+                      TsPointList points
+                        TsText points-title "IN THIS PICTURE · 3"
+                        VisualElement entry-1
+                          VisualElement entry-row
+                            TsPointMarker
+                              TsText disc "1"
+                            VisualElement
+                            VisualElement
+                              TsText entry-name "The king's barge"
+                              TsText entry-line "Gilded, rowed by eighty "
+                            TsChevron entry-chevron
+                              TsIconButton button
+                                VisualElement disc
+                                  TsIcon
+                                VisualElement hit
+                        VisualElement entry-2
+                          VisualElement entry-row
+                            TsPointMarker
+                              TsText disc "2"
+                            VisualElement
+                            VisualElement
+                              TsText entry-name "The palace"
+                              TsText entry-line "Lost in the earthquake o"
+                            TsChevron entry-chevron
+                              TsIconButton button
+                                VisualElement disc
+                                  TsIcon
+                                VisualElement hit
+                        VisualElement entry-3
+                          VisualElement entry-row
+                            TsPointMarker
+                              TsText disc "3"
+                            VisualElement
+                            VisualElement
+                              TsText entry-name "The crowd"
+                              TsText entry-line "Who walked behind."
+                            TsChevron entry-chevron
+                              TsIconButton button
+                                VisualElement disc
+                                  TsIcon
+                                VisualElement hit
+                      TsPlayList play-list
+                        TsText play-list-title "WATCH IT COME ALIVE"
+                        TsListRow play-1
+                          VisualElement picture
+                          VisualElement text
+                            TsText words "The barge sails"
+                            TsText "Animation · 0:24"
+                          VisualElement end
+                            TsIconButton play-key
+                              VisualElement disc
+                                TsIcon
+                              VisualElement hit
+                            TsChevron open
+                              TsIconButton button
+                                VisualElement disc
+                                  TsIcon
+                                VisualElement hit
+                        TsListRow play-2
+                          VisualElement picture
+                          VisualElement text
+                            TsText words "The crowd cheers"
+                            TsText "Animation · 0:18"
+                          VisualElement end
+                            TsIconButton play-key
+                              VisualElement disc
+                                TsIcon
+                              VisualElement hit
+                            TsChevron open
+                              TsIconButton button
+                                VisualElement disc
+                                  TsIcon
+                                VisualElement hit
+              TsChevron chevron
+                TsIconButton button
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+            TsItemBar item-bar
+              TsPanel frame
+                VisualElement content
+                  TsAvatarButton guide
+                    VisualElement ring
+                    VisualElement disc
+                      VisualElement face
+                  VisualElement thumbs
+                  TsText count
+        TsPanelBar ts-topbar-band
+          TsTopBar ts-topbar
+            VisualElement ts-topbar-top
+            VisualElement ts-topbar-row
+              TsIconButton ts-topbar-close
+                VisualElement disc
+                  TsIcon
+                VisualElement hit
+              VisualElement ts-topbar-head
+                TsText ts-topbar-title "The royal procession"
+                PathLineView ts-path
+                  TsText ts-path-base "Explore"
+                  TsText "›"
+                  TsText ts-path-place "Ribeira Palace"
+                  TsText "›"
+                  TsText ts-path-previous "Media"
+              TsChevron ts-topbar-back-chevron
+                TsIconButton ts-topbar-back
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit

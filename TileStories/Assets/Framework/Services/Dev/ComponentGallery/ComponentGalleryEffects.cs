@@ -18,8 +18,7 @@ namespace TileStories.DevTools
 
         private static VisualElement Build(Texture2D backdrop, IReadOnlyList<string> roles, IReadOnlyList<double> frames, bool withCues)
         {
-            var scroll = new TsScroll();
-            scroll.AddToClassList("cg-page");
+            var scroll = ComponentGalleryPages.Page(backdrop);
             var motion = new VisualElement();
             motion.AddToClassList("cg-section");
             motion.Add(new TsText("Effects: each role, " + frames.Count + " frames", "eyebrow"));
@@ -56,8 +55,7 @@ namespace TileStories.DevTools
 
         private static VisualElement Stage(string role, double t, Texture2D backdrop)
         {
-            var stage = new VisualElement();
-            stage.AddToClassList(StageClass);
+            var stage = Stage();
             stage.userData = t;
             var family = EffectRoles.FamilyOf(role);
             VisualElement a = null, b = null;
@@ -76,7 +74,8 @@ namespace TileStories.DevTools
                     stage.Add(a);
                     break;
                 case MotionFamily.Parallax:
-                    a = Piece("cg-fx-picture");
+                    a = new VisualElement { pickingMode = PickingMode.Ignore }; // the wall's picture moving under the stage, not a surface
+                    a.AddToClassList("cg-fx-picture");
                     if (backdrop != null) a.style.backgroundImage = backdrop;
                     stage.Add(a);
                     break;
@@ -137,11 +136,20 @@ namespace TileStories.DevTools
             driver.Tick();
         }
 
-        private static VisualElement Piece(string cls)
+        // the stage an effect plays on and its pieces: the kit's one glass (TsPanel) over the page's wall, never a surface of the gallery's own;
+        // the gallery classes only place them (KIT-30)
+        internal static TsPanel Stage(string extra = "")
         {
-            var e = new VisualElement();
+            var stage = new TsPanel();
+            stage.AddToClassList(StageClass);
+            foreach (string c in extra.Split(' ')) if (c != "") stage.AddToClassList(c);
+            return stage;
+        }
+
+        internal static VisualElement Piece(string cls)
+        {
+            var e = new TsPanel { pickingMode = PickingMode.Ignore };
             foreach (string c in cls.Split(' ')) e.AddToClassList(c);
-            e.pickingMode = PickingMode.Ignore;
             return e;
         }
 

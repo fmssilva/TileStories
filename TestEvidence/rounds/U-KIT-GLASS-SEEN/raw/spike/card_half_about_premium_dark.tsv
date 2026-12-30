@@ -1,0 +1,22 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+card_half_about_premium_dark	-	kit-flat	screen	poi-card	ts-sheet ts-sheet--stops ts-sheet--paper ts-card ts-theme-default poi-card ts-topbar-host poi-card--flow-head poi-card--bar-bottom poi-card--piece-over-hero poi-card--bars-on-hero poi-card--head-on-picture	0	506	390	338	#00000000	#9A9181FF	1	-	0	0	0	0
+card_half_about_premium_dark	-	by-design	screen	poi-card-stack	unity-scroll-view unity-scroll-view--scroll unity-scroll-view--vertical ts-scroll poi-card__stack ts-sheet__paper ts-sheet__paper--worn poi-card__stack--open	0	507	390	337	#00000000	#00000000	0		0	0	0	0
+card_half_about_premium_dark	-	off	screen	card-hero-frame	card-hero__frame	0	507	390	338	#26231FFF	#00000000	0	-	0	0	0	0
+card_half_about_premium_dark	-	by-design	screen		ts-media ts-media--plain ts-media--flush card-image card-hero__picture	-69	503	569	346	#26231FFF	#00000000	0	-	0	0	0	0
+card_half_about_premium_dark	-	by-design	screen	plain	ts-media__plain card-image__picture	-69	503	569	346	#00000000	#00000000	0	-	0	0	0	0
+card_half_about_premium_dark	-	kit-v8	screen	guide-panel-card	ts-panel ts-panel--glass ts-surface ts-surface--glass ts-surface--size-m ts-surface--hand guide-panel guide-panel--card ts-panel--live ts-live ts-surf ts-surf--size-m ts-panel--cta poi-card__hero-piece ts-surf--raised ts-surf--cta ts-surf--n1	8	765	374	222	#00000000	#00000000	0	live	4	1	1	0
+card_half_about_premium_dark	-	by-design	screen	live-blob-1	ts-live-ground__blob	-4	668	446	389	#00000000	#00000000	0	-	0	0	0	0
+card_half_about_premium_dark	-	by-design	screen	live-blob-2	ts-live-ground__blob	-72	791	386	309	#00000000	#00000000	0	-	0	0	0	0
+card_half_about_premium_dark	-	kit-flat	screen	live-ground-frost	ts-live-ground__frost	8	765	374	222	#00000000	#00000000	0		0	0	0	0
+card_half_about_premium_dark	-	by-design	screen		ts-live__rim	-2	755	394	242	#00000000	#00000000	0	-	0	0	0	0
+card_half_about_premium_dark	-	by-design	screen	guide-panel-avatar	unity-text-element ts-avbtn ts-avbtn--cta ts-avbtn--l	24	781	58	58	#00000000	#00000000	0	cta	3	0	0	0
+card_half_about_premium_dark	-	kit-flat	screen	disc	ts-avbtn__disc ts-glass-face	24	781	58	58	#00000000	#00000000	0		0	0	0	0
+card_half_about_premium_dark	-	by-design	screen	face	ts-avbtn__face ts-mascot ts-mascot--explorer	24	785	58	77	#00000000	#00000000	0	-	0	0	0	0
+card_half_about_premium_dark	-	kit-flat	screen	badge	ts-avbtn__badge	60	817	26	26	#F2B544FF	#1C1A17FF	2	-	0	0	0	1
+card_half_about_premium_dark	-	kit-flat	screen	ts-topbar-top	ts-topbar__top ts-surf-top	0	506	390	69	#00000000	#00000000	0		0	0	0	0
+card_half_about_premium_dark	-	kit-v8	screen	box	ts-field ts-field--search ts-field--regular ts-field--chrome ts-field--tools ts-surf ts-surf--size-round ts-inked ts-surf--raised ts-surf--n1	12	12	254	48	#00000000	#00000000	0		4	1	1	0
+card_half_about_premium_dark	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n2	176	18	36	36	#00000000	#00000000	0		4	1	1	0
+card_half_about_premium_dark	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n2	224	18	36	36	#00000000	#00000000	0		4	1	1	0
+card_half_about_premium_dark	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	276	14	44	44	#00000000	#00000000	0		4	1	1	0
+card_half_about_premium_dark	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n2	332	14	44	44	#00000000	#00000000	0		4	1	1	0
+card_half_about_premium_dark	-	by-design	screen	dot	ts-status-dot ts-status-dot--status ts-status-dot--corner ts-status-dot--ok	364	8	18	18	#2E9E4FFF	#FFFFFFFF	2	-	0	0	0	0

@@ -1,0 +1,52 @@
+# screen
+UIDocumentRootElement ComponentGallery-container
+  VisualElement
+    VisualElement tpl-sheet
+      VisualElement
+      TsScreen tpl-sheet-page
+        TsPanelBar tpl-sheet-page-head
+          TsTopBar ts-topbar
+            VisualElement ts-topbar-top
+            VisualElement ts-topbar-row
+              TsIconButton ts-topbar-close
+                VisualElement disc
+                  TsIcon
+                VisualElement hit
+              VisualElement ts-topbar-head
+                TsText ts-topbar-title "Animate"
+              TsIconButton ts-topbar-where
+                VisualElement disc
+                  TsIcon
+                VisualElement hit
+              TsChevron ts-topbar-back-chevron
+                TsIconButton ts-topbar-back
+                  VisualElement disc
+                    TsIcon
+                  VisualElement hit
+        VisualElement tpl-sheet-page-row
+          TsSegmented
+            TsPressable segment-0
+              TsText words "All"
+            TsPressable segment-1
+              TsText words "On the wall"
+        VisualElement tpl-sheet-content
+          TsListRow
+            VisualElement picture
+            VisualElement text
+              TsText words "The earthquake"
+              TsText "the whole wall · 0:40"
+            TsChevron
+              TsIconButton button
+                VisualElement disc
+                  TsIcon
+                VisualElement hit
+          TsListRow
+            VisualElement picture
+            VisualElement text
+              TsText words "The city rises again"
+              TsText "the wall around it · 0:3"
+            TsChevron
+              TsIconButton button
+                VisualElement disc
+                  TsIcon
+                VisualElement hit

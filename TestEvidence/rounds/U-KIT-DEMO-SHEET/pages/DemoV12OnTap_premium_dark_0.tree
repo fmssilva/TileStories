@@ -1,0 +1,100 @@
+# screen
+UIDocumentRootElement ComponentGallery-container
+  VisualElement
+    VisualElement v12-ontap
+      VisualElement v12-ontap-wall
+      VisualElement v12-ontap-search-row
+        TsField search-bar
+          VisualElement box
+            TsIcon glass
+            TextField search-field
+              TextInput unity-text-input
+                TextElement
+            VisualElement tools
+              TsIconButton search-mic
+                VisualElement disc
+                  TsIcon
+                VisualElement hit
+              TsIconButton search-filters
+                VisualElement disc
+                  TsIcon
+                VisualElement hit
+        TsIconButton v12-ontap-gear
+          VisualElement disc
+            TsIcon
+          VisualElement hit
+        TsIconButton v12-ontap-ar
+          VisualElement disc
+            TsIcon
+            TsStatusDot dot
+          VisualElement hit
+      VisualElement v12-ontap-tools
+        TsButton v12-ontap-through-time
+          TsIcon
+          TsText words "Through time"
+      VisualElement v12-ontap-mainbar-host
+        TsNavBar v12-ontap-mainbar
+          VisualElement nav-bar-surface
+          VisualElement nav-bar-body
+          VisualElement nav-bar-row
+            TsPressable nav-bar-item-0
+              TsIcon
+              TsText "Explore"
+            TsPressable nav-bar-item-1
+              TsIcon
+              TsText "Guide"
+            TsPressable nav-bar-item-2
+              TsIcon
+              TsText "You"
+          TsIconButton nav-bar-hi
+            VisualElement disc
+              TsIcon
+            VisualElement hit
+      TsPlaceFloat v12-place-float
+        FullBalloonView place-float-tie-guide
+          VisualElement full-balloon-line
+          TsIconButton place-float-guide
+            VisualElement disc
+              TsIcon
+            VisualElement hit
+        FullBalloonView place-float-tie-card
+          VisualElement full-balloon-line
+          TsIconButton place-float-card
+            VisualElement disc
+              TsIcon
+            VisualElement hit
+        FullBalloonView place-float-tie-media
+          VisualElement full-balloon-line
+          TsIconButton place-float-media
+            VisualElement disc
+              TsIcon
+            VisualElement hit
+        FullBalloonView place-float-tie-save
+          VisualElement full-balloon-line
+          TsIconButton place-float-save
+            VisualElement disc
+              TsIcon
+            VisualElement hit
+        FullBalloonView place-float-portrait-balloon
+          VisualElement full-balloon-line
+          VisualElement place-float-portrait
+            Image
+        FullBalloonView place-float-main
+          VisualElement full-balloon-line
+          VisualElement place-float-body
+            VisualElement place-float-words
+              VisualElement
+                TsText place-float-eyebrow "LISBON · C. 1500 TO 1755"
+              TsMark place-float-mark
+                TsText place-float-title "Ribeira Palace"
+              TsText place-float-subtitle "The king's palace on the"
+        VisualElement place-float-knot
+        VisualElement place-float-tapes
+          VisualElement full-balloon-tape
+            TsText full-balloon-words "Guide"
+          VisualElement full-balloon-tape
+            TsText full-balloon-words "About"
+          VisualElement full-balloon-tape
+            TsText full-balloon-words "Media"
+          VisualElement full-balloon-tape
+            TsText full-balloon-words "Save"

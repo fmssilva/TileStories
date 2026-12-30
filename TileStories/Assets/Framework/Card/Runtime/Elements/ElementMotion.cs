@@ -43,7 +43,7 @@ namespace TileStories.Card
         public ElementMotion(VisualElement owner)
         {
             _owner = owner;
-            _tick = owner.schedule.Execute(Tick).Every(16);
+            _tick = owner.schedule.Execute(Tick).Every(UiMotion.FrameMs);
             _tick.Pause();
             owner.RegisterCallback<AttachToPanelEvent>(_ =>
             {

@@ -112,7 +112,7 @@ namespace TileStories.Services
                 if (Snap && form == CelebrateRule.Seal) Words = AddChip(AppWords.Get("celebrate_in_place"));
                 if (Snap && form == CelebrateRule.Burst)
                 {
-                    var stamp = new TsText(AppWords.Get("celebrate_yes"), "title") { UnityBox = true, name = "words", pickingMode = PickingMode.Ignore, Weight = "role" };
+                    var stamp = new TsText(AppWords.Get("celebrate_yes"), "title") { UnityBox = true, name = "words", pickingMode = PickingMode.Ignore };
                     stamp.AddToClassList(Block + "__stamp");
                     Add(stamp);
                     Words = stamp;
@@ -162,7 +162,7 @@ namespace TileStories.Services
 
             private TsButton NextOf(HelperTarget target)
             {
-                var next = new TsButton(target.NextWords ?? AppWords.Get("celebrate_next"), "cta", clicked: () =>
+                var next = new TsButton(target.NextWords ?? AppWords.Get("celebrate_next"), TsButton.KindOf(TsButton.CtaAct), clicked: () =>
                 {
                     _target.Next?.Invoke();
                     Close();

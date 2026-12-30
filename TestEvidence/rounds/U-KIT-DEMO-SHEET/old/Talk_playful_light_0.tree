@@ -1,0 +1,35 @@
+# screen
+UIDocumentRootElement ComponentGallery-container
+  VisualElement
+    ScrollView
+      VisualElement unity-content-and-vertical-scroll-container
+        VisualElement unity-content-viewport
+          VisualElement unity-content-container
+            VisualElement
+              TsText "Talk"
+              TsText "Bubble"
+              TsText "Tail down (one size)"
+              TsBubble
+                VisualElement in
+                  VisualElement sign
+                    TsIcon
+                    TsText who "Azu"
+                  TsText words "Tap a tile to hear its s"
+                  VisualElement actions
+              TsText "A conversation: the visi"
+              TsBubble
+                VisualElement in
+                  TsText words "What is the tower on the"
+                  VisualElement actions
+              TsBubble
+                VisualElement in
+                  VisualElement sign
+                    TsIcon
+                    TsText who "Azu"
+                  TsText words "That is the King's Tower"
+                  VisualElement actions
+              TsBubble
+                VisualElement picture
+                VisualElement in
+                  TsText words "Showed you: the gallery"
+                  VisualElement actions

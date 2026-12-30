@@ -75,7 +75,7 @@ namespace TileStories.DevTools
             commands.Item.Add(TsTransport.Key(TsIcons.Back10, null, name: "v12-back10"));
             commands.Item.Add(TsTransport.Key(TsIcons.Play, null, name: "v12-play"));
             commands.Item.Add(TsTransport.Key(TsIcons.Fwd10, null, name: "v12-fwd10"));
-            commands.Item.Add(new TsText("0:12 / 0:55", "chip") { name = "v12-time", Weight = "bold" });
+            commands.Item.Add(new TsText("0:12 / 0:55", "chip-label") { name = "v12-time" });
             commands.Item.Add(new TsIconButton(TsIcons.Cc) { name = "v12-captions" });
             foreach (var (icon, cta, key) in new[] { (TsIcons.Film, false, "film"), (TsIcons.Magic, false, "wand"), (TsIcons.Map, true, "map"), (TsIcons.FullScreen, false, "expand") })
                 commands.AddSlot(new TsIconButton(icon) { Cta = cta, name = "v12-slot-" + key });
@@ -113,7 +113,7 @@ namespace TileStories.DevTools
             var (title, line, status, icon, actions) = AlertsByLook[Mathf.Clamp(look, 0, 3)];
             var notice = new TsNotice(title, "system", status) { name = "v12-alert", Sub = line, Icon = icon, Closed = () => { } };
             foreach (string a in actions)
-                if (a != "close") notice.AddAction(a, () => { }, a == "Download" ? "main" : a == "Try again" ? "positive" : a == "Use the wall photo" ? "outline" : "text");
+                if (a != "close") notice.AddAction(a, () => { }, a == "Download" || a == "Try again" ? TsButton.MainAct : a == "Use the wall photo" ? TsButton.SecondaryAct : TsButton.QuietAct);
             notice.Below = System.Array.Exists(actions, a => a == "Download" || a == "Try again");
             Place(notice, 14f, 74f, 362f, float.NaN);
             phone.Add(notice);
@@ -139,7 +139,7 @@ namespace TileStories.DevTools
             panel.Add(new TsSegmented(new[] { "Premium", "Playful" }, 0) { name = "v12-seg-look" });
             panel.Add(new TsListRow("Reduce motion", "Calm fades instead of moves", TsIcons.Motion) { Trailing = new TsSwitch(true) { name = "v12-switch-on" }, name = "v12-row-motion" });
             panel.Add(new TsListRow("Sound", "", TsIcons.Sound) { Trailing = new TsSwitch(false) { name = "v12-switch-off" }, name = "v12-row-sound" });
-            var sub = new TsPanel("nested") { name = "v12-settings-sub" };
+            var sub = new TsPanel() { name = "v12-settings-sub" }; // a panel in a panel: the kit draws its raised effect
             sub.Add(new TsSlider("Text size", 0.46f) { name = "v12-slider" });
             sub.Add(new TsListRow("Language", "English", TsIcons.Chat) { Trailing = TsChevron.Glyph(TsChevron.Right), name = "v12-row-language" });
             panel.Add(sub);
@@ -164,7 +164,7 @@ namespace TileStories.DevTools
         private static VisualElement Cards(int look)
         {
             var phone = Paper("v12-cards", 1120f);
-            var progress = new TsDots(4, 0, "round") { name = "v12-cards-steps", Pill = true, CountText = "1 of 4" };
+            var progress = new TsDots(4, 0) { name = "v12-cards-steps", CountText = "1 of 4" };
             Place(progress, 16f, 22f, float.NaN, float.NaN);
             phone.Add(progress);
             var lang = new TsSegmented(new[] { "EN", "PT" }, 0) { name = "v12-seg-language" };
@@ -190,7 +190,7 @@ namespace TileStories.DevTools
             guide.Select(0);
             Place(guide, 16f, 502f, 358f, float.NaN);
             phone.Add(guide);
-            var go = new TsButton("Let's go", "main") { name = "v12-go" };
+            var go = new TsButton("Let's go") { name = "v12-go" };
             Place(go, 16f, 672f, 358f, 44f);
             phone.Add(go);
             Downloads(phone, 730f);
@@ -244,12 +244,11 @@ namespace TileStories.DevTools
             var page = new TsPanel() { name = "v12-media-page" };
             Place(page, 6f, 80f, 378f, 794f);
             page.Add(new TsText("— Media", "eyebrow"));
-            var filter = new TsPanel("nested") { name = "v12-media-filter" };
+            var filter = new TsPanel() { name = "v12-media-filter" };
             var head = new VisualElement { name = "v12-media-filter-head" };
             head.style.flexDirection = FlexDirection.Row;
             head.style.justifyContent = Justify.SpaceBetween;
             var view = new TsSegmented(new[] { "Grid", "Timeline" }, 0) { name = "v12-seg-view" };
-            view.style.width = 186f;
             head.Add(view);
             head.Add(new TsField("button") { Lead = "All", Rest = Dot + "12", Open = true, name = "v12-media-all" });
             filter.Add(head);
@@ -344,29 +343,26 @@ namespace TileStories.DevTools
             }
             for (int i = 0; i < 3; i++)
             {
-                var disc = new VisualElement { name = "v12-part-animate-" + i, pickingMode = PickingMode.Ignore };
-                disc.style.alignItems = Align.Center;
-                disc.style.justifyContent = Justify.Center;
-                disc.Add(new TsAnimatedIcon(TsIcons.Animate));
-                ComponentPicks.Wear(disc, ComponentPicks.AnimateDisc, "round");
-                phone.Add(At(disc, 196f + 66f * i, 196f, 50f, 50f));
+                var disc = new TsIconButton(TsIcons.Animate) { name = "v12-part-animate-" + i, pickingMode = PickingMode.Ignore }; // the kit's disc, its icon moving
+                disc.Animate(TsIcons.Animate);
+                phone.Add(At(disc, 196f + 66f * i, 196f, float.NaN, float.NaN));
             }
             var open = new TsOpenRow { name = "v12-part-open-row" };
             open.Words.text = "Read the whole story";
             var plate = TsOpenRow.OnPlate("The royal library held about 70,000 volumes, kept in the same building as the paintings…", open);
             plate.name = "v12-part-open-plate";
             phone.Add(At(plate, 14f, 280f, 362f, float.NaN));
-            var thumb = new VisualElement { name = "v12-part-demo-picture", pickingMode = PickingMode.Ignore };
-            TsMediaFrame.Thumb(thumb, "m");
-            thumb.style.backgroundImage = wall;
+            var thumb = new TsMediaFrame { Plain = true, name = "v12-part-demo-picture", pickingMode = PickingMode.Ignore }; // the kit's picture frame
+            TsMediaFrame.Thumb(thumb);
+            thumb.PlainPicture.style.backgroundImage = wall;
             phone.Add(At(thumb, 24f, 440f, 160f, 160f));
             var arc = new TsDemoArc { name = "v12-part-demo-arc" };
             thumb.Add(arc);
             arc.Show(1f);
-            var hand = new VisualElement { name = "v12-part-demo-hand", pickingMode = PickingMode.Ignore };
-            ButtonStates.Hook(hand, () => ButtonStates.Wear(hand, hand, ButtonStateRule.PickPrefix + "disc-light", size: "round"));
+            var hand = new TsDemoHand { name = "v12-part-demo-hand" }; // the guide's hand (TsDemoHand), its tip at the arc's end
             var end = TsDemoArc.EndIn(new Vector2(160f, 160f));
-            thumb.Add(At(hand, end.x - 20f, end.y - 20f, 40f, 40f));
+            thumb.Add(hand);
+            hand.RegisterCallback<GeometryChangedEvent>(_ => hand.PutHand(end, 0f, 1f, DemoHandRule.MaxOpacity));
             var frame = new TsShowFrame { name = "v12-part-show-frame" };
             Place(frame, 0f, 0f, 390f, 620f);
             phone.Add(frame);
@@ -464,47 +460,8 @@ namespace TileStories.DevTools
             return t;
         }
 
-        private static VisualElement SubDomain1()
-        {
-            var phone = Phone("sub1", 844f, null, 0.36f, 0.40f);
-            var discs = new (string name, Func<TsIconButton> make)[]
-            {
-                ("glass", () => new TsIconButton(TsIcons.Film)), ("solid", () => new TsIconButton(TsIcons.Film)), ("main", () => new TsIconButton(TsIcons.Play, "main")),
-                ("plain", () => new TsIconButton(TsIcons.Film, "plain")), ("cta", () => new TsIconButton(TsIcons.Film) { Cta = true }), ("selected", () => new TsIconButton(TsIcons.Film) { Selected = true }),
-                ("cta-selected", () => new TsIconButton(TsIcons.Film) { Cta = true, Selected = true }), ("strong", () => new TsIconButton(TsIcons.Film) { Strong = true }),
-                ("fixed", () => new TsIconButton(TsIcons.Film) { Fixed = true }), ("pressed", () => new TsIconButton(TsIcons.Film) { ShowPressed = true }),
-                ("focus", () => new TsIconButton(TsIcons.Film) { ShowFocus = true }), ("disabled", () => Off(new TsIconButton(TsIcons.Film))),
-                ("role-story", () => new TsIconButton(TsIcons.Film) { Role = "story" }), ("tone-danger", () => new TsIconButton(TsIcons.Film) { Tone = "danger" }),
-                ("size-s", () => new TsIconButton(TsIcons.Film) { Minor = true }), ("size-l", () => new TsIconButton(TsIcons.Film) { Lead = true }),
-                ("label", () => new TsIconButton(TsIcons.GuidedTour) { Named = true, Label = "Tour" }), ("status", () => new TsIconButton(TsIcons.Ar) { Status = "ok" }),
-            };
-            for (int i = 0; i < discs.Length; i++)
-            {
-                var d = discs[i].make();
-                d.name = "sub1-disc-" + discs[i].name;
-                phone.Add(At(d, 12f + (i % 7) * 54f, 10f + (i / 7) * 70f, float.NaN, float.NaN));
-            }
-            var buttons = new (string name, Func<TsButton> make)[]
-            {
-                ("main", () => new TsButton("main")), ("tonal", () => new TsButton("tonal", "tonal")), ("glass", () => new TsButton("glass", "glass")),
-                ("outline", () => new TsButton("outline", "outline")), ("outline-bold", () => new TsButton("outline-bold", "outline-bold")), ("text", () => new TsButton("text", "text")),
-                ("positive", () => new TsButton("positive", "positive")), ("cta-kind", () => new TsButton("cta", "cta")), ("cta-flag", () => new TsButton("Cta flag") { Cta = true }),
-                ("strong", () => new TsButton("Strong", "glass") { Strong = true }),
-                ("role-story", () => new TsButton("role story", "glass") { Role = "story" }), ("tone-danger", () => new TsButton("danger", "glass") { Tone = "danger" }),
-                ("tone-system", () => new TsButton("system", "glass") { Tone = "system" }), ("pressed", () => new TsButton("pressed") { ShowPressed = true }),
-                ("focus", () => new TsButton("focus") { ShowFocus = true }), ("disabled", () => Off(new TsButton("disabled"))), ("size-s", () => new TsButton("size s", "main") { Minor = true }),
-                ("icon", () => new TsButton("icon", "glass") { Icon = TsIcons.Save }),
-            };
-            for (int i = 0; i < buttons.Length; i++)
-            {
-                var b = buttons[i].make();
-                b.name = "sub1-btn-" + buttons[i].name;
-                phone.Add(At(b, 8f + (i % 3) * 126f, 222f + (i / 3) * 52f, 118f, float.NaN));
-            }
-            var full = new TsButton("full") { Full = true, name = "sub1-btn-full" };
-            phone.Add(At(full, 134f, 534f, 244f, float.NaN));
-            return phone;
-        }
+        // the button and disc catalogue: every kind, tone and form a default is chosen from, so it lives in the Options file
+        private static VisualElement SubDomain1() => ComponentGalleryOptions.ButtonCatalogue(Phone("sub1", 844f, null, 0.36f, 0.40f), At);
 
         private static VisualElement SubDomain1b()
         {
@@ -523,7 +480,6 @@ namespace TileStories.DevTools
             for (int i = 0; i < halos.Length; i++)
                 phone.Add(At(new TsHalo { Shape = halos[i], name = "sub1-halo-" + halos[i] }, 20f + i * 92f, 270f, halos[i] == TsHalo.Pill ? 72f : 52f, 52f));
             phone.Add(At(new TsHalo { Sparks = true, name = "sub1-halo-sparks" }, 20f, 350f, 52f, 52f));
-            phone.Add(At(new TsHalo { Thin = true, name = "sub1-halo-thin" }, 112f, 350f, 52f, 52f));
             phone.Add(At(new TsHalo { Soft = true, name = "sub1-halo-soft" }, 204f, 350f, 52f, 52f));
             var avatars = new (string name, Func<TsAvatarButton> make)[]
             {
@@ -546,11 +502,11 @@ namespace TileStories.DevTools
             phone.Add(At(new TsStatusDot("status") { Status = "ok", name = "sub1-dot-size-s" }, 20f, 620f, float.NaN, float.NaN));
             phone.Add(At(new TsStatusDot("stop") { Moment = true, On = true, name = "sub1-dot-moment" }, 72f, 620f, float.NaN, float.NaN));
             var row = new TsButtonStack { name = "sub1-stack-row" };
-            row.Add(new TsButton("Later", "outline"));
+            row.Add(new TsButton("Later") { Act = TsButton.SecondaryAct });
             row.Add(new TsButton("Yes"));
             phone.Add(At(row, 14f, 670f, 362f, float.NaN));
             var stacked = new TsButtonStack { name = "sub1-stack-stacked" };
-            stacked.Add(new TsButton("Not now, maybe another day", "outline"));
+            stacked.Add(new TsButton("Not now, maybe another day") { Act = TsButton.SecondaryAct });
             stacked.Add(new TsButton("Yes, put the story on the wall"));
             phone.Add(At(stacked, 74f, 730f, 242f, float.NaN));
             return phone;
@@ -561,11 +517,11 @@ namespace TileStories.DevTools
         {
             var phone = Phone("v12-surface", 300f, wall, 0.36f, 0.40f);
             var row = new TsButtonStack { name = "surface-buttons" };
-            row.Add(new TsButton("Later", "outline") { name = "surface-later" });
+            row.Add(new TsButton("Later") { Act = TsButton.SecondaryAct, name = "surface-later" });
             row.Add(new TsButton("Yes") { name = "surface-yes" });
             phone.Add(At(row, 14f, 30f, 362f, float.NaN));
             phone.Add(At(new TsChip("Tiles") { name = "surface-chip" }, 30f, 120f, float.NaN, float.NaN));
-            phone.Add(At(new TsButton("Next", "cta") { name = "surface-next" }, 74f, 200f, 242f, float.NaN));
+            phone.Add(At(new TsButton("Next") { Cta = true, name = "surface-next" }, 74f, 200f, 242f, float.NaN));
             return phone;
         }
 
@@ -582,8 +538,6 @@ namespace TileStories.DevTools
             Place(phone, 0f, 0f, Width, height);
             phone.style.overflow = Overflow.Hidden;
             float width = wall != null ? WallHeight * wall.width / wall.height : Width;
-            var photo = new VisualElement { name = name + "-wall", pickingMode = PickingMode.Ignore };
-            Place(photo, (Width - width) * px, (height - WallHeight) * py, width, WallHeight);
             if (wall != null)
             {
                 var world = new TsGlassSource { name = name + "-wall", pickingMode = PickingMode.Ignore };
@@ -593,8 +547,8 @@ namespace TileStories.DevTools
                 phone.Add(world);
                 return phone;
             }
-            if (wall != null) photo.style.backgroundImage = wall;
-            phone.Add(photo);
+            // no world behind it: the app page's own ground, the wall's picture under the one glass ground (a kit catalogue sits where a page sits)
+            phone.Add(new TsBackdrop(TsBackdrop.Words, Wall()) { Grounded = true });
             return phone;
         }
 

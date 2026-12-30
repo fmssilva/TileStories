@@ -14,7 +14,6 @@ namespace TileStories.Card
         public IReadOnlyList<TsListPoint> Items => _items.Shown;
 
         private readonly ElementPool<TsListPoint> _items;
-        private readonly NavTint _tint;
         private float _leading;
         private ElementRow _row;
         private ElementBindContext _context;
@@ -25,12 +24,9 @@ namespace TileStories.Card
             Root.Add(List);
             _items = new ElementPool<TsListPoint>(_ => NewItem(), item =>
             {
-                item.Words.style.color = StyleKeyword.Null;
-                item.Number.style.color = StyleKeyword.Null;
                 item.Ink = null;
                 item.RemoveFromHierarchy();
             });
-            _tint = new NavTint(Root);
             Root.RegisterCallback<CustomStyleResolvedEvent>(_ =>
             {
                 float leading = ElementStyle.LeadingOf(Root);
@@ -53,7 +49,6 @@ namespace TileStories.Card
         {
             _row = default;
             _context = null;
-            _tint.Clear();
             _items.ReleaseAll();
         }
 
@@ -71,11 +66,9 @@ namespace TileStories.Card
         private void Show()
         {
             ElementStyle.Apply(Root, _row, _context);
-            _tint.Clear();
             _items.ReleaseAll();
             List.Marker = Numbered ? "number" : "bullet";
             string size = ElementStyle.SizeOf(_row, _context);
-            bool family = ElementStyle.IsFamilyTone(_row, _context);
             string ink = InkOf(_context.StyleOf(BuiltInElements.ToneStyle, _row), _context.FamilyToken);
             var glossary = _context.Block?.Glossary;
             var lines = ItemsOf(new BlockFieldReader(null, _context.At).ItemText(_row.Data, BuiltInElements.TextField));
@@ -87,9 +80,6 @@ namespace TileStories.Card
                 string words = GlossaryMarkup.ToRichText(GlossaryMarkup.Parse(lines[i]), t => glossary != null && glossary.Knows(t));
                 item.Show(i + 1, ElementStyle.WithLeading(words, _leading));
                 List.Add(item);
-                if (!family) continue;
-                _tint.Ink(item.Words, _context.FamilyToken);
-                _tint.Ink(item.Number, _context.FamilyToken);
             }
         }
 

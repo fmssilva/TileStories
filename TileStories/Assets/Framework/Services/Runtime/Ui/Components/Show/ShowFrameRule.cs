@@ -38,7 +38,8 @@ namespace TileStories.Services
         public static float WallBreathLow => KitTheme.Number("--ts-cmp-show-frame-wall-breath-low");
 
         public static float WallBreath(float breath) => BreathLow >= 1f ? 1f : Mathf.Lerp(WallBreathLow, 1f, Mathf.InverseLerp(BreathLow, 1f, breath));
-        public const float Settle = 0.6f, Click = 0.04f;
+        public static float Settle => KitTheme.Number("--ts-cmp-show-frame-settle");
+        public const float Click = 0.04f;
 
         public readonly struct PieceInks
         {

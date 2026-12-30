@@ -574,8 +574,6 @@
 --ts-read-tail
 --ts-readalong-fade-ms
 --ts-readalong-glide-share
---ts-readalong-head-dark
---ts-readalong-head-light
 --ts-readalong-newline-share
 --ts-readalong-pad-x
 --ts-readalong-pad-y

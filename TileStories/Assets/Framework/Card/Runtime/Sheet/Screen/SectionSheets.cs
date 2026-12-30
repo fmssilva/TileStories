@@ -26,7 +26,6 @@ namespace TileStories.Card
             public VisualElement Root;
             public VisualElement Light;
             public SectionOpenerView Opener;
-            public NavTint Tint;
             public SectionSheetRule.Run Run;
             public FamilyDefinition Family;
             public readonly List<VisualElement> Slots = new();
@@ -101,7 +100,6 @@ namespace TileStories.Card
                     sheet.Own.Add(SectionKeyOf(entries[i].Definition?.Family ?? entries[i].Family) == run.Family);
                     sheet.Root.Add(slots[i]);
                 }
-                sheet.Tint.Clear();
                 string family = run.Bare || IsOpen ? null : sheet.Family?.ColorToken;
                 _light.Glass(sheet.Light, family == null ? null : SectionSheetRule.LightOf(family), family == null ? null : SectionSheetRule.Light2Of(family), _sheets.Count);
                 _content.Add(sheet.Root);
@@ -310,7 +308,7 @@ namespace TileStories.Card
             root.Add(open.Edge);
             root.Add(opener.Root);
             root.Add(open.Eyebrow);
-            return new Sheet { Root = root, Light = light, Opener = opener, Open = open, Tint = new NavTint(root) };
+            return new Sheet { Root = root, Light = light, Opener = opener, Open = open };
         }
     }
 }

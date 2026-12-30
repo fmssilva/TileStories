@@ -1,0 +1,1801 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="72" result="Passed" total="72" passed="72" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-21 11:57:32Z" end-time="2026-12-21 12:07:41Z" duration="609.2923451">
+  <test-suite type="TestSuite" id="8814" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="1815" result="Passed" start-time="2026-12-21 11:57:32Z" end-time="2026-12-21 12:07:41Z" duration="609.292345" total="72" passed="72" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1052" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="1781" result="Passed" start-time="2026-12-21 11:57:32Z" end-time="2026-12-21 12:07:41Z" duration="609.268712" total="72" passed="72" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="9620" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="3136" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="1781" result="Passed" start-time="2026-12-21 11:57:32Z" end-time="2026-12-21 12:07:41Z" duration="609.248080" total="72" passed="72" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="3137" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="1781" result="Passed" start-time="2026-12-21 11:57:32Z" end-time="2026-12-21 12:07:41Z" duration="609.227960" total="72" passed="72" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="2598" name="CommandRowsLayoutTests" fullname="TileStories.Tests.CommandRowsLayoutTests" classname="TileStories.Tests.CommandRowsLayoutTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-21 11:57:32Z" end-time="2026-12-21 11:57:40Z" duration="7.818168" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Services" />
+            </properties>
+            <test-case id="2599" name="TwoTiers_NoDivider_132High_InTheFourLooks" fullname="TileStories.Tests.CommandRowsLayoutTests.TwoTiers_NoDivider_132High_InTheFourLooks" methodname="TwoTiers_NoDivider_132High_InTheFourLooks" classname="TileStories.Tests.CommandRowsLayoutTests" runstate="Runnable" seed="1481539373" result="Passed" start-time="2026-12-21 11:57:32Z" end-time="2026-12-21 11:57:40Z" duration="7.814281" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2631" name="ComponentsLevelSceneTests" fullname="TileStories.Tests.ComponentsLevelSceneTests" classname="TileStories.Tests.ComponentsLevelSceneTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-21 11:57:40Z" end-time="2026-12-21 11:59:38Z" duration="118.199887" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Services" />
+            </properties>
+            <test-case id="2636" name="Prints_KitFix" fullname="TileStories.Tests.ComponentsLevelSceneTests.Prints_KitFix" methodname="Prints_KitFix" classname="TileStories.Tests.ComponentsLevelSceneTests" runstate="Explicit" seed="1862733154" result="Passed" start-time="2026-12-21 11:57:40Z" end-time="2026-12-21 11:57:53Z" duration="13.432845" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2635" name="Prints_Level4_FourLooks_TwoWalls" fullname="TileStories.Tests.ComponentsLevelSceneTests.Prints_Level4_FourLooks_TwoWalls" methodname="Prints_Level4_FourLooks_TwoWalls" classname="TileStories.Tests.ComponentsLevelSceneTests" runstate="Explicit" seed="641331399" result="Passed" start-time="2026-12-21 11:57:53Z" end-time="2026-12-21 11:58:12Z" duration="18.393815" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="2643" name="Prints_U4B" fullname="TileStories.Tests.ComponentsLevelSceneTests.Prints_U4B" classname="TileStories.Tests.ComponentsLevelSceneTests" runstate="Explicit" testcasecount="6" result="Passed" start-time="2026-12-21 11:58:12Z" end-time="2026-12-21 11:59:18Z" duration="66.159129" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <test-case id="2637" name="Prints_U4B(&quot;notice&quot;)" fullname="TileStories.Tests.ComponentsLevelSceneTests.Prints_U4B(&quot;notice&quot;)" methodname="Prints_U4B" classname="TileStories.Tests.ComponentsLevelSceneTests" runstate="Runnable" seed="882663755" result="Passed" start-time="2026-12-21 11:58:12Z" end-time="2026-12-21 11:58:22Z" duration="9.911243" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2638" name="Prints_U4B(&quot;guide&quot;)" fullname="TileStories.Tests.ComponentsLevelSceneTests.Prints_U4B(&quot;guide&quot;)" methodname="Prints_U4B" classname="TileStories.Tests.ComponentsLevelSceneTests" runstate="Runnable" seed="910625733" result="Passed" start-time="2026-12-21 11:58:22Z" end-time="2026-12-21 11:58:34Z" duration="12.039851" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2639" name="Prints_U4B(&quot;cards&quot;)" fullname="TileStories.Tests.ComponentsLevelSceneTests.Prints_U4B(&quot;cards&quot;)" methodname="Prints_U4B" classname="TileStories.Tests.ComponentsLevelSceneTests" runstate="Runnable" seed="684008101" result="Passed" start-time="2026-12-21 11:58:34Z" end-time="2026-12-21 11:58:44Z" duration="10.629194" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2640" name="Prints_U4B(&quot;balloon&quot;)" fullname="TileStories.Tests.ComponentsLevelSceneTests.Prints_U4B(&quot;balloon&quot;)" methodname="Prints_U4B" classname="TileStories.Tests.ComponentsLevelSceneTests" runstate="Runnable" seed="1814630891" result="Passed" start-time="2026-12-21 11:58:44Z" end-time="2026-12-21 11:58:54Z" duration="10.042307" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2641" name="Prints_U4B(&quot;timeline&quot;)" fullname="TileStories.Tests.ComponentsLevelSceneTests.Prints_U4B(&quot;timeline&quot;)" methodname="Prints_U4B" classname="TileStories.Tests.ComponentsLevelSceneTests" runstate="Runnable" seed="1023733562" result="Passed" start-time="2026-12-21 11:58:54Z" end-time="2026-12-21 11:59:04Z" duration="9.638306" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2642" name="Prints_U4B(&quot;screen&quot;)" fullname="TileStories.Tests.ComponentsLevelSceneTests.Prints_U4B(&quot;screen&quot;)" methodname="Prints_U4B" classname="TileStories.Tests.ComponentsLevelSceneTests" runstate="Runnable" seed="62576936" result="Passed" start-time="2026-12-21 11:59:04Z" end-time="2026-12-21 11:59:18Z" duration="13.892734" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="2633" name="TheDemoPages_NoClipNoOverlap" fullname="TileStories.Tests.ComponentsLevelSceneTests.TheDemoPages_NoClipNoOverlap" methodname="TheDemoPages_NoClipNoOverlap" classname="TileStories.Tests.ComponentsLevelSceneTests" runstate="Runnable" seed="1785004982" result="Passed" start-time="2026-12-21 11:59:18Z" end-time="2026-12-21 11:59:25Z" duration="7.087356" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2632" name="TheDemoScreen_OpensOverTheTwoWalls_WithTheKitsBarsAndRows" fullname="TileStories.Tests.ComponentsLevelSceneTests.TheDemoScreen_OpensOverTheTwoWalls_WithTheKitsBarsAndRows" methodname="TheDemoScreen_OpensOverTheTwoWalls_WithTheKitsBarsAndRows" classname="TileStories.Tests.ComponentsLevelSceneTests" runstate="Runnable" seed="1778029180" result="Passed" start-time="2026-12-21 11:59:25Z" end-time="2026-12-21 11:59:32Z" duration="6.684632" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2634" name="TheTopBar_IsAsTallAsItsContent_ItsDiscsAndSearch_WearTheirLevel4Picks" fullname="TileStories.Tests.ComponentsLevelSceneTests.TheTopBar_IsAsTallAsItsContent_ItsDiscsAndSearch_WearTheirLevel4Picks" methodname="TheTopBar_IsAsTallAsItsContent_ItsDiscsAndSearch_WearTheirLevel4Picks" classname="TileStories.Tests.ComponentsLevelSceneTests" runstate="Runnable" seed="1231740116" result="Passed" start-time="2026-12-21 11:59:32Z" end-time="2026-12-21 11:59:38Z" duration="6.393621" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1320" name="MediaItemPageSceneTests" fullname="TileStories.Tests.MediaItemPageSceneTests" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Runnable" testcasecount="38" result="Passed" start-time="2026-12-21 11:59:38Z" end-time="2026-12-21 12:04:47Z" duration="308.573410" total="38" passed="38" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="AppShell" />
+              <property name="Category" value="Media" />
+            </properties>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 95ms.
+]]></output>
+            <test-case id="1321" name="AnItemsAboutBlocks_ShowInItsPanel_InTheCardsViews" fullname="TileStories.Tests.MediaItemPageSceneTests.AnItemsAboutBlocks_ShowInItsPanel_InTheCardsViews" methodname="AnItemsAboutBlocks_ShowInItsPanel_InTheCardsViews" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Runnable" seed="225019636" result="Passed" start-time="2026-12-21 11:59:41Z" end-time="2026-12-21 11:59:42Z" duration="1.254945" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1322" name="APoint_ChoosesIt_AndTheSamePointAgainLetsItGo" fullname="TileStories.Tests.MediaItemPageSceneTests.APoint_ChoosesIt_AndTheSamePointAgainLetsItGo" methodname="APoint_ChoosesIt_AndTheSamePointAgainLetsItGo" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Runnable" seed="2041101835" result="Passed" start-time="2026-12-21 11:59:42Z" end-time="2026-12-21 11:59:42Z" duration="0.599567" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1326" name="ASwipeOnTheItemBar_OpensTheNextItem_AndBackGoesOnePageBack" fullname="TileStories.Tests.MediaItemPageSceneTests.ASwipeOnTheItemBar_OpensTheNextItem_AndBackGoesOnePageBack" methodname="ASwipeOnTheItemBar_OpensTheNextItem_AndBackGoesOnePageBack" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Runnable" seed="1639124166" result="Passed" start-time="2026-12-21 11:59:42Z" end-time="2026-12-21 11:59:44Z" duration="1.984660" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1327" name="ComingSoon_NamesTheLinksPoint_NeverAnId_AndItsCtaLandsOnTheGalleryInTheCard" fullname="TileStories.Tests.MediaItemPageSceneTests.ComingSoon_NamesTheLinksPoint_NeverAnId_AndItsCtaLandsOnTheGalleryInTheCard" methodname="ComingSoon_NamesTheLinksPoint_NeverAnId_AndItsCtaLandsOnTheGalleryInTheCard" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Runnable" seed="927491611" result="Passed" start-time="2026-12-21 11:59:44Z" end-time="2026-12-21 11:59:48Z" duration="3.916668" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+[Card] media not found: Resources/LivingRoom/CardMedia/images/paco_gallery_2
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1325" name="Full_ShowsItsCommands_HidesThem_AndATouchBringsThemBack" fullname="TileStories.Tests.MediaItemPageSceneTests.Full_ShowsItsCommands_HidesThem_AndATouchBringsThemBack" methodname="Full_ShowsItsCommands_HidesThem_AndATouchBringsThemBack" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Runnable" seed="157189908" result="Passed" start-time="2026-12-21 11:59:48Z" end-time="2026-12-21 11:59:51Z" duration="3.123534" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1356" name="Prints_A5Item" fullname="TileStories.Tests.MediaItemPageSceneTests.Prints_A5Item" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Explicit" testcasecount="20" result="Passed" start-time="2026-12-21 11:59:51Z" end-time="2026-12-21 12:02:35Z" duration="163.851264" total="20" passed="20" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <test-case id="1336" name="Prints_A5Item(&quot;before&quot;,&quot;premium_light&quot;)" fullname="TileStories.Tests.MediaItemPageSceneTests.Prints_A5Item(&quot;before&quot;,&quot;premium_light&quot;)" methodname="Prints_A5Item" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Runnable" seed="709465994" result="Passed" start-time="2026-12-21 11:59:51Z" end-time="2026-12-21 11:59:58Z" duration="6.291088" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1337" name="Prints_A5Item(&quot;before&quot;,&quot;premium_dark&quot;)" fullname="TileStories.Tests.MediaItemPageSceneTests.Prints_A5Item(&quot;before&quot;,&quot;premium_dark&quot;)" methodname="Prints_A5Item" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Runnable" seed="2010775532" result="Passed" start-time="2026-12-21 11:59:58Z" end-time="2026-12-21 12:00:04Z" duration="6.014913" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1338" name="Prints_A5Item(&quot;before&quot;,&quot;playful_light&quot;)" fullname="TileStories.Tests.MediaItemPageSceneTests.Prints_A5Item(&quot;before&quot;,&quot;playful_light&quot;)" methodname="Prints_A5Item" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Runnable" seed="427191034" result="Passed" start-time="2026-12-21 12:00:04Z" end-time="2026-12-21 12:00:13Z" duration="9.230241" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1339" name="Prints_A5Item(&quot;before&quot;,&quot;playful_dark&quot;)" fullname="TileStories.Tests.MediaItemPageSceneTests.Prints_A5Item(&quot;before&quot;,&quot;playful_dark&quot;)" methodname="Prints_A5Item" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Runnable" seed="759428967" result="Passed" start-time="2026-12-21 12:00:13Z" end-time="2026-12-21 12:00:22Z" duration="8.883594" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1340" name="Prints_A5Item(&quot;before2&quot;,&quot;premium_light&quot;)" fullname="TileStories.Tests.MediaItemPageSceneTests.Prints_A5Item(&quot;before2&quot;,&quot;premium_light&quot;)" methodname="Prints_A5Item" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Runnable" seed="23296018" result="Passed" start-time="2026-12-21 12:00:22Z" end-time="2026-12-21 12:00:28Z" duration="6.310695" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1341" name="Prints_A5Item(&quot;before2&quot;,&quot;premium_dark&quot;)" fullname="TileStories.Tests.MediaItemPageSceneTests.Prints_A5Item(&quot;before2&quot;,&quot;premium_dark&quot;)" methodname="Prints_A5Item" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Runnable" seed="1767336063" result="Passed" start-time="2026-12-21 12:00:28Z" end-time="2026-12-21 12:00:34Z" duration="5.957777" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1342" name="Prints_A5Item(&quot;before2&quot;,&quot;playful_light&quot;)" fullname="TileStories.Tests.MediaItemPageSceneTests.Prints_A5Item(&quot;before2&quot;,&quot;playful_light&quot;)" methodname="Prints_A5Item" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Runnable" seed="1916973511" result="Passed" start-time="2026-12-21 12:00:34Z" end-time="2026-12-21 12:00:44Z" duration="9.400839" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1343" name="Prints_A5Item(&quot;before2&quot;,&quot;playful_dark&quot;)" fullname="TileStories.Tests.MediaItemPageSceneTests.Prints_A5Item(&quot;before2&quot;,&quot;playful_dark&quot;)" methodname="Prints_A5Item" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Runnable" seed="970621849" result="Passed" start-time="2026-12-21 12:00:44Z" end-time="2026-12-21 12:00:55Z" duration="10.941208" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1344" name="Prints_A5Item(&quot;after&quot;,&quot;premium_light&quot;)" fullname="TileStories.Tests.MediaItemPageSceneTests.Prints_A5Item(&quot;after&quot;,&quot;premium_light&quot;)" methodname="Prints_A5Item" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Runnable" seed="1715438731" result="Passed" start-time="2026-12-21 12:00:55Z" end-time="2026-12-21 12:01:04Z" duration="9.247892" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1345" name="Prints_A5Item(&quot;after&quot;,&quot;premium_dark&quot;)" fullname="TileStories.Tests.MediaItemPageSceneTests.Prints_A5Item(&quot;after&quot;,&quot;premium_dark&quot;)" methodname="Prints_A5Item" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Runnable" seed="1160775279" result="Passed" start-time="2026-12-21 12:01:04Z" end-time="2026-12-21 12:01:15Z" duration="11.046792" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1346" name="Prints_A5Item(&quot;after&quot;,&quot;playful_light&quot;)" fullname="TileStories.Tests.MediaItemPageSceneTests.Prints_A5Item(&quot;after&quot;,&quot;playful_light&quot;)" methodname="Prints_A5Item" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Runnable" seed="1394213995" result="Passed" start-time="2026-12-21 12:01:15Z" end-time="2026-12-21 12:01:25Z" duration="10.199954" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1347" name="Prints_A5Item(&quot;after&quot;,&quot;playful_dark&quot;)" fullname="TileStories.Tests.MediaItemPageSceneTests.Prints_A5Item(&quot;after&quot;,&quot;playful_dark&quot;)" methodname="Prints_A5Item" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Runnable" seed="767349593" result="Passed" start-time="2026-12-21 12:01:25Z" end-time="2026-12-21 12:01:34Z" duration="8.926661" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1348" name="Prints_A5Item(&quot;after2&quot;,&quot;premium_light&quot;)" fullname="TileStories.Tests.MediaItemPageSceneTests.Prints_A5Item(&quot;after2&quot;,&quot;premium_light&quot;)" methodname="Prints_A5Item" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Runnable" seed="479969007" result="Passed" start-time="2026-12-21 12:01:34Z" end-time="2026-12-21 12:01:40Z" duration="5.909880" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1349" name="Prints_A5Item(&quot;after2&quot;,&quot;premium_dark&quot;)" fullname="TileStories.Tests.MediaItemPageSceneTests.Prints_A5Item(&quot;after2&quot;,&quot;premium_dark&quot;)" methodname="Prints_A5Item" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Runnable" seed="1050893323" result="Passed" start-time="2026-12-21 12:01:40Z" end-time="2026-12-21 12:01:47Z" duration="6.745385" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1350" name="Prints_A5Item(&quot;after2&quot;,&quot;playful_light&quot;)" fullname="TileStories.Tests.MediaItemPageSceneTests.Prints_A5Item(&quot;after2&quot;,&quot;playful_light&quot;)" methodname="Prints_A5Item" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Runnable" seed="435868208" result="Passed" start-time="2026-12-21 12:01:47Z" end-time="2026-12-21 12:01:56Z" duration="9.530724" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1351" name="Prints_A5Item(&quot;after2&quot;,&quot;playful_dark&quot;)" fullname="TileStories.Tests.MediaItemPageSceneTests.Prints_A5Item(&quot;after2&quot;,&quot;playful_dark&quot;)" methodname="Prints_A5Item" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Runnable" seed="670896113" result="Passed" start-time="2026-12-21 12:01:56Z" end-time="2026-12-21 12:02:05Z" duration="8.597930" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1352" name="Prints_A5Item(&quot;p3a&quot;,&quot;premium_light&quot;)" fullname="TileStories.Tests.MediaItemPageSceneTests.Prints_A5Item(&quot;p3a&quot;,&quot;premium_light&quot;)" methodname="Prints_A5Item" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Runnable" seed="1237857063" result="Passed" start-time="2026-12-21 12:02:05Z" end-time="2026-12-21 12:02:11Z" duration="6.541124" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1353" name="Prints_A5Item(&quot;p3a&quot;,&quot;premium_dark&quot;)" fullname="TileStories.Tests.MediaItemPageSceneTests.Prints_A5Item(&quot;p3a&quot;,&quot;premium_dark&quot;)" methodname="Prints_A5Item" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Runnable" seed="1875875105" result="Passed" start-time="2026-12-21 12:02:11Z" end-time="2026-12-21 12:02:17Z" duration="6.069095" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1354" name="Prints_A5Item(&quot;p3a&quot;,&quot;playful_light&quot;)" fullname="TileStories.Tests.MediaItemPageSceneTests.Prints_A5Item(&quot;p3a&quot;,&quot;playful_light&quot;)" methodname="Prints_A5Item" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Runnable" seed="594928758" result="Passed" start-time="2026-12-21 12:02:17Z" end-time="2026-12-21 12:02:26Z" duration="9.133974" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1355" name="Prints_A5Item(&quot;p3a&quot;,&quot;playful_dark&quot;)" fullname="TileStories.Tests.MediaItemPageSceneTests.Prints_A5Item(&quot;p3a&quot;,&quot;playful_dark&quot;)" methodname="Prints_A5Item" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Runnable" seed="177051935" result="Passed" start-time="2026-12-21 12:02:26Z" end-time="2026-12-21 12:02:35Z" duration="8.850676" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="1363" name="Prints_C4Stage" fullname="TileStories.Tests.MediaItemPageSceneTests.Prints_C4Stage" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Explicit" testcasecount="2" result="Passed" start-time="2026-12-21 12:02:35Z" end-time="2026-12-21 12:02:50Z" duration="14.501200" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <test-case id="1361" name="Prints_C4Stage(&quot;before&quot;)" fullname="TileStories.Tests.MediaItemPageSceneTests.Prints_C4Stage(&quot;before&quot;)" methodname="Prints_C4Stage" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Runnable" seed="948294668" result="Passed" start-time="2026-12-21 12:02:35Z" end-time="2026-12-21 12:02:43Z" duration="7.333652" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+[Card] default media key not found: azulejo_arch
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1362" name="Prints_C4Stage(&quot;after&quot;)" fullname="TileStories.Tests.MediaItemPageSceneTests.Prints_C4Stage(&quot;after&quot;)" methodname="Prints_C4Stage" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Runnable" seed="153014977" result="Passed" start-time="2026-12-21 12:02:43Z" end-time="2026-12-21 12:02:50Z" duration="7.155939" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="1360" name="Prints_C6Commands" fullname="TileStories.Tests.MediaItemPageSceneTests.Prints_C6Commands" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Explicit" testcasecount="2" result="Passed" start-time="2026-12-21 12:02:50Z" end-time="2026-12-21 12:03:35Z" duration="45.425488" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <test-case id="1358" name="Prints_C6Commands(&quot;before&quot;)" fullname="TileStories.Tests.MediaItemPageSceneTests.Prints_C6Commands(&quot;before&quot;)" methodname="Prints_C6Commands" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Runnable" seed="1360961492" result="Passed" start-time="2026-12-21 12:02:50Z" end-time="2026-12-21 12:03:12Z" duration="22.643660" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+[Card] media not found: Resources/LivingRoom/CardMedia/audio/guide_castle_en
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1359" name="Prints_C6Commands(&quot;after&quot;)" fullname="TileStories.Tests.MediaItemPageSceneTests.Prints_C6Commands(&quot;after&quot;)" methodname="Prints_C6Commands" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Runnable" seed="821967969" result="Passed" start-time="2026-12-21 12:03:12Z" end-time="2026-12-21 12:03:35Z" duration="22.764705" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-case id="1357" name="Prints_K8Audio" fullname="TileStories.Tests.MediaItemPageSceneTests.Prints_K8Audio" methodname="Prints_K8Audio" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Explicit" seed="706333837" result="Passed" start-time="2026-12-21 12:03:35Z" end-time="2026-12-21 12:03:39Z" duration="3.438069" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1329" name="Prints_PropMedia" fullname="TileStories.Tests.MediaItemPageSceneTests.Prints_PropMedia" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Explicit" testcasecount="1" result="Passed" start-time="2026-12-21 12:03:39Z" end-time="2026-12-21 12:04:08Z" duration="29.430083" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <test-case id="1328" name="Prints_PropMedia(&quot;final&quot;)" fullname="TileStories.Tests.MediaItemPageSceneTests.Prints_PropMedia(&quot;final&quot;)" methodname="Prints_PropMedia" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Runnable" seed="1492538014" result="Passed" start-time="2026-12-21 12:03:39Z" end-time="2026-12-21 12:04:08Z" duration="29.407348" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+[GLASS] s06_item premium_light normal: world True, last render 3.01 ms CPU, renders 102
+[GLASS] s13_points premium_light normal: world True, last render 3.01 ms CPU, renders 102
+[GLASS] s15_full premium_light normal: world True, last render 3.01 ms CPU, renders 102
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+[GLASS] s11_then_now premium_light normal: world True, last render 2.92 ms CPU, renders 104
+[GLASS] s06_item premium_dark normal: world True, last render 1.59 ms CPU, renders 105
+[GLASS] s13_points premium_dark normal: world True, last render 1.59 ms CPU, renders 105
+[GLASS] s15_full premium_dark normal: world True, last render 1.59 ms CPU, renders 105
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+[GLASS] s11_then_now premium_dark normal: world True, last render 1.44 ms CPU, renders 107
+[GLASS] s06_item playful_light normal: world True, last render 1.85 ms CPU, renders 108
+[GLASS] s13_points playful_light normal: world True, last render 1.85 ms CPU, renders 108
+[GLASS] s15_full playful_light normal: world True, last render 1.85 ms CPU, renders 108
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+[GLASS] s11_then_now playful_light normal: world True, last render 2.88 ms CPU, renders 110
+[GLASS] s06_item playful_dark normal: world True, last render 1.76 ms CPU, renders 111
+[GLASS] s13_points playful_dark normal: world True, last render 1.76 ms CPU, renders 111
+[GLASS] s15_full playful_dark normal: world True, last render 1.76 ms CPU, renders 111
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+[GLASS] s11_then_now playful_dark normal: world True, last render 1.41 ms CPU, renders 113
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="1334" name="Prints_Screens_Phone" fullname="TileStories.Tests.MediaItemPageSceneTests.Prints_Screens_Phone" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Explicit" testcasecount="4" result="Passed" start-time="2026-12-21 12:04:08Z" end-time="2026-12-21 12:04:41Z" duration="32.682364" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <test-case id="1330" name="Prints_Screens_Phone(&quot;premium_light&quot;)" fullname="TileStories.Tests.MediaItemPageSceneTests.Prints_Screens_Phone(&quot;premium_light&quot;)" methodname="Prints_Screens_Phone" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Runnable" seed="289139031" result="Passed" start-time="2026-12-21 12:04:08Z" end-time="2026-12-21 12:04:14Z" duration="6.032775" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1331" name="Prints_Screens_Phone(&quot;premium_dark&quot;)" fullname="TileStories.Tests.MediaItemPageSceneTests.Prints_Screens_Phone(&quot;premium_dark&quot;)" methodname="Prints_Screens_Phone" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Runnable" seed="1196968699" result="Passed" start-time="2026-12-21 12:04:14Z" end-time="2026-12-21 12:04:21Z" duration="6.768642" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1332" name="Prints_Screens_Phone(&quot;playful_light&quot;)" fullname="TileStories.Tests.MediaItemPageSceneTests.Prints_Screens_Phone(&quot;playful_light&quot;)" methodname="Prints_Screens_Phone" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Runnable" seed="1722237601" result="Passed" start-time="2026-12-21 12:04:21Z" end-time="2026-12-21 12:04:32Z" duration="11.158598" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1333" name="Prints_Screens_Phone(&quot;playful_dark&quot;)" fullname="TileStories.Tests.MediaItemPageSceneTests.Prints_Screens_Phone(&quot;playful_dark&quot;)" methodname="Prints_Screens_Phone" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Runnable" seed="974297315" result="Passed" start-time="2026-12-21 12:04:32Z" end-time="2026-12-21 12:04:41Z" duration="8.705106" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-case id="1335" name="Prints_Tablet" fullname="TileStories.Tests.MediaItemPageSceneTests.Prints_Tablet" methodname="Prints_Tablet" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Explicit" seed="1825901731" result="Passed" start-time="2026-12-21 12:04:41Z" end-time="2026-12-21 12:04:43Z" duration="1.907323" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1324" name="SeeThrough_OpensItsRulerAtHalf_AndTheCheckClosesIt" fullname="TileStories.Tests.MediaItemPageSceneTests.SeeThrough_OpensItsRulerAtHalf_AndTheCheckClosesIt" methodname="SeeThrough_OpensItsRulerAtHalf_AndTheCheckClosesIt" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Runnable" seed="344233754" result="Passed" start-time="2026-12-21 12:04:43Z" end-time="2026-12-21 12:04:43Z" duration="0.662372" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1323" name="WhileThePageIsOpen_NothingUnderThePagesLayerShows_AndItAllComesBack" fullname="TileStories.Tests.MediaItemPageSceneTests.WhileThePageIsOpen_NothingUnderThePagesLayerShows_AndItAllComesBack" methodname="WhileThePageIsOpen_NothingUnderThePagesLayerShows_AndItAllComesBack" classname="TileStories.Tests.MediaItemPageSceneTests" runstate="Runnable" seed="1145501606" result="Passed" start-time="2026-12-21 12:04:43Z" end-time="2026-12-21 12:04:45Z" duration="1.153417" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 35ms.
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1384" name="MediaItemTimeSceneTests" fullname="TileStories.Tests.MediaItemTimeSceneTests" classname="TileStories.Tests.MediaItemTimeSceneTests" runstate="Runnable" testcasecount="20" result="Passed" start-time="2026-12-21 12:04:47Z" end-time="2026-12-21 12:07:23Z" duration="156.645508" total="20" passed="20" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="AppShell" />
+              <property name="Category" value="Media" />
+            </properties>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 35ms.
+]]></output>
+            <test-case id="1389" name="Animate_PlaysTheFirstOverThePicture_SwapsTheKindRow_AndScrollsThePanelToTheList" fullname="TileStories.Tests.MediaItemTimeSceneTests.Animate_PlaysTheFirstOverThePicture_SwapsTheKindRow_AndScrollsThePanelToTheList" methodname="Animate_PlaysTheFirstOverThePicture_SwapsTheKindRow_AndScrollsThePanelToTheList" classname="TileStories.Tests.MediaItemTimeSceneTests" runstate="Runnable" seed="1214299812" result="Passed" start-time="2026-12-21 12:04:49Z" end-time="2026-12-21 12:04:51Z" duration="1.921465" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1386" name="ATapOnASegment_SeeksToItsChapter" fullname="TileStories.Tests.MediaItemTimeSceneTests.ATapOnASegment_SeeksToItsChapter" methodname="ATapOnASegment_SeeksToItsChapter" classname="TileStories.Tests.MediaItemTimeSceneTests" runstate="Runnable" seed="1948838003" result="Passed" start-time="2026-12-21 12:04:51Z" end-time="2026-12-21 12:04:52Z" duration="1.127858" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1388" name="Audio_ATapOnATranscriptLine_SeeksThere_AndThatLineLights" fullname="TileStories.Tests.MediaItemTimeSceneTests.Audio_ATapOnATranscriptLine_SeeksThere_AndThatLineLights" methodname="Audio_ATapOnATranscriptLine_SeeksThere_AndThatLineLights" classname="TileStories.Tests.MediaItemTimeSceneTests" runstate="Runnable" seed="384225026" result="Passed" start-time="2026-12-21 12:04:52Z" end-time="2026-12-21 12:04:54Z" duration="1.752352" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1387" name="Audio_AtRest_ThePanelsFirstLineShowsWhole" fullname="TileStories.Tests.MediaItemTimeSceneTests.Audio_AtRest_ThePanelsFirstLineShowsWhole" methodname="Audio_AtRest_ThePanelsFirstLineShowsWhole" classname="TileStories.Tests.MediaItemTimeSceneTests" runstate="Runnable" seed="818405621" result="Passed" start-time="2026-12-21 12:04:54Z" end-time="2026-12-21 12:04:56Z" duration="2.195792" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1390" name="LeavingWhilePlaying_TheMiniHoldsTheSound_AndUpBringsThePageBackAtTheSamePoint" fullname="TileStories.Tests.MediaItemTimeSceneTests.LeavingWhilePlaying_TheMiniHoldsTheSound_AndUpBringsThePageBackAtTheSamePoint" methodname="LeavingWhilePlaying_TheMiniHoldsTheSound_AndUpBringsThePageBackAtTheSamePoint" classname="TileStories.Tests.MediaItemTimeSceneTests" runstate="Runnable" seed="1243861879" result="Passed" start-time="2026-12-21 12:04:56Z" end-time="2026-12-21 12:04:58Z" duration="2.047785" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1407" name="Prints_K5" fullname="TileStories.Tests.MediaItemTimeSceneTests.Prints_K5" classname="TileStories.Tests.MediaItemTimeSceneTests" runstate="Explicit" testcasecount="8" result="Passed" start-time="2026-12-21 12:04:58Z" end-time="2026-12-21 12:05:49Z" duration="51.196608" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <test-case id="1399" name="Prints_K5(&quot;before&quot;,&quot;premium_light&quot;)" fullname="TileStories.Tests.MediaItemTimeSceneTests.Prints_K5(&quot;before&quot;,&quot;premium_light&quot;)" methodname="Prints_K5" classname="TileStories.Tests.MediaItemTimeSceneTests" runstate="Runnable" seed="1268830996" result="Passed" start-time="2026-12-21 12:04:58Z" end-time="2026-12-21 12:05:04Z" duration="5.708495" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1400" name="Prints_K5(&quot;before&quot;,&quot;premium_dark&quot;)" fullname="TileStories.Tests.MediaItemTimeSceneTests.Prints_K5(&quot;before&quot;,&quot;premium_dark&quot;)" methodname="Prints_K5" classname="TileStories.Tests.MediaItemTimeSceneTests" runstate="Runnable" seed="858436030" result="Passed" start-time="2026-12-21 12:05:04Z" end-time="2026-12-21 12:05:09Z" duration="5.817181" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1401" name="Prints_K5(&quot;before&quot;,&quot;playful_light&quot;)" fullname="TileStories.Tests.MediaItemTimeSceneTests.Prints_K5(&quot;before&quot;,&quot;playful_light&quot;)" methodname="Prints_K5" classname="TileStories.Tests.MediaItemTimeSceneTests" runstate="Runnable" seed="738501346" result="Passed" start-time="2026-12-21 12:05:09Z" end-time="2026-12-21 12:05:17Z" duration="7.205158" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1402" name="Prints_K5(&quot;before&quot;,&quot;playful_dark&quot;)" fullname="TileStories.Tests.MediaItemTimeSceneTests.Prints_K5(&quot;before&quot;,&quot;playful_dark&quot;)" methodname="Prints_K5" classname="TileStories.Tests.MediaItemTimeSceneTests" runstate="Runnable" seed="1040697570" result="Passed" start-time="2026-12-21 12:05:17Z" end-time="2026-12-21 12:05:24Z" duration="7.109433" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1403" name="Prints_K5(&quot;after&quot;,&quot;premium_light&quot;)" fullname="TileStories.Tests.MediaItemTimeSceneTests.Prints_K5(&quot;after&quot;,&quot;premium_light&quot;)" methodname="Prints_K5" classname="TileStories.Tests.MediaItemTimeSceneTests" runstate="Runnable" seed="884064481" result="Passed" start-time="2026-12-21 12:05:24Z" end-time="2026-12-21 12:05:29Z" duration="5.497711" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1404" name="Prints_K5(&quot;after&quot;,&quot;premium_dark&quot;)" fullname="TileStories.Tests.MediaItemTimeSceneTests.Prints_K5(&quot;after&quot;,&quot;premium_dark&quot;)" methodname="Prints_K5" classname="TileStories.Tests.MediaItemTimeSceneTests" runstate="Runnable" seed="1725320751" result="Passed" start-time="2026-12-21 12:05:29Z" end-time="2026-12-21 12:05:35Z" duration="5.579973" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1405" name="Prints_K5(&quot;after&quot;,&quot;playful_light&quot;)" fullname="TileStories.Tests.MediaItemTimeSceneTests.Prints_K5(&quot;after&quot;,&quot;playful_light&quot;)" methodname="Prints_K5" classname="TileStories.Tests.MediaItemTimeSceneTests" runstate="Runnable" seed="1689319222" result="Passed" start-time="2026-12-21 12:05:35Z" end-time="2026-12-21 12:05:42Z" duration="7.322029" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1406" name="Prints_K5(&quot;after&quot;,&quot;playful_dark&quot;)" fullname="TileStories.Tests.MediaItemTimeSceneTests.Prints_K5(&quot;after&quot;,&quot;playful_dark&quot;)" methodname="Prints_K5" classname="TileStories.Tests.MediaItemTimeSceneTests" runstate="Runnable" seed="2122249080" result="Passed" start-time="2026-12-21 12:05:42Z" end-time="2026-12-21 12:05:49Z" duration="6.941909" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-case id="1398" name="Prints_NoMockup" fullname="TileStories.Tests.MediaItemTimeSceneTests.Prints_NoMockup" methodname="Prints_NoMockup" classname="TileStories.Tests.MediaItemTimeSceneTests" runstate="Explicit" seed="834517755" result="Passed" start-time="2026-12-21 12:05:49Z" end-time="2026-12-21 12:06:01Z" duration="12.376933" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+[Card] media not found: Resources/LivingRoom/CardMedia/video/lisbon_square_castle_55s
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1392" name="Prints_PropMedia" fullname="TileStories.Tests.MediaItemTimeSceneTests.Prints_PropMedia" classname="TileStories.Tests.MediaItemTimeSceneTests" runstate="Explicit" testcasecount="1" result="Passed" start-time="2026-12-21 12:06:01Z" end-time="2026-12-21 12:06:39Z" duration="37.666642" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <test-case id="1391" name="Prints_PropMedia(&quot;final&quot;)" fullname="TileStories.Tests.MediaItemTimeSceneTests.Prints_PropMedia(&quot;final&quot;)" methodname="Prints_PropMedia" classname="TileStories.Tests.MediaItemTimeSceneTests" runstate="Runnable" seed="1038112287" result="Passed" start-time="2026-12-21 12:06:01Z" end-time="2026-12-21 12:06:39Z" duration="37.649688" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+Trying to access the DPI setting of a visual element that is not on a panel.
+[GLASS] s07_video premium_light normal: world True, last render 1.46 ms CPU, renders 117
+[GLASS] s08_audio premium_light normal: world True, last render 1.46 ms CPU, renders 117
+[GLASS] s12_animation premium_light normal: world True, last render 1.46 ms CPU, renders 117
+[GLASS] s07_video premium_dark normal: world True, last render 1.42 ms CPU, renders 121
+[GLASS] s08_audio premium_dark normal: world True, last render 1.42 ms CPU, renders 121
+[GLASS] s12_animation premium_dark normal: world True, last render 1.42 ms CPU, renders 121
+[GLASS] s07_video playful_light normal: world True, last render 1.83 ms CPU, renders 123
+[GLASS] s08_audio playful_light normal: world True, last render 1.83 ms CPU, renders 123
+[GLASS] s12_animation playful_light normal: world True, last render 1.83 ms CPU, renders 123
+[GLASS] s07_video playful_dark normal: world True, last render 1.58 ms CPU, renders 126
+[GLASS] s08_audio playful_dark normal: world True, last render 1.58 ms CPU, renders 126
+[GLASS] s12_animation playful_dark normal: world True, last render 1.58 ms CPU, renders 126
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="1397" name="Prints_Screens_Phone" fullname="TileStories.Tests.MediaItemTimeSceneTests.Prints_Screens_Phone" classname="TileStories.Tests.MediaItemTimeSceneTests" runstate="Explicit" testcasecount="4" result="Passed" start-time="2026-12-21 12:06:39Z" end-time="2026-12-21 12:07:20Z" duration="40.419510" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <test-case id="1393" name="Prints_Screens_Phone(&quot;premium_light&quot;)" fullname="TileStories.Tests.MediaItemTimeSceneTests.Prints_Screens_Phone(&quot;premium_light&quot;)" methodname="Prints_Screens_Phone" classname="TileStories.Tests.MediaItemTimeSceneTests" runstate="Runnable" seed="1308948189" result="Passed" start-time="2026-12-21 12:06:39Z" end-time="2026-12-21 12:06:48Z" duration="8.441319" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1394" name="Prints_Screens_Phone(&quot;premium_dark&quot;)" fullname="TileStories.Tests.MediaItemTimeSceneTests.Prints_Screens_Phone(&quot;premium_dark&quot;)" methodname="Prints_Screens_Phone" classname="TileStories.Tests.MediaItemTimeSceneTests" runstate="Runnable" seed="1572252821" result="Passed" start-time="2026-12-21 12:06:48Z" end-time="2026-12-21 12:06:56Z" duration="8.459943" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1395" name="Prints_Screens_Phone(&quot;playful_light&quot;)" fullname="TileStories.Tests.MediaItemTimeSceneTests.Prints_Screens_Phone(&quot;playful_light&quot;)" methodname="Prints_Screens_Phone" classname="TileStories.Tests.MediaItemTimeSceneTests" runstate="Runnable" seed="1191659194" result="Passed" start-time="2026-12-21 12:06:56Z" end-time="2026-12-21 12:07:08Z" duration="11.469503" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1396" name="Prints_Screens_Phone(&quot;playful_dark&quot;)" fullname="TileStories.Tests.MediaItemTimeSceneTests.Prints_Screens_Phone(&quot;playful_dark&quot;)" methodname="Prints_Screens_Phone" classname="TileStories.Tests.MediaItemTimeSceneTests" runstate="Runnable" seed="451736022" result="Passed" start-time="2026-12-21 12:07:08Z" end-time="2026-12-21 12:07:20Z" duration="12.025263" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-case id="1385" name="Video_PlusAndMinusTenMoveTheTime_OneXStepsTheSpeed_AndCCTogglesTheCaption" fullname="TileStories.Tests.MediaItemTimeSceneTests.Video_PlusAndMinusTenMoveTheTime_OneXStepsTheSpeed_AndCCTogglesTheCaption" methodname="Video_PlusAndMinusTenMoveTheTime_OneXStepsTheSpeed_AndCCTogglesTheCaption" classname="TileStories.Tests.MediaItemTimeSceneTests" runstate="Runnable" seed="1854574417" result="Passed" start-time="2026-12-21 12:07:20Z" end-time="2026-12-21 12:07:21Z" duration="1.432529" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 43ms.
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2720" name="SurfaceLevelSceneTests" fullname="TileStories.Tests.SurfaceLevelSceneTests" classname="TileStories.Tests.SurfaceLevelSceneTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-21 12:07:23Z" end-time="2026-12-21 12:07:41Z" duration="17.923967" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Services" />
+            </properties>
+            <test-case id="2722" name="Level1_StepsSettle_AndTheN1FacesPaintTheBlurredWall" fullname="TileStories.Tests.SurfaceLevelSceneTests.Level1_StepsSettle_AndTheN1FacesPaintTheBlurredWall" methodname="Level1_StepsSettle_AndTheN1FacesPaintTheBlurredWall" classname="TileStories.Tests.SurfaceLevelSceneTests" runstate="Runnable" seed="1550504132" result="Passed" start-time="2026-12-21 12:07:23Z" end-time="2026-12-21 12:07:31Z" duration="7.180717" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2721" name="Prints_Level1_FourLooks_TwoWalls" fullname="TileStories.Tests.SurfaceLevelSceneTests.Prints_Level1_FourLooks_TwoWalls" methodname="Prints_Level1_FourLooks_TwoWalls" classname="TileStories.Tests.SurfaceLevelSceneTests" runstate="Explicit" seed="105763367" result="Passed" start-time="2026-12-21 12:07:31Z" end-time="2026-12-21 12:07:41Z" duration="10.726342" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Waits] UntilSettled hit its cap 36 times: SearchSceneFixture's ready wait: 9 markers revealing || TileStories.Tests.MediaItemPageSceneTests.Prints_A5Item("before","playful_light") (cap 0.45 s): 0.0,797.0,390.0,47.0,1.00;0.0|0.0,798.0,390.0,844.0,1.00;0.0,798.0,0.0,0.0,1.00;0.0,1658.0,390.0,4107.0,1.00;0.0,5765.0,390.0,2060.0,1.00;0.0,7825.0,390.0,3137.0,1.00;0.0,10962.0,390.0,1627.0,1.00;0.0,12589.0,390.0,1259.0,1.00;0.0,13848.0,390.0,708.0,1.00;0.0,797.0,0.0,0.0,0.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.MediaItemPageSceneTests.Prints_A5Item("before","playful_light") (cap 0.45 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,225.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,628.0,390.0,4107.0,1.00;0.0,4735.0,390.0,2060.0,1.00;0.0,6795.0,390.0,3137.0,1.00;0.0,9932.0,390.0,1627.0,1.00;0.0,11559.0,390.0,1259.0,1.00;0.0,12818.0,390.0,708.0,1.00;0.0,0.0,0.0,0.0,0.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;0.00| || TileStories.Tests.MediaItemPageSceneTests.Prints_A5Item("before","playful_dark") (cap 0.45 s): 0.0,797.0,390.0,47.0,1.00;0.0|0.0,798.0,390.0,844.0,1.00;0.0,798.0,0.0,0.0,1.00;0.0,1658.0,390.0,4107.0,1.00;0.0,5765.0,390.0,2060.0,1.00;0.0,7825.0,390.0,3137.0,1.00;0.0,10962.0,390.0,1627.0,1.00;0.0,12589.0,390.0,1259.0,1.00;0.0,13848.0,390.0,708.0,1.00;0.0,797.0,0.0,0.0,0.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.MediaItemPageSceneTests.Prints_A5Item("before","playful_dark") (cap 0.45 s): 0.0,797.0,0.0,0.0,1.00;0.0|0.0,798.0,0.0,0.0,1.00;0.0,798.0,0.0,0.0,1.00;0.0,1658.0,0.0,0.0,1.00;0.0,5765.0,0.0,0.0,1.00;0.0,7825.0,0.0,0.0,1.00;0.0,10962.0,0.0,0.0,1.00;0.0,12589.0,0.0,0.0,1.00;0.0,13848.0,0.0,0.0,1.00;0.0,797.0,0.0,0.0,0.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,0.0,0.0,1.00;1.00| || TileStories.Tests.MediaItemPageSceneTests.Prints_A5Item("before2","playful_light") (cap 0.45 s): 0.0,797.0,390.0,47.0,1.00;0.0|0.0,798.0,390.0,844.0,1.00;0.0,798.0,0.0,0.0,1.00;0.0,1658.0,390.0,4107.0,1.00;0.0,5765.0,390.0,2060.0,1.00;0.0,7825.0,390.0,3137.0,1.00;0.0,10962.0,390.0,1627.0,1.00;0.0,12589.0,390.0,1259.0,1.00;0.0,13848.0,390.0,708.0,1.00;0.0,797.0,0.0,0.0,0.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.MediaItemPageSceneTests.Prints_A5Item("before2","playful_light") (cap 0.45 s): 0.0,2.0,390.0,842.0,1.00;0.0|0.0,3.0,390.0,466.0,1.00;8.0,389.0,374.0,225.0,1.00;0.0,3.0,0.0,0.0,1.00;0.0,630.0,390.0,4107.0,1.00;0.0,4737.0,390.0,2060.0,1.00;0.0,6797.0,390.0,3137.0,1.00;0.0,9934.0,390.0,1627.0,1.00;0.0,11561.0,390.0,1259.0,1.00;0.0,12820.0,390.0,708.0,1.00;0.0,2.0,0.0,0.0,0.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;0.07| || TileStories.Tests.MediaItemPageSceneTests.Prints_A5Item("before2","playful_light") (cap 0.45 s): 0.0,797.0,390.0,47.0,1.00;0.0|0.0,798.0,390.0,844.0,1.00;0.0,798.0,0.0,0.0,1.00;0.0,1658.0,390.0,4107.0,1.00;0.0,5765.0,390.0,2060.0,1.00;0.0,7825.0,390.0,3137.0,1.00;0.0,10962.0,390.0,1627.0,1.00;0.0,12589.0,390.0,1259.0,1.00;0.0,13848.0,390.0,708.0,1.00;0.0,797.0,0.0,0.0,0.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.MediaItemPageSceneTests.Prints_A5Item("before2","playful_dark") (cap 0.45 s): 0.0,797.0,0.0,0.0,1.00;0.0|0.0,798.0,0.0,0.0,1.00;0.0,798.0,0.0,0.0,1.00;0.0,1658.0,0.0,0.0,1.00;0.0,5765.0,0.0,0.0,1.00;0.0,7825.0,0.0,0.0,1.00;0.0,10962.0,0.0,0.0,1.00;0.0,12589.0,0.0,0.0,1.00;0.0,13848.0,0.0,0.0,1.00;0.0,797.0,0.0,0.0,0.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,0.0,0.0,1.00;1.00| || TileStories.Tests.MediaItemPageSceneTests.Prints_A5Item("after","premium_light") (cap 0.45 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,222.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,625.0,390.0,3892.0,1.00;0.0,4517.0,390.0,1932.0,1.00;0.0,6449.0,390.0,3083.0,1.00;0.0,9532.0,390.0,1579.0,1.00;0.0,11111.0,390.0,1230.0,1.00;0.0,12341.0,390.0,657.0,1.00;0.0,0.0,0.0,0.0,0.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;0.00| || TileStories.Tests.MediaItemPageSceneTests.Prints_A5Item("after","premium_dark") (cap 0.45 s): 0.0,797.0,390.0,47.0,1.00;0.0|0.0,798.0,390.0,844.0,1.00;0.0,798.0,0.0,0.0,1.00;0.0,1658.0,390.0,3892.0,1.00;0.0,5550.0,390.0,1932.0,1.00;0.0,7482.0,390.0,3083.0,1.00;0.0,10565.0,390.0,1579.0,1.00;0.0,12144.0,390.0,1230.0,1.00;0.0,13374.0,390.0,657.0,1.00;0.0,797.0,0.0,0.0,0.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.MediaItemPageSceneTests.Prints_A5Item("after","playful_light") (cap 0.45 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,225.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,628.0,390.0,4107.0,1.00;0.0,4735.0,390.0,2060.0,1.00;0.0,6795.0,390.0,3137.0,1.00;0.0,9932.0,390.0,1627.0,1.00;0.0,11559.0,390.0,1259.0,1.00;0.0,12818.0,390.0,708.0,1.00;0.0,0.0,0.0,0.0,0.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;0.00| || TileStories.Tests.MediaItemPageSceneTests.Prints_A5Item("after2","playful_light") (cap 0.45 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,225.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,628.0,390.0,4107.0,1.00;0.0,4735.0,390.0,2060.0,1.00;0.0,6795.0,390.0,3137.0,1.00;0.0,9932.0,390.0,1627.0,1.00;0.0,11559.0,390.0,1259.0,1.00;0.0,12818.0,390.0,708.0,1.00;0.0,0.0,0.0,0.0,0.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;0.00| || TileStories.Tests.MediaItemPageSceneTests.Prints_A5Item("p3a","premium_light") (cap 0.45 s): 0.0,797.0,390.0,47.0,1.00;0.0|0.0,798.0,390.0,844.0,1.00;0.0,798.0,0.0,0.0,1.00;0.0,1658.0,390.0,3892.0,1.00;0.0,5550.0,390.0,1932.0,1.00;0.0,7482.0,390.0,3083.0,1.00;0.0,10565.0,390.0,1579.0,1.00;0.0,12144.0,390.0,1230.0,1.00;0.0,13374.0,390.0,657.0,1.00;0.0,797.0,0.0,0.0,0.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.MediaItemPageSceneTests.Prints_A5Item("p3a","premium_dark") (cap 0.45 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,222.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,625.0,390.0,3892.0,1.00;0.0,4517.0,390.0,1932.0,1.00;0.0,6449.0,390.0,3083.0,1.00;0.0,9532.0,390.0,1579.0,1.00;0.0,11111.0,390.0,1230.0,1.00;0.0,12341.0,390.0,657.0,1.00;0.0,0.0,0.0,0.0,0.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;0.00| || TileStories.Tests.MediaItemPageSceneTests.Prints_A5Item("p3a","playful_light") (cap 0.45 s): 0.0,797.0,390.0,47.0,1.00;0.0|0.0,798.0,390.0,844.0,1.00;0.0,798.0,0.0,0.0,1.00;0.0,1658.0,390.0,4107.0,1.00;0.0,5765.0,390.0,2060.0,1.00;0.0,7825.0,390.0,3137.0,1.00;0.0,10962.0,390.0,1627.0,1.00;0.0,12589.0,390.0,1259.0,1.00;0.0,13848.0,390.0,708.0,1.00;0.0,797.0,0.0,0.0,0.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.MediaItemPageSceneTests.Prints_A5Item("p3a","playful_light") (cap 0.45 s): 0.0,797.0,390.0,47.0,1.00;0.0|0.0,798.0,390.0,844.0,1.00;0.0,798.0,0.0,0.0,1.00;0.0,1658.0,390.0,4107.0,1.00;0.0,5765.0,390.0,2060.0,1.00;0.0,7825.0,390.0,3137.0,1.00;0.0,10962.0,390.0,1627.0,1.00;0.0,12589.0,390.0,1259.0,1.00;0.0,13848.0,390.0,708.0,1.00;0.0,797.0,0.0,0.0,0.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.MediaItemPageSceneTests.Prints_A5Item("p3a","playful_light") (cap 0.45 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,225.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,628.0,390.0,4107.0,1.00;0.0,4735.0,390.0,2060.0,1.00;0.0,6795.0,390.0,3137.0,1.00;0.0,9932.0,390.0,1627.0,1.00;0.0,11559.0,390.0,1259.0,1.00;0.0,12818.0,390.0,708.0,1.00;0.0,0.0,0.0,0.0,0.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;0.00| || TileStories.Tests.MediaItemPageSceneTests.Prints_A5Item("p3a","playful_dark") (cap 0.45 s): 0.0,797.0,390.0,47.0,1.00;0.0|0.0,798.0,390.0,844.0,1.00;0.0,798.0,0.0,0.0,1.00;0.0,1658.0,390.0,4107.0,1.00;0.0,5765.0,390.0,2060.0,1.00;0.0,7825.0,390.0,3137.0,1.00;0.0,10962.0,390.0,1627.0,1.00;0.0,12589.0,390.0,1259.0,1.00;0.0,13848.0,390.0,708.0,1.00;0.0,797.0,0.0,0.0,0.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.MediaItemPageSceneTests.Prints_A5Item("p3a","playful_dark") (cap 0.45 s): 0.0,797.0,0.0,0.0,1.00;0.0|0.0,798.0,0.0,0.0,1.00;0.0,798.0,0.0,0.0,1.00;0.0,1658.0,0.0,0.0,1.00;0.0,5765.0,0.0,0.0,1.00;0.0,7825.0,0.0,0.0,1.00;0.0,10962.0,0.0,0.0,1.00;0.0,12589.0,0.0,0.0,1.00;0.0,13848.0,0.0,0.0,1.00;0.0,797.0,0.0,0.0,0.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,0.0,0.0,1.00;1.00| || TileStories.Tests.MediaItemPageSceneTests.Prints_A5Item("p3a","playful_dark") (cap 0.45 s): 0.0,797.0,390.0,47.0,1.00;0.0|0.0,798.0,390.0,844.0,1.00;0.0,798.0,0.0,0.0,1.00;0.0,1658.0,390.0,4107.0,1.00;0.0,5765.0,390.0,2060.0,1.00;0.0,7825.0,390.0,3137.0,1.00;0.0,10962.0,390.0,1627.0,1.00;0.0,12589.0,390.0,1259.0,1.00;0.0,13848.0,390.0,708.0,1.00;0.0,797.0,0.0,0.0,0.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.MediaItemPageSceneTests.Prints_PropMedia("final") (cap 0.45 s): 0.0,797.0,390.0,47.0,1.00;0.0|0.0,798.0,390.0,844.0,1.00;0.0,798.0,0.0,0.0,1.00;0.0,1658.0,390.0,3892.0,1.00;0.0,5550.0,390.0,1932.0,1.00;0.0,7482.0,390.0,3110.0,1.00;0.0,10592.0,390.0,1579.0,1.00;0.0,12171.0,390.0,1230.0,1.00;0.0,13401.0,390.0,657.0,1.00;0.0,797.0,0.0,0.0,0.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.MediaItemPageSceneTests.Prints_PropMedia("final") (cap 0.45 s): 0.0,797.0,390.0,47.0,1.00;0.0|0.0,798.0,390.0,844.0,1.00;0.0,798.0,0.0,0.0,1.00;0.0,1658.0,390.0,4107.0,1.00;0.0,5765.0,390.0,2060.0,1.00;0.0,7825.0,390.0,3165.0,1.00;0.0,10990.0,390.0,1627.0,1.00;0.0,12617.0,390.0,1259.0,1.00;0.0,13876.0,390.0,708.0,1.00;0.0,797.0,0.0,0.0,0.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.MediaItemPageSceneTests.Prints_Screens_Phone("playful_light") (cap 0.45 s): 0.0,797.0,0.0,0.0,1.00;0.0|0.0,798.0,0.0,0.0,1.00;0.0,798.0,0.0,0.0,1.00;0.0,1658.0,0.0,0.0,1.00;0.0,5765.0,0.0,0.0,1.00;0.0,7825.0,0.0,0.0,1.00;0.0,10962.0,0.0,0.0,1.00;0.0,12589.0,0.0,0.0,1.00;0.0,13848.0,0.0,0.0,1.00;0.0,797.0,0.0,0.0,0.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,0.0,0.0,1.00;1.00| || TileStories.Tests.MediaItemPageSceneTests.Prints_Screens_Phone("playful_light") (cap 0.45 s): 0.0,797.0,0.0,0.0,1.00;0.0|0.0,798.0,0.0,0.0,1.00;0.0,798.0,0.0,0.0,1.00;0.0,1658.0,0.0,0.0,1.00;0.0,5765.0,0.0,0.0,1.00;0.0,7825.0,0.0,0.0,1.00;0.0,10962.0,0.0,0.0,1.00;0.0,12589.0,0.0,0.0,1.00;0.0,13848.0,0.0,0.0,1.00;0.0,797.0,0.0,0.0,0.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,0.0,0.0,1.00;1.00| || TileStories.Tests.MediaItemPageSceneTests.Prints_Screens_Phone("playful_light") (cap 0.45 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,225.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,628.0,390.0,4107.0,1.00;0.0,4735.0,390.0,2060.0,1.00;0.0,6795.0,390.0,3137.0,1.00;0.0,9932.0,390.0,1627.0,1.00;0.0,11559.0,390.0,1259.0,1.00;0.0,12818.0,390.0,708.0,1.00;0.0,0.0,0.0,0.0,0.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;0.00| || TileStories.Tests.MediaItemPageSceneTests.Prints_Screens_Phone("playful_dark") (cap 0.45 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,225.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,628.0,390.0,4107.0,1.00;0.0,4735.0,390.0,2060.0,1.00;0.0,6795.0,390.0,3137.0,1.00;0.0,9932.0,390.0,1627.0,1.00;0.0,11559.0,390.0,1259.0,1.00;0.0,12818.0,390.0,708.0,1.00;0.0,0.0,0.0,0.0,0.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;0.00| || TileStories.Tests.MediaItemPageSceneTests.Prints_Tablet (cap 0.45 s): 90.0,1133.0,0.0,0.0,1.00;0.0|90.0,1134.0,0.0,0.0,1.00;90.0,1134.0,0.0,0.0,1.00;90.0,1622.0,0.0,0.0,1.00;90.0,5545.0,0.0,0.0,1.00;90.0,7479.0,0.0,0.0,1.00;90.0,10624.0,0.0,0.0,1.00;90.0,12224.0,0.0,0.0,1.00;90.0,13476.0,0.0,0.0,1.00;90.0,1133.0,0.0,0.0,0.00;90.0,1180.0,0.0,0.0,1.00;90.0,1180.0,0.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing || TileStories.Tests.MediaItemTimeSceneTests.Prints_PropMedia("final") (cap 0.45 s): 0.0,797.0,0.0,0.0,1.00;0.0|0.0,798.0,0.0,0.0,1.00;0.0,798.0,0.0,0.0,1.00;0.0,1658.0,0.0,0.0,1.00;0.0,5765.0,0.0,0.0,1.00;0.0,7825.0,0.0,0.0,1.00;0.0,10990.0,0.0,0.0,1.00;0.0,12617.0,0.0,0.0,1.00;0.0,13876.0,0.0,0.0,1.00;0.0,797.0,0.0,0.0,0.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,0.0,0.0,1.00;1.00| || TileStories.Tests.MediaItemTimeSceneTests.Prints_PropMedia("final") (cap 0.45 s): 0.0,798.0,390.0,46.0,1.00;0.0|0.0,799.0,390.0,844.0,1.00;0.0,799.0,0.0,0.0,1.00;0.0,1659.0,390.0,4107.0,1.00;0.0,5766.0,390.0,2060.0,1.00;0.0,7826.0,390.0,3165.0,1.00;0.0,10991.0,390.0,1627.0,1.00;0.0,12618.0,390.0,1259.0,1.00;0.0,13877.0,390.0,708.0,1.00;0.0,798.0,0.0,0.0,0.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.MediaItemTimeSceneTests.Prints_PropMedia("final") (cap 0.45 s): 0.0,797.0,0.0,0.0,1.00;0.0|0.0,798.0,0.0,0.0,1.00;0.0,798.0,0.0,0.0,1.00;0.0,1658.0,0.0,0.0,1.00;0.0,5765.0,0.0,0.0,1.00;0.0,7825.0,0.0,0.0,1.00;0.0,10990.0,0.0,0.0,1.00;0.0,12617.0,0.0,0.0,1.00;0.0,13876.0,0.0,0.0,1.00;0.0,797.0,0.0,0.0,0.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,0.0,0.0,1.00;1.00| || TileStories.Tests.MediaItemTimeSceneTests.Prints_PropMedia("final") (cap 0.45 s): 0.0,797.0,390.0,47.0,1.00;0.0|0.0,798.0,390.0,844.0,1.00;0.0,798.0,0.0,0.0,1.00;0.0,1658.0,390.0,4107.0,1.00;0.0,5765.0,390.0,2060.0,1.00;0.0,7825.0,390.0,3165.0,1.00;0.0,10990.0,390.0,1627.0,1.00;0.0,12617.0,390.0,1259.0,1.00;0.0,13876.0,390.0,708.0,1.00;0.0,797.0,0.0,0.0,0.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.MediaItemTimeSceneTests.Prints_Screens_Phone("playful_light") (cap 0.45 s): 0.0,797.0,390.0,47.0,1.00;0.0|0.0,798.0,390.0,844.0,1.00;0.0,798.0,0.0,0.0,1.00;0.0,1658.0,390.0,4107.0,1.00;0.0,5765.0,390.0,2060.0,1.00;0.0,7825.0,390.0,3137.0,1.00;0.0,10962.0,390.0,1627.0,1.00;0.0,12589.0,390.0,1259.0,1.00;0.0,13848.0,390.0,708.0,1.00;0.0,797.0,0.0,0.0,0.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 12 markers revealing
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 5 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

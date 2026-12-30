@@ -63,7 +63,7 @@ namespace TileStories.Services
             _toPrevious = Step();
             _previous = Part("previous");
             foreach (var e in new VisualElement[] { _base, _toPlace, _place, _toEllipsis, _ellipsis, _toPrevious, _previous }) Add(e);
-            Answer = TsTap.Hook(this, () => { if (IsTarget) Tapped?.Invoke(); }, look: TsTap.Looks.Shade);
+            Answer = TsTap.Line(this, () => { if (IsTarget) Tapped?.Invoke(); });
             RegisterCallback<GeometryChangedEvent>(e => { if (Mathf.Abs(e.oldRect.width - e.newRect.width) > 0.5f) Draw(); });
             RegisterCallback<AttachToPanelEvent>(_ => Hook());
             RegisterCallback<DetachFromPanelEvent>(_ => Unhook());
@@ -204,6 +204,6 @@ namespace TileStories.Services
             return localPoint.x >= 0f && localPoint.x <= r.width && localPoint.y >= -grow && localPoint.y <= r.height + grow;
         }
 
-        public const float MinTarget = 48f;
+        public static float MinTarget => KitTheme.Number("--ts-touch-target");
     }
 }

@@ -1,0 +1,13 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+CardMarks_premium_dark_3	-	off	screen		cg-col cg-col--full ts-app ts-theme-default ts-mode-dark ts-style-glass ts-accent-heritage ts-roundness-soft ts-density-comfortable ts-motion-follow ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-layered ts-voice-editorial ts-motif-arch ts-buttons-accent ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-glass-vol	0	0	390	844	#100F0DFF	#00000000	0	-	0	0	0	0
+CardMarks_premium_dark_3	-	kit-flat	screen	marks-wash-wave-play-family	cg-wash ts-sheet__paper	16	-146	96	220	#1A1B1EFF	#00000000	0	-	0	0	0	0
+CardMarks_premium_dark_3	-	kit-flat	screen	marks-wash-wave-visit-family	cg-wash ts-sheet__paper	124	-146	96	220	#1A1B1EFF	#00000000	0	-	0	0	0	0
+CardMarks_premium_dark_3	-	kit-flat	screen		ts-grid__cell ts-grid__cell--first	70	378	125	69	#00000000	#9A9181FF	1	-	0	0	0	0
+CardMarks_premium_dark_3	-	kit-flat	screen		ts-grid__cell	195	378	126	69	#00000000	#9A9181FF	1	-	0	0	0	0
+CardMarks_premium_dark_3	-	kit-flat	screen		ts-grid__cell	70	447	125	69	#00000000	#9A9181FF	1	-	0	0	0	0
+CardMarks_premium_dark_3	-	kit-flat	screen		ts-grid__cell	195	447	126	69	#00000000	#9A9181FF	1	-	0	0	0	0
+CardMarks_premium_dark_3	-	by-design	screen		ts-badge ts-badge--count ts-pill ts-pill--round ts-beside__mark	62	482	32	32	#E2D8C6FF	#E2D8C6FF	0	-	0	0	0	0
+CardMarks_premium_dark_3	-	by-design	screen		ts-badge ts-badge--count ts-pill ts-pill--round ts-beside__mark	62	528	32	32	#E2D8C6FF	#E2D8C6FF	0	-	0	0	0	0
+CardMarks_premium_dark_3	-	by-design	screen		ts-badge ts-badge--count ts-pill ts-pill--round ts-beside__mark	62	574	32	32	#E2D8C6FF	#E2D8C6FF	0	-	0	0	0	0
+CardMarks_premium_dark_3	-	kit-v8	screen	marks-panel-tilted	ts-panel ts-panel--solid ts-surface ts-surface--solid ts-surface--size-m ts-surface--hand ts-panel--tilted	52	742	285	62	#000000E0	#3C3A37FF	1	solid	4	0	1	0
+CardMarks_premium_dark_3	-	by-design	screen	marks-sample	ts-status-dot ts-status-dot--sample ts-beside__mark	124	836	44	44	#1F3F8FFF	#9A9181FF	1	-	0	0	0	0

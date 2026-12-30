@@ -1,0 +1,23 @@
+page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+after_3_half_playful_light	-	kit-v8	screen	box	ts-field ts-field--search ts-field--regular ts-field--chrome ts-field--material-glass ts-field--tools ts-surf ts-surf--size-round ts-inked ts-surf--raised ts-surf--n1	12	12	254	48	#00000000	#00000000	0		4	1	1	0
+after_3_half_playful_light	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n2	176	18	36	36	#00000000	#00000000	0		4	1	1	0
+after_3_half_playful_light	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n2	224	18	36	36	#00000000	#00000000	0		4	1	1	0
+after_3_half_playful_light	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2	276	14	44	44	#00000000	#00000000	0		4	1	1	0
+after_3_half_playful_light	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n2	332	14	44	44	#00000000	#00000000	0		4	1	1	0
+after_3_half_playful_light	-	by-design	screen	dot	ts-status-dot ts-status-dot--status ts-status-dot--corner ts-status-dot--beat ts-status-dot--ok	363	8	19	19	#2E9E4FFF	#FFF8ECFF	2	-	0	0	0	0
+after_3_half_playful_light	-	kit-flat	screen	poi-card	ts-sheet ts-sheet--stops ts-sheet--paper ts-card ts-theme-default poi-card ts-topbar-host poi-card--flow-head poi-card--bar-bottom poi-card--piece-over-hero	0	506	390	338	#00000000	#67658AFF	1	-	0	0	0	0
+after_3_half_playful_light	-	by-design	screen	poi-card-stack	unity-scroll-view unity-scroll-view--scroll unity-scroll-view--vertical ts-scroll poi-card__stack ts-sheet__paper poi-card__stack--open	0	507	390	337	#FFF8ECFF	#00000000	0	-	0	0	0	0
+after_3_half_playful_light	-	by-design	screen		ts-status-dot ts-status-dot--sample ts-beside__mark	24	44	44	44	#BBB7ADFF	#67658AFF	1	-	0	0	0	0
+after_3_half_playful_light	-	off	screen		card-size__shape card-size__shape--poi	24	229	245	184	#F4F0E8FF	#1E3A8AFF	2	-	0	0	0	0
+after_3_half_playful_light	-	off	screen		card-size__shape card-size__shape--object	311	352	29	61	#4F473CFF	#3D362DFF	2	-	0	0	0	0
+after_3_half_playful_light	-	kit-v8	screen		ts-panel ts-panel--nested ts-surface ts-surface--nested ts-surface--size-m ts-surface--hand	24	700	342	167	#00000000	#D9D2C6FF	0	nested	2	1	1	0
+after_3_half_playful_light	-	by-design	screen		unity-text-element ts-avbtn ts-avbtn--s ts-beside__mark ts-avbtn--initials ts-avbtn--normal	40	716	44	44	#00000000	#00000000	0	control	3	1	0	0
+after_3_half_playful_light	-	kit-flat	screen	disc	ts-avbtn__disc	40	716	44	44	#F4F0E899	#1E3A8AFF	2	-	0	0	0	0
+after_3_half_playful_light	-	kit-flat	screen	ts-topbar-top	ts-topbar__top ts-surf-top	0	506	390	69	#00000000	#00000000	0		0	0	0	0
+after_3_half_playful_light	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n1	14	513	36	36	#00000000	#00000000	0		4	1	1	0
+after_3_half_playful_light	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n1	292	513	36	36	#00000000	#00000000	0		4	1	1	0
+after_3_half_playful_light	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n1	340	513	36	36	#00000000	#00000000	0		4	1	1	0
+after_3_half_playful_light	-	by-design	screen	poi-card-guide-button	unity-text-element ts-avbtn ts-avbtn--m ts-avbtn--cta poi-card-guide__button	10	778	54	54	#00000000	#00000000	0	cta	2	1	0	0
+after_3_half_playful_light	-	kit-flat	screen	disc	ts-avbtn__disc	10	778	54	54	#F4F0E899	#00000000	0	-	0	0	0	0
+after_3_half_playful_light	-	by-design	screen	face	ts-avbtn__face ts-mascot ts-mascot--explorer	10	782	54	71	#00000000	#00000000	0	-	0	0	0	0
+after_3_half_playful_light	-	kit-flat	screen	badge	ts-avbtn__badge	44	812	24	24	#F2B544FF	#F4F0E899	2	-	0	0	0	1

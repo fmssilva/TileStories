@@ -1,0 +1,172 @@
+# screen
+UIDocumentRootElement ComponentGallery-container
+  VisualElement
+    ScrollView
+      VisualElement unity-content-and-vertical-scroll-container
+        VisualElement unity-content-viewport
+          VisualElement unity-content-container
+            VisualElement
+              TsText "EFFECTS: EACH ROLE, 5 FR"
+              VisualElement
+                TsText "Enter · content: Rise"
+                VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+              VisualElement
+                TsText "Enter · panel: Grow from"
+                VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+              VisualElement
+                TsText "Enter · list: Rise"
+                VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+              VisualElement
+                TsText "Exit: Exit fade"
+                VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+              VisualElement
+                TsText "Press: Dim and shrink (d"
+                VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+              VisualElement
+                TsText "Attention: Shine (draft)"
+                VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+              VisualElement
+                TsText "Page open · close: Zoom "
+                VisualElement
+                  VisualElement
+                    VisualElement
+                    VisualElement
+                      VisualElement
+                  VisualElement
+                    VisualElement
+                    VisualElement
+                      VisualElement
+                  VisualElement
+                    VisualElement
+                    VisualElement
+                      VisualElement
+                  VisualElement
+                    VisualElement
+                    VisualElement
+                      VisualElement
+                  VisualElement
+                    VisualElement
+                    VisualElement
+              VisualElement
+                TsText "Carousel turn: Swipe (dr"
+                VisualElement
+                  VisualElement
+                    VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                    VisualElement
+              VisualElement
+                TsText "Parallax: Parallax 0.18"
+                VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+                  VisualElement
+                    VisualElement
+              VisualElement
+                TsText "Celebration: Gold seal"
+                VisualElement
+                  VisualElement
+                    VisualElement
+                      Layer
+                        VisualElement check
+                          TsIcon check-mark
+                  VisualElement
+                    VisualElement
+                      Layer
+                        VisualElement check
+                          TsIcon check-mark
+                  VisualElement
+                    VisualElement
+                      Layer
+                        VisualElement check
+                          TsIcon check-mark
+                  VisualElement
+                    VisualElement
+                      Layer
+                        VisualElement check
+                          TsIcon check-mark
+                  VisualElement
+                    VisualElement
+            VisualElement
+              TsText "SOUND AND HAPTIC"
+              TsText "Tap sound: Tick"
+              TsText "Open sound: Open"
+              TsText "Success sound: Found"
+              TsText "Press haptic: Selection "
+              TsText "Success haptic: Success"

@@ -1,0 +1,1355 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="31" result="Failed(Child)" total="31" passed="29" failed="2" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-19 04:13:56Z" end-time="2026-12-19 04:26:51Z" duration="774.7439769">
+  <test-suite type="TestSuite" id="8675" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="1798" result="Failed" site="Child" start-time="2026-12-19 04:13:56Z" end-time="2026-12-19 04:26:51Z" duration="774.743977" total="31" passed="29" failed="2" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="SetUpFixture" id="6609" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="1764" result="Failed" site="Child" start-time="2026-12-19 04:13:56Z" end-time="2026-12-19 04:26:51Z" duration="774.724228" total="31" passed="29" failed="2" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="29992" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="8670" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="1764" result="Failed" site="Child" start-time="2026-12-19 04:13:56Z" end-time="2026-12-19 04:26:51Z" duration="774.704132" total="31" passed="29" failed="2" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="8671" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="1764" result="Failed" site="Child" start-time="2026-12-19 04:13:56Z" end-time="2026-12-19 04:26:51Z" duration="774.685255" total="31" passed="29" failed="2" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="8130" name="ButtonStatesSceneTests" fullname="TileStories.Tests.ButtonStatesSceneTests" classname="TileStories.Tests.ButtonStatesSceneTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-19 04:13:56Z" end-time="2026-12-19 04:14:00Z" duration="3.714111" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Services" />
+            </properties>
+            <test-case id="8131" name="Cta_WearsTheCtaLine_ATouchBigger_NormalAndSelectedUnlit" fullname="TileStories.Tests.ButtonStatesSceneTests.Cta_WearsTheCtaLine_ATouchBigger_NormalAndSelectedUnlit" methodname="Cta_WearsTheCtaLine_ATouchBigger_NormalAndSelectedUnlit" classname="TileStories.Tests.ButtonStatesSceneTests" runstate="Runnable" seed="1148807689" result="Passed" start-time="2026-12-19 04:13:56Z" end-time="2026-12-19 04:13:57Z" duration="0.782890" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="8134" name="Prints_TheStatesPage_InTheFourLooks" fullname="TileStories.Tests.ButtonStatesSceneTests.Prints_TheStatesPage_InTheFourLooks" methodname="Prints_TheStatesPage_InTheFourLooks" classname="TileStories.Tests.ButtonStatesSceneTests" runstate="Runnable" seed="2013282383" result="Passed" start-time="2026-12-19 04:13:57Z" end-time="2026-12-19 04:13:58Z" duration="1.360603" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <reason>
+                <message><![CDATA[printed]]></message>
+              </reason>
+            </test-case>
+            <test-case id="8132" name="Selected_TheChosenTone_NormalStaysNormal" fullname="TileStories.Tests.ButtonStatesSceneTests.Selected_TheChosenTone_NormalStaysNormal" methodname="Selected_TheChosenTone_NormalStaysNormal" classname="TileStories.Tests.ButtonStatesSceneTests" runstate="Runnable" seed="132129708" result="Passed" start-time="2026-12-19 04:13:58Z" end-time="2026-12-19 04:13:59Z" duration="0.993254" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="8133" name="TheBarsLitItem_LitIsTheCta_ChosenTooIsTheStrongFaceStillLit" fullname="TileStories.Tests.ButtonStatesSceneTests.TheBarsLitItem_LitIsTheCta_ChosenTooIsTheStrongFaceStillLit" methodname="TheBarsLitItem_LitIsTheCta_ChosenTooIsTheStrongFaceStillLit" classname="TileStories.Tests.ButtonStatesSceneTests" runstate="Runnable" seed="559979988" result="Passed" start-time="2026-12-19 04:13:59Z" end-time="2026-12-19 04:14:00Z" duration="0.571446" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="8142" name="CommandRowsLayoutTests" fullname="TileStories.Tests.CommandRowsLayoutTests" classname="TileStories.Tests.CommandRowsLayoutTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-19 04:14:00Z" end-time="2026-12-19 04:14:05Z" duration="5.680241" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Services" />
+            </properties>
+            <test-case id="8143" name="TwoTiers_NoDivider_132High_InTheFourLooks" fullname="TileStories.Tests.CommandRowsLayoutTests.TwoTiers_NoDivider_132High_InTheFourLooks" methodname="TwoTiers_NoDivider_132High_InTheFourLooks" classname="TileStories.Tests.CommandRowsLayoutTests" runstate="Runnable" seed="1514542862" result="Passed" start-time="2026-12-19 04:14:00Z" end-time="2026-12-19 04:14:05Z" duration="5.676342" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="8175" name="ComponentsLevelSceneTests" fullname="TileStories.Tests.ComponentsLevelSceneTests" classname="TileStories.Tests.ComponentsLevelSceneTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-19 04:14:05Z" end-time="2026-12-19 04:14:24Z" duration="18.853447" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Services" />
+            </properties>
+            <test-case id="8177" name="Prints_Level4_FourLooks_ThreeWalls" fullname="TileStories.Tests.ComponentsLevelSceneTests.Prints_Level4_FourLooks_ThreeWalls" methodname="Prints_Level4_FourLooks_ThreeWalls" classname="TileStories.Tests.ComponentsLevelSceneTests" runstate="Explicit" seed="794985925" result="Passed" start-time="2026-12-19 04:14:05Z" end-time="2026-12-19 04:14:20Z" duration="14.485773" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="8176" name="TheDemoScreen_OpensOverTheThreeWalls_WithTheKitsBarsAndRows" fullname="TileStories.Tests.ComponentsLevelSceneTests.TheDemoScreen_OpensOverTheThreeWalls_WithTheKitsBarsAndRows" methodname="TheDemoScreen_OpensOverTheThreeWalls_WithTheKitsBarsAndRows" classname="TileStories.Tests.ComponentsLevelSceneTests" runstate="Runnable" seed="1990512689" result="Passed" start-time="2026-12-19 04:14:20Z" end-time="2026-12-19 04:14:24Z" duration="4.342150" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="8178" name="DemoPagesGalleryTests" fullname="TileStories.Tests.DemoPagesGalleryTests" classname="TileStories.Tests.DemoPagesGalleryTests" runstate="Runnable" testcasecount="4" result="Failed" site="Child" start-time="2026-12-19 04:14:24Z" end-time="2026-12-19 04:18:37Z" duration="252.365573" total="4" passed="3" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Services" />
+            </properties>
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="ParameterizedMethod" id="8182" name="Prints_KitAudit" fullname="TileStories.Tests.DemoPagesGalleryTests.Prints_KitAudit" classname="TileStories.Tests.DemoPagesGalleryTests" runstate="Explicit" testcasecount="3" result="Passed" start-time="2026-12-19 04:14:24Z" end-time="2026-12-19 04:18:32Z" duration="248.232244" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <test-case id="8179" name="Prints_KitAudit(&quot;before&quot;)" fullname="TileStories.Tests.DemoPagesGalleryTests.Prints_KitAudit(&quot;before&quot;)" methodname="Prints_KitAudit" classname="TileStories.Tests.DemoPagesGalleryTests" runstate="Runnable" seed="1294428920" result="Passed" start-time="2026-12-19 04:14:24Z" end-time="2026-12-19 04:16:06Z" duration="101.821626" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Words] no word file holds the key 'Light': the key is shown
+[Words] no word file holds the key 'M': the key is shown
+]]></output>
+              </test-case>
+              <test-case id="8180" name="Prints_KitAudit(&quot;after&quot;)" fullname="TileStories.Tests.DemoPagesGalleryTests.Prints_KitAudit(&quot;after&quot;)" methodname="Prints_KitAudit" classname="TileStories.Tests.DemoPagesGalleryTests" runstate="Runnable" seed="1453997941" result="Passed" start-time="2026-12-19 04:16:06Z" end-time="2026-12-19 04:17:50Z" duration="104.293609" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="8181" name="Prints_KitAudit(&quot;demo&quot;)" fullname="TileStories.Tests.DemoPagesGalleryTests.Prints_KitAudit(&quot;demo&quot;)" methodname="Prints_KitAudit" classname="TileStories.Tests.DemoPagesGalleryTests" runstate="Runnable" seed="633912776" result="Passed" start-time="2026-12-19 04:17:50Z" end-time="2026-12-19 04:18:32Z" duration="42.032090" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="8183" name="SubRowFrame_TheLightCloseSitsOnTheLine_ARealTapClosesTheRow" fullname="TileStories.Tests.DemoPagesGalleryTests.SubRowFrame_TheLightCloseSitsOnTheLine_ARealTapClosesTheRow" methodname="SubRowFrame_TheLightCloseSitsOnTheLine_ARealTapClosesTheRow" classname="TileStories.Tests.DemoPagesGalleryTests" runstate="Runnable" seed="793353671" result="Failed" start-time="2026-12-19 04:18:32Z" end-time="2026-12-19 04:18:37Z" duration="4.110212" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  premium light: its ring the line's ink at the row's alpha (DC-89, d06)
+  Expected: 0.55000001192092896d +/- 0.019999999552965164d
+  But was:  0.0d
+]]></message>
+                <stack-trace><![CDATA[at TileStories.Tests.DemoPagesGalleryTests+<SubRowFrame_TheLightCloseSitsOnTheLine_ARealTapClosesTheRow>d__5.MoveNext () [0x00345] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Services\Tests\PlayMode\DemoPagesGalleryTests.cs:97
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="8201" name="GlobalsGalleryTests" fullname="TileStories.Tests.GlobalsGalleryTests" classname="TileStories.Tests.GlobalsGalleryTests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-19 04:18:37Z" end-time="2026-12-19 04:25:34Z" duration="417.518185" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Services" />
+            </properties>
+            <test-case id="8206" name="Prints_EveryPage" fullname="TileStories.Tests.GlobalsGalleryTests.Prints_EveryPage" methodname="Prints_EveryPage" classname="TileStories.Tests.GlobalsGalleryTests" runstate="Explicit" seed="1126876028" result="Passed" start-time="2026-12-19 04:18:37Z" end-time="2026-12-19 04:20:22Z" duration="104.940097" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[U-CL K3a] kit_premium_light_phone.png kit_premium_dark_phone.png kit_playful_light_phone.png kit_playful_dark_phone.png start_premium_light_phone.png start_premium_dark_phone.png start_playful_light_phone.png start_playful_dark_phone.png hello_premium_light_phone.png hello_premium_dark_phone.png hello_playful_light_phone.png hello_playful_dark_phone.png choose_premium_light_phone.png choose_premium_dark_phone.png choose_playful_light_phone.png choose_playful_dark_phone.png consent_premium_light_phone.png consent_premium_dark_phone.png consent_playful_light_phone.png consent_playful_dark_phone.png controls_premium_light_phone.png controls_premium_dark_phone.png controls_playful_light_phone.png controls_playful_dark_phone.png lists_premium_light_phone.png lists_premium_dark_phone.png lists_playful_light_phone.png lists_playful_dark_phone.png talk_premium_light_phone.png talk_premium_dark_phone.png talk_playful_light_phone.png talk_playful_dark_phone.png overlays_premium_light_phone.png overlays_premium_dark_phone.png overlays_playful_light_phone.png overlays_playful_dark_phone.png media_premium_light_phone.png media_premium_dark_phone.png media_playful_light_phone.png media_playful_dark_phone.png downloads_premium_light_phone.png downloads_premium_dark_phone.png downloads_playful_light_phone.png downloads_playful_dark_phone.png guardian_premium_light_phone.png guardian_premium_dark_phone.png guardian_playful_light_phone.png guardian_playful_dark_phone.png assent_premium_light_phone.png assent_premium_dark_phone.png assent_playful_light_phone.png assent_playful_dark_phone.png camera_premium_light_phone.png camera_premium_dark_phone.png camera_playful_light_phone.png camera_playful_dark_phone.png cameraoff_premium_light_phone.png cameraoff_premium_dark_phone.png cameraoff_playful_light_phone.png cameraoff_playful_dark_phone.png effects_premium_light_phone.png effects_premium_dark_phone.png effects_playful_light_phone.png effects_playful_dark_phone.png nav_premium_light_phone.png nav_premium_dark_phone.png nav_playful_light_phone.png nav_playful_dark_phone.png fields_premium_light_phone.png fields_premium_dark_phone.png fields_playful_light_phone.png fields_playful_dark_phone.png states_premium_light_phone.png states_premium_dark_phone.png states_playful_light_phone.png states_playful_dark_phone.png avatar_premium_light_phone.png avatar_premium_dark_phone.png avatar_playful_light_phone.png avatar_playful_dark_phone.png recorder_premium_light_phone.png recorder_premium_dark_phone.png recorder_playful_light_phone.png recorder_playful_dark_phone.png read_premium_light_phone.png read_premium_dark_phone.png read_playful_light_phone.png read_playful_dark_phone.png pagebars_premium_light_phone.png pagebars_premium_dark_phone.png pagebars_playful_light_phone.png pagebars_playful_dark_phone.png pagemarks_premium_light_phone.png pagemarks_premium_dark_phone.png pagemarks_playful_light_phone.png pagemarks_playful_dark_phone.png mediacontrols_premium_light_phone.png mediacontrols_premium_dark_phone.png mediacontrols_playful_light_phone.png mediacontrols_playful_dark_phone.png sheet_premium_light_phone.png sheet_premium_dark_phone.png sheet_playful_light_phone.png sheet_playful_dark_phone.png timeline_premium_light_phone.png timeline_premium_dark_phone.png timeline_playful_light_phone.png timeline_playful_dark_phone.png explore_premium_light_phone.png explore_premium_dark_phone.png explore_playful_light_phone.png explore_playful_dark_phone.png tplsheet_premium_light_phone.png tplsheet_premium_dark_phone.png tplsheet_playful_light_phone.png tplsheet_playful_dark_phone.png tplfull_premium_light_phone.png tplfull_premium_dark_phone.png tplfull_playful_light_phone.png tplfull_playful_dark_phone.png tpllist_premium_light_phone.png tpllist_premium_dark_phone.png tpllist_playful_light_phone.png tpllist_playful_dark_phone.png tplform_premium_light_phone.png tplform_premium_dark_phone.png tplform_playful_light_phone.png tplform_playful_dark_phone.png tplar_premium_light_phone.png tplar_premium_dark_phone.png tplar_playful_light_phone.png tplar_playful_dark_phone.png marks_premium_light_phone.png marks_premium_dark_phone.png marks_playful_light_phone.png marks_playful_dark_phone.png demov11card_premium_light_phone.png demov11card_premium_dark_phone.png demov11card_playful_light_phone.png demov11card_playful_dark_phone.png demov11chat_premium_light_phone.png demov11chat_premium_dark_phone.png demov11chat_playful_light_phone.png demov11chat_playful_dark_phone.png demov11cta_premium_light_phone.png demov11cta_premium_dark_phone.png demov11cta_playful_light_phone.png demov11cta_playful_dark_phone.png demov12item_premium_light_phone.png demov12item_premium_dark_phone.png demov12item_playful_light_phone.png demov12item_playful_dark_phone.png demov12alerts_premium_light_phone.png demov12alerts_premium_dark_phone.png demov12alerts_playful_light_phone.png demov12alerts_playful_dark_phone.png demov12controls_premium_light_phone.png demov12controls_premium_dark_phone.png demov12controls_playful_light_phone.png demov12controls_playful_dark_phone.png demov12cards_premium_light_phone.png demov12cards_premium_dark_phone.png demov12cards_playful_light_phone.png demov12cards_playful_dark_phone.png demov12cardbar_premium_light_phone.png demov12cardbar_premium_dark_phone.png demov12cardbar_playful_light_phone.png demov12cardbar_playful_dark_phone.png demov12homebar_premium_light_phone.png demov12homebar_premium_dark_phone.png demov12homebar_playful_light_phone.png demov12homebar_playful_dark_phone.png demov12subrow_premium_light_phone.png demov12subrow_premium_dark_phone.png demov12subrow_playful_light_phone.png demov12subrow_playful_dark_phone.png demov12media1_premium_light_phone.png demov12media1_premium_dark_phone.png demov12media1_playful_light_phone.png demov12media1_playful_dark_phone.png demov12media2_premium_light_phone.png demov12media2_premium_dark_phone.png demov12media2_playful_light_phone.png demov12media2_playful_dark_phone.png demov12ontap_premium_light_phone.png demov12ontap_premium_dark_phone.png demov12ontap_playful_light_phone.png demov12ontap_playful_dark_phone.png demov12parts_premium_light_phone.png demov12parts_premium_dark_phone.png demov12parts_playful_light_phone.png demov12parts_playful_dark_phone.png demosub1_premium_light_phone.png demosub1_premium_dark_phone.png demosub1_playful_light_phone.png demosub1_playful_dark_phone.png demosub1b_premium_light_phone.png demosub1b_premium_dark_phone.png demosub1b_playful_light_phone.png demosub1b_playful_dark_phone.png demolevel1_premium_light_phone.png demolevel1_premium_dark_phone.png demolevel1_playful_light_phone.png demolevel1_playful_dark_phone.png demolevel1sun_premium_light_phone.png demolevel1sun_premium_dark_phone.png demolevel1sun_playful_light_phone.png demolevel1sun_playful_dark_phone.png demolevel1dark_premium_light_phone.png demolevel1dark_premium_dark_phone.png demolevel1dark_playful_light_phone.png demolevel1dark_playful_dark_phone.png demolevel2_premium_light_phone.png demolevel2_premium_dark_phone.png demolevel2_playful_light_phone.png demolevel2_playful_dark_phone.png demolevel2sun_premium_light_phone.png demolevel2sun_premium_dark_phone.png demolevel2sun_playful_light_phone.png demolevel2sun_playful_dark_phone.png demolevel2dark_premium_light_phone.png demolevel2dark_premium_dark_phone.png demolevel2dark_playful_light_phone.png demolevel2dark_playful_dark_phone.png demolevel3_premium_light_phone.png demolevel3_premium_dark_phone.png demolevel3_playful_light_phone.png demolevel3_playful_dark_phone.png demolevel3sun_premium_light_phone.png demolevel3sun_premium_dark_phone.png demolevel3sun_playful_light_phone.png demolevel3sun_playful_dark_phone.png demolevel3dark_premium_light_phone.png demolevel3dark_premium_dark_phone.png demolevel3dark_playful_light_phone.png demolevel3dark_playful_dark_phone.png demodiscstates_premium_light_phone.png demodiscstates_premium_dark_phone.png demodiscstates_playful_light_phone.png demodiscstates_playful_dark_phone.png demolevel4_premium_light_phone.png demolevel4_premium_dark_phone.png demolevel4_playful_light_phone.png demolevel4_playful_dark_phone.png demolevel4sun_premium_light_phone.png demolevel4sun_premium_dark_phone.png demolevel4sun_playful_light_phone.png demolevel4sun_playful_dark_phone.png demolevel4dark_premium_light_phone.png demolevel4dark_premium_dark_phone.png demolevel4dark_playful_light_phone.png demolevel4dark_playful_dark_phone.png democomponents_premium_light_phone.png democomponents_premium_dark_phone.png democomponents_playful_light_phone.png democomponents_playful_dark_phone.png 
+]]></output>
+            </test-case>
+            <test-case id="8207" name="Prints_FramePages" fullname="TileStories.Tests.GlobalsGalleryTests.Prints_FramePages" methodname="Prints_FramePages" classname="TileStories.Tests.GlobalsGalleryTests" runstate="Explicit" seed="671720663" result="Passed" start-time="2026-12-19 04:20:22Z" end-time="2026-12-19 04:21:08Z" duration="46.047381" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[U-CL K4] start_premium_light_phone.png start_premium_dark_phone.png start_playful_light_phone.png start_playful_dark_phone.png hello_premium_light_phone.png hello_premium_dark_phone.png hello_playful_light_phone.png hello_playful_dark_phone.png consent_premium_light_phone.png consent_premium_dark_phone.png consent_playful_light_phone.png consent_playful_dark_phone.png guardian_premium_light_phone.png guardian_premium_dark_phone.png guardian_playful_light_phone.png guardian_playful_dark_phone.png choose_premium_light_phone.png choose_premium_dark_phone.png choose_playful_light_phone.png choose_playful_dark_phone.png camera_premium_light_phone.png camera_premium_dark_phone.png camera_playful_light_phone.png camera_playful_dark_phone.png cameraoff_premium_light_phone.png cameraoff_premium_dark_phone.png cameraoff_playful_light_phone.png cameraoff_playful_dark_phone.png explore_premium_light_phone.png explore_premium_dark_phone.png explore_playful_light_phone.png explore_playful_dark_phone.png start_premium_light_phone_land.png start_premium_dark_phone_land.png start_playful_light_phone_land.png start_playful_dark_phone_land.png hello_premium_light_phone_land.png hello_premium_dark_phone_land.png hello_playful_light_phone_land.png hello_playful_dark_phone_land.png consent_premium_light_phone_land.png consent_premium_dark_phone_land.png consent_playful_light_phone_land.png consent_playful_dark_phone_land.png guardian_premium_light_phone_land.png guardian_premium_dark_phone_land.png guardian_playful_light_phone_land.png guardian_playful_dark_phone_land.png choose_premium_light_phone_land.png choose_premium_dark_phone_land.png choose_playful_light_phone_land.png choose_playful_dark_phone_land.png camera_premium_light_phone_land.png camera_premium_dark_phone_land.png camera_playful_light_phone_land.png camera_playful_dark_phone_land.png cameraoff_premium_light_phone_land.png cameraoff_premium_dark_phone_land.png cameraoff_playful_light_phone_land.png cameraoff_playful_dark_phone_land.png explore_premium_light_phone_land.png explore_premium_dark_phone_land.png explore_playful_light_phone_land.png explore_playful_dark_phone_land.png start_premium_light_tablet.png start_premium_dark_tablet.png start_playful_light_tablet.png start_playful_dark_tablet.png hello_premium_light_tablet.png hello_premium_dark_tablet.png hello_playful_light_tablet.png hello_playful_dark_tablet.png consent_premium_light_tablet.png consent_premium_dark_tablet.png consent_playful_light_tablet.png consent_playful_dark_tablet.png guardian_premium_light_tablet.png guardian_premium_dark_tablet.png guardian_playful_light_tablet.png guardian_playful_dark_tablet.png choose_premium_light_tablet.png choose_premium_dark_tablet.png choose_playful_light_tablet.png choose_playful_dark_tablet.png camera_premium_light_tablet.png camera_premium_dark_tablet.png camera_playful_light_tablet.png camera_playful_dark_tablet.png cameraoff_premium_light_tablet.png cameraoff_premium_dark_tablet.png cameraoff_playful_light_tablet.png cameraoff_playful_dark_tablet.png explore_premium_light_tablet.png explore_premium_dark_tablet.png explore_playful_light_tablet.png explore_playful_dark_tablet.png start_premium_light_tablet_land.png start_premium_dark_tablet_land.png start_playful_light_tablet_land.png start_playful_dark_tablet_land.png hello_premium_light_tablet_land.png hello_premium_dark_tablet_land.png hello_playful_light_tablet_land.png hello_playful_dark_tablet_land.png consent_premium_light_tablet_land.png consent_premium_dark_tablet_land.png consent_playful_light_tablet_land.png consent_playful_dark_tablet_land.png guardian_premium_light_tablet_land.png guardian_premium_dark_tablet_land.png guardian_playful_light_tablet_land.png guardian_playful_dark_tablet_land.png choose_premium_light_tablet_land.png choose_premium_dark_tablet_land.png choose_playful_light_tablet_land.png choose_playful_dark_tablet_land.png camera_premium_light_tablet_land.png camera_premium_dark_tablet_land.png camera_playful_light_tablet_land.png camera_playful_dark_tablet_land.png cameraoff_premium_light_tablet_land.png cameraoff_premium_dark_tablet_land.png cameraoff_playful_light_tablet_land.png cameraoff_playful_dark_tablet_land.png explore_premium_light_tablet_land.png explore_premium_dark_tablet_land.png explore_playful_light_tablet_land.png explore_playful_dark_tablet_land.png sheet_premium_light_phone.png sheet_premium_dark_phone.png sheet_playful_light_phone.png sheet_playful_dark_phone.png pagebars_premium_light_phone.png pagebars_premium_dark_phone.png pagebars_playful_light_phone.png pagebars_playful_dark_phone.png demov12item_premium_light_phone.png demov12item_premium_dark_phone.png demov12item_playful_light_phone.png demov12item_playful_dark_phone.png demov12media1_premium_light_phone.png demov12media1_premium_dark_phone.png demov12media1_playful_light_phone.png demov12media1_playful_dark_phone.png 
+]]></output>
+            </test-case>
+            <test-case id="8202" name="Prints_GlobalsPage" fullname="TileStories.Tests.GlobalsGalleryTests.Prints_GlobalsPage" methodname="Prints_GlobalsPage" classname="TileStories.Tests.GlobalsGalleryTests" runstate="Explicit" seed="1022594712" result="Passed" start-time="2026-12-19 04:21:08Z" end-time="2026-12-19 04:21:41Z" duration="32.998188" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[U-AT3a] kit_premium_light_phone.png kit_premium_dark_phone.png kit_playful_light_phone.png kit_playful_dark_phone.png nav_premium_light_phone.png nav_premium_dark_phone.png nav_playful_light_phone.png nav_playful_dark_phone.png pagemarks_premium_light_phone.png pagemarks_premium_dark_phone.png pagemarks_playful_light_phone.png pagemarks_playful_dark_phone.png states_premium_light_phone.png states_premium_dark_phone.png states_playful_light_phone.png states_playful_dark_phone.png lists_premium_light_phone.png lists_premium_dark_phone.png lists_playful_light_phone.png lists_playful_dark_phone.png mediacontrols_premium_light_phone.png mediacontrols_premium_dark_phone.png mediacontrols_playful_light_phone.png mediacontrols_playful_dark_phone.png avatar_premium_light_phone.png avatar_premium_dark_phone.png avatar_playful_light_phone.png avatar_playful_dark_phone.png hello_premium_light_phone.png hello_premium_dark_phone.png hello_playful_light_phone.png hello_playful_dark_phone.png choose_premium_light_phone.png choose_premium_dark_phone.png choose_playful_light_phone.png choose_playful_dark_phone.png consent_premium_light_phone.png consent_premium_dark_phone.png consent_playful_light_phone.png consent_playful_dark_phone.png assent_premium_light_phone.png assent_premium_dark_phone.png assent_playful_light_phone.png assent_playful_dark_phone.png 
+]]></output>
+            </test-case>
+            <test-case id="8205" name="Prints_HeadPages" fullname="TileStories.Tests.GlobalsGalleryTests.Prints_HeadPages" methodname="Prints_HeadPages" classname="TileStories.Tests.GlobalsGalleryTests" runstate="Explicit" seed="2027773820" result="Passed" start-time="2026-12-19 04:21:41Z" end-time="2026-12-19 04:22:10Z" duration="29.095756" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[U-CL K2] pagebars_premium_light_phone.png pagebars_premium_dark_phone.png pagebars_playful_light_phone.png pagebars_playful_dark_phone.png kit_premium_light_phone.png kit_premium_dark_phone.png kit_playful_light_phone.png kit_playful_dark_phone.png sheet_premium_light_phone.png sheet_premium_dark_phone.png sheet_playful_light_phone.png sheet_playful_dark_phone.png overlays_premium_light_phone.png overlays_premium_dark_phone.png overlays_playful_light_phone.png overlays_playful_dark_phone.png demov12media1_premium_light_phone.png demov12media1_premium_dark_phone.png demov12media1_playful_light_phone.png demov12media1_playful_dark_phone.png demov12item_premium_light_phone.png demov12item_premium_dark_phone.png demov12item_playful_light_phone.png demov12item_playful_dark_phone.png demov11card_premium_light_phone.png demov11card_premium_dark_phone.png demov11card_playful_light_phone.png demov11card_playful_dark_phone.png demov12controls_premium_light_phone.png demov12controls_premium_dark_phone.png demov12controls_playful_light_phone.png demov12controls_playful_dark_phone.png avatar_premium_light_phone.png avatar_premium_dark_phone.png avatar_playful_light_phone.png avatar_playful_dark_phone.png 
+]]></output>
+            </test-case>
+            <test-case id="8208" name="Prints_K4fPages" fullname="TileStories.Tests.GlobalsGalleryTests.Prints_K4fPages" methodname="Prints_K4fPages" classname="TileStories.Tests.GlobalsGalleryTests" runstate="Explicit" seed="1978211396" result="Passed" start-time="2026-12-19 04:22:10Z" end-time="2026-12-19 04:22:25Z" duration="15.508372" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[U-CL K4f] kit_premium_light_phone.png kit_premium_dark_phone.png kit_playful_light_phone.png kit_playful_dark_phone.png timeline_premium_light_phone.png timeline_premium_dark_phone.png timeline_playful_light_phone.png timeline_playful_dark_phone.png 
+]]></output>
+            </test-case>
+            <test-case id="8210" name="Prints_K5Pages" fullname="TileStories.Tests.GlobalsGalleryTests.Prints_K5Pages" methodname="Prints_K5Pages" classname="TileStories.Tests.GlobalsGalleryTests" runstate="Explicit" seed="2054960196" result="Passed" start-time="2026-12-19 04:22:25Z" end-time="2026-12-19 04:22:56Z" duration="30.411817" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[U-CL K5] marks_premium_light_phone.png marks_premium_dark_phone.png marks_playful_light_phone.png marks_playful_dark_phone.png kit_premium_light_phone.png kit_premium_dark_phone.png kit_playful_light_phone.png kit_playful_dark_phone.png lists_premium_light_phone.png lists_premium_dark_phone.png lists_playful_light_phone.png lists_playful_dark_phone.png media_premium_light_phone.png media_premium_dark_phone.png media_playful_light_phone.png media_playful_dark_phone.png nav_premium_light_phone.png nav_premium_dark_phone.png nav_playful_light_phone.png nav_playful_dark_phone.png mediacontrols_premium_light_phone.png mediacontrols_premium_dark_phone.png mediacontrols_playful_light_phone.png mediacontrols_playful_dark_phone.png timeline_premium_light_phone.png timeline_premium_dark_phone.png timeline_playful_light_phone.png timeline_playful_dark_phone.png avatar_premium_light_phone.png avatar_premium_dark_phone.png avatar_playful_light_phone.png avatar_playful_dark_phone.png fields_premium_light_phone.png fields_premium_dark_phone.png fields_playful_light_phone.png fields_playful_dark_phone.png 
+]]></output>
+            </test-case>
+            <test-case id="8211" name="Prints_K7Pages" fullname="TileStories.Tests.GlobalsGalleryTests.Prints_K7Pages" methodname="Prints_K7Pages" classname="TileStories.Tests.GlobalsGalleryTests" runstate="Explicit" seed="1256752520" result="Passed" start-time="2026-12-19 04:22:56Z" end-time="2026-12-19 04:23:33Z" duration="37.413834" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[U-CL K7] media_premium_light_phone.png media_premium_dark_phone.png media_playful_light_phone.png media_playful_dark_phone.png mediacontrols_premium_light_phone.png mediacontrols_premium_dark_phone.png mediacontrols_playful_light_phone.png mediacontrols_playful_dark_phone.png marks_premium_light_phone.png marks_premium_dark_phone.png marks_playful_light_phone.png marks_playful_dark_phone.png timeline_premium_light_phone.png timeline_premium_dark_phone.png timeline_playful_light_phone.png timeline_playful_dark_phone.png controls_premium_light_phone.png controls_premium_dark_phone.png controls_playful_light_phone.png controls_playful_dark_phone.png states_premium_light_phone.png states_premium_dark_phone.png states_playful_light_phone.png states_playful_dark_phone.png lists_premium_light_phone.png lists_premium_dark_phone.png lists_playful_light_phone.png lists_playful_dark_phone.png nav_premium_light_phone.png nav_premium_dark_phone.png nav_playful_light_phone.png nav_playful_dark_phone.png kit_premium_light_phone.png kit_premium_dark_phone.png kit_playful_light_phone.png kit_playful_dark_phone.png talk_premium_light_phone.png talk_premium_dark_phone.png talk_playful_light_phone.png talk_playful_dark_phone.png pagemarks_premium_light_phone.png pagemarks_premium_dark_phone.png pagemarks_playful_light_phone.png pagemarks_playful_dark_phone.png cameraoff_premium_light_phone.png cameraoff_premium_dark_phone.png cameraoff_playful_light_phone.png cameraoff_playful_dark_phone.png demov12media1_premium_light_phone.png demov12media1_premium_dark_phone.png demov12media1_playful_light_phone.png demov12media1_playful_dark_phone.png demov12item_premium_light_phone.png demov12item_premium_dark_phone.png demov12item_playful_light_phone.png demov12item_playful_dark_phone.png demov11card_premium_light_phone.png demov11card_premium_dark_phone.png demov11card_playful_light_phone.png demov11card_playful_dark_phone.png 
+]]></output>
+            </test-case>
+            <test-case id="8212" name="Prints_K8Pages" fullname="TileStories.Tests.GlobalsGalleryTests.Prints_K8Pages" methodname="Prints_K8Pages" classname="TileStories.Tests.GlobalsGalleryTests" runstate="Explicit" seed="1479848130" result="Passed" start-time="2026-12-19 04:23:33Z" end-time="2026-12-19 04:24:06Z" duration="32.943512" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[U-CL K8] kit_premium_light_phone.png kit_premium_dark_phone.png kit_playful_light_phone.png kit_playful_dark_phone.png mediacontrols_premium_light_phone.png mediacontrols_premium_dark_phone.png mediacontrols_playful_light_phone.png mediacontrols_playful_dark_phone.png marks_premium_light_phone.png marks_premium_dark_phone.png marks_playful_light_phone.png marks_playful_dark_phone.png nav_premium_light_phone.png nav_premium_dark_phone.png nav_playful_light_phone.png nav_playful_dark_phone.png talk_premium_light_phone.png talk_premium_dark_phone.png talk_playful_light_phone.png talk_playful_dark_phone.png lists_premium_light_phone.png lists_premium_dark_phone.png lists_playful_light_phone.png lists_playful_dark_phone.png cameraoff_premium_light_phone.png cameraoff_premium_dark_phone.png cameraoff_playful_light_phone.png cameraoff_playful_dark_phone.png explore_premium_light_phone.png explore_premium_dark_phone.png explore_playful_light_phone.png explore_playful_dark_phone.png pagemarks_premium_light_phone.png pagemarks_premium_dark_phone.png pagemarks_playful_light_phone.png pagemarks_playful_dark_phone.png states_premium_light_phone.png states_premium_dark_phone.png states_playful_light_phone.png states_playful_dark_phone.png controls_premium_light_phone.png controls_premium_dark_phone.png controls_playful_light_phone.png controls_playful_dark_phone.png hello_premium_light_phone.png hello_premium_dark_phone.png hello_playful_light_phone.png hello_playful_dark_phone.png choose_premium_light_phone.png choose_premium_dark_phone.png choose_playful_light_phone.png choose_playful_dark_phone.png demov11card_premium_light_phone.png demov11card_premium_dark_phone.png demov11card_playful_light_phone.png demov11card_playful_dark_phone.png 
+]]></output>
+            </test-case>
+            <test-case id="8214" name="Prints_K9aHalo" fullname="TileStories.Tests.GlobalsGalleryTests.Prints_K9aHalo" methodname="Prints_K9aHalo" classname="TileStories.Tests.GlobalsGalleryTests" runstate="Explicit" seed="1472980047" result="Passed" start-time="2026-12-19 04:24:06Z" end-time="2026-12-19 04:24:15Z" duration="9.282031" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="8213" name="Prints_K9aTokenValues" fullname="TileStories.Tests.GlobalsGalleryTests.Prints_K9aTokenValues" methodname="Prints_K9aTokenValues" classname="TileStories.Tests.GlobalsGalleryTests" runstate="Explicit" seed="439870905" result="Passed" start-time="2026-12-19 04:24:15Z" end-time="2026-12-19 04:24:20Z" duration="4.547732" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Trying to read custom property --ts-chevron-light-face value as Float while parsed type is Color
+Trying to read custom property --ts-compare-line value as Float while parsed type is Dimension
+Trying to read custom property --ts-compare-line value as Color while parsed type is Dimension
+Trying to read custom property --ts-dock-grab-zone value as Float while parsed type is Dimension
+Trying to read custom property --ts-dock-grab-zone value as Color while parsed type is Dimension
+Trying to read custom property --ts-dock-grabber-height value as Float while parsed type is Dimension
+Trying to read custom property --ts-dock-grabber-height value as Color while parsed type is Dimension
+Trying to read custom property --ts-dock-head-gap value as Float while parsed type is Dimension
+Trying to read custom property --ts-dock-head-gap value as Color while parsed type is Dimension
+Trying to read custom property --ts-dock-progress value as Float while parsed type is Dimension
+Trying to read custom property --ts-dock-progress value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-disc value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-disc value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-gap value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-gap value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-grid value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-grid value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-hole-at value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-hole-at value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-1 value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-1 value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-1-line value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-1-line value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-2 value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-2 value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-3 value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-3 value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-line value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-line value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-tile value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-tile value as Color while parsed type is Dimension
+Trying to read custom property --ts-itembar-gap value as Float while parsed type is Dimension
+Trying to read custom property --ts-itembar-gap value as Color while parsed type is Dimension
+Trying to read custom property --ts-itembar-ring value as Float while parsed type is Dimension
+Trying to read custom property --ts-itembar-ring value as Color while parsed type is Dimension
+Trying to read custom property --ts-itembar-ring-gap value as Float while parsed type is Dimension
+Trying to read custom property --ts-itembar-ring-gap value as Color while parsed type is Dimension
+Trying to read custom property --ts-itembar-thumb value as Float while parsed type is Dimension
+Trying to read custom property --ts-itembar-thumb value as Color while parsed type is Dimension
+Trying to read custom property --ts-itembar-thumb-radius value as Float while parsed type is Dimension
+Trying to read custom property --ts-itembar-thumb-radius value as Color while parsed type is Dimension
+Trying to read custom property --ts-media-tile-wide-cover value as Float while parsed type is Dimension
+Trying to read custom property --ts-media-tile-wide-cover value as Color while parsed type is Dimension
+Trying to read custom property --ts-media-tile-wide-row value as Float while parsed type is Dimension
+Trying to read custom property --ts-media-tile-wide-row value as Color while parsed type is Dimension
+Trying to read custom property --ts-navbar-disc-icon-filled value as Float while parsed type is Dimension
+Trying to read custom property --ts-navbar-disc-icon-filled value as Color while parsed type is Dimension
+Trying to read custom property --ts-navbar-disc-icon-raised value as Float while parsed type is Dimension
+Trying to read custom property --ts-navbar-disc-icon-raised value as Color while parsed type is Dimension
+Trying to read custom property --ts-navbar-icon value as Float while parsed type is Dimension
+Trying to read custom property --ts-navbar-icon value as Color while parsed type is Dimension
+Trying to read custom property --ts-navbar-pad value as Float while parsed type is Dimension
+Trying to read custom property --ts-navbar-pad value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge-icon value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge-icon value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge-radius value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge-radius value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge-shift value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge-shift value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker-radius value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker-radius value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker-ring value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker-ring value as Color while parsed type is Dimension
+Trying to read custom property --ts-scroll-close-lift value as Float while parsed type is Dimension
+Trying to read custom property --ts-scroll-close-lift value as Color while parsed type is Dimension
+Trying to read custom property --ts-scrub-band value as Float while parsed type is Dimension
+Trying to read custom property --ts-scrub-band value as Color while parsed type is Dimension
+Trying to read custom property --ts-scrub-clear value as Float while parsed type is Dimension
+Trying to read custom property --ts-scrub-clear value as Color while parsed type is Dimension
+Trying to read custom property --ts-subrow-close-lift value as Float while parsed type is Dimension
+Trying to read custom property --ts-subrow-close-lift value as Color while parsed type is Dimension
+Trying to read custom property --ts-subrow-head-halo-pull value as Float while parsed type is Dimension
+Trying to read custom property --ts-subrow-head-halo-pull value as Color while parsed type is Dimension
+Trying to read custom property --ts-subrow-head-halo-room value as Float while parsed type is Dimension
+Trying to read custom property --ts-subrow-head-halo-room value as Color while parsed type is Dimension
+Trying to read custom property --ts-subrow-kind-gap value as Float while parsed type is Dimension
+Trying to read custom property --ts-subrow-kind-gap value as Color while parsed type is Dimension
+Trying to read custom property --ts-subrow-kind-side value as Float while parsed type is Dimension
+Trying to read custom property --ts-subrow-kind-side value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-cell value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-cell value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-marker value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-marker value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-now value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-now value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-now-at value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-now-at value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-rail value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-rail value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-rail-left value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-rail-left value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-ring-top value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-ring-top value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-tag value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-tag value as Color while parsed type is Dimension
+Trying to read custom property --ts-progress-time-names value as Float while parsed type is Dimension
+Trying to read custom property --ts-progress-time-names value as Color while parsed type is Dimension
+Trying to read custom property --ts-progress-time-knob value as Float while parsed type is Dimension
+Trying to read custom property --ts-progress-time-knob value as Color while parsed type is Dimension
+Trying to read custom property --ts-progress-time-mark value as Float while parsed type is Dimension
+Trying to read custom property --ts-progress-time-mark value as Color while parsed type is Dimension
+Trying to read custom property --ts-text-halo-blur value as Float while parsed type is Dimension
+Trying to read custom property --ts-text-halo-blur value as Color while parsed type is Dimension
+Trying to read custom property --ts-text-halo-close-width value as Float while parsed type is Dimension
+Trying to read custom property --ts-text-halo-close-width value as Color while parsed type is Dimension
+Trying to read custom property --ts-text-halo-drop value as Float while parsed type is Dimension
+Trying to read custom property --ts-text-halo-drop value as Color while parsed type is Dimension
+Trying to read custom property --ts-avatar-icon-ink value as Float while parsed type is Color
+Trying to read custom property --ts-cta-lift value as Float while parsed type is Dimension
+Trying to read custom property --ts-cta-lift value as Color while parsed type is Dimension
+Trying to read custom property --ts-tilt-celebrate value as Float while parsed type is Dimension
+Trying to read custom property --ts-tilt-celebrate value as Color while parsed type is Dimension
+Trying to read custom property --ts-tilt-frame value as Float while parsed type is Dimension
+Trying to read custom property --ts-tilt-frame value as Color while parsed type is Dimension
+Trying to read custom property --ts-tilt-tape value as Float while parsed type is Dimension
+Trying to read custom property --ts-tilt-tape value as Color while parsed type is Dimension
+Trying to read custom property --ts-tilt-hill value as Float while parsed type is Dimension
+Trying to read custom property --ts-tilt-hill value as Color while parsed type is Dimension
+Trying to read custom property --ts-tilt-tile-odd value as Float while parsed type is Dimension
+Trying to read custom property --ts-tilt-tile-odd value as Color while parsed type is Dimension
+Trying to read custom property --ts-tilt-tile-even value as Float while parsed type is Dimension
+Trying to read custom property --ts-tilt-tile-even value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-fly-x value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-fly-x value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-fly-y value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-fly-y value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-fly-turn value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-fly-turn value as Color while parsed type is Dimension
+Trying to read custom property --ts-media-fill-blur value as Float while parsed type is Dimension
+Trying to read custom property --ts-media-fill-blur value as Color while parsed type is Dimension
+Trying to read custom property --chevron-face value as Float while parsed type is Color
+Trying to read custom property --chevron-face value as Float while parsed type is Color
+Trying to read custom property --chevron-face value as Float while parsed type is Color
+Trying to read custom property --loader-beat value as Float while parsed type is Dimension
+Trying to read custom property --loader-beat value as Color while parsed type is Dimension
+Trying to read custom property --loader-beat value as Float while parsed type is Dimension
+Trying to read custom property --loader-beat value as Color while parsed type is Dimension
+Trying to read custom property --ts-chevron-light-face value as Float while parsed type is Color
+Trying to read custom property --ts-compare-line value as Float while parsed type is Dimension
+Trying to read custom property --ts-compare-line value as Color while parsed type is Dimension
+Trying to read custom property --ts-dock-grab-zone value as Float while parsed type is Dimension
+Trying to read custom property --ts-dock-grab-zone value as Color while parsed type is Dimension
+Trying to read custom property --ts-dock-grabber-height value as Float while parsed type is Dimension
+Trying to read custom property --ts-dock-grabber-height value as Color while parsed type is Dimension
+Trying to read custom property --ts-dock-head-gap value as Float while parsed type is Dimension
+Trying to read custom property --ts-dock-head-gap value as Color while parsed type is Dimension
+Trying to read custom property --ts-dock-progress value as Float while parsed type is Dimension
+Trying to read custom property --ts-dock-progress value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-disc value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-disc value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-gap value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-gap value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-grid value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-grid value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-hole-at value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-hole-at value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-1 value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-1 value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-1-line value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-1-line value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-2 value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-2 value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-3 value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-3 value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-line value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-line value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-tile value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-tile value as Color while parsed type is Dimension
+Trying to read custom property --ts-itembar-gap value as Float while parsed type is Dimension
+Trying to read custom property --ts-itembar-gap value as Color while parsed type is Dimension
+Trying to read custom property --ts-itembar-ring value as Float while parsed type is Dimension
+Trying to read custom property --ts-itembar-ring value as Color while parsed type is Dimension
+Trying to read custom property --ts-itembar-ring-gap value as Float while parsed type is Dimension
+Trying to read custom property --ts-itembar-ring-gap value as Color while parsed type is Dimension
+Trying to read custom property --ts-itembar-thumb value as Float while parsed type is Dimension
+Trying to read custom property --ts-itembar-thumb value as Color while parsed type is Dimension
+Trying to read custom property --ts-itembar-thumb-radius value as Float while parsed type is Dimension
+Trying to read custom property --ts-itembar-thumb-radius value as Color while parsed type is Dimension
+Trying to read custom property --ts-media-tile-wide-cover value as Float while parsed type is Dimension
+Trying to read custom property --ts-media-tile-wide-cover value as Color while parsed type is Dimension
+Trying to read custom property --ts-media-tile-wide-row value as Float while parsed type is Dimension
+Trying to read custom property --ts-media-tile-wide-row value as Color while parsed type is Dimension
+Trying to read custom property --ts-navbar-disc-icon-filled value as Float while parsed type is Dimension
+Trying to read custom property --ts-navbar-disc-icon-filled value as Color while parsed type is Dimension
+Trying to read custom property --ts-navbar-disc-icon-raised value as Float while parsed type is Dimension
+Trying to read custom property --ts-navbar-disc-icon-raised value as Color while parsed type is Dimension
+Trying to read custom property --ts-navbar-icon value as Float while parsed type is Dimension
+Trying to read custom property --ts-navbar-icon value as Color while parsed type is Dimension
+Trying to read custom property --ts-navbar-pad value as Float while parsed type is Dimension
+Trying to read custom property --ts-navbar-pad value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge-icon value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge-icon value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge-radius value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge-radius value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge-shift value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge-shift value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker-radius value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker-radius value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker-ring value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker-ring value as Color while parsed type is Dimension
+Trying to read custom property --ts-scroll-close-lift value as Float while parsed type is Dimension
+Trying to read custom property --ts-scroll-close-lift value as Color while parsed type is Dimension
+Trying to read custom property --ts-scrub-band value as Float while parsed type is Dimension
+Trying to read custom property --ts-scrub-band value as Color while parsed type is Dimension
+Trying to read custom property --ts-scrub-clear value as Float while parsed type is Dimension
+Trying to read custom property --ts-scrub-clear value as Color while parsed type is Dimension
+Trying to read custom property --ts-subrow-close-lift value as Float while parsed type is Dimension
+Trying to read custom property --ts-subrow-close-lift value as Color while parsed type is Dimension
+Trying to read custom property --ts-subrow-head-halo-pull value as Float while parsed type is Dimension
+Trying to read custom property --ts-subrow-head-halo-pull value as Color while parsed type is Dimension
+Trying to read custom property --ts-subrow-head-halo-room value as Float while parsed type is Dimension
+Trying to read custom property --ts-subrow-head-halo-room value as Color while parsed type is Dimension
+Trying to read custom property --ts-subrow-kind-gap value as Float while parsed type is Dimension
+Trying to read custom property --ts-subrow-kind-gap value as Color while parsed type is Dimension
+Trying to read custom property --ts-subrow-kind-side value as Float while parsed type is Dimension
+Trying to read custom property --ts-subrow-kind-side value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-cell value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-cell value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-marker value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-marker value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-now value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-now value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-now-at value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-now-at value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-rail value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-rail value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-rail-left value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-rail-left value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-ring-top value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-ring-top value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-tag value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-tag value as Color while parsed type is Dimension
+Trying to read custom property --ts-progress-time-names value as Float while parsed type is Dimension
+Trying to read custom property --ts-progress-time-names value as Color while parsed type is Dimension
+Trying to read custom property --ts-progress-time-knob value as Float while parsed type is Dimension
+Trying to read custom property --ts-progress-time-knob value as Color while parsed type is Dimension
+Trying to read custom property --ts-progress-time-mark value as Float while parsed type is Dimension
+Trying to read custom property --ts-progress-time-mark value as Color while parsed type is Dimension
+Trying to read custom property --ts-text-halo-blur value as Float while parsed type is Dimension
+Trying to read custom property --ts-text-halo-blur value as Color while parsed type is Dimension
+Trying to read custom property --ts-text-halo-close-width value as Float while parsed type is Dimension
+Trying to read custom property --ts-text-halo-close-width value as Color while parsed type is Dimension
+Trying to read custom property --ts-text-halo-drop value as Float while parsed type is Dimension
+Trying to read custom property --ts-text-halo-drop value as Color while parsed type is Dimension
+Trying to read custom property --ts-avatar-icon-ink value as Float while parsed type is Color
+Trying to read custom property --ts-cta-lift value as Float while parsed type is Dimension
+Trying to read custom property --ts-cta-lift value as Color while parsed type is Dimension
+Trying to read custom property --ts-tilt-celebrate value as Float while parsed type is Dimension
+Trying to read custom property --ts-tilt-celebrate value as Color while parsed type is Dimension
+Trying to read custom property --ts-tilt-frame value as Float while parsed type is Dimension
+Trying to read custom property --ts-tilt-frame value as Color while parsed type is Dimension
+Trying to read custom property --ts-tilt-tape value as Float while parsed type is Dimension
+Trying to read custom property --ts-tilt-tape value as Color while parsed type is Dimension
+Trying to read custom property --ts-tilt-hill value as Float while parsed type is Dimension
+Trying to read custom property --ts-tilt-hill value as Color while parsed type is Dimension
+Trying to read custom property --ts-tilt-tile-odd value as Float while parsed type is Dimension
+Trying to read custom property --ts-tilt-tile-odd value as Color while parsed type is Dimension
+Trying to read custom property --ts-tilt-tile-even value as Float while parsed type is Dimension
+Trying to read custom property --ts-tilt-tile-even value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-fly-x value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-fly-x value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-fly-y value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-fly-y value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-fly-turn value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-fly-turn value as Color while parsed type is Dimension
+Trying to read custom property --ts-media-fill-blur value as Float while parsed type is Dimension
+Trying to read custom property --ts-media-fill-blur value as Color while parsed type is Dimension
+Trying to read custom property --chevron-face value as Float while parsed type is Color
+Trying to read custom property --chevron-face value as Float while parsed type is Color
+Trying to read custom property --chevron-face value as Float while parsed type is Color
+Trying to read custom property --loader-beat value as Float while parsed type is Dimension
+Trying to read custom property --loader-beat value as Color while parsed type is Dimension
+Trying to read custom property --loader-beat value as Float while parsed type is Dimension
+Trying to read custom property --loader-beat value as Color while parsed type is Dimension
+Trying to read custom property --ts-chevron-light-face value as Float while parsed type is Color
+Trying to read custom property --ts-compare-line value as Float while parsed type is Dimension
+Trying to read custom property --ts-compare-line value as Color while parsed type is Dimension
+Trying to read custom property --ts-dock-grab-zone value as Float while parsed type is Dimension
+Trying to read custom property --ts-dock-grab-zone value as Color while parsed type is Dimension
+Trying to read custom property --ts-dock-grabber-height value as Float while parsed type is Dimension
+Trying to read custom property --ts-dock-grabber-height value as Color while parsed type is Dimension
+Trying to read custom property --ts-dock-head-gap value as Float while parsed type is Dimension
+Trying to read custom property --ts-dock-head-gap value as Color while parsed type is Dimension
+Trying to read custom property --ts-dock-progress value as Float while parsed type is Dimension
+Trying to read custom property --ts-dock-progress value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-disc value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-disc value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-gap value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-gap value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-grid value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-grid value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-hole-at value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-hole-at value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-1 value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-1 value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-1-line value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-1-line value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-2 value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-2 value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-3 value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-3 value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-line value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-line value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-tile value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-tile value as Color while parsed type is Dimension
+Trying to read custom property --ts-itembar-gap value as Float while parsed type is Dimension
+Trying to read custom property --ts-itembar-gap value as Color while parsed type is Dimension
+Trying to read custom property --ts-itembar-ring value as Float while parsed type is Dimension
+Trying to read custom property --ts-itembar-ring value as Color while parsed type is Dimension
+Trying to read custom property --ts-itembar-ring-gap value as Float while parsed type is Dimension
+Trying to read custom property --ts-itembar-ring-gap value as Color while parsed type is Dimension
+Trying to read custom property --ts-itembar-thumb value as Float while parsed type is Dimension
+Trying to read custom property --ts-itembar-thumb value as Color while parsed type is Dimension
+Trying to read custom property --ts-itembar-thumb-radius value as Float while parsed type is Dimension
+Trying to read custom property --ts-itembar-thumb-radius value as Color while parsed type is Dimension
+Trying to read custom property --ts-media-tile-wide-cover value as Float while parsed type is Dimension
+Trying to read custom property --ts-media-tile-wide-cover value as Color while parsed type is Dimension
+Trying to read custom property --ts-media-tile-wide-row value as Float while parsed type is Dimension
+Trying to read custom property --ts-media-tile-wide-row value as Color while parsed type is Dimension
+Trying to read custom property --ts-navbar-disc-icon-filled value as Float while parsed type is Dimension
+Trying to read custom property --ts-navbar-disc-icon-filled value as Color while parsed type is Dimension
+Trying to read custom property --ts-navbar-disc-icon-raised value as Float while parsed type is Dimension
+Trying to read custom property --ts-navbar-disc-icon-raised value as Color while parsed type is Dimension
+Trying to read custom property --ts-navbar-icon value as Float while parsed type is Dimension
+Trying to read custom property --ts-navbar-icon value as Color while parsed type is Dimension
+Trying to read custom property --ts-navbar-pad value as Float while parsed type is Dimension
+Trying to read custom property --ts-navbar-pad value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge-icon value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge-icon value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge-radius value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge-radius value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge-shift value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge-shift value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker-radius value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker-radius value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker-ring value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker-ring value as Color while parsed type is Dimension
+Trying to read custom property --ts-scroll-close-lift value as Float while parsed type is Dimension
+Trying to read custom property --ts-scroll-close-lift value as Color while parsed type is Dimension
+Trying to read custom property --ts-scrub-band value as Float while parsed type is Dimension
+Trying to read custom property --ts-scrub-band value as Color while parsed type is Dimension
+Trying to read custom property --ts-scrub-clear value as Float while parsed type is Dimension
+Trying to read custom property --ts-scrub-clear value as Color while parsed type is Dimension
+Trying to read custom property --ts-subrow-close-lift value as Float while parsed type is Dimension
+Trying to read custom property --ts-subrow-close-lift value as Color while parsed type is Dimension
+Trying to read custom property --ts-subrow-head-halo-pull value as Float while parsed type is Dimension
+Trying to read custom property --ts-subrow-head-halo-pull value as Color while parsed type is Dimension
+Trying to read custom property --ts-subrow-head-halo-room value as Float while parsed type is Dimension
+Trying to read custom property --ts-subrow-head-halo-room value as Color while parsed type is Dimension
+Trying to read custom property --ts-subrow-kind-gap value as Float while parsed type is Dimension
+Trying to read custom property --ts-subrow-kind-gap value as Color while parsed type is Dimension
+Trying to read custom property --ts-subrow-kind-side value as Float while parsed type is Dimension
+Trying to read custom property --ts-subrow-kind-side value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-cell value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-cell value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-marker value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-marker value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-now value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-now value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-now-at value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-now-at value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-rail value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-rail value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-rail-left value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-rail-left value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-ring-top value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-ring-top value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-tag value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-tag value as Color while parsed type is Dimension
+Trying to read custom property --ts-progress-time-names value as Float while parsed type is Dimension
+Trying to read custom property --ts-progress-time-names value as Color while parsed type is Dimension
+Trying to read custom property --ts-progress-time-knob value as Float while parsed type is Dimension
+Trying to read custom property --ts-progress-time-knob value as Color while parsed type is Dimension
+Trying to read custom property --ts-progress-time-mark value as Float while parsed type is Dimension
+Trying to read custom property --ts-progress-time-mark value as Color while parsed type is Dimension
+Trying to read custom property --ts-text-halo-blur value as Float while parsed type is Dimension
+Trying to read custom property --ts-text-halo-blur value as Color while parsed type is Dimension
+Trying to read custom property --ts-text-halo-close-width value as Float while parsed type is Dimension
+Trying to read custom property --ts-text-halo-close-width value as Color while parsed type is Dimension
+Trying to read custom property --ts-text-halo-drop value as Float while parsed type is Dimension
+Trying to read custom property --ts-text-halo-drop value as Color while parsed type is Dimension
+Trying to read custom property --ts-avatar-icon-ink value as Float while parsed type is Color
+Trying to read custom property --ts-cta-lift value as Float while parsed type is Dimension
+Trying to read custom property --ts-cta-lift value as Color while parsed type is Dimension
+Trying to read custom property --ts-tilt-celebrate value as Float while parsed type is Dimension
+Trying to read custom property --ts-tilt-celebrate value as Color while parsed type is Dimension
+Trying to read custom property --ts-tilt-frame value as Float while parsed type is Dimension
+Trying to read custom property --ts-tilt-frame value as Color while parsed type is Dimension
+Trying to read custom property --ts-tilt-tape value as Float while parsed type is Dimension
+Trying to read custom property --ts-tilt-tape value as Color while parsed type is Dimension
+Trying to read custom property --ts-tilt-hill value as Float while parsed type is Dimension
+Trying to read custom property --ts-tilt-hill value as Color while parsed type is Dimension
+Trying to read custom property --ts-tilt-tile-odd value as Float while parsed type is Dimension
+Trying to read custom property --ts-tilt-tile-odd value as Color while parsed type is Dimension
+Trying to read custom property --ts-tilt-tile-even value as Float while parsed type is Dimension
+Trying to read custom property --ts-tilt-tile-even value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-fly-x value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-fly-x value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-fly-y value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-fly-y value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-fly-turn value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-fly-turn value as Color while parsed type is Dimension
+Trying to read custom property --ts-media-fill-blur value as Float while parsed type is Dimension
+Trying to read custom property --ts-media-fill-blur value as Color while parsed type is Dimension
+Trying to read custom property --chevron-face value as Float while parsed type is Color
+Trying to read custom property --chevron-face value as Float while parsed type is Color
+Trying to read custom property --chevron-face value as Float while parsed type is Color
+Trying to read custom property --loader-beat value as Float while parsed type is Dimension
+Trying to read custom property --loader-beat value as Color while parsed type is Dimension
+Trying to read custom property --loader-beat value as Float while parsed type is Dimension
+Trying to read custom property --loader-beat value as Color while parsed type is Dimension
+Trying to read custom property --ts-chevron-light-face value as Float while parsed type is Color
+Trying to read custom property --ts-compare-line value as Float while parsed type is Dimension
+Trying to read custom property --ts-compare-line value as Color while parsed type is Dimension
+Trying to read custom property --ts-dock-grab-zone value as Float while parsed type is Dimension
+Trying to read custom property --ts-dock-grab-zone value as Color while parsed type is Dimension
+Trying to read custom property --ts-dock-grabber-height value as Float while parsed type is Dimension
+Trying to read custom property --ts-dock-grabber-height value as Color while parsed type is Dimension
+Trying to read custom property --ts-dock-head-gap value as Float while parsed type is Dimension
+Trying to read custom property --ts-dock-head-gap value as Color while parsed type is Dimension
+Trying to read custom property --ts-dock-progress value as Float while parsed type is Dimension
+Trying to read custom property --ts-dock-progress value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-disc value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-disc value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-gap value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-gap value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-grid value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-grid value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-hole-at value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-hole-at value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-1 value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-1 value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-1-line value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-1-line value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-2 value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-2 value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-3 value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-3 value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-line value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-line value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-tile value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-tile value as Color while parsed type is Dimension
+Trying to read custom property --ts-itembar-gap value as Float while parsed type is Dimension
+Trying to read custom property --ts-itembar-gap value as Color while parsed type is Dimension
+Trying to read custom property --ts-itembar-ring value as Float while parsed type is Dimension
+Trying to read custom property --ts-itembar-ring value as Color while parsed type is Dimension
+Trying to read custom property --ts-itembar-ring-gap value as Float while parsed type is Dimension
+Trying to read custom property --ts-itembar-ring-gap value as Color while parsed type is Dimension
+Trying to read custom property --ts-itembar-thumb value as Float while parsed type is Dimension
+Trying to read custom property --ts-itembar-thumb value as Color while parsed type is Dimension
+Trying to read custom property --ts-itembar-thumb-radius value as Float while parsed type is Dimension
+Trying to read custom property --ts-itembar-thumb-radius value as Color while parsed type is Dimension
+Trying to read custom property --ts-media-tile-wide-cover value as Float while parsed type is Dimension
+Trying to read custom property --ts-media-tile-wide-cover value as Color while parsed type is Dimension
+Trying to read custom property --ts-media-tile-wide-row value as Float while parsed type is Dimension
+Trying to read custom property --ts-media-tile-wide-row value as Color while parsed type is Dimension
+Trying to read custom property --ts-navbar-disc-icon-filled value as Float while parsed type is Dimension
+Trying to read custom property --ts-navbar-disc-icon-filled value as Color while parsed type is Dimension
+Trying to read custom property --ts-navbar-disc-icon-raised value as Float while parsed type is Dimension
+Trying to read custom property --ts-navbar-disc-icon-raised value as Color while parsed type is Dimension
+Trying to read custom property --ts-navbar-icon value as Float while parsed type is Dimension
+Trying to read custom property --ts-navbar-icon value as Color while parsed type is Dimension
+Trying to read custom property --ts-navbar-pad value as Float while parsed type is Dimension
+Trying to read custom property --ts-navbar-pad value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge-icon value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge-icon value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge-radius value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge-radius value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge-shift value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge-shift value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker-radius value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker-radius value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker-ring value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker-ring value as Color while parsed type is Dimension
+Trying to read custom property --ts-scroll-close-lift value as Float while parsed type is Dimension
+Trying to read custom property --ts-scroll-close-lift value as Color while parsed type is Dimension
+Trying to read custom property --ts-scrub-band value as Float while parsed type is Dimension
+Trying to read custom property --ts-scrub-band value as Color while parsed type is Dimension
+Trying to read custom property --ts-scrub-clear value as Float while parsed type is Dimension
+Trying to read custom property --ts-scrub-clear value as Color while parsed type is Dimension
+Trying to read custom property --ts-subrow-close-lift value as Float while parsed type is Dimension
+Trying to read custom property --ts-subrow-close-lift value as Color while parsed type is Dimension
+Trying to read custom property --ts-subrow-head-halo-pull value as Float while parsed type is Dimension
+Trying to read custom property --ts-subrow-head-halo-pull value as Color while parsed type is Dimension
+Trying to read custom property --ts-subrow-head-halo-room value as Float while parsed type is Dimension
+Trying to read custom property --ts-subrow-head-halo-room value as Color while parsed type is Dimension
+Trying to read custom property --ts-subrow-kind-gap value as Float while parsed type is Dimension
+Trying to read custom property --ts-subrow-kind-gap value as Color while parsed type is Dimension
+Trying to read custom property --ts-subrow-kind-side value as Float while parsed type is Dimension
+Trying to read custom property --ts-subrow-kind-side value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-cell value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-cell value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-marker value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-marker value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-now value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-now value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-now-at value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-now-at value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-rail value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-rail value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-rail-left value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-rail-left value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-ring-top value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-ring-top value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-tag value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-tag value as Color while parsed type is Dimension
+Trying to read custom property --ts-progress-time-names value as Float while parsed type is Dimension
+Trying to read custom property --ts-progress-time-names value as Color while parsed type is Dimension
+Trying to read custom property --ts-progress-time-knob value as Float while parsed type is Dimension
+Trying to read custom property --ts-progress-time-knob value as Color while parsed type is Dimension
+Trying to read custom property --ts-progress-time-mark value as Float while parsed type is Dimension
+Trying to read custom property --ts-progress-time-mark value as Color while parsed type is Dimension
+Trying to read custom property --ts-text-halo-blur value as Float while parsed type is Dimension
+Trying to read custom property --ts-text-halo-blur value as Color while parsed type is Dimension
+Trying to read custom property --ts-text-halo-close-width value as Float while parsed type is Dimension
+Trying to read custom property --ts-text-halo-close-width value as Color while parsed type is Dimension
+Trying to read custom property --ts-text-halo-drop value as Float while parsed type is Dimension
+Trying to read custom property --ts-text-halo-drop value as Color while parsed type is Dimension
+Trying to read custom property --ts-avatar-icon-ink value as Float while parsed type is Color
+Trying to read custom property --ts-cta-lift value as Float while parsed type is Dimension
+Trying to read custom property --ts-cta-lift value as Color while parsed type is Dimension
+Trying to read custom property --ts-tilt-celebrate value as Float while parsed type is Dimension
+Trying to read custom property --ts-tilt-celebrate value as Color while parsed type is Dimension
+Trying to read custom property --ts-tilt-frame value as Float while parsed type is Dimension
+Trying to read custom property --ts-tilt-frame value as Color while parsed type is Dimension
+Trying to read custom property --ts-tilt-tape value as Float while parsed type is Dimension
+Trying to read custom property --ts-tilt-tape value as Color while parsed type is Dimension
+Trying to read custom property --ts-tilt-hill value as Float while parsed type is Dimension
+Trying to read custom property --ts-tilt-hill value as Color while parsed type is Dimension
+Trying to read custom property --ts-tilt-tile-odd value as Float while parsed type is Dimension
+Trying to read custom property --ts-tilt-tile-odd value as Color while parsed type is Dimension
+Trying to read custom property --ts-tilt-tile-even value as Float while parsed type is Dimension
+Trying to read custom property --ts-tilt-tile-even value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-fly-x value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-fly-x value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-fly-y value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-fly-y value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-fly-turn value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-fly-turn value as Color while parsed type is Dimension
+Trying to read custom property --ts-media-fill-blur value as Float while parsed type is Dimension
+Trying to read custom property --ts-media-fill-blur value as Color while parsed type is Dimension
+Trying to read custom property --chevron-face value as Float while parsed type is Color
+Trying to read custom property --chevron-face value as Float while parsed type is Color
+Trying to read custom property --chevron-face value as Float while parsed type is Color
+Trying to read custom property --loader-beat value as Float while parsed type is Dimension
+Trying to read custom property --loader-beat value as Color while parsed type is Dimension
+Trying to read custom property --loader-beat value as Float while parsed type is Dimension
+Trying to read custom property --loader-beat value as Color while parsed type is Dimension
+Trying to read custom property --ts-chevron-light-face value as Float while parsed type is Color
+Trying to read custom property --ts-compare-line value as Float while parsed type is Dimension
+Trying to read custom property --ts-compare-line value as Color while parsed type is Dimension
+Trying to read custom property --ts-dock-grab-zone value as Float while parsed type is Dimension
+Trying to read custom property --ts-dock-grab-zone value as Color while parsed type is Dimension
+Trying to read custom property --ts-dock-grabber-height value as Float while parsed type is Dimension
+Trying to read custom property --ts-dock-grabber-height value as Color while parsed type is Dimension
+Trying to read custom property --ts-dock-head-gap value as Float while parsed type is Dimension
+Trying to read custom property --ts-dock-head-gap value as Color while parsed type is Dimension
+Trying to read custom property --ts-dock-progress value as Float while parsed type is Dimension
+Trying to read custom property --ts-dock-progress value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-disc value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-disc value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-gap value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-gap value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-grid value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-grid value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-hole-at value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-hole-at value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-1 value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-1 value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-1-line value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-1-line value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-2 value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-2 value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-3 value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-3 value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-line value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-line value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-tile value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-tile value as Color while parsed type is Dimension
+Trying to read custom property --ts-itembar-gap value as Float while parsed type is Dimension
+Trying to read custom property --ts-itembar-gap value as Color while parsed type is Dimension
+Trying to read custom property --ts-itembar-ring value as Float while parsed type is Dimension
+Trying to read custom property --ts-itembar-ring value as Color while parsed type is Dimension
+Trying to read custom property --ts-itembar-ring-gap value as Float while parsed type is Dimension
+Trying to read custom property --ts-itembar-ring-gap value as Color while parsed type is Dimension
+Trying to read custom property --ts-itembar-thumb value as Float while parsed type is Dimension
+Trying to read custom property --ts-itembar-thumb value as Color while parsed type is Dimension
+Trying to read custom property --ts-itembar-thumb-radius value as Float while parsed type is Dimension
+Trying to read custom property --ts-itembar-thumb-radius value as Color while parsed type is Dimension
+Trying to read custom property --ts-media-tile-wide-cover value as Float while parsed type is Dimension
+Trying to read custom property --ts-media-tile-wide-cover value as Color while parsed type is Dimension
+Trying to read custom property --ts-media-tile-wide-row value as Float while parsed type is Dimension
+Trying to read custom property --ts-media-tile-wide-row value as Color while parsed type is Dimension
+Trying to read custom property --ts-navbar-disc-icon-filled value as Float while parsed type is Dimension
+Trying to read custom property --ts-navbar-disc-icon-filled value as Color while parsed type is Dimension
+Trying to read custom property --ts-navbar-disc-icon-raised value as Float while parsed type is Dimension
+Trying to read custom property --ts-navbar-disc-icon-raised value as Color while parsed type is Dimension
+Trying to read custom property --ts-navbar-icon value as Float while parsed type is Dimension
+Trying to read custom property --ts-navbar-icon value as Color while parsed type is Dimension
+Trying to read custom property --ts-navbar-pad value as Float while parsed type is Dimension
+Trying to read custom property --ts-navbar-pad value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge-icon value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge-icon value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge-radius value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge-radius value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge-shift value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge-shift value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker-radius value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker-radius value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker-ring value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker-ring value as Color while parsed type is Dimension
+Trying to read custom property --ts-scroll-close-lift value as Float while parsed type is Dimension
+Trying to read custom property --ts-scroll-close-lift value as Color while parsed type is Dimension
+Trying to read custom property --ts-scrub-band value as Float while parsed type is Dimension
+Trying to read custom property --ts-scrub-band value as Color while parsed type is Dimension
+Trying to read custom property --ts-scrub-clear value as Float while parsed type is Dimension
+Trying to read custom property --ts-scrub-clear value as Color while parsed type is Dimension
+Trying to read custom property --ts-subrow-close-lift value as Float while parsed type is Dimension
+Trying to read custom property --ts-subrow-close-lift value as Color while parsed type is Dimension
+Trying to read custom property --ts-subrow-head-halo-pull value as Float while parsed type is Dimension
+Trying to read custom property --ts-subrow-head-halo-pull value as Color while parsed type is Dimension
+Trying to read custom property --ts-subrow-head-halo-room value as Float while parsed type is Dimension
+Trying to read custom property --ts-subrow-head-halo-room value as Color while parsed type is Dimension
+Trying to read custom property --ts-subrow-kind-gap value as Float while parsed type is Dimension
+Trying to read custom property --ts-subrow-kind-gap value as Color while parsed type is Dimension
+Trying to read custom property --ts-subrow-kind-side value as Float while parsed type is Dimension
+Trying to read custom property --ts-subrow-kind-side value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-cell value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-cell value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-marker value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-marker value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-now value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-now value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-now-at value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-now-at value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-rail value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-rail value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-rail-left value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-rail-left value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-ring-top value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-ring-top value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-tag value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-tag value as Color while parsed type is Dimension
+Trying to read custom property --ts-progress-time-names value as Float while parsed type is Dimension
+Trying to read custom property --ts-progress-time-names value as Color while parsed type is Dimension
+Trying to read custom property --ts-progress-time-knob value as Float while parsed type is Dimension
+Trying to read custom property --ts-progress-time-knob value as Color while parsed type is Dimension
+Trying to read custom property --ts-progress-time-mark value as Float while parsed type is Dimension
+Trying to read custom property --ts-progress-time-mark value as Color while parsed type is Dimension
+Trying to read custom property --ts-text-halo-blur value as Float while parsed type is Dimension
+Trying to read custom property --ts-text-halo-blur value as Color while parsed type is Dimension
+Trying to read custom property --ts-text-halo-close-width value as Float while parsed type is Dimension
+Trying to read custom property --ts-text-halo-close-width value as Color while parsed type is Dimension
+Trying to read custom property --ts-text-halo-drop value as Float while parsed type is Dimension
+Trying to read custom property --ts-text-halo-drop value as Color while parsed type is Dimension
+Trying to read custom property --ts-avatar-icon-ink value as Float while parsed type is Color
+Trying to read custom property --ts-cta-lift value as Float while parsed type is Dimension
+Trying to read custom property --ts-cta-lift value as Color while parsed type is Dimension
+Trying to read custom property --ts-tilt-celebrate value as Float while parsed type is Dimension
+Trying to read custom property --ts-tilt-celebrate value as Color while parsed type is Dimension
+Trying to read custom property --ts-tilt-frame value as Float while parsed type is Dimension
+Trying to read custom property --ts-tilt-frame value as Color while parsed type is Dimension
+Trying to read custom property --ts-tilt-tape value as Float while parsed type is Dimension
+Trying to read custom property --ts-tilt-tape value as Color while parsed type is Dimension
+Trying to read custom property --ts-tilt-hill value as Float while parsed type is Dimension
+Trying to read custom property --ts-tilt-hill value as Color while parsed type is Dimension
+Trying to read custom property --ts-tilt-tile-odd value as Float while parsed type is Dimension
+Trying to read custom property --ts-tilt-tile-odd value as Color while parsed type is Dimension
+Trying to read custom property --ts-tilt-tile-even value as Float while parsed type is Dimension
+Trying to read custom property --ts-tilt-tile-even value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-fly-x value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-fly-x value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-fly-y value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-fly-y value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-fly-turn value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-fly-turn value as Color while parsed type is Dimension
+Trying to read custom property --ts-media-fill-blur value as Float while parsed type is Dimension
+Trying to read custom property --ts-media-fill-blur value as Color while parsed type is Dimension
+Trying to read custom property --chevron-face value as Float while parsed type is Color
+Trying to read custom property --chevron-face value as Float while parsed type is Color
+Trying to read custom property --chevron-face value as Float while parsed type is Color
+Trying to read custom property --loader-beat value as Float while parsed type is Dimension
+Trying to read custom property --loader-beat value as Color while parsed type is Dimension
+Trying to read custom property --loader-beat value as Float while parsed type is Dimension
+Trying to read custom property --loader-beat value as Color while parsed type is Dimension
+Trying to read custom property --ts-chevron-light-face value as Float while parsed type is Color
+Trying to read custom property --ts-compare-line value as Float while parsed type is Dimension
+Trying to read custom property --ts-compare-line value as Color while parsed type is Dimension
+Trying to read custom property --ts-dock-grab-zone value as Float while parsed type is Dimension
+Trying to read custom property --ts-dock-grab-zone value as Color while parsed type is Dimension
+Trying to read custom property --ts-dock-grabber-height value as Float while parsed type is Dimension
+Trying to read custom property --ts-dock-grabber-height value as Color while parsed type is Dimension
+Trying to read custom property --ts-dock-head-gap value as Float while parsed type is Dimension
+Trying to read custom property --ts-dock-head-gap value as Color while parsed type is Dimension
+Trying to read custom property --ts-dock-progress value as Float while parsed type is Dimension
+Trying to read custom property --ts-dock-progress value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-disc value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-disc value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-gap value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-gap value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-grid value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-grid value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-hole-at value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-hole-at value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-1 value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-1 value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-1-line value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-1-line value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-2 value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-2 value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-3 value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-3 value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-line value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-line value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-tile value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-tile value as Color while parsed type is Dimension
+Trying to read custom property --ts-itembar-gap value as Float while parsed type is Dimension
+Trying to read custom property --ts-itembar-gap value as Color while parsed type is Dimension
+Trying to read custom property --ts-itembar-ring value as Float while parsed type is Dimension
+Trying to read custom property --ts-itembar-ring value as Color while parsed type is Dimension
+Trying to read custom property --ts-itembar-ring-gap value as Float while parsed type is Dimension
+Trying to read custom property --ts-itembar-ring-gap value as Color while parsed type is Dimension
+Trying to read custom property --ts-itembar-thumb value as Float while parsed type is Dimension
+Trying to read custom property --ts-itembar-thumb value as Color while parsed type is Dimension
+Trying to read custom property --ts-itembar-thumb-radius value as Float while parsed type is Dimension
+Trying to read custom property --ts-itembar-thumb-radius value as Color while parsed type is Dimension
+Trying to read custom property --ts-media-tile-wide-cover value as Float while parsed type is Dimension
+Trying to read custom property --ts-media-tile-wide-cover value as Color while parsed type is Dimension
+Trying to read custom property --ts-media-tile-wide-row value as Float while parsed type is Dimension
+Trying to read custom property --ts-media-tile-wide-row value as Color while parsed type is Dimension
+Trying to read custom property --ts-navbar-disc-icon-filled value as Float while parsed type is Dimension
+Trying to read custom property --ts-navbar-disc-icon-filled value as Color while parsed type is Dimension
+Trying to read custom property --ts-navbar-disc-icon-raised value as Float while parsed type is Dimension
+Trying to read custom property --ts-navbar-disc-icon-raised value as Color while parsed type is Dimension
+Trying to read custom property --ts-navbar-icon value as Float while parsed type is Dimension
+Trying to read custom property --ts-navbar-icon value as Color while parsed type is Dimension
+Trying to read custom property --ts-navbar-pad value as Float while parsed type is Dimension
+Trying to read custom property --ts-navbar-pad value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge-icon value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge-icon value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge-radius value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge-radius value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge-shift value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge-shift value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker-radius value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker-radius value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker-ring value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker-ring value as Color while parsed type is Dimension
+Trying to read custom property --ts-scroll-close-lift value as Float while parsed type is Dimension
+Trying to read custom property --ts-scroll-close-lift value as Color while parsed type is Dimension
+Trying to read custom property --ts-scrub-band value as Float while parsed type is Dimension
+Trying to read custom property --ts-scrub-band value as Color while parsed type is Dimension
+Trying to read custom property --ts-scrub-clear value as Float while parsed type is Dimension
+Trying to read custom property --ts-scrub-clear value as Color while parsed type is Dimension
+Trying to read custom property --ts-subrow-close-lift value as Float while parsed type is Dimension
+Trying to read custom property --ts-subrow-close-lift value as Color while parsed type is Dimension
+Trying to read custom property --ts-subrow-head-halo-pull value as Float while parsed type is Dimension
+Trying to read custom property --ts-subrow-head-halo-pull value as Color while parsed type is Dimension
+Trying to read custom property --ts-subrow-head-halo-room value as Float while parsed type is Dimension
+Trying to read custom property --ts-subrow-head-halo-room value as Color while parsed type is Dimension
+Trying to read custom property --ts-subrow-kind-gap value as Float while parsed type is Dimension
+Trying to read custom property --ts-subrow-kind-gap value as Color while parsed type is Dimension
+Trying to read custom property --ts-subrow-kind-side value as Float while parsed type is Dimension
+Trying to read custom property --ts-subrow-kind-side value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-cell value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-cell value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-marker value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-marker value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-now value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-now value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-now-at value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-now-at value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-rail value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-rail value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-rail-left value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-rail-left value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-ring-top value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-ring-top value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-tag value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-tag value as Color while parsed type is Dimension
+Trying to read custom property --ts-progress-time-names value as Float while parsed type is Dimension
+Trying to read custom property --ts-progress-time-names value as Color while parsed type is Dimension
+Trying to read custom property --ts-progress-time-knob value as Float while parsed type is Dimension
+Trying to read custom property --ts-progress-time-knob value as Color while parsed type is Dimension
+Trying to read custom property --ts-progress-time-mark value as Float while parsed type is Dimension
+Trying to read custom property --ts-progress-time-mark value as Color while parsed type is Dimension
+Trying to read custom property --ts-text-halo-blur value as Float while parsed type is Dimension
+Trying to read custom property --ts-text-halo-blur value as Color while parsed type is Dimension
+Trying to read custom property --ts-text-halo-close-width value as Float while parsed type is Dimension
+Trying to read custom property --ts-text-halo-close-width value as Color while parsed type is Dimension
+Trying to read custom property --ts-text-halo-drop value as Float while parsed type is Dimension
+Trying to read custom property --ts-text-halo-drop value as Color while parsed type is Dimension
+Trying to read custom property --ts-avatar-icon-ink value as Float while parsed type is Color
+Trying to read custom property --ts-cta-lift value as Float while parsed type is Dimension
+Trying to read custom property --ts-cta-lift value as Color while parsed type is Dimension
+Trying to read custom property --ts-tilt-celebrate value as Float while parsed type is Dimension
+Trying to read custom property --ts-tilt-celebrate value as Color while parsed type is Dimension
+Trying to read custom property --ts-tilt-frame value as Float while parsed type is Dimension
+Trying to read custom property --ts-tilt-frame value as Color while parsed type is Dimension
+Trying to read custom property --ts-tilt-tape value as Float while parsed type is Dimension
+Trying to read custom property --ts-tilt-tape value as Color while parsed type is Dimension
+Trying to read custom property --ts-tilt-hill value as Float while parsed type is Dimension
+Trying to read custom property --ts-tilt-hill value as Color while parsed type is Dimension
+Trying to read custom property --ts-tilt-tile-odd value as Float while parsed type is Dimension
+Trying to read custom property --ts-tilt-tile-odd value as Color while parsed type is Dimension
+Trying to read custom property --ts-tilt-tile-even value as Float while parsed type is Dimension
+Trying to read custom property --ts-tilt-tile-even value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-fly-x value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-fly-x value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-fly-y value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-fly-y value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-fly-turn value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-fly-turn value as Color while parsed type is Dimension
+Trying to read custom property --ts-media-fill-blur value as Float while parsed type is Dimension
+Trying to read custom property --ts-media-fill-blur value as Color while parsed type is Dimension
+Trying to read custom property --chevron-face value as Float while parsed type is Color
+Trying to read custom property --chevron-face value as Float while parsed type is Color
+Trying to read custom property --chevron-face value as Float while parsed type is Color
+Trying to read custom property --loader-beat value as Float while parsed type is Dimension
+Trying to read custom property --loader-beat value as Color while parsed type is Dimension
+Trying to read custom property --loader-beat value as Float while parsed type is Dimension
+Trying to read custom property --loader-beat value as Color while parsed type is Dimension
+Trying to read custom property --ts-chevron-light-face value as Float while parsed type is Color
+Trying to read custom property --ts-compare-line value as Float while parsed type is Dimension
+Trying to read custom property --ts-compare-line value as Color while parsed type is Dimension
+Trying to read custom property --ts-dock-grab-zone value as Float while parsed type is Dimension
+Trying to read custom property --ts-dock-grab-zone value as Color while parsed type is Dimension
+Trying to read custom property --ts-dock-grabber-height value as Float while parsed type is Dimension
+Trying to read custom property --ts-dock-grabber-height value as Color while parsed type is Dimension
+Trying to read custom property --ts-dock-head-gap value as Float while parsed type is Dimension
+Trying to read custom property --ts-dock-head-gap value as Color while parsed type is Dimension
+Trying to read custom property --ts-dock-progress value as Float while parsed type is Dimension
+Trying to read custom property --ts-dock-progress value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-disc value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-disc value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-gap value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-gap value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-grid value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-grid value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-hole-at value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-hole-at value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-1 value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-1 value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-1-line value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-1-line value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-2 value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-2 value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-3 value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-3 value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-line value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-ring-line value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-tile value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-tile value as Color while parsed type is Dimension
+Trying to read custom property --ts-itembar-gap value as Float while parsed type is Dimension
+Trying to read custom property --ts-itembar-gap value as Color while parsed type is Dimension
+Trying to read custom property --ts-itembar-ring value as Float while parsed type is Dimension
+Trying to read custom property --ts-itembar-ring value as Color while parsed type is Dimension
+Trying to read custom property --ts-itembar-ring-gap value as Float while parsed type is Dimension
+Trying to read custom property --ts-itembar-ring-gap value as Color while parsed type is Dimension
+Trying to read custom property --ts-itembar-thumb value as Float while parsed type is Dimension
+Trying to read custom property --ts-itembar-thumb value as Color while parsed type is Dimension
+Trying to read custom property --ts-itembar-thumb-radius value as Float while parsed type is Dimension
+Trying to read custom property --ts-itembar-thumb-radius value as Color while parsed type is Dimension
+Trying to read custom property --ts-media-tile-wide-cover value as Float while parsed type is Dimension
+Trying to read custom property --ts-media-tile-wide-cover value as Color while parsed type is Dimension
+Trying to read custom property --ts-media-tile-wide-row value as Float while parsed type is Dimension
+Trying to read custom property --ts-media-tile-wide-row value as Color while parsed type is Dimension
+Trying to read custom property --ts-navbar-disc-icon-filled value as Float while parsed type is Dimension
+Trying to read custom property --ts-navbar-disc-icon-filled value as Color while parsed type is Dimension
+Trying to read custom property --ts-navbar-disc-icon-raised value as Float while parsed type is Dimension
+Trying to read custom property --ts-navbar-disc-icon-raised value as Color while parsed type is Dimension
+Trying to read custom property --ts-navbar-icon value as Float while parsed type is Dimension
+Trying to read custom property --ts-navbar-icon value as Color while parsed type is Dimension
+Trying to read custom property --ts-navbar-pad value as Float while parsed type is Dimension
+Trying to read custom property --ts-navbar-pad value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge-icon value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge-icon value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge-radius value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge-radius value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge-shift value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker-badge-shift value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker-radius value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker-radius value as Color while parsed type is Dimension
+Trying to read custom property --ts-point-marker-ring value as Float while parsed type is Dimension
+Trying to read custom property --ts-point-marker-ring value as Color while parsed type is Dimension
+Trying to read custom property --ts-scroll-close-lift value as Float while parsed type is Dimension
+Trying to read custom property --ts-scroll-close-lift value as Color while parsed type is Dimension
+Trying to read custom property --ts-scrub-band value as Float while parsed type is Dimension
+Trying to read custom property --ts-scrub-band value as Color while parsed type is Dimension
+Trying to read custom property --ts-scrub-clear value as Float while parsed type is Dimension
+Trying to read custom property --ts-scrub-clear value as Color while parsed type is Dimension
+Trying to read custom property --ts-subrow-close-lift value as Float while parsed type is Dimension
+Trying to read custom property --ts-subrow-close-lift value as Color while parsed type is Dimension
+Trying to read custom property --ts-subrow-head-halo-pull value as Float while parsed type is Dimension
+Trying to read custom property --ts-subrow-head-halo-pull value as Color while parsed type is Dimension
+Trying to read custom property --ts-subrow-head-halo-room value as Float while parsed type is Dimension
+Trying to read custom property --ts-subrow-head-halo-room value as Color while parsed type is Dimension
+Trying to read custom property --ts-subrow-kind-gap value as Float while parsed type is Dimension
+Trying to read custom property --ts-subrow-kind-gap value as Color while parsed type is Dimension
+Trying to read custom property --ts-subrow-kind-side value as Float while parsed type is Dimension
+Trying to read custom property --ts-subrow-kind-side value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-cell value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-cell value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-marker value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-marker value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-now value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-now value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-now-at value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-now-at value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-rail value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-rail value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-rail-left value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-rail-left value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-ring-top value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-ring-top value as Color while parsed type is Dimension
+Trying to read custom property --ts-timeline-tag value as Float while parsed type is Dimension
+Trying to read custom property --ts-timeline-tag value as Color while parsed type is Dimension
+Trying to read custom property --ts-progress-time-names value as Float while parsed type is Dimension
+Trying to read custom property --ts-progress-time-names value as Color while parsed type is Dimension
+Trying to read custom property --ts-progress-time-knob value as Float while parsed type is Dimension
+Trying to read custom property --ts-progress-time-knob value as Color while parsed type is Dimension
+Trying to read custom property --ts-progress-time-mark value as Float while parsed type is Dimension
+Trying to read custom property --ts-progress-time-mark value as Color while parsed type is Dimension
+Trying to read custom property --ts-text-halo-blur value as Float while parsed type is Dimension
+Trying to read custom property --ts-text-halo-blur value as Color while parsed type is Dimension
+Trying to read custom property --ts-text-halo-close-width value as Float while parsed type is Dimension
+Trying to read custom property --ts-text-halo-close-width value as Color while parsed type is Dimension
+Trying to read custom property --ts-text-halo-drop value as Float while parsed type is Dimension
+Trying to read custom property --ts-text-halo-drop value as Color while parsed type is Dimension
+Trying to read custom property --ts-avatar-icon-ink value as Float while parsed type is Color
+Trying to read custom property --ts-cta-lift value as Float while parsed type is Dimension
+Trying to read custom property --ts-cta-lift value as Color while parsed type is Dimension
+Trying to read custom property --ts-tilt-celebrate value as Float while parsed type is Dimension
+Trying to read custom property --ts-tilt-celebrate value as Color while parsed type is Dimension
+Trying to read custom property --ts-tilt-frame value as Float while parsed type is Dimension
+Trying to read custom property --ts-tilt-frame value as Color while parsed type is Dimension
+Trying to read custom property --ts-tilt-tape value as Float while parsed type is Dimension
+Trying to read custom property --ts-tilt-tape value as Color while parsed type is Dimension
+Trying to read custom property --ts-tilt-hill value as Float while parsed type is Dimension
+Trying to read custom property --ts-tilt-hill value as Color while parsed type is Dimension
+Trying to read custom property --ts-tilt-tile-odd value as Float while parsed type is Dimension
+Trying to read custom property --ts-tilt-tile-odd value as Color while parsed type is Dimension
+Trying to read custom property --ts-tilt-tile-even value as Float while parsed type is Dimension
+Trying to read custom property --ts-tilt-tile-even value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-fly-x value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-fly-x value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-fly-y value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-fly-y value as Color while parsed type is Dimension
+Trying to read custom property --ts-illustration-fly-turn value as Float while parsed type is Dimension
+Trying to read custom property --ts-illustration-fly-turn value as Color while parsed type is Dimension
+Trying to read custom property --ts-media-fill-blur value as Float while parsed type is Dimension
+Trying to read custom property --ts-media-fill-blur value as Color while parsed type is Dimension
+Trying to read custom property --chevron-face value as Float while parsed type is Color
+Trying to read custom property --chevron-face value as Float while parsed type is Color
+Trying to read custom property --chevron-face value as Float while parsed type is Color
+Trying to read custom property --loader-beat value as Float while parsed type is Dimension
+Trying to read custom property --loader-beat value as Color while parsed type is Dimension
+Trying to read custom property --loader-beat value as Float while parsed type is Dimension
+Trying to read custom property --loader-beat value as Color while parsed type is Dimension
+[U-CL K9a] token values -> after.json (308 probes)
+]]></output>
+            </test-case>
+            <test-case id="8204" name="Prints_KitDiffPages" fullname="TileStories.Tests.GlobalsGalleryTests.Prints_KitDiffPages" methodname="Prints_KitDiffPages" classname="TileStories.Tests.GlobalsGalleryTests" runstate="Explicit" seed="480988498" result="Passed" start-time="2026-12-19 04:24:20Z" end-time="2026-12-19 04:24:47Z" duration="26.933737" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[U-AT4] kit_premium_light_phone.png kit_premium_dark_phone.png kit_playful_light_phone.png kit_playful_dark_phone.png lists_premium_light_phone.png lists_premium_dark_phone.png lists_playful_light_phone.png lists_playful_dark_phone.png fields_premium_light_phone.png fields_premium_dark_phone.png fields_playful_light_phone.png fields_playful_dark_phone.png controls_premium_light_phone.png controls_premium_dark_phone.png controls_playful_light_phone.png controls_playful_dark_phone.png pagebars_premium_light_phone.png pagebars_premium_dark_phone.png pagebars_playful_light_phone.png pagebars_playful_dark_phone.png mediacontrols_premium_light_phone.png mediacontrols_premium_dark_phone.png mediacontrols_playful_light_phone.png mediacontrols_playful_dark_phone.png demov12controls_premium_light_phone.png demov12controls_premium_dark_phone.png demov12controls_playful_light_phone.png demov12controls_playful_dark_phone.png start_premium_light_phone.png start_premium_dark_phone.png start_playful_light_phone.png start_playful_dark_phone.png pagemarks_premium_light_phone.png pagemarks_premium_dark_phone.png pagemarks_playful_light_phone.png pagemarks_playful_dark_phone.png 
+]]></output>
+            </test-case>
+            <test-case id="8209" name="Prints_PageTemplates" fullname="TileStories.Tests.GlobalsGalleryTests.Prints_PageTemplates" methodname="Prints_PageTemplates" classname="TileStories.Tests.GlobalsGalleryTests" runstate="Explicit" seed="1204474278" result="Passed" start-time="2026-12-19 04:24:47Z" end-time="2026-12-19 04:25:01Z" duration="14.721925" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[U-CL K4 templates] tplsheet_premium_light_phone.png tplsheet_premium_dark_phone.png tplsheet_playful_light_phone.png tplsheet_playful_dark_phone.png tplfull_premium_light_phone.png tplfull_premium_dark_phone.png tplfull_playful_light_phone.png tplfull_playful_dark_phone.png tpllist_premium_light_phone.png tpllist_premium_dark_phone.png tpllist_playful_light_phone.png tpllist_playful_dark_phone.png tplform_premium_light_phone.png tplform_premium_dark_phone.png tplform_playful_light_phone.png tplform_playful_dark_phone.png tplar_premium_light_phone.png tplar_premium_dark_phone.png tplar_playful_light_phone.png tplar_playful_dark_phone.png tplsheet_premium_light_tablet.png tplsheet_premium_dark_tablet.png tplsheet_playful_light_tablet.png tplsheet_playful_dark_tablet.png tplfull_premium_light_tablet.png tplfull_premium_dark_tablet.png tplfull_playful_light_tablet.png tplfull_playful_dark_tablet.png tpllist_premium_light_tablet.png tpllist_premium_dark_tablet.png tpllist_playful_light_tablet.png tpllist_playful_dark_tablet.png tplform_premium_light_tablet.png tplform_premium_dark_tablet.png tplform_playful_light_tablet.png tplform_playful_dark_tablet.png tplar_premium_light_tablet.png tplar_premium_dark_tablet.png tplar_playful_light_tablet.png tplar_playful_dark_tablet.png 
+]]></output>
+            </test-case>
+            <test-case id="8203" name="Prints_Part2Pages" fullname="TileStories.Tests.GlobalsGalleryTests.Prints_Part2Pages" methodname="Prints_Part2Pages" classname="TileStories.Tests.GlobalsGalleryTests" runstate="Explicit" seed="1267436698" result="Passed" start-time="2026-12-19 04:25:01Z" end-time="2026-12-19 04:25:34Z" duration="32.646987" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[U-AT3b] hello_premium_light_phone.png hello_premium_dark_phone.png hello_playful_light_phone.png hello_playful_dark_phone.png controls_premium_light_phone.png controls_premium_dark_phone.png controls_playful_light_phone.png controls_playful_dark_phone.png kit_premium_light_phone.png kit_premium_dark_phone.png kit_playful_light_phone.png kit_playful_dark_phone.png talk_premium_light_phone.png talk_premium_dark_phone.png talk_playful_light_phone.png talk_playful_dark_phone.png recorder_premium_light_phone.png recorder_premium_dark_phone.png recorder_playful_light_phone.png recorder_playful_dark_phone.png overlays_premium_light_phone.png overlays_premium_dark_phone.png overlays_playful_light_phone.png overlays_playful_dark_phone.png camera_premium_light_phone.png camera_premium_dark_phone.png camera_playful_light_phone.png camera_playful_dark_phone.png states_premium_light_phone.png states_premium_dark_phone.png states_playful_light_phone.png states_playful_dark_phone.png fields_premium_light_phone.png fields_premium_dark_phone.png fields_playful_light_phone.png fields_playful_dark_phone.png 
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="8220" name="KitV12GalleryTests" fullname="TileStories.Tests.KitV12GalleryTests" classname="TileStories.Tests.KitV12GalleryTests" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2026-12-19 04:25:34Z" end-time="2026-12-19 04:26:30Z" duration="55.648854" total="3" passed="2" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Services" />
+            </properties>
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="8221" name="EveryFrame_WearsTheV12dKinds_AndNothingIsClipped" fullname="TileStories.Tests.KitV12GalleryTests.EveryFrame_WearsTheV12dKinds_AndNothingIsClipped" methodname="EveryFrame_WearsTheV12dKinds_AndNothingIsClipped" classname="TileStories.Tests.KitV12GalleryTests" runstate="Runnable" seed="1845417490" result="Failed" start-time="2026-12-19 04:25:34Z" end-time="2026-12-19 04:25:38Z" duration="4.256759" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  0 DemoV12Item: row 1's well
+  Expected string length 4 but was 0. Strings differ at index 0.
+  Expected: "well"
+  But was:  <string.Empty>
+  -----------^
+]]></message>
+                <stack-trace><![CDATA[at TileStories.Tests.KitV12GalleryTests+<EveryFrame_WearsTheV12dKinds_AndNothingIsClipped>d__5.MoveNext () [0x003ba] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Services\Tests\PlayMode\KitV12GalleryTests.cs:90
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="8224" name="Prints_V12" fullname="TileStories.Tests.KitV12GalleryTests.Prints_V12" classname="TileStories.Tests.KitV12GalleryTests" runstate="Explicit" testcasecount="2" result="Passed" start-time="2026-12-19 04:25:38Z" end-time="2026-12-19 04:26:30Z" duration="51.376404" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <test-case id="8222" name="Prints_V12(&quot;before&quot;)" fullname="TileStories.Tests.KitV12GalleryTests.Prints_V12(&quot;before&quot;)" methodname="Prints_V12" classname="TileStories.Tests.KitV12GalleryTests" runstate="Runnable" seed="1384242560" result="Passed" start-time="2026-12-19 04:25:38Z" end-time="2026-12-19 04:26:02Z" duration="23.732206" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="8223" name="Prints_V12(&quot;after&quot;)" fullname="TileStories.Tests.KitV12GalleryTests.Prints_V12(&quot;after&quot;)" methodname="Prints_V12" classname="TileStories.Tests.KitV12GalleryTests" runstate="Runnable" seed="1285799432" result="Passed" start-time="2026-12-19 04:26:02Z" end-time="2026-12-19 04:26:30Z" duration="27.631468" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestFixture" id="8287" name="TimelineGalleryTests" fullname="TileStories.Tests.TimelineGalleryTests" classname="TileStories.Tests.TimelineGalleryTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-19 04:26:30Z" end-time="2026-12-19 04:26:51Z" duration="20.814317" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Services" />
+            </properties>
+            <test-case id="8290" name="AGlide_ArrivesOverItsDuration_ReduceMotionJumps" fullname="TileStories.Tests.TimelineGalleryTests.AGlide_ArrivesOverItsDuration_ReduceMotionJumps" methodname="AGlide_ArrivesOverItsDuration_ReduceMotionJumps" classname="TileStories.Tests.TimelineGalleryTests" runstate="Runnable" seed="2107459548" result="Passed" start-time="2026-12-19 04:26:30Z" end-time="2026-12-19 04:26:35Z" duration="5.293728" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="8288" name="ClosedLanes_AreOneLine_TheNowLaneHoldsItsTiles_EachRingOnItsLine" fullname="TileStories.Tests.TimelineGalleryTests.ClosedLanes_AreOneLine_TheNowLaneHoldsItsTiles_EachRingOnItsLine" methodname="ClosedLanes_AreOneLine_TheNowLaneHoldsItsTiles_EachRingOnItsLine" classname="TileStories.Tests.TimelineGalleryTests" runstate="Runnable" seed="1105554544" result="Passed" start-time="2026-12-19 04:26:35Z" end-time="2026-12-19 04:26:40Z" duration="4.631063" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="8291" name="Prints_TimelinePage" fullname="TileStories.Tests.TimelineGalleryTests.Prints_TimelinePage" methodname="Prints_TimelinePage" classname="TileStories.Tests.TimelineGalleryTests" runstate="Explicit" seed="1344556020" result="Passed" start-time="2026-12-19 04:26:40Z" end-time="2026-12-19 04:26:46Z" duration="6.288693" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[U-MD5b] timeline_premium_light_phone.png timeline_premium_dark_phone.png timeline_playful_light_phone.png timeline_playful_dark_phone.png 
+]]></output>
+            </test-case>
+            <test-case id="8289" name="ScrollToLane_BringsItUnderTheLine_WithoutNowPicked_AVisitorScrollPicksOnce" fullname="TileStories.Tests.TimelineGalleryTests.ScrollToLane_BringsItUnderTheLine_WithoutNowPicked_AVisitorScrollPicksOnce" methodname="ScrollToLane_BringsItUnderTheLine_WithoutNowPicked_AVisitorScrollPicksOnce" classname="TileStories.Tests.TimelineGalleryTests" runstate="Runnable" seed="576016527" result="Passed" start-time="2026-12-19 04:26:46Z" end-time="2026-12-19 04:26:51Z" duration="4.594329" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Waits] UntilSettled hit its cap 0 times
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 7 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

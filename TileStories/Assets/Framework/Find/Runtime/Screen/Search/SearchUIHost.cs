@@ -143,8 +143,7 @@ namespace TileStories.Find
 
             // the kit's search row (TsTopBar.WearSearch) over the wall: the field takes the room left, the gear and AR discs stay whole
             var row = _row = new VisualElement { name = "search-row", pickingMode = PickingMode.Ignore };
-            row.AddToClassList(TsSurface.OverWorldClass);
-            row.AddToClassList(TsTopBar.SearchWorldClass);
+            TsTopBar.WearSearchOverWorld(row);
             top.Add(row);
             SearchBar = new SearchOverlayView(row);
             TopTrailing = new VisualElement { name = "search-trailing", pickingMode = PickingMode.Ignore };
