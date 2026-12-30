@@ -2,7 +2,7 @@
 
 Estado: a casa única do domínio Tempo. v5 = o v4 (29 Dez, 23h) reorganizado por rondas, com as decisões dele de 30 Dez (página v4) dentro da ronda a que pertencem; nenhum facto saiu (inventário e conflitos antigos no **Apêndice**). Página de validação: https://claude.ai/artifact/37g212jhove7SgPQFkenrp. Maquetas: `study/v4/` (`_src/build_v4.py` reusa o motor do v2); v2 e v1 só fonte. Prints relativos a esta pasta. Código relativo a `TileStories/Assets/Framework/`; `WT/` = `WallTime/`.
 
-**Sincronia com a Pesquisa:** as rondas do Tempo correm dentro da sequência da Pesquisa + Filtros (`search-games/_search-games.md` §4 «Sincronia com o Tempo» e §5). Aqui fica só o que é do Tempo; o que a Pesquisa faz com ele lê-se lá.
+**Sincronia com a Pesquisa:** as rondas do Tempo correm dentro da sequência da Pesquisa + Filtros (`search-games/_search-games.md` Ronda 1 e Ronda 4). Aqui fica só o que é do Tempo; o que a Pesquisa faz com ele lê-se lá.
 
 **Cores:** 🔵 decidido por ele (id, data) · 🔴 aberto · 🟢 recomendação (tomada até ele responder).
 
@@ -113,7 +113,7 @@ Depende: U-TIME-PERIOD.
 - A ronda: pontos de estado em «Its life», os do período acesos; página «Its life» na `TsTimeline`.
 
 ## Ronda U-FIND-2 · o grupo WHEN e «outros tempos» · M · da Pesquisa
-Dona: `search-games/_search-games.md` §5 (ronda 4) e as regras da §4. Depende: U-FIND-1 e U-TIME-PERIOD. O Tempo dá a leitura, `Overlaps`, `PlaceTimeRule`, `eras.json`/`time.json`/`EraRule` e `GalleryOrderRule`; a Pesquisa não guarda tempo seu. 🔵 D2 do v3 (chip «This era» no painel do Tempo, `sb3.jpg`) saiu: a Pesquisa é do seu domínio e a galeria já rola para o ano (MD-07).
+Dona: `search-games/_search-games.md` Ronda 4 e as regras da Ronda 1. Depende: U-FIND-1 e U-TIME-PERIOD. O Tempo dá a leitura, `Overlaps`, `PlaceTimeRule`, `eras.json`/`time.json`/`EraRule` e `GalleryOrderRule`; a Pesquisa não guarda tempo seu. 🔵 D2 do v3 (chip «This era» no painel do Tempo, `sb3.jpg`) saiu: a Pesquisa é do seu domínio e a galeria já rola para o ano (MD-07).
 
 ## Ronda U-TIME-TODAY · «On this day» · S
 Depende: U-TIME-PERIOD; dados. `md` nos eventos de `time.json`; usa a oferta de data já construída (`WT/Runtime/Rules/Offers`).
