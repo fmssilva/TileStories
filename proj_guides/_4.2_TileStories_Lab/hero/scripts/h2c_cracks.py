@@ -5,10 +5,13 @@ downsamples to the 2x outputs:
   crack_mask_2x.png   RGBA, straight alpha: the dark crack core, the light chipped-glaze edge, the chips' biscuit
   crack_reveal_2x.png grey: each pixel the time its nearest crack appears, 0 = first .. 255 = last
 usage: python -I h2c_cracks.py <lab_photo> <out_dir> <work_dir> [params.json]
+  another wall: params.json sets pitch, x0, y0, seed_xy (F1/H2c-face: face_print_v2_a at 7.6 px/cm, h2c_face.json)
 """
 import cv2, numpy as np, sys, os, json, math, heapq
 LAB, OUT, WORK = sys.argv[1:4]
-P = {"w_joint": 0.6, "w_main": 1.15, "w_tile": 0.5, "edge_px": 0.55, "seed": 1755, "hug": 0.55, "chip": 1.0}
+P = {"w_joint": 0.6, "w_main": 1.15, "w_tile": 0.5, "edge_px": 0.55, "seed": 1755, "hug": 0.55, "chip": 1.0,
+     # the wall: tile pitch and first joints (px of the input), the seed point, the band where horizontal joints count
+     "pitch": 14.1 * 3.8 * 2, "x0": 21.5 * 2, "y0": 10 * 2, "seed_xy": [772.0, 636.0], "hy_top": 60, "hy_bottom": 40}
 if len(sys.argv) > 4: P.update(json.load(open(sys.argv[4])))
 os.makedirs(OUT, exist_ok=True); os.makedirs(WORK, exist_ok=True)
 rng = np.random.default_rng(P["seed"])
@@ -27,17 +30,17 @@ def resp(G):  # vertical thin-dark-line response
     Gb = cv2.GaussianBlur(G, (0, 0), sigmaX=0.7, sigmaY=4)
     return np.maximum(0, np.minimum(np.roll(Gb, 3, 1), np.roll(Gb, -3, 1)) - Gb)
 Rv = resp(G); Rh = resp(G.T).T
-g = 14.1 * 3.8 * 2  # D.wall.tiles: 14.1 cm, 3.8 plane units per cm, Lab px = 2 x plane units
+g = P["pitch"]  # Lab photo: D.wall.tiles 14.1 cm x 3.8 plane units per cm x 2 Lab px per unit
 def find_peaks(p, o):
     out = []
-    for n in range(-1, 14):
+    for n in range(-1, int(len(p) / g) + 2):
         c = o + n * g
         a, b = int(c - 14), int(c + 15)
         if a < 4 or b > len(p) - 4: continue
         out.append(a + int(np.argmax(p[a:b])))
     return out
-vx = find_peaks(Rv.mean(0), 21.5 * 2); hy = find_peaks(Rh[:, 60:-60].mean(1), 10 * 2)
-hy = [y for y in hy if y > 60 and y < H - 40]
+vx = find_peaks(Rv.mean(0), P["x0"]); hy = find_peaks(Rh[:, 60:-60].mean(1), P["y0"])
+hy = [y for y in hy if y > P["hy_top"] and y < H - P["hy_bottom"]]
 def fit_seg(R, c0, lo, hi, B=9.0):
     """a straight joint (a tile's edge) in R (joint vertical: rows = along) near column c0 over rows lo..hi: x = c0 + a + b (y - yc),
     the line with the strongest mean response"""
@@ -96,7 +99,7 @@ for i in range(NI):
 def plen(p): return float(np.sum(np.hypot(*np.diff(p, axis=0).T)))
 
 # ---------- 4 Â· the seed: the roofline's foot; its first cracks run across its tile to the joints ----------
-S = np.array([772.0, 636.0])  # the Ribeira Palace's roofline foot (places.js roofline box x 356-416, y1 318, plane units x 2)
+S = np.array(P["seed_xy"], float)  # Lab photo default: the Ribeira Palace's roofline foot (places.js roofline box x 356-416, y1 318, plane units x 2)
 def fractal(p0, p1, rough=0.16, lv=6):
     pts = [np.array(p0, float), np.array(p1, float)]
     amp = rough

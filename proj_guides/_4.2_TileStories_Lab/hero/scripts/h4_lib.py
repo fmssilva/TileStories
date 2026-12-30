@@ -12,7 +12,7 @@ REPO = r"c:\Users\franc\Desktop\TileStories"
 HERO = os.path.join(REPO, "proj_guides", "_4.2_TileStories_Lab", "hero")
 SRC = os.path.join(HERO, "source")
 LEDGER = os.path.join(HERO, "COSTS.json")
-CAP_USD = 10.0
+CAP_USD = 10.0                                   # a month per provider (pipelines.md §1)
 ELEVEN_CREDIT_CAP = 5000
 RUN = os.environ.get("HERO_RUN", "1")            # run 1: the first try (free tier); run 2: after billing (2026-11-28), $5 a run
 RUN_CAP_USD = float(os.environ.get("HERO_RUN_CAP", "10"))
@@ -53,9 +53,11 @@ def ledger_open(provider, model, hero, take, units, unit, unit_usd, est_usd=None
     """Write the row BEFORE the call. Refuses (raises) when the estimate would pass the cap."""
     L = ledger_load()
     est_usd = round(units * unit_usd, 4) if est_usd is None else est_usd
-    committed = L["total_usd"]
+    month = now()[:7]
+    committed = sum((r.get("cost_usd") if r.get("cost_usd") is not None else r.get("est_usd", 0)) for r in L["rows"]
+                    if r["provider"] == provider and str(r.get("started", ""))[:7] == month)
     if committed + est_usd > CAP_USD + 1e-9:
-        raise RuntimeError("cap: %.3f + %.3f would pass $%.2f" % (committed, est_usd, CAP_USD))
+        raise RuntimeError("cap: %s %s %.3f + %.3f would pass $%.2f a month" % (provider, month, committed, est_usd, CAP_USD))
     run_total = sum((r.get("cost_usd") if r.get("cost_usd") is not None else r.get("est_usd", 0)) for r in L["rows"] if r.get("run", "1") == RUN)
     if run_total + est_usd > RUN_CAP_USD + 1e-9:
         raise RuntimeError("run cap: %.3f + %.3f would pass $%.2f for run %s" % (run_total, est_usd, RUN_CAP_USD, RUN))

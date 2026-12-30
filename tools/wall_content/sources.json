@@ -1,6 +1,46 @@
 {
  "root": "TileStories/SourceMedia",
  "files": {
+  "AppData/fx/cc0_jelinek_fire_fx/FIRE.zip": {
+   "bytes": 1199576,
+   "sha256": "1f105f171df08bac5d116d44baead8219a31cce25244a136f3db24ccee46d1f8"
+  },
+  "AppData/fx/cc0_jelinek_fire_fx/READY.json": {
+   "bytes": 801,
+   "sha256": "660344bbedc74b471a70cb4025a6c45c4b33678926c61984c788687d3e7bd75b"
+  },
+  "AppData/fx/light_atlas.png": {
+   "bytes": 459246,
+   "sha256": "438b390fdbf452f9d5182536b31962c43bd34b35d8a9fc4fa8711e6844a1093c"
+  },
+  "AppData/fx/READY.json": {
+   "bytes": 761,
+   "sha256": "b86477ba0deba210ef39e6045d219656810e0189d3684a4344f106f09cfa964d"
+  },
+  "AppData/fx/takes/dust_burst_atlas.png": {
+   "bytes": 349855,
+   "sha256": "e2165c16e271d09b81465ebe6247de9aacab1f83469ca620ac1be232a0d6c8df"
+  },
+  "AppData/fx/takes/READY.json": {
+   "bytes": 823,
+   "sha256": "032e3026db075b6415622d7bffe65677271907ebf9f9cd903ca6787d910f0403"
+  },
+  "AppData/sound/takes/fire_roar_draft.mp3": {
+   "bytes": 97009,
+   "sha256": "0609a7177bd891214544ef1981cc6967b481f2753076fc3b2df397384a6f4d4c"
+  },
+  "AppData/sound/takes/READY.json": {
+   "bytes": 1733,
+   "sha256": "90a2ff4754d4df6ca1180eb61e5f989149e91faad92c05a8747f1045b32fd4f6"
+  },
+  "AppData/sound/takes/rebuild_draft.mp3": {
+   "bytes": 97009,
+   "sha256": "eaef4509a98b4d2c2b3964e6564e201515c4c5e5f4ddb225d1d8e680e59db85b"
+  },
+  "AppData/sound/takes/wave_roar_draft.mp3": {
+   "bytes": 97009,
+   "sha256": "c526f50cdc607c67eba2fa9a493515c322dac37203e61780f76be862326201c7"
+  },
   "LivingRoom/Images/ribeira-palace-lisbon-no_background.png": {
    "bytes": 367290,
    "sha256": "659e18d1cad8ecf8f935f7785d7930effcdbd4385f7a5598eb037e0221958e3b"
@@ -3400,6 +3440,210 @@
   "Panorama/printed_faces/face_print_v2_b.png": {
    "bytes": 24925009,
    "sha256": "d0fbe05ba8da3c3f146dc59634478444bff295dafff20bf22e97f950cef0700a"
+  },
+  "Panorama/wall/act1_1700/cutouts/boat_cut0.png": {
+   "bytes": 41729,
+   "sha256": "de199f09cf6f9e452ffc04f7d9fe5f0f31a120fbdb204ef56f72e4c7dbea46a3"
+  },
+  "Panorama/wall/act1_1700/cutouts/boat_cut1.png": {
+   "bytes": 11377,
+   "sha256": "4a16690da1d1e30e780bbdff8ea28a3817995238fa2307b5b4a7d917c771721d"
+  },
+  "Panorama/wall/act1_1700/cutouts/boat_cut10.png": {
+   "bytes": 80235,
+   "sha256": "a6bb753380421bbc53e06d2b0aa8501cea9bde8f305458af08dc2606d43e4d38"
+  },
+  "Panorama/wall/act1_1700/cutouts/boat_cut11.png": {
+   "bytes": 11703,
+   "sha256": "640a559659243b3e4891bb7975b5911a2c71da9bbaf2e43642e4de4de0f11a38"
+  },
+  "Panorama/wall/act1_1700/cutouts/boat_cut12.png": {
+   "bytes": 16932,
+   "sha256": "2dfbc57caee0332a21a215843812fcdc37e55ca32085d60b30b2aaecae53c05f"
+  },
+  "Panorama/wall/act1_1700/cutouts/boat_cut13.png": {
+   "bytes": 10956,
+   "sha256": "07bc7c689a0f71d0ff1eae0a5130fc075f7b899943a3ee13cbd3f1be421ead2e"
+  },
+  "Panorama/wall/act1_1700/cutouts/boat_cut2.png": {
+   "bytes": 4426,
+   "sha256": "91a56ff0545cdf61c7869ea01b21d6e2b1003c14379e66e292e14c664b6c841e"
+  },
+  "Panorama/wall/act1_1700/cutouts/boat_cut3.png": {
+   "bytes": 103150,
+   "sha256": "764bca040bc195eb718e7c8d02ded4f33a68f6a308065b6562451533f670a22d"
+  },
+  "Panorama/wall/act1_1700/cutouts/boat_cut4.png": {
+   "bytes": 7872,
+   "sha256": "6edcd0951e842d51c08e98e96af176509b5a10687a06001602a33c99951bc3f7"
+  },
+  "Panorama/wall/act1_1700/cutouts/boat_cut5.png": {
+   "bytes": 6392,
+   "sha256": "493d2f3859b9906dc27769aa3599894308b26196989cceb0b7c870efa291c91d"
+  },
+  "Panorama/wall/act1_1700/cutouts/boat_cut6.png": {
+   "bytes": 83122,
+   "sha256": "90b99f3bb3a51ff024a5bd8cb5a9fd4ba23a984acc41dcf71838aae76c3cc1fa"
+  },
+  "Panorama/wall/act1_1700/cutouts/boat_cut7.png": {
+   "bytes": 7582,
+   "sha256": "388f9a533b11868ed0182ac1b41b88104295531dbe4c25e7b219b50da9cdbd0f"
+  },
+  "Panorama/wall/act1_1700/cutouts/boat_cut8.png": {
+   "bytes": 20314,
+   "sha256": "51fbeb6b37512c9243c1e443e6eb9b73ce51ff03ae71aa83a677e3628638abc6"
+  },
+  "Panorama/wall/act1_1700/cutouts/boat_cut9.png": {
+   "bytes": 42392,
+   "sha256": "f62fcef3a2d84b59abc15185ab5fbf0fcba0d8e0ddc3973c6cd50ca565ec455f"
+  },
+  "Panorama/wall/act1_1700/cutouts/person_cut0.png": {
+   "bytes": 964,
+   "sha256": "65b01cf4bfae7fe5680d0a12e3cb6b8c47877d137083e01a62098591718c0193"
+  },
+  "Panorama/wall/act1_1700/cutouts/person_cut1.png": {
+   "bytes": 926,
+   "sha256": "57cbcc314174b699d19eac880ead99f1210b312080603f8e71cfe01376591e2c"
+  },
+  "Panorama/wall/act1_1700/cutouts/person_cut2.png": {
+   "bytes": 1081,
+   "sha256": "aa55b91a2fa2539f277ce05bdd4ef15a258827f4f670848678abd0c3498b4718"
+  },
+  "Panorama/wall/act1_1700/cutouts/person_cut3.png": {
+   "bytes": 1506,
+   "sha256": "c21b0b0ee409d8ffa5ba29c57dbe825fcb6a3ac118852ec46a29d4b1d7c72868"
+  },
+  "Panorama/wall/act1_1700/cutouts/person_cut4.png": {
+   "bytes": 943,
+   "sha256": "18ec0929c14f4ad0970292d722cddc23045fd112b269e3718877c1fc8bdcf463"
+  },
+  "Panorama/wall/act1_1700/cutouts/READY.json": {
+   "bytes": 14622,
+   "sha256": "7e29f8c69a511c34c6f78277de078929fa4725c0e55b9c8a126d2eedc02b5532"
+  },
+  "Panorama/wall/act1_1700/takes/dusk_plate_1.png": {
+   "bytes": 919301,
+   "sha256": "58e93c14b0bde97821ffbd5b8448dd5e0d7064c2acf29adeafb83c34cdd7fe31"
+  },
+  "Panorama/wall/act1_1700/takes/dusk_plate_2.png": {
+   "bytes": 927717,
+   "sha256": "3c9459372bb979222b25052f88af02b6859bd57a978201bf3bd7f3bc627ca2c4"
+  },
+  "Panorama/wall/act1_1700/takes/READY.json": {
+   "bytes": 3444,
+   "sha256": "ee97977d84c1327b5159194ddd3b5957d0d5c3c940b5ad00b3d43bd6168f0b25"
+  },
+  "Panorama/wall/act1_1700/takes/river_loop_1.mp4": {
+   "bytes": 1996017,
+   "sha256": "e0801ad1ceaaad19f935412579f8be015c86170bcad1608d49d9c445fc5dc8e6"
+  },
+  "Panorama/wall/act1_1700/takes/river_loop_2.mp4": {
+   "bytes": 1979561,
+   "sha256": "f168c8909159394b91edb8366e133ece655ab33e892d2e1e991fecaceac5b8d0"
+  },
+  "Panorama/wall/act3_rebuild/takes/READY.json": {
+   "bytes": 3202,
+   "sha256": "dbf7118fec22aceb93c328cd92a4e2aa21b72d100f51c3803272242f04f1a1cb"
+  },
+  "Panorama/wall/act3_rebuild/takes/rebuild_plate_1.png": {
+   "bytes": 1054283,
+   "sha256": "2eba49a1de9af6eced2d4681cca267efd77c4966e56932517671789d44cfa252"
+  },
+  "Panorama/wall/act3_rebuild/takes/rebuild_plate_2.png": {
+   "bytes": 1084993,
+   "sha256": "33eabdb4c3893de775820052641c71f5f1d14b6e77b1a835ba75f736f918b62e"
+  },
+  "Panorama/wall/act3_rebuild/takes/today_plate_1.png": {
+   "bytes": 1031097,
+   "sha256": "206de39339d5cd38ca79e1bbc3a6c478cb89fe3b9dfda6ce6c495ad9fb72c04d"
+  },
+  "Panorama/wall/act3_rebuild/takes/today_plate_2.png": {
+   "bytes": 1034472,
+   "sha256": "5212e218a77df62ea738e1bd2a8568ab0208e7cbef2aab0fe6b0005728a81219"
+  },
+  "Panorama/wall/engravings/q01_engraving_ships_fire_wave.jpg": {
+   "bytes": 224993,
+   "sha256": "fff5c47409070ff69a0228f0b8511b25f2ee8b6becd59ef8a1ba87810299e6b0"
+  },
+  "Panorama/wall/engravings/q02_lisbone_abysmee.jpg": {
+   "bytes": 449888,
+   "sha256": "d11c26ae3111c27450194096dd9daf5dbf2eff7a4a6d3c3c4ea6bbf69b90352b"
+  },
+  "Panorama/wall/engravings/q03_lisbone_cendre.jpg": {
+   "bytes": 437603,
+   "sha256": "f5eb4a573eec3e6d5d561997e821c769729b122e1875859ac2081d3fd6d45170"
+  },
+  "Panorama/wall/engravings/q04_vorstellung_erdbeben.jpg": {
+   "bytes": 400021,
+   "sha256": "2369136d00f37c21f26c8bcefe13aa91d3fdbadb2339cdf749db7b51581ccb22"
+  },
+  "Panorama/wall/engravings/q09_lebas_ruinas_se.jpg": {
+   "bytes": 243169,
+   "sha256": "87a29f677d7d3a29de69f0449329ad684fb09387c208f24dc4a922c325b24051"
+  },
+  "Panorama/wall/engravings/q11_lebas_opera_tejo.jpg": {
+   "bytes": 406074,
+   "sha256": "99b7e933dc7b9eecdf41a4e2cda5899c85bcaec97edccc5c3e28a9291c111f22"
+  },
+  "Panorama/wall/engravings/READY.json": {
+   "bytes": 6964,
+   "sha256": "10f58f592bd7950700cd84a1fcdcfeed0091b0094e4da1ffc538cd0f8dd88863"
+  },
+  "Panorama/wall/engravings/science_1755.json": {
+   "bytes": 843,
+   "sha256": "bde388d1dd016044c42063e06fd74b0b4f0b7de3175be7b2ce86908ef98df752"
+  },
+  "Panorama/wall/quake/crack_mask.png": {
+   "bytes": 438605,
+   "sha256": "880e8c74dee05c7572f4f4c1c5458eeff05e1f574c2f42450c65d3cc8e9f66c7"
+  },
+  "Panorama/wall/quake/crack_reveal.png": {
+   "bytes": 104379,
+   "sha256": "9cfc1d479b528a5b45acc82a877c60d6f997f03f623ae65d672dde0cc34233e1"
+  },
+  "Panorama/wall/quake/fire_smoke_atlas.png": {
+   "bytes": 2161737,
+   "sha256": "03f07ac64b96758556ac98003d0d3ab59c0fa0619c88deb950e20ae1ecfe6540"
+  },
+  "Panorama/wall/quake/READY.json": {
+   "bytes": 4383,
+   "sha256": "af6e7d99208b686840809e5351eed7fad76fac55f5a4a11c2a016a72308ae954"
+  },
+  "Panorama/wall/quake/roofline_fall.glb": {
+   "bytes": 277484,
+   "sha256": "fd352263d51708048eaa8272b7e53df552e95088632e8d896f785f70f5bf2cd2"
+  },
+  "Panorama/wall/quake/takes/fire_c_source.mp4": {
+   "bytes": 1514815,
+   "sha256": "a31f2ea370a9ef37855e7d0a1f21887a8862b69e7fbe91a25fac11f8636e197b"
+  },
+  "Panorama/wall/quake/takes/fire_smoke_a.png": {
+   "bytes": 2306901,
+   "sha256": "2e3e1dcb66e02db85a3070c139fb7ba9e47d7b4d6e96b3f732363c7f8b2afe72"
+  },
+  "Panorama/wall/quake/takes/fire_smoke_b.png": {
+   "bytes": 1523483,
+   "sha256": "ab3862a884ef8cf7a5b052c9f6207a2b3a7d46c9a9167644b4422e774dd75830"
+  },
+  "Panorama/wall/quake/takes/fire_smoke_c.png": {
+   "bytes": 2161737,
+   "sha256": "03f07ac64b96758556ac98003d0d3ab59c0fa0619c88deb950e20ae1ecfe6540"
+  },
+  "Panorama/wall/quake/takes/fire_smoke_d.png": {
+   "bytes": 2300338,
+   "sha256": "64a812179ec333bf8df5ae1cf89b6b8a037d0c5c5f03a84684d4167e3260f7f7"
+  },
+  "Panorama/wall/quake/takes/READY.json": {
+   "bytes": 6385,
+   "sha256": "e4c1d40e74262b09afdbf146abbe36623b467b525840e5075288bf863eaa405c"
+  },
+  "Panorama/wall/quake/takes/wave_1.mp4": {
+   "bytes": 3279102,
+   "sha256": "c150605ca43985e97bde3975c95b364712d1c79872c415f22878f8ab8aa7c26f"
+  },
+  "Panorama/wall/quake/takes/wave_2.mp4": {
+   "bytes": 3187527,
+   "sha256": "60fd998192f2ddeb45ce30c051dc3a8559368f3baca43cac83be5dc4fcb34d5d"
   },
   "Panorama/wall_full/panorama_manifest.json": {
    "bytes": 1957,

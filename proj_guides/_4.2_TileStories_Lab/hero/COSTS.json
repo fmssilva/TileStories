@@ -2206,8 +2206,603 @@
     "serviceTier": "standard"
    },
    "bytes": 895281
+  },
+  {
+   "n": 58,
+   "run": "art1755",
+   "hero": "F1 fire c",
+   "take": "1",
+   "provider": "gemini",
+   "model": "gemini-omni-1.2-flash",
+   "units": 4,
+   "unit": "s",
+   "unit_usd": 0.0232,
+   "est_usd": 0.1204,
+   "cost_usd": 0.0994,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-12-30T13:04:31",
+   "ended": "2026-12-30T13:04:47",
+   "status": "ok",
+   "note": "U-WL-ART-1755 D10 take c: AI-painted fire on black, text only, 360p, 16:9, 4 s",
+   "seconds_waited": 15.4,
+   "usage": {
+    "total_tokens": 8567,
+    "total_input_tokens": 116,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 116
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 7724,
+    "output_tokens_by_modality": [
+     {
+      "modality": "video",
+      "tokens": 7724
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 727,
+    "initial_input_tokens": 116
+   },
+   "bytes": 1514815
+  },
+  {
+   "n": 59,
+   "run": "art1755",
+   "hero": "ART-1755 a1_river_loop",
+   "take": "1",
+   "provider": "gemini",
+   "model": "gemini-omni-1.2-flash",
+   "units": 6,
+   "unit": "s",
+   "unit_usd": 0.0232,
+   "est_usd": 0.172,
+   "cost_usd": 0.1478,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-12-30T13:19:55",
+   "ended": "2026-12-30T13:20:12",
+   "status": "ok",
+   "note": "U-WL-ART-1755 draft a1_river_loop, loop, 360p",
+   "seconds_waited": 17.4,
+   "usage": {
+    "total_tokens": 14506,
+    "total_input_tokens": 2333,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 133
+     },
+     {
+      "modality": "image",
+      "tokens": 2200
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 11586,
+    "output_tokens_by_modality": [
+     {
+      "modality": "video",
+      "tokens": 11586
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 587,
+    "initial_input_tokens": 2333
+   },
+   "bytes": 1996017
+  },
+  {
+   "n": 60,
+   "run": "art1755",
+   "hero": "ART-1755 a1_river_loop",
+   "take": "2",
+   "provider": "gemini",
+   "model": "gemini-omni-1.2-flash",
+   "units": 6,
+   "unit": "s",
+   "unit_usd": 0.0232,
+   "est_usd": 0.172,
+   "cost_usd": 0.1504,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-12-30T13:20:12",
+   "ended": "2026-12-30T13:20:32",
+   "status": "ok",
+   "note": "U-WL-ART-1755 draft a1_river_loop, loop, 360p",
+   "seconds_waited": 19.3,
+   "usage": {
+    "total_tokens": 14794,
+    "total_input_tokens": 2333,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 133
+     },
+     {
+      "modality": "image",
+      "tokens": 2200
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 11586,
+    "output_tokens_by_modality": [
+     {
+      "modality": "video",
+      "tokens": 11586
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 875,
+    "initial_input_tokens": 2333
+   },
+   "bytes": 1979561
+  },
+  {
+   "n": 61,
+   "run": "art1755",
+   "hero": "ART-1755 a2_wave",
+   "take": "1",
+   "provider": "gemini",
+   "model": "gemini-omni-1.2-flash",
+   "units": 6,
+   "unit": "s",
+   "unit_usd": 0.0232,
+   "est_usd": 0.172,
+   "cost_usd": 0.1485,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-12-30T13:20:32",
+   "ended": "2026-12-30T13:20:52",
+   "status": "ok",
+   "note": "U-WL-ART-1755 draft a2_wave, open, 360p",
+   "seconds_waited": 19.0,
+   "usage": {
+    "total_tokens": 13625,
+    "total_input_tokens": 1187,
+    "input_tokens_by_modality": [
+     {
+      "modality": "image",
+      "tokens": 1100
+     },
+     {
+      "modality": "text",
+      "tokens": 87
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 11586,
+    "output_tokens_by_modality": [
+     {
+      "modality": "video",
+      "tokens": 11586
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 852,
+    "initial_input_tokens": 1187
+   },
+   "bytes": 3279102
+  },
+  {
+   "n": 62,
+   "run": "art1755",
+   "hero": "ART-1755 a2_wave",
+   "take": "2",
+   "provider": "gemini",
+   "model": "gemini-omni-1.2-flash",
+   "units": 6,
+   "unit": "s",
+   "unit_usd": 0.0232,
+   "est_usd": 0.172,
+   "cost_usd": 0.147,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-12-30T13:20:52",
+   "ended": "2026-12-30T13:21:09",
+   "status": "ok",
+   "note": "U-WL-ART-1755 draft a2_wave, open, 360p",
+   "seconds_waited": 17.0,
+   "usage": {
+    "total_tokens": 13458,
+    "total_input_tokens": 1187,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 87
+     },
+     {
+      "modality": "image",
+      "tokens": 1100
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 11586,
+    "output_tokens_by_modality": [
+     {
+      "modality": "video",
+      "tokens": 11586
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 685,
+    "initial_input_tokens": 1187
+   },
+   "bytes": 3187527
+  },
+  {
+   "n": 63,
+   "run": "art1755",
+   "hero": "ART-1755 a1_dusk_colour",
+   "take": "1",
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.045,
+   "cost_usd": 0.0381,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-12-30T13:21:10",
+   "ended": "2026-12-30T13:21:22",
+   "status": "ok",
+   "note": "U-WL-ART-1755 draft a1_dusk_colour",
+   "seconds_waited": 11.9,
+   "usage": {
+    "promptTokenCount": 1201,
+    "candidatesTokenCount": 1527,
+    "totalTokenCount": 3086,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 81
+     },
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 358,
+    "serviceTier": "standard"
+   },
+   "bytes": 919301
+  },
+  {
+   "n": 64,
+   "run": "art1755",
+   "hero": "ART-1755 a1_dusk_colour",
+   "take": "2",
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.045,
+   "cost_usd": 0.0382,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-12-30T13:21:22",
+   "ended": "2026-12-30T13:21:34",
+   "status": "ok",
+   "note": "U-WL-ART-1755 draft a1_dusk_colour",
+   "seconds_waited": 12.1,
+   "usage": {
+    "promptTokenCount": 1201,
+    "candidatesTokenCount": 1447,
+    "totalTokenCount": 3020,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 81
+     },
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 372,
+    "serviceTier": "standard"
+   },
+   "bytes": 927717
+  },
+  {
+   "n": 65,
+   "run": "art1755",
+   "hero": "ART-1755 a3_rebuild",
+   "take": "1",
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.045,
+   "cost_usd": 0.0396,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-12-30T13:21:34",
+   "ended": "2026-12-30T13:21:47",
+   "status": "ok",
+   "note": "U-WL-ART-1755 draft a3_rebuild",
+   "seconds_waited": 12.3,
+   "usage": {
+    "promptTokenCount": 1228,
+    "candidatesTokenCount": 1588,
+    "totalTokenCount": 3370,
+    "promptTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     },
+     {
+      "modality": "TEXT",
+      "tokenCount": 108
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 554,
+    "serviceTier": "standard"
+   },
+   "bytes": 1054283
+  },
+  {
+   "n": 66,
+   "run": "art1755",
+   "hero": "ART-1755 a3_rebuild",
+   "take": "2",
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.045,
+   "cost_usd": 0.0425,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-12-30T13:21:47",
+   "ended": "2026-12-30T13:22:03",
+   "status": "ok",
+   "note": "U-WL-ART-1755 draft a3_rebuild",
+   "seconds_waited": 16.6,
+   "usage": {
+    "promptTokenCount": 1228,
+    "candidatesTokenCount": 1538,
+    "totalTokenCount": 3712,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 108
+     },
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 946,
+    "serviceTier": "standard"
+   },
+   "bytes": 1084993
+  },
+  {
+   "n": 67,
+   "run": "art1755",
+   "hero": "ART-1755 a3_today",
+   "take": "1",
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.045,
+   "cost_usd": 0.0397,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-12-30T13:22:04",
+   "ended": "2026-12-30T13:22:16",
+   "status": "ok",
+   "note": "U-WL-ART-1755 draft a3_today",
+   "seconds_waited": 12.0,
+   "usage": {
+    "promptTokenCount": 1242,
+    "candidatesTokenCount": 1509,
+    "totalTokenCount": 3313,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 122
+     },
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 562,
+    "serviceTier": "standard"
+   },
+   "bytes": 1031097
+  },
+  {
+   "n": 68,
+   "run": "art1755",
+   "hero": "ART-1755 a3_today",
+   "take": "2",
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.045,
+   "cost_usd": 0.0425,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-12-30T13:22:16",
+   "ended": "2026-12-30T13:22:30",
+   "status": "ok",
+   "note": "U-WL-ART-1755 draft a3_today",
+   "seconds_waited": 13.9,
+   "usage": {
+    "promptTokenCount": 1242,
+    "candidatesTokenCount": 1522,
+    "totalTokenCount": 3705,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 122
+     },
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 941,
+    "serviceTier": "standard"
+   },
+   "bytes": 1034472
+  },
+  {
+   "n": 69,
+   "run": "art1755",
+   "hero": "ART-1755 cut boat",
+   "take": 1,
+   "provider": "fal",
+   "model": "fal-ai/sam-3/image",
+   "units": 1,
+   "unit": "request",
+   "unit_usd": 0.005,
+   "est_usd": 0.005,
+   "cost_usd": 0.005,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-12-30T13:23:31",
+   "ended": "2026-12-30T13:23:39",
+   "status": "ok",
+   "note": "U-WL-ART-1755 SAM 3 'boat' on river_v2a.jpg",
+   "seconds_waited": 7.9,
+   "request_id": "01a2c71e-ca24-7831-a1e1-eefe1f7a98f4"
+  },
+  {
+   "n": 70,
+   "run": "art1755",
+   "hero": "ART-1755 cut person",
+   "take": 1,
+   "provider": "fal",
+   "model": "fal-ai/sam-3/image",
+   "units": 1,
+   "unit": "request",
+   "unit_usd": 0.005,
+   "est_usd": 0.005,
+   "cost_usd": 0.005,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-12-30T13:23:42",
+   "ended": "2026-12-30T13:23:50",
+   "status": "ok",
+   "note": "U-WL-ART-1755 SAM 3 'person' on face_v2a_169.jpg",
+   "seconds_waited": 8.2,
+   "request_id": "01a2c71e-f2e7-7592-aee0-4224059ae9da"
+  },
+  {
+   "n": 71,
+   "run": "art1755",
+   "hero": "ART-1755 sound fire_roar",
+   "take": 1,
+   "provider": "elevenlabs",
+   "model": "eleven_text_to_sound_v3",
+   "units": 6,
+   "unit": "s",
+   "unit_usd": 0.0,
+   "est_usd": 0.0,
+   "cost_usd": 0.0,
+   "est_credits": 70,
+   "credits": null,
+   "started": "2026-12-30T13:24:30",
+   "ended": "2026-12-30T13:24:36",
+   "status": "ok",
+   "note": "U-WL-ART-1755 draft, 6 s, mp3_44100_128; credits only; the account's count had not moved when read: counted at the estimate",
+   "seconds_waited": 2.6,
+   "bytes": 97009
+  },
+  {
+   "n": 72,
+   "run": "art1755",
+   "hero": "ART-1755 sound wave_roar",
+   "take": 1,
+   "provider": "elevenlabs",
+   "model": "eleven_text_to_sound_v3",
+   "units": 6,
+   "unit": "s",
+   "unit_usd": 0.0,
+   "est_usd": 0.0,
+   "cost_usd": 0.0,
+   "est_credits": 70,
+   "credits": null,
+   "started": "2026-12-30T13:24:39",
+   "ended": "2026-12-30T13:24:45",
+   "status": "ok",
+   "note": "U-WL-ART-1755 draft, 6 s, mp3_44100_128; credits only; the account's count had not moved when read: counted at the estimate",
+   "seconds_waited": 2.6,
+   "bytes": 97009
+  },
+  {
+   "n": 73,
+   "run": "art1755",
+   "hero": "ART-1755 sound rebuild",
+   "take": 1,
+   "provider": "elevenlabs",
+   "model": "eleven_text_to_sound_v3",
+   "units": 6,
+   "unit": "s",
+   "unit_usd": 0.0,
+   "est_usd": 0.0,
+   "cost_usd": 0.0,
+   "est_credits": 70,
+   "credits": null,
+   "started": "2026-12-30T13:24:47",
+   "ended": "2026-12-30T13:24:53",
+   "status": "ok",
+   "note": "U-WL-ART-1755 draft, 6 s, mp3_44100_128; credits only; the account's count had not moved when read: counted at the estimate",
+   "seconds_waited": 3.0,
+   "bytes": 97009
   }
  ],
- "total_usd": 4.2197,
- "total_eleven_credits": 1320
+ "total_usd": 5.1634,
+ "total_eleven_credits": 1530
 }
