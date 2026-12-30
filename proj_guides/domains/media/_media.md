@@ -356,7 +356,7 @@ Uma secção por ecrã (§1xx = o §xx antigo). Tabela: funcionalidade · Unity 
 
 - **Peças:** `TsTimeline` (forma Periods), `TsPeriodHead` (com o `TsDivider`), `TsMediaGrid`.
 - **Código:** `Framework/Media/Runtime/Page/` (`MediaTimelineView`), `TimelineLanesRule`, `TimelineClockRule`.
-- **Editor:** 1.2.9 › Gallery › Scroll to the period. **Dados:** `when` do registo; a palavra «Undated» (chave md_tl_undated). **Settings:** —
+- **Editor:** 1.2.9 › Gallery › Scroll to the period. **Dados:** `data:when` do registo; a palavra «Undated» (chave md_tl_undated). **Settings:** —
 
 ## 104. Galeria com a parede à vista
 | Funcionalidade | Unity | Prova | Id |
@@ -375,7 +375,7 @@ Uma secção por ecrã (§1xx = o §xx antigo). Tabela: funcionalidade · Unity 
 
 - **Peças:** `TsSheet` (doca, com `TsGrabber`), `TsMediaGrid`, `TsSegmented`, `TsField`.
 - **Código:** `Framework/Media/Runtime/Page/` (`MediaGalleryPage.PlaceIn`), `GridScaleRule`
-- **Editor:** 1.2.9 › Breakpoints · 4.3 › Dock height by family. **Dados:** `card.json › dock.height_cm`; `app/media.json › gallery.world_breaks`. **Settings:** —
+- **Editor:** 1.2.9 › Breakpoints · 4.3 › Dock height by family. **Dados:** `data:card.json › dock.height_cm`; `data:app/media.json › gallery.world_breaks`. **Settings:** —
 
 ## 105. Galeria com o painel baixo
 | Funcionalidade | Unity | Prova | Id |
@@ -420,7 +420,7 @@ Uma secção por ecrã (§1xx = o §xx antigo). Tabela: funcionalidade · Unity 
 
 - **Peças:** `TsPanelBar`, `TsMediaFrame`, `TsCommandRows`, `TsPanel`, `TsItemBar`, `TsMini`.
 - **Código:** `Framework/Media/Runtime/Page/` (`MediaItemPage`, `MediaItemPanel`: clientes finos do esqueleto `TsItemPage`), `ItemFrameRule`, `KindCommandsRule`, `CommonSlotsRule`; ecrã inteiro e divisor no kit (`ItemFullRule`, `ItemSplitRule`).
-- **Editor:** 1.2.9 › Item page · 1.2.6 › Item page. **Dados:** `places/<id>.json › media`
+- **Editor:** 1.2.9 › Item page · 1.2.6 › Item page. **Dados:** `data:places/<id>.json › media`
 - **Settings:** velocidade, legendas, ecrã ou parede e rodar com o telemóvel: `visitor.view.*` (§7.1, por registar).
 
 ## 107. Vídeo
@@ -443,7 +443,7 @@ Uma secção por ecrã (§1xx = o §xx antigo). Tabela: funcionalidade · Unity 
 
 - **Peças:** `TsTransport`, `TsCommandRows`, `TsProgress` (forma do tempo, com os capítulos).
 - **Código:** `Framework/Media/Runtime/Page/Pieces/` (`VideoPiece`), `SegmentBarRule`, `ChapterRule`
-- **Editor:** 5.1 › Chapters · Transcript · Preview · (a fazer) Cover · Starts at. **Dados:** `chapters`, `preview`
+- **Editor:** 5.1 › Chapters · Transcript · Preview · (a fazer) Cover · Starts at. **Dados:** `data:chapters`, `data:preview`
 - **Settings:** velocidade e legendas (`visitor.view.*`); posição por item `ts.media.resume.<id>` (§7.2).
 
 ## 108. Áudio
@@ -464,7 +464,7 @@ Uma secção por ecrã (§1xx = o §xx antigo). Tabela: funcionalidade · Unity 
 
 - **Peças:** `TsTransport`, `TsReadAlong`, `TsVoiceWave`, `TsIllustration`.
 - **Código:** `Framework/Media/Runtime/Page/Pieces/` (`AudioPiece`), `AudioPictureRule`, `AudioSpeedRule`
-- **Editor:** 5.1 › Image of the audio · Transcript. **Dados:** `audio_picture`, `transcript`. **Settings:** velocidade e «Words» (`visitor.view.*`).
+- **Editor:** 5.1 › Image of the audio · Transcript. **Dados:** `data:audio_picture`, `data:transcript`. **Settings:** velocidade e «Words» (`set:visitor.view.*`).
 
 ## 109. 3D
 | Funcionalidade | Unity | Prova | Id |
@@ -489,7 +489,7 @@ Uma secção por ecrã (§1xx = o §xx antigo). Tabela: funcionalidade · Unity 
 
 - **Peças:** `TsPointLayer` (os pontos com o escolhido), `TsCommandRows`.
 - **Código:** `Framework/Media/Runtime/Page/Pieces/` (`ModelPiece`), `PartsOverlayRule`, `ModelTourRule`, `TurntableRule` (uma só sensibilidade: `ModelPiece.DegreesPerUnit` aponta para `TurntableRule.DegreesPerPoint` = 0,3)
-- **Editor:** 5.1 › 3D model (Entry view · Parts · Tour) · 1.2.9 › 3D stage. **Dados:** `model`. **Settings:** posição da visita (`ts.media.resume.<id>`).
+- **Editor:** 5.1 › 3D model (Entry view · Parts · Tour) · 1.2.9 › 3D stage. **Dados:** `data:model`. **Settings:** posição da visita (`set:ts.media.resume.<id>`).
 
 ## 110. 360°
 | Funcionalidade | Unity | Prova | Id |
@@ -512,7 +512,7 @@ Uma secção por ecrã (§1xx = o §xx antigo). Tabela: funcionalidade · Unity 
 
 - **Peças:** `TsPointMarker`, `TsMiniPlan`, `TsIconButton`, `TsCommandRows`.
 - **Código:** `Framework/Media/Runtime/Page/Pieces/` (`PanoramaPiece`), `PanoramaGroupRule`, `PanoramaPlanRule`, `PanoramaGyroRule`
-- **Editor:** 5.1 › 360 view (Name · Group · Order · North) · (a fazer) On plan. **Dados:** `panorama`; novo `media.plans[]`, `panorama.on_plan`
+- **Editor:** 5.1 › 360 view (Name · Group · Order · North) · (a fazer) On plan. **Dados:** `data:panorama`; `novo:media.plans[]`, `novo:panorama.on_plan`
 - **Settings:** «Plan» ligado e rodar com o telemóvel (`visitor.view.*`); posição do tour (`ts.media.resume.<id>`).
 
 ## 111. Então e agora
@@ -530,7 +530,7 @@ Uma secção por ecrã (§1xx = o §xx antigo). Tabela: funcionalidade · Unity 
 | Prova própria do then&now em teste | ✓ | IP `ThenAndNow_HasNoEye_AndADragMovesTheLine` (B1) | M6 |
 
 - **Peças:** `TsCompare`, `TsSegmented`. **Código:** `Framework/Media/Runtime/Page/Pieces/` (`ThenNowPiece`), `ThenNowRule`
-- **Editor:** 5.1 › Now (then & now). **Dados:** `then_now.now` no registo. **Settings:** —
+- **Editor:** 5.1 › Now (then & now). **Dados:** `data:then_now.now` no registo. **Settings:** —
 
 ## 112. Animação
 | Funcionalidade | Unity | Prova | Id |
@@ -547,7 +547,7 @@ Uma secção por ecrã (§1xx = o §xx antigo). Tabela: funcionalidade · Unity 
 | Peças `TsListRow`; ícone animado via `TsIconButton.Animate` (`TsAnimatedIcon` não é usado na Média) | ~ | `TsListRow` ✓ | MD-626 |
 
 - **Peças:** `TsListRow`, `TsIconButton.Animate`, `TsTransport`. **Código:** `Framework/Media/Runtime/Page/` (`AnimationOverlay`), `AnimationViewRule`
-- **Editor:** 1.2.9 › Animate · 5.1 › Animation. **Dados:** `animation`. **Settings:** —
+- **Editor:** 1.2.9 › Animate · 5.1 › Animation. **Dados:** `data:animation`. **Settings:** —
 
 ## 113. Foto, pontos e ligações
 | Funcionalidade | Unity | Prova | Id |
@@ -568,38 +568,38 @@ Uma secção por ecrã (§1xx = o §xx antigo). Tabela: funcionalidade · Unity 
 
 - **Peças:** `TsPointLayer` (com `TsPointMarker` e `TsShowFrame` por dentro), `TsPictureLink`.
 - **Código:** `Framework/Media/Runtime/Rules/` (`PointTapRule`, `MediaPointRule`, `BacklinkRule`; `RegionRectRule` ainda no Cartão → U-CARD-TIDY), `Page/Pieces/PicturePiece`
-- **Editor:** 5.1 › Points & links · 1.2.9 › Point label · (a fazer) Shown. **Dados:** `points` (`MediaPoint`); a cor vem do número (sem `color`); sem modo de realce por item. **Settings:** —
+- **Editor:** 5.1 › Points & links · 1.2.9 › Point label · (a fazer) Shown. **Dados:** `data:points` (`code:MediaPoint`); a cor vem do número (sem `data:color`); sem modo de realce por item. **Settings:** —
 
 ## 114. Item na parede
 - **Peças:** `TsCommandRows`, `TsPanel`, `TsItemBar`.
-- **Código:** o contentor do mundo (`Wall/Runtime/Panel/World/`: `PageItemLaid`, `PictureQuadContent`, `Object3DContent`; `_world-container.md` §19b); a Média só entrega os dados ao esqueleto (`TsItemPage.OpenIn`).
-- **Editor:** 1.2.8 In the world · 5.1 › In the world. **Dados:** `spot`, `world`. **Prova:** `MediaItemPageSceneTests`, `MediaWorldPageSceneTests`.
+- **Código:** o contentor do mundo (`Wall/Runtime/Panel/World/`: `PageItemLaid`, `PictureQuadContent`, `Object3DContent`; _world-container.md §19b); a Média só entrega os dados ao esqueleto (`TsItemPage.OpenIn`).
+- **Editor:** 1.2.8 In the world · 5.1 › In the world. **Dados:** `data:spot`, `data:world`. **Prova:** `code:MediaItemPageSceneTests`, `code:MediaWorldPageSceneTests`.
 
 ## 115. Ecrã inteiro e transparência
 - **Peças:** `TsCommandRows`, `TsSlider`.
-- **Código:** `ItemFullRule` e `ItemSeeThroughRule` (kit: o `TsItemPage` mostra a chave e a régua só a um item Encaixar com sítio, U-WC2-6b; a Média só chama `Item.UseItem(id, imagem)`); o desenho no mundo é do contentor (`SeeThroughView`, `_world-container.md` R10); `ZoomPanRule`.
+- **Código:** `ItemFullRule` e `ItemSeeThroughRule` (kit: o `TsItemPage` mostra a chave e a régua só a um item Encaixar com sítio, U-WC2-6b; a Média só chama `Item.UseItem(id, imagem)`); o desenho no mundo é do contentor (`SeeThroughView`, _world-container.md R10); `ZoomPanRule`.
 - **Editor:** 1.2.9 › Full screen commands. **Dados:** nada novo.
 - **Prova:** `unity/md-15-full.jpg`; `MediaItemPageSceneTests` (`Full_…`, `TheMediaMini_XStopsTheSound_AndRemovesTheMini`), `SeeThroughSceneTests`.
 
 ## 116. Pousar na parede
-- **Peças:** `CelebrateEffect`, novo `TsDialog`. **Código:** `Services/Runtime/Ui/Effects/Celebrate/`, `Wall`.
-- **Editor:** 1.2.7 › Celebration · 1.2.8. **Dados:** `app/world.json › placing.snap_overlap` (uma regra de encaixe pela sobreposição; contentor §20). **Prova:** `CelebrateEffectTests`.
+- **Peças:** `CelebrateEffect`, `novo:TsDialog`. **Código:** `Services/Runtime/Ui/Effects/Celebrate/`, `Wall`.
+- **Editor:** 1.2.7 › Celebration · 1.2.8. **Dados:** `data:app/world.json › placing.snap_overlap` (uma regra de encaixe pela sobreposição; contentor §20). **Prova:** `code:CelebrateEffectTests`.
 
 ## 117. Peça ao lado ou parede perdida
 - **Peças:** `EdgeIndicatorView`, `TsNotice`. **Código:** `Wall/Runtime/Rules/World/`.
-- **Editor:** 1.2.8 › Guiding to the place. **Dados:** nada novo. **Prova:** `ShowPathSceneTests`.
+- **Editor:** 1.2.8 › Guiding to the place. **Dados:** nada novo. **Prova:** `code:ShowPathSceneTests`.
 
 ## 118. Página Animate
 - **Peças:** `TsListRow`, `TsSegmented`, `TsAnimatedIcon`. **Código:** `AnimateGroupRule`, `OverTheWallRule`.
-- **Editor:** 1.2.9 › Animate (Filter · View). **Dados:** `animation`. **Prova:** `MediaItemPageSceneTests`.
+- **Editor:** 1.2.9 › Animate (Filter · View). **Dados:** `data:animation`. **Prova:** `code:MediaItemPageSceneTests`.
 
 ## 119. Animação a tocar na parede
 - **Peças:** `TsTransport`, `TsReadAlong`, `TsListRow`. **Código:** `AnimationViewRule`, `PlaybackRule`.
-- **Editor:** nenhum. **Dados:** nada novo. **Prova:** `MediaItemPageSceneTests`.
+- **Editor:** nenhum. **Dados:** nada novo. **Prova:** `code:MediaItemPageSceneTests`.
 
 ## 120. Texto com ligação para a parede
 - **Peças:** `TsPictureLink`, `TsReadAlong`. **Código:** `Media/TsPictureLink.cs`, `Wall` (`WallShowTargets`).
-- **Editor:** 1.2.6 · 1.2.5. **Dados:** nada novo. **Prova:** `ReadAlongSceneTests`, `ShowPathSceneTests`.
+- **Editor:** 1.2.6 · 1.2.5. **Dados:** nada novo. **Prova:** `code:ReadAlongSceneTests`, `code:ShowPathSceneTests`.
 
 ## 121. O Guia a mostrar uma peça
 - **Peças:** `TsMini`, `TsShowFrame`. **Código:** `Media/Runtime/Show/` (`MediaShowTargets`); `WorldMediaRule.Takes`.
@@ -608,25 +608,25 @@ Uma secção por ecrã (§1xx = o §xx antigo). Tabela: funcionalidade · Unity 
 
 ## 122. Sair com a média a tocar
 - **Peças:** `TsMini`, `TsTransport`. **Código:** `MiniPlayerRule`.
-- **Editor:** 1.2.9 › Leaving while playing. **Dados:** só na sessão. **Prova:** `MiniSceneTests`.
+- **Editor:** 1.2.9 › Leaving while playing. **Dados:** só na sessão. **Prova:** `code:MiniSceneTests`.
 
 ## 123. Ainda não existe
 - **Peças:** `TsEmptyState`, `TsIllustration`, `TsBadge`. **Código:** `LinkCheckRule`.
-- **Editor:** 1.2.6 › States › Empty · 9.6. **Dados:** nada novo. **Prova:** `MediaItemPageSceneTests`.
+- **Editor:** 1.2.6 › States › Empty · 9.6. **Dados:** nada novo. **Prova:** `code:MediaItemPageSceneTests`.
 
 ## 124. Ajuda da primeira vez
-- **Peças:** `TsDemoHand`, novo `TsCountdownPill`. **Código:** ainda não existe (domínio Guidance).
+- **Peças:** `TsDemoHand`, `novo:TsCountdownPill`. **Código:** ainda não existe (domínio Guidance).
 - **Editor:** 7.4 Guidance. **Dados:** nada novo. **Prova:** teste a criar com o ecrã.
 
 ## 125. Entradas para a Média
 - **Peças:** `TsMediaGrid` + `TsMediaTile` (por `MediaTileView`), `TsText`, `TsListRow` «Explore all», `TsAnimatedIcon` (uau), `TsDemoHand`.
 - **Código:** `Card/Runtime/Blocks/Media/MediaPreviewView.cs`, `BlockStackBuilder.AddMediaBlocks`, `Media/Runtime/Rules/MediaHighlightsRule.cs`, `MediaTileView`, `MediaTileMotion`.
-- **Editor:** 1.2.9 › Best of · 3.3.4 · 5.1 › Highlight ☆. **Dados:** `highlight`.
+- **Editor:** 1.2.9 › Best of · 3.3.4 · 5.1 › Highlight ☆. **Dados:** `data:highlight`.
 - **Prova:** `MediaEntriesSceneTests`, `MediaBestOfPrintsTests`.
 
 ## 126. Parede inteira
 - **Peças:** `TsSlider`, `TsSegmented`, `TsPointMarker`. **Código:** `RegionLookupRule`, `MediaSets`.
-- **Editor:** 3.1.8. **Dados:** `spot`. **Prova:** teste a criar com o ecrã.
+- **Editor:** 3.1.8. **Dados:** `data:spot`. **Prova:** teste a criar com o ecrã.
 
 # Apêndice B · Histórico
 - **Plano da U-MD-B1 (21 Dez), passos:** (1) folhas de opções (a) e (b), maqueta | 4 looks → paragem; (2) kit primeiro: paleta de 8 cores de categoria no tema + moldura dourada universal, folha das 8 cores com contraste → paragem curta; (3) construir no esqueleto (§6) e aplicar §7, 9, 11, 13 (texto certo e sem olho, título + «Make it yours», lista fechada, ligação «3D · The palace in 3D», caminho na barra, cor por ponto + linha do Editor); (4) testes e linhas do Editor em falta; (5) prints md-06..13 nos 4 looks. Decisões já tomadas antes: Q1, Q2, Q3, lista fechada, «Make it yours» no fim, botões sem etiqueta.
