@@ -1,0 +1,70 @@
+{
+ "files": {
+  "crack_mask.png": {
+   "act": "quake",
+   "kind": "picture",
+   "role": "mask",
+   "when": [{"from": "1755-11-01", "to": "1755-11-01"}],
+   "licence": "own",
+   "inputRights": {"scope": "open"},
+   "evidence": {"kind": "study", "sure": "mid", "how": "a test mask"},
+   "fallback": "R4",
+   "make": {"route": 1, "tool": "test", "takes": 1, "picked": 1, "cost_usd": 0.1},
+   "format": {"alpha": "straight", "registration": "covers the whole face"},
+   "timing": {"in_s": 0, "peak_s": 1.2, "loop": false},
+   "note": "not a contract field",
+   "size": {"bytes": 1}
+  },
+  "big_plate.jpg": {
+   "kind": "picture",
+   "role": "plate",
+   "when": [{"from": "1700", "to": "1755-10-31"}],
+   "licence": "PD"
+  },
+  "boat_cut2.png": {
+   "kind": "picture",
+   "role": "cutout",
+   "when": [{"from": "1700", "to": "1755-10-31"}],
+   "licence": "own",
+   "make": {"route": 2, "tool": "test", "picked": null}
+  },
+  "boat_cut10.png": {
+   "kind": "picture",
+   "role": "cutout",
+   "when": [{"from": "1700", "to": "1755-10-31"}],
+   "licence": "own"
+  },
+  "old_print.jpg": {
+   "kind": "picture",
+   "role": "engraving",
+   "when": [{"from": "1757", "to": "1757"}],
+   "licence": "PD"
+  },
+  "frames.zip": {
+   "kind": "flipbook",
+   "role": "fire",
+   "licence": "CC0",
+   "format": {"fps": 12}
+  },
+  "atlas.png": {
+   "kind": "flipbook",
+   "role": "smoke",
+   "when": [],
+   "licence": "own",
+   "format": {"frames": 8, "fps": 12, "cols": 4, "rows": 2, "alpha": "straight"}
+  },
+  "roof.glb": {
+   "kind": "clip3d",
+   "role": "collapse",
+   "when": [{"from": "1755-11-01", "to": "1755-11-01"}],
+   "licence": "CC-BY-SA-2.0",
+   "inputRights": {"scope": "academic", "clean": "our own roof clip"},
+   "timing": {"in_s": 0, "out_s": 9.5, "loop": false}
+  },
+  "notes.json": {
+   "kind": "document",
+   "role": "evidence",
+   "when": []
+  }
+ }
+}

@@ -1,0 +1,37 @@
+# U-WL-MEDIA-BUILD · READY `when` vs the record draft's `when`, per output
+# source | READY when | record when | same
+Panorama/wall/act1_1700/cutouts/boat_cut0.png | [{"from": "1700", "to": "1755-10-31"}] | [{"from": "1700", "to": "1755-10-31"}] | yes
+Panorama/wall/act1_1700/cutouts/boat_cut1.png | [{"from": "1700", "to": "1755-10-31"}] | [{"from": "1700", "to": "1755-10-31"}] | yes
+Panorama/wall/act1_1700/cutouts/boat_cut2.png | [{"from": "1700", "to": "1755-10-31"}] | [{"from": "1700", "to": "1755-10-31"}] | yes
+Panorama/wall/act1_1700/cutouts/boat_cut3.png | [{"from": "1700", "to": "1755-10-31"}] | [{"from": "1700", "to": "1755-10-31"}] | yes
+Panorama/wall/act1_1700/cutouts/boat_cut4.png | [{"from": "1700", "to": "1755-10-31"}] | [{"from": "1700", "to": "1755-10-31"}] | yes
+Panorama/wall/act1_1700/cutouts/boat_cut5.png | [{"from": "1700", "to": "1755-10-31"}] | [{"from": "1700", "to": "1755-10-31"}] | yes
+Panorama/wall/act1_1700/cutouts/boat_cut6.png | [{"from": "1700", "to": "1755-10-31"}] | [{"from": "1700", "to": "1755-10-31"}] | yes
+Panorama/wall/act1_1700/cutouts/boat_cut7.png | [{"from": "1700", "to": "1755-10-31"}] | [{"from": "1700", "to": "1755-10-31"}] | yes
+Panorama/wall/act1_1700/cutouts/boat_cut8.png | [{"from": "1700", "to": "1755-10-31"}] | [{"from": "1700", "to": "1755-10-31"}] | yes
+Panorama/wall/act1_1700/cutouts/boat_cut9.png | [{"from": "1700", "to": "1755-10-31"}] | [{"from": "1700", "to": "1755-10-31"}] | yes
+Panorama/wall/act1_1700/cutouts/boat_cut10.png | [{"from": "1700", "to": "1755-10-31"}] | [{"from": "1700", "to": "1755-10-31"}] | yes
+Panorama/wall/act1_1700/cutouts/boat_cut11.png | [{"from": "1700", "to": "1755-10-31"}] | [{"from": "1700", "to": "1755-10-31"}] | yes
+Panorama/wall/act1_1700/cutouts/boat_cut12.png | [{"from": "1700", "to": "1755-10-31"}] | [{"from": "1700", "to": "1755-10-31"}] | yes
+Panorama/wall/act1_1700/cutouts/boat_cut13.png | [{"from": "1700", "to": "1755-10-31"}] | [{"from": "1700", "to": "1755-10-31"}] | yes
+Panorama/wall/act1_1700/cutouts/person_cut0.png | [{"from": "1700", "to": "1755-10-31"}] | [{"from": "1700", "to": "1755-10-31"}] | yes
+Panorama/wall/act1_1700/cutouts/person_cut1.png | [{"from": "1700", "to": "1755-10-31"}] | [{"from": "1700", "to": "1755-10-31"}] | yes
+Panorama/wall/act1_1700/cutouts/person_cut2.png | [{"from": "1700", "to": "1755-10-31"}] | [{"from": "1700", "to": "1755-10-31"}] | yes
+Panorama/wall/act1_1700/cutouts/person_cut3.png | [{"from": "1700", "to": "1755-10-31"}] | [{"from": "1700", "to": "1755-10-31"}] | yes
+Panorama/wall/act1_1700/cutouts/person_cut4.png | [{"from": "1700", "to": "1755-10-31"}] | [{"from": "1700", "to": "1755-10-31"}] | yes
+Panorama/wall/engravings/q01_engraving_ships_fire_wave.jpg | [{"from": "1755-11-01", "to": "1755-11-01"}] | [{"from": "1755-11-01", "to": "1755-11-01"}] | yes
+Panorama/wall/engravings/q02_lisbone_abysmee.jpg | [{"from": "1755-11-01", "to": "1755-11-01"}] | [{"from": "1755-11-01", "to": "1755-11-01"}] | yes
+Panorama/wall/engravings/q03_lisbone_cendre.jpg | [{"from": "1755-11-01", "to": "1755-11-06"}] | [{"from": "1755-11-01", "to": "1755-11-06"}] | yes
+Panorama/wall/engravings/q04_vorstellung_erdbeben.jpg | [{"from": "1755-11-01", "to": "1755-11-01"}] | [{"from": "1755-11-01", "to": "1755-11-01"}] | yes
+Panorama/wall/engravings/q09_lebas_ruinas_se.jpg | [{"from": "1757", "to": "1757"}] | [{"from": "1757", "to": "1757"}] | yes
+Panorama/wall/engravings/q11_lebas_opera_tejo.jpg | [{"from": "1757", "to": "1757"}] | [{"from": "1757", "to": "1757"}] | yes
+Panorama/wall/quake/crack_mask.png | [{"from": "1755-11-01", "to": "1755-11-01"}] | [{"from": "1755-11-01", "to": "1755-11-01"}] | yes
+Panorama/wall/quake/crack_reveal.png | [{"from": "1755-11-01", "to": "1755-11-01"}] | [{"from": "1755-11-01", "to": "1755-11-01"}] | yes
+Panorama/wall/quake/fire_smoke_atlas.png | [{"from": "1755-11-01", "to": "1755-11-06"}] | [{"from": "1755-11-01", "to": "1755-11-06"}] | yes
+Panorama/wall/quake/roofline_fall.glb | [{"from": "1755-11-01", "to": "1755-11-01"}] | [{"from": "1755-11-01", "to": "1755-11-01"}] | yes
+AppData/fx/cc0_jelinek_fire_fx/FIRE.zip | [] | [] | yes
+AppData/fx/light_atlas.png | [] | [] | yes
+# changed: 0 of 31
+# empty (when: [] = always): 2
+empty: Apps/AppData/Data/media/m_app_fire_01.json (AppData/fx/cc0_jelinek_fire_fx/FIRE.zip)
+empty: Apps/AppData/Data/media/m_app_light_01.json (AppData/fx/light_atlas.png)

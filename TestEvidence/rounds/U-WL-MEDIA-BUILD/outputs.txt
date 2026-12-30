@@ -1,0 +1,38 @@
+# U-WL-MEDIA-BUILD · full run: python tools/wall_content/media_build.py --wall Panorama --out <scratch> (30 Dez)
+# 31 outputs from every delivered READY entry (takes/ never read; 1 'not yet': Panorama/wall/engravings/science_1755.json, kind document)
+# file | bytes (file + still + record) | sha256 of the file | source | warnings
+Apps/Panorama/Content/Media/wall/cutout_01.png | 42384 | de199f09cf6f9e452ffc04f7d9fe5f0f31a120fbdb204ef56f72e4c7dbea46a3 | Panorama/wall/act1_1700/cutouts/boat_cut0.png | -
+Apps/Panorama/Content/Media/wall/cutout_02.png | 12032 | 4a16690da1d1e30e780bbdff8ea28a3817995238fa2307b5b4a7d917c771721d | Panorama/wall/act1_1700/cutouts/boat_cut1.png | -
+Apps/Panorama/Content/Media/wall/cutout_03.png | 5081 | 91a56ff0545cdf61c7869ea01b21d6e2b1003c14379e66e292e14c664b6c841e | Panorama/wall/act1_1700/cutouts/boat_cut2.png | -
+Apps/Panorama/Content/Media/wall/cutout_04.png | 103805 | 764bca040bc195eb718e7c8d02ded4f33a68f6a308065b6562451533f670a22d | Panorama/wall/act1_1700/cutouts/boat_cut3.png | -
+Apps/Panorama/Content/Media/wall/cutout_05.png | 8527 | 6edcd0951e842d51c08e98e96af176509b5a10687a06001602a33c99951bc3f7 | Panorama/wall/act1_1700/cutouts/boat_cut4.png | -
+Apps/Panorama/Content/Media/wall/cutout_06.png | 7047 | 493d2f3859b9906dc27769aa3599894308b26196989cceb0b7c870efa291c91d | Panorama/wall/act1_1700/cutouts/boat_cut5.png | -
+Apps/Panorama/Content/Media/wall/cutout_07.png | 83777 | 90b99f3bb3a51ff024a5bd8cb5a9fd4ba23a984acc41dcf71838aae76c3cc1fa | Panorama/wall/act1_1700/cutouts/boat_cut6.png | -
+Apps/Panorama/Content/Media/wall/cutout_08.png | 8237 | 388f9a533b11868ed0182ac1b41b88104295531dbe4c25e7b219b50da9cdbd0f | Panorama/wall/act1_1700/cutouts/boat_cut7.png | -
+Apps/Panorama/Content/Media/wall/cutout_09.png | 20969 | 51fbeb6b37512c9243c1e443e6eb9b73ce51ff03ae71aa83a677e3628638abc6 | Panorama/wall/act1_1700/cutouts/boat_cut8.png | -
+Apps/Panorama/Content/Media/wall/cutout_10.png | 43047 | f62fcef3a2d84b59abc15185ab5fbf0fcba0d8e0ddc3973c6cd50ca565ec455f | Panorama/wall/act1_1700/cutouts/boat_cut9.png | -
+Apps/Panorama/Content/Media/wall/cutout_11.png | 80890 | a6bb753380421bbc53e06d2b0aa8501cea9bde8f305458af08dc2606d43e4d38 | Panorama/wall/act1_1700/cutouts/boat_cut10.png | -
+Apps/Panorama/Content/Media/wall/cutout_12.png | 12358 | 640a559659243b3e4891bb7975b5911a2c71da9bbaf2e43642e4de4de0f11a38 | Panorama/wall/act1_1700/cutouts/boat_cut11.png | -
+Apps/Panorama/Content/Media/wall/cutout_13.png | 17587 | 2dfbc57caee0332a21a215843812fcdc37e55ca32085d60b30b2aaecae53c05f | Panorama/wall/act1_1700/cutouts/boat_cut12.png | -
+Apps/Panorama/Content/Media/wall/cutout_14.png | 11611 | 07bc7c689a0f71d0ff1eae0a5130fc075f7b899943a3ee13cbd3f1be421ead2e | Panorama/wall/act1_1700/cutouts/boat_cut13.png | -
+Apps/Panorama/Content/Media/wall/cutout_15.png | 1622 | 65b01cf4bfae7fe5680d0a12e3cb6b8c47877d137083e01a62098591718c0193 | Panorama/wall/act1_1700/cutouts/person_cut0.png | -
+Apps/Panorama/Content/Media/wall/cutout_16.png | 1584 | 57cbcc314174b699d19eac880ead99f1210b312080603f8e71cfe01376591e2c | Panorama/wall/act1_1700/cutouts/person_cut1.png | -
+Apps/Panorama/Content/Media/wall/cutout_17.png | 1739 | aa55b91a2fa2539f277ce05bdd4ef15a258827f4f670848678abd0c3498b4718 | Panorama/wall/act1_1700/cutouts/person_cut2.png | -
+Apps/Panorama/Content/Media/wall/cutout_18.png | 2164 | c21b0b0ee409d8ffa5ba29c57dbe825fcb6a3ac118852ec46a29d4b1d7c72868 | Panorama/wall/act1_1700/cutouts/person_cut3.png | -
+Apps/Panorama/Content/Media/wall/cutout_19.png | 1601 | 18ec0929c14f4ad0970292d722cddc23045fd112b269e3718877c1fc8bdcf463 | Panorama/wall/act1_1700/cutouts/person_cut4.png | -
+Apps/Panorama/Content/Media/wall/engraving_01.jpg | 379815 | 1a1b4b7f39e5d08d3dba1c312a2784218ca23965986948ab997b0e65f59807d3 | Panorama/wall/engravings/q01_engraving_ships_fire_wave.jpg | -
+Apps/Panorama/Content/Media/wall/engraving_02.jpg | 592087 | 461dea66182788152284758e46b714423c05ec70a05d23433da9f8eeb3bf8e3e | Panorama/wall/engravings/q02_lisbone_abysmee.jpg | -
+Apps/Panorama/Content/Media/wall/engraving_03.jpg | 557997 | cc5658be0f8366c4023fd7fdd0f228a7b2ff1115440c19f0584573738eee0ce6 | Panorama/wall/engravings/q03_lisbone_cendre.jpg | -
+Apps/Panorama/Content/Media/wall/engraving_04.jpg | 586026 | 86acb748fdb15f56f018a927a68883f9544e45d24e07ac55e23aee1caf7635f7 | Panorama/wall/engravings/q04_vorstellung_erdbeben.jpg | -
+Apps/Panorama/Content/Media/wall/engraving_05.jpg | 292562 | cd0972a29fdc691c081b4fdf0776442776a5d80db902ae75e744b4bcd6df5917 | Panorama/wall/engravings/q09_lebas_ruinas_se.jpg | -
+Apps/Panorama/Content/Media/wall/engraving_06.jpg | 652276 | e6484539d7085e426d02f9ada36e0e198e5bbca3bf7c440345171cdcf9c9ca80 | Panorama/wall/engravings/q11_lebas_opera_tejo.jpg | -
+Apps/Panorama/Content/Media/wall/mask_01.png | 439509 | 880e8c74dee05c7572f4f4c1c5458eeff05e1f574c2f42450c65d3cc8e9f66c7 | Panorama/wall/quake/crack_mask.png | 3648x1732 over 2048: copied unchanged (a mask keeps its registration)
+Apps/Panorama/Content/Media/wall/mask_02.png | 105161 | 9cfc1d479b528a5b45acc82a877c60d6f997f03f623ae65d672dde0cc34233e1 | Panorama/wall/quake/crack_reveal.png | 3648x1732 over 2048: copied unchanged (a mask keeps its registration)
+Apps/Panorama/Content/Media/wall/fire_01.png | 2231425 | 03f07ac64b96758556ac98003d0d3ab59c0fa0619c88deb950e20ae1ecfe6540 | Panorama/wall/quake/fire_smoke_atlas.png | -
+Apps/Panorama/Content/Media/wall/collapse_01.glb | 278402 | fd352263d51708048eaa8272b7e53df552e95088632e8d896f785f70f5bf2cd2 | Panorama/wall/quake/roofline_fall.glb | not optimised (gltfpack absent): copied
+Apps/AppData/Content/Media/app/fire_01.png | 435111 | bdeceb6b96a10d2a641d5f612362cd0dbce901290411f3c8289e3ab420a1d7f5 | AppData/fx/cc0_jelinek_fire_fx/FIRE.zip | 2 frame sets, took `fire_1b_40` (others: fire_1f_40)
+Apps/AppData/Content/Media/app/light_01.png | 459888 | 438b390fdbf452f9d5182536b31962c43bd34b35d8a9fc4fa8711e6844a1093c | AppData/fx/light_atlas.png | -
+# total 7476321 bytes = 7.48 MB vs the day budget ~45 MB (_wall-life.md «Factos que mandam»): 17 %
+# records checked by the contract (fields, header, kind, when present, no empty field, file and still on disk): 31 records, 0 problems
+# second run on the same out: 31 outputs, 64 files, 0 written, 64 unchanged
+# --check: 31 outputs (check: nothing written)
