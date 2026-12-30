@@ -147,7 +147,6 @@ namespace TileStories.AppShell
 
         private static VisualElement Line(string key, string icon)
         {
-            // the kit's Beside as it is: the line's icon beside its words
             var row = new TsBeside(new TsIcon(icon)) { pickingMode = PickingMode.Ignore };
             row.AddToClassList(Block + "__line");
             var words = new TsText(Named(key), "body");

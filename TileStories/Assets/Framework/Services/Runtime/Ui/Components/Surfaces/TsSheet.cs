@@ -99,7 +99,7 @@ namespace TileStories.Services
         private void BuildStops()
         {
             AddToClassList(Block + "__layer");
-            AddToClassList(TsSurface.ChromeClass); // the sheet is a panel over the content (chrome role c, U-KIT-LAYERS-2)
+            AddToClassList(TsSurface.ChromeClass);
             pickingMode = PickingMode.Ignore;
             _surface.AddToClassList(Block);
             _surface.AddToClassList(StopsClass);
@@ -119,7 +119,7 @@ namespace TileStories.Services
         private void Build(out TsGrabber grab, out TsTopBar top, out VisualElement body)
         {
             AddToClassList(Block + "__layer");
-            AddToClassList(TsSurface.ChromeClass); // the sheet is a panel over the content (chrome role c, U-KIT-LAYERS-2)
+            AddToClassList(TsSurface.ChromeClass);
             pickingMode = PickingMode.Ignore;
             _dim.AddToClassList(Block + "__dim");
             hierarchy.Add(_dim);
@@ -172,8 +172,6 @@ namespace TileStories.Services
                 _surface.EnableInClassList(ClearClass, !value);
             }
         }
-        // The door for a page part that lies on the sheet's paper (a page slot, the sheet's scroll): marked here, worn by WearPapers;
-        // a page never adds the sheet's classes itself.
         public static void OnPaper(VisualElement part)
         {
             if (part == null) throw new ArgumentNullException(nameof(part));

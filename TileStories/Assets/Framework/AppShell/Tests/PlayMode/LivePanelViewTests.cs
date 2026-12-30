@@ -273,23 +273,20 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator TheVeil_IsTheModesGlass_OverTheBlurredPanel_ThePlatesCrisp()
+        public IEnumerator TheVeil_IsTheCoverVeil_NoBlurUnderIt_ThePlatesCrisp()
         {
             yield return Open();
             yield return Chat();
             var rec = Panels.Floating.Recorder;
-            TsVoiceRecorder.Saving = () => false;
             rec.Pose(RecorderMode.Recording, 7f, Enumerable.Range(0, 40).Select(i => 0.3f + 0.3f * Mathf.Sin(i)).ToList());
             yield return Frames(4);
-            Assert.IsTrue(rec.Blurred, "the panel's body blurred under the veil");
-            Assert.IsTrue(Panels.Floating.Head.resolvedStyle.filter.Any(), "the head blurred");
+            Assert.IsFalse(Panels.Floating.Head.resolvedStyle.filter.Any(), "no blur under the veil (developer 29 Dec: the veil token, no blur)");
             Assert.IsFalse(rec.Plate.resolvedStyle.filter.Any(), "the plate crisp (DC-99)");
-            Assert.Greater(rec.Veil.resolvedStyle.backgroundColor.a, 0.5f, "the mode's glass");
-            Assert.Less(rec.Veil.resolvedStyle.backgroundColor.a, 0.95f, "glass, not the old opaque veil (DC-112 left)");
+            Assert.IsTrue(rec.Veil.ClassListContains(TsVeil.Block + "--cover"), "the cover veil (--ts-veil-glass)");
+            Assert.Greater(rec.Veil.resolvedStyle.backgroundColor.a, 0.5f, "the cover veil's face (" + rec.Veil.resolvedStyle.backgroundColor + "), nothing blurred");
             Assert.AreEqual(GuideMood.Listen, Panels.Floating.LiveLayer.Mood, "listening");
             rec.Pose(RecorderMode.Idle, 0f, null);
             yield return Frames(2);
-            Assert.IsFalse(rec.Blurred, "closed: the body sharp again");
             Assert.IsFalse(Panels.Floating.Head.resolvedStyle.filter.Any(), "no blur left");
         }
 

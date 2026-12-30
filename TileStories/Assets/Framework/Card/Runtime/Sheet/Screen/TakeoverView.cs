@@ -143,8 +143,6 @@ namespace TileStories.Card
 
         private string ShownAddress() => PageIndex >= 0 && PageIndex < PageCount ? _addressOfPage?.Invoke(PageIndex) ?? "" : "";
 
-        // The card under an open page is not drawn (U-KIT-LAYERS W4, coordinator A): the page's ground is the one glass over the wall, as every page;
-        // the card stays bound and laid out, and is drawn again as it was the moment the page starts closing.
         private readonly List<(VisualElement Part, StyleEnum<Visibility> Was)> _covered = new();
 
         private void Cover(bool on)

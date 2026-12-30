@@ -216,7 +216,8 @@ namespace TileStories.Tests
             yield return LongPath();
             Assert.IsTrue(Head.PathShown, "the 3rd page: the path (NB-95)");
             Assert.IsTrue(Head.Path.Capsule, "Half: the path a glass capsule over the hero (NB-97)");
-            Assert.Greater(Head.Path.resolvedStyle.backgroundColor.a, 0.5f, "the capsule's glass");
+            var glass = Head.Path.Q<TsVolume>();
+            Assert.Greater(glass != null ? glass.FaceColour.a : Head.Path.resolvedStyle.backgroundColor.a, 0.5f, "the capsule's glass (the one glass its surface's volume paints)");
             Assert.AreEqual("Home", Head.Path.Parts[0], "Home first, never cut");
             Assert.IsTrue(Head.Path.IsTarget);
             Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(Head.Path.worldBound.width, PathLineView.MinTarget), "the line a whole target");
@@ -227,8 +228,8 @@ namespace TileStories.Tests
                 "‹ at the row's right end, the ✕'s inset from the edge");
             foreach (var part in new[] { Head.Path.BaseLabel, Head.Path.PlaceLabel })
                 if (part.resolvedStyle.display == DisplayStyle.Flex)
-                    Assert.GreaterOrEqual(CardTestInput.Contrast(part.resolvedStyle.color, Head.Path.resolvedStyle.backgroundColor), UIAccessibility.MinRatioNormalText,
-                        part.text + ": >= 4.5:1 on the capsule");
+                    Assert.GreaterOrEqual(CardTestInput.Contrast(part.resolvedStyle.color, glass != null ? glass.Composite : Head.Path.resolvedStyle.backgroundColor), UIAccessibility.MinRatioNormalText,
+                        part.text + ": >= 4.5:1 on the capsule (its glass as seen over the picture)");
             yield return PixelContrast("link card at Half (capsule)", Head.Path.BaseLabel, Head.Path.PlaceLabel);
             yield return Print("05_link_card_half");
 

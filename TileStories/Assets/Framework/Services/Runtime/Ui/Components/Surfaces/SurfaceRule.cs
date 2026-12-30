@@ -1,8 +1,6 @@
 ﻿// The App tab's level 1 (AT-263/265): a surface's tokens and nesting.
 // Depth x tone x step -> the tokens a surface paints with and a nested face's step; 8 category colours (21 Dec, --ts-surf-category-N,
 // 9 wraps to 1), white words and rim; a 3D part softened by --ts-surf-category-tint; the top band's page and media inks.
-// The one glass (U-KIT-ONE-LOOK, 29 Dec): every glass face (any step, depth, the CTA frost; the inverse tone in its own tint) is --ts-surf-glass-tint
-// at --ts-surf-glass-a, read here only (TryGlass); no step, size, part or face token has its own opacity. OneGlass: a kind surface's look.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -64,7 +62,6 @@ namespace TileStories.Services
 
         public static readonly SurfaceLook OneGlass = Of(SurfaceDepth.Flat, SurfaceTone.Normal, SurfaceStep.N1);
 
-        // A glass face (the glass tint, or the inverse tone's tint) at the look's one glass opacity; false for any other face.
         public static bool TryGlass(ThemeResolver theme, string face, out Color glass)
         {
             glass = default;
@@ -73,12 +70,9 @@ namespace TileStories.Services
             return true;
         }
 
-        // The one glass of a bar or panel over content (his decision c, 30 Dec 01h): the glass's opacity plus the one chrome step
-        // (GlassChrome), as one kit role (TsSurface.ChromeClass, never a page's); over the camera or the world the glass stays as it is.
         public static float ChromeAlpha(ThemeResolver theme, float alpha) =>
             theme != null && theme.TryNumber(GlassChrome, out float step) ? Mathf.Min(1f, alpha + step) : alpha;
 
-        // A surface's face colour: the one glass for a glass face, else the face token as the theme holds it (the accent).
         public static bool TryFace(ThemeResolver theme, string face, out Color colour)
         {
             colour = default;
@@ -101,8 +95,6 @@ namespace TileStories.Services
             if (step == SurfaceStep.Auto) throw new ArgumentException("resolve the step first (StepOn)", nameof(step));
             bool raised = depth == SurfaceDepth.Raised, sunk = depth == SurfaceDepth.Sunk;
             string face = tone switch { SurfaceTone.Inverse => Inverse, SurfaceTone.Chosen or SurfaceTone.Wash => Accent, _ => GlassTint };
-            // his model (29 Dec): THE one glass face at any depth and step, plus ONE raised effect (the one shadow, relief shading, sheen; the glint
-            // is TsGlint) or ONE sunk effect (its inner shading) on top, from the part's role; no step has its own shadow or face.
             bool accent = tone == SurfaceTone.Chosen || tone == SurfaceTone.Wash;
             string shadow = raised ? RaisedShadow : "";
             string relief = raised && tone == SurfaceTone.Normal ? Relief : "";
@@ -110,7 +102,6 @@ namespace TileStories.Services
             return new SurfaceLook(face, shadow, relief, sunk, gradient, !accent, tone == SurfaceTone.Cta, tone == SurfaceTone.Wash);
         }
 
-        // the one raised shadow (the N1 shadow token; the N2/N3 tokens are no longer read)
         public const string RaisedShadow = N1Shadow;
     }
 }

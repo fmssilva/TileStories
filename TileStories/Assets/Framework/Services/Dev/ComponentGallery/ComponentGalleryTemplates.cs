@@ -28,7 +28,7 @@ namespace TileStories.DevTools
         {
             var screen = new TsScreen(TsScreen.PageForm) { name = "tpl-full", Backdrop = new TsBackdrop(TsBackdrop.Words, backdrop) };
             Wear(screen, Head("The Ribeira Palace", false, true));
-            var body = screen.PageBody; // the page is the one glass: its content sits on it, no panel on the page's glass
+            var body = screen.PageBody;
             body.Add(new TsText("About", "eyebrow"));
             body.Add(new TsText("A royal home by the river", "display"));
             body.Add(new TsText("For about 250 years the kings lived here, until the earthquake of 1 November 1755.", "body"));

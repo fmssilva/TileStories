@@ -29,7 +29,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 
 | part | block | file | what | options | demo pages |
 |---|---|---|---|---|---|
-| PageView | - | `Ui/Screens/PageView.cs` | A page over its host: head, page area, path list. | - | ItemPage, Level4, Pages, Sheet, Templates |
+| PageView | - | `Ui/Screens/PageView.cs` | A page over its host: head, page area, path list. | - | ItemPage, Level4, Sheet, Templates |
 | PathPage | - | `Ui/Screens/PathPage.cs` | One page on the app's path: every page skeleton composes one (U-KIT-PAGE). | - | - |
 | TsItemPage | .ts-item-page | `Ui/Components/Page/TsItemPage.cs` | The item page skeleton (U-KIT-ITEM, level 5): one item over a PageView. | - | ItemPage, DemoWorldStage |
 | TsScreen | .ts-screen | `Ui/Components/Page/TsScreen.cs` | The page frame: one full screen of one form. | ScreenForm; DockAboveFoot | Level4, Templates, V12Page |
@@ -105,8 +105,8 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 
 | part | block | file | what | options | demo pages |
 |---|---|---|---|---|---|
-| TsAvatarButton* | .ts-avbtn | `Ui/Components/Buttons/TsAvatarButton.cs` | The Avatar button: the guide's face, ring, badge and gold light. | Initials | Levels, Marks, Pages, V11Page, V12Page |
-| TsButton | .ts-btn | `Ui/Components/Buttons/TsButton.cs` | The Button: main, tonal, glass, outline, text, soft, positive or CTA. | Words; Kind; Act; Icon; Full; Hug; Kinds: main, tonal, glass, outline, outline-bold, text, positive, cta; Sizes: s, m | Icons, Levels, Marks, Pages, Situations |
+| TsAvatarButton* | .ts-avbtn | `Ui/Components/Buttons/TsAvatarButton.cs` | The Avatar button: the guide's face, ring, badge and gold light. | Initials; Minor | Levels, Marks, Pages, V11Page, V12Page |
+| TsButton | .ts-btn | `Ui/Components/Buttons/TsButton.cs` | The Button: main, tonal, glass, outline, text, soft, positive or CTA. | Words; Kind; Minor; Act; Icon; Full; Hug; Kinds: main, tonal, glass, outline, outline-bold, text, positive, cta; Sizes: s, m | Icons, Levels, Marks, Pages, Situations |
 | TsButtonStack* | .ts-button-stack | `Ui/Components/Buttons/TsButtonStack.cs` | A button pair or stack: equal widths side by side, stacked when words overflow. | - | Templates, V12Page |
 | TsChip | .ts-chip | `Ui/Components/Chips/TsChip.cs` | The Chip: a filter or a suggestion, with icon, dot or value. | Words; Kind; On; IconDisc; Icon; IconAtEnd; Value; Kinds: filter, suggestion | Level4, Levels, Marks, Pages, Sheet |
 | TsChipRow* | .ts-chiprow | `Ui/Components/Chips/TsChipRow.cs` | The Chip row: one scrolling line (the kit's TsScroll) whose chips fade by alpha at its edges (TsScroll.MaskFade, FadeEdgeRule; MD-170: on glass content fades, no ... | Wrap; FadeOff | Level4, Pages, Sheet, Situations, V11Page |
@@ -158,8 +158,8 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsSheet* | .ts-sheet | `Ui/Components/Surfaces/TsSheet.cs` | The kit sheet: a dock form and a Peek/Half/Full stops form. | Title; Line; Stacked; GrabberOff; Fit; Side; HeadOff; Stops: peek, half, full | Harness, Marks, Pages, Sheet, Situations |
 | TsSurface | .ts-surface | `Ui/Components/Surfaces/TsSurface.cs` | TsSurface: the App tab's surfaces. | Kinds: glass, solid, ink, well, stage, card, nested, bar, sheet, stack; Sizes: s, m, l; LevelSizes: s, m, l, round; Hues: about, stories, media, play, visit, guides, community, animate; Inks: about, stories, media, ... | Level4, Levels, Pages, Separators, V11Page |
 | TsTextPanel* | .ts-textpanel | `Ui/Components/Surfaces/TsTextPanel.cs` | The text panel (V12d item page, AT-255): a glass panel with its grab handle on its top edge, the eyebrow, the title and the body, | - | V12Page |
-| TsVeil* | .ts-veil | `Ui/Components/Surfaces/TsVeil.cs` | The Veil: the mode's glass over what lies under a piece. | Form; Forms: glass, scrim | - |
-| TsVolume | .ts-volume | `Ui/Components/Surfaces/TsVolume.cs` | The volume child: VolumeRule's layers for a surface. | - | Helpers, V12Page |
+| TsVeil* | .ts-veil | `Ui/Components/Surfaces/TsVeil.cs` | The Veil: the mode's glass over what lies under a piece. | Form; Forms: glass, scrim, cover | - |
+| TsVolume | .ts-volume | `Ui/Components/Surfaces/TsVolume.cs` | The volume child: VolumeRule's layers for a surface. | - | Helpers |
 | TsWash | .ts-wash | `Ui/Components/Surfaces/TsWash.cs` | The Wash (Level 1): a part's ground tinted in its family's colour, deepest at its top, with a start drawn there. | - | Marks |
 
 ## Kit utilities (no level) (9)

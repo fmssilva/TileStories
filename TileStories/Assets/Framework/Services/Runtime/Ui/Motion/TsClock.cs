@@ -8,18 +8,15 @@ namespace TileStories.Services
 {
     public static class TsClock
     {
-        // A follow or slide tick every frame (UiMotion.FrameMs); paint = a loop that only repaints (UiMotion.PaintMs).
         public static IVisualElementScheduledItem Tick(VisualElement el, Action tick, bool paint = false) =>
             el.schedule.Execute(tick).Every(paint ? UiMotion.PaintMs : UiMotion.FrameMs);
 
-        // A demo stepper's beat and its hold on the last step (the camera page's demo, AppShell CameraPageView).
         public const string BeatToken = "--ts-duration-demo-beat", HoldToken = "--ts-duration-demo-hold";
         public static long BeatMs => (long)Mathf.Round(KitTheme.Number(BeatToken) * 1000f);
         public static long HoldMs => (long)Mathf.Round(KitTheme.Number(HoldToken) * 1000f);
 
         public static Stepper Steps(VisualElement el, int last, Action<int> show) => new(el, last, show);
 
-        // Shows step 0, 1 ... last, one a beat, holds the last, then again; when the ambient loop does not play, only the last step.
         public sealed class Stepper
         {
             private readonly VisualElement _el;
@@ -62,8 +59,6 @@ namespace TileStories.Services
             }
         }
 
-        // A tween: apply(u) each frame with u from 0 to 1 over the seconds (clock = the part's own time source, unscaled by default),
-        // then done. Zero seconds lands at once. The caller asks the motion gate first.
         public static IVisualElementScheduledItem Tween(VisualElement el, float seconds, Action<float> apply, Action done = null, Func<float> clock = null)
         {
             clock ??= () => Time.unscaledTime;

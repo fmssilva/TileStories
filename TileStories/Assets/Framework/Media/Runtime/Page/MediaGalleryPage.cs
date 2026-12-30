@@ -445,7 +445,6 @@ namespace TileStories.Media
         {
             var kit = _media.Settings.gallery;
             string cta = MediaKindsRule.KindOf(MediaHighlightsRule.Pick(set).FirstOrDefault());
-            // the bar's look = the App tab row (MediaKitRule.LookFields: a wall's change is not read)
             Filters.Show(set, filter, time, kit.kinds_order, cta, shown, (string.IsNullOrEmpty(kit.periods?.inner_open) ? MediaKitDefaults.PeriodsInnerOpen : kit.periods.inner_open) == "open",
                 string.IsNullOrEmpty(kit.filter_bar_look) ? MediaKitDefaults.FilterBarLook : kit.filter_bar_look,
                 string.IsNullOrEmpty(kit.periods?.look) ? MediaKitDefaults.PeriodsLook : kit.periods.look);

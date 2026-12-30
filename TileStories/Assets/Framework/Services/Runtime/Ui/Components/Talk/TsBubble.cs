@@ -13,7 +13,6 @@ namespace TileStories.Services
         public const string Block = "ts-bubble";
         public const string ThreadClass = Block + "-thread";
 
-        // The holder of a conversation's bubbles (a dialogue block, the guide's talk): the kit's thread column.
         public static VisualElement ThreadHolder(string name = "thread")
         {
             var holder = new VisualElement { name = name };
@@ -34,7 +33,6 @@ namespace TileStories.Services
 
         public TsBubble() : this("") { }
 
-        // who: null = the mascot's name from its word cell (Guide > The mascot > Name), never a literal name (checklist 35).
         public TsBubble(string words, string tail = "down", string who = null)
         {
             who ??= AppWords.Get(CardStrings.Keys.MascotCalled);
@@ -109,7 +107,6 @@ namespace TileStories.Services
         }
         private Texture2D _pictureTexture;
 
-        // Its role: a line of a conversation thread (the guide panel's talk) wears the guide bubble's face, no tail; the kit owns the face.
         [UxmlAttribute] public bool Thread { get => ClassListContains(Block + "--thread"); set { EnableInClassList(Block + "--thread", value); Face(); } }
 
         private void Face()
@@ -141,7 +138,6 @@ namespace TileStories.Services
             var b = new Vector2(c.x + d, r.yMin);
             var tip = new Vector2(c.x, r.yMax);
             var p = mgc.painter2D;
-            // the tail is the bubble's own face: the colour its volume last painted (after VolumeRule.Seen), so tail and body show one alpha
             var volume = hierarchy.Children().OfType<TsVolume>().FirstOrDefault();
             if (volume == null || volume.SeenFace.a <= 0f) return;
             p.fillColor = volume.SeenFace;

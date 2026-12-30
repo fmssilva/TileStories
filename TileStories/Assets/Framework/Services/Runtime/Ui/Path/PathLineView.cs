@@ -27,7 +27,6 @@ namespace TileStories.Services
         public bool IsTarget => ClassListContains(TargetClass);
         public bool Shown => style.display == DisplayStyle.Flex;
         public const string CapsuleClass = Block + "--capsule";
-        // over a picture: the one glass + the raised role effect (the line is a raised capsule on the picture, not a flat plate)
         public bool Capsule
         {
             get => ClassListContains(CapsuleClass);

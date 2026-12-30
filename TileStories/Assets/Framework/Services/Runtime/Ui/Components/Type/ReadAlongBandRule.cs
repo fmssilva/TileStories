@@ -27,7 +27,6 @@ namespace TileStories.Services
             }
         }
 
-        // the head's alpha is the mode's own token (--ts-cmp-readalong-head: lighter in the dark), the tail the same in both
         public const string HeadToken = "--ts-cmp-readalong-head", TailToken = "--ts-readalong-tail";
 
         public static Look For(string mode)

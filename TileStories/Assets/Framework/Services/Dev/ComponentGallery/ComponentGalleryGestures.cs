@@ -34,7 +34,7 @@ namespace TileStories.DevTools
             var section = new VisualElement { name = name };
             section.AddToClassList("cg-section");
             section.Add(new TsText(title, "eyebrow"));
-            stage = ComponentGalleryPages.Picture(backdrop, "cg-tap-stage"); // the wall the gesture's part sits on, never a stand-in sunk plate
+            stage = ComponentGalleryPages.Picture(backdrop, "cg-tap-stage");
             stage.name = name + "-stage";
             section.Add(stage);
             said = new TsText("", "caption") { name = name + "-said" };
@@ -44,7 +44,7 @@ namespace TileStories.DevTools
 
         private static VisualElement Thing(string name)
         {
-            var thing = new TsPanel { name = name, pickingMode = PickingMode.Ignore }; // a kit panel the gesture moves, never a drawn stand-in
+            var thing = new TsPanel { name = name, pickingMode = PickingMode.Ignore };
             thing.AddToClassList("cg-tap-cell");
             return thing;
         }
@@ -109,7 +109,7 @@ namespace TileStories.DevTools
             carry.Dropped += _ => { token.style.translate = new Translate(0f, 0f); said.text = "dropped"; };
             carry.Scrolled += dy => { TsScroll.Drag(page, dy); said.text = "scrolled the page"; };
             carry.Tapped += () => said.text = "a tap";
-            TsClock.Tick(token, () => carry.Tick(Time.frameCount)); // the kit's follow clock
+            TsClock.Tick(token, () => carry.Tick(Time.frameCount));
             return section;
         }
     }

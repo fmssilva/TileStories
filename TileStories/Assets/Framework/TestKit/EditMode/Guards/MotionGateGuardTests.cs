@@ -23,7 +23,6 @@ namespace TileStories.Editor.Tests
         public static readonly Dictionary<string, string> GlobalMotionAllowed = new()
         {
             ["Components/Surfaces/Light/TsLight.cs"] = "element-less test seams Reduced / Saving (the live light's clock)",
-            ["Components/Talk/TsVoiceRecorder.cs"] = "element-less test seam Saving (the blur under the recorder)",
         };
 
         public static readonly Dictionary<string, string> ClickAllowed = new()

@@ -61,7 +61,7 @@ namespace TileStories.Find
 
             Suggestions = new TsPanel() { name = "search-suggestions" };
             Suggestions.style.display = DisplayStyle.None;
-
+            Suggestions.Add(_suggestionRows);
             below.Add(Suggestions);
         }
 

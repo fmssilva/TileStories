@@ -1,7 +1,6 @@
 // The wall's time control: stop now, ruler, As painted, Done; all kit parts as they are (TsChip, TsPanel, TsText, the TsProgress
 // time bar, TsButton pair in a TsButtonStack), the USS only places them.
 // A "Through time" chip opens it; a drag on the ruler follows the finger (Gesture.Press), a tap sweeps there, As painted sweeps home;
-// Done or 25 s untouched close it. Every sweep is the wall's one runner (WallTimeHost.Sweeper); it writes TimeState only.
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -163,8 +162,6 @@ namespace TileStories.WallTime
             Glide(System.Math.Round(TimeControlRule.ValueOf(_ticks, share), 2), TimeMover.Visitor);
         }
 
-        // The ruler is the kit's time bar: one span round each stop, its words under it, the knob at the clock. The bar's own seek
-        // is off (its band picks nothing): a drag follows the finger, a tap sweeps (the press below).
         private VisualElement BuildRuler(TimeAxisDefinition axis)
         {
             _ruler = new TsProgress("time", 0f) { name = "ts-time-ruler" };

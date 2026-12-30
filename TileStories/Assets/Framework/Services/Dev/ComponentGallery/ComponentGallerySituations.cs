@@ -1,7 +1,6 @@
 // Demo-only: the bars over scrolling content and over the wall.
 // Each part is the demo's own default row (ComponentGalleryLevel4's bars, the kit skeletons), placed here with no look argument of its own;
 // Bar picks main bar (the home: the search on top), card bar or the dock head (a place: its top bar, no search); Spot picks the wall's place
-// (plain tiles, sky, busy); the content page scrolls by its TsScroll.
 using UnityEngine;
 using UnityEngine.UIElements;
 using TileStories.Services;

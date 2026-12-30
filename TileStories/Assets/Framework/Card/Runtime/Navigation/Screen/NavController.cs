@@ -1,5 +1,6 @@
 // The one driver of moving inside the open card.
 // Every nav element jumps through it and follows its scroll-spy; the maths is NavScrollRule's.
+// A jump with no sheet transition holds its landing a page beat (TsScroll.PageToken) while the card relayouts.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -22,7 +23,7 @@ namespace TileStories.Card
         private string _jumpBlock;
         private int _jumpSection = -1;
         private int _jumpTarget = -1;
-        private float _jumpSeconds;
+        private float _jumpSeconds, _jumpHold;
         private int _jumpRun;
         private EffectHandle _glide;
 
@@ -159,7 +160,9 @@ namespace TileStories.Card
             Layout?.PrepareJump(blockKey, sectionIndex);
             if (ScrollingSlot(blockKey) == null) return false;
             EndJump();
-            if (NavScrollRule.RaisesToFull(Settings)) _raiseToFull?.Invoke();
+            bool raises = NavScrollRule.RaisesToFull(Settings);
+            if (raises) _raiseToFull?.Invoke();
+            _jumpHold = Duration > 0f ? Duration : (float)EnterExitPresetRule.Seconds(UiMotion.TokenReader(Scroll)(TsScroll.PageToken));
             _jumpBlock = blockKey;
             _jumpSeconds = landsAtOnce || NavScrollRule.IsInstant(Settings) ? 0f
                 : secondsFor != null ? secondsFor(Mathf.Abs(Landing(ScrollingSlot(blockKey)) - Scroll.scrollOffset.y)) : Duration;
@@ -178,7 +181,7 @@ namespace TileStories.Card
             int run = ++_jumpRun;
             _glide = null;
             _glide = TsScroll.GlideTo(Scroll, JumpLanding, finish: () => { if (run == _jumpRun) EndJump(); }, seconds: _jumpSeconds,
-                hold: Duration);
+                hold: _jumpHold);
         }
 
         private float JumpLanding()

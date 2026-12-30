@@ -1,8 +1,6 @@
 // Progress as dots, the kit's one dots part (U-CL K5).
 // The Lab's components/messages.js "progress", form dots. The kit default is the pill: the level-1 glass (raised n1) with its lines, so
 // the dots read on any picture and Playful's brush keeps to the pill's edge (U-KIT-FIX-D); inside another glass the one-glass rule paints
-// its effect only (TsVolume.OnGlass). In a stage's foot (over the piece's picture, TsStage.Foot) the dots take the on-picture form:
-// the scrim's ink, no face of their own, the round shape; no caller sets it.
 using System;
 using UnityEngine.UIElements;
 

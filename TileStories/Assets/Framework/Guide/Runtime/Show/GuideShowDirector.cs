@@ -9,12 +9,6 @@ namespace TileStories.Guide
     // Plays a show the visitor's way (DC-164, DC-179; dc3 DC5 §7): the way ShowPathRule gives, step by step with the App tab's demo hand
     // (TsDemoHand), then the target shown. A tap step: the hand glides in (0.62 s), presses (0.12 s), the ring, the visitor's own tap on
     // the real control 0.14 s later (Reach.Go: the same event a finger fires), the lift; a scroll: the card's reading jump timed by its
-    // distance, the pill showing the way; a long way's middle: done at once under a veil with the path's label; 0.25 s between steps, each
-    // waiting for its landing (what comes next stands still on the screen). Reduce Motion (the motion kind "hand" off): no glide, no
-    // trail: the ring and the tap per step. The hand Off (guide.json focus.hand): 0.2 s, then the tap alone.
-    // The visitor wins (DC-179, DC-199): a real press anywhere on the screen jumps to the end (the steps left done at once, the target
-    // shown, the hand gone); a press where Stops says (the guide's Mini's Up) stops instead. The hand's own presses never count (Sending).
-    // Plain C#, owned by the guide's host (GuideTourHost.Shows), ticked by it every frame.
     public sealed class GuideShowDirector
     {
         public enum Phase { Idle, Wait, Glide, Press, Up, Lift, Land, Fade, Between }
@@ -22,28 +16,21 @@ namespace TileStories.Guide
         public Func<bool> HandOn { get; set; } = () => true;
         public Func<MotionForm> HandMotion { get; set; } = () => MotionForm.Play;
         public Func<float> Clock { get; set; } = () => Time.unscaledTime;
-        // A visitor's press on this element stops the show (back to the chat) instead of jumping to its end
         public Func<VisualElement, bool> Stops { get; set; } = _ => false;
-        // The boxes of the words being read (the hand comes from the side that covers none)
         public Func<IReadOnlyList<Rect>> Words { get; set; } = () => null;
 
         public bool Playing => _steps != null;
         public Phase Now { get; private set; } = Phase.Idle;
-        // Seconds since the phase began
         public float PhaseTime => Clock() - _t0;
         public IReadOnlyList<ShowPathRule.Step> Steps => _steps ?? (IReadOnlyList<ShowPathRule.Step>)Array.Empty<ShowPathRule.Step>();
         public int Index { get; private set; } = -1;
-        // True while the hand sends its own events (never the visitor's)
         public bool Sending { get; private set; }
         public TsDemoHand Hand { get; private set; }
-        // What the last show did, in order ("tap BarItem stories", "scroll b_gal", "fade Media › Gallery", "skip", "show", "stop")
         public List<string> Log { get; } = new List<string>();
 
-        // A show's end: true = the target shown, false = stopped
         public event Action<bool> Ended;
 
         public const float LandMaxS = 1.6f, LandMinS = 0.1f, LinkLandMinS = 0.45f;
-        // A scroll shorter than this shows no pill
         public static float PillFrom => KitTheme.Number("--ts-cmp-guide-pill-from");
 
         private List<ShowPathRule.Step> _steps;
@@ -59,9 +46,6 @@ namespace TileStories.Guide
         private int _still;
         private VisualElement _listening;
 
-        // Play the way from `here` to `target` (both resolved, root first) and show the target with `says`; a show playing is ended
-        // first (the new one wins). False when there is no target
-        // `showIt` false: the way alone, the target left as it lands (a tour's step: its own words and light follow)
         public bool Play(IReadOnlyList<ShowNode> here, IReadOnlyList<ShowNode> target, string says, bool showIt = true)
         {
             if (target == null || target.Count == 0) return false;
@@ -72,13 +56,11 @@ namespace TileStories.Guide
             _says = says ?? "";
             _showIt = showIt;
             Index = -1;
-            // - the pages the hand opens until the end are one landing line on the app's path (NB-67, MD-551)
             ScreenRouter.Current?.BeginGuide();
             Next();
             return true;
         }
 
-        // The visitor's press: the steps left done at once, the target shown
         public void SkipToEnd()
         {
             if (!Playing) return;
@@ -94,7 +76,6 @@ namespace TileStories.Guide
             ShowLeaf();
         }
 
-        // Stop where it is (the Mini's Up: back to the chat); the target is not shown
         public void Stop()
         {
             if (Playing) Finish(false, "stop");
@@ -105,7 +86,6 @@ namespace TileStories.Guide
             if (!Playing) return;
             float now = Clock();
             Hand?.Tick(now);
-            // - over whatever the screen added since (the card rising, a page opening)
             if (Hand?.parent != null && Hand.parent.IndexOf(Hand) != Hand.parent.childCount - 1) Hand.BringToFront();
             float t = now - _t0;
             var step = Index >= 0 && Index < _steps.Count ? _steps[Index] : null;
@@ -167,7 +147,6 @@ namespace TileStories.Guide
                     if (t >= min && _still >= 3 || t >= LandMaxS)
                     {
                         Hand?.HidePill();
-                        // - the last step landed: the target at once (no pause before the show)
                         if (Index + 1 >= _steps.Count) Next();
                         else Enter(Phase.Between);
                     }
@@ -179,7 +158,6 @@ namespace TileStories.Guide
             }
         }
 
-        // ---- the steps ----
 
         private void Next()
         {
@@ -201,7 +179,6 @@ namespace TileStories.Guide
             var tip = Hand.Here(TsDemoHand.TapPoint(control));
             if (HandMotion() != MotionForm.Play)
             {
-                // - Reduce Motion: no glide, no trail: the ring, then the tap
                 _tip = tip;
                 Hand.Ripple(tip, Clock());
                 Enter(Phase.Up);
@@ -213,7 +190,6 @@ namespace TileStories.Guide
             Enter(Phase.Glide);
         }
 
-        // The step's real action (Reach.Go), then its lift or its landing
         private void Act(ShowPathRule.Step step)
         {
             if (step == null) { Next(); return; }
@@ -263,7 +239,6 @@ namespace TileStories.Guide
             if (phase == Phase.Land) { _lastRect = null; _still = 0; }
         }
 
-        // The hand's layer on the screen the control is on, and the visitor's presses listened to there
         private void Mount(VisualElement control)
         {
             var layer = TsDemoHand.On(control);
@@ -283,19 +258,16 @@ namespace TileStories.Guide
             else SkipToEnd();
         }
 
-        // The scroll's pill in the view that scrolls, the way the page moves
         private void Pill(ShowNode node)
         {
             var slot = Control(node);
             if (Hand == null || slot == null || !HandOn()) return;
             var view = slot.GetFirstAncestorOfType<ScrollView>();
             var area = view != null ? view.contentViewport.worldBound : Hand.worldBound;
-            // - already where it lands (a bar's tap brought it): nothing moves, no pill
             if (Mathf.Abs(slot.worldBound.yMin - area.yMin) < PillFrom) return;
             Hand.ShowPill(new Rect(Hand.Here(area.position), area.size), slot.worldBound.yMin > area.yMin);
         }
 
-        // Where the next thing stands (the next step's control, else the target's rect): its landing is when it holds still
         private Rect? NextRect()
         {
             int next = Index + 1;
@@ -323,7 +295,6 @@ namespace TileStories.Guide
             return c != null && c.panel != null && c.worldBound.width > 0f && !float.IsNaN(c.worldBound.x) ? c : null;
         }
 
-        // The reaches the hand taps (a scroll, a sheet stop or a move in the world are the app's own motion)
         public static bool Taps(ReachKind kind) =>
             kind == ReachKind.BarItem || kind == ReachKind.SubRow || kind == ReachKind.Link || kind == ReachKind.Tab || kind == ReachKind.Marker;
     }

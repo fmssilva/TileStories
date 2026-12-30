@@ -1,7 +1,6 @@
 ﻿// U-CL V12 (AT-255), dev only: the decided V12d frames from kit parts.
 // The decided V12d frames (design_review/at1/v12/v12_mock.html?final=1, its final sheets) built from kit parts only over the V8 mock's wall photo
 // (the mock's .phone ground: 36 % 40 % at 1180 pt; the tall phones 30 % 22 %), each part at the mock's place, built as a client builds it:
-// content only, every look value the kit's default (On tap: the theme's style recipe, as OnTapHost reads it).
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -139,7 +138,7 @@ namespace TileStories.DevTools
             panel.Add(new TsSegmented(new[] { "Premium", "Playful" }, 0) { name = "v12-seg-look" });
             panel.Add(new TsListRow("Reduce motion", "Calm fades instead of moves", TsIcons.Motion) { Trailing = new TsSwitch(true) { name = "v12-switch-on" }, name = "v12-row-motion" });
             panel.Add(new TsListRow("Sound", "", TsIcons.Sound) { Trailing = new TsSwitch(false) { name = "v12-switch-off" }, name = "v12-row-sound" });
-            var sub = new TsPanel() { name = "v12-settings-sub" }; // a panel in a panel: the kit draws its raised effect
+            var sub = new TsPanel() { name = "v12-settings-sub" };
             sub.Add(new TsSlider("Text size", 0.46f) { name = "v12-slider" });
             sub.Add(new TsListRow("Language", "English", TsIcons.Chat) { Trailing = TsChevron.Glyph(TsChevron.Right), name = "v12-row-language" });
             panel.Add(sub);
@@ -292,10 +291,7 @@ namespace TileStories.DevTools
         private static VisualElement OnTap(Texture2D wall, int look)
         {
             var phone = World("v12-ontap", FrameHeight, wall);
-            // built through the app's owner, as OnTapHost.Open builds it: the place's words, its row and kinds (the settings' word keys), OnTapView
-            // the same stand-in place as the app's walk (the painting's header: eyebrow, title, no subtitle, its hero picture), so demo and app compare the look
             var words = new TileStories.Wall.OnTapPlaceWords { Eyebrow = "Lisbon · c. 1500 to 1755", Title = "Ribeira Palace", Picture = Resources.Load<Texture2D>(StandInPicture) ?? wall };
-            // its row as OnTapHost.Open makes it: the app's rule over the app's action registry and the default settings (demo = app, W4c)
             var row = TileStories.Wall.OnTapRule.Buttons(new TileStories.Wall.OnTapPlace { Id = "painting", Card = true }, new TileStories.Data.OnTapSettings(), TileStories.AppShell.AppActions.Current).Buttons;
             var kinds = row.FirstOrDefault(b => b.Slot && b.Media != null)?.Media ?? new List<TileStories.Wall.TapButton>();
             var view = new TileStories.Wall.OnTapView(words, row, kinds, Balloon(look));
@@ -306,7 +302,6 @@ namespace TileStories.DevTools
             return phone;
         }
 
-        // The On tap body the app shows in this look: the theme's style recipe resolved as OnTapHost.Plan does (Premium a card with its photo, Playful the balloon)
         private static bool Balloon(int look)
         {
             var (style, mode) = Looks[Mathf.Clamp(look, 0, Looks.Length - 1)];
@@ -315,7 +310,7 @@ namespace TileStories.DevTools
             return plan[TileStories.Wall.OnTapComposeRule.Body] == "balloon";
         }
 
-        private const int CategoryNumber = 3; // the place's category (data); its colour is the theme's --ts-surf-category-N
+        private const int CategoryNumber = 3;
 
         private static VisualElement Parts(Texture2D wall)
         {
@@ -343,7 +338,7 @@ namespace TileStories.DevTools
             }
             for (int i = 0; i < 3; i++)
             {
-                var disc = new TsIconButton(TsIcons.Animate) { name = "v12-part-animate-" + i, pickingMode = PickingMode.Ignore }; // the kit's disc, its icon moving
+                var disc = new TsIconButton(TsIcons.Animate) { name = "v12-part-animate-" + i, pickingMode = PickingMode.Ignore };
                 disc.Animate(TsIcons.Animate);
                 phone.Add(At(disc, 196f + 66f * i, 196f, float.NaN, float.NaN));
             }
@@ -352,14 +347,14 @@ namespace TileStories.DevTools
             var plate = TsOpenRow.OnPlate("The royal library held about 70,000 volumes, kept in the same building as the paintings…", open);
             plate.name = "v12-part-open-plate";
             phone.Add(At(plate, 14f, 280f, 362f, float.NaN));
-            var thumb = new TsMediaFrame { Plain = true, name = "v12-part-demo-picture", pickingMode = PickingMode.Ignore }; // the kit's picture frame
+            var thumb = new TsMediaFrame { Plain = true, name = "v12-part-demo-picture", pickingMode = PickingMode.Ignore };
             TsMediaFrame.Thumb(thumb);
             thumb.PlainPicture.style.backgroundImage = wall;
             phone.Add(At(thumb, 24f, 440f, 160f, 160f));
             var arc = new TsDemoArc { name = "v12-part-demo-arc" };
             thumb.Add(arc);
             arc.Show(1f);
-            var hand = new TsDemoHand { name = "v12-part-demo-hand" }; // the guide's hand (TsDemoHand), its tip at the arc's end
+            var hand = new TsDemoHand { name = "v12-part-demo-hand" };
             var end = TsDemoArc.EndIn(new Vector2(160f, 160f));
             thumb.Add(hand);
             hand.RegisterCallback<GeometryChangedEvent>(_ => hand.PutHand(end, 0f, 1f, DemoHandRule.MaxOpacity));
@@ -387,7 +382,6 @@ namespace TileStories.DevTools
             return phone;
         }
 
-        // The home's search row as the app shows it (the wall only, never under a top bar): the app field, the gear and the AR button with its status
         public static VisualElement HomeSearch(string name, float x, float y, float w, string arStatus = "ok")
         {
             var row = new VisualElement { name = name + "-search-row" };
@@ -460,7 +454,6 @@ namespace TileStories.DevTools
             return t;
         }
 
-        // the button and disc catalogue: every kind, tone and form a default is chosen from, so it lives in the Options file
         private static VisualElement SubDomain1() => ComponentGalleryOptions.ButtonCatalogue(Phone("sub1", 844f, null, 0.36f, 0.40f), At);
 
         private static VisualElement SubDomain1b()
@@ -512,7 +505,6 @@ namespace TileStories.DevTools
             return phone;
         }
 
-        // the one glass on the wall (29 Dec check): buttons, a chip and the celebration's Next, each straight on the wall photo, no panel behind
         private static VisualElement Surface(Texture2D wall)
         {
             var phone = Phone("v12-surface", 300f, wall, 0.36f, 0.40f);
@@ -531,7 +523,6 @@ namespace TileStories.DevTools
             return e;
         }
 
-        // the wall is always the glass source: every part sees the wall it sits on (a plain picture gave TsVolume a wrong ground, 29 Dec)
         private static VisualElement Phone(string name, float height, Texture2D wall, float px, float py)
         {
             var phone = new VisualElement { name = name, pickingMode = PickingMode.Ignore };
@@ -547,7 +538,6 @@ namespace TileStories.DevTools
                 phone.Add(world);
                 return phone;
             }
-            // no world behind it: the app page's own ground, the wall's picture under the one glass ground (a kit catalogue sits where a page sits)
             phone.Add(new TsBackdrop(TsBackdrop.Words, Wall()) { Grounded = true });
             return phone;
         }

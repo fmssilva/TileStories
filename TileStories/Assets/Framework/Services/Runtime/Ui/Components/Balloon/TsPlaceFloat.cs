@@ -451,7 +451,6 @@ namespace TileStories.Services
             (_rampAt, _rampH) = (y0, h);
             theme.TryColour(InkToken, out var ink);
             theme.TryColour(Ink2Token, out var ink2);
-            // no picture: the plate is the one glass (its volume, seen at its token), the ramp reads the glass tint under the words
             bool glass = _words.Picture == null;
             if (!SurfaceRule.TryGlass(theme, SurfaceRule.GlassTint, out var ground)) theme.TryColour(GroundToken, out ground);
             int W = Mathf.Max(8, Mathf.RoundToInt(_width * BakeK)), H = Mathf.Max(8, Mathf.RoundToInt(h * BakeK));
@@ -464,7 +463,7 @@ namespace TileStories.Services
                     var c = px[Mathf.Clamp(H - 1 - (int)y, 0, H - 1) * W + Mathf.Clamp((int)x, 0, W - 1)];
                     samples.Add(new[] { (int)c.r, (int)c.g, (int)c.b });
                 }
-            bool lightWords = ink.grayscale > 0.5f; // the look's own ink tells the ramp its mode (light words = a dark look), no branch on the look
+            bool lightWords = ink.grayscale > 0.5f;
             var ramp = Ramp?.Invoke(new PlaceFloatRampAsk { Samples = samples, Dark = lightWords, Inks = new[] { PlaceFloatRule.Rgba(ink), PlaceFloatRule.Rgba(ink2) }, WordsTop = y0, Height = h })
                 ?? new PlaceFloatRamp();
             (RampAlpha, RampMet) = (ramp.Alpha, ramp.Met);

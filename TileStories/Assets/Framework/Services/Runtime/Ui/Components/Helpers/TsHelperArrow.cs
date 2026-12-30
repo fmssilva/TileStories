@@ -66,7 +66,7 @@ namespace TileStories.Services
             var key = (len, echo, gold, edge, Outline);
             if (!key.Equals(_built)) Build(len, echo, gold, playful, key);
             Place(t.At, Quaternion.LookRotation(-face, dir));
-            Wear(edge, Colour(ShineToken, gold), Mathf.Lerp(Number(SurfaceRule.GlassA), 1f, LookNumber(SolidToken))); // Premium: the one glass, Playful solid
+            Wear(edge, Colour(ShineToken, gold), Mathf.Lerp(Number(SurfaceRule.GlassA), 1f, LookNumber(SolidToken)));
             Light(age, gold);
             PlaceShadow(t, dir, face, len);
             Show(true);

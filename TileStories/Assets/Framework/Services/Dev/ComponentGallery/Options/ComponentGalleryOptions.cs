@@ -22,7 +22,6 @@ namespace TileStories.DevTools
             return sheet;
         }
 
-        // Nav bar (default: the chosen disc rises, the bar sinks, the one glass): the pill over a picture, the full-width underline, the solid fill
         public static VisualElement NavBars(Texture2D backdrop, (string words, string icon, string group)[] sections)
         {
             var overPic = ComponentGalleryPages.Picture(backdrop);
@@ -53,7 +52,6 @@ namespace TileStories.DevTools
             return host;
         }
 
-        // Top bar (default: the one glass gradient band, following the look over a picture): the dark over-media band
         public static VisualElement TopBars(Texture2D backdrop)
         {
             var head = new TsTopBar(() => { }, () => { }, () => { }, () => { }) { name = "opt-top-over-media" };
@@ -63,7 +61,6 @@ namespace TileStories.DevTools
             return Sheet("opt-topbar", "Top bar", new TsText("Over media: the dark band (--ts-topbar-over-media)", "caption"), shot);
         }
 
-        // Button (default: the main act, size M; acts by role): the kinds and the small size a default is chosen from
         public static VisualElement Buttons() =>
             Sheet("opt-button", "Button",
                 new TsText("Kinds: tonal, glass, outline, text", "caption"),
@@ -73,11 +70,9 @@ namespace TileStories.DevTools
                 new TsText("Icon button kinds: solid, main", "caption"),
                 Line(new TsIconButton(TsIcons.Settings, "solid"), new TsIconButton(TsIcons.Play, "main")));
 
-        // Surface (default: the one glass; nested raised, well sunk, by role): every TsSurface kind and TsMaterial kind worn
         public static VisualElement Surfaces(VisualElement kinds) =>
             Sheet("opt-surface", "Surface", new TsText("Surfaces (TsSurface) and materials (TsMaterial), each kind", "caption"), kinds);
 
-        // Timeline (default: the periods the Media page shows): the lanes form
         public static VisualElement Timelines(params VisualElement[] rows) => Sheet("opt-timeline", "Timeline", rows);
 
         private static VisualElement Line(params VisualElement[] parts)
@@ -88,7 +83,6 @@ namespace TileStories.DevTools
             return line;
         }
 
-        // Notice (default: the kit's look for a notice): each of TsNotice.Looks, a banner and its compact row
         public static VisualElement Notices()
         {
             var rows = new List<VisualElement>();
@@ -104,7 +98,6 @@ namespace TileStories.DevTools
             return Sheet("opt-notice", "Notice", rows.ToArray());
         }
 
-        // Top bar band (default: --ts-surf-top-max, --ts-surf-top-hold, the App tab's Surfaces rows): the values a default is chosen from
         public const float TopMaxPick = 0.6f, TopHoldPick = 0.6f;
 
         public static void TopBandPicks(TsTopBar max, TsTopBar hold)
@@ -113,7 +106,6 @@ namespace TileStories.DevTools
             if (hold != null) hold.HoldPoint = TopHoldPick;
         }
 
-        // Sub-row (default: its well and period keys by the kit): the well's looks and the period keys' looks
         public static VisualElement SubRows()
         {
             VisualElement Cell(string words, VisualElement part)
@@ -148,7 +140,6 @@ namespace TileStories.DevTools
             return Sheet("opt-subrow", "Sub-row", keys.ToArray());
         }
 
-        // Button and disc catalogue (default: the main act, the glass disc; acts by role): every kind, tone, size and form, on the DemoSub1 board
         public static VisualElement ButtonCatalogue(VisualElement phone, System.Func<VisualElement, float, float, float, float, VisualElement> At)
         {
             var discs = new (string name, System.Func<TsIconButton> make)[]
@@ -196,7 +187,6 @@ namespace TileStories.DevTools
             return e;
         }
 
-        // Divider (default: the track; Strong a heavier track, no role decided): the strong bars down and across, in a section family's hue (data)
         public static VisualElement StrongBars(string family)
         {
             var beside = new TsBeside(new TsDivider(TsDivider.Track, true) { Strong = true, Colour = TsSurface.HueFace(family), name = "marks-bar-down" }) { name = "marks-bar-beside" };
@@ -204,13 +194,10 @@ namespace TileStories.DevTools
             return Sheet("opt-divider", "Divider", beside, new TsDivider(TsDivider.Track) { Strong = true, Colour = TsSurface.HueFace(family), name = "marks-bar-across" });
         }
 
-        // Chevron and disc picks on the Disc states page (App tab › Elements: chevron-accent, chevron-cta; icon-button sizes, no decision yet)
         public static TsChevron ChevronLine(string direction, ButtonStateRule.ChevronLine line) => new TsChevron(direction) { Line = line };
 
         public static TsIconButton SizedDisc(string icon, string size) => new TsIconButton(icon, size: size) { Named = true, Label = size.ToUpperInvariant() };
 
-        // Marks (U-CL K5; default: the kit's progress, dots and badge): clocks, listening, round and pill dots, the status dot
-        // kinds, the badge forms; scrim is the picture the round dots sit over
         public static VisualElement Marks(VisualElement scrim)
         {
             VisualElement Cell(string under, VisualElement part)
@@ -240,11 +227,9 @@ namespace TileStories.DevTools
                     Cell("Strong, tight", new TsBadge("now \u00b7 1700", "strong") { Tight = true, name = "marks-badge-tight" })));
         }
 
-        // Badge (default: the tag on its own ink): the glass tag
         public static VisualElement Badges() =>
             Sheet("opt-badge", "Badge", new TsText("Glass tag", "caption"), new TsBadge("3D", "tag") { name = "opt-badge-glass" });
 
-        // Icons (default: the nav bar stroke on the bar; a toggle's on state is Strong): the checked form, the icon stroke on the bar
         public static VisualElement Icons()
         {
             TsIconButton Checked(string function, string words)
@@ -262,7 +247,6 @@ namespace TileStories.DevTools
                 new TsText("Nav bar line: the icon stroke", "caption"), stroke);
         }
 
-        // Helpers (default: the App tab's run length and edge light, the light's own peak): run lengths 1-2-3-5, the rim light, three peaks
         public static void Helpers(ScrollView page, Texture2D wall, Vector4 tint)
         {
             var at = new Rect(ComponentGalleryHelpers.Width - 128f, 120f, 116f, 76f);
@@ -274,7 +258,6 @@ namespace TileStories.DevTools
                     wall, tint, false, f => ComponentGalleryHelpers.Turn(f, at, 0f).Part<EdgeIndicatorView>().Peak = peak);
         }
 
-        // Celebration (default: Rim on a snap, the star panel for a goal, the medal for a route): Seal, Burst, Confetti
         public static readonly (string Name, string Words, CelebrateKind Kind, string Form, double At)[] CelebrationForms =
         {
             ("celebrate-seal", "Snap \u00b7 Seal at 0.5 s", CelebrateKind.Snap, CelebrateRule.Seal, 0.5),

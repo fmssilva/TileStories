@@ -11,7 +11,7 @@ namespace TileStories.Services
         public const string Block = "ts-chip";
         public static readonly string[] Kinds = { "filter", "suggestion" };
 
-        private readonly TsText _words = new("", "chip") { UnityBox = true, name = "words", pickingMode = PickingMode.Ignore };
+        private readonly TsText _words = new("", "chip") { UnityBox = true, Ellipsis = true, name = "words", pickingMode = PickingMode.Ignore };
         private readonly TsIcon _check = new(TsIcons.Check) { name = "check", Bold = true };
         private TsIcon _icon;
         private TsStatusDot _dot;
@@ -81,7 +81,6 @@ namespace TileStories.Services
 
         [UxmlAttribute] public bool IconDisc { get => ClassListContains(Block + "--icon-disc"); set { EnableInClassList(Block + "--icon-disc", value); Disc(); } }
 
-        // The icon's disc is the one glass (TsSurface.GlassGround).
         private void Disc() { if (_icon != null) TsSurface.GlassGround(_icon, IconDisc); }
 
         [UxmlAttribute]

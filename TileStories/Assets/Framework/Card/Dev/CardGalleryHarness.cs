@@ -1,9 +1,6 @@
 // The POI Detail Card's Phase A harness: one gallery entry at once.
 // Assets/Dev/CardGallery (not in Build Settings): one CardGalleryDefinitions entry on the real PoiCardSheetView over the whole screen, as the app hosts it; Left / Right step the entries in Play Mode, X or a drag below peek closes, Space reopens; CardGalleryTests drive Show(index). PlaceMedia: the media set ShowPoi gives; a tile's or a story picture's tap lands in OpenedMedia (no Media service here).
 // Pictures, words and the card's memory are made in memory (no wall folder); the AR placement has no world container here, so it places nothing (U-MD-3D-WORLD).
-// AsTheApp: the app's own parts around the card (demo = app, U-KIT-LAYERS-2): the head's map and ⌄ at the card's place (CardFlowHeader, as
-// PoiCardHost.FlowChanged shows it), the guide's panel over the hero at Half and Full (GuidePanelView, as GuidePanelHost puts it) holding Azu,
-// so the bar's lit Guide is the ✦ (AvatarSlots, one Azu).
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
@@ -31,7 +28,6 @@ namespace TileStories.Card
         public TileStories.Media.MediaSet PlaceMedia { get; set; }
         public string OpenedMedia { get; private set; } = "";
         public VisualElement Frame { get; private set; }
-        // the wall under the card, as the glass source (U-KIT-LAYERS W4): the card's one glass sees a wall here as in the app
         public TsGlassSource Wall { get; private set; }
         public const string StockWall = "TileStories/CardMedia/pictures/azulejo_blue";
         public int Index { get; private set; }
@@ -75,7 +71,7 @@ namespace TileStories.Card
             Wall.StretchToParentSize();
             root.Add(Wall);
             ShowWall(Resources.Load<Texture2D>(StockWall));
-            Frame = new VisualElement { name = "card-gallery-frame", pickingMode = PickingMode.Ignore }; // the screen, as the app's card host
+            Frame = new VisualElement { name = "card-gallery-frame", pickingMode = PickingMode.Ignore };
             Frame.StretchToParentSize();
             root.Add(Frame);
             Sheet = new PoiCardSheetView(Frame, BlockRegistry.Shared, CardStyleSheets.InOrder(cardStyle, blockStyles));

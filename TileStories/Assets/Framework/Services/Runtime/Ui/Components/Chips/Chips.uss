@@ -16,7 +16,8 @@
     transition-property: background-color, translate, scale;
     transition-duration: var(--ts-duration), var(--ts-duration-fast), var(--ts-duration-fast);
 }
-.ts-chip__words { color: var(--ts-ink); padding: 0; margin: 0; white-space: nowrap; flex-shrink: 1; overflow: hidden; text-overflow: ellipsis; }
+/* the words shrink with TsText's ellipsis (Type.uss) when the chip is given a max width */
+.ts-chip__words { color: var(--ts-ink); padding: 0; margin: 0; flex-shrink: 1; }
 .ts-chip > .ts-icon { width: var(--ts-icon-size); height: var(--ts-icon-size); margin-right: var(--ts-space-2); color: var(--ts-ink); }
 .ts-chip__check { display: none; }
 .ts-chip--icon-disc { padding-left: var(--ts-chip-disc-inset); }
@@ -47,7 +48,7 @@
 .ts-chiprow--wrap > .ts-chiprow__scroll { display: none; }
 /* wrapped: a chip never runs past its row; its value shrinks (TsText Ellipsis ends it) */
 .ts-chiprow--wrap .ts-chip { flex-shrink: 1; max-width: 100%; height: auto; min-height: var(--ts-chip-height); }
-.ts-chiprow--wrap .ts-chip__words { white-space: normal; flex-shrink: 1; }
+.ts-chiprow--wrap .ts-chip > .ts-chip__words { white-space: normal; flex-shrink: 1; }
 .ts-chiprow--wrap .ts-chip > .ts-chip__value { flex-shrink: 1; overflow: hidden; }
 .ts-chiprow .ts-chip { margin-right: var(--ts-space-2); margin-bottom: var(--ts-space-2); }
 /* the row fades its chips by alpha (TsScroll.MaskFade); the old painted fade element stays hidden (redundant, W4) */

@@ -1,4 +1,5 @@
 // The view of every composed block.
+// Its preview cap and picture floor are theme tokens read through the theme (PreviewMaxToken, PictureMinToken).
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -14,8 +15,7 @@ namespace TileStories.Card
         public const string FirstClass = "ts-el--first";
         public const string PictureFirstClass = "ts-composed--picture-first";
         private const string FullBleedRowClass = "ts-el--width-full-bleed";
-        private static readonly CustomStyleProperty<float> PreviewMaxProperty = new("--ts-preview-max");
-        private static readonly CustomStyleProperty<float> PictureMinProperty = new("--ts-preview-picture-min");
+        public const string PreviewMaxToken = "--ts-preview-max", PictureMinToken = "--ts-preview-picture-min";
 
         public VisualElement Root { get; }
         public VisualElement Preview { get; }
@@ -78,8 +78,7 @@ namespace TileStories.Card
 
             Root.RegisterCallback<CustomStyleResolvedEvent>(_ =>
             {
-                _previewMax = Root.customStyle.TryGetValue(PreviewMaxProperty, out float share) ? share : 0f;
-                _pictureMin = Root.customStyle.TryGetValue(PictureMinProperty, out float floor) ? floor : 0f;
+                ReadTokens();
                 Fit();
             });
             Rows.RegisterCallback<GeometryChangedEvent>(_ => Fit());
@@ -196,11 +195,18 @@ namespace TileStories.Card
             OpenRow.style.display = line.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
+        private void ReadTokens()
+        {
+            _previewMax = CardTokenColours.Number(Root, PreviewMaxToken);
+            _pictureMin = CardTokenColours.Number(Root, PictureMinToken);
+        }
+
         private void Fit()
         {
             if (_context == null || IsPage) return;
             float full = _context.Host?.FullHeight ?? 0f;
             float rows = Rows.layout.height;
+            if (!(_previewMax > 0f)) ReadTokens();
             if (!(full > 0f) || !(_previewMax > 0f) || float.IsNaN(rows))
             {
                 Cap = float.NaN;

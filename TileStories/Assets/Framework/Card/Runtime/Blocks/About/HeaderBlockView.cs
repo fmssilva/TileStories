@@ -241,7 +241,6 @@ namespace TileStories.Card
         private void FitWords()
         {
             if (!HasPicture || HeroPart.panel == null) return;
-            // a hero not drawn (the card under an open full page, TakeoverView.Cover) reads no words: it keeps its scrim and fits again once shown
             if (NotDrawn(HeroPart))
             {
                 _fitWhenShown ??= HeroPart.schedule.Execute(() =>
@@ -264,7 +263,7 @@ namespace TileStories.Card
         private static bool NotDrawn(VisualElement e)
         {
             for (var x = e; x != null; x = x.parent)
-                if (x.resolvedStyle.visibility == Visibility.Hidden) return true; // display none: no layout, its geometry change fits it again
+                if (x.resolvedStyle.visibility == Visibility.Hidden) return true;
             return false;
         }
 
@@ -426,8 +425,6 @@ namespace TileStories.Card
             Media.Clear();
         }
 
-        // The hero's words in the kit's type roles: on the picture the title is the display face bare on the scrim (LY2-14), the eyebrow
-        // and the line on the scrim, the line with the kit's picture halo unless the mode is Edge Scrim; the plate reads in the card's ink.
         private void DressWords(bool halo)
         {
             var title = (TsText)HeroTitle;

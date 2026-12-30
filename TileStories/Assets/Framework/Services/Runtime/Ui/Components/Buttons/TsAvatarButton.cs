@@ -37,7 +37,6 @@ namespace TileStories.Services
 
         public TsAvatarButton(Action clicked) : this(AvatarBadgeRule.M, clicked) { }
 
-        // the kit's tap base (TsPressable: still click, its Answer), like every kit button
         public TsAvatarButton(string size, Action clicked = null) : base(Block, clicked)
         {
             Face = new VisualElement { name = "face", pickingMode = PickingMode.Ignore };
@@ -103,8 +102,6 @@ namespace TileStories.Services
         }
 
         [UxmlAttribute]
-        // Its roles (THE look rule): Minor = a face in a bar, a row, the Mini or a choice (the small face); Lead = Azu speaking or listening
-        // (the card's guide panel, the voice recorder: the large face); the kit owns each size.
         public bool Minor { get => _size == AvatarBadgeRule.S; set { if (value) Size = AvatarBadgeRule.S; else if (Minor) Size = AvatarBadgeRule.M; } }
         public bool Lead { get => _size == AvatarBadgeRule.L; set { if (value) Size = AvatarBadgeRule.L; else if (Lead) Size = AvatarBadgeRule.M; } }
 

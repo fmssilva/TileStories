@@ -82,8 +82,6 @@ namespace TileStories.AppShell
             Show(false, false);
         }
 
-        // The band of the wall's picture (the picture scaled up, a strip of its middle in view): the one band the entry pages show,
-        // here and in the look page's preview (EntryPreview)
         public static VisualElement BandPicture(Texture2D picture)
         {
             var pic = new VisualElement { pickingMode = PickingMode.Ignore };
@@ -120,7 +118,6 @@ namespace TileStories.AppShell
             Say(_settings, AppWords.Get("gd_pg_settings"));
         }
 
-        // The demo: the marks pop in one a beat, then the tag, held, then again (the kit's stepper; still on the last step without motion)
         private void StartDemo()
         {
             _demo ??= TsClock.Steps(this, 4, SetBeat);

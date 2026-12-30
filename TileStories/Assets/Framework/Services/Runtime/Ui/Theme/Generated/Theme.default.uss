@@ -3329,7 +3329,7 @@
 }
 
 .ts-app.ts-theme-default.ts-style-glass.ts-mode-light {
-    --ts-line-halo-rim-ink: var(--ts-wall-mark);
+    --ts-cmp-halo-rim: var(--ts-wall-mark);
     --ts-cmp-arrow-edge: var(--ts-wall-mark);
     --ts-cmp-standing-rim: var(--ts-positive);
     --ts-glass-tint: rgb(251, 250, 247);
@@ -3534,7 +3534,7 @@
 }
 
 .ts-app.ts-theme-default.ts-style-glass.ts-mode-dark {
-    --ts-line-halo-rim-ink: var(--ts-ink);
+    --ts-cmp-halo-rim: var(--ts-ink);
     --ts-cmp-arrow-edge: var(--ts-wall-mark);
     --ts-cmp-standing-rim: var(--ts-positive);
     --ts-glass-tint: rgb(26, 27, 30);
@@ -3793,7 +3793,7 @@
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-mode-light {
-    --ts-line-halo-rim-ink: var(--ts-shine);
+    --ts-cmp-halo-rim: var(--ts-shine);
     --ts-cmp-arrow-edge: var(--ts-line-ink);
     --ts-cmp-standing-rim: var(--ts-line-ink);
     --ts-shine: rgba(255, 255, 255, 0.95);
@@ -4079,7 +4079,7 @@
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-mode-dark {
-    --ts-line-halo-rim-ink: var(--ts-ink);
+    --ts-cmp-halo-rim: var(--ts-ink);
     --ts-cmp-arrow-edge: var(--ts-line-ink);
     --ts-cmp-standing-rim: var(--ts-line-ink);
     --ts-bg: rgb(16, 23, 58);

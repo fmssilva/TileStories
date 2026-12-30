@@ -149,7 +149,7 @@ namespace TileStories.Media
 
         private void DrawModel()
         {
-            Model = new ModelPiece(_preview, Record, _media?.Settings.item.stage_3d ?? MediaKitDefaults.Stage3d, PlaceText.Visitor); // the App tab row (MediaKitRule.LookFields)
+            Model = new ModelPiece(_preview, Record, _media?.Settings.item.stage_3d ?? MediaKitDefaults.Stage3d, PlaceText.Visitor);
             Item.UseStage(true);
             Model.PartChosen += ShowPart;
             Model.StopShown += ShowStop;

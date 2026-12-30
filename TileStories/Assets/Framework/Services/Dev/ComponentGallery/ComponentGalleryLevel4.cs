@@ -18,10 +18,9 @@ namespace TileStories.DevTools
         public static readonly (string words, string icon, string group)[] Sections =
             { ("About", "info", "about"), ("Stories", "book", "stories"), ("Media", "image", "media"), ("Games", "star", "play"), ("Visit", "pin", "visit") };
 
-        // A bar's items as a client gives them: words, icon, group and its colour token (data); the kit derives every look token
         public static List<TsNavBar.ItemLook> CardItems(IEnumerable<(string words, string icon, string group)> sections = null)
         {
-            var items = new List<TsNavBar.ItemLook> { new() { Words = "Guide", Icon = TsIcons.Spark, SelectedIcon = TsIcons.Spark } }; // as the card's bar: the Guide an action (NavBarView.ActionLook)
+            var items = new List<TsNavBar.ItemLook> { new() { Words = "Guide", Icon = TsIcons.Spark, SelectedIcon = TsIcons.Spark } };
             foreach (var (words, icon, group) in sections ?? Sections)
                 items.Add(new TsNavBar.ItemLook { Words = words, Icon = icon, SelectedIcon = icon, Group = group, Colour = ButtonStateRule.FamilyToken(group) });
             return items;
@@ -32,17 +31,15 @@ namespace TileStories.DevTools
             var items = new List<TsNavBar.ItemLook>
             {
                 new() { Words = "Explore", Icon = TsIcons.Explore, SelectedIcon = TsIcons.Explore },
-                new() { Words = "Guide", Icon = TsIcons.Spark, SelectedIcon = TsIcons.Spark }, // as the main bar builds it (MainScreenHost)
+                new() { Words = "Guide", Icon = TsIcons.Spark, SelectedIcon = TsIcons.Spark },
             };
             if (you) items.Add(new TsNavBar.ItemLook { Words = "You", Icon = TsIcons.You, SelectedIcon = TsIcons.You });
             return items;
         }
 
-        // the Guide lit as the card's bar lights it (NavBarView.ShowGuide), so the demo is the app's bar (W4c)
         public static TsNavBar CardBar(float x, float y, float w, int chosen, string name = "navbar") =>
             Bar(name, x, y, w, CardItems(), chosen, TsNavBar.AppHighlight == TsNavBar.HighlightOne ? 0 : -1);
 
-        // The main bar as the app has it: over the world (the app's TsScreen.WorldFoot), so its glass keeps no chrome step (decision c).
         public static TsNavBar MainBar(float x, float y, float w, bool guideOpen, string name = "mainbar")
         {
             var bar = Bar(name, x, y, w, MainItems(), guideOpen ? 1 : -1, 1);
@@ -238,7 +235,6 @@ namespace TileStories.DevTools
                 filters.AddTrail(TsTopBar.Slot(TsIcons.Info));
                 filters.Filters(Chips("top-filters"));
                 hosts["top-filters"].Add(filters);
-                // the card's own head (CardFlowHeader, as the card sheet builds it) at Full, at rest: the hero's own title is in view, so the bar's is out
                 var card = new TileStories.Card.CardFlowHeader(hosts["top-card"], () => { });
                 card.Bar.name = "top-card";
                 card.SetTitle("Ribeira Palace");
@@ -253,7 +249,6 @@ namespace TileStories.DevTools
             }
             else if (page == Page.DemoTopBarsPage)
             {
-                // the app's page over content (the card's full page, TakeoverView): the kit scroll page over a PageView, its body inset by the kit
                 var over = TsScrollPage.Over(screen, "top-page-view");
                 var view = over.View;
                 view.Bar.name = "top-page";
@@ -288,7 +283,7 @@ namespace TileStories.DevTools
                 hosts["top-max"].Add(max);
                 var hold = Bar("top-hold", "The Ribeira Palace");
                 hosts["top-hold"].Add(hold);
-                ComponentGalleryOptions.TopBandPicks(max, hold); // the band's max and hold points a default is chosen from (Options)
+                ComponentGalleryOptions.TopBandPicks(max, hold);
                 var onboarding = new TsScreen(TsScreen.PaperForm) { name = "top-onboarding-host" };
                 onboarding.style.left = 0f;
                 onboarding.style.top = OnboardingAt;

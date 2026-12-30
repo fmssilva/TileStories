@@ -1,13 +1,13 @@
 page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
-card_paper_playful_light_app	-	kit-flat	screen	poi-card	ts-sheet ts-sheet--stops ts-sheet--paper ts-card ts-theme-default poi-card ts-topbar-host poi-card--flow-head poi-card--bar-bottom poi-card--head-on-picture poi-card--piece-over-hero	0	0	390	844	#00000000	#67658AFF	1	-	0	0	0	0
+card_paper_playful_light_app	-	kit-flat	screen	poi-card	ts-sheet ts-sheet--stops ts-card ts-theme-default poi-card ts-topbar-host poi-card--flow-head ts-sheet--paper poi-card--bar-bottom poi-card--head-on-picture poi-card--piece-over-hero	0	0	390	844	#00000000	#67658AFF	1	-	0	0	0	0
 card_paper_playful_light_app	-	by-design	screen	poi-card-stack	unity-scroll-view unity-scroll-view--scroll unity-scroll-view--vertical ts-scroll poi-card__stack ts-sheet__paper ts-sheet__paper--worn poi-card__stack--open	0	1	390	843	#00000000	#00000000	0		0	0	0	0
-card_paper_playful_light_app	-	by-design	screen		ts-media ts-media--plain ts-media--flush card-image card-hero__picture	-111	-3	780	474	#00000000	#00000000	0	-	0	0	0	0
-card_paper_playful_light_app	-	by-design	screen	frame	ts-media__frame	-111	-3	780	474	#00000000	#00000000	0	-	0	1	0	0
-card_paper_playful_light_app	-	by-design	screen	plain	ts-media__plain card-image__picture	-111	-3	780	474	#00000000	#00000000	0	-	0	0	0	0
-card_paper_playful_light_app	-	kit-v8	screen	guide-panel-card	ts-panel ts-panel--glass ts-surface ts-surface--glass ts-surface--size-m ts-surface--hand guide-panel guide-panel--card ts-chrome poi-card__hero-piece ts-panel--live ts-live ts-panel--cta	8	387	374	225	#00000000	#00000000	0	live	0	1	1	0
-card_paper_playful_light_app	-	by-design	screen	live-blob-0	ts-live-ground__blob	-11	440	443	370	#00000000	#00000000	0	-	0	0	0	0
-card_paper_playful_light_app	-	by-design	screen	live-blob-1	ts-live-ground__blob	-16	334	400	349	#00000000	#00000000	0	-	0	0	0	0
-card_paper_playful_light_app	-	by-design	screen	live-blob-2	ts-live-ground__blob	-75	416	387	310	#00000000	#00000000	0	-	0	0	0	0
+card_paper_playful_light_app	-	by-design	screen		ts-media ts-media--plain ts-media--flush card-image card-hero__picture	-276	-9	800	486	#00000000	#00000000	0	-	0	0	0	0
+card_paper_playful_light_app	-	by-design	screen	frame	ts-media__frame	-276	-9	800	486	#00000000	#00000000	0	-	0	1	0	0
+card_paper_playful_light_app	-	by-design	screen	plain	ts-media__plain card-image__picture	-276	-9	800	486	#00000000	#00000000	0	-	0	0	0	0
+card_paper_playful_light_app	-	kit-v8	screen	guide-panel-card	ts-panel ts-panel--glass ts-surface ts-surface--glass ts-surface--size-m ts-surface--hand guide-panel guide-panel--card ts-chrome ts-panel--live ts-live ts-panel--cta poi-card__hero-piece	8	387	374	225	#00000000	#00000000	0	live	0	1	1	0
+card_paper_playful_light_app	-	by-design	screen	live-blob-0	ts-live-ground__blob	-72	359	433	361	#00000000	#00000000	0	-	0	0	0	0
+card_paper_playful_light_app	-	by-design	screen	live-blob-1	ts-live-ground__blob	79	413	385	336	#00000000	#00000000	0	-	0	0	0	0
+card_paper_playful_light_app	-	by-design	screen	live-blob-2	ts-live-ground__blob	24	291	355	284	#00000000	#00000000	0	-	0	0	0	0
 card_paper_playful_light_app	-	kit-flat	screen	live-ground-frost	ts-live-ground__frost	8	387	374	225	#00000000	#00000000	0		0	0	0	0
 card_paper_playful_light_app	-	by-design	screen		ts-live__rim	-2	377	394	245	#00000000	#00000000	0	-	0	0	0	0
 card_paper_playful_light_app	-	by-design	screen	guide-panel-avatar	unity-text-element ts-avbtn ts-avbtn--cta ts-avbtn--l guide-panel__avatar	24	403	58	58	#00000000	#00000000	0	cta	2	1	0	0

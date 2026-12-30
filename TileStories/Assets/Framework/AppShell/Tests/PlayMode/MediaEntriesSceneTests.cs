@@ -93,6 +93,8 @@ namespace TileStories.Tests
         {
             Assert.IsNotNull(e?.panel, "a live element");
             Assert.Greater(e.worldBound.height, 0f, e.name + ": on the screen");
+            var picked = e.panel.Pick(e.worldBound.center);
+            Assert.IsTrue(picked == e || picked != null && (e.Contains(picked) || picked.Contains(e)), e.name + " " + e.worldBound + ": the tap lands on it (or the tap target holding it), not on " + (picked == null ? "nothing" : picked.name + " (" + picked.GetType().Name + ", " + string.Join(" ", picked.GetClasses()) + ")"));
             yield return CardTestInput.Tap(e.panel, e.worldBound.center);
             yield return CardTestInput.Settle(0.3f);
             yield return CardTestInput.EffectsDone();

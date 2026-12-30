@@ -67,7 +67,7 @@ namespace TileStories.DevTools
         private static VisualElement Chat(Texture2D wall)
         {
             var (phone, clock) = Phone("v11-chat", ChatHeight, wall, 0.30f, 0.22f);
-            phone.Add(ComponentGalleryV12Page.HomeSearch("v11", 16f, 54f, Width - 32f)); // the one home search row, never a second copy
+            phone.Add(ComponentGalleryV12Page.HomeSearch("v11", 16f, 54f, Width - 32f));
             var panel = new GuidePanelView(GuidePanelPlace.Floating) { name = "v11-chat-guide" };
             panel.style.position = Position.Absolute;
             panel.style.left = 12f;
@@ -164,7 +164,7 @@ namespace TileStories.DevTools
             Place(phone, 0f, 0f, Width, height);
             phone.style.overflow = Overflow.Hidden;
             float width = wall != null ? WallHeight * wall.width / wall.height : Width;
-            var photo = new TsGlassSource { name = name + "-wall", pickingMode = PickingMode.Ignore }; // the wall is the glass source (29 Dec)
+            var photo = new TsGlassSource { name = name + "-wall", pickingMode = PickingMode.Ignore };
             Place(photo, 0f, 0f, Width, height);
             float x = (Width - width) * px, y = (height - WallHeight) * py;
             if (wall != null) photo.Show(wall, new Vector4(Width / width, height / WallHeight, -x / width, (WallHeight - height + y) / WallHeight), new Vector4(1f, 1f, 1f, 0f));

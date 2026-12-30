@@ -39,7 +39,6 @@ namespace TileStories.Media
             Root.FullTapped += () => FullTapped?.Invoke(this);
         }
 
-        // THE look rule: the tile's size is the kit's default; the old size key is ignored until its last caller (Card MediaPreviewView) drops it.
         [Obsolete("No look argument: use new MediaTileView().")]
         public MediaTileView(string size) : this() { }
 

@@ -35,7 +35,6 @@ namespace TileStories.Find
             _scroll.Add(_list);
             Root.Add(_scroll);
 
-            // none: the kit's empty answer (TsEmptyState without its «soon» pill): the message as its title, the remove-filter way on
             _empty = new TsEmptyState("", "") { name = "results-empty", Soon = false };
             _relax = new TsButton("", clicked: () => _relaxAction?.Invoke()) { name = "results-relax" };
             _empty.Actions.Add(_relax);

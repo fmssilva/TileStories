@@ -33,8 +33,10 @@
 .ts-surf--size-round, .ts-surf--size-round > .ts-live-ground { border-top-left-radius: var(--ts-radius-round); border-top-right-radius: var(--ts-radius-round); border-bottom-left-radius: var(--ts-radius-round); border-bottom-right-radius: var(--ts-radius-round); }
 .ts-surf.ts-surf--chosen { --surf-face: var(--ts-accent); }
 .ts-surf.ts-surf--wash { --surf-face: var(--ts-accent); --surf-face-alpha: var(--ts-surf-tone-wash-alpha); }
-/* the inverse tone carries its ink (valores: --ts-system-ink) to every word on it, so words built on the plate never keep the look's own ink */
-.ts-surf.ts-surf--inverse { --ts-ink: var(--ts-system-ink); --ts-ink-2: var(--ts-system-ink-2); color: var(--ts-system-ink); }
+/* the inverse tone carries its ink (valores: --ts-system-ink) to every word and icon on it, so words built on the plate never keep the look's own ink
+   (by selector, never by re-declaring the theme's --ts-ink: ThemeTokenGuardTests) */
+.ts-surf.ts-surf--inverse, .ts-surf.ts-surf--inverse .ts-type, .ts-surf.ts-surf--inverse .ts-icon { color: var(--ts-system-ink); }
+.ts-surf.ts-surf--inverse .ts-type.ts-type--caption, .ts-surf.ts-surf--inverse .ts-type.ts-type--eyebrow, .ts-surf.ts-surf--inverse .ts-type.ts-type--quiet { color: var(--ts-system-ink-2); }
 /* a chosen key inside a well (segments, switch) is the accent fill with its on-accent ink in the 4 looks (his decision 30 Dec 00h: option 3) */
 .ts-surf.ts-surf--chosen.ts-surf--hue-about { --surf-face: var(--ts-family-about); }
 .ts-surf.ts-surf--chosen.ts-surf--hue-stories { --surf-face: var(--ts-family-stories); }
@@ -222,6 +224,7 @@
 
 .ts-veil { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: var(--ts-clear); }
 .ts-veil--scrim { background-color: var(--ts-scrim); }
+.ts-veil--cover { background-color: var(--ts-veil-glass); }
 
 .ts-hills { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .ts-hill { position: absolute; }

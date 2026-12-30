@@ -54,7 +54,6 @@ namespace TileStories.AppShell
             Strip.Lead(DotsPill);
             LangSlot = El(null, "__lang");
             Strip.AddTrail(LangSlot);
-            // the panel kind's body is the kit's Panel as it is (the one glass), floating over the camera; a page's body is a plain column
             Body = kind == TsBackdrop.Panel ? new TsPanel { pickingMode = PickingMode.Ignore, Floating = true, OverWorld = true } : new VisualElement { pickingMode = PickingMode.Ignore };
             Body.AddToClassList(Block + "__body");
             _safe.Add(Body);
@@ -89,7 +88,6 @@ namespace TileStories.AppShell
             return t;
         }
 
-        // A foot button by its act (TsButton.Acts: the kit maps it to its look); Full = the foot's wrapping words, never a cut label.
         protected static TsButton Button(VisualElement parent, string act, Action tap, string name)
         {
             var b = new TsButton("", clicked: tap) { Act = act, Full = true };

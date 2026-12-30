@@ -126,7 +126,6 @@ namespace TileStories.DevTools
                         else
                         {
                             float scale = rt.width / doc.rootVisualElement.layout.width;
-                            // a page taller than one texture is printed in parts (<file>, <file>_p2, ...), each scrolled to its own band (U-KIT-LAYERS W4c)
                             int needed = Mathf.CeilToInt(whole * scale), parts = Mathf.CeilToInt(needed / (float)SystemInfo.maxTextureSize);
                             int partPx = Mathf.CeilToInt(needed / (float)parts);
                             var tall = new RenderTexture(rt.width, partPx, 24, RenderTextureFormat.ARGB32);
@@ -177,12 +176,10 @@ namespace TileStories.DevTools
 
         public bool WriteRects;
 
-        // a page with a sheet prints after its entrance has run (U-KIT-LAYERS W4c: TplSheet was printed mid-motion)
         public const float SheetSettle = 1.2f;
 
         private static float SettleFor(VisualElement root) => root.Q<TsSheet>() != null ? SheetSettle : 0f;
 
-        // a page's entrance (a sheet page opening, a panel rising: UiEffects) has run before its print (tplsheet was printed mid-entrance)
         public const float EffectsCap = 3f;
 
         private static bool Enters(Page p) => p == Page.TplSheet || p == Page.Sheet;
@@ -193,7 +190,7 @@ namespace TileStories.DevTools
             yield return null;
             float end = Time.realtimeSinceStartup + EffectsCap;
             while (UiEffects.Driver.Playing > 0 && Time.realtimeSinceStartup < end) yield return null;
-            yield return new WaitForSecondsRealtime(SheetSettle); // a USS transition is not a UiEffects play
+            yield return new WaitForSecondsRealtime(SheetSettle);
         }
 
         public float Settle;

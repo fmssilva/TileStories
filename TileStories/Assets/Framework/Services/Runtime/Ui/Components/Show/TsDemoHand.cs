@@ -149,7 +149,6 @@ namespace TileStories.Services
         {
             PathLabel.text = label ?? "";
             Label.style.opacity = opacity;
-            // the veil is the one glass at its token, shown whole while the demo shows (no style opacity on a face: checklist 21)
             Veil.style.display = opacity > 0f && veil ? DisplayStyle.Flex : DisplayStyle.None;
         }
 

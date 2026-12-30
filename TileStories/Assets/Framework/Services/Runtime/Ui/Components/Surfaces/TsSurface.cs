@@ -1,7 +1,6 @@
 // TsSurface: the App tab's surfaces. Level 1 (AT-263/265): Wear(depth, tone, step), the step taken from the surface it sits in; its face,
 // relief, shadow and glass from SurfaceRule. Level 2 (AT-274/275): the lines and light LineRule picks for it (a mark adds the chosen ring
 // or the CTA, Bare keeps only those, Off none), drawn by its volume, its glint and, in Playful, its hand line. Level 3 (KIT-U3): an element's pick.
-// Every kind wears the one glass (SurfaceRule.OneGlass) drawn by its volume, seen at its token; no kind has a USS face (U-KIT-ONE-LOOK).
 using System;
 using System.Linq;
 using UnityEngine.UIElements;
@@ -16,7 +15,6 @@ namespace TileStories.Services
         public const string HandClass = Block + "--hand", OpenTopClass = Block + "--open-top", RimClass = Block + "--rim";
         public const string OverContentClass = "ts-over-content";
         public const string OverWorldClass = "ts-over-world";
-        // a bar or panel over content: its glass takes the one chrome step (SurfaceRule.ChromeAlpha); the kit's bars carry it, never a page
         public const string ChromeClass = "ts-chrome";
         public const string StripClass = Block + "--strip", StripTopClass = Block + "--strip-top", RuleClass = Block + "__rule";
 
@@ -93,8 +91,6 @@ namespace TileStories.Services
 
         public const string SolidClass = Level + "--solid";
 
-        // The decided opaque glass (--ts-surf-glass-solid; _app-tab.md «Vidro opaco», 21 Dec: the segmented's chosen key, «escolhido = cor
-        // cheia»): a worn glass face drawn whole even inside another glass, never its effect only. A coloured face (Playful's chosen) ignores it.
         public static void Solid(VisualElement el, bool on)
         {
             if (el == null) throw new ArgumentNullException(nameof(el));
@@ -150,7 +146,6 @@ namespace TileStories.Services
             }
         }
 
-        // A client's own container wearing the kit's surface: the one glass, no look argument (THE look rule, U-KIT-ONE-LOOK).
         public static void Wear(VisualElement el) => Wear(el, "glass");
 
         public static void Wear(VisualElement el, string kind, string size = "m", bool hand = true)
@@ -167,7 +162,6 @@ namespace TileStories.Services
             if (!Worn(el)) volume.Surface = KindLook(kind);
         }
 
-        // A kind wears the one glass plus its role's one effect: the well sunk, the nested panel raised, the rest flat (U-KIT-ONE-LOOK).
         public static SurfaceLook KindLook(string kind) => kind switch
         {
             "well" => SurfaceRule.Of(SurfaceDepth.Sunk, SurfaceTone.Normal, SurfaceStep.N1),
@@ -177,7 +171,6 @@ namespace TileStories.Services
 
         public const string GlassClass = "ts-glass-face";
 
-        // A kit part's own face as the one glass (a tag, a plate, a page row): its volume draws SurfaceRule.OneGlass, seen at its token; no USS face.
         internal static void Glass(VisualElement el, bool on)
         {
             if (el == null) throw new ArgumentNullException(nameof(el));
@@ -190,8 +183,6 @@ namespace TileStories.Services
 
         public const string GlassGroundClass = "ts-glass-ground";
 
-        // A kit part's plain ground as the one glass (the page, a path capsule, a chip's icon disc, an eyebrow on a picture): its background is
-        // SurfaceRule.TryGlass in its look, under its children; no USS face (U-KIT-ONE-LOOK).
         internal static void GlassGround(VisualElement el, bool on)
         {
             if (el == null) throw new ArgumentNullException(nameof(el));
@@ -220,8 +211,6 @@ namespace TileStories.Services
             else RoleFace(el, null);
         }
 
-        // The glass ground seen at its token over the wall under it, as every glass volume is (VolumeRule.Seen: Unity blends in linear, so a dark
-        // glass over light tiles read nearly clear; U-KIT-LAYERS W4c). No wall known (no glass source, not laid out): the token as it is.
         private static UnityEngine.Color SeenOverWall(VisualElement el, UnityEngine.Color glass)
         {
             if (UnityEngine.QualitySettings.activeColorSpace != UnityEngine.ColorSpace.Linear || !(el.worldBound.width >= 1f && el.worldBound.height >= 1f)) return glass;

@@ -134,14 +134,12 @@ namespace TileStories.Find
         {
             if (_root != null) return;
             _document = GetComponent<UIDocument>();
-            // the kit's screen over the world (TsScreen, over form): its safe area holds the top column, then the minimap at the right
             var screen = new TsScreen(TsScreen.OverForm) { name = "search-ui", pickingMode = PickingMode.Ignore };
             _root = screen;
 
             var top = _top = new VisualElement { name = "search-top", pickingMode = PickingMode.Ignore };
             screen.Safe.Add(top);
 
-            // the kit's search row (TsTopBar.WearSearch) over the wall: the field takes the room left, the gear and AR discs stay whole
             var row = _row = new VisualElement { name = "search-row", pickingMode = PickingMode.Ignore };
             TsTopBar.WearSearchOverWorld(row);
             top.Add(row);

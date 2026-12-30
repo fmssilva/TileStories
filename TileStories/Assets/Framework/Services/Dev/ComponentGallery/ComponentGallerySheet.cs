@@ -45,7 +45,7 @@ namespace TileStories.DevTools
             page.Add(Section("Side: the whole height at the right; its client sizes the layer (U-CL K3b)", Classic(backdrop, "sheet-side", s =>
             {
                 s.Side = true;
-                s.AddToClassList("cg-sheet-side"); // the layer its client gives a side sheet: the drawer's width at the right
+                s.AddToClassList("cg-sheet-side");
             })));
             page.Add(Section("Stops form (U-CL-CARD-SHEET, the card): the client's content on Peek, Half and Full; drag the head, it springs to a stop",
                 Stops(backdrop, "sheet-stops", s => s.Rest(SheetStopRule.Stop.Half))));
@@ -111,7 +111,6 @@ namespace TileStories.DevTools
         {
             var stage = Stage(backdrop, name + "-stage");
             var sheet = new TsSheet(TsSheet.Form.Stops) { name = name };
-            // the client's head and content on one paper, as the card's scroll holds its hero (PoiCardSheetView): no words on the bare wall (W4c)
             var paper = new VisualElement { name = name + "-paper" };
             paper.AddToClassList(TsSheet.PaperClass);
             paper.style.flexGrow = 1f;

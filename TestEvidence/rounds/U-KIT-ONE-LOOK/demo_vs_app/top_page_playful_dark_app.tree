@@ -1,14 +1,32 @@
 # screen
-UIDocumentRootElement WorldAidsDocument-container
-# screen
-UIDocumentRootElement TourStep-container
-  VisualElement guide-root
-# screen
 UIDocumentRootElement TimeControl-container
   VisualElement ts-time-root
     TsChip ts-time-entry
       TsText words "Through time"
       VisualElement hit
+# screen
+UIDocumentRootElement AppScreensDocument-container
+  TsGlassSource app-glass
+  VisualElement
+  VisualElement
+  VisualElement
+  VisualElement
+    SystemNoticeDock system-notices
+  VisualElement
+  AzuOnCardView azu-on-card
+    VisualElement azu-on-card-marks
+  VisualElement ar-pop
+  VisualElement azu-world
+  VisualElement mascot-jump
+# screen
+UIDocumentRootElement WorldAidsDocument-container
+# screen
+UIDocumentRootElement SearchUI-container
+  TsScreen search-ui
+    VisualElement
+# screen
+UIDocumentRootElement TourStep-container
+  VisualElement guide-root
 # screen
 UIDocumentRootElement PoiCard-container
   TsSheet poi-card-layer
@@ -921,21 +939,3 @@ UIDocumentRootElement PoiCard-container
                         TsIcon
                         TsText words
                         VisualElement hit
-# screen
-UIDocumentRootElement AppScreensDocument-container
-  TsGlassSource app-glass
-  VisualElement
-  VisualElement
-  VisualElement
-  VisualElement
-    SystemNoticeDock system-notices
-  VisualElement
-  AzuOnCardView azu-on-card
-    VisualElement azu-on-card-marks
-  VisualElement ar-pop
-  VisualElement azu-world
-  VisualElement mascot-jump
-# screen
-UIDocumentRootElement SearchUI-container
-  TsScreen search-ui
-    VisualElement

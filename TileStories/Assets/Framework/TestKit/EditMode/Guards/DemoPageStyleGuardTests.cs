@@ -8,11 +8,6 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // A look value in a demo page hides a kit defect (the page draws what the kit does not). Guarded in Services/Dev/ComponentGallery:
-    // - C#: no inline look write (colour, border colour/width/radius, opacity, font, text outline or shadow); placing a kit part
-    //   (position, size, margin, flex) at the mock's coordinates and the wall photo (background image) are composition, not look;
-    // - USS: ComponentGallery.uss may not grow a look property; the rules it holds today are the catalogue's stage chrome, listed
-    //   below and handed to PROPAGATE to move into the kit or delete (the list may only shrink).
     [Category("TestKit")]
     public class DemoPageStyleGuardTests
     {
@@ -23,7 +18,6 @@ namespace TileStories.Editor.Tests
         private static readonly Regex UssLook = new(
             @"(?<![-\w])(color|background-color|border(-[\w-]+)?-(color|width|radius)|border-width|border-color|opacity|font-size|-unity-font[\w-]*|text-shadow|letter-spacing)\s*:");
 
-        // U-CL KIT-AUDIT r3: the selectors holding look properties today (catalogue stages, effect subjects, read-along cards)
         private static readonly HashSet<string> UssToday = new()
         {
             ".cg-shot", ".cg-sheet-shot",

@@ -42,7 +42,6 @@ namespace TileStories.AppShell
             new Entry(typeof(BrightLightReader), BrightLightReader.ResetStaticState, "_settings"),
             new Entry(typeof(TsParts), TsParts.ResetStaticState, "_keys"),
             new Entry(typeof(TsLight), TsLight.ResetStaticState, "Reduced", "Saving"),
-            new Entry(typeof(TsVoiceRecorder), TsVoiceRecorder.ResetStaticState, "Saving"),
             new Entry(typeof(ScreenUIHit), ScreenUIHit.ResetStaticState, "Claims"),
             new Entry(typeof(AppScreens), AppScreens.ResetStaticState, "Current", "Router", "Views"),
             new Entry(typeof(ScreenRouter), ScreenRouter.ResetStaticState, "Current"),

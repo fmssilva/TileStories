@@ -13,7 +13,6 @@ namespace TileStories.DevTools
     {
         public const float Width = 390f, Height = 844f;
         private const float PictureHeight = 1180f, PictureAtX = 0.30f, PictureAtY = 0.22f, DividerInset = 0.07f;
-        // the level-1 board's surface points (raw boxes at the decided print's places); the kit's TsStatusDot sizes itself (--ts-dot-event)
         private const float ChosenPoint = 24f, PlainPoint = 16f;
 
         private static readonly Dictionary<Page, Vector4> Walls = new()
@@ -102,7 +101,7 @@ namespace TileStories.DevTools
             if (kit == null) panel.Add(filters);
             var segmented = new TsSegmented(new[] { "Grid", "Timeline" }, 0) { name = "segmented" };
             var all = new TsField("button") { name = "field", Lead = "All", Rest = " · 12", Open = true };
-            if (kit != null) kit.SetHead(segmented, all); // the kit's filter panel lays its head out
+            if (kit != null) kit.SetHead(segmented, all);
             else
             {
                 filters.Add(At(segmented, 10f, 10f, 188f));
@@ -206,8 +205,6 @@ namespace TileStories.DevTools
         private static VisualElement DiscStates(VisualElement screen)
         {
             var sheet = Box(SurfaceDepth.Raised, SurfaceStep.N1, "l", 8f, 136f, 374f, 500f, "states");
-            // the picks this page shows (App tab › Elements: disc-light, chevron-accent, chevron-cta): the chevron lines from the Options file,
-            // the light disc in its host (a sub-row's kinds wear the light step; the kit sets it, never this page)
             sheet.Add(At(Element(ComponentGalleryOptions.ChevronLine(TsChevron.Down, ButtonStateRule.ChevronLine.Accent), "chevron-accent"), 30f, 20f));
             var light = new SubRowView { Shown = true, name = "light-row" };
             light.AddKind("Media", TsIcons.Media);
@@ -245,7 +242,6 @@ namespace TileStories.DevTools
 
         private static VisualElement Key(string words, float x, float y, float w)
         {
-            // the sub-row's period key as SubRowView.AddPeriodKey builds it: its frame, the key's pick, the key-label role; the kit sizes it
             var key = new TsPressable(SubRowView.Block + "__key", null) { name = "era" };
             key.Add(TsParts.Frame());
             TsPeriodKey.Wear(key);
@@ -257,7 +253,6 @@ namespace TileStories.DevTools
 
         private static VisualElement TimePoint(float percent, float y, bool chosen, bool cta, float across)
         {
-            // the dot sizes itself (TsStatusDot: chosen or plain); the board only places its centre
             var dot = new TsStatusDot("event") { name = chosen ? "point-chosen" : "point", On = chosen, Cta = cta };
             dot.style.position = Position.Absolute;
             dot.style.left = across * percent / 100f;
@@ -268,7 +263,7 @@ namespace TileStories.DevTools
 
         private static VisualElement Word(string words, float centre, float y, bool chosen)
         {
-            var text = new TsText(words, chosen ? "small-label" : "small") { name = "word" }; // the chosen year in the bold small role
+            var text = new TsText(words, chosen ? "small-label" : "small") { name = "word" };
             text.style.position = Position.Absolute;
             text.style.left = centre;
             text.style.top = y;

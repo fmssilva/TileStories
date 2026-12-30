@@ -76,12 +76,8 @@ namespace TileStories.Services
         [UxmlAttribute] public string Icon { get => _icon.Function; set { bool lit = ButtonStateRule.LitByDefault(_icon.Function); _icon.Function = value; _icon.Filled = _kind == "main" && TsIcons.IsPlayback(value); if (ButtonStateRule.LitByDefault(value) != lit) Cta = !lit; ShowState(); ShowWords(); } }
         [UxmlAttribute] public string Kind { get => _kind; set { _kind = Array.IndexOf(Kinds, value) >= 0 ? value : "glass"; TsParts.Modifier(this, Block, Kinds, _kind); _icon.Filled = _kind == "main" && TsIcons.IsPlayback(_icon.Function); ShowState(); } }
         [UxmlAttribute] public string Size { get => _size; set { _size = Array.IndexOf(Sizes, value) >= 0 ? value : "m"; TsParts.Modifier(this, Block, Sizes, _size); } }
-        // Its roles (THE look rule: a client names the role, the kit owns its size): Minor = a control of a part's frame (close, minimise, a
-        // head's or a field's tool, a row's key: the chrome disc); Lead = the lead act of a player or panel (play, again, record: the large disc).
         public bool Minor { get => _size == "s"; set { if (value) Size = "s"; else if (Minor) Size = "m"; } }
         public bool Lead { get => _size == "l"; set { if (value) Size = "l"; else if (Lead) Size = "m"; } }
-        // Its rank among the acts (THE look rule, U-KIT-LAYERS W3, as TsButton.Act): main = the chosen disc, secondary = the glass disc
-        // (the default), quiet = no face. Clients pass the rank, never a kind; the kit default maps each rank to its kind here.
         public const string MainAct = "main", SecondaryAct = "secondary", QuietAct = "quiet";
         public static readonly string[] Acts = { MainAct, SecondaryAct, QuietAct };
         public static string KindOf(string act) => act == MainAct ? "main" : act == QuietAct ? "plain" : "glass";
@@ -91,7 +87,6 @@ namespace TileStories.Services
             get => ClassListContains(Block + "--in-field") ? "field" : ClassListContains(Block + "--in-" + InHead) ? InHead : "chrome";
             set { EnableInClassList(Block + "--in-field", value == "field"); EnableInClassList(Block + "--in-" + InHead, value == InHead); if (_headPick != null) ShowState(); }
         }
-        // A tool inside a text field takes the field's context from its host (the field sets no look on its tools).
         private void TakeHostContext()
         {
             if (Context == "chrome" && GetFirstAncestorOfType<TsField>() != null) Context = "field";
@@ -186,8 +181,6 @@ namespace TileStories.Services
         private string _status = "";
 
         public bool Selected { get => ClassListContains(Block + "--selected"); set { EnableInClassList(Block + "--selected", value); ShowState(); } }
-        // OnPart (kit only): the disc sits on another kit part's face (a chevron's, a sub-row's kinds) and takes the light step of the ladder;
-        // the host part sets it, no page does. Light reads the step shown.
         internal bool OnPart { get => _light; set { _light = value; ShowState(); } }
         public bool Light => _light;
         public string Group { get => _group; set { _group = value ?? ""; ShowState(); } }

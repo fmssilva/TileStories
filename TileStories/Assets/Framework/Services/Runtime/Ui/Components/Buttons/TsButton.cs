@@ -58,15 +58,8 @@ namespace TileStories.Services
         [UxmlAttribute] public string Words { get => _words.Words; set => _words.Words = value ?? ""; }
         [UxmlAttribute] public string Kind { get => _kind; set { _kind = Pick(Kinds, value, "main"); TsParts.Modifier(this, Block, Kinds, _kind); ShowState(); } }
         [UxmlAttribute]
-        // Its role (THE look rule): Minor = an act inside a row, a notice, a strip or an overlay (the short button); the kit owns its size.
         public bool Minor { get => _size == "s"; set { if (value) Size = "s"; else if (Minor) Size = "m"; } }
 
-        // Its act (THE look rule, U-KIT-LAYERS W3; same names as TsIconButton.Act): main = the one main act, secondary = a second act
-        // beside it (the one glass), quiet = a quiet act (dismiss, later, more). Clients pass the act, never a kind; KindOf is the one
-        // place that maps an act to its kind.
-        // cta = the screen's one call to action (a card's sticky action, a goal's Next): the decided CTA face, the glass lit gold (AT-217).
-        // agree = a consent's Yes (the decided positive face, EN-22); answer = a plain answer to the screen's question (a consent's No,
-        // the camera's Later / Open Settings: the decided bold outline, EN-22 / AT-109).
         public const string MainAct = "main", SecondaryAct = "secondary", QuietAct = "quiet", CtaAct = "cta", AgreeAct = "agree", AnswerAct = "answer";
         public static readonly string[] Acts = { MainAct, SecondaryAct, QuietAct, CtaAct, AgreeAct, AnswerAct };
         public static string KindOf(string act) => act == SecondaryAct ? "glass" : act == QuietAct ? "text" : act == CtaAct ? "cta"

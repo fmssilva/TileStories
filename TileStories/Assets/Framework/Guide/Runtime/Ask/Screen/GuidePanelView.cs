@@ -72,7 +72,6 @@ namespace TileStories.Guide
             name = Block + "-" + place.ToString().ToLowerInvariant();
             AddToClassList(Block);
             AddToClassList(Block + "--" + place.ToString().ToLowerInvariant());
-            // over the card or the page it floats on: the kit panel over content (the Mini sits over the world)
             Floating = place != GuidePanelPlace.Mini;
 
             Head = new VisualElement { name = "guide-panel-head" };

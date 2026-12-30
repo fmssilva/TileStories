@@ -447,8 +447,8 @@ namespace TileStories.Editor.Tests
             {
                 map.Rebuild(pois, new MinimapSettings { projection = "wall", icon_style = "dots_only" }, null, WallMarkerStyle.Default);
                 Assert.AreEqual(2, map.Positions.Count, "one dot per POI with an id");
-                Assert.AreEqual(StyleKeyword.Null, map.DotOf("left").style.backgroundColor.keyword,
-                    "Plain dots: no per-POI colour, the stylesheet's one dot colour applies");
+                Assert.AreEqual(KitTheme.Colour(TsMiniPlan.DotToken), map.DotOf("left").style.backgroundColor.value,
+                    "Plain dots: no per-POI colour, every dot the kit's plan dot (TsMiniPlan.DotToken)");
 
                 var hit = map.DotOf("right").parent;
                 Assert.AreEqual(LengthUnit.Percent, hit.style.left.value.unit, "dots are placed by percent (resolution independent)");

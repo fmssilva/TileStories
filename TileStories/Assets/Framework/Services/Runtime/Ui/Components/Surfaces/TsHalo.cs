@@ -60,8 +60,7 @@ namespace TileStories.Services
         public Color HaloColour { get; private set; }
         public GlowRule.GlowLook Look { get; private set; }
         public bool Glass { get; private set; }
-        // the rim's colour, one per look in its token (Premium light the wall mark, Playful light the shine, dark the ink)
-        public const string RimToken = "--ts-line-halo-rim-ink";
+        public const string RimToken = "--ts-cmp-halo-rim";
         private Color _rim, _edge;
         public int Paints { get; private set; }
 

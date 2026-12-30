@@ -13,7 +13,7 @@ namespace TileStories.Media
     public sealed class PanoramaPiece
     {
         public const string AspectToken = "--ts-media-pano-aspect";
-        private static float EaseShare => ModelPiece.EaseShare; // the one value (ModelPiece)
+        private static float EaseShare => ModelPiece.EaseShare;
         private const float SensorNoiseDegrees = 0.05f;
         private const long SensorMs = 33;
 

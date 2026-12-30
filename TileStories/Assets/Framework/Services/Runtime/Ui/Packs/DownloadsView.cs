@@ -18,7 +18,6 @@ namespace TileStories.Services
 
         public TsListRow Row { get; } = new TsListRow("") { name = "visit-pack" };
 
-        // The download's progress under its row while it loads or waits paused: the kit's bar as it is
         public TsProgress Progress { get; } = new TsProgress("bar", 0f) { name = "pack-progress", pickingMode = PickingMode.Ignore };
 
         public TsButton Button { get; private set; }

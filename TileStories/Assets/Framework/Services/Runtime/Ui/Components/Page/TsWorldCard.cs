@@ -9,7 +9,6 @@ namespace TileStories.Services
     {
         public const string Block = "ts-world-card";
 
-        // The card's design size on the wall and its hero's height (the phone card's width; one place for these numbers).
         public const string WidthToken = "--ts-cmp-world-card-width", HeightToken = "--ts-cmp-world-card-height", HeroToken = "--ts-cmp-world-card-hero";
         public static Vector2 DesignSize => new(KitTheme.Number(WidthToken), KitTheme.Number(HeightToken));
         public static float HeroPx => KitTheme.Number(HeroToken);

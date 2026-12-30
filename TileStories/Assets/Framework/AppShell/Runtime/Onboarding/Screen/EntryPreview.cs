@@ -7,12 +7,9 @@ namespace TileStories.AppShell
     // The look page's live preview: the wall's picture, a marker, a place's card.
     // The Lab's screen/choose.js choosePreview and start.css .chs-pv (round L3g): the camera page's band of the wall (CameraPageView.BandPicture) (16:5 on a portrait phone, 16:6
     // on a tablet, 16:9 beside the title on a landscape screen: its height from its width, ViewRatio), one marker (the page's accent
-    // disc), and a card at its foot-right (the place's name, onb_sample_l; the line left out on a landscape phone). Everything on the
-    // theme's tokens, so a style, a mode or a text size picked on the page redraws it at once. Playful: outlined, the card tilted.
     public sealed class EntryPreview : VisualElement
     {
         public const string Block = "chs-pv";
-        // The band's height for its width, per format (the Lab's aspect-ratio rules)
         public const float PortraitPhone = 5f / 16f, Wide = 6f / 16f, Landscape = 9f / 16f;
 
         private readonly TsText _name, _line;
@@ -25,7 +22,6 @@ namespace TileStories.AppShell
             AddToClassList(Block);
             pickingMode = PickingMode.Ignore;
             Add(CameraPageView.BandPicture(picture));
-            // the marker: the kit's Point marker as it is; the place's card: the kit's Panel as it is (the one glass)
             var mark = new TsPointMarker(1) { pickingMode = PickingMode.Ignore };
             mark.AddToClassList(Block + "__mk");
             Add(mark);
@@ -42,10 +38,8 @@ namespace TileStories.AppShell
             RegisterCallback<GeometryChangedEvent>(e => style.height = e.newRect.width * Ratio());
         }
 
-        // The card's line in the visitor's language
         public void Fill(string line) => _line.Words = line ?? "";
 
-        // The band's shape now: by the screen's format
         public static float Ratio()
         {
             var f = ThemeController.Format != null ? ThemeController.Format.Format : null;

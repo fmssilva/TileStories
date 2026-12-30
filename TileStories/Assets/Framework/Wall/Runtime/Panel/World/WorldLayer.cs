@@ -15,7 +15,7 @@ namespace TileStories.Wall
     [DefaultExecutionOrder(210)]
     public sealed class WorldLayer : MonoBehaviour, IWorldStage
     {
-        public static double Gap => KitTheme.Number(WorldPiece.GapToken); // --ts-space-2, written once in its token
+        public static double Gap => KitTheme.Number(WorldPiece.GapToken);
 
         private readonly List<(WorldRow role, Func<ScreenRect?> rect)> _rows = new();
         private readonly List<WallPanelView> _panels = new();

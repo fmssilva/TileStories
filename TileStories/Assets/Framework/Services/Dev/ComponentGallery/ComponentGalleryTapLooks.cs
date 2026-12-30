@@ -69,7 +69,7 @@ namespace TileStories.DevTools
             {
                 var cell = new VisualElement();
                 cell.AddToClassList(CellClass);
-                cell.Add(new TsText(Name(look) + (look == recommended ? " · recommended" : ""), look == recommended ? "small-label" : "small")); // the bold by its type role
+                cell.Add(new TsText(Name(look) + (look == recommended ? " · recommended" : ""), look == recommended ? "small-label" : "small"));
                 var stage = ComponentGalleryEffects.Stage(StageClass);
                 var (target, tap) = Make(part, backdrop, stage);
                 tap.Look = look;

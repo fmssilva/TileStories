@@ -13292,7 +13292,7 @@ MonoBehaviour:
     - key: light
       tokens:
         colours:
-        - name: --ts-line-halo-rim-ink
+        - name: --ts-cmp-halo-rim
           value: {r: 0, g: 0, b: 0, a: 0}
           role: --ts-wall-mark
           state: 2
@@ -15575,7 +15575,7 @@ MonoBehaviour:
     - key: dark
       tokens:
         colours:
-        - name: --ts-line-halo-rim-ink
+        - name: --ts-cmp-halo-rim
           value: {r: 0, g: 0, b: 0, a: 0}
           role: --ts-ink
           state: 2
@@ -18421,7 +18421,7 @@ MonoBehaviour:
     - key: light
       tokens:
         colours:
-        - name: --ts-line-halo-rim-ink
+        - name: --ts-cmp-halo-rim
           value: {r: 0, g: 0, b: 0, a: 0}
           role: --ts-shine
           state: 2
@@ -21033,7 +21033,7 @@ MonoBehaviour:
     - key: dark
       tokens:
         colours:
-        - name: --ts-line-halo-rim-ink
+        - name: --ts-cmp-halo-rim
           value: {r: 0, g: 0, b: 0, a: 0}
           role: --ts-ink
           state: 2

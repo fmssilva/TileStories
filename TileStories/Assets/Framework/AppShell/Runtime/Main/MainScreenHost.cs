@@ -1,7 +1,6 @@
 // The main AR screen's chrome: top buttons, action bar, Mini, guide panel.
 // The main AR screen's chrome on the boot's app object: top buttons (in the search's top row), the action bar, the Mini's place and the guide's panel, on a chrome layer over the wall; what shows is ActionBarRule's; the guide's strip and options over the card;
 // one Azu (DC-192): the Avatar buttons share AvatarSlots, MascotPresenceHost gives the face to one; the bar's lit Guide opens the guide's panel and
-// shows his face only when he is nowhere on screen, else the ✦ (GuideButtonRule). The bar is the kit's, with no look arguments.
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -489,7 +488,6 @@ namespace TileStories.AppShell
             BarGuideFace = false;
         }
 
-        // The bar's lit Guide: the mascot's face when he is nowhere on screen, else the ✦ (GuideButtonRule; the card bar's through AvatarSlots)
         private void ShowBarGuide()
         {
             int i = Bar.HighlightIndex;

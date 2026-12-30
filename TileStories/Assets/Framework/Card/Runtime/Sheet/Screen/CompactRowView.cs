@@ -1,7 +1,6 @@
 // The generic compact row (_3.2 section 6.2): one line per Expandable block.
 // The kit's list row (TsListRow: the family icon in its ink, the block's words, its format and minutes as the row's line, a row
 // chevron at its end); open, the kit's full-view icon button joins it beside the row (none for a kind with its own full view).
-// It draws only what CompactRowRule says; its look is the kit's (U-KIT-LAYERS-2: no own pressable, face or glyph).
 using UnityEngine.UIElements;
 using TileStories.Services;
 

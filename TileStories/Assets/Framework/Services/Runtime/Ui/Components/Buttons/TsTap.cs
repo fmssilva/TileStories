@@ -38,11 +38,8 @@ namespace TileStories.Services
             return tap;
         }
 
-        // A tap on a whole block, a picture or a panel (its role: the block opens, no press face; the cue still answers). Pages use
-        // this, never Hook(.., look: Looks.None).
         public static TsTap Block(VisualElement target, Action tapped) => Hook(target, tapped, look: Looks.None);
 
-        // A tap on a line of words that opens (the path line under a title): its press is a shade under the words, never a face.
         public static TsTap Line(VisualElement target, Action tapped) => Hook(target, tapped, look: Looks.Shade);
 
         public void Unhook()

@@ -241,7 +241,7 @@ namespace TileStories.Services
             live.Star.AddToClassList(StarClass);
             live.Star.style.position = Position.Absolute;
             live.Star.style.width = live.Star.style.height = StarSize;
-            surface.hierarchy.Insert(VolumeEnd(surface), live.Lights); // over the surface's own glass (the wall it blurs), under its words (W4c)
+            surface.hierarchy.Insert(VolumeEnd(surface), live.Lights);
             int at = DecorEnd(surface);
             surface.hierarchy.Insert(at, live.Rim);
             surface.hierarchy.Insert(at + 1, live.Star);
@@ -266,7 +266,6 @@ namespace TileStories.Services
             }
         }
 
-        // Just over the surface's own volume: a lit glass draws the blurred wall, then its lights, then their frost (TsVolume.Lit), never the wall over the lights.
         private static int VolumeEnd(VisualElement surface)
         {
             int end = 0;

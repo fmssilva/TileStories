@@ -43,7 +43,6 @@ namespace TileStories.Card
 
             public Cue(string name, string sideClass)
             {
-                // - the cue is the kit's Panel as it is (its default glass, U-KIT-ONE-LOOK-CLIENTS), its words the kit's Text
                 Root = new TsPanel { name = name, pickingMode = PickingMode.Ignore };
                 Root.AddToClassList("card-pager__peek");
                 Root.AddToClassList(sideClass);

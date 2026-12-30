@@ -1,9 +1,6 @@
 ﻿// The volume child: VolumeRule's layers for a surface.
 // An old kind's --ts-surf-<kind>-volume/-drop or a level-1 surface's relief, shadow, glass face, gradient, sunk layers, outline, ring
 // and halos (Unity's linear blend); follows the brush's HandShape (KIT-FIX); a top band: the one glass in TopBarRule's flat-then-fall.
-// On the one glass the white top lights the glass's tint inside its opacity (VolumeRule.SheenInGlass), so the glass is seen at its token.
-// Every glass face (any step or depth, the CTA frost, the inverse tint) is SurfaceRule.TryGlass's one glass, never the sheet's --surf-face; a kind
-// surface keeps its kind's relief (--vol) under it. A lit part (CTA, live ground) shows its lights under a frost volume over the wall (OverWall).
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -79,38 +76,26 @@ namespace TileStories.Services
 
         public Color Composite { get; private set; }
 
-        // The face as it was last painted (after VolumeRule.Seen): a part drawn beside this face (a bubble's tail) paints this colour, so both
-        // show the same alpha; None when no face is painted. FacePainted fires when the painted face changed, after the draw (a reader that
-        // repaints must not do it inside this generateVisualContent: UI Toolkit refuses render changes during the draw).
         public Color SeenFace { get; private set; } = ThemeColour.None;
         public event System.Action FacePainted;
         private Color _toldFace = ThemeColour.None;
 
-        // A glass face inside another glass surface (an ancestor wearing a shown glass volume, the glass ground or a glass veil) paints its effect
-        // only (raised shadow, relief, sheen; sunk shading; lines) over the parent's glass, never a second glass face (U-KIT-LAYERS W3, one glass seen).
-        // The face of a bar or panel over content itself (its host carries the chrome role) is not «on» the glass under it: it paints its own
-        // face, one chrome step up (decision c); the parts inside it stay on its glass.
         public bool OnGlass => _surface is { Glass: true } && !_solid && !_top && !OverWall && !OwnChrome && InsideGlass(parent);
 
         private bool OwnChrome => parent != null && parent.ClassListContains(TsSurface.ChromeClass) && Chrome;
 
-        // TsSurface.Solid: the glass face as the opaque glass (--ts-surf-glass-solid), drawn whole wherever it sits.
         public bool Solid
         {
             get => _solid;
             set { if (_solid == value) return; _solid = value; _key = null; Refresh(); }
         }
 
-        // Whether a surface sits inside another glass: an ancestor with the glass ground, a shown glass volume, a glass veil or a hand frame that
-        // paints a face. The one test for both faces of a part (its volume here, its Playful hand frame in TsRoughFrame).
         public static bool InsideGlass(VisualElement surface)
         {
             if (surface == null) return false;
             VisualElement branch = surface;
             for (var e = surface.parent; e != null; branch = e, e = e.parent)
             {
-                // a picture drawn under the part, inside that glass (a preview's photo; a screen's backdrop picture its ground does not cover, so
-                // seen before the screen's own glass ground), is its ground: the part keeps its own face over it
                 int at = e.hierarchy.IndexOf(branch);
                 for (int i = 0; i < at; i++)
                     if (e.hierarchy[i] is TsBackdrop { BarePicture: { } bare } && Picture(bare) && bare.worldBound.Overlaps(surface.worldBound)) return false;
@@ -135,7 +120,7 @@ namespace TileStories.Services
             return b.texture != null || b.renderTexture != null || b.sprite != null;
         }
 
-        public bool PaintsGlass => !OverWall && !_solid && _surface is { Glass: true } && Ground() == null && _source?.GroundFor(SurfaceRule.GlassBlur) != null; // on the wall: the wall seen through the one glass; on another surface: stacked on it
+        public bool PaintsGlass => !OverWall && !_solid && _surface is { Glass: true } && Ground() == null && _source?.GroundFor(SurfaceRule.GlassBlur) != null;
 
         public bool OverWall { get; set; }
 
@@ -179,8 +164,6 @@ namespace TileStories.Services
             MarkDirtyRepaint();
         }
 
-        // also called by ThemeController.Remark for every volume under a marked root: a volume kept across a static reset (tests) lost its
-        // ModeChanged handler and would keep the look before (U-KIT-LAYERS W4: the home gear in Premium dark kept the light face)
         internal void Recolour()
         {
             if (_top || _surface != null) schedule.Execute(() => { _key = null; Refresh(); });
@@ -245,6 +228,7 @@ namespace TileStories.Services
             {
                 if (_surface is { } glass && SurfaceRule.TryGlass(theme, glass.Face, out var one)) { _face = one; _glassFace = true; if (Chrome) _face.a = SurfaceRule.ChromeAlpha(theme, _face.a); }
                 if (_solid && _glassFace && theme.TryColour(SurfaceRule.GlassSolid, out var solid)) _face = solid;
+                else if (_solid && _face.a > 0f && _face.a < 1f && theme.TryColour(SurfaceRule.GlassSolid, out var floor)) _face = Color.Lerp(ThemeColour.Opaque(floor), ThemeColour.Opaque(_face), _face.a);
                 var tokens = _surface is { } s ? new[] { s.Relief, s.Shadow }.Where(t => t != "").ToArray() : _kind != "" ? new[] { "--ts-surf-" + _kind + "-volume", "--ts-surf-" + _kind + "-drop" } : new string[0];
                 bool flush = InSunk;
                 foreach (string token in tokens)
@@ -330,8 +314,6 @@ namespace TileStories.Services
             else if (Chrome) _topMax = SurfaceRule.ChromeAlpha(theme, _topMax);
         }
 
-        // A bar or panel over content (TsSurface.ChromeClass on it or above it) and not over the camera or the world (TsSurface.OverWorldClass):
-        // its glass takes the one chrome step (SurfaceRule.ChromeAlpha; his decision c, 30 Dec 01h).
         private bool Chrome
         {
             get
@@ -342,14 +324,12 @@ namespace TileStories.Services
                     if (e.ClassListContains(TsSurface.OverWorldClass)) return false;
                     if (chrome) continue;
                     if (e.ClassListContains(TsSurface.ChromeClass)) chrome = true;
-                    else if (e != parent && TsSurface.DepthOf(e) != null) return false; // on another surface (a disc on the bar, a panel in the sheet): not over the content
+                    else if (e != parent && TsSurface.DepthOf(e) != null) return false;
                 }
                 return chrome;
             }
         }
 
-        // A part inside a sunk bar or well (the nearest surface around it is sunk: command rows, period keys, a segmented well) sits flush:
-        // its shadow never falls outside the bar onto the surface around it (his decision 30 Dec 00h); its relief and lines stay.
         private bool InSunk
         {
             get
@@ -397,7 +377,6 @@ namespace TileStories.Services
             return null;
         }
 
-        // a ground only while it is drawn under this part: a hidden or empty surface keeps its last composite (U-KIT-LAYERS W4: the media dock over a hidden card page)
         private bool Beneath(TsVolume v)
         {
             if (!(v.worldBound.width > 0f && v.worldBound.height > 0f) || !v.worldBound.Overlaps(worldBound)) return false;
@@ -408,8 +387,8 @@ namespace TileStories.Services
 
         private Color Under()
         {
-            if ((_surface != null || _top) && _source?.GroundAt(worldBound) is { } wall) return wall; // the top band too sees the wall it fades over
-            if ((_surface != null || _top) && _source is { HasWorld: false, GroundGuess: { } guess }) return guess; // no picture (AR): the wall's colour
+            if ((_surface != null || _top) && _source?.GroundAt(worldBound) is { } wall) return wall;
+            if ((_surface != null || _top) && _source is { HasWorld: false, GroundGuess: { } guess }) return guess;
             for (var e = parent?.parent; e != null; e = e.parent)
                 if (e.resolvedStyle.backgroundColor.a > 0.5f) return e.resolvedStyle.backgroundColor;
             return parent.resolvedStyle.backgroundColor;
@@ -439,7 +418,6 @@ namespace TileStories.Services
             if (_top) DrawTop(mgc, face, ground, linear);
             if (OnGlass)
             {
-                // inside a glass the part is its effect only (U-KIT-LAYERS W3): no second face, the parent's glass seen through it
                 faceGround = Composite = ground;
                 SeenFace = ThemeColour.None;
             }

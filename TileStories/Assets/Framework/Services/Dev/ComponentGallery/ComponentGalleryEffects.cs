@@ -74,7 +74,7 @@ namespace TileStories.DevTools
                     stage.Add(a);
                     break;
                 case MotionFamily.Parallax:
-                    a = new VisualElement { pickingMode = PickingMode.Ignore }; // the wall's picture moving under the stage, not a surface
+                    a = new VisualElement { pickingMode = PickingMode.Ignore };
                     a.AddToClassList("cg-fx-picture");
                     if (backdrop != null) a.style.backgroundImage = backdrop;
                     stage.Add(a);
@@ -136,8 +136,6 @@ namespace TileStories.DevTools
             driver.Tick();
         }
 
-        // the stage an effect plays on and its pieces: the kit's one glass (TsPanel) over the page's wall, never a surface of the gallery's own;
-        // the gallery classes only place them (KIT-30)
         internal static TsPanel Stage(string extra = "")
         {
             var stage = new TsPanel();

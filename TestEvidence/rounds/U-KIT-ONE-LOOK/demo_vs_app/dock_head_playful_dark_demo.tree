@@ -1,7 +1,20 @@
 # screen
+UIDocumentRootElement TimeControl-container
+  VisualElement ts-time-root
+    TsChip ts-time-entry
+      TsText words "Through time"
+      VisualElement hit
+# screen
+UIDocumentRootElement TourStep-container
+  VisualElement guide-root
+# screen
 UIDocumentRootElement ComponentGallery-container
   VisualElement
     TsScroll
+      TsGlassSource
+      TsBackdrop
+        VisualElement
+        VisualElement
       VisualElement unity-content-and-vertical-scroll-container
         VisualElement unity-content-viewport
           VisualElement unity-content-container
@@ -617,37 +630,6 @@ UIDocumentRootElement ComponentGallery-container
                                 TsIcon
                               VisualElement hit
 # screen
-UIDocumentRootElement TourStep-container
-  VisualElement guide-root
-# screen
-UIDocumentRootElement TimeControl-container
-  VisualElement ts-time-root
-    TsChip ts-time-entry
-      TsText words "Through time"
-      VisualElement hit
-# screen
-UIDocumentRootElement PoiCard-container
-  TsSheet poi-card-layer
-    VisualElement poi-card
-      TsScroll poi-card-stack
-        VisualElement unity-content-and-vertical-scroll-container
-          VisualElement unity-content-viewport
-            VisualElement unity-content-container
-      VisualElement poi-card-bottom
-        VisualElement poi-card-footer
-      VisualElement poi-card-handle
-      VisualElement poi-card-header
-      TsTopBar poi-card-flow
-        VisualElement ts-topbar-top
-        VisualElement ts-topbar-row
-          TsIconButton poi-card-close
-            VisualElement disc
-              TsIcon
-            VisualElement hit
-          VisualElement ts-topbar-head
-            TsText ts-topbar-title
-    VisualElement poi-card-guide
-# screen
 UIDocumentRootElement AppScreensDocument-container
   TsGlassSource app-glass
   VisualElement main-chrome
@@ -681,9 +663,33 @@ UIDocumentRootElement AppScreensDocument-container
   VisualElement
   AzuOnCardView azu-on-card
     VisualElement azu-on-card-marks
-  VisualElement mascot-jump
   VisualElement ar-pop
   VisualElement azu-world
+  VisualElement mascot-jump
+# screen
+UIDocumentRootElement WorldAidsDocument-container
+# screen
+UIDocumentRootElement PoiCard-container
+  TsSheet poi-card-layer
+    VisualElement poi-card
+      TsScroll poi-card-stack
+        VisualElement unity-content-and-vertical-scroll-container
+          VisualElement unity-content-viewport
+            VisualElement unity-content-container
+      VisualElement poi-card-bottom
+        VisualElement poi-card-footer
+      VisualElement poi-card-handle
+      VisualElement poi-card-header
+      TsTopBar poi-card-flow
+        VisualElement ts-topbar-top
+        VisualElement ts-topbar-row
+          TsIconButton poi-card-close
+            VisualElement disc
+              TsIcon
+            VisualElement hit
+          VisualElement ts-topbar-head
+            TsText ts-topbar-title "Ribeira Palace"
+    VisualElement poi-card-guide
 # screen
 UIDocumentRootElement SearchUI-container
   TsScreen search-ui

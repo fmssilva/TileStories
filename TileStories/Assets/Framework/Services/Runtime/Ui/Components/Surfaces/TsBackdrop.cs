@@ -1,7 +1,6 @@
 // The picture backdrop: the wall's picture drifting, a drawn veil, Playful's hills.
 // Under a page or paper screen (TsScreen) its words kinds (figure, words) lay the page's one glass ground over the picture, under the hills
 // and the veil (U-KIT-LAYERS W4c: the screen's own ground is drawn under this picture, so the words sat on the bare wall); the start keeps its
-// picture clear (its ramp is the ground under its words) and the panel kind's words sit on the kit Panel.
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -22,10 +21,8 @@ namespace TileStories.Services
         public bool Drifting { get; private set; }
         public VisualElement Ground => _ground;
 
-        // The picture as seen bare (no ground laid over it: a panel kind, or Playful's figure page that reads on its hills); null when grounded.
         public VisualElement BarePicture => _ground.resolvedStyle.display == DisplayStyle.None ? _pic : null;
 
-        // The screen's one glass ground over the picture (TsScreen sets it from its form); only a words kind shows it.
         public bool Grounded
         {
             get => _ground.ClassListContains(GroundOnClass);

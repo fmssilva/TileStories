@@ -15,8 +15,6 @@ namespace TileStories.Find
         public List<(string key, string label)> Choices = new();
     }
 
-    // The filter tray: the kit's Filters panel (TsFilterPanel), one kit chip row (TsChipRow) of filter chips (TsChip) per facet group under the
-    // group's words, «Clear filters» (TsButton) in the panel's foot, its close chevron closing the tray.
     public sealed class FilterTrayView
     {
         public VisualElement Root { get; }

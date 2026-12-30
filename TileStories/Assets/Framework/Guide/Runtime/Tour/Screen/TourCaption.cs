@@ -15,7 +15,6 @@ namespace TileStories.Guide
 
         public TsBadge Plate { get; } = new TsBadge("", "caption") { name = "guide-cap-plate" };
         public TsText Text => Plate.Text;
-        // The line's words (white-space split, as the voice splits it)
         public IReadOnlyList<string> Words => _words;
 
         public TourCaption()
@@ -27,7 +26,6 @@ namespace TileStories.Guide
             Add(Plate);
         }
 
-        // The Mini holds the sentence being said (its caption row): the classic strip stays out of sight
         private bool _suppressed;
 
         public bool Suppressed
@@ -40,10 +38,8 @@ namespace TileStories.Guide
             }
         }
 
-        // Shown: on screen and not suppressed (the text the reading may light)
         public bool Shown => !_suppressed && resolvedStyle.display != DisplayStyle.None && panel != null;
 
-        // Show a line
         public void Show(string line)
         {
             _words = VoiceReadAlong.Split(line);

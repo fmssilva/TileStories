@@ -1,7 +1,6 @@
 // The card's chapters in the scroll: one glass sheet per family run.
 // Each run (SectionSheetRule) is wrapped in a sheet laid over the one before, its opener then its blocks, with its living light under
 // them (_3.3 P4.4c1, R11, R10.7); a bare run is a plain wrapper. The sheet paints no face of its own: the card's one glass (TsSheet) and
-// the blocks' frames are the only faces (U-KIT-LAYERS W3).
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;

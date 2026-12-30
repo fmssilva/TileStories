@@ -18,7 +18,6 @@ TileStories/Assets/Framework/Find/Runtime/Screen/Minimap/MinimapView.cs	plain C#
 TileStories/Assets/Framework/Find/Runtime/Screen/Results	the results list view
 TileStories/Assets/Framework/Find/Runtime/Screen/Search	the search overlay, its host and SearchUI.uss, the view mode control, voice search and its indicator
 TileStories/Assets/Framework/Find/Runtime/Screen/Search/DebugTranscriber.cs	the Editor's voice backend (TranscriberFactory picks it in the Editor): fakes transcription without a device; hears EditorPhrase
-TileStories/Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss	replaced the six unused per-view .uxml/.uss files
 TileStories/Assets/Framework/Find/Runtime/Screen/Search/VoiceSearchController.cs	plain C#: listen once, hand the transcript to the typed-query path; IsAvailable needs a backend
 TileStories/Assets/Framework/Find/Tests	the finder's tests
 TileStories/Assets/Framework/Find/Tests/EditMode	EditMode (TileStories.Editor.Tests by .asmref): index, recent and suggested searches, the voice indicator

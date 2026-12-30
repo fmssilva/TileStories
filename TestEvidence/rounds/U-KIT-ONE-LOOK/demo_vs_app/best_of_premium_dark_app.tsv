@@ -1,8 +1,9 @@
 page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
-best_of_premium_dark_app	-	kit-flat	screen	poi-card	ts-sheet ts-sheet--stops ts-sheet--paper ts-card ts-theme-default poi-card ts-topbar-host poi-card--flow-head poi-card--bar-bottom poi-card--piece-over-hero	0	0	390	844	#00000000	#9A9181FF	1	-	0	0	0	0
+best_of_premium_dark_app	-	kit-flat	screen	poi-card	ts-sheet ts-sheet--stops ts-card ts-theme-default poi-card ts-topbar-host poi-card--flow-head ts-sheet--paper poi-card--bar-bottom poi-card--piece-over-hero	0	0	390	844	#00000000	#9A9181FF	1	-	0	0	0	0
 best_of_premium_dark_app	-	by-design	screen	poi-card-stack	unity-scroll-view unity-scroll-view--scroll unity-scroll-view--vertical ts-scroll poi-card__stack ts-sheet__paper ts-sheet__paper--worn poi-card__stack--open	0	1	390	843	#00000000	#00000000	0		0	0	0	0
-best_of_premium_dark_app	-	by-design	screen		ts-media ts-media--plain ts-media--flush card-image card-hero__picture	-6	-450	768	466	#00000000	#00000000	0	-	0	0	0	0
-best_of_premium_dark_app	-	by-design	screen	plain	ts-media__plain card-image__picture	-6	-450	768	466	#00000000	#00000000	0	-	0	0	0	0
+best_of_premium_dark_app	-	by-design	screen		ts-media ts-media--plain ts-media--flush card-image card-hero__picture	-58	-452	774	470	#00000000	#00000000	0	-	0	0	0	0
+best_of_premium_dark_app	-	by-design	screen	plain	ts-media__plain card-image__picture	-58	-452	774	470	#00000000	#00000000	0	-	0	0	0	0
+best_of_premium_dark_app	-	by-design	screen	live-blob-0	ts-live-ground__blob	-25	-315	384	320	#00000000	#00000000	0	-	0	0	0	0
 best_of_premium_dark_app	-	by-design	screen	live	ts-media-tile__live	24	580	189	212	#00000000	#00000000	0	-	0	0	0	0
 best_of_premium_dark_app	-	by-design	screen	tag	ts-badge ts-badge--tag ts-pill ts-pill--tag ts-glass-face ts-media-tile__tag ts-badge--icon	32	588	78	25	#00000000	#E2D8C6FF	0		0	0	0	0
 best_of_premium_dark_app	-	by-design	screen	chip	ts-badge ts-badge--tag ts-pill ts-pill--tag ts-glass-face ts-media-tile__chip ts-badge--icon	32	759	67	25	#000000FF	#E2D8C6FF	0		0	0	0	0
@@ -17,3 +18,10 @@ best_of_premium_dark_app	-	kit-flat	screen	disc	ts-avbtn__disc ts-glass-face	22	
 best_of_premium_dark_app	-	by-design	screen	face	ts-avbtn__face ts-mascot ts-mascot--explorer	22	751	54	71	#00000000	#00000000	0	-	0	0	0	0
 best_of_premium_dark_app	-	kit-flat	screen	badge	ts-avbtn__badge	56	781	24	24	#F2B544FF	#1C1A17FF	2	-	0	0	0	1
 best_of_premium_dark_app	-	kit-flat	screen	ts-topbar-top	ts-topbar__top ts-surf-top	0	0	390	69	#00000000	#00000000	0		0	0	0	0
+best_of_premium_dark_app	-	by-design	screen	card-ask-offer	ts-bubble ts-bubble--solid ts-surface ts-surface--card ts-surface--size-m ts-bubble--tail-down ask-offer ts-bubble--live ts-live	22	583	294	144	#00000000	#00000000	1	live	0	0	1	0
+best_of_premium_dark_app	-	by-design	screen	live-blob-0	ts-live-ground__blob	-11	701	384	320	#00000000	#00000000	0	-	0	0	0	0
+best_of_premium_dark_app	-	by-design	screen	live-blob-1	ts-live-ground__blob	17	468	466	407	#00000000	#00000000	0	-	0	0	0	0
+best_of_premium_dark_app	-	by-design	screen	live-blob-2	ts-live-ground__blob	-48	597	383	307	#00000000	#00000000	0	-	0	0	0	0
+best_of_premium_dark_app	-	kit-flat	screen	live-ground-frost	ts-live-ground__frost	23	584	292	142	#00000000	#00000000	0		0	0	0	0
+best_of_premium_dark_app	-	by-design	screen		ts-live__rim	13	574	312	162	#00000000	#00000000	0	-	0	0	0	0
+best_of_premium_dark_app	-	kit-v8	screen	card-ask-offer-chip	unity-text-element ts-chip ts-chip--suggestion ts-surf ts-surf--size-round ts-inked ts-surf--raised ts-surf--n2	39	638	197	36	#00000000	#00000000	0		4	1	1	0

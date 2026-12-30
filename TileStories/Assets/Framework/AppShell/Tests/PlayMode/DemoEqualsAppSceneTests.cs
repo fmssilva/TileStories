@@ -1,8 +1,6 @@
 // Demo = app (U-KIT-ONE-LOOK, acceptance 3): each kit part resolves the same style in its App tab demo row and in the real LivingRoom page, 4 looks.
 // Key fields: size, colour, opacity, radius, the nav bar's indicator (Shown: Indicator, Fill, Depth) and the top bar band's gradient (TsVolume colour, max, hold).
 // Demo side: the gallery scene loaded beside the wall (its camera off, its document on top), ComponentGalleryHarness.Show(page, look) per canonical demo.
-// App side: each real state visited once, the 4 looks switched inside it. Out: TestEvidence/rounds/U-KIT-ONE-LOOK/demo_vs_app.json (+ crops, Explicit).
-// Left out: the path list (no demo page opens one: DemoPathRouter lists no rows, so PathListView.Open shows nothing).
 using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
@@ -37,19 +35,16 @@ namespace TileStories.Tests
 
         public static readonly string[] Parts = { "main_bar", "card_bar", "top_page", "top_picture", "top_text", "dock_head", "search", "on_tap", "card_paper", "best_of" };
 
-        // The canonical demo of each part (U-KIT-ONE-LOOK, ONE look per variant): its page and how to find it there
         private static readonly (string Part, Page Page, System.Func<VisualElement, VisualElement> Find)[] Demos =
         {
             ("main_bar", Page.DemoComponents, r => r.Q<TsNavBar>("main-closed")),
             ("top_page", Page.DemoTopBarsPage, r => r.Q<TsTopBar>("top-page")),
             ("top_picture", Page.DemoTopBarsMore, r => r.Q<TsTopBar>("top-card")),
-            ("dock_head", Page.Sheet, r => r.Q<TsSheet>("sheet-media")), // the gallery's dock as the app shows it on the wall: its head line held, media in it (W4c)
+            ("dock_head", Page.Sheet, r => r.Q<TsSheet>("sheet-media")),
             ("search", Page.DemoV12HomeBar, r => r.Q<TsField>("search-bar")),
             ("on_tap", Page.DemoV12OnTap, r => r.Q<TsPlaceFloat>("v12-place-float")),
-            ("best_of", Page.Media, r => r.Q("cg-best-of-" + BuiltInBlocks.MediaPreviewBestOf)), // the card's Best of through its own MediaPreviewView
+            ("best_of", Page.Media, r => r.Q("cg-best-of-" + BuiltInBlocks.MediaPreviewBestOf)),
         };
-        // card_bar, card_paper and top_text: the card gallery (CardGalleryHarness, its wall the glass source) showing the app's own painting POI, its bar
-        // the card's own NavBarView (U-KIT-LAYERS W4, W4c)
 
         private sealed class Seen : Dictionary<string, Dictionary<string, object>> { }
 
@@ -128,8 +123,6 @@ namespace TileStories.Tests
             File.WriteAllText(TestEvidence.PathFor(Round, "demo_vs_app.json"), Json(demo, app, Compare(demo, app)));
         }
 
-        // A full page over the open card (U-KIT-LAYERS W4b, the developer's pick): A = the card not drawn under the page (TakeoverView.Cover),
-        // B = the card under the page (before W4). Timeline and Story open in the card's full page; the Media gallery opens in its own page slot.
         [UnityTest, Explicit("prints: U-KIT-LAYERS full page A vs B"), Timeout(600000)]
         public IEnumerator Prints_FullPage_AVsB()
         {
@@ -172,7 +165,6 @@ namespace TileStories.Tests
             }
         }
 
-        // ---------- the demo side ----------
 
         private IEnumerator OpenGallery()
         {
@@ -225,7 +217,6 @@ namespace TileStories.Tests
             yield return CloseGallery();
         }
 
-        // the card demo: the card gallery beside the wall, the same POI and wall picture as the app, its card at Full, at rest and read
         private IEnumerator CardSide(Seen into, bool print)
         {
 #if UNITY_EDITOR
@@ -249,12 +240,12 @@ namespace TileStories.Tests
             while (read.MoveNext()) yield return read.Current;
             _cards.EnsureBuilt();
             _cards.ShowWall(AppLaunchHost.Picture(Session, screens));
-            _cards.Media.Fallback = new ResourcesMediaSource(Session.Config.card_settings.media_resources_path); // the POI's own pictures
-            _cards.PlaceMedia = MediaService.Of(Session).SetOf(MediaSet.PlacePrefix + Painting); // the place's media set, as PoiCardHost gives it (its Media tab, its pictures; W4c)
+            _cards.Media.Fallback = new ResourcesMediaSource(Session.Config.card_settings.media_resources_path);
+            _cards.PlaceMedia = MediaService.Of(Session).SetOf(MediaSet.PlacePrefix + Painting);
             var wall = JsonUtility.FromJson<WallConfigData>(JsonUtility.ToJson(Session.Config));
             var poi = wall.pois.First(p => p.id == Painting);
             wall.pois.Remove(poi);
-            _cards.AsTheApp = true; // the app's own parts around the card (its guide panel, map / ⌄ keys, ✦)
+            _cards.AsTheApp = true;
             _cards.ShowPoi(poi, wall, null, SheetStopRule.Stop.Full);
             var sheet = _cards.Sheet;
             yield return CardTestInput.UntilSettled(sheet, 0.6f);
@@ -292,7 +283,6 @@ namespace TileStories.Tests
                 if (p is ScrollView scroll) scroll.ScrollTo(e);
         }
 
-        // ---------- the app side ----------
 
         private IEnumerator AppSide(Seen into, bool print)
         {
@@ -403,7 +393,6 @@ namespace TileStories.Tests
             Assert.IsTrue(Sheet.IsOpen && Card.ShownPoiId == Painting, "precondition: the painting's card is open at Full");
         }
 
-        // ---------- the resolved style ----------
 
         private static string Key(string part, string look) => part + "|" + look;
 
@@ -453,7 +442,6 @@ namespace TileStories.Tests
                 case TsPlaceFloat place:
                     f["bunch"] = place.Bunch;
                     f["held shape"] = place.HeldShape;
-                    // its width fits the words and the screen (layout, not look): not compared
                     f["held radius"] = place.HeldRadius;
                     Face(f, "", place);
                     break;
@@ -480,12 +468,10 @@ namespace TileStories.Tests
             f[p + "band"] = band.TopBand ? "top band" : "plain";
             f[p + "band colour"] = band.FaceColour;
             f[p + "band max"] = band.TopMax;
-            // the hold is where the bar's own content ends (layout, not look): not compared
             f[p + "band glass"] = band.TopGlass;
             if (fullWidth) f[p + "band width/screen"] = Share(bar.TopBand);
         }
 
-        // own: only the part's own face (a volume right under it), not the first face of a part seated in it
         private static void Face(Dictionary<string, object> f, string p, VisualElement within, bool own = false)
         {
             var v = within?.Query<TsVolume>().ToList().FirstOrDefault(x => x.Surface != null && x.parent != null && x.parent.worldBound.width > 0f && (!own || x.parent == within));
@@ -494,17 +480,13 @@ namespace TileStories.Tests
             f[p + "face"] = s.Face + (s.Glass ? " glass" : "") + (s.Gradient ? " gradient" : "") + (s.Sunk ? " sunk" : "");
             f[p + "face colour"] = v.FaceColour;
             f[p + "face radius"] = v.parent.resolvedStyle.borderTopLeftRadius;
-            // what the eye gets (U-KIT-LAYERS W4): the wall seen through the one glass, or a face stacked on a ground, at the seen alpha
-            // a glass face reads as its token only over the wall: painted through the source, or laid (VolumeRule.Seen) over the wall's colour
             var source = typeof(TsVolume).GetField("_source", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)?.GetValue(v) as TsGlassSource;
             bool overWall = v.PaintsGlass || source != null && (source.GroundAt(v.worldBound) != null || !source.HasWorld && source.GroundGuess != null);
             f[p + "seen"] = v.SeenFace.a <= 0f && !v.PaintsGlass ? "no face" : overWall ? "the glass over the wall" : "a face over the page ground";
             f[p + "seen alpha"] = Mathf.Round((overWall ? v.FaceColour.a : v.SeenFace.a) * 50f) / 50f;
-            // painted through the source (the blurred wall, gamma-right) or laid as a flat colour over the wall's guess: the eye tells them apart in dark
             f[p + "glass drawn"] = v.PaintsGlass ? "painted" : source == null ? "no source" : source.GroundFor(SurfaceRule.GlassBlur) == null ? "laid (source has no picture)" : "laid (on " + GroundOf(v) + ")";
         }
 
-        // the part a volume stacks on (as TsVolume.Ground): the first surfaced volume beside an ancestor
         private static string GroundOf(TsVolume v)
         {
             for (var e = v.parent?.parent; e != null; e = e.parent)
@@ -523,14 +505,13 @@ namespace TileStories.Tests
 
         private static string Named(VisualElement e) => e == null ? "?" : (string.IsNullOrEmpty(e.name) ? e.GetType().Name : e.name) + "." + string.Join(".", e.GetClasses().Take(2));
 
-        // what a full page's ground is seen over (U-KIT-LAYERS W4): the wall, or a part painted under it
         private static void Under(Dictionary<string, object> f, VisualElement bar)
         {
             var page = Up<TsScreen>(bar);
             if (page == null) { f["page"] = "none"; return; }
             f["page ground"] = page.resolvedStyle.backgroundColor;
             f["page over"] = "the wall";
-            for (VisualElement e = page; e.parent != null && e.parent != page.panel.visualTree; e = e.parent) // within its own document
+            for (VisualElement e = page; e.parent != null && e.parent != page.panel.visualTree; e = e.parent)
             {
                 int at = e.parent.hierarchy.IndexOf(e);
                 for (int i = at - 1; i >= 0; i--)
@@ -576,7 +557,6 @@ namespace TileStories.Tests
                     if (!(d["shown"] is true) || !(a["shown"] is true)) { red.Add(key + ": not on the screen (" + (d["shown"] is true ? "app" : "demo") + ")"); continue; }
                     foreach (string field in d.Keys.Union(a.Keys))
                     {
-                        // the sheet a part sits in is its host's look: compared where both rows sit in one (a card block shown on a demo page has none)
                         if (field == "sheet radius" && d.ContainsKey(field) != a.ContainsKey(field)) continue;
                         string differs = Differ(field, d.TryGetValue(field, out var x) ? x : null, a.TryGetValue(field, out var y) ? y : null);
                         if (differs != null) red.Add(key + " " + field + ": demo " + differs);
@@ -631,7 +611,6 @@ namespace TileStories.Tests
             return "{" + string.Join(",", f.OrderBy(kv => kv.Key).Select(kv => "\"" + kv.Key + "\":" + (kv.Value is float x && !float.IsNaN(x) ? Text(x) : kv.Value is bool b ? Text(b) : "\"" + Text(kv.Value).Replace("\"", "'") + "\""))) + "}";
         }
 
-        // ---------- the crops: the project print path, one frame per state and look ----------
 
         private IEnumerator Snap(string look, string side, params Shown[] parts)
         {

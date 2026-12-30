@@ -145,8 +145,6 @@ namespace TileStories.Services
 
         public static void Show(VisualElement part, StyleBackground picture) => part.style.backgroundImage = picture;
 
-        // A video's frame (a RenderTexture or a picture) shown on a part; with no frame yet its poster, and with neither the part is hidden.
-        // Every player's one door (the item page's video, the float player).
         public static void Video(VisualElement part, Texture frame, Texture2D poster = null)
         {
             var shown = frame ?? poster;
@@ -157,7 +155,6 @@ namespace TileStories.Services
 
         public static readonly string[] ThumbRadii = { "m", "s", "round" };
 
-        // A thumb inside words (a bubble's showed picture): the small corners, no ground of its own.
         public static void InlineThumb(VisualElement picture) => Thumb(picture, "s", false);
 
         public static void Thumb(VisualElement picture, string radius = "m", bool ground = true)

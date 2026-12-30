@@ -1,4 +1,5 @@
 page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
+top_picture_premium_dark_demo	-	kit-v8	screen	ts-time-entry	unity-text-element ts-chip ts-chip--filter time-control-entry ts-surf ts-surf--size-round ts-inked ts-surf--raised ts-surf--n2	12	676	111	36	#00000000	#00000000	0		4	1	1	0
 top_picture_premium_dark_demo	-	by-design	screen	wall	ts-glass-source	0	0	390	844	#00000000	#00000000	0	-	0	0	0	0
 top_picture_premium_dark_demo	-	kit-flat	screen	ts-topbar-top	ts-topbar__top ts-surf-top	0	0	390	149	#00000000	#00000000	0		0	0	0	0
 top_picture_premium_dark_demo	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter ts-chip--on ts-surf ts-surf--raised ts-surf--chosen ts-surf--size-round ts-surf--n2 ts-inked	16	61	73	36	#00000000	#00000000	0		2	1	1	0
@@ -11,13 +12,12 @@ top_picture_premium_dark_demo	-	kit-v8	screen		unity-text-element ts-chip ts-chi
 top_picture_premium_dark_demo	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	97	616	78	36	#00000000	#00000000	0		4	1	1	0
 top_picture_premium_dark_demo	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	183	616	63	36	#00000000	#00000000	0		4	1	1	0
 top_picture_premium_dark_demo	-	kit-v8	screen		unity-text-element ts-chip ts-chip--filter ts-surf ts-surf--raised ts-surf--size-round ts-surf--n2 ts-inked	254	616	68	36	#00000000	#00000000	0		4	1	1	0
-top_picture_premium_dark_demo	-	kit-v8	screen	ts-time-entry	unity-text-element ts-chip ts-chip--filter time-control-entry ts-surf ts-surf--size-round ts-inked ts-surf--raised ts-surf--n2	12	676	111	36	#00000000	#00000000	0		4	1	1	0
-top_picture_premium_dark_demo	-	kit-flat	screen	ts-topbar-top	ts-topbar__top ts-surf-top	0	843	390	69	#00000000	#00000000	0		0	0	0	0
 top_picture_premium_dark_demo	-	kit-v8	screen	nav-bar-body	ts-navbar__body ts-surf ts-surf--size-l ts-surf--raised ts-surf--n1	10	768	370	56	#00000000	#00000000	0		4	1	1	0
 top_picture_premium_dark_demo	-	by-design	screen	main-bar-guide	unity-text-element ts-avbtn ts-avbtn--cta ts-avbtn--s	173	752	44	44	#00000000	#00000000	0	cta	3	0	0	0
 top_picture_premium_dark_demo	-	kit-flat	screen	disc	ts-avbtn__disc ts-glass-face	173	752	44	44	#00000000	#00000000	0		0	0	0	0
 top_picture_premium_dark_demo	-	by-design	screen	face	ts-avbtn__face ts-mascot ts-mascot--explorer	173	755	44	58	#00000000	#00000000	0	-	0	0	0	0
 top_picture_premium_dark_demo	-	kit-flat	screen	badge	ts-avbtn__badge	201	780	20	20	#F2B544FF	#1C1A17FF	2	-	0	0	0	1
+top_picture_premium_dark_demo	-	kit-flat	screen	ts-topbar-top	ts-topbar__top ts-surf-top	0	843	390	69	#00000000	#00000000	0		0	0	0	0
 top_picture_premium_dark_demo	-	kit-v8	screen	box	ts-field ts-field--search ts-field--regular ts-field--tools ts-field--chrome ts-surf ts-surf--size-round ts-inked ts-surf--raised ts-surf--n1	12	8	262	48	#00000000	#00000000	0		4	1	1	0
 top_picture_premium_dark_demo	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n2	184	14	36	36	#00000000	#00000000	0		4	1	1	0
 top_picture_premium_dark_demo	-	kit-v8	screen	disc	ts-ibtn__disc ts-surf ts-surf--size-round ts-surf--raised ts-surf--n2	232	14	36	36	#00000000	#00000000	0		4	1	1	0

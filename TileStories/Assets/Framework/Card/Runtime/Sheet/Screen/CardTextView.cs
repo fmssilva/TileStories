@@ -57,7 +57,6 @@ namespace TileStories.Card
             DropCap.RegisterCallback<GeometryChangedEvent>(_ => SizeCap());
             _capRow.Add(DropCap);
 
-            // - the definition is the kit's Panel as it is, its words the kit's Text (U-KIT-ONE-LOOK-CLIENTS)
             DefinitionPanel = new TsPanel { name = "card-text-definition" };
             DefinitionPanel.AddToClassList("card-text__definition");
             DefinitionTitle = new TsText();

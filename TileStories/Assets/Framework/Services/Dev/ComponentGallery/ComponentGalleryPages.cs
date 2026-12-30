@@ -12,7 +12,7 @@ namespace TileStories.DevTools
         {
             switch (page)
             {
-                case ComponentGalleryHarness.Page.Start: return TileStories.AppShell.AppLaunchHost.MakeStart(); // the entry pages: the app's own builder and picture (demo = app, W4c)
+                case ComponentGalleryHarness.Page.Start: return TileStories.AppShell.AppLaunchHost.MakeStart();
                 case ComponentGalleryHarness.Page.Hello: return Hello();
                 case ComponentGalleryHarness.Page.Choose: return Choose();
                 case ComponentGalleryHarness.Page.Consent: return Consent();
@@ -65,7 +65,7 @@ namespace TileStories.DevTools
         {
             var head = new TsText(title, "eyebrow");
             head.AddToClassList("cg-section__title");
-            var s = El("cg-section", new TsDivider(), head); // the kit's hairline between sections, never a border of the gallery's own
+            var s = El("cg-section", new TsDivider(), head);
             foreach (var k in kids) s.Add(k);
             return s;
         }
@@ -117,7 +117,6 @@ namespace TileStories.DevTools
             return new PackService(installed ? new InstalledPackSource() : (IPackSource)new StandInPackSource(), () => NetState.Wifi, new GalleryFreeSpace(free), () => store);
         }
 
-        // Settings › Downloads on the kit's one glass (TsPanel) over the wall, never a plate that wears its own surface
         private static VisualElement Plate(PackService pack)
         {
             var plate = new TsPanel();
@@ -183,7 +182,7 @@ namespace TileStories.DevTools
             solid.Add(new TsText("Before you start", "eyebrow"));
             solid.Add(new TsText("The panel: the one glass", "heading"));
             solid.Add(new TsText("It holds a block of content on the panel ground.", "body"));
-            var nested = new TsPanel(); // a panel in a panel: the kit draws its raised effect by itself
+            var nested = new TsPanel();
             nested.Add(new TsText("Nested: the raised effect on the panel's glass", "caption"));
             solid.Add(nested);
             scroll.Add(Section("Surfaces", solid));
@@ -232,21 +231,17 @@ namespace TileStories.DevTools
             return scroll;
         }
 
-        // a demo page over the wall, its glass source behind the scroll (fixed, as the camera behind the app): every panel, notice, field
-        // and chip on it sees what it sits on, as in the app; never a page on a bare ground
         internal static TsScroll Page(Texture2D backdrop)
         {
             var scroll = new TsScroll();
             scroll.AddToClassList("cg-page");
             scroll.hierarchy.Insert(0, ComponentGalleryHelpers.Wall(backdrop));
-            scroll.hierarchy.Insert(1, new TsBackdrop(TsBackdrop.Words, null) { Grounded = true }); // the app page's one glass ground over the wall
+            scroll.hierarchy.Insert(1, new TsBackdrop(TsBackdrop.Words, null) { Grounded = true });
             return scroll;
         }
 
         private static int _onPages;
 
-        // a part on an app page, built as the app builds a page: the wall (the glass source) under a TsScrollPage over its layer
-        // (PageView: its head, the paper ground, the body); never an own frame or a head placed by hand
         private static VisualElement OnPage(Texture2D backdrop, bool tall, string title, System.Action<TsTopBar> head, params VisualElement[] body)
         {
             var shot = Picture(backdrop, tall ? "cg-shot cg-shot--tall cg-shot--top" : "cg-shot cg-shot--top");
@@ -316,7 +311,6 @@ namespace TileStories.DevTools
         private static VisualElement Talk(Texture2D backdrop)
         {
             var page = Page(backdrop);
-            // each bubble where the app shows it: the tip over the world, the conversation in the guide panel (GuidePanelView.DrawThread)
             var tip = Picture(backdrop);
             tip.Add(new TsBubble("Tap a tile to hear its story.", "down"));
             page.Add(Section("Talk",
@@ -338,7 +332,7 @@ namespace TileStories.DevTools
             var gradient = Picture(backdrop, "cg-shot cg-shot--top");
             gradient.Add(Titled("Ribeira Palace", "back", "close", TsTopBar.Large));
             var capsule = Picture(backdrop, "cg-shot cg-shot--top");
-            var card = new TileStories.Card.CardFlowHeader(capsule, () => { }); // the card's own head at Half: the path's capsule over the picture (demo = app)
+            var card = new TileStories.Card.CardFlowHeader(capsule, () => { });
             card.SetTitle("The royal procession");
             card.Bar.Path.Use(() => new DemoPathRouter("Ribeira Palace", "Stories"));
             card.Show(true, TileStories.Card.CardFlowRule.Place.Half);
@@ -379,7 +373,7 @@ namespace TileStories.DevTools
             panel.Add(new TsText("Filters", "title"));
             panel.Add(new TsText("Show the places of one family, one time or one kind of story.", "body"));
             panel.Add(Row(new TsChip("Family", "filter", true), new TsChip("History"), new TsChip("Art", "filter", true)));
-            var well = new TsPanel() { name = "cg-globals-well" }; // a panel on the panel's glass: the kit draws its effect only
+            var well = new TsPanel() { name = "cg-globals-well" };
             well.Add(new TsText("When", "label"));
             well.Add(new TsText("1500 to 1755", "body"));
             panel.Add(well);
@@ -462,7 +456,7 @@ namespace TileStories.DevTools
                 page.Dots.At = 2;
                 page.Dots.style.display = DisplayStyle.Flex;
             }
-            var shot = Picture(backdrop, "cg-shot cg-shot--top"); // the wall under the page, as in the app: never an own opaque frame
+            var shot = Picture(backdrop, "cg-shot cg-shot--top");
             shot.Add(page.Root);
             return shot;
         }
@@ -476,7 +470,7 @@ namespace TileStories.DevTools
 
         private static VisualElement ScrollPageOverShot(Texture2D backdrop, int at)
         {
-            var layer = Picture(backdrop, "cg-shot cg-shot--tall cg-shot--top"); // the wall under the layer, as in the app
+            var layer = Picture(backdrop, "cg-shot cg-shot--tall cg-shot--top");
             var page = TsScrollPage.Over(layer, "cg-scroll-over-" + at);
             page.Head.Path.Use(() => new DemoPathRouter("Ribeira Palace", "Stories"));
             page.Head.SetEnd(true, false);
@@ -645,7 +639,6 @@ namespace TileStories.DevTools
 
         private static VisualElement PlainFrames(Texture2D backdrop)
         {
-            // each frame in a thumb cell (the slot a client gives it, sized by the thumb token): the frame never sizes itself here
             var row = El("cg-row cg-row--gap");
             foreach (string fit in TsMediaFrame.Fits)
             {
@@ -664,12 +657,9 @@ namespace TileStories.DevTools
             return row;
         }
 
-        // The card's media preview (best of, strip, wow) through the card's own MediaPreviewView, bound as the card binds it, over the card
-        // gallery's Best of place (CardGalleryDefinitions.BestOfCase): the demo is what the card shows, never a mosaic built by hand
         private static VisualElement BestOf(string variant)
         {
             var (poi, set) = TileStories.Card.CardGalleryDefinitions.BestOfCase();
-            // as the card picks it: the strip is a poor place's (fewer than PoorBelow media), the wow block names the kind the card adds
             if (variant == TileStories.Card.BuiltInBlocks.MediaPreviewStrip)
                 set = new TileStories.Media.MediaSet(set.Subject, System.Linq.Enumerable.ToList(System.Linq.Enumerable.Take(set.Items, TileStories.Media.MediaHighlightsRule.PoorBelow - 1)), set.Stages, set.Axis);
             string key = variant == TileStories.Card.BuiltInBlocks.MediaPreviewWow
@@ -701,7 +691,6 @@ namespace TileStories.DevTools
             return tile;
         }
 
-        // a grid's tiles in a strip (TsMediaGrid Height cell): the grid sizes them, never the page
         private static VisualElement MediaTiles(Texture2D backdrop)
         {
             var grid = new TsMediaGrid { Height = "cell", name = "cg-media-tiles" };
@@ -872,7 +861,7 @@ namespace TileStories.DevTools
         private static VisualElement MainBar(int chosen, int lit)
         {
             var bar = new TsNavBar { name = "cg-main-" + chosen + "-" + lit };
-            bar.AddToClassList(TsSurface.OverWorldClass); // the main bar sits over the world, as in the app (no chrome step)
+            bar.AddToClassList(TsSurface.OverWorldClass);
             var items = ComponentGalleryLevel4.MainItems();
             bar.RegisterCallback<AttachToPanelEvent>(_ => bar.Show(items));
             bar.RegisterCallback<GeometryChangedEvent>(_ => { if (bar.HighlightIndex != lit) bar.Highlight(lit); if (bar.ChosenIndex != chosen) bar.Choose(chosen); });
@@ -923,7 +912,7 @@ namespace TileStories.DevTools
         {
             var page = Page(backdrop);
             var chrome = Picture(backdrop, "cg-shot cg-shot--top");
-            var search = new TileStories.Find.SearchOverlayView(chrome); // the app's search box over the camera (Find): its words, the mic and Filters
+            var search = new TileStories.Find.SearchOverlayView(chrome);
             search.FiltersButton.Selected = true;
             var content = Field("search", "Search the wall", "Paco", "");
             content.AddTool(TsIcons.Filter, "Filters");
@@ -959,11 +948,10 @@ namespace TileStories.DevTools
             return bar;
         }
 
-        // the guide's panel on the card as the app shows it (GuidePanelView); a recorder state is posed on the panel's own recorder, never a second one
         public static VisualElement GuidePanel(Texture2D backdrop, TsField bar, System.Action<TsVoiceRecorder> pose = null, string width = "",
             System.Collections.Generic.IReadOnlyList<TileStories.Guide.GuideThread.Line> thread = null)
         {
-            var shot = Picture(backdrop, "cg-shot cg-shot--rec cg-shot--rec-auto"); // the whole panel shown, never its head cut by the stage
+            var shot = Picture(backdrop, "cg-shot cg-shot--rec cg-shot--rec-auto");
             var panel = new TileStories.Guide.GuidePanelView(TileStories.Guide.GuidePanelPlace.Card);
             panel.Show(new TileStories.Guide.GuidePanelState
             {
@@ -1026,7 +1014,7 @@ namespace TileStories.DevTools
                 new TsText("Word (Reduce Motion: word by word)", "caption"), ReadBlock(backdrop, 8.6, ReadAlongBandRule.Mode.Word),
                 new TsText("Trail 2", "caption"), ReadBlock(backdrop, 8.6, ReadAlongBandRule.Mode.Comet, 2),
                 new TsText("Trail 14", "caption"), ReadBlock(backdrop, 12.6, ReadAlongBandRule.Mode.Comet, 14)));
-            var caption = new TileStories.Guide.TourCaption(); // the tour's own caption (TourCaption), low over the view
+            var caption = new TileStories.Guide.TourCaption();
             caption.Show(ReadWords);
             Posed(caption.Text, 8.6, ReadAlongBandRule.Mode.Comet, 6);
             var captions = Picture(backdrop, "cg-shot cg-shot--tall");
@@ -1037,7 +1025,6 @@ namespace TileStories.DevTools
 
         private static VisualElement ReadBlock(Texture2D backdrop, double head, ReadAlongBandRule.Mode mode = ReadAlongBandRule.Mode.Comet, int trail = 6)
         {
-            // the app reads along in the item page's text panel: the Media owner's own MediaItemPanel, its group, heading and caption
             var item = new TileStories.Media.MediaItemPanel();
             item.ShowGroup("LISBON \u00b7 C. 1500 TO 1755");
             item.ShowHeading("Two hundred and fifty years by the river");
@@ -1077,8 +1064,6 @@ namespace TileStories.DevTools
             return row;
         }
 
-        // The entry pages as the app builds them (AppLaunchHost.Make*: its picture, questions, languages, place); the demo adds only where in
-        // the run it stands (demo = app, U-KIT-LAYERS W4c)
         private static VisualElement Hello()
         {
             var view = TileStories.AppShell.AppLaunchHost.MakeHello();
@@ -1089,7 +1074,7 @@ namespace TileStories.DevTools
 
         private static VisualElement Choose()
         {
-            var view = TileStories.AppShell.AppLaunchHost.MakeChoose("@look"); // the page the app shows first (its look questions with the preview)
+            var view = TileStories.AppShell.AppLaunchHost.MakeChoose("@look");
             view.SetProgress(1, 4);
             view.SetLanguages(new[] { "en", "pt" }, "en", null);
             return view;

@@ -28,8 +28,6 @@ namespace TileStories.Services
 
         public const string ReducedClass = "ts-motion-reduced", CalmClass = "ts-motion-calm";
 
-        // The kit's two frame clocks (U-KIT-LAYERS-2): FrameMs for a part that follows or slides with the finger or its anchor,
-        // PaintMs for a part that only repaints a loop (a ring turning, a beacon, a wave). Every kit ticker uses one of them.
         public const long FrameMs = 16, PaintMs = 33;
 
         public static void Follow(VisualElement el, Action again)

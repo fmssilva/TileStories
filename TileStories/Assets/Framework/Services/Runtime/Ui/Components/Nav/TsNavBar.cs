@@ -308,7 +308,7 @@ namespace TileStories.Services
             label.AddToClassList(Block + "__label");
             label.AddToClassList(GeneratedSheetSpec.MediumClass);
             button.Add(label);
-            label.RegisterCallback<GeometryChangedEvent>(_ => { if (index == ChosenIndex || index == HighlightIndex) Draw(); }); // a risen disc clears its word as laid out last
+            label.RegisterCallback<GeometryChangedEvent>(_ => { if (index == ChosenIndex || index == HighlightIndex) Draw(); });
             return new Item(index, button, icon, label);
         }
 
@@ -383,8 +383,6 @@ namespace TileStories.Services
             return token.StartsWith(ButtonStateRule.FamilyPrefix) ? token.Substring(ButtonStateRule.FamilyPrefix.Length) : "";
         }
 
-        // every item whole inside the bar: when the items at the touch target overflow the row (7 on a narrow phone), each takes an equal share
-        // of the row (the bar's height keeps the tap tall) instead of the last one being cut at the bar's end
         private void FitItems()
         {
             int shown = Mathf.Min(_looks.Count, _items.Count);
@@ -530,12 +528,10 @@ namespace TileStories.Services
             if (index < 0 || index >= _items.Count) return float.NaN;
             var label = _items[index].Label;
             if (label.resolvedStyle.display == DisplayStyle.None || label.panel == null) return float.NaN;
-            float top = label.worldBound.yMin - worldBound.yMin; // as drawn: any wrapper or translate between the bar and its word counts
+            float top = label.worldBound.yMin - worldBound.yMin;
             return float.IsNaN(top) ? Row.layout.y + _items[index].Button.layout.y + label.layout.y : top;
         }
 
-        // the highest word a risen disc could lie on: its own and every neighbour's word under its seen width (a chosen item whose word is
-        // hidden, or a crowded row whose share is narrower than the disc, puts the neighbours' words under it)
         private float WordTop(int index, float left, TsIconButton disc, float box)
         {
             float top = WordTop(index);
@@ -554,7 +550,6 @@ namespace TileStories.Services
             return top;
         }
 
-        // the height a disc is seen at: its face may be drawn larger than its box (centred on it), and the larger one is what must clear the word
         private static float Seen(TsIconButton disc, float box)
         {
             float face = disc.DiscFace != null ? disc.DiscFace.layout.height : float.NaN;
@@ -571,7 +566,6 @@ namespace TileStories.Services
             if (Shown.HiLook == HiRaised)
             {
                 float top = Shown.AtBottom ? Room - rise : BarHeight - HiSize + rise;
-                // the same rule as the chosen disc: the risen lead disc (and the badge at its foot) never lies on its own word
                 if (Shown.AtBottom && WordTop(HighlightIndex, Hi.style.left.value.value, Hi, HiSize) is var word && !float.IsNaN(word)) top = Mathf.Min(top, word - WordGap - Seen(Hi, HiSize));
                 Hi.style.top = top;
             }

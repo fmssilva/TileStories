@@ -1,17 +1,17 @@
 # Context: U-KIT-LAYERS-2 (generated: `python tools/ctx.py --round U-KIT-LAYERS-2`; never edit by hand)
-<!-- ctx-fingerprint {"pack": "da39a3ee5e6b"} -->
+<!-- ctx-fingerprint {"pack": "126f109900a8"} -->
 
 - The floor, not the ceiling: plan from these cards, and descend with `ctx.py --level L2 <id>` (or L1 of any domain) wherever the plan needs more. The plan lists the nodes it read and any owner missing here (= a question).
 - Sources: none named with a section.
 - Owners named: 0; names that resolve to nothing: 0.
-- Bytes per card: L0 4576, rules 425
+- Bytes per card: L0 4576, rules 1918, kit parts in Paths 2678
 
 # L0 project (always; 5 dimensions, one line a node; descend: `ctx.py --level L1 <Domain>`, `--level L2 <id>`)
 
 ## code `TileStories/Assets/Framework/<Domain>` (.cs files; ids `code:<path>`)
 - Album (0; no asm) the album, keepsakes and What next (M11): today only its interface words
 - AppShell (146; AppShell L15) the composition root: what names every owner
-- Card (375; Card L8) the card: sheet, blocks, elements, navigation, the Mini face, AR placement
+- Card (374; Card L8) the card: sheet, blocks, elements, navigation, the Mini face, AR placement
 - DevTools (27; DevTools) assembly TileStories.DevTools (Editor and development builds only, namespace TileStories.DevTools): the...
 - Feedback (24; Feedback L14) consent, opinion and corrections, the study's surveys (M13): the questionnaire engine, its rules and words
 - Find (40; Find L7) the one finder: the search index, query state, filter, results and the minimap
@@ -21,7 +21,7 @@
 - Media (177; Media L7) the media of a place and of the wall: the record (picture, video, audio, 3D, 360, animation), the place's...
 - PoiEditor (254; Editor) the POI Editor: the Editor assembly's home
 - Routes (0; no asm) routes, My list and suggestions (M10): today only its interface words
-- Services (665; Services L1) the shared ground every domain reads (words, media, audio, saves, metrics, speech, paths, the theme)...
+- Services (667; Services L1) the shared ground every domain reads (words, media, audio, saves, metrics, speech, paths, the theme)...
 - SharedPlay (0; no asm) several phones (M8): today only its interface words
 - Stories (0; no asm) stories, moments and the wall's scenes (M6): today only its interface words
 - TestKit (91; Editor.Tests) the test assemblies' homes: shared fixtures and the architecture guards
@@ -42,7 +42,7 @@
 - 9 Publish: Is this wall ready, and what stops a build: every...
 
 ## design: the App tab kit (ids `kit:<Part>` or `kit:L<n>`; kit.md; Editor 1.2.2-1.2.6 = L1-L5)
-- L5 page skeletons 5 . L4 components 60 . L3 elements 19 . L2 lines and type 11 . L1 surfaces 16
+- L5 page skeletons 5 . L4 components 61 . L3 elements 19 . L2 lines and type 11 . L1 surfaces 16
 - a page = an L5 skeleton + the largest parts + data; only L1-L2 hold look values (tokens); a missing part goes into the kit first
 
 ## data families (ids `data:<family>`; one JSON a document under `Apps/<Wall>/Data/`; [owner])
@@ -59,7 +59,53 @@
 # Rules you will be checked on (round_check, on every file the round changes; generated from its checks)
 
 - paths: every file changed since Base sits inside the round's Paths (a .meta is free; a file another open round's Paths own is a note)
+- links: a code file (.cs, .uss, .uxml) added or changed since Base: a header comment, its line 1 at most 12 words (its line in the map)
+- links: a new folder with files: its row in tools/notes/<Domain>.tsv (what it holds + what does not go there), at most 40 words (80 for a domain or wall root); a deleted folder: its row deleted
+- comments_check: a .cs file changed since Base: comments only in its header (at most 3 lines, before the first type); none after code on a line; `// EXTERNAL:` lines are the one exception
+- kit_lint: Kit-use lint without Unity: no colour/alpha/look literal in the kit's components, the demo pages and the domain pages.
+- token_lint: Token-name lint without Unity: every `--ts-*` defined once, only allowed prefixes, the old (pre-level) names still in use.
+- theme_values: Theme values check without Unity: the theme asset and its generated USS equal valores.md, cell by cell, in the 4 looks.
+- settings_lint: Settings lint without Unity: a visitor's value is stored only by its owner, every key asked is declared, keys.md is fresh.
+- owner_lint: Owner lint: one owner per function (tools/owners.json); code outside it that re-implements the function is red.
+- baseline: a file the round changes that tools/kit_lint.baseline, owner_lint.baseline or token_lint.baseline still holds: its lines go, or the round file says `Baseline: kept <file> -- <reason>`
+- kit_catalog: kit.md is what the code gives: after changing a kit part run `python tools/kit_catalog.py`
 - img: an `img:` proof: each print newer than the round's last .cs/.uss change
 - test: a `test:` fixture proof: its TestResults .xml in TestEvidence/rounds/<id>/, newer than the code
 
-- Total 5509 bytes (budget 22425: one section 22000, each more 2500, + the rules block)
+# L2 design: kit parts the Paths files use (111, most used first; reuse them, never copy)
+
+- TsIcons, TsText, TsIconButton, TsButton, TsDivider, TsTopBar, TsIcon, TsNavBar, TsPanel, TsChip, TsListRow, TsLight, TsSheet, TsSurface, TsVolume, EdgeIndicatorView, TsChevron, TsProgress, TsTimeline, TsAvatarButton, TsScroll, TsField, TsNotice, TsStatusDot (+87 more); the full rows of the first 8 below, the rest `--level L2 kit:<Part>`
+- TsIcons: file ``Ui/Components/Icons/TsIcons.cs`` . block -
+- The kit's icons by function: drawing, family, state pair, frames, mood.
+- options: -
+- demo pages: Gestures, Icons, ItemPage, Level4, Levels
+- TsText: file ``Ui/Components/Type/TsText.cs`` . block .ts-type
+- A line of words in one type role, on its size token.
+- options: Caps; Gold; Quiet; Lead; Paragraph; Below; Words; Role; Size; Weight; UnityBox; Italic; Ellipsis; Align; On; LeadRule; WallDot; Roles: display-xl, display, hero, title, heading, body, open, label, lead, lede, quote, ...
+- demo pages: Celebrations, Effects, Gestures, Helpers, Icons
+- TsIconButton: file ``Ui/Components/Buttons/TsIconButton.cs`` . block .ts-ibtn
+- The Icon button: the kit's disc in a 48 pt target.
+- options: Icon; Kind; Size; Act; Context; OverMedia; Label; Named; Kinds: glass, solid, main, plain; Sizes: s, m, l; Contexts: chrome, field, head; Faces: balloon
+- demo pages: Gestures, Icons, ItemPage, Level4, Levels
+- TsButton: file ``Ui/Components/Buttons/TsButton.cs`` . block .ts-btn
+- The Button: main, tonal, glass, outline, text, soft, positive or CTA.
+- options: Words; Kind; Minor; Act; Icon; Full; Hug; Kinds: main, tonal, glass, outline, outline-bold, text, positive, cta; Sizes: s, m
+- demo pages: Icons, Levels, Marks, Pages, Situations
+- TsDivider: file ``Ui/Components/Lists/TsDivider.cs`` . block .ts-divider
+- The Divider: the kit's one separator, five levels from plain to artistic.
+- options: Form; Down; Fine; Strong; FormNames: Base line, Light line, Line with symbol, Tile line, Important line
+- demo pages: Levels, Pages, Separators, V12Page
+- TsTopBar: file ``Ui/Components/Page/TsTopBar.cs`` . block .ts-topbar
+- The Top bar (AT-65/136/204/214): every page head's one skeleton, one surface.
+- options: -
+- demo pages: Level4, Pages, Templates, V12Page
+- TsIcon: file ``Ui/Components/Icons/TsIcon.cs`` . block -
+- One UI line icon, drawn with Painter2D at the look's icon stroke.
+- options: Function; Bold; Filled
+- demo pages: Icons, Level4, Marks, MediaControls, Pages
+- TsNavBar: file ``Ui/Components/Nav/TsNavBar.cs`` . block .ts-navbar
+- The Navigation bar: one painted bar of items, one chosen.
+- options: -
+- demo pages: Icons, Level4, Pages, Templates, V11Page
+
+- Total 9707 bytes (budget 23918: one section 22000, each more 2500, + the rules block)

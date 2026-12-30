@@ -236,7 +236,8 @@ namespace TileStories.Card
             Layer.RegisterCallback<AttachToPanelEvent>(_ => { ThemeController.FormatChanged -= PlaceBox; ThemeController.FormatChanged += PlaceBox; PlaceBox(); });
             Layer.RegisterCallback<DetachFromPanelEvent>(_ => ThemeController.FormatChanged -= PlaceBox);
             Root.RegisterCallback<CustomStyleResolvedEvent>(OnCustomStyle);
-            Root.RegisterCallback<GeometryChangedEvent>(_ => { if (!_tokensRead) ReadTokens(); });
+            Root.RegisterCallback<GeometryChangedEvent>(_ => { if (!_tokensRead) OnCustomStyle(null); });
+            UiMotion.Follow(Root, () => { if (!Drag.IsDragging) Nav.Duration = HeightTransitionSeconds(); });
             Layer.RegisterCallback<GeometryChangedEvent>(_ => RecomputeStops());
             Stack.HeaderSlot.RegisterCallback<GeometryChangedEvent>(_ => RecomputeStops());
             Slots.Top.RegisterCallback<GeometryChangedEvent>(_ => RecomputeStops());
@@ -712,12 +713,8 @@ namespace TileStories.Card
             RecomputeStops();
         }
 
-        private float HeightTransitionSeconds()
-        {
-            foreach (var duration in Root.resolvedStyle.transitionDuration)
-                return duration.unit == TimeUnit.Millisecond ? duration.value / 1000f : duration.value;
-            return 0f;
-        }
+        private float HeightTransitionSeconds() =>
+            UiMotion.Plays(Root, MotionRule.Transition) ? (float)EnterExitPresetRule.Seconds(UiMotion.TokenReader(Root)(TsScroll.PageToken)) : 0f;
     
         private VisualElement[] HeadSpaces => new[] { Head, Head.Bar, Head.Head };
 

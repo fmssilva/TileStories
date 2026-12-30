@@ -19,7 +19,7 @@ namespace TileStories.DevTools
             var page = ComponentGalleryPages.Page(backdrop);
             page.Add(Section("AT-209: periods, one grid of squares by periods, 1755 lit (the CTA)", PeriodsStage("tl-periods", backdrop)));
             page.Add(ComponentGalleryOptions.Timelines(Section("md-11: lanes, the now lane open under the now line", Stage("tl-lanes", backdrop, 2)),
-                Section("Lanes, none open", Lanes("tl-closed", backdrop, -1)))); // the lanes form has no app user (the Media page shows periods): an option
+                Section("Lanes, none open", Lanes("tl-closed", backdrop, -1))));
             page.Add(Section("Events, vertical (the Stories block)", Events("tl-events", TsTimeline.Vertical)));
             page.Add(Section("Events, horizontal", Events("tl-events-h", TsTimeline.Horizontal)));
             return page;
@@ -27,9 +27,9 @@ namespace TileStories.DevTools
 
         private static VisualElement Stage(string name, Texture2D backdrop, int now)
         {
-            var stage = ComponentGalleryPages.Picture(backdrop, "cg-tl-stage"); // on the wall, as the Media page's timeline sits over it
+            var stage = ComponentGalleryPages.Picture(backdrop, "cg-tl-stage");
             stage.name = name + "-stage";
-            var page = new TsScrollPage(name + "-page", "", 0); // the app's Media page skeleton: its scroll, on its one glass (W4c)
+            var page = new TsScrollPage(name + "-page", "", 0);
             var scroll = page.Scroll;
             var timeline = Lanes(name, backdrop, now);
             scroll.Add(timeline);
@@ -42,9 +42,9 @@ namespace TileStories.DevTools
 
         private static VisualElement PeriodsStage(string name, Texture2D backdrop)
         {
-            var stage = ComponentGalleryPages.Picture(backdrop, "cg-tl-stage"); // on the wall, as the Media page's timeline sits over it
+            var stage = ComponentGalleryPages.Picture(backdrop, "cg-tl-stage");
             stage.name = name + "-stage";
-            var page = new TsScrollPage(name + "-page", "", 0); // the app's Media page skeleton: its scroll, on its one glass (W4c)
+            var page = new TsScrollPage(name + "-page", "", 0);
             var scroll = page.Scroll;
             var timeline = Periods(name, backdrop, 4);
             scroll.Add(timeline);
@@ -84,7 +84,7 @@ namespace TileStories.DevTools
                 var lane = timeline.AddLane(label, words + Dot + count);
                 for (int i = 0; i < count; i++)
                 {
-                    var tile = new TsMediaTile { name = "tile" }; // the kit's media tile, never a drawn stand-in
+                    var tile = new TsMediaTile { name = "tile" };
                     tile.AddToClassList("cg-tl-tile");
                     if (backdrop != null) tile.SetPicture(backdrop, new Vector2((i * 0.37f) % 1f, (i * 0.61f) % 1f));
                     lane.Content.Add(tile);

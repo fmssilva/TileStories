@@ -1,5 +1,5 @@
 page	look	verdict	doc	name	classes	x	y	w	h	face	edge	edgew	kind	layers	hand	glint	gold
-best_of_playful_dark_app	-	kit-flat	screen	poi-card	ts-sheet ts-sheet--stops ts-sheet--paper ts-card ts-theme-default poi-card ts-topbar-host poi-card--flow-head poi-card--bar-bottom poi-card--piece-over-hero	0	0	390	844	#00000000	#8F8DB8FF	1	-	0	0	0	0
+best_of_playful_dark_app	-	kit-flat	screen	poi-card	ts-sheet ts-sheet--stops ts-card ts-theme-default poi-card ts-topbar-host poi-card--flow-head ts-sheet--paper poi-card--bar-bottom poi-card--piece-over-hero	0	0	390	844	#00000000	#8F8DB8FF	1	-	0	0	0	0
 best_of_playful_dark_app	-	by-design	screen	poi-card-stack	unity-scroll-view unity-scroll-view--scroll unity-scroll-view--vertical ts-scroll poi-card__stack ts-sheet__paper ts-sheet__paper--worn poi-card__stack--open	0	1	390	843	#00000000	#00000000	0		0	0	0	0
 best_of_playful_dark_app	-	kit-flat	screen		ts-list	24	-143	342	371	#00000000	#00000000	3	-	0	1	0	0
 best_of_playful_dark_app	-	by-design	screen	live	ts-media-tile__live	24	580	189	212	#00000000	#00000000	0	-	0	0	0	0

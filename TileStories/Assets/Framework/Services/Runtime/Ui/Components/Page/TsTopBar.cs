@@ -82,7 +82,7 @@ namespace TileStories.Services
 
             Head = new VisualElement { name = "ts-topbar-head" };
             Head.AddToClassList(RootClass + "__head");
-            Title = new TsText("", "heading") { UnityBox = true, Ellipsis = true, name = "ts-topbar-title", pickingMode = PickingMode.Ignore }; // one line, cut with an ellipsis
+            Title = new TsText("", "heading") { UnityBox = true, Ellipsis = true, name = "ts-topbar-title", pickingMode = PickingMode.Ignore };
             Title.AddToClassList(RootClass + "__title");
             Title.AddToClassList(DisplayClass);
             Path = new PathLineView();
@@ -156,7 +156,6 @@ namespace TileStories.Services
             }
         }
 
-        // the bar's own band in the kit default (the one gradient surface), for a host that carries it apart (a sheet page's head)
         public TsPanelBar Banded()
         {
             if (Band == null) Surface = TsPanelBar.Gradient;
@@ -306,8 +305,6 @@ namespace TileStories.Services
                 _fadeShown = fade;
                 ShowCapsule();
             }
-            // the host's place in the band's own space (ChangeCoordinatesTo, not worldBound): a page still scaling or sliding in
-            // (its entrance motion) must not leave the band narrower or lower than the bar's whole width (U-KIT-ONE-LOOK)
             bool laid = host != null && host.panel != null && !float.IsNaN(host.layout.width) && host.layout.width > 0f;
             var bandSpace = _top.parent ?? this;
             Vector2 toMe = laid ? host.ChangeCoordinatesTo(this, Vector2.zero) : Vector2.zero, toBand = laid ? host.ChangeCoordinatesTo(bandSpace, Vector2.zero) : Vector2.zero;
@@ -571,26 +568,22 @@ namespace TileStories.Services
             return SearchRow;
         }
 
-        // The same search row with no bar over it (the home over the wall): the field takes the room left, each trailing part stays whole
-        // (never pushed off the screen's edge); World adds the screen-edge inset the bottom bar keeps.
         public static void WearSearch(VisualElement row, TsField field, params VisualElement[] trailing)
         {
             row?.AddToClassList(SearchClass);
             field?.AddToClassList(SearchClass + "-field");
-            if (field != null) field.Context = "chrome"; // the search row is chrome: its field wears the chrome face (the kit's, never the caller's)
+            if (field != null) field.Context = "chrome";
             foreach (var part in trailing) part?.AddToClassList(SearchClass + "-disc");
         }
 
         public const string SearchWorldClass = SearchClass + "--world";
 
-        // A part that hosts a top bar and is not a TsScreen or a sheet (the card's flow sheet): the bar reads its host's top there.
         public static T HostOn<T>(T host) where T : VisualElement
         {
             host.AddToClassList(HostClass);
             return host;
         }
 
-        // The search row with no bar over it, over the wall or the camera (the home): the kit marks it over the world (no chrome step).
         public static void WearSearchOverWorld(VisualElement row)
         {
             row.AddToClassList(SearchWorldClass);
@@ -673,14 +666,12 @@ namespace TileStories.Services
             foreach (var t in _trail) if (t is TsIconButton b) yield return b;
         }
 
-        // Whether the page shows its title in the bar (content: a card at Half shows none, its hero names it).
         public void ShowTitle(bool shown)
         {
             _titleShown = shown;
             ShowCapsule();
         }
 
-        // The bar's place: its path lies over a picture (a card at Half over its hero), so the path rides as the capsule there.
         public bool PathOnPicture
         {
             get => _pathCapsule;

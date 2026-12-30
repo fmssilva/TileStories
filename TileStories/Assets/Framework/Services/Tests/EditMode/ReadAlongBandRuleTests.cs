@@ -15,7 +15,6 @@ namespace TileStories.Editor.Tests
     {
         private const float W = 40, Gap = 10, H = 20, LineY = 24;
 
-        // Two lines of five 40 px words, 10 px apart (words 0-4 on y 0, 5-9 on y 24)
         private static List<Rect> TwoLines()
         {
             var o = new List<Rect>();
@@ -36,7 +35,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(3 * (W + Gap), b.X1, 0.01f, "and runs to the head word's start");
             Assert.AreEqual(0f, b.Y);
             Assert.AreEqual(H, b.H);
-            // the gaps between words are inside the band: no holes
             Assert.Less(b.X0, W + Gap + W);
             Assert.Greater(b.X1, 2 * (W + Gap));
             Assert.AreEqual(new Rect(3 * (W + Gap), 0, W, H), p.Head.Value, "the head on word 3, whole (its glide is over)");
@@ -162,8 +160,6 @@ namespace TileStories.Editor.Tests
             Assert.IsNull(p.Head);
         }
 
-        // LY2-07: the theme's dark inks over the head's gold on the dark surfaces (Theme.default.uss; the wall's gold --ts-wall-mark,
-        // DC-101: pure gold in the dark). At 46 % the lit word fell under 4.5:1 (LY2 measured 3.3-4.0); the dark head keeps it over.
         [TestCase(217, 209, 195, 38, 35, 31, TestName = "PremiumDark_Ink2")]
         [TestCase(246, 241, 232, 38, 35, 31, TestName = "PremiumDark_Ink")]
         [TestCase(220, 214, 245, 38, 48, 112, TestName = "PlayfulDark_Ink2")]
@@ -184,7 +180,6 @@ namespace TileStories.Editor.Tests
         [Test]
         public void Dark_TheLightStylesHead_WouldFailThere()
         {
-            // why the parameter exists: Premium dark's second ink under the 46 % head
             Color ink = new Color32(217, 209, 195, 255), surface = new Color32(38, 35, 31, 255), gold = new Color32(242, 181, 68, 255);
             Assert.Less(UIAccessibility.ContrastRatio(ink, Color.Lerp(surface, gold, ReadAlongBandRule.Light.HeadAlpha)), 4.5f);
         }

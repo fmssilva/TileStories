@@ -97,7 +97,6 @@ namespace TileStories.Services
 
         protected static float Number(string token) => KitTheme.Number(token);
 
-        // A number of the helper's look (its style and mode; Premium 0 outline): the theme resolves it, the shared value when no look
         protected float LookNumber(string token) =>
             Look != null && LookOf(Look).Theme is ThemeResolver theme && theme.TryNumber(token, out float v) ? v : Number(token);
 

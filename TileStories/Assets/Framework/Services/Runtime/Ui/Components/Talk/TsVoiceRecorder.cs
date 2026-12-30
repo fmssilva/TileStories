@@ -1,4 +1,5 @@
 // The Voice recorder: veil, tap plate, hold pill and gestures.
+// The veil is the cover veil (--ts-veil-glass, nothing blurred); a head too short for the avatar drops it whole.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -15,7 +16,7 @@ namespace TileStories.Services
         private const long TickMs = 80;
         private const float CancelTargets = 2f, LockTargets = 1.5f;
 
-        private readonly TsVeil _veil = new() { name = "veil", pickingMode = PickingMode.Ignore };
+        private readonly TsVeil _veil = new("cover") { name = "veil", pickingMode = PickingMode.Ignore };
         private readonly TsHalo _glow = new() { name = "glow" };
         private readonly VisualElement _head = Part("head");
         private readonly TsText _title = new("", "heading") { UnityBox = true, name = "title", Align = "center" };
@@ -54,7 +55,7 @@ namespace TileStories.Services
             _held.pickingMode = PickingMode.Ignore;
             _center.Cta = true;
             _held.Cta = true;
-            TsSurface.Solid(_held, true); // it sits over the hold pill's end: its face drawn whole, never the pill's line seen through it
+            TsSurface.Solid(_held, true);
             _title.AddToClassList(Block + "__title");
             _hint.AddToClassList(Block + "__hint");
             _time.AddToClassList(Block + "__time");
@@ -71,7 +72,8 @@ namespace TileStories.Services
             _glow.AddToClassList(Block + "__glow");
             _head.Add(_glow);
             _head.Add(Avatar);
-            Avatar.RegisterCallback<GeometryChangedEvent>(_ => PlaceGlow());
+            Avatar.RegisterCallback<GeometryChangedEvent>(_ => { PlaceGlow(); FitHead(); });
+            _head.RegisterCallback<GeometryChangedEvent>(_ => FitHead());
             _head.Add(_title);
             _head.Add(_hint);
             _plateTop.Add(_dot);
@@ -88,7 +90,6 @@ namespace TileStories.Services
             _pill.Add(_pillIcon);
             _pill.Add(_pillWords);
             _veil.AddToClassList(Block + "__veil");
-            _veil.AddToClassList(TsSurface.ChromeClass);
             Add(_veil);
             Add(_head);
             Add(_plate);
@@ -100,7 +101,6 @@ namespace TileStories.Services
             _press.Ended += _ => Apply(VoiceRecorderRule.Up(_step, Clock()));
             _press.Cancelled += () => { if (_step.Mode == RecorderMode.Pressed || VoiceRecorderRule.IsHold(_step.Mode)) Apply(VoiceRecorderRule.Up(_step, Clock())); };
             _wave.RegisterCallback<GeometryChangedEvent>(e => { if (!Mathf.Approximately(e.oldRect.width, e.newRect.width)) Show(); });
-            RegisterCallback<AttachToPanelEvent>(_ => BlurUnder(VoiceRecorderRule.Shown(_step.Mode))); // posed before its host: the hold states (no wave to lay out) blur what is under too
             _tick = schedule.Execute(Tick).Every(TickMs);
             _tick.Pause();
             Show();
@@ -199,19 +199,24 @@ namespace TileStories.Services
             Show();
         }
 
-        public static float BlurPx => KitTheme.Number("--ts-recorder-blur");
         private static float GlowQuiet => KitTheme.Number("--ts-recorder-glow-quiet");
         private static float GlowLoud => KitTheme.Number("--ts-recorder-glow-loud");
-        public static Func<bool> Saving { get; set; } = SavingNow;
-
-        private static bool SavingNow() => LiveStateRule.Saving(UiMotion.MotionNow(), AppDevice.Tier);
-
-        public static void ResetStaticState() => Saving = SavingNow;
-
         public float GlowLevel { get => _glowLevel; set { _glowLevel = Mathf.Clamp01(value); _glow.Strength = Mathf.Lerp(GlowQuiet, GlowLoud, _glowLevel); } }
         private float _glowLevel;
         public TsHalo Glow => _glow;
-        public bool Blurred { get; private set; }
+
+        private void FitHead()
+        {
+            var a = Avatar.layout;
+            if (float.IsNaN(a.height) || float.IsNaN(_head.layout.height)) return;
+            bool whole = a.yMin >= -0.5f && a.yMax <= _head.layout.height + 0.5f;
+            var seen = whole ? Visibility.Visible : Visibility.Hidden;
+            if (Avatar.resolvedStyle.visibility == seen) return;
+            Avatar.style.visibility = seen;
+            _glow.style.visibility = seen;
+        }
+
+        public bool AvatarShown => Avatar.resolvedStyle.visibility == Visibility.Visible;
 
         private void PlaceGlow()
         {
@@ -223,27 +228,10 @@ namespace TileStories.Services
             _glow.style.top = a.y;
         }
 
-        private void BlurUnder(bool on)
-        {
-            on = on && !Saving();
-            if (on == Blurred || hierarchy.parent == null) { if (!on) Blurred = false; return; }
-            Blurred = on;
-            var blur = new FilterFunction(FilterFunctionType.Blur);
-            blur.AddParameter(new FilterParameter(BlurPx));
-            var list = new StyleList<FilterFunction>(new List<FilterFunction> { blur });
-            foreach (var sibling in hierarchy.parent.hierarchy.Children())
-                if (sibling != this && !Decor(sibling)) sibling.style.filter = on ? list : new StyleList<FilterFunction>(StyleKeyword.Null);
-        }
-
-        private static bool Decor(VisualElement e) =>
-            e is TsRoughFrame || e is TsHalo || e is TsVolume || e.ClassListContains("ts-frame") || e.ClassListContains(TsLight.LightsClass) || e.ClassListContains(TsLight.RimClass)
-            || e.ClassListContains(TsLight.StarClass);
-
         private void Show()
         {
             var m = _step.Mode;
             bool shown = VoiceRecorderRule.Shown(m);
-            BlurUnder(shown);
             style.display = shown ? DisplayStyle.Flex : DisplayStyle.None;
             pickingMode = shown ? PickingMode.Position : PickingMode.Ignore;
             if (shown) _tick.Resume(); else _tick.Pause();

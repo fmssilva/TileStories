@@ -9,7 +9,6 @@ namespace TileStories.DevTools
 {
     public static class ComponentGalleryMarks
     {
-        // data, not look: the sample section's family as an author gives it; the bar is painted in that family's token, as the card does
         public const string SampleFamily = "about";
 
         public static VisualElement Build(Texture2D backdrop)
@@ -131,7 +130,7 @@ namespace TileStories.DevTools
             pager.Show(0);
             var foot = new VisualElement { name = "marks-page-links" };
             foot.AddToClassList("cg-row--gap");
-            foot.AddToClassList("cg-wide"); // two growing cards: the row takes the column's width, as the card's page foot does
+            foot.AddToClassList("cg-wide");
             foot.style.flexDirection = FlexDirection.Row;
             var before = new TsPageLink(false) { name = "marks-page-link-previous" };
             before.Show("Previous", "The keep");
@@ -176,7 +175,7 @@ namespace TileStories.DevTools
             {
                 var line = Line();
                 foreach (string size in new[] { "s", "m", "l" })
-                    line.Add(new TsText(role + " " + size, role) { Size = size, name = "marks-type-" + role + "-" + size }); // the line (cg-line) spaces its words by token
+                    line.Add(new TsText(role + " " + size, role) { Size = size, name = "marks-type-" + role + "-" + size });
                 section.Add(line);
             }
             return section;
@@ -255,7 +254,6 @@ namespace TileStories.DevTools
             var paper = El("cg-wash");
             paper.name = "marks-wash-" + start + "-" + family + "-" + tone;
             paper.AddToClassList(TsSheet.PaperClass);
-            // the card's own open-section builder, mounted as SectionSheets mounts it; its amount and depth are the card's section data defaults
             var open = new TileStories.Card.OpenSectionView(paper);
             open.Eyebrow.AddToClassList("cg-wash__eyebrow");
             open.Rule.AddToClassList("cg-wash__mark");
@@ -267,7 +265,7 @@ namespace TileStories.DevTools
             paper.Add(words);
             var data = new TileStories.Data.CardSectionSettings { start = start, colour = ColourOf(tone), motion = TileStories.Data.CardOptions.SectionMotionStill };
             open.Show(TileStories.Card.SectionStyleRule.Of(data, 0, 0, null), 1, family, family, null, true);
-            open.InkLabels(new VisualElement[0]); // its eyebrow in the family's words colour, as SectionSheets inks it
+            open.InkLabels(new VisualElement[0]);
             return paper;
         }
 

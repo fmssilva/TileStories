@@ -75,8 +75,6 @@ namespace TileStories.Services
             Path.BackInside = ClosePanel;
         }
 
-        // The page's one glass ground when nothing glass lies under it (a dock, a panel, a page's ground carries it there): its words never sit
-        // on the bare wall, and never on a second glass (U-KIT-LAYERS W4c, one glass seen).
         private void Ground() => TsSurface.GlassGround(Root, !TsVolume.InsideGlass(Root));
 
         private SwipeGrab _turn;

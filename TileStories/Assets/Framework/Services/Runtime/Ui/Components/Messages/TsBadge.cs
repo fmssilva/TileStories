@@ -87,8 +87,6 @@ namespace TileStories.Services
             _words.UnityBox = !caption;
         }
 
-        // Its roles (THE look rule): Verified = a checked source (the strong badge), else the tag; Fill = the content's colour token
-        // (a block's family, as TsText.Ink): the badge's face in it, its words and icon in the token's "-ink" pair, again on a mode switch.
         public bool Verified { get => _form == "strong"; set => Form = value ? "strong" : "tag"; }
         public string Fill
         {

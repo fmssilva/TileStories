@@ -12,16 +12,9 @@ namespace TileStories.Services
         public const string Block = "ts-type";
         public static readonly string[] Roles = { "display-xl", "display", "hero", "title", "heading", "body", "open", "label", "lead", "lede", "quote", "chip", "caption", "small", "tab", "eyebrow", "stat", "ornament", "key" };
         public static readonly string[] Weights = { "role", "bold", "regular" };
-        // The strong roles (U-KIT-LAYERS W3): a base role's size, ink and rules, bold by the role itself, so no part sets a weight by argument.
-        // "label" stays the bold body; "<role>-label" is the bold form of chip, small, caption, key, title, display and display-xl (the hero title).
         public static readonly string[] StrongRoles = { "chip-label", "small-label", "caption-label", "key-label", "title-label", "display-label", "display-xl-label", "hero-label" };
         public const string StrongClass = Block + "--strong";
         private const string StrongSuffix = "-label";
-        // The marked roles (U-KIT-LAYERS-2): a base role with the kit's capitals, gold or accent lead rule, so no part sets them by argument.
-        // overline = the eyebrow over a page or a panel (capitals, the lead rule); gold-eyebrow = the eyebrow naming the guide's offer
-        // (capitals, gold); key-caps = the bold key in capitals (a sub-row's inner title). The reading paragraphs (U-KIT-LAYERS-2, Card):
-        // fact = a fun fact's words (the lead's size, regular); quote-serif = the serif pull quote (the title's size, italic, regular);
-        // quote-minimal = the minimal pull quote (body, italic).
         public static readonly string[] MarkedRoles = { "overline", "gold-eyebrow", "key-caps", "fact", "quote-serif", "quote-minimal" };
         private readonly struct Mark
         {
@@ -49,7 +42,7 @@ namespace TileStories.Services
         public const string CapsClass = Block + "--caps";
         public const string FlushClass = Block + "--flush", ParagraphClass = Block + "--paragraph", BelowClass = Block + "--below";
         public const string LeadRuleClass = Block + "--lead-rule";
-        public const string NarrowClass = Block + "--narrow"; // the hero on a narrow line (a phone): its narrow size (--ts-size-hero-narrow)
+        public const string NarrowClass = Block + "--narrow";
         public const char WallDotGlyph = '\u25cf';
         public const string WallDotToken = "--ts-wall-mark";
 
@@ -200,7 +193,6 @@ namespace TileStories.Services
             set { _on = Array.IndexOf(Ons, value) >= 0 ? value : ""; TsParts.Option(this, Block, "on", Ons, _on); Plate(); }
         }
 
-        // An eyebrow on a picture sits on a plate of the one glass (TsSurface.GlassGround).
         private void Plate() => TsSurface.GlassGround(this, BaseRole(_role) == "eyebrow" && _on == "picture");
 
         public const string RuleLengthToken = "--ts-space-5", RuleWidthToken = "--ts-line-mark-width", RuleInkToken = "--ts-accent";
@@ -235,8 +227,6 @@ namespace TileStories.Services
             paint.Stroke();
         }
 
-        // The words' colour token when it comes from the content (a block's family colour, the same contract as TsIcon.Ink, TsListPoint.Ink
-        // and TsDivider.Ink): read under the part's theme, again on a mode switch; null = the role's own ink.
         public string Ink { get => _ink; set { _ink = string.IsNullOrEmpty(value) ? null : value; WatchInk(); ReadInk(); } }
         private string _ink;
 

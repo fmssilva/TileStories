@@ -44,7 +44,6 @@ namespace TileStories.Services
 
         public event Action Tapped;
 
-        // chosen = the kit's sunk effect by role (on a glass: the effect only, TsVolume.OnGlass) + the accent bar; no face of its own (U-KIT-LAYERS W3)
         [UxmlAttribute]
         public bool Chosen
         {
@@ -67,7 +66,6 @@ namespace TileStories.Services
 
         [UxmlAttribute] public bool WallDot { get => _words.WallDot; set => _words.WallDot = value; }
 
-        // Read: a row already read (a contents list) shows its words at the regular weight, unread ones keep the label's bold.
         public const string ReadClass = Block + "--read";
         [UxmlAttribute] public bool Read { get => ClassListContains(ReadClass); set { EnableInClassList(ReadClass, value); _words.Weight = value ? "regular" : "role"; } }
 

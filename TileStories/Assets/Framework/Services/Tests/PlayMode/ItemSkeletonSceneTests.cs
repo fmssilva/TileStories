@@ -100,11 +100,11 @@ namespace TileStories.Tests
             yield return Show(ComponentGalleryItemPage.Rest);
             var item = ComponentGalleryItemPage.Shown;
             float rest = item.Room.RestPanel, magnet = Pt(TsItemPage.MagnetToken);
-            Assert.Greater(item.Room.MaxPanel - rest, magnet * 3f, "precondition: room above the rest to drag in");
+            Assert.Greater(item.Room.MaxPanel - rest, magnet * 2f, "precondition: room above the rest to drag in (" + (item.Room.MaxPanel - rest) + " pt)");
 
-            yield return Drag(item, magnet * 2f, 1.5f);
+            yield return Drag(item, magnet * 1.5f, 1.5f);
             Assert.AreEqual(ItemSplitRule.Free, item.State.Mode, "let go away from a magnet: it stays");
-            Assert.AreEqual(rest + magnet * 2f, item.PanelHeight, 2f, "where it was let go");
+            Assert.AreEqual(rest + magnet * 1.5f, item.PanelHeight, 2f, "where it was let go");
 
             yield return Drag(item, -magnet * 1.6f, 1.5f);
             Assert.AreEqual(ItemSplitRule.Rest, item.State.Mode, "near the item's natural base: the magnet takes it");
@@ -192,7 +192,8 @@ namespace TileStories.Tests
         {
             yield return Show(ComponentGalleryItemPage.Rest);
             var item = ComponentGalleryItemPage.Shown;
-            yield return Drag(item, Pt(TsItemPage.MagnetToken) * 2f, 1.5f);
+            yield return Drag(item, Pt(TsItemPage.MagnetToken) * 1.5f, 1.5f);
+            Assert.AreEqual(ItemSplitRule.Free, item.State.Mode, "precondition: let go between the magnets");
             float cm = item.State.PanelCm;
             item.Panel.Scroll.scrollOffset = new Vector2(0f, 40f);
             yield return null;
