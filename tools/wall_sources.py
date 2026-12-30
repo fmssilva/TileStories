@@ -4,7 +4,8 @@
 python tools/wall_sources.py hash     write tools/wall_content/sources.json: one row per source file (path, bytes, sha256)
 python tools/wall_sources.py check    exit 0 when every indexed file is there and unchanged, no file is unindexed,
                                       the LFS rules of DH-18 are active and there is one source root
-`backup` (rclone sync to the developer's cloud drive) waits for P6. Writes only sources.json.
+Backup (P6, `domains/media/_media.md`): after new media, a manual `robocopy /E` of TileStories/SourceMedia to OneDrive >
+TileStories_backup/SourceMedia, then `check`; never the project folder in OneDrive. Writes only sources.json.
 """
 import hashlib
 import json

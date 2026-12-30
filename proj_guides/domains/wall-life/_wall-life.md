@@ -17,7 +17,7 @@ A casa única do domínio: tudo o que ele decidiu e tudo o que ainda decide, por
 7. 🔵 **Código + arte feita fora** (D9), com coisas a sair da parede. 🟢 Fumo, brasas e salpicos sobem até ~80 cm acima da moldura, só no cinemático.
 8. 🔵 **Licenças até à tese:** nada de frágil trava o wow, desde que fique marcado e com o caminho limpo escrito.
 9. 🔵 **Unity em faixas paralelas** (`__AI_Architect.md` §6b): fatias de código em paralelo → um agente compila e tira prints → correções em paralelo → compila e prints → … → testes finais uma vez. 🔵 **Tablet:** provas curtas (≤ 15 min) quando algo novo corre lá, nunca um dia a confirmar o que ainda não é final.
-10. **Para ele agora:** P6 (o backup: OneDrive). ⏳ O espectro mosaico ↔ tela quando o estudo chegar.
+10. **Para ele agora:** ⏳ o espectro mosaico ↔ tela (SP1), quando o estudo chegar. 🔵 P6 feito (OneDrive, só a `SourceMedia/`).
 
 ## Como funciona
 ### Os quatro níveis (🔵 30 Dez, 12:00)
@@ -144,12 +144,12 @@ A casa única do domínio: tudo o que ele decidiu e tudo o que ainda decide, por
 | 1 | U-LIFE-KIT-1 · o kit | L | sim | feito | ✓ d5761c4 | — |
 | 2 | U-AR-PKG · ARCore 6.4.3 | S | sim | feito | ✓ d35b83d (prova no tablet por fazer) | — |
 | 3 | U-WL-DOCS-2 · contrato + tempo | S | não | feito | ✓ cb5d439 | — |
-| 4 | U-DATA-LFS · LFS, uma raiz, índice das fontes | S | não | feito | ✓ d5f5ac4 (backup: P6) | — |
+| 4 | U-DATA-LFS · LFS, uma raiz, índice das fontes | S | não | feito | ✓ d5f5ac4 + backup P6 (b34b0d4) | — |
 | 6 | U-WL-ART-1755 · a arte do dia, 1.ª passagem | M | não | feito | ✓ d38ad74 | 0 |
 | 5 | **U-WL-SLICE-QUAKE · a batida do sismo, a partir a parede** | M | **sim** + prova curta | 1 | 31 Dez-2 Jan | 6 |
 | 5b | **U-WL-CANVAS · a tela da parede** ⏳ | M | não (+ fecho) | 1 | 31 Dez-4 Jan | estudo `cinema.md` |
 | 6b | U-WL-ART-2 · peças a partir, curva do fogo, pó e gente finais, placas da tela | M | não | 1 | 31 Dez-4 Jan | 6, estudos |
-| 7 | U-TL-CONVERT (Tempo) + os tipos da vida da parede | M | não | 1 | 31 Dez-3 Jan | 3 |
+| 7 | U-WL-MEDIA-BUILD · a metade da média do conversor (U-TL-CONVERT, do Tempo, chama-a) | M | não | 1 | 31 Dez-2 Jan | 3 |
 | 8 | U-MD-RECORD-2 (Média) | L | não | 1 | 31 Dez-3 Jan | 3 |
 | 11 | U-WL-STAGE · desenhadores, assentos, `MomentRule` | M | não | 1 | 31 Dez-3 Jan | 1 |
 | 9 | U-WL-ELEMENTS · nível 2, a partir da fatia | L | não | 2 | 2-5 Jan | 5 |
@@ -216,7 +216,7 @@ A casa única do domínio: tudo o que ele decidiu e tudo o que ainda decide, por
 - `tools/wall_content/sources.json` com os hashes;
 - o `_media.md` passa a dizer a casa única (a mudança dos ficheiros é da U-PANO-READY, Unity, DH-23).
 
-**Espera por P6:** só o comando `backup`.
+**Backup (P6, b34b0d4):** cópia `robocopy /E` para o OneDrive depois de média nova.
 
 **Hoje há 4 versões** de onde vive um registo:
 - `places/<id>.json › media`;
@@ -239,7 +239,7 @@ A casa única do domínio: tudo o que ele decidiu e tudo o que ainda decide, por
   - 🟢 depois da PUB: `essential` instalado (código, dados, máscaras, cópia; ≤ 60 MB); `full` (a arte do dia), `showcase` (o filme, os 360) e as vozes descarregam-se por parede;
   - 🟢 servidor Cloudflare R2: grátis até 10 GB, download sem custo.
   - Ele pode vetar qualquer um destes três.
-- 🔴 **P6** · O backup da única cópia das fontes (2,2 GB). Ele tem o OneDrive com 1 TB e pergunta se basta pôr a pasta do projeto inteira em sync. **Julgar em:** — (é só o destino). 🟢 **Recomendado: não a pasta inteira; só `TileStories/SourceMedia/` para `OneDrive/TileStories-SourceMedia/`, com `wall_sources.py backup` (`robocopy /MIR` ou `rclone sync`) depois de cada fonte nova.** Porquê, numa linha: o OneDrive a sincronizar o `.git`, o `Library/` do Unity e os ficheiros LFS tranca ficheiros durante as corridas e pode corromper o repositório; o código já tem casa no git.
+- 🔵 **P6** (30 Dez, feito b34b0d4): `TileStories/SourceMedia` copiada para o OneDrive › `TileStories_backup/SourceMedia` (951 ficheiros, hashes iguais ao `sources.json`); depois de média nova, uma cópia `robocopy /E`; nunca a pasta do projeto no OneDrive (Unity e `.git` não suportam pastas sincronizadas). Casa: `../media/_media.md`.
 - **7 dim.:** Código `tools/wall_sources.py`, `.gitattributes` · Editor «Pastas do lugar» · Dados: é o assunto · Tempo: `when` no registo, nunca na pasta · o resto —.
 
 ## 5. U-WL-SLICE-QUAKE · a batida do sismo, a partir a parede · M · Unity + prova curta · onda 1
@@ -295,12 +295,13 @@ A casa única do domínio: tudo o que ele decidiu e tudo o que ainda decide, por
 - as placas e camadas da tela por ato ⏳ `cinema.md`.
 - **7 dim.:** Código `hero/scripts` · Dados: `READY.json` + `when` + `sources.json` · Tempo: cada ficheiro com o seu `when` · o resto —.
 
-## 7. U-TL-CONVERT + os tipos da vida da parede · M · sem Unity (dono: Tempo) · onda 1
+## 7. U-WL-MEDIA-BUILD (+ U-TL-CONVERT do Tempo) · M · sem Unity · onda 1
 **Faz:** o conversor `tools/wall_content_build.py`. É a ronda do Tempo (`panorama_strategy.md`, 2-6 Jan), mais um passo S da vida da parede (6-7 Jan): atlas de flipbook, stacked-alpha, glTF meshopt, Vorbis e o LUT de cobalto.
+- 🟢 Separada em duas (30 Dez): a parte da média é nossa e corre já (`rounds/U-WL-MEDIA-BUILD.md`: `tools/wall_content/media_build.py`, só escreve em `--out` enquanto o Unity está ocupado); a U-TL-CONVERT (lugares, eras, `time.json`) é do Tempo, espera a U-TL-SOURCE e importa este módulo.
 - Até ele existir, os leitores leem os ficheiros crus de `SourceMedia/` + `READY.json`.
 - **7 dim.:** Código `tools/` · Dados: `Content/` + registos · Tempo: `when` passa da fonte ao registo · o resto —.
 
-## 8. U-MD-RECORD-2 · o registo da Média · L · sem Unity (dono: Média) · onda 1
+## 8. U-MD-RECORD-2 · o registo da Média · L · sem Unity (dono: Média) · onda 1 · `rounds/U-MD-RECORD-2.md`
 ![agora](study/img/v4/e2_photo_premium.jpg)
 **Faz:** o registo Unity ganha os campos do contrato, as linhas 5.1 e as verificações 9.2.
 - **Campos:**
@@ -340,7 +341,7 @@ A casa única do domínio: tudo o que ele decidiu e tudo o que ainda decide, por
 - Construídos ao nível dos BF escolhidos.
 - **7 dim.:** Design: componente = elementos + tokens · Código `Kit/Components/` · Editor 1.2.7 › Componentes · Dados: do kit, nunca por parede · Definições: `motion.reduce` · Navegação — · Tempo: a pré-visualização segue a hora (velas à noite).
 
-## 11. U-WL-STAGE · desenhadores, assentos e momentos · M · sem Unity · onda 1
+## 11. U-WL-STAGE · desenhadores, assentos e momentos · M · sem Unity · onda 1 · `rounds/U-WL-STAGE.md`
 ![agora](study/img/v4/e4_luzes_premium.jpg)
 **Faz:**
 - **Desenhadores:** `Templates/` (Surface, Light, Lift, Sway, Particles, Model), chamadores finos do kit no `EffectDirector`.
@@ -552,7 +553,7 @@ Para a sessão com utilizadores (tablet): `ARAnchor` na pose da imagem, várias 
 1. **Nada a comprar.** Usa as contas que tem: ElevenLabs Creator, Azure F0, Gemini, fal, Blender 5.2 + MCPs. O Meshy começa pelos modelos grátis dele, em pose T/A.
 2. **Custo estimado:** ≈ $8-12 + ~2.100 créditos ElevenLabs, com teto de $10/mês por fornecedor.
 3. **Ver e corrigir:** os prints de cada fecho (3-5 Jan, 6-8 Jan, 9-10 Jan) e as folhas da tela (5b) e do partir/fogo quando os estudos chegarem.
-4. **P6:** dizer sim ao backup só da `SourceMedia/` para o OneDrive (ou outra coisa).
+4. **Backup:** depois de média nova, `robocopy /E` da `TileStories/SourceMedia` para o OneDrive › `TileStories_backup/SourceMedia` (P6).
 5. **Tablet:** ligar para as provas curtas (≤ 15 min): a de U-AR-PKG (`TestEvidence/rounds/U-AR-PKG/tablet_probe.md`), a da fatia e a do fecho 2. Tirar uma foto do painel no tablet, e as fotos do rio a partir do ferry.
 6. **Cartas, em fevereiro:**
    - BNP;
