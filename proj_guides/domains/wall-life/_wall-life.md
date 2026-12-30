@@ -1,272 +1,261 @@
-# Vida da parede · plano do domínio por rondas (v5, 30 Dez)
+# Vida da parede · plano do domínio por rondas (v6, 30 Dez, swarm)
+Estado: maqueta
 
-Estado: a casa única do domínio. v5 = o v4 (29 Dez, kit de efeitos) reorganizado por rondas, a começar na U-LIFE-KIT-1 (plano aceite 30 Dez, constrói depois da U-KIT-LAYERS-2); as decisões dele de 29 Dez (página v4) estão dentro da ronda a que pertencem; nenhum facto saiu (inventário, pesquisa e conflitos antigos no **Apêndice**). Página de validação v4: https://claude.ai/artifact/71TTehRu6DV4JnEKy86SEb (plano → kit → Editor → Compose → decisões). Prints: `study/img/v4/` (relativos a esta pasta). Os estudos v1 (`study/study.md`, `study/unified_study.md`) e a maqueta M1 (`study/mockups/m1/`) são só fonte. Código relativo a `TileStories/Assets/Framework/`.
+A casa única do domínio: o v5 + as cinco pistas do swarm (`study/swarm/`: `refs/refs.md` referências, `howto.md` como fazer, `integration.md` 6 dimensões, `web.md` prática atual, `github.md` repos) + as refs dele de 30 Dez (`study/refs_dev_30dez/`). O v5 inteiro, com o inventário (A.1-A.9), está em `arquivo/_wall-life_v5_30dez.md`. Código relativo a `TileStories/Assets/Framework/`.
 
-**Cores:** 🔵 decidido por ele (id, data) · 🔴 aberto · 🟢 recomendação (tomada até ele responder).
+**Cores:** 🔵 decidido por ele (id, data) · 🔴 aberto · 🟢 recomendação (tomada até ele responder). **Corrigir:** em `### Notas`, com `> GUARDAR:`, `> MUDAR:` ou `> TIRAR:`.
+**Imagens:** `v4/` = `study/img/v4/` (maquetas decididas, a língua do estilo) · `refs/` = `study/swarm/refs/` (PD/CC, créditos em `refs.md`) · `devNN` = `study/refs_dev_30dez/refNN` (só alvo de aspeto, créditos desconhecidos) · jogos e filmes só por link (`refs.md` §1-§11).
 
-**Como corrigir:** escreve em `### Notas`, com `> GUARDAR:`, `> MUDAR:` ou `> TIRAR:`. Sem nota = fica como está.
+**Limites.** Tudo o que mexe na parede (parede, zona, região, lugar) e num item da Média, as simulações, o developer a fazê-las e o Compose do visitante. **Não é daqui:** estados da região (Marcadores, `markers/_markers.md` D7, U-REGION-1); o ano (Tempo); página do item, galeria, página Animate (Média: o domínio dá o motor); pousar no mundo (Contentor); o Compose como página (Álbum, MD-78).
 
-**Limites.** Vida da parede = tudo o que mexe **na parede** (parede inteira, zona, região, lugar) e **num item** da Média (imagem, vídeo, 3D), as simulações (terramoto, a cidade no tempo, o entardecer, o dia), o developer a fazê-las e o Compose + partilha do visitante. **Não é deste domínio:** o desenho e os estados da região no que tocam ao lugar (repouso, escolhido, destaque) → **Marcadores** (`markers/_markers.md` §5, D7, U-REGION-1); o ano → **Tempo** (`time/_time.md`); a página do item, a galeria e a página Animate → **Média** (o domínio dá o motor); pousar/ordenar no mundo → **Contentor do mundo**; o Compose como página → **Álbum** (MD-78), com o motor daqui.
+## Como funciona
+- **Uso = receita × alvo × deixa** (`EffectUse`). Receita = look de `WallLifeLookRule.Parts` (11 partes) com formas `calm/reduced/still`; alvo = `LifeTarget` (parede · forma `WallShape` · lugar · item RT · foto do Compose); deixa = `cue` (found … moment, `EffectKinds.cs:88`) + `when` (o relógio do Tempo). Entrada única `WallLife.Play(recipe, target, cue)`; diretor `EffectDirector` (1 showcase, ≤ 3 loops, guarda 33 ms). 🔵 Um look novo nasce só na biblioteca central (MD-328, 12 Dez).
+- **Os 5 níveis do kit:** L1 tokens `--ts-mat-life-*` · L2 5 materiais (Superfície, Balanço, Relevo, Luz pelo `TsLight` modo mundo, Fissura) · L3 superfícies · L4 as 11 partes · L5 receitas. 🔵 Luz = âmbar `#FFB347` (`--ts-mat-life-light`, 30 Dez). 🔵 Tokens iguais em Premium e Playful; mesma receita nos dois estilos (D8, 29 Dez).
+- **Factos que mandam:** Android só GLES3 (e a oclusão do ARCore não corre em Vulkan, `web.md` §2.1) → sem VFX Graph, splats, compute; URP sem HDR → sem Bloom, brilho = halos desenhados; 🔵 sem blur (BOARD 29 Dez); sem Alembic, Timeline, Lottie/Rive; 1 descodificador de vídeo; nunca partículas «soft» no Android (fade contra o plano da parede).
+- **A fasquia** (🔵 29 Dez: cinema e jogos de topo, nunca regiões transparentes e linhas) em 5 regras (`refs.md` §0): uma só história de luz (âmbar contra o azul); camadas a velocidades diferentes; o efeito pertence ao meio (fogo e fumo pintados a cobalto, a 12 fps); entra, pico, assenta (nada liga/desliga); a verdade tem rótulo.
 
-## Como funciona: um sistema, alvo × efeito × deixa
-- **Efeito = look** (receita): uma das 11 partes de `WallLifeLookRule.Parts` (repaint, flat, hinged, agent, particles, guest, video, flow, layers, sound, glow) + os seus botões + as formas `calm`/`reduced`/`still`. Vive em `wall-life.json › looks`; 17 looks semente em `WallLifeLooks.Seed`. 🔵 Um look novo nasce só na biblioteca central (MD-328, ele, 12 Dez).
-- **Alvo** (onde): o `placement.anchor` de um uso nomeia uma forma `WallShape` do lugar; sem caixa = parede inteira; um item = o `animation.preset` do registo da Média (MD-79, MD-328). A região é uma forma que já existe (`WallShape`), nunca um formato novo.
-- **Deixa** (quando): `cue` ∈ found · view · focus · tap · card · step · line · time · button · moment (`EffectKinds.cs:88`) + `when` (a época, pelo Tempo).
-- **Uso** = look × alvo × deixa (`EffectUse`), na parede (`wall-life.json › uses`) ou no lugar (`places/<id>.json › on_wall`).
-- **Diretor** (feito, corre a cada frame): `EffectDirector` (um por `WallSession`) → `WallLifePlayer` → `WallLifeDirector` (1 showcase, ≤ 3 loops, guarda de 33 ms, pausa com a parede perdida, holofote do lugar contado pelo Guia).
-- **Desenhador por parte** (`ILifeTemplate`): **0 implementações** → hoje nada desenha. É o que falta.
-- **Fasquia dele** (29 Dez 15:10): cinema e jogos de topo, nunca «regiões transparentes e linhas». Pela pesquisa: **luz** (orlas douradas, halos, poças de luz, luz de contorno), **profundidade** (a peça sai da parede com sombra de contacto, `research/murals_playful.md` §4), **matéria** (o vidrado e as juntas ficam: nada se pinta por cima das juntas), **ritmo** (entra, respira, assenta; nunca liga/desliga) e **arte a sério** feita fora (camadas, máscaras, fotos, pinturas) que o telemóvel só toca. Um tingido plano por cima de uma região é o anti-padrão.
+### As 4 maneiras de a média encontrar a parede (`integration.md` §1)
+| Maneira | O visitante vê | Dono | Chamada |
+|---|---|---|---|
+| **ON** · peça na parede | item emoldurado pousado no seu sítio, com comandos | Contentor + página do item | `world.verb` fit · float · pass · over (MD-196, MD-270) |
+| **AS** · a parede muda | os azulejos mudam no sítio (cor, foto de hoje, fendas, água); juntas por cima | Vida da parede + remendos do Tempo (mesmo degrau Repaint) | `WallLife.Play` / `EffectUse.media` |
+| **THROUGH** · janela na parede | uma porta ou janela da pintura abre para um 360; Step in envolve | Contentor (peça com corpo janela) + página 360 da Média | `fit` em `w:<lugar>/<região>` |
+| **SCREEN** · no telemóvel | página do item, Full, galeria, Animate, Compose | Média (+ Álbum) | `Item.OpenIn(PagePlace.Screen)` |
+Transversal: **quando** = o relógio único (`TimeState`, Tempo D2); **por que ordem** = um **momento** (`moments[]`, 6.3).
 
-**Ordem do BOARD** (ele, 29 Dez): marcadores + regiões → **vida da parede + Animate + Compose** → Guia IA → percursos + jogos. Parede plana da LivingRoom até 20 Jan; tablet + Immersal depois.
+### Como chega o acabamento das refs: código + arte feita fora (D9)
+O kit está feito (45/45 verificações), mas o pico ainda se lê como tinta fina ao lado das refs (`howto.md` §0.3). O código não pinta fogo, uma onda ou 200 pessoas.
+| Via | O quê | Quem |
+|---|---|---|
+| 1 · código | tudo o que assenta nos azulejos e reage: luz, fluxo, balanço, revelar, fendas, destaque, relevo | agentes, rondas Unity |
+| 2 · feito fora, tocado pelo kit | flipbook, vídeo stacked-alpha, clip glTF/VAT, camadas de profundidade, placas, equirect, som; cada tipo tem **um leitor** no kit e um gémeo em código | agentes com Blender/IA nas contas que ele tem; ele escolhe |
+| 3 · todo fora | filme linear ou tour 360 = item da Média, no ecrã, nunca registado nos azulejos | ele + agentes |
+- 🔴 **D9** · 🟢 Recomendado: vias 1 + 2 juntas para quase tudo; via 3 só para o filme do 1755 (depois de 20 Jan). A arte melhor é a maior alavanca (as placas para R1/R2, os flipbooks para fogo e fumo).
+
+## As 6 dimensões (o que este plano muda)
+| Dimensão | O que muda | Ronda |
+|---|---|---|
+| Design/kit | leitores de arte importada no kit; receitas novas R12 janela, R13 água, R14 fogo e fumo; tokens novos só em 1.2.7 › Wall life kit | U-WL-PLAYERS, U-WL-QUAKE-1, depois |
+| Código | `Wall/Runtime/WallLife/Kit/Players/`, `Templates/`, regra pura dos momentos; corpo `PanoramaWindowContent` (depois) | U-WL-PLAYERS, U-WL-STAGE, U-WL-QUAKE-1 |
+| Editor | nada de keyframes; 1.2.7 tokens; 3.3.5/3.1.5 + Add life; 5.1 › In the world + Blend on the wall; 6.3 Moments; 3.1.5 A scene | U-WL-EDITOR (depois); índice em U-WL-DOCS-2 |
+| Dados | registo da Média: `still, fallback, make, evidence, review, tier`, `world.blend`; `wall-life.json › moments[]`; `regions[].role` | U-MD-RECORD-2, U-WL-STAGE, U-WL-QUAKE-1 |
+| Definições | **nenhuma chave nova**: `motion.reduce`, `wall.life`, `sound.*`, `media.place`, `media.compare` | — |
+| Navegação | parede a tocar = estado (md-29), não página; janela aberta = estado; Step in = página 360 Full; peça de referência → a página do item | U-WL-PLAY, depois |
+
+## Ordem das rondas
+§6b: lanes sem Unity em paralelo (cada uma com os seus `Paths:`; nada salvo em `Assets/` enquanto o Unity tem o lock), **um só fecho Unity**, revisores de prints em paralelo, testes finais uma vez.
+| # | Ronda | Tam. | Unity | Grupo | Até 20 Jan | Depende |
+|---|---|---|---|---|---|---|
+| 1 | U-LIFE-KIT-1 (a corrigir) | L | sim | agora | sim | — |
+| 2 | U-WL-DOCS-2 | S | não | A | sim, primeiro | este doc |
+| 3 | U-WL-ART | M | não | A | sim | D7 |
+| 4 | U-MD-RECORD-2 (Média) | L | não | A | sim | — |
+| 5 | U-WL-PLAYERS | L | não | A | sim | 1 |
+| 6 | U-WL-STAGE | M | não | A | sim | 1 |
+| 7 | U-WL-PLAY | M | não | B | sim | 6 |
+| 8 | U-WL-ITEM | M | não | B | sim | 4, 6 |
+| 9 | U-WL-QUAKE-1 | L | não | B | sim (1.º a sair, D1) | 5, 6, D5 |
+| 10 | U-WL-GUIDE | S | não | B | sim | 7 |
+| 11 | U-AL-COMPOSE-0 | M | não | B | se couber (2.º a sair) | 6 |
+| 12 | U-WL-UNITY-1 · o fecho | L | **sim, só** | — | sim | 2-11 |
+Núcleo se o tempo apertar (D1): 1, 2, 3, 5, 6, 7, 8, 12. Partilhados (o registo no `EffectDirector`, o `EditorIndex.json`): um só agente no fim do grupo.
 
 ---
 
-## Ronda U-LIFE-KIT-1 · o kit de animações na tab App · L · `rounds/U-LIFE-KIT-1.md`
-(= a U-WL-KIT-1 do v4.) Página demo «Wall life kit» na 1.2.7 Effects and motion: cada receita (menos R8) toca a sério em Unity, uma de cada vez, na parede a correr (lugar, zona, parede, item, foto do Compose). Fatias, aceitação, donos e fixture: no ficheiro da ronda (não se repetem aqui). Base: depois da U-KIT-LAYERS-2 (BOARD l. 148-149). Antes do go: **U-WL-DOCS** (abaixo) põe o nó 1.2.7 › Wall life kit no índice.
-- 🔵 **Próximo passo** (ele, 29 Dez, página v4): um kit de animações na tab App (página demo), elemento a elemento em Unity, para confirmar o acabamento real de cada efeito antes dos clientes; depois agentes em paralelo aplicam-no na parede final na última semana.
+## 1. U-LIFE-KIT-1 · o kit de animações na tab App · L
+![agora](../../../TestEvidence/rounds/U-LIFE-KIT-1/recipes_sheet.jpg)
+**Fim:** em 1.2.7 › Wall life kit cada receita (menos R8) toca a sério em Unity na parede a correr; cada valor de aspeto vive num token. Construída (45/45); a fechar a lista da revisão fresca (`rounds/U-LIFE-KIT-1.md`). O kit fica a base de código e o gémeo de tudo o que vier de fora.
+- 🔵 Próximo passo (ele, 29 Dez): kit na tab App, efeito a efeito em Unity, antes dos clientes; depois agentes aplicam-no na parede final.
+- 🔵 Pacote wow (D1, 29 Dez): realce de lugares e itens, um Compose fixe, simulações sobre lugar, zona ou parede; nada de «paint».
+- 🔵 Entardecer pode ficar mais escuro (D2, 29 Dez): só a cópia da parede, até −45 %, sombras mais azuis; câmara e UI intactas.
+- 🔵 Simulação de um dia é daqui (29 Dez) → R10 + R4 por ordem.
+- 🔵 Sons: os do Lab (`sfx/quake/*`, `sfx/time/*`), novo só quando falta (30 Dez).
+- 🟢 Limite (D6): guarda 33 ms, 1 showcase, ≤ 3 loops, flashes ≤ 3/s; toda a vida da parede ≤ 6 ms GPU no tablet a 20 Jan.
 
-### Os 5 níveis (o mesmo desenho do kit da tab App)
-| Nível | O que é | Onde vive |
-|---|---|---|
-| **L1 Tokens** `--ts-mat-life-*` (nível material, AT-272) | orla, luz de candeeiro, relevo (cm + sombra), ritmo (ease, respirar, rajada), partícula, força (um valor por receita que precisa, nunca por uso) | bloco «Células só do tema» de `valores.md` + o asset do tema; `KitTheme` é o único leitor |
-| **L2 Materiais** (5 Shader Graphs, URP unlit, GLES3) | **Superfície** (revelar · tingir · fluir · brilhar; as juntas re-assentes), **Balanço** (vértice: árvores, velas, bandeiras, cortinas), **Relevo** (camada recortada que sobe: escala, sombra de contacto, luz de contorno; a placa por baixo pintada fora), **Luz** (quads aditivos: halo, raio, varrimento, poça), **Fissura** (máscara de fendas que cresce + abanão da cópia da parede) | `Wall/Runtime/WallLife/Kit/`; a Luz pelo `TsLight` em modo mundo |
-| **L3 Superfícies** | parede inteira · zona/região (`WallShape` → `RegionMaskRule`) · lugar (a forma do lugar) · item (RenderTexture do item aberto) · Compose (a foto do postal) | contentor do mundo (`WorldLayers.Seat`, degraus do `WorldStackRule`) |
-| **L4 Componentes** = as **11 partes** do código | repaint→Superfície.revelar · flow→Superfície.fluir · glow→Luz · flat→Balanço · layers/hinged→Relevo · particles · agent · video · sound · guest | `ILifeTemplate` por parte (U-WL-STAGE) |
-| **L5 Receitas** (looks) | o catálogo abaixo; um look novo nasce de uma receita, na biblioteca central (MD-328) | `wall-life.json › looks`, 5.2 |
+### Catálogo das receitas (custo B/M/A; arte N nossa · F fora · IA rascunho)
+| # | Receita | Material + parte | Arte | Prints | Refs a copiar |
+|---|---|---|---|---|---|
+| R1 | A cor volta | Superfície.revelar · repaint | placa F/IA | `v4/e1_cor_*`, `loop_cor.webp` | Okami (frente de pétalas), Spider-Verse (pincel visível) |
+| R2 | Pintar o edifício (cor viva · foto · estilo) | Superfície.revelar, 3 fontes | placa, foto com crédito | `v4/e2_*` | `refs/p01-p05` (então), `refs/n04` (hoje) |
+| R3 | Vento | Balanço + Partículas | recortes F | `v4/e3_vento_*` | Ghost of Tsushima: um vento sentido em tudo |
+| R4 | Luzes acendem | Luz + Superfície.tingir | pontos N | `v4/e4_luzes_*` | `refs/a04` (Orrery), KCD2 (janelas acesas antes do céu) |
+| R5 | Rio e céu | Superfície.fluir + Luz | mapa de fluxo F | `v4/e5_rio_*` | Sea of Thieves (espuma, rampa), fluxo direcional |
+| R6 | Destaque | Relevo + Luz | recorte F | `v4/e6_destaque_*` | Pokémon GO (sombra de contacto) |
+| R7 | Sai da parede | Relevo (+ Balanço) + Partículas | recorte + placa F | `v4/e7_sai_*` | P-22 a sair do mural, anamórfico (atravessa a moldura) |
+| R8 | Construção (depois) | revelar com ordem + andaime | F | `v4/e8_construcao_*` | Snap Lamassu (encaixa e assenta) |
+| R9 | Sismo 1755 | Fissura + Relevo + Partículas + som/háptico | máscara H2c | `v4/e9_sismo_*`, `loop_sismo.webp` | `dev05`, `dev06`, `refs/q03`, `refs/q04` |
+| R10 | Entardecer | Superfície.tingir + R4 | — | `v4/d2_regra_premium`, `th_entardecer` | Ghost of Yōtei (grade + poucos realces) |
+| R11 | Celebrar | Partículas (≤ 4 draws, ≤ 40) | sprites F | `v4/cmp_celebrar_*` | Lumina «Tiles of Portugal» (azulejos viram um a um) |
+- Os 17 looks semente encaixam (`wl_colour`→R1 …); a semente nomeia papéis, os botões de aspeto são tokens.
 
-- **Factos que mandam no «como»:** Android só **OpenGL ES 3** (`ProjectSettings.asset` `m_APIs: 0b000000`) → **VFX Graph e Gaussian splats fora** (precisam de compute/Vulkan); URP 17.3 + Shader Graph + ParticleSystem + VideoPlayer chegam; `URP-Performant.asset` tem **HDR desligado** → nada de Bloom de ecrã: o brilho são halos aditivos desenhados (mais barato e não queima a câmara). Nenhum `WallFx*` existe ainda. 🔵 Sem blur (BOARD 29 Dez).
-- 🟢 Onde vive e quem é dono da luz (Arquiteto, 30 Dez, pergunta 1 da ronda): o kit em `Wall/Runtime/WallLife/Kit/`, uma entrada `WallLife.Play(recipeId, LifeTarget, cue)`; a luz só pelo `TsLight` (modo mundo), nunca um segundo dono.
-- 🟢 Valores de aspeto só nos tokens (pergunta 2): o kit nunca lê `EffectUse.intensity` (sai na U-WL-EDITOR); os `looks` de uma parede só juntam receitas de conteúdo; 5.1 «New look…» copia só conteúdo.
+## 2. U-WL-DOCS-2 · a casa certa de cada texto · S · sem Unity
+![agora](study/img/v4/ed_kit.jpg)
+**Fim:** decisões WL (R1-R14, D1-D10) no ficheiro de decisões; índice sem Timeline; as 4 maneiras em `_media.md`; linhas novas marcadas N.
+- Índice: `MediaKitRows.cs:21` «1.2.12», «Timeline» em `WallLifeDocument.cs:10`, «PROPOSED» em `EffectKinds.cs:46`; `_markers.md` diz que «Spotlight» = R6.
+- 🔴 **C5** · Timeline ainda no índice (3.1.5 «WallMoment (Timeline)», 6.3 `unityTool`) contra D5. 🟢 o texto passa a «momentos: regra de dados → diretor».
+- 🔵 Ao lado: U-MD-ANIMATE-COLOR · S (família Animate tijolo, MD-632; magenta em `ThemeTableImport.cs:127-130`).
 
-### As receitas (catálogo)
-Custo: **B** barato (1 material, área pequena) · **M** médio (camadas + partículas) · **A** alto (arte grande ou vídeo). Arte: N nossa (shader + máscara), F feita fora (Photoshop/Blender), IA rascunho de IA revisto (D7), P pacote. Prints em `study/img/v4/` (Premium = a língua do estilo por omissão; Playful ao lado); ritmo: `loop_*.webp`.
-| # | Receita | O que se vê (Premium · Playful) | Como (material + parte) | Arte | Custo | Onde | Prints |
-|---|---|---|---|---|---|---|---|
-| R1 | **A cor volta** | a cor espalha-se a partir do lugar, primeiro pelas linhas do pintor, orla de luz dourada + poeira · tinta com salpicos e estrelas | Superfície.revelar (máscara de ruído a partir de um ponto) · repaint | placa de cor F/IA (aguarela de gravura colorida) | M | parede, zona, lugar, Compose | `e1_cor_premium/playful.jpg`, `loop_cor.webp` |
-| R2 | **Pintar o edifício** · cor viva · imagem real · estilo artístico | a região vira cor, a foto de hoje ou uma pintura (óleo / BD), com varrimento de luz · igual, orla de tinta | Superfície.revelar com 3 fontes; mesma forma | placa F/IA; foto licenciada (crédito, 5.6); estilo IA | M | lugar, item, Compose | `e2_vivid_premium/playful.jpg`, `e2_photo_premium.jpg`, `e2_art_premium/playful.jpg` |
-| R3 | **Vento** | árvores e velas a balançar a partir do pé, folhas com rasto, juntas paradas · caracóis de vento desenhados | Balanço (máscara de árvores, rajada) + Partículas | recortes F | B | zona (papel `tree`/`sail`), parede | `e3_vento_*.jpg`, `loop_vento.webp` |
-| R4 | **Luzes acendem** (janelas, candeeiros) | janelas uma a uma, halo + poça de luz no chão, ao entardecer · sóis com raios | Luz (pontos por papel `window`/`lamp`) + Superfície.tingir | pontos marcados (N) | B | lugar, zona, parede | `e4_luzes_*.jpg`, `loop_luzes.webp` |
-| R5 | **Rio e céu** | água a correr com brilhos de sol, nuvens a deslizar · ondinhas desenhadas | Superfície.fluir (mapa de fluxo) + Luz (brilhos) | mapa de fluxo F | B | parede (papéis `river`/`sky`) | `e5_rio_*.jpg`, `loop_rio.webp` |
-| R6 | **Destaque** | o lugar sobe 0,6 cm com sombra, luz quente só nele, contorno de luz, poeira dourada · autocolante com orla branca e estrelas | Relevo + Luz | recorte do lugar F | B | lugar (o «em destaque» dos Marcadores e do Guia **chama esta receita**) | `e6_destaque_*.jpg` |
-| R7 | **Sai da parede** | uma figura/barco descola em 2,5D, sombra, salpicos · autocolante com traços de movimento | Relevo (+ Balanço) + Partículas | recorte + placa por baixo F | M | lugar, item, peça do Compose | `e7_sai_*.jpg` |
-| R8 | **Construção** (fora da U-LIFE-KIT-1 → U-WL-MORE) | o edifício sobe por fiadas: pedra pronta em baixo, fantasma do desenho em cima, andaimes, linha de obra dourada, pó · tijolos a saltar | Superfície.revelar (máscara de ordem) + camada de andaime + Partículas | máscara de ordem + andaime F | M | lugar, item | `e8_construcao_*.jpg` |
-| R9 | **Sismo 1755** (simulação) | nível 1: abanão da cópia, fendas a crescer nas juntas, pó com contraluz, cacos a cair, som grave + vibração; Calm = 3 fotogramas parados · nuvens e marcas de tremor (sem onomatopeias: é uma tragédia) | Fissura + Relevo (cacos) + Partículas + som/háptico; nível 2 (azulejos a cair em 3D) = VAT de Blender, depois de um teste no tablet | máscara de fendas F; VAT F (depois) | A | zona/parede, como **momento** (6.3) | `e9_sismo_*.jpg`, `loop_sismo.webp` |
-| R10 | **Entardecer** | tom quente, céu rosado, janelas e candeeiros acesos | Superfície.tingir + R4 | — | B | parede | `d2_regra_premium.jpg` + `e4_luzes_premium.jpg` + `th_entardecer.jpg` |
-| R11 | **Celebrar** (Compose) | rebentamento de azulejos-confetes, poeira dourada, som + vibração · confetes coloridos e estrelas | Partículas (2-3 profundidades); orçamento da Celebration (≤ 4 draw calls, ≤ 40 partículas) | sprites de azulejo F | B | Compose | `cmp_celebrar_*.jpg` |
+## 3. U-WL-ART · a arte do pacote · M · sem Unity
+![agora](study/img/v4/e1_cor_premium.jpg)
+**Fim:** a arte que as receitas pedem, como registos da Média (`Data/media/*.json` + `Content/Media/`), rascunhos escolhidos por ele numa folha de contacto; nada pago fora das contas que ele tem. Cada tipo de arte = um agente em paralelo, cada um com o seu `READY.json` (método H2-H8 do Lab `hero/`).
 
-- Os 17 looks semente ficam e encaixam: `wl_colour`→R1, `wl_flow_*`→R5, `wl_lanterns`→R4, `wl_curtain`→R3, `wl_window`→R6/R7, `wl_golden`→R10; a semente passa a nomear papéis, os botões de aspeto passam a tokens (fatia 1b da ronda).
-- **Fora:** VFX Graph, Gaussian splats, Alembic, Bloom de ecrã, LUT da câmara inteira (escurece a câmara), filtros de rosto (câmara frontal: outro modo, depois). **Pacotes:** nada a comprar agora; OpenVAT (GPL na ferramenta, MIT no motor) só para o nível 2 do sismo, depois de um teste.
-- 🔵 **Simulação de um dia** (vinda do Tempo, D4 do v3): é daqui (ele, 29 Dez) → R10 + R4 por ordem, sem motor de momentos.
+### Placas (R1, R2)
+- Nano Banana Pro (H6): cor que volta, estilos (óleo, BD), foto de hoje com crédito; registadas pixel a pixel pela homografia (`hero/source/registration.json`).
+- Refs: Spider-Verse/Puss in Boots (pincel visível), `refs/p01-p05`.
+- 🟢 A placa é a maior alavanca de R1/R2; tons travados na paleta do painel.
 
-### Premium vs Playful (D8)
-- Prints: cada receita tem `_premium` e `_playful` acima.
-- 🔵 **Os tokens são iguais em Premium e Playful por omissão; só há dois estilos onde fizer mesmo sentido** (ele, 29 Dez) → um valor por token nos 4 looks; um segundo valor só depois da decisão dele com prints. Mantém-se a D8: a mesma receita, nunca receitas diferentes por estilo.
+### Pacote de luz (R4, R6, R10)
+- 4-6 cartões de halo/raio/brilho de janela (Blender ortho, RGBA) + poeira em flipbook; raios = 2-3 cartões aditivos inclinados com ruído, nunca uma passagem de ecrã.
+- Refs: `dev01` (raios com poeira, mais claros na orla), `refs/a04`.
 
-### Profundidade do entardecer (D2)
-- Prints: `d2_regra_premium.jpg` («nunca mais escuro», `_4.8` call 171 c) vs `e4_luzes_premium.jpg` (as luzes só se veem com contraste); `th_entardecer.jpg`.
-- 🔵 **Pode ficar mais escuro** (ele, 29 Dez), só na cópia da parede (até −45 %, mais azul nas sombras); a câmara e a UI intactas; a noite completa continua a ser uma pintura de noite (média). Substitui o D2 do v3 e o «nunca mais escuro» de `_4.8` #8.
+### Fogo, fumo, pó (R9, R14)
+- Flipbooks do Blender Mantaflow (grátis, já com scripts), em cinzento → remapeados pela paleta no shader (um sim serve azul-cobalto e âmbar); vetores de movimento a meia resolução (metade dos fotogramas); flipbooks CC0 da Unity como marcadores até lá; `Cyanilux/BakeShader` (MIT) para assar o gémeo de código.
+- Refs: `dev04` (línguas de fogo, pluma maior), Arcane (fogo à mão a 12 fps), `refs/q05`, `refs/a03` (fumo iluminado por baixo), `dev03` (colunas de fumo).
+- 🔴 **D10** · fogo e fumo (R14) entram no pacote antes de 20 Jan. 🟢 Sim, dentro do sismo (U-WL-QUAKE-1); EmberGen só se o print do Blender ficar fraco, e depois da 2.0.
 
-### O pacote wow antes de 20 Jan (D1)
-- 🔵 O que conta (ele, 29 Dez): realce de alguns lugares e itens, um Compose fixe e simulações sobre lugar, zona ou parede; nada de linhas e regiões transparentes tipo «paint».
-- 🟢 O conteúdo: destaque R6 na Torre + 2 lugares, A cor volta R1, Rio e céu R5, Luzes R4 no Paço, Sai da parede R7 (barco), item Torre com Imagem real R2, a simulação = Sismo nível 1 R9 (o tema da parede), Compose v0. Alternativa: Construção R8 da Torre em vez do sismo (mais leve, positiva).
+### Camadas, recortes, profundidade (R7, peças, remendos)
+- 🟢 Experimentar primeiro **Qwen-Image-Layered** (fal, $0,05/imagem, Apache-2.0): camadas RGBA com o fundo já preenchido → fica no lugar de SAM 3 + remendo Nano Banana se ganhar. Profundidade: Depth Anything V2 **Small** (as outras são NC) ou DA3 depois de ver a licença; recortes BiRefNet (MIT). Juntas re-assentes por cima.
+- Refs: `refs/a09` (maqueta de Lisboa em relevo), H3 (palácio em 4 camadas).
 
-### Limite (D6)
-- 🟢 Fica a guarda (33 ms, 1 showcase, ≤ 3 loops, flashes ≤ 3/s); os 25 pontos do Publish passam a aviso. Alvo a medir no tablet: toda a vida da parede ≤ 6 ms GPU (sessão de 20 Jan). Conflito de origem: «sem orçamento imposto» (ele, 13 Nov, `_4.1.4`) vs WM-01 editável vs construído (25 pontos + guarda).
+### Onda (rascunho)
+- Um clip stacked-alpha ≤ 8 s, 720p, sobre a máscara do rio: Blender ou vídeo IA com **1.º = último fotograma = o recorte da parede** (laço sem ping-pong); prompt só do movimento («câmara fixa, os azulejos não mexem»); alfa como cor + matte → stacked; nunca ecrã verde. Bake-off curto antes de usar (os líderes mudaram).
+- Refs: `refs/a01` Hokusai (garras de espuma em dois azuis), `refs/q01`.
 
-### A página demo e o movimento
-- Prints: `ed_kit.jpg` (1.2.7 › Wall life kit).
-- Página demo na tab App (1.2.7 › nova): cada receita na parede de teste e no item Torre, **sem argumentos**; os valores escolhem-se lá em folhas de opções (regra 8, THE look rule); linhas = grupos de tokens + um ▶ por receita; nada de keyframes nem curvas. Clientes (Média, Guia, Marcadores, Histórias, Tempo, Álbum) **nunca desenham um efeito**: pedem uma receita por id ou um endereço.
-- Definições: nenhuma chave nova. `motion.reduce`: Full tudo; Calm = loops parados, o pedido toca; Reduced = só `still`, sem abanão, sem partículas, sismo em 3 fotogramas. 🟢 Háptico do sismo em Reduced: 1 pulso (Arquiteto, 30 Dez). Som e vibração só pelo `UiCueService`/`IHaptics`.
-
-## Ao lado da U-LIFE-KIT-1 (sem Unity ou sem aspeto)
-- **U-WL-DOCS · S** (antes do go da U-LIFE-KIT-1): linhas WL (receitas R1-R11, níveis, D1-D8) no ficheiro de decisões; índice certo (`MediaKitRows.cs:21` ainda diz «1.2.12», «Timeline» de `WallLifeDocument.cs:10`, «PROPOSED» de `EffectKinds.cs:46`); 1.2.7 › Wall life kit no `EditorIndex.json`; v1 «substituído».
-- **U-MD-ANIMATE-COLOR · S**: família Animate tijolo (🔵 MD-632); defeito: magenta em `ThemeTableImport.cs:127-130`.
-
-## Ronda U-WL-ART · a arte do pacote (sem Unity) · S
-Depende: D1, D4. Usada pela U-LIFE-KIT-1 se existir (senão máscaras das formas do Panorama).
-- Papéis em 6 lugares, placa de cor, recortes Torre + barco + placas por baixo, mapa de fluxo, pontos de janela, foto da Torre com crédito, máscara de fendas; registos de média (`Data/media/*.json` + `Content/Media/`). Só rascunhos, nada pago.
+### Média de referência (C14)
+- 🔴 **C14** · as gravuras (Le Bas, folhas de 1755) não são registos nas apps. 🟢 4-6 registos PD com crédito, `when` 1755-1757, `evidence {kind: period_image, sure: low}`: `refs/q01`, `q03`, `q08`, `q09-q11`, `q14`.
+- Também: papéis em 6 lugares, recortes Torre + barco, mapa de fluxo, pontos de janela, foto da Torre com crédito, máscara de fendas.
 
 ### Arte de IA e fotos (D7)
-- 🔴 🟢 Permitidas como média offline (placas de cor, estilos, clips pequenos mascarados), rótulo «Reconstrução · IA», revisão histórica item a item, plano pago (licença comercial); fotos de terceiros só com licença e crédito (5.6). Os direitos do painel para derivados de IA: perguntar ao dono.
+- 🔴 **D7** · 🟢 permitidas como média offline, rótulo «Reconstrução · IA», revisão histórica item a item, licença comercial; fotos de terceiros só CC0/CC BY com crédito (CC BY-SA nunca, app fechada). Os direitos do painel para derivados de IA: perguntar ao dono.
 
-## Ronda U-WL-STAGE · os desenhadores na parede · M
-Depende: U-LIFE-KIT-1; U-REGION-1 (Marcadores).
-- `Wall/Runtime/WallLife/Templates/`: **`SurfaceTemplate`** (repaint/flow/glow-tint + remendos do Tempo), **`LightTemplate`**, **`LiftTemplate`** (layers/hinged), **`SwayTemplate`** (flat), `ParticlesTemplate` (depois `AgentTemplate`, `ClipTemplate`), cada um um chamador fino da entrada do kit, registados no `EffectDirector` (hoje `Register` sem chamador). Máscara: **uma** `RegionMaskRule` (pura) com a U-REGION-1. `wall.life` passa a ser lida; `InView` posto. Nada por frame fora do diretor.
-- Dados LivingRoom: `Apps/<App>/Data/wall-life.json {looks, uses, moments, budget}`; parede: `places/<id>.json › regions[] (role)`, `› on_wall[]`. Até à U-WL-EDITOR os usos escrevem-se à mão no JSON.
-- **No contentor do mundo:** cada desenhador senta-se por `WorldLayers.Seat` no seu degrau (`WorldStackRule`: TimeOfDay · Repaint · Patch · FlatAnimation · Highlight): repaint/flow/glow na **Surface**, agentes e partículas em **Floating pieces**, Relevo e cacos em **Floating pieces**, peças com dobradiça em **Opaque 3D**; nunca uma ordem própria (kit_lint §14). Parede inteira a tocar → cada lugar em `Enter(WallAnimating)` (`PlaceGroupRule`; Azu escondido); ■ devolve. Parede perdida → o diretor pausa, o desenho esvai-se com o resto.
-- 🔵 Remendo do Tempo (`time.json › patches.world`) e R2 = o mesmo degrau Repaint e o mesmo desenhador; os dados ficam em cada dono.
-- 🟢 Marcadores: o estado do lugar é deles (repouso, escolhido, em destaque); o **aspeto** de «em destaque» é a receita R6 daqui (`_markers.md` D7 «Spotlight» passa a ser R6). Ver Em falta, 2.
+## 4. U-MD-RECORD-2 · o registo da Média que a parede pede · L · sem Unity (dono: Média)
+![agora](study/img/v4/e2_photo_premium.jpg)
+**Fim:** o registo Unity tem os campos do Lab que a arte importada e a honestidade precisam; linhas 5.1; verificações 9.2 passivas.
+- Campos: `still`, `fallback` (a receita gémea), `make {how, tool, prompt, cost}`, `evidence {kind, sure, how}`, `review` (só Approved sai), `tier`; tipos novos `flipbook`, `clip3d`; `then_now.now` também em `panorama` e `video`.
+- Verificações: ficheiro sem registo, sem crédito, a mexer sem gémeo, flipbook > 2048 px, clip > 8 s, 2 vídeos num uso, caixa fora da parede, licença NC/ND/SA, direitos desconhecidos.
+- 🔴 **C3** · o registo Unity não tem os campos de honestidade e de pipeline. 🟢 esta ronda, antes de U-WL-ITEM; a Média é dona.
+- 🔴 **C2** · dois «onde fica» (`world.match` vs `fits` do Lab vs `patches.world`). 🟢 `world.match` é o único; os acabamentos AS vão para `world.blend {feather_cm, grout, palette, frame0}`; um remendo nomeia um registo, nunca uma caixa.
+
+## 5. U-WL-PLAYERS · o kit toca arte feita fora · L · sem Unity
+![agora](study/img/v4/e7_sai_premium.jpg)
+**Fim:** cada tipo de arte tem um leitor no kit (parte existente de `Parts`), com o mesmo alvo, deixa, guarda e orçamento, um gémeo em código e um `still`; cada um toca primeiro na demo 1.2.7.
+| Leitor (parte) | Toca | Notas |
+|---|---|---|
+| `particles` + flipbook | atlas `{cols, rows, fps, loop, mv?}` em cartões no plano da parede | fogo, fumo, pó, confetes |
+| `video` = painel vivo | stacked-alpha H.264 numa região, orla, juntas por cima | onda, painéis vivos |
+| `hinged`/guest = clip | glTF (glTFast) ou VAT, cm, plano z = 0 | queda do telhado H2 (40 nós, sem VAT) |
+| `layers` | `layers.json` + RGBA, `depth_cm` | R7, cenas pintadas |
+| `agent` = multidão | atlas + `path` da forma (depois de 20 Jan) | gente, barcos, aves |
+- 🟢 VAT: o add-on OpenVAT é GPL e o `openvat-unity` não tem licença → o descodificador é nosso, a partir de `fuqunaga/VatBaker` (MIT); só depois do teste no tablet.
+- 🟢 Tweens: o movimento vem do kit; LitMotion (MIT) só se faltar (PrimeTween e DOTween não são abertos).
+- 🟢 Fogo pintado: gradiente da paleta sobre a densidade, passos de 12 fps; vidros de janela com «interior mapping» (um quad, um atlas) = TRY para R10.
+
+## 6. U-WL-STAGE · os desenhadores na parede · M · sem Unity
+![agora](study/img/v4/e4_luzes_premium.jpg)
+**Fim:** `Wall/Runtime/WallLife/Templates/` (Surface, Light, Lift, Sway, Particles) chamadores finos do kit, registados no `EffectDirector`; `wall.life` lida; `InView` posto; dados LivingRoom `wall-life.json {looks, uses, moments, budget}` e `places/<id>.json › regions[] (role)`, `› on_wall[]` (à mão até U-WL-EDITOR).
+- Degraus do `WorldStackRule` (TimeOfDay · Repaint · Patch · FlatAnimation · Highlight) por `WorldLayers.Seat`; nunca uma ordem própria. Parede inteira a tocar → cada lugar em `WallAnimating`.
+- O desenhador Repaint lê `media` + `world.match` + `world.blend`: a foto de hoje, R2 e o remendo do Tempo são um só desenhador (🔵 mesmo degrau, v5).
+- 🟢 Não espera pela U-REGION-1 (Marcadores, tablet 20 Jan): usa `WallShape` + `RegionMaskRule`, que já existem; o desenho das formas no Editor vem com eles.
+- 🟢 Marcadores: o estado «em destaque» é deles; o aspeto é R6 daqui.
 
 ### Papéis das formas (D4)
-- 🔴 🟢 **céu, rio, árvore, janela, candeeiro, edifício, caminho, figura**; uma receita por papel enche a parede; o visitante liga/desliga por papel no Compose. Hoje só existe `window` («Window or door», Lab `world/places.js:80`, lido pelo Entardecer em `moment-plan.js`; `_4.8` l. 106); Unity sem papel.
+- 🔴 **D4** · 🟢 céu, rio, árvore, janela, candeeiro, edifício, caminho, figura; uma receita por papel enche a parede; o visitante liga/desliga por papel no Compose. Hoje só `window` (Lab).
+- 🔴 **C11** · o portal precisa de porta. 🟢 um só papel `window` com o rótulo «Janela ou porta» (como no Lab).
 
-## Ronda U-WL-PLAY · a parede a tocar a pedido · M
-Depende: U-WL-STAGE; Contentor.
-### O fluxo do visitante
-1. Cartão › Animate › Wall (md-14) → 2. ▶ → `WallLifePlayer.Fire` → 3. a parede toca; doca md-29 (comandos na cabeça da doca, frase acesa, pílula da hora = `TsChip`; doca = cabeça do `TsSheet` + `TsReadAlong` + `TsChip`) → 4. ■ ou Back devolvem «como a deixaste» (`PathPage`).
-- 🔵 Onde se pede o wow: Card › Animate › Wall → ▶ → doca (MD-255/267, 11 Dez); `_4.11:571` («só no menu ✦») sai. Parede a tocar (md-29): MD-267, G-D5, M1-4. Vida ambiente sem página.
-- Liga `WallAnimating`; ■/Back. Nada construído hoje.
+### Vida de uma zona (C4)
+- 🔴 **C4** · o alvo pode ser uma zona, mas 3.2 «Its Media · On the wall» está «later». 🟢 usos da zona em `wall-life.json › uses` (`anchor` = chave da zona); a linha 3.2 entra na U-WL-EDITOR; nenhum campo novo no ficheiro da zona.
 
-## Ronda U-WL-ITEM · a vida num item da Média · M
-Depende: U-WL-STAGE.
-- Prints: `e2_photo_premium.jpg` (R2 imagem real), `e7_sai_*.jpg` (R7).
-- Pintor do item (G-D6: `AnimationOverlay.Painter` nunca preenchido, a imagem fica parada): o mesmo desenhador numa RT, o `Painter` pela AppShell; miniaturas = `still`. R2 imagem real + R7 no item Torre. `animation.preset` = id de receita.
-- 🔵 Animate no item: não abre página, toca no sítio, rola a «Watch it come alive · N» (MD-139/153; `AnimationViewRule`, `AnimationOverlay`, `MediaItemPage`, layout construído). Item › Animate = estado da página. 🔵 Simulações 3D = sobreposição na página do 3D, clips próprios (MD-49).
+## 7. U-WL-PLAY · a parede a tocar a pedido · M · sem Unity
+![agora](study/img/v4/e5_rio_premium.jpg)
+**Fim:** Cartão › Animate › Wall (md-14) → ▶ → `WallLifePlayer.Fire` → a parede toca com a doca md-29 (cabeça do `TsSheet` + `TsReadAlong` + `TsChip`) → ■ ou ‹ devolvem «como a deixaste» (`PathPage`).
+- 🔵 Onde se pede o wow: Card › Animate › Wall → ▶ → doca (MD-255/267, 11 Dez); vida ambiente sem página.
+- Navegação: estado da parede, nunca página; o relógio fica no último ato até ⌂.
 
-## Ronda U-WL-QUAKE-1 · o sismo como momento · M
-Depende: U-WL-STAGE; D5.
-- Prints: `e9_sismo_premium/playful.jpg`, `loop_sismo.webp`.
-- R9 nível 1 como momento `{use, at_s}` + frases `line`; Calm/Reduced. `QuakeRule` pura (abanão, fendas por segundo, Calm = fotogramas). Dados: «The earthquake» = registo `w:` de 40 s com transcrição (🔵 MD-633, líder da Média; por fazer). Cópia da parede (abanão) = a foto do painel pelo contentor; alinhamento em azulejos reais só a 20 Jan.
-- 🔵 Momentos = ordem com nome de usos em segundos (`moments[] {parts:[{use, at_s}]}`, Lab `world/moment-plan.js` D11, `_4.5` E2, índice 6.3 «decided»); o nome fica **moments**.
+## 8. U-WL-ITEM · a vida num item da Média · M · sem Unity
+![agora](study/img/v4/e2_photo_premium.jpg)
+**Fim:** o pintor do item (G-D6: `AnimationOverlay.Painter` nunca preenchido) = o mesmo desenhador numa RT; `animation.preset` = id de receita; R2 foto real + R7 no item Torre; miniaturas = `still`.
+- 🔵 Animate no item toca no sítio, rola «Watch it come alive · N» (MD-139/153). 🔵 Simulações 3D = sobreposição na página do 3D (MD-49).
 
-### Motor dos momentos (D5)
-- 🔴 🟢 `{use, at_s, for_s}` como dado numa regra pura → diretor; **Timeline nunca** (pacote não instalado; `_4.11`/`_6.0` previam `WallMomentDefinition` com Timeline).
+### Então e agora na parede
+- Um registo, combinado uma vez (`world.match`), duas formas: **ON** (a peça com a linha de arrastar, Média) e **AS** (a parede vira a foto de hoje dentro da máscara, R2). Três gestos, um motor: o relógio (arrastar para Hoje → todas as AS cruzam), a lupa (Tempo, depois), o varrimento (Surface.revelar com origem em linha).
+- Refs: `refs/q07` (mesmo ponto de vista, intacta sobre a arder), Streetmuseum (fantasma a 50 %), `dev07-dev09` (hoje do rio). Ordem por lugar: azulejo c. 1700 → gravura 1755 → foto de hoje do rio.
+- 🔴 **C13** · o então e agora ON não tem print (Média §8). 🟢 U-MD-THENNOW-WALL (Média, S) antes de julgar a forma AS; antes de 20 Jan se couber.
 
-## Ronda U-WL-GUIDE · o que o Guia IA dispara · S
-Depende: U-WL-PLAY; rondas do Guia.
-- Uma porta: `show w:<lugar>/anim/<id>` ou `w:wall/<id>` → `WallLifePlayer.Fire` (deixa `step`), a mesma do ▶. No tour: o passo lê `on_wall*` (`GuideScript.cs:88-95`: `on_wall`, `on_wall_at` start/end/word, `on_wall_word`, `on_wall_time`; hoje só `on_wall_time` tem leitor, `TourPlanRule.cs:91`) → `Fire`. Holofote: `Told` (feito, `GuideTourHost.cs:240`) → R6 pelo estado «em destaque» dos Marcadores. Ler: o contexto do Ask leva os nomes das receitas que tocam no lugar à vista.
-- 🔵 O Guia «mostra, anima e pousa com o mesmo verbo» (MD-188/189, 11 Dez); ação única `show {target, says}` + `list_targets` (DC-211/213). 🔵 A voz ganha sempre: Animate e loops mudos nunca contam como «a tocar» (MD-506/527).
-- Histórias (sem código em `Stories/`): batidas disparam usos numa palavra (`onWallWord`, `_4.9:308`, decidido no Lab) → `Fire`.
+## 9. U-WL-QUAKE-1 · 1755 como momento · L · sem Unity
+![agora](study/img/v4/e9_sismo_premium.jpg)
+**Fim:** «The earthquake» (registo `w:` de 40 s com transcrição, 🔵 MD-633) toca como um momento dentro da moldura de cena (Show me / Just tell me, Reconstrução + Como sabemos, Skip, humor solene, aviso sensível + idade mínima, 3.1.5); partes AS (receitas), ON (gravuras ao lado) e paragens do relógio.
+- 🔵 Momentos = ordem com nome de usos em segundos; o nome fica **moments** (Lab D11, índice 6.3).
+- 🔵 Tragédia: sem onomatopeias, Playful = nuvens e marcas de tremor; 🟢 háptico em Reduced = 1 pulso.
+- 🔴 **D5** · motor. 🟢 dados `{at_s, for_s}` numa regra pura → diretor; Timeline nunca (pacote não instalado).
+- 🔴 **C6** · a parte `{use, at_s, for_s}` não mostra uma gravura nem move o relógio. 🟢 `{show: endereço, at_s, for_s}` com endereço = uso (`w:wall/quake`), item (`m:<id>`) ou paragem (`t:<id>`); um id de uso continua válido. O mesmo verbo do Guia (MD-188/189).
+- 🟢 A gravura de referência = peça Float pousada ao lado da zona (`group.Lay`), 4-6 s, com crédito e chip «Gravura · 1757 · feita de relatos, exagera a onda» (`sure: low`); toque → a página do item. A parede mostra a nossa versão medida; a peça mostra como a Europa a imaginou.
 
-## Ronda U-AL-COMPOSE-0 · Compose v0 do visitante · M
-Depende: U-LIFE-KIT-1, U-WL-STAGE; D3. Esqueleto L5 do kit, com o Álbum.
-- Prints: `cmp_base_premium/playful.jpg`, `cmp_looks_premium.jpg`, `cmp_vida_premium/playful.jpg`, `cmp_celebrar_premium/playful.jpg`; looks `th_orig.jpg`, `th_cor.jpg`, `th_entardecer.jpg`, `th_pintura.jpg`, `th_bd.jpg`.
-### O fluxo do visitante
-1. Item ou postal › Compose (último nível `compose/<base>`) → 2. **Looks** = R1/R2/R10 marcados `visitor` (Original · Cor viva · Entardecer · Pintura · BD) → 3. **Vida** = R3/R4/R5 por papel (rio, céu, lanternas, vento: liga/desliga; dá vida ao clip) → 4. **Peças** = recortes da parede com R7 (sombra de contacto) + Azu → 5. **Celebrar** = R11 com som e vibração → 6. PNG 1080 × 1920 pela folha do Android (`SessionShare`).
-- 🔵 Conteúdo já decidido (`_4.12` §Álbum, 30 Nov; linhas 1.9.2): postal (moldura de azulejo, Azu, crédito, autocolantes em Fun), selfie com Azu, cartão da visita, postal como história (autocolantes, palavras, pincel), clip de 10 s, desafio do mês.
-- 🔵 Compose é do Álbum; Share na 1.9.2; nunca um item da barra; último nível (MD-78, MD-105/114/161). Em todos os itens (menos 360); nas animações só nos comandos de uma aberta (MD-254, MD-263).
-- 🔵 Compose entra no pacote wow (ele, 29 Dez 15:10): cede o «Coming soon» (`TsEmptyState`) até depois dos testes (MD-489; `_world-container.md:261`). O v0 entra antes de 20 Jan se couber.
-- Peças: `group.Lay(item, PlacingAids.Compose())`, Stay + `Handle` todo; desfazer só aqui (`_world-container.md:341,473`; `_app-tab.md:114`; só a ajuda construída, `SnapAidRule.cs:40`). Visitante: `album.compositions[]`.
+### A sequência, batida a batida (40 s; tempos reais na voz)
+| s | Batida | Na parede | Via | Refs |
+|---|---|---|---|---|
+| 0-5 | 9h40, missa de Todos-os-Santos: velas acesas nas igrejas, sinos | R4 no Carmo e na Sé + `sfx/time` | AS | `refs/a04`, `q12`, `q13`, `p05` |
+| 5-14 | o abalo (3,5-6 min reais): abanão da cópia, fendas pelas juntas, torres inclinam antes de cair, cacos | R9 nível 1 + `quake_rumble` + háptico; queda do telhado H2 (glTF) se o tablet deixar | AS (+ clip) | `dev05`, `dev06`, `q03`, `q04`, H2c |
+| 14-18 | o pó assenta num raio de luz: «acabou» | flipbook de pó + cartão de raio âmbar | AS | `dev01`, Quake (Belém) |
+| 18-22 | a gente corre para o Terreiro do Paço | gravura de Glama pousada ao lado (multidão em textura depois de 20 Jan) | ON | `q08`, `a08`, `a06` |
+| 22-28 | o mar recua e vem a onda (~40 min depois) | painel vivo sobre o rio, barcos a inclinar; sem clip → gravura `q01` + mapa `q14` | AS / ON | `a01`, `q01`, `q14` |
+| 28-34 | o fogo das velas: horas de incêndio, fumo iluminado por baixo | R14 flipbook 12 fps + tremura âmbar do `TsLight` + brasas | AS | `dev04`, `q05`, `a03`, `q02` |
+| 34-37 | as ruínas | Le Bas pousado ao lado do lugar, parede no último fotograma | ON | `q09`, `q10`, `q11`, `a07` |
+| 37-40 | reconstrução e hoje | linha de reconstrução + a foto de hoje cruza no sítio | AS | `n04`, `dev07` |
+- Calm/Reduced: 3 fotogramas parados (batidas 0, 6, 7). Uma cena conta sozinha no orçamento; ≤ 1 descodificador.
+- 🟢 Verdade: tempos de Santos et al. 2019 e da Wikipedia (`refs.md` §A); onda ~40 min (modelo ~60), fogo das velas.
 
-### A base do postal (D3)
-- 🔴 🟢 Foto da parede + peças do visitante; selfie com Azu opcional; sem partilha na build do estudo (v3). Hoje o Lab faz o postal do fotograma da câmara RA (`capture.js`); o v1 F5 queria a foto da parede para crianças. Ver Em falta, 6.
+## 10. U-WL-GUIDE · o que o Guia dispara · S · sem Unity
+![agora](study/img/v4/e6_destaque_premium.jpg)
+**Fim:** uma porta, `show w:<lugar>/anim/<id>` ou `w:wall/<id>` → `WallLifePlayer.Fire` (deixa `step`), a mesma do ▶; o passo do tour lê `on_wall*` (`GuideScript.cs:88-95`; hoje só `on_wall_time` tem leitor); holofote `Told` → R6; Histórias `onWallWord` → `Fire`.
+- 🔵 O Guia mostra, anima e pousa com o mesmo verbo (MD-188/189, DC-211/213). 🔵 A voz ganha sempre (MD-506/527).
+
+## 11. U-AL-COMPOSE-0 · Compose v0 do visitante · M · sem Unity (página do Álbum, motor daqui)
+![agora](study/img/v4/cmp_base_premium.jpg)
+**Fim:** Item ou postal › Compose → Looks (R1/R2/R10 `visitor`: Original · Cor viva · Entardecer · Pintura · BD) → Vida (R3/R4/R5 por papel) → Peças (recortes com R7 + Azu) → Celebrar (R11, som + vibração) → PNG 1080 × 1920.
+- Prints: `v4/cmp_looks_premium`, `cmp_vida_*`, `cmp_celebrar_*`, `th_*`. Refs: Pokémon GO Snapshot (Azu como «photobomb»), Snap Cinderella (brilho dentro da paleta).
+- 🔵 Compose do Álbum, último nível, nunca na barra (MD-78, MD-105/114/161); em todos os itens menos 360 (MD-254, MD-263); entra no pacote wow e cede o «Coming soon» (ele, 29 Dez).
+- 🔵 Conteúdo decidido (`_4.12` §Álbum, 30 Nov): postal, selfie com Azu, cartão da visita, postal como história, clip de 10 s, desafio do mês.
+- 🔴 **D3** · base do postal. 🟢 foto da parede + peças; selfie com Azu opcional; PNG só gravado no aparelho, sem botão de partilhar, até ele decidir.
+- 🟢 Base então e agora: o par cortado onde o visitante deixou a pega; o ano e o crédito gravados.
+- 🔴 **C10** · um fotograma da tragédia como postal. 🟢 sim, solene: R11 desligado, carimbo «Lisboa · 1 Nov 1755», sem autocolantes.
+
+## 12. U-WL-UNITY-1 · o único fecho em Unity · L
+![agora](study/img/v4/loop_sismo.webp)
+**Fim:** um dono abre o Unity depois do grupo B: uma compilação, correções, prints de cada ecrã tocado nos 4 looks + a app real; depois revisores de prints em paralelo (sem Unity) por parte da app contra refs e decisões → correções nos donos → testes finais uma vez.
+- Antes de 20 Jan, no tablet (fora do domínio, para Base AR): ARCore XR ≥ 6.4.0 (fim do soluço GLES3 + MT); `ARAnchor` na pose da imagem com limiar; várias imagens de referência por painel comprido; `arcoreimg` ≥ 75 + teste em cinzento; ms por receita.
 
 ---
-
-## 20 Jan · tablet, Immersal, ms reais
-A medição do tablet (ms por receita com AR ligado) fica pronta na U-LIFE-KIT-1 e corre na sessão de 20 Jan (skill `device-session`).
 
 ## Depois de 20 Jan
-- **U-WL-EDITOR · M** (depende U-WL-STAGE; U-REGION-1): 3.1.5, 3.3.5 (+ Add life, Apply by role), 5.2, Role da 3.3.2; limpa 5.1 «New look…» e 1.2.9 Animate; sai `EffectUse.intensity`. Prints: `ed_poi.jpg` (3.3.5 On the wall), `ed_kit.jpg`. O fluxo do developer:
-  1. Uma vez por parede: marca o papel das formas (3.3.2 › Role, desenhador de formas da U-REGION-1; D4).
-  2. Num lugar: 3.3.5 On the wall › **+ Add life** → grelha das receitas (de 5.2) → o alvo já é a forma do lugar, a deixa por omissão é Focus → ▶ toca na parede plana do Play. **3 cliques.** A arte que a receita pede aparece como linha «Art» com «Make media for this use» (linha já decidida).
-  3. Numa zona ou na parede: 3.1.5 On the wall (alvo = a zona ou nada); «Apply to every place with role…» enche a parede (todas as janelas acendem).
-  4. Num item: 1.2.9 Media kit › Animate / o registo do item (`animation.preset` = receita).
-  5. Uma simulação: 6.3 Moments ordena usos em segundos (o sismo = momento + frases `line`).
-  6. O aspeto nunca se escolhe aqui: tokens em **1.2.7 › Wall life kit**, mudam a demo e todas as paredes juntas.
-- **U-WL-MORE · M** (dep. U-WL-STAGE): R3 vento, R8 construção, R10 entardecer completo, agentes, clip (🔵 1 vídeo de vida na parede; a galeria «até 3 à vista» é da Média).
-- **U-WL-MOMENTS · M** (dep. U-WL-QUAKE-1): 6.3 completo (a show, a journey, the morning of 1 November).
-- **U-MD9b p2 · M** (Média; dep. U-WL-PLAY): `AnimatePage` + Over the wall. 🔵 Página Animate (galeria, segmentado Wall · Pictures · 3D, «Over the wall», MD-255/263/265; `_media.md:700` «só depois dos blocos A-C»); regras construídas (`AnimateGroupRule`, `AnimateSetSource`, `OverTheWallRule`, só testes); `AnimatePage` não existe. Bloco Animate do cartão (MD-358): linhas construídas, não desenhado («Not shown: comes with the Animate page»).
-- **U-AL-COMPOSE-1 · L** (dep. U-AL-COMPOSE-0): clip 10 s + Instagram Stories (precisa de Facebook App ID: `share.instagram_app_id` só em configuração). Gestos de mão (MediaPipe) só depois, câmara frontal, com teste.
-- **U-WL-QUAKE-2 · M** (dep. U-WL-QUAKE-1): azulejos a cair (VAT de Blender), depois de um teste no tablet.
-- **U-WL-CLOSE · S**: `domain-review`.
+### U-WL-PORTAL-1 · a janela que abre para um 360 · M (R12)
+- Uma porta/janela da pintura abre (R12: moldura sobe 0,3 cm, luz âmbar no peitoril, pó) e mostra o 360 com paralaxe real; Step in → página 360 Full (`WorldFlyRule`); Step out fecha. Estêncil, 1 equirect 2048 × 1024 ASTC, 1 portal aberto.
+- Refs: Portal AR (a porta mostra o outro mundo antes de entrar), TimePortals (então e agora por estação), Notre-Dame HistoPad (época dentro do 360).
+- 🔴 **C1** · 360 na parede (MD-216 «janela» vs Média «fica no ecrã» vs `_4.3` D5 «depois»). 🟢 o portal é a peça janela de MD-216 numa região janela/porta (Contentor); o acabamento é R12 (daqui); a Média muda a sua linha quando a ronda chegar.
+- 🔴 **C8** · «Portal · Before 1755» no índice duplica o conceito. 🟢 R12 com o lado «então»; o nome sai.
+- 🔴 **C9** · o tour 360 da Torre (DGPC, 77 nós) é «só teste». 🟢 ele pergunta à DGPC; até lá, `m_lamp_4` da LivingRoom e um 360 do Blender de uma maqueta com fontes.
+- 🔴 **C12** · o «sítio de hoje» (`today.at`) não existe em Unity. 🟢 o portal usa o `spot` do registo; Street View só como 3.º degrau, ao vivo, nunca guardado.
+- Seguem: U-MD-360-THENNOW (S, o par segue o relógio; viagem então → agora).
 
-**Pacote wow até 20 Jan:** U-LIFE-KIT-1, U-WL-DOCS, U-MD-ANIMATE-COLOR, U-WL-ART, U-WL-STAGE, U-WL-PLAY, U-WL-ITEM, U-WL-QUAKE-1, U-WL-GUIDE, U-AL-COMPOSE-0. É muito com os Marcadores ao mesmo tempo: o núcleo é kit + arte + stage + play + item (destaques, cor, luzes, rio, item Torre); U-WL-QUAKE-1 e U-AL-COMPOSE-0 são os primeiros a sair se o tempo apertar (D1).
+### Outras
+- **U-WL-WATER · M** (R13 a água sobe pelo rio com garras de espuma de Hokusai; sem onda 3D realista) · **U-WL-MORE · M** (R3 vento, R8 construção, R10 completo, multidões em sprites cortados do painel ou de figuras 3D assadas, `unity-3d-to-sprite-baker` MIT; aves `nvjob-boids`; 🔵 1 vídeo de vida na parede).
+- **U-WL-MOMENTS · M** (6.3 completo). 🔴 **C7** · o zoom de 1755 e «Um dia em 1700» vieram do Tempo sem ronda. 🟢 «A manhã de 1 de Novembro» = viagem pelas horas do zoom, cada paragem com a sua gravura como peça; a régua fica do Tempo. Refs «um dia»: barcos a remar, carroça, lavadeiras cortados do próprio painel, 2-4 fotogramas, só cobalto (Bruegel `a06`, Pentiment).
+- **U-WL-EDITOR · M**: 3.3.5/3.1.5 + Add life (3 cliques), Apply by role, 3.2 vida da zona, 5.1 Blend on the wall + «Crop from the wall», 6.3; sai `EffectUse.intensity`; o aspeto nunca se escolhe aqui (1.2.7). Prints `v4/ed_poi.jpg`, `ed_kit.jpg`.
+- **U-TIME-LOUPE · M** (a lupa do Tempo sobre o desenhador Repaint) · **U-WL-QUAKE-2 · M** (azulejos a cair em VAT, teste no tablet) · **U-AL-COMPOSE-1 · L** (clip 10 s + Instagram) · **U-MD9b p2 · M** (página Animate, Média) · **o filme 1755** (via 3, 60-90 s, DaVinci Resolve com os mesmos assets) · **U-WL-CLOSE · S**.
+
+## O que o developer faz fora
+1. **Nada a comprar antes de 20 Jan** (tem ElevenLabs Creator, Azure Speech F0, Gemini pago, crédito fal, Blender 5.2 + MCPs `blender`, `elevenlabs`, `UnityMCP`), salvo se um print mostrar que é preciso (EmberGen só depois da 2.0).
+2. **Escolher** nas folhas de contacto: placas, fogo/fumo, onda, sons. Rascunhos primeiro.
+3. **Carregar** Gemini/fal quando pedido; teto de $10/mês por fornecedor.
+4. **Fotos do rio** (ferry Cacilhas–Cais do Sodré), uma por zona da demo, para o «hoje».
+5. **Perguntar** à DGPC pelo tour da Torre (C9, até 15 Jan) e ao dono do painel pelos derivados de IA (D7); opcional: UMinho pelo modelo do Carmo.
+6. **Escolher 2-3 portas/janelas** para portais (10 min).
+7. **Opcional:** instalar `rust-blender-mcp` (Apache-2.0, Blender real, tools tipadas) e o Blender MCP oficial quando o líder pedir. O «Blender em Rust» (Sculta) é um modelador CAD sem animação nem simulações: fica de fora; vork precisa de NVIDIA. Chaves só em `.secrets/keys.env`.
+8. **Responder** às 🔴: D3, D4, D5, D7, D9, D10, C1-C14.
+
+## Em falta
+1. A fonte da página v4 (`walllife_kit/index.html`) não está no disco; só a publicada.
+2. `EffectUse.intensity` e 5.1 «New look…» guardam aspeto por parede até à U-WL-EDITOR.
+3. O Paço não está no Panorama e a Torre não tem registo: o item Torre depende da U-WL-ART.
+4. A página pública de 20 Jan usa a foto do Panorama como câmara na LivingRoom (BOARD): os papéis D4 e as formas vão para essa parede.
 
 ### Notas
-
----
-
-## Em falta ou contraditório (achado na reorganização, 30 Dez)
-1. **A fonte da página v4** (`walllife_kit/index.html`) não está no disco; só a página publicada (BOARD l. 147). Sem fonte não se refaz um print.
-2. **Quem desenha a região em destaque:** os Marcadores aceitaram D7 (regiões Quiet / Soft glow / Spotlight, ele, 29 Dez 23h) como aspeto deles; este doc diz «Spotlight = R6, o desenho é daqui». O `_markers.md` ainda não o diz.
-3. **Nomes e força dos tokens:** o v4 dizia `--ts-life-*` e força calm · normal · forte por uso; o `study.md` diz `--ts-motion-life-*`; a ronda (30 Dez) diz `--ts-mat-life-*` e um valor por receita. Este doc segue a ronda.
-4. **`EffectUse.intensity`** existe nos dados construídos e no 5.1 «New look…» (escreve `life.looks`, valores de aspeto por parede) contra a regra do aspeto; só sai na U-WL-EDITOR, depois de 20 Jan.
-5. **Base da U-LIFE-KIT-1:** o v4 dizia «depende de U-KIT-ONE-LOOK»; a ronda diz «depois da U-KIT-LAYERS-2»; o estado da U-KIT-ONE-LOOK não está escrito aqui.
-6. **Partilha do Compose v0:** o fluxo dá PNG pela folha do Android, mas a D3 diz «sem partilha na build do estudo».
-7. **Dados para a demo:** o Paço não está no Panorama (R4 vai num palácio do Panorama) e a Torre não tem registo de média: o item Torre depende da U-WL-ART.
-8. **D6 e D1 conteúdo** aparecem como «em vigor» no pack da U-LIFE-KIT-1, mas não há resposta dele: são recomendações tomadas.
-9. **Dia do Tempo:** o eixo Dia, o zoom de 1755 e «Um dia em 1700» vieram para aqui (Tempo), mas nenhuma ronda os constrói além de R10 + R4 na demo.
-
----
-
-## Apêndice · inventário, pesquisa e o que saiu
-Marcas: **D** decidido (onde) · **C** construído (ficheiro) · **⚠** conflito · **?** aberto.
-
-### A.1 Motor, dados, definições
-| Peça | Onde | Marca |
-|---|---|---|
-| Diretor, jogador, regras (gatilhos, holofote, 1 showcase, loops, guarda 33 ms, flashes ≤ 3/s, `life_kinds` × 3 níveis) | `Wall/Runtime/WallLife/EffectDirector.cs`, `WallLifePlayer.cs`; `Wall/Runtime/Rules/WallLife/*`; `Wall/Runtime/Data/EffectPolicy.cs` | C (testes: Director 12, Player 8, LookRule 8, Guard 4, cena 1) |
-| `ILifeTemplate` + registo por parte | `EffectDirector.cs:132,143` | C interface, 0 implementações, `Register` sem chamador |
-| `WallLifePlayer.Fire` (deixas step/tap/line/moment) | `WallLifePlayer.cs:98` | C, sem chamador |
-| `InView`, `CardOpen`, `PlantedFrameMs` | `WallLifePlayer` / `EffectDirector` | C, nunca postos (sempre «à vista») |
-| Dados: `WallLifeDocument {looks, uses, budget}`, `EffectUse {look, intensity, placement{anchor, box, path, height_cm}, cue, when}`, `PlaceData.on_wall` | `Wall/Runtime/Data/WallLifeDocument.cs`, `PlaceData.cs:102` | C classes; nenhum `wall-life.json` nas apps; nenhum `on_wall` preenchido |
-| Rascunho LivingRoom: 2 usos + look `map layer`; «The earthquake» = registo `w:` de 40 s com transcrição | MD-633 | D (líder da Média), por fazer |
-| Formas: `WallShape {key, type polygon/path/points/point/rect, knots, role, look}`; `ZoneData.shape` | `Wall/Runtime/Data/WallShape.cs:34`, `ZoneData.cs` | C (Panorama tem formas; LivingRoom 0/26 lugares) |
-| Papéis de forma: só `window` | Lab `world/places.js:80`, `moment-plan.js` | D/C no Lab (`_4.8` l. 106); Unity sem papel → D4 |
-| Momentos | Lab `world/moment-plan.js` (D11), `_4.5` E2; 6.3 «decided» | D · Unity: `WallMomentDefinition` com Timeline (`_4.11`, `_6.0`) ⚠ pacote não instalado → D5 |
-| Remendos do tempo | `time.json › patches.world`, `WhatChangedRule` (`TimePatch` PROPOSED); contentor linha 8 | D (Tempo), por desenhar; uma casa para «repintar» (U-WL-STAGE) |
-| Orçamento | `_4.1.4`, `wall-markers.md` WM-01, `EffectBudgetRule`, `WallLifeDocumentRules.cs` | ⚠ → D6 |
-| Tipos: K1-K6 (`_4.1.4`) · 7 × 3 níveis (WM-02) · 11 partes (código) · 8 tipos (unified) | — | resolvido: as 11 partes do código são o vocabulário; WM-02 = `life_kinds` (níveis) |
-| Vídeo: 1 descodificador (`_4.1.4`) vs galeria «até 3 à vista» | — | resolvido: 1 vídeo de vida na parede |
-| Pacotes: Timeline, Splines, VFX Graph, 2D Animation, PSD Importer, ProBuilder não instalados; há URP + Shader Graph 17.3, ParticleSystem, VideoPlayer. Android só OpenGL ES 3; URP-Performant sem HDR | `Packages/manifest.json`, `ProjectSettings.asset`, `Settings/URP-Performant.asset` | C (factos) |
-| Definição `wall.life` (on por omissão) | `Wall/Runtime/WallData/WallRegistrations.cs:21,29` | D/C declarada, sem leitor (U-WL-STAGE) |
-| `motion.reduce` = phone · Full · Calm · Reduced; loop não pedido = parado em Calm | `Services/Runtime/Settings/ServicesSettings.cs`, `MotionRule.cs`; `_settings.md` F12 (22 Dez) | D · C (chega ao diretor como `frame.Motion`) |
-| Noite: «pintura de noite + janelas acesas, nunca escurecer a câmara»; Entardecer «nunca mais escuro» (call 171 c) | `_4.8` #8 l. 60, l. 1142-1147; R6 §2.9 | D; o «mais escuro» na cópia da parede: D2 (29 Dez) |
-
-### A.2 Item, Animate, parede a tocar (Média)
-| Peça | Onde | Marca |
-|---|---|---|
-| Animate no item | MD-139/153; `AnimationViewRule`, `AnimationOverlay`, `MediaItemPage` | D · C (layout); sem pintor (G-D6) |
-| Botões Animate e Compose do item | `MediaItemPage.cs:549`, `CommonSlotsRule.cs:41` | C desenhados, sem ação |
-| Página Animate | MD-255/263/265; `_media.md:700` | D · regras C, `AnimatePage` não existe |
-| Bloco Animate do cartão | MD-358 | D · C linhas, não desenhado |
-| Parede a tocar (md-29) | MD-267; G-D5; M1-4 | D · nada construído |
-| Cor da família Animate = tijolo | MD-632 | D · ⚠ magenta em `ThemeTableImport.cs:127-130` |
-| Simulações 3D = sobreposição na página do 3D | MD-49 | D |
-| Onde se pede o wow | MD-255/267 (11 Dez) | D · `_4.11:571` sai |
-
-### A.3 Compose e partilha (Álbum)
-| Peça | Onde | Marca |
-|---|---|---|
-| Compose do Álbum; Share 1.9.2; último nível | MD-78, MD-105/114/161 | D |
-| Compose em todos os itens (menos 360) | MD-254, MD-263 | D |
-| «Coming soon» até depois dos testes | MD-489; `_world-container.md:261`; BOARD | D, cede ao pedido de 29 Dez |
-| Postal, selfie, cartão da visita, postal como história, clip, desafio | `_4.12` §Álbum («decididos, §8.13, 226(3)», 30 Nov); 1.9.2 (ex-1.3) | D · Lab C (`screen/capture*.js`, `postcard-story.js`, `clip.js`) · Unity nada |
-| Postal = fotograma da câmara RA | Lab `capture.js` | D (Lab) · ⚠ v1 F5 → D3 |
-| Peças no Compose | `_world-container.md:341,473`; `_app-tab.md:114`; `SnapAidRule.cs:40` | D · C só a ajuda (testes) |
-| Partilha Android | `Plugins/Android/SessionShare.java` + `SessionFileProvider` | C, usada só pela exportação do estudo (`ISessionExport.cs:35`) |
-| Instagram Stories precisa de Facebook App ID | pesquisa v1 | facto |
-
-### A.4 Guia IA, Histórias, Jogos
-| Peça | Onde | Marca |
-|---|---|---|
-| Endereços filhos `w:paco/anim/fire`, `w:wall/quake` | MD-188/189 (11 Dez) | D |
-| `show {target, says}`; `list_targets` | DC-211/213 | D |
-| Passo do tour `on_wall*` | `Guide/Runtime/.../GuideScript.cs:88-95` | C dados, sem leitor (só `on_wall_time`, `TourPlanRule.cs:91`) |
-| Holofote `EffectDirector.Told` | `GuideTourHost.cs:240` | C |
-| A voz ganha | MD-506/527 | D |
-| Histórias `onWallWord` | `_4.9:308` | D (Lab); `Stories/` sem código |
-| Jogos, SharedPlay | — | sem código |
-
-### A.5 Editor
-Construído: **5.1 › Animation** (Effect preset, «New look…» escreve `life.looks`), **1.2.9 Media kit › Animate** (4 linhas) e **3.1.8** (a parede herda/muda), **1.2.7 Effects and motion** (papéis de UI), 3.2 Zona (1 de 3), verificação de publicação 9.2 «Looks by kind» (`WallLifeDocumentRules.cs`). Decidido no índice, a cinza «planned» no Unity: 3.1.5 On the wall (parede: usos, cena, atos, usos do mapa, orçamento), 3.3.5 On the wall (lugar: cada uso, deixa hora/data, aponta ao conteúdo), 3.3.2 › Region shapes and knots, **5.2 Media looks** (looks by kind, time-of-day looks, map layer looks, wall life parts), **6.3 Moments** (a show, a journey, the morning of 1 November), **1.9.2 Capture and share**. Números do JSON depois da AT-270 (1.2.11→1.2.8, 1.2.12→1.2.9, 1.3→1.9.2).
-
-### A.6 Lab (função, nunca aspeto: regra 7)
-`world/wall-life.js` (usos + 6 desenhos), `wall-hosts.js` (video/flow/layers/sound), `wall-scene.js` (moldura de cena, «Show me / Just tell me», Reconstruction), `wall-acts.js` (4 atos do terramoto), `wall-show.js` (E2 «A parede ganha vida», E4b Entardecer), `moment-plan.js` (momentos, Entardecer por papel `window`), `core/effects.js` (looks, deixas, formas, custos PROPOSED), `screen/capture*.js`, `postcard-story.js`, `clip.js`, `album.js`, `editor/world-rows.js` (papel da forma, l. 218).
-
-### A.7 Pesquisa e referências
-- Referências da fasquia: `references/` (README: cinema/top-game, nunca tinta plana). Pesquisa: `research/heritage_realestate.md` (§3-§4), `research/murals_playful.md` (§2.1-2.2, §4), `research/reactions_unity_build.md` (§3-§5). Cobre 26 dos 29 links dele (wric 403 lido por outra cópia, YouTube sem AR, researchgate e dreamstime não lidos; BOARD l. 147).
-
-### A.8 O que os v1 ignoraram (já decidido ou construído)
-1. A noite já estava decidida (`_4.8` #8, call 171 c): pintura de noite + janelas, nunca escurecer. M1 e U6 escurecem a parede.
-2. O Compose já tinha conteúdo decidido (`_4.12` §Álbum, 30 Nov; linhas 1.9.2). O v1 redesenhou-o (U8) sem os citar.
-3. O Guia já pode animar (MD-189 + DC-213) e os passos do tour já têm `on_wall*`. O v1 dizia «dono a decidir».
-4. Momentos já decididos no Lab e no índice 6.3; o v1 inventou `sequences[]`. Fica **moments**.
-5. Papel de forma já existe (`window`, Entardecer construído no Lab); o v1 apresentou os papéis como novos.
-6. «Sem orçamento imposto» (13 Nov) contra os 25 pontos do Publish: o v1 não viu.
-7. Remendos do tempo (`time.json › patches.world`, linha 8 do contentor): são repaint na mesma camada.
-8. O estado `WallAnimating` do grupo do lugar e os degraus reservados no `WorldStackRule` já existem.
-9. Decidido pelo tempo e não re-perguntado: um motor para tudo (MD-328), vida ambiente ligada (`wall.life` on), Calm/Reduzido parados (`MotionRule`), onde se pede o wow (MD-255/267), 3D = clips próprios (MD-49).
-
-### A.9 Conflitos resolvidos pela regra «a mais nova vale»
-- Onde se pede o wow: MD-255/267 substitui `_4.11:571`. Formato: MD-328 substitui `animate[]` e o tipo «Effect». Compose no topo / separador Animate: saem por MD-255/256/263/267. Looks por parede (MD-362) cede a MD-328. Ordem Guia vs Vida: BOARD (29 Dez). Plano Unity de datas (`_6.0:285`) substituído pelo BOARD.
-- Compose «Coming soon» até depois dos testes (MD-489) cede ao pedido dele de 29 Dez 15:10.
-- «Spotlight» da região (`_markers.md` D7) = a receita R6 (o estado continua dos Marcadores; ver Em falta, 2).
-- v3 §3 Código «um Shader Graph com 4 modos» cresce para 5 materiais: a profundidade (Relevo), a luz (Luz), o balanço e as fendas não cabem num só shader de superfície.
-- Pedido dele de 29 Dez 15:10 (página v3: pacote wow, fasquia cinema/jogos, kit com maquetas, Editor e aplicação) → respondido no v4 (kit, U-WL-EDITOR, rondas, D1).
-
-- **Architect, 30 Dez:** o aspeto do lugar destacado é dos Marcadores (D7 «Spotlight»); a receita R6 da Vida da parede pede esse estado e só junta o efeito na imagem da parede. Compose v0 «PNG» vs D3 «sem partilha»: pergunta ao developer (recomendado: o PNG fica só gravado no aparelho, sem botão de partilhar, até ele decidir a partilha).
-
-- 🔵 **Cor da luz na parede = âmbar de candeeiro `#FFB347`** como token do material da vida (`--ts-mat-life-light`), separado do dourado da UI (ele, 30 Dez).
-- 🔵 **Sons dos efeitos:** usam os sons já feitos no Lab (ElevenLabs, com registo): `_4.2_TileStories_Lab/sfx/quake/*` (sismo), `sfx/time/*` (hora do dia); só se gera um som novo quando não existe (Arquiteto, 30 Dez).
