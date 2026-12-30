@@ -12,7 +12,7 @@ description: A TileStories Lab round (HTML prototype, proj_guides/_4.2_TileStori
 - **Two stages**:
   - **Stage 1 · Base** = phone portrait · Premium + Playful · light · EN · text M. Build the whole feature (every panel, page, state, Editor row) only here. Propose the design options the framework should offer (Editor options; a look option only picks the kit's one default, never a per-wall or per-page choice: `__AI_worker.md` §3) + the recommended default; the Unity path named. Walk, prints and page in Base only; tests = the logic + the critical path. The developer validates function, flow, panels, placement and look here. Commit.
   - **Stage 2 · Variants** (only after he approves Base): only layouts that change (tablet, landscape) and new surfaces in dark. Text S/L, PT, Fun: checked automatically (cuts, contrast), no prints for him (Unity walks every variant). Page = only what changes and what broke. Commit.
-  - **Fidelity:** the table in the `BOARD.md` §10.2 (when the Lab is done for a domain).
+  - **Fidelity** (the Lab is «done» for a domain at): data · Editor rows · words 100 % · flow 90 % · look (Base) 80 % · tablet/landscape 70 % (only where the layout changes) · motion 60 % · media 30 % (drafts). AR, device, performance → Unity spikes. Lab tests only keep decisions.
   - Never prints of other formats/looks in Stage 1; never re-decide Base in Stage 2.
 - **Plan first** (`__AI_worker.md` §3: existing behaviour + duplication audit, "existing: …" / "none found: …" per step).
 0. **Shared parts:** base components + global tokens; no literals. Missing token/component → shared layer, never local.
@@ -37,7 +37,7 @@ description: A TileStories Lab round (HTML prototype, proj_guides/_4.2_TileStori
 ## 3. Test tiers
 - **Feature (~5-15 min), every round:** own test files + mutation, the touched tab's self-test (`tests/runtest8.ps1 -tabs <tab>`), ≤ 1-2 named files for a changed shared function. Never "every module you change".
 - **Core every 4-5 rounds, full every 12-15,** only when the Architect orders them, only when essential. Shared-code rounds still close on Feature; their core run is pulled forward.
-- Core/full run on a worktree of the merged HEAD beside the next round (Lab only; Unity never; never beside a builder's tests or captures); worktree at a short path (`C:/Users/franc/AppData/Local/Temp/ts_wtf_<date>`: 260-char limit; never the root of C:); remove it: stop its processes, `rm -rf`, `git worktree prune`. Reds → items of the running round.
+- Core/full run on a worktree of the merged HEAD beside the next round (Lab only; Unity never; never beside a builder's tests or captures); worktree path and removal: `50` §3. Reds → items of the running round.
 - **Limits:** 10-min limit per file; walks `-minutes 10`; check CPU/memory first; one heavy run; reds rerun alone, never a 2nd full. A walk far slower than last time = a leak.
 - Full skips `*_live`. Most long-tier reds = stale checks after renames → next round.
 - Local: `node run_tests.js [--core] [--only=a,b]`; server `tools/serve.py` (port 8642); `python -m pip` (3.13).

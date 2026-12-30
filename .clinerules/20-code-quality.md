@@ -20,7 +20,7 @@ Shared (worker writes by it, Architect reviews by it).
 - **Every code file opens with a header comment, ≤ 3 lines:** line 1 = what it does, no history, within the limit of `10` §0 (the project map reads it; `round_check` is red over it); lines 2-3 optional detail (`--find` reads them). A folder's line: `10` §0.
 - **No other comments**: no per-method, XML-doc or inline comments; names and small functions say what code does.
 - One exception: one line starting `// EXTERNAL:` for a non-obvious outside constraint (an engine bug, a platform quirk, a measured limit). Never a comment that explains or excuses a shortcut: a hack is fixed, not commented.
-- **Every file a round touches leaves clean (developer, 16 Dec):** every comment but the header and `EXTERNAL:` lines removed; each shortcut or smell those comments excused fixed in the same round (out of scope → one report line, never a comment); the file's structure re-read (one job, short methods, clear order). `python tools/comments_check.py <base>` = 0 lines at finish.
+- **Every file a round touches leaves clean:** every comment but the header and `EXTERNAL:` lines removed; each shortcut or smell those comments excused fixed in the same round (out of scope → one report line, never a comment); the file's structure re-read (one job, short methods, clear order). `python tools/comments_check.py <base>` = 0 lines at finish.
 
 ## 4. Text, logs, asserts
 - **ASCII only:** code, comments, logs, Editor labels/help, file names (`[ok]`, `->`). No emoji. Exception: a label may show " \u00b7 " (middle dot) written as the escape in source.

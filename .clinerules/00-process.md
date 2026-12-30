@@ -12,7 +12,7 @@ Shared (both roles) unless tagged [A] / [W]. Role procedures: the packets.
    - fixed rule (one right answer by UX, design, accessibility) → hard-coded, reason in the decisions file;
    - dropped (nobody would change it).
    - Two versions disagree (Unity vs Lab) → merge the good choices, pick a default. Ask "which default?", never "which to remove?".
-   - A design decision between options: the best becomes the default and gets improved; the other good options stay in the Editor as choices. Only bad options are dropped.
+   - A design decision between options: the best becomes the default and gets improved; the other good options stay in the Editor as choices (a look option: only as the App tab's global default, `__AI_worker.md` §3). Only bad options are dropped.
 2. **Configured in the Editor.** Every option = a row on its `EditorIndex.json` node: (i), default, undo/redo/save, live sync, app-agnostic Test guide naming controls. Each option tested. Skill `editor-rows`.
 3. **Define, assign, place.** Named styles defined once; levels assign; a place picks. New look = new named style, never a per-item override.
 4. **By domain, lowest owner.** No type buckets. Each thing at its users' lowest common owner; promoted, never copied.
@@ -20,7 +20,7 @@ Shared (both roles) unless tagged [A] / [W]. Role procedures: the packets.
 6. **Unity's own way.** Authoring with Unity's tools (Scene view, Prefab Mode, Splines, Timeline, ProBuilder…), content as plain assets. Never a private copy of a Unity tool.
 7. **Style = design, Audience = content.** Style (Premium · Playful), Mode, text size → looks. Audience (Expert · Fun), Depth (Quick · Normal · Deep) → words, amount, features. A visual difference is a Style option.
 8. **Reference quality, no shims.** Wrong code → refactor in place (unbriefed → proposed in the report), never patched around; no adapters or compatibility layers.
-9. **The decision doc decided; Unity builds.** Spec = the validated decision doc + its mockup prints + the notes in it; never the Lab (it is the inventory of what exists, not the look reference). Nothing explored, no new looks. Undecided value → judged in the real scene / on the device.
+9. **The decision doc decided; Unity builds.** Spec = the validated decision doc + its mockup prints + the notes in it, never the Lab (§6). Nothing explored, no new looks. Undecided value → judged in the real scene / on the device.
 10. **No duplication.** Before any new file, class, function, doc: `ctx.py --find` (2 wordings) + grep; extend. Mechanisms never twice; look-alike code may repeat.
 
 ## 3. Working rules
@@ -29,9 +29,8 @@ Shared (both roles) unless tagged [A] / [W]. Role procedures: the packets.
 - **Scope lock.** No unasked refactor, formatting, extras.
 - **Secrets.** Never print, paste, log, commit a key (`.secrets/`, `keys.local.js`, `.env`, keystores). Never in builds.
 - **Paid calls** only when the brief names them.
-- **One Unity job at a time** (lock `ts_heavy.lock`, Unity only); Lab/study captures and Lab builds may run beside it (≤ 2 browsers); FULL and device builds run alone (timing flakes); ≥ 4 GB **available** (32 GB RAM since 14 Dec). Unity: one driver (a subagent only while its caller waits); no worktree / second copy; the driver restarts it when useful (recipe skill `unity-test-run` §7), never asks the developer. While another lane holds the lock for a Unity run: no `refresh_unity`, no saves under `Assets/` (a recompile aborts the run). Check memory inside the run step, not before. Stop only processes you started, by their PID (never by image name, e.g. `taskkill /IM bash.exe`: it kills other lanes).
+- **One Unity job at a time** (lock `ts_heavy.lock`, Unity only); Lab/study captures and Lab builds may run beside it (≤ 2 browsers); FULL and device builds run alone (timing flakes); ≥ 4 GB **available** (32 GB RAM). Unity: one driver (a subagent only while its caller waits); no worktree / second copy; the driver restarts it when useful (recipe skill `unity-test-run` §7), never asks the developer. While another lane holds the lock for a Unity run: no `refresh_unity`, no saves under `Assets/` (a recompile aborts the run). Check memory inside the run step, not before. Stop only processes you started, by their PID (never by image name, e.g. `taskkill /IM bash.exe`: it kills other lanes).
 - **Subagent report = input, not proof.** Skill `subagents`.
-- **After a compaction:** re-read your role's files (`CLAUDE.md`); [W] + your round file.
 
 ## 4. Evidence
 - Done/passing only with re-derived proof: asserts that ran, named tests, itemised observations of opened captures. Not: "no errors", "compiled", another agent's summary.
@@ -48,18 +47,17 @@ Shared (both roles) unless tagged [A] / [W]. Role procedures: the packets.
 - One home per rule; elsewhere point to it.
 
 ## 6. Domain lifecycle (the one home)
-- **Steps:** Stage 0 mockups (`design-study`: phone portrait, Premium light) → features decided on the domain's living decision doc → doc final (whole flow + 4 dimensions + Unity blocks; the developer validates) → **looks + formats round** in the same doc (main screens × Premium/Playful × light/dark; × phone/tablet × portrait/landscape only where the layout changes; he validates) → Unity implementation packets → Unity 100 % ∥ Lab ~50 % (fidelity table, `BOARD.md` §10.2) → close-out.
+- **Steps:** Stage 0 mockups (`design-study`: phone portrait, Premium light) → features decided on the domain's living decision doc → doc final (whole flow + 6 dimensions + Unity blocks; the developer validates) → **looks + formats round** in the same doc (main screens × Premium/Playful × light/dark; × phone/tablet × portrait/landscape only where the layout changes; he validates) → the doc's round sections → Unity 100 % ∥ Lab ~50 % (fidelity table, `lab-round` §1) → close-out.
+- **Six dimensions** (every plan, page, round): design (kit part, token) · code (folder) · Editor (node; App tab vs client rows) · data (file, key) · settings (visitor keys) · navigation (path, Back, «as you left it»).
 - **Reference = the decision doc and its mockup prints, never the Lab** (the Lab may lag; fix the doc if needed). New tokens enter Unity as Unity-ahead tokens with their decision ID (`ThemeTableImport.UnityAdds` + `design_review/unity_ahead_tokens.md`); no Lab work just to pass a parity test.
-- **Skin = the mockup's language:** gate in `visual-check` §1 (sheet + diff list; sizes through tokens; language can't match → stop, ask).
 - **Limits:** one domain per round; another domain's defect → that domain's `_todo.md` / `BOARD.md` §10; a page never shows what another domain will redo.
-- **Implementation packets:** the validated doc is split into blocks; one file per block in `_6.15_Foundation_Review/plans/<domain>/`: short brief (scope, tasks) + the doc sections and image paths to read + the decision lines verbatim + the 4 dimensions (design · code · Editor · data) + steps, prints (4 looks + the formats that change), tests, out of scope. The worker reads the named sections and images before its plan gate; a summary brief alone is never enough.
+- **Rounds live in the doc:** blocks → rounds → sections in the doc itself, no other plan file; a section: goal (end state) · his decisions (taken / open) · the agent's steps, mockups each with «ver aqui:», prints, tests, out of scope. `rounds/<id>.md` points to its lines and images; the worker reads them before its plan gate.
 - **Priority:** quality first, then good order, then efficiency (few tokens). Times in plans are estimates, never targets: never cut quality to meet a time.
-- **Shared component = whole plan first:** before building any shared piece (container, line, balloon, edge guidance…), one plan doc lists every client (existing, planned, plausible) and, for each piece, design · Editor (App tab / wall / client) · code (Lab + Unity) · data; the developer confirms it; only then build. "Is it all planned?" is answered by pointing to that doc, never by "yes".
+- **Shared component = whole plan first:** before building any shared piece (container, line, balloon, edge guidance…), one plan doc lists every client (existing, planned, plausible) and, for each piece, the six dimensions (Editor: App tab / wall / client; code: Lab + Unity); the developer confirms it; only then build. "Is it all planned?" is answered by pointing to that doc, never by "yes".
 - **Order:** the host before its content. A Unity block starts only if what it stands on already exists in Unity; if it doesn't, building that is the block (e.g. world container before On tap / tablet).
-- **Every step:** base inventory (code, Editor rows, data, pages) → decision IDs ticked (the decisions in force; only the domain lead reads the history; decided items never re-presented) → duplicates → the four dimensions (design · Editor: what goes to the App tab vs the client rows · code · data) → plan to the Architect → go.
+- **Every step:** base inventory (code, Editor rows, data, pages) → decisions in force ticked (never re-presented; only the domain lead reads the history) → duplicates → the six dimensions → plan to the Architect → go.
 - **Decision doc:** one per domain, `proj_guides/domains/<domain>/_<domain>.md`, always v1 (format + marks: `domains/_exemplo/LEIA-ME.md`; check: `python tools/doc_check.py <doc>`). Only what is true now; one print per screen; an approved print replaces the old one under the same name. Shared parts live in the App tab doc only. HTML pages only generate mockups.
-- **His comments:** the `### Notas` of the doc (GUARDAR / MUDAR / TIRAR, with a pasted print). Each → a new print under `### Proposta`; his OK → it replaces the old print and the text, the note goes, one line with its ID and the why in `arquivo/`.
-- **Uncommented = approved:** a screen he left without a note stays as written; never re-asked. A `PERGUNTA` he did not answer stays open.
-- **During the domain:** the doc + `_todo.md`; open items for him also in `BOARD.md` §10 [A]. A domain without a doc yet keeps `design_review/decisions/<domain>.md` until its doc is written.
+- **His comments:** the doc's `### Notas` (recipe: `domains/_exemplo/LEIA-ME.md`). **Uncommented = approved**, never re-asked; an unanswered `PERGUNTA` stays open.
+- **During the domain:** the doc is the living plan: each decision goes the same day into its section (a kit rule → `_app-tab.md`), never a dated block apart; + `_todo.md`; open items for him also in `BOARD.md` §10 [A]. A domain without a doc yet keeps `design_review/decisions/<domain>.md` until its doc is written.
 - **Domain folder** `proj_guides/domains/<domain>/`: `_<domain>.md` = the doc; `screens/` = its current prints; `_todo.md` = pending tasks; `arquivo/` = old decisions and prints, for the thesis, never read for a round.
 - **Close-out, only on the developer's order** ("vamos ao próximo"), never per round; recipe = skill `domain-review`.

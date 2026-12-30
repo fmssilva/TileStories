@@ -22,6 +22,7 @@ description: When and how a TileStories agent delegates a self-contained task to
 - `READ:` exact paths + needed rule sections only.
 - `DO NOT:` edit (research), Unity, commit, git, widen scope.
 - `RETURN:` verdict first; `file:line`/URL per claim; ≤ N lines; time budget; cheaper check first.
+- `STATUS:` a task over 30 min writes the status line (`__AI_worker.md` §4 «Status») to `proj_guides/rounds/<task id>.progress.md`.
 - Fresh agent sees nothing; `fork` sees all but costs your context.
 
 ## Fan out

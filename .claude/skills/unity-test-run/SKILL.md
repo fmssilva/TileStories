@@ -26,7 +26,7 @@ Rules: `40` §3-§4. Paths, lock, restart: §7.
 - Test assemblies: 2 + Live (`Tests/EditMode` → `TileStories.Editor.Tests`, `Tests/PlayMode` → `TileStories.Tests.Runtime`). Architecture guards run in the EditMode half.
 
 ## 3. Wait without polling
-- Unity stays behind: `40` §4 (watcher, Game view «Play Unfocused», no windows). `get_test_job` raises Unity via the server's focus nudge (`utils/focus_nudge.py`, can't disable).
+- Unity stays behind: `40` §4 (watcher, Game view «Play Unfocused», no windows). `get_test_job` raises Unity via the MCP server's focus nudge (server code, can't disable).
 1. Before `run_tests`: `stat -c %s "$LOCALAPPDATA/Unity/Editor/Editor.log"`.
 2. Start; one line: what runs + expected time (§5).
 3. One `run_in_background` Bash watcher (never Monitor): wait for `[TestRun] ended` **after that offset**. If Editor.log does not grow during the run (seen 23 Dez, U-VEIL-GLASS; always after a restart by `OpenProject`, 27 Dez), wait on the mtime of `TestResults.xml` instead (take the mtime just before `run_tests`).
@@ -60,7 +60,7 @@ Rules: `40` §3-§4. Paths, lock, restart: §7.
 - Mutation checks: one compile, breaks behind a switch file in `Temp/`, MCP runs; never a run chain.
 
 ## 7. Machine, lock, restart
-- **Heavy lock** `%TEMP%/ts_heavy.lock` (Unity only; Lab captures and builds may run beside it, ≤ 2 browsers; FULL and device builds alone; ≥ 4 GB available): take and release in one guarded block (`if mkdir "$L"; then … ; rm -rf "$L"; fi`), never a bare `rm -rf`. `owner.txt` = lane | tier | what | time. Hold it only while a build, run, capture or index write runs. Busy: one waiter, poll 1-2 s, give up at 8 min, retry later; after releasing wait 10 s.
+- **Heavy lock** `%TEMP%/ts_heavy.lock` (who runs beside it: `00` §3): take and release in one guarded block (`if mkdir "$L"; then … ; rm -rf "$L"; fi`), never a bare `rm -rf`. `owner.txt` = lane | tier | what | time. Hold it only while a build, run, capture or index write runs. Busy: one waiter, poll 1-2 s, give up at 8 min, retry later; after releasing wait 10 s.
 - **Slow Unity:** note the uptime (`Get-Process Unity` StartTime) and the run times in the report. Only the Architect restarts it.
 - **Restart (Architect):** no run, compile, held lock or dirty scene → `execute_code` `EditorApplication.OpenProject(<project dir>)` (the delayCall form does not fire) → wait for `mcpforunity://editor/state`. MCP not back → relaunch detached.
 - MCP instance `TileStories@d41388e4a2b2ebd4` (`telemetry_status` tells it apart).

@@ -26,5 +26,5 @@ Run skill domain-review. SOURCES: <paths>. FOCUS/SKIP: <...>. FIX LIST: <chunk>.
 3. **`_todo.md`:** the domain's pending tasks (LATER items, small visual fixes), one line each.
 4. **Delete the domain's info from old sources:** `_3.x` guides, `detail_card/`, `_6.15/plans/<block>`, other study docs; `DOMAINS.md` Guide column → the plan doc. Nothing duplicated; a source covering several domains keeps only the others' parts.
    - Old numbered folders (`_6.12_Plan_Audit`, `_6.x` audits/briefs, old `design_review/` pages …): what belongs to this domain moves into its folder (or into the general plan `_6.0` if global); keep as archive only decision docs with images; delete the rest. A folder left empty is deleted.
-5. **Refresh:** the domain becomes one line in §10.1 pointing to its plan doc; its items leave §10.3-§10.6.
+5. **`BOARD.md`:** the domain becomes one line in §10.2 pointing to its doc; its items leave §10.0, §10.1 and §10.9.
 - **Result:** files changed one line each; what was deleted; what the domain does + how to test each option (plain words).

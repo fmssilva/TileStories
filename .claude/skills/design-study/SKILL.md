@@ -45,7 +45,7 @@ It comes before every Lab build of a new feature or redesign. Small fixes skip i
 - one tree from the root (`TileStories/Assets/Framework/`) down to the level the feature touches: sibling domains/folders on one collapsed line, the touched path opened to file level; same colour marks; then the Lab tree (`lab_src/src/<domain>/`) the same way
 - folder names from the disk (`ls`), never invented
 
-**Four dimensions on every decision page:** design (the screens) · Editor · code structure · data. **One mention per idea:** each fact appears once on the page (no repeating the decisions in the Editor or code sections, no "what it is" twice). Sections say only what is new to them.
+**Six dimensions on every decision page:** design/kit (the screens) · code structure · Editor · data · settings · navigation. **One mention per idea:** each fact appears once on the page (no repeating the decisions in the Editor or code sections, no "what it is" twice). Sections say only what is new to them.
 # Nos dados
 ## O que muda e detalhes importantes
 - where each config and content lives, by layer: **framework default** (`Framework/<Domain>/Runtime/…`, shipped, read-only to the developer) → **app** (`Apps/<App>/Data/app/<owner>.json`) → **wall** (`Data/<owner>.json`, `places/<id>.json`, …) → **visitor** (profile slice); media = record in `Data/media/<home>.json` + file in `Content/Media/<home>/`

@@ -84,4 +84,4 @@ Formato: id · tamanho · estado · o quê · → onde. Estados: ▶ a correr ·
 ### 10.9 Pontas soltas
 - Vivem no `_todo.md` de cada domínio (transversais: `domains/_todo_geral.md`); leio o do domínio antes de planear a ronda dele.
 - Ficheiros de outros por guardar (nunca commitar): `CardMenuOverlay.cs`, `NavBarRuleTests.cs`, testes PoiEditor, `EDITOR_INDEX.md`, PNGs do Lab em `design_review/{otl,wcl2}`, `lab_src/EDITOR_INDEX.md` regenerado.
-- Regras dele em vigor (resumo; casa: `__AI_worker.md` §3, `CLAUDE.md`): cada decisão no doc do seu domínio; kit primeiro, clientes sem argumentos de aspeto; uma ronda de kit fecha com prints da app real; validar e limpar domínio a domínio, no máximo 2 ao mesmo tempo (`domain-review`).
+- Regras em vigor: só nas suas casas (`CLAUDE.md`, `__AI_worker.md` §3, `__AI_Architect.md` §6/§6b); o BOARD não as repete.

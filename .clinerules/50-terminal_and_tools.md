@@ -16,5 +16,6 @@ Shared.
 - PowerShell 5.1: `;` (no `&&`). Bash: `&&` fine.
 - Long output → a scratchpad file, then read.
 - Scratch files: scratchpad only, never the repo; delete after.
+- Project copies (git archive, worktree, Lab build: a short path, Windows' 260-char limit) only in `C:/Users/franc/AppData/Local/Temp/ts_<round>`, never the root of `C:`; deleted at the end (stop their processes; a worktree also `git worktree prune`), said in the report.
 - Long loop: ONE `run_in_background` script with a summary; never under Monitor. Stop strays first.
 - Developer uses the VS Code extension, never the CLI: setup = file edits (`CLAUDE.md`, `.claude/settings*.json`, `.claude/skills/`); takes effect in a new conversation.

@@ -13,7 +13,7 @@ Um `.md` por domínio, com as imagens em `screens/` ao lado. Abre no VS Code; **
 ## O agente
 1. Lê as notas e abre as imagens delas. Junta tudo numa maqueta nova: o que está em GUARDAR fica igual, o resto melhora.
 2. Mostra a proposta em `### Proposta`, com um print (no máximo 3 se houver escolha real).
-3. Dizes sim → no mesmo passo: o print novo **substitui** o antigo com o **mesmo nome**; «Fica» e «Comporta-se» são reescritos; Notas e Proposta são apagadas; uma linha entra em `decisions_log.md`.
+3. Dizes sim → no mesmo passo: o print novo **substitui** o antigo com o **mesmo nome**; «Fica» e «Comporta-se» são reescritos; Notas e Proposta são apagadas; uma linha com o ID e o porquê entra em `arquivo/`.
 4. GUARDAR numa peça usada em vários sítios → vai para o doc da tab App, e aqui fica só o nome dela.
 
 ## Regras

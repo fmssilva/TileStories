@@ -34,7 +34,7 @@ Shared (worker tests; Architect sets tiers + reviews selections). Procedures = s
 - **Phase A → B:** isolated gallery in `<Domain>/Dev/` (simplest variant first), then the real flow. B-only bug = data/integration. Single-state element: no gallery.
 
 ## 3. Tiers and caps
-- Worker runs exactly the brief's TEST PLAN. CORE, FULL and any whole EditMode run: only when the Architect orders them by name.
+- Tests only after the change, never «for safety»: the worker runs its round's Feature tier (below). CORE, FULL, a baseline, a whole EditMode run: only by the Architect's name.
 
 | Tier | When | What | Cap |
 |---|---|---|---|
